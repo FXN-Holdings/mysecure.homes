@@ -1,0 +1,34 @@
+import { categories, categorySlugs } from "./categories";
+
+export const siteConfig = {
+  name: "MySecure.Homes",
+  tagline: "Smart home security, explained",
+  title: "MySecure.Homes — Smart Home Security Guides & Reviews",
+  description:
+    "Expert guides and reviews for smart home security systems, cameras, smart locks, doorbells, and sensors.",
+  siteUrl: "https://mysecure.homes",
+  authorName: "Kritin Curtis",
+  email: "editorial@mysecure.homes",
+  language: "en",
+  locale: "en_US",
+  socialImage: "/og-image.png",
+  newsletter: {
+    action: "",
+    method: "post",
+    emailFieldName: "email",
+    eyebrow: "Security Briefing",
+    title: "Stay ahead of home security threats.",
+    description:
+      "Smart home security tips, product reviews, and buying guides — delivered to your inbox.",
+    buttonLabel: "Subscribe",
+    note: "Free. No spam. Unsubscribe any time.",
+  },
+  socials: [
+    { label: "RSS", href: "/rss.xml", icon: "/icons/rss.svg" },
+  ],
+};
+
+export const navigation = categories.map((category) => ({
+  label: category,
+  href: `/article-category/${categorySlugs[category]}/`,
+}));

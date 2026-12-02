@@ -14,7 +14,13 @@
 // not a warning. Required: title, excerpt, category (enum), date, author{name,role}, tags[], cover{src,alt,
 // creditName,creditUrl}.
 //
-//   title      <- CSV title
+//   title      <- CSV title (the on-page h1)
+//   seo.title  <- CSV meta_title, verbatim. This is the <title> Google indexed, and it differs from `title` on 60
+//                 of 64 articles, so it must be carried separately or every one of those titles changes.
+//   seo.description <- CSV meta_description, verbatim.
+//   seo.canonical   <- https://mysecure.homes/articles/<slug>, apex, no trailing slash, as the live site emits.
+//                 The theme's Zod schema strips keys it does not know, so `seo` is harmless until the schema and
+//                 the <head> layout are extended to read it -- which they must be before launch.
 //   excerpt    <- CSV subtitle, else meta_description, else the first sentence of the body
 //   date       <- CSV published_at
 //   body       <- CSV `content` (HTML, kept as-is -- Markdown allows inline HTML, and rehype-slug still adds
@@ -23,7 +29,7 @@
 //   category   <- derived from the archive: each /article-category/<slug> hub page links to its own articles, which
 //                 is the only place that mapping exists. No CSV contains it.
 //   cover      <- the article's og:image (or first in-content image) downloaded by the scraper, copied to
-//                 posts/<slug>/cover.jpg so it sits beside index.md as the theme expects.
+//                 posts/<slug>/cover.<ext> (original format kept: 42 of 64 are png/webp/jpeg) so it sits beside index.md as the theme expects.
 //   author     <- NOT IN ANY SOURCE. See below.
 //   tags       <- [] (FreshStore stored none: 0 distinct tags across 294 products)
 //
@@ -106,9 +112,18 @@ if (!scrapedHubs.length) console.log('  ! no hub pages archived yet -- category 
 const slugOf = (u) => { try { return new URL(u, 'https://mysecure.homes').pathname.replace(/\/$/, '').split('/').pop(); } catch { return null; } };
 const titleCase = (s) => String(s).replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
+/* The URL contract. Every slug written must be one Google already has, or its folder becomes a new URL. */
+const INDEXED = new Set(
+  readFileSync(path.join(HERE, 'url-inventory.tsv'), 'utf8').split(/\r?\n/)
+    .map((l) => l.split('\t')[1]).filter(Boolean)
+    .map((u) => new URL(u).pathname.replace(/\/$/, '') || '/'),
+);
+
 const hubs = scrapedHubs.map((h) => ({
   slug: slugOf(h.url),
   name: (h.h1 || titleCase(slugOf(h.url) || '')).trim(),
+  seoTitle: (h.title || '').trim(),
+  seoDescription: (h.metaDescription || '').trim(),
   articleSlugs: (h.internalLinks || []).filter((l) => l.startsWith('/articles/')).map((l) => slugOf(l)).filter(Boolean),
 }));
 const articleToHub = new Map();
@@ -250,6 +265,8 @@ for (const a of articles) {
   if (!AUTHOR_NAME || !AUTHOR_ROLE) reasons.push('no author (pass --author-name and --author-role)');
   if (!category) reasons.push('no article-category could be derived from the archive');
   if (!body.trim()) reasons.push('empty body in the CSV');
+  if (!INDEXED.has(`/articles/${slug}`)) reasons.push(`/articles/${slug} is not in url-inventory.tsv -- would be a new URL`);
+  if (!(a.meta_title || '').trim()) reasons.push('no meta_title -- the indexed <title> is unknown');
 
   const rec = {
     slug, title: a.title, category, cover: cover?.remote ?? null,
@@ -259,10 +276,16 @@ for (const a of articles) {
     words: stripTags(body).split(/\s+/).filter(Boolean).length, reasons,
   };
   if (reasons.length) { blocked.push(rec); continue; }
+  /* Keep the real format: a PNG or WebP renamed to .jpg is a lie the image pipeline may not forgive. */
+  const coverName = `cover${(path.extname(cover.local) || ".jpg").toLowerCase()}`;
 
   const fm = [
     '---',
     `title: ${yaml(a.title)}`,
+    'seo:',
+    `  title: ${yaml(a.meta_title)}`,
+    `  description: ${yaml(a.meta_description)}`,
+    `  canonical: ${yaml(`https://mysecure.homes/articles/${slug}`)}`,
     `excerpt: ${yaml(a.subtitle || a.meta_description || firstSentence(body))}`,
     `category: ${yaml(category)}`,
     `date: ${(a.published_at || '').slice(0, 10) || new Date().toISOString().slice(0, 10)}`,
@@ -271,7 +294,7 @@ for (const a of articles) {
     `  role: ${yaml(AUTHOR_ROLE)}`,
     'tags: []',
     'cover:',
-    '  src: ./cover.jpg',
+    `  src: ./${coverName}`,
     `  alt: ${yaml(a.title)}`,
     `  creditName: ${yaml('mysecure.homes')}`,
     `  creditUrl: ${yaml(`https://mysecure.homes/articles/${slug}`)}`,
@@ -287,7 +310,7 @@ for (const a of articles) {
     const dir = path.join(OUT, 'posts', slug);
     mkdirSync(dir, { recursive: true });
     writeFileSync(path.join(dir, 'index.md'), fm);
-    copyFileSync(cover.local, path.join(dir, 'cover.jpg'));
+    copyFileSync(cover.local, path.join(dir, coverName));
   }
   written.push(rec);
 }
@@ -307,7 +330,20 @@ const catsTs = [
   ...hubs.map((h) => `  ${JSON.stringify(h.name)}: "TODO: one-line standfirst for ${h.name}.",`),
   '};',
   '',
+  '// The URL segment of each category, verbatim from the indexed /article-category/<slug> URLs. Routes must use',
+  '// this, never a slugified name: "Alarm Systems" would slugify to alarm-systems, but the indexed URL is',
+  '// /article-category/alarm-systems1718377002-4902.',
+  'export const categorySlugs: Record<Category, string> = {',
+  ...hubs.map((h) => `  ${JSON.stringify(h.name)}: ${JSON.stringify(h.slug)},`),
+  '};',
+  '',
+  '// The <title> and meta description each category page carries today.',
+  'export const categorySeo: Record<Category, { title: string; description: string }> = {',
+  ...hubs.map((h) => `  ${JSON.stringify(h.name)}: ${JSON.stringify({ title: h.seoTitle, description: h.seoDescription })},`),
+  '};',
+  '',
 ].join('\n');
+for (const h of hubs) if (!INDEXED.has(`/article-category/${h.slug}`)) console.log(`  ! /article-category/${h.slug} is not in url-inventory.tsv`);
 
 const report = [
   '# Theme content build — what is ready and what is blocked',
@@ -356,7 +392,7 @@ const why = {};
 for (const b of blocked) for (const r of b.reasons) why[r] = (why[r] ?? 0) + 1;
 for (const [r, c] of Object.entries(why).sort((a, b) => b[1] - a[1])) console.log(`    ${String(c).padStart(4)} × ${r}`);
 if (WRITE) {
-  console.log(`\n  posts      -> ${path.join(OUT, 'posts')}/<slug>/{index.md,cover.jpg}`);
+  console.log(`\n  posts      -> ${path.join(OUT, 'posts')}/<slug>/{index.md,cover.<ext>}`);
   console.log(`  categories -> ${path.join(OUT, 'config', 'categories.ts')}  (replaces the theme's placeholders)`);
   console.log(`  report     -> ${path.join(OUT, 'NEEDS-ATTENTION.md')}`);
 } else {
