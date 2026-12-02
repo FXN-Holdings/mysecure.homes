@@ -52,7 +52,7 @@ export const authorHref = (name: string) => `/author/${authorSlug(name)}/`;
 
 export const postSlug = (post: Post) => post.id.replace(/\/index$/, "");
 
-export const postHref = (post: Post) => `/post/${postSlug(post)}/`;
+export const postHref = (post: Post) => `/articles/${postSlug(post)}/`;
 
 const readingWordsPerMinute = 225;
 

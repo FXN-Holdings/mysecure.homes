@@ -62,7 +62,7 @@ const sections = sectionPlan.map((section) => ({
 
 const remaining = take(allPosts, 8);
 // The rail is a taster, not a tag index. Capped so adding tags to the site
-// never grows this block past the column it sits in; /all-news/ carries the rest.
+// never grows this block past the column it sits in; /articles/ carries the rest.
 const topicLimit = 14;
 const topics = getAllTags(allPosts).slice(0, topicLimit);
 ---
@@ -176,7 +176,7 @@ const topics = getAllTags(allPosts).slice(0, topicLimit);
               </p>
             </div>
             <a
-              href="/all-news/"
+              href="/articles/"
               class="button-quiet inline-flex min-h-9 items-center px-3.5 font-mono text-[10px] font-semibold tracking-[0.22em] uppercase"
             >
               All news
@@ -185,7 +185,7 @@ const topics = getAllTags(allPosts).slice(0, topicLimit);
           <div class="mb-9 flex flex-wrap gap-2">
             {categories.map((category) => (
               <a
-                href={`/category/${categorySlug(category)}/`}
+                href={`/article-category/${categorySlug(category)}/`}
                 class="button-quiet inline-flex min-h-8 items-center px-3 font-mono text-[10px] tracking-[0.18em] uppercase"
               >
                 {category}

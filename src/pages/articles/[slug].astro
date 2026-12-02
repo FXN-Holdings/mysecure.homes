@@ -47,11 +47,11 @@ const nextPost =
 const data = post.data;
 const slug = postSlug(post);
 const readMinutes = getReadMinutes(post);
-const categoryHref = `/category/${categorySlug(data.category)}/`;
-const articleUrl = new URL(`/post/${slug}/`, siteConfig.siteUrl).toString();
+const categoryHref = `/article-category/${categorySlug(data.category)}/`;
+const articleUrl = data.seo?.canonical ?? new URL(`/articles/${slug}/`, siteConfig.siteUrl).toString();
 const imageUrl = data.cover.src.src;
 const absoluteImageUrl = new URL(imageUrl, siteConfig.siteUrl).toString();
-const demoPublisherName = "Example Editorial Team";
+
 const headings = (post.body ?? "")
   .split("\n")
   .filter((line) => line.startsWith("## "))
@@ -79,18 +79,19 @@ const structuredData = {
   },
   publisher: {
     "@type": "Organization",
-    name: demoPublisherName,
+    name: siteConfig.name,
   },
   mainEntityOfPage: articleUrl,
 };
 ---
 
 <BaseLayout
-  title={data.title}
-  description={data.excerpt}
+  title={data.seo?.title ?? data.title}
+  description={data.seo?.description ?? data.excerpt}
   image={absoluteImageUrl}
   type="article"
   structuredData={structuredData}
+  seoCanonical={articleUrl}
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
@@ -178,7 +179,7 @@ const structuredData = {
                   categories.map((category) => (
                     <li>
                       <a
-                        href={`/category/${categorySlug(category)}/`}
+                        href={`/article-category/${categorySlug(category)}/`}
                         class:list={[
                           "story-link",
                           category === data.category
@@ -256,7 +257,7 @@ const structuredData = {
               >
                 <div>
                   {previousPost && (
-                    <a href={`/post/${postSlug(previousPost)}/`} class="story-tile group block">
+                    <a href={`/articles/${postSlug(previousPost)}/`} class="story-tile group block">
                       <span class="eyebrow text-muted-foreground">Previous</span>
                       <span class="story-headline mt-2.5 block font-display text-xl leading-[1.14] font-bold text-balance">
                         {previousPost.data.title}
@@ -266,7 +267,7 @@ const structuredData = {
                 </div>
                 <div class="sm:border-l sm:border-border sm:pl-8">
                   {nextPost && (
-                    <a href={`/post/${postSlug(nextPost)}/`} class="story-tile group block">
+                    <a href={`/articles/${postSlug(nextPost)}/`} class="story-tile group block">
                       <span class="eyebrow text-muted-foreground">Next</span>
                       <span class="story-headline mt-2.5 block font-display text-xl leading-[1.14] font-bold text-balance">
                         {nextPost.data.title}
@@ -297,7 +298,7 @@ const structuredData = {
           </p>
         </div>
         <a
-          href="/all-news/"
+          href="/articles/"
           class="button-quiet inline-flex min-h-9 items-center px-3.5 font-mono text-[10px] font-semibold tracking-[0.22em] uppercase"
         >
           All stories
