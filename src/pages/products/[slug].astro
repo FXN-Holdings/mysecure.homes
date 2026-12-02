@@ -1,0 +1,164 @@
+---
+export const prerender = false;
+
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+
+const { slug } = Astro.params;
+const db = Astro.locals.runtime?.env?.DB;
+
+interface Product {
+  id: number;
+  slug: string;
+  title: string;
+  description: string | null;
+  image_url: string | null;
+  brand_name: string | null;
+  brand_slug: string | null;
+  category_name: string | null;
+  category_slug: string | null;
+}
+
+interface Offer {
+  id: number;
+  retailer: string;
+  price: number;
+  original_price: number | null;
+  currency: string;
+  affiliate_url: string;
+  in_stock: number;
+}
+
+let product: Product | null = null;
+let offers: Offer[] = [];
+
+if (db && slug) {
+  const row = await db
+    .prepare(
+      `SELECT p.id, p.slug, p.title, p.description, p.image_url,
+              b.name AS brand_name, b.slug AS brand_slug,
+              c.name AS category_name, c.slug AS category_slug
+       FROM products p
+       LEFT JOIN brands b ON b.id = p.brand_id
+       LEFT JOIN product_categories c ON c.id = p.category_id
+       WHERE p.slug = ?`,
+    )
+    .bind(slug)
+    .first<Product>();
+
+  if (row) {
+    product = row;
+    const offerRows = await db
+      .prepare(
+        `SELECT id, retailer, price, original_price, currency, affiliate_url, in_stock
+         FROM offers WHERE product_id = ? AND in_stock = 1
+         ORDER BY price ASC`,
+      )
+      .bind(product.id)
+      .all<Offer>();
+    offers = offerRows.results ?? [];
+  }
+}
+
+if (!product) {
+  return Astro.redirect("/", 302);
+}
+
+const title = `${product.title} — ${siteConfig.name}`;
+const description = product.description ?? `Buy ${product.title} at the best price.`;
+const bestOffer = offers[0];
+---
+
+<BaseLayout title={title} description={description}>
+  <main class="mx-auto max-w-4xl px-4 py-10">
+    <nav class="mb-6 text-sm text-gray-500">
+      <a href="/" class="hover:underline">Home</a>
+      {product.category_name && (
+        <>
+          {" / "}
+          <a href={`/article-category/${product.category_slug}/`} class="hover:underline">
+            {product.category_name}
+          </a>
+        </>
+      )}
+      {" / "}
+      <span>{product.title}</span>
+    </nav>
+
+    <div class="grid gap-8 md:grid-cols-2">
+      {product.image_url && (
+        <div class="aspect-square overflow-hidden rounded-lg bg-gray-100">
+          <img
+            src={product.image_url}
+            alt={product.title}
+            class="h-full w-full object-contain"
+            loading="eager"
+          />
+        </div>
+      )}
+
+      <div>
+        {product.brand_name && (
+          <p class="mb-1 text-sm font-medium uppercase tracking-wide text-gray-500">
+            <a href={`/brands/${product.brand_slug}/`} class="hover:underline">
+              {product.brand_name}
+            </a>
+          </p>
+        )}
+
+        <h1 class="mb-4 text-2xl font-bold leading-tight">{product.title}</h1>
+
+        {product.description && (
+          <p class="mb-6 text-gray-700">{product.description}</p>
+        )}
+
+        {bestOffer ? (
+          <div class="rounded-lg border p-4">
+            <p class="mb-1 text-3xl font-bold">
+              {bestOffer.currency === "USD" ? "$" : bestOffer.currency}
+              {bestOffer.price.toFixed(2)}
+            </p>
+            {bestOffer.original_price && bestOffer.original_price > bestOffer.price && (
+              <p class="mb-3 text-sm text-gray-500 line-through">
+                Was ${bestOffer.original_price.toFixed(2)}
+              </p>
+            )}
+            <a
+              href={bestOffer.affiliate_url}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              class="inline-block rounded-md bg-blue-600 px-6 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+            >
+              Buy at {bestOffer.retailer} →
+            </a>
+          </div>
+        ) : (
+          <p class="text-gray-500">No offers available right now.</p>
+        )}
+
+        {offers.length > 1 && (
+          <div class="mt-6">
+            <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-500">
+              More offers
+            </h2>
+            <ul class="space-y-2">
+              {offers.slice(1).map((offer) => (
+                <li class="flex items-center justify-between rounded border p-3 text-sm">
+                  <span>{offer.retailer}</span>
+                  <a
+                    href={offer.affiliate_url}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    class="font-semibold text-blue-600 hover:underline"
+                  >
+                    ${offer.price.toFixed(2)} →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </div>
+  </main>
+</BaseLayout>
