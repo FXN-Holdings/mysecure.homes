@@ -23,22 +23,38 @@ export const categories = [
 export type Category = (typeof categories)[number];
 
 export const categoryDescriptions: Record<Category, string> = {
-  "Doorbell Cameras": "TODO: one-line standfirst for Doorbell Cameras.",
-  "Smart Locks & Entry": "TODO: one-line standfirst for Smart Locks & Entry.",
-  "Home Automation": "TODO: one-line standfirst for Home Automation.",
-  "Smart Home Technology": "TODO: one-line standfirst for Smart Home Technology.",
-  "Home Security Systems": "TODO: one-line standfirst for Home Security Systems.",
-  "Indoor Security": "TODO: one-line standfirst for Indoor Security.",
-  "DIY Home Security Tips": "TODO: one-line standfirst for DIY Home Security Tips.",
-  "Biometric Locks": "TODO: one-line standfirst for Biometric Locks.",
-  "Security System Installation": "TODO: one-line standfirst for Security System Installation.",
-  "IP Cameras": "TODO: one-line standfirst for IP Cameras.",
-  "Smart Locks": "TODO: one-line standfirst for Smart Locks.",
-  "Alarm Systems": "TODO: one-line standfirst for Alarm Systems.",
-  "Outdoor Security": "TODO: one-line standfirst for Outdoor Security.",
-  "Security Lighting": "TODO: one-line standfirst for Security Lighting.",
-  "Smart Motion Sensors": "TODO: one-line standfirst for Smart Motion Sensors.",
-  "Smart Surveillance Cameras": "TODO: one-line standfirst for Smart Surveillance Cameras.",
+  "Doorbell Cameras":
+    "Smart video doorbells that let you see, hear, and speak to anyone at your door — from anywhere in the world.",
+  "Smart Locks & Entry":
+    "Keypad codes, fingerprint readers, and phone-controlled deadbolts that make keys optional and access logs automatic.",
+  "Home Automation":
+    "Guides and explainers behind connecting your lights, locks, thermostats, and sensors into a system that works together.",
+  "Smart Home Technology":
+    "From hubs to protocols — the technology that makes devices talk to each other, and the buying decisions that follow.",
+  "Home Security Systems":
+    "All-in-one monitored systems and DIY kits: what they cover, how they compare, and how to choose the right setup for your home.",
+  "Indoor Security":
+    "Cameras, door sensors, and motion detectors that keep watch inside the home when you can't be there yourself.",
+  "DIY Home Security Tips":
+    "Practical steps, installation guides, and low-cost measures that meaningfully reduce risk without calling a professional.",
+  "Biometric Locks":
+    "Fingerprint, face, and vein scanners on residential doors: how accurate they are, where they fail, and when they're worth it.",
+  "Security System Installation":
+    "Step-by-step guides to running cable, mounting sensors, and commissioning a system that works reliably from day one.",
+  "IP Cameras":
+    "Network cameras that stream to your phone or NVR: resolution, night vision, compression, and what to look for in a spec sheet.",
+  "Smart Locks":
+    "Bluetooth, Z-Wave, and Wi-Fi deadbolts for every budget — with real-world coverage of setup, reliability, and battery life.",
+  "Alarm Systems":
+    "Sirens, monitoring contracts, cellular backup, and the difference between a DIY kit and a professionally installed system.",
+  "Outdoor Security":
+    "Floodlight cameras, weatherproof sensors, and perimeter strategies that hold up year-round in every climate.",
+  "Security Lighting":
+    "Motion-activated floodlights and smart bulbs that deter intruders and illuminate the spaces cameras need to see clearly.",
+  "Smart Motion Sensors":
+    "PIR detectors, microwave sensors, and dual-tech devices: how they work, how to position them, and how to avoid false alarms.",
+  "Smart Surveillance Cameras":
+    "AI-powered cameras with person detection, package alerts, and cloud or local storage — reviewed for the home security buyer.",
 };
 
 // The URL segment of each category, verbatim from the indexed /article-category/<slug> URLs. Routes must use
