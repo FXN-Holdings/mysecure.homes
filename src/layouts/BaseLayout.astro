@@ -28,7 +28,6 @@ const {
 const canonical = (Astro.props as any).seoCanonical ?? new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
 const absoluteImage = new URL(image, siteConfig.siteUrl).toString();
 const pageTitle = title === siteConfig.title ? title : `${title} | ${siteConfig.name}`;
-const demoPublisherName = "Example Editorial Team";
 const defaultStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -37,7 +36,12 @@ const defaultStructuredData = {
   description: siteConfig.description,
   publisher: {
     "@type": "Organization",
-    name: demoPublisherName,
+    name: siteConfig.name,
+    url: siteConfig.siteUrl,
+    logo: {
+      "@type": "ImageObject",
+      url: new URL(siteConfig.socialImage, siteConfig.siteUrl).toString(),
+    },
   },
 };
 const schema = structuredData ?? defaultStructuredData;

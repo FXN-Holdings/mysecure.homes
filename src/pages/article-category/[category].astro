@@ -40,10 +40,29 @@ const sideRail = visiblePosts(allPosts)
   .slice(0, 5);
 const countLabel = `${posts.length} ${posts.length === 1 ? "story" : "stories"}, newest first`;
 const title = `${cat} stories`;
-const description = `Latest ${cat} reporting, analysis, and briefings on ${siteConfig.name}.`;
+const description = categoryDescriptions[cat] ?? `Latest ${cat} reporting, analysis, and briefings on ${siteConfig.name}.`;
+const categoryUrl = new URL(`/article-category/${categorySlug(cat)}/`, siteConfig.siteUrl).toString();
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: siteConfig.siteUrl,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: cat,
+      item: categoryUrl,
+    },
+  ],
+};
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} structuredData={structuredData}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
     <section class="mx-auto max-w-7xl px-6 pt-12 lg:px-10">

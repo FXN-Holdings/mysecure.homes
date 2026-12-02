@@ -65,12 +65,37 @@ const remaining = take(allPosts, 8);
 // never grows this block past the column it sits in; /articles/ carries the rest.
 const topicLimit = 14;
 const topics = getAllTags(allPosts).slice(0, topicLimit);
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: siteConfig.siteUrl,
+    description: siteConfig.description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteConfig.name,
+    url: siteConfig.siteUrl,
+    logo: {
+      "@type": "ImageObject",
+      url: new URL(siteConfig.socialImage, siteConfig.siteUrl).toString(),
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: siteConfig.email,
+      contactType: "editorial",
+    },
+  },
+];
 ---
 
-<BaseLayout>
+<BaseLayout structuredData={structuredData}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <h1 class="sr-only">{siteConfig.name} - Technology, startups, AI, markets, EVs, and science</h1>
+    <h1 class="sr-only">{siteConfig.name} — {siteConfig.tagline}</h1>
 
     <section class="mx-auto max-w-7xl px-5 pt-8 sm:px-6 lg:px-10">
       <div class="grid gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,1fr)_340px]">

@@ -48,7 +48,7 @@ export const tagSlug = (tag: string) =>
 
 export const authorSlug = (name: string) => tagSlug(name);
 
-export const authorHref = (name: string) => `/author/${authorSlug(name)}/`;
+export const authorHref = (name: string) => `/authors/${authorSlug(name)}/`;
 
 export const postSlug = (post: Post) => post.id.replace(/\/index$/, "");
 
