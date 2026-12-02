@@ -59,6 +59,8 @@ const OUT = path.resolve(flag('out', './archive'));
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const INVENTORY = path.join(HERE, 'url-inventory.tsv');
 
+const safeSlug = (s) => (s || 'index').replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 150);
+
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -73,6 +75,21 @@ let urls = readFileSync(INVENTORY, 'utf8').split('\n').filter(Boolean).map((l) =
 if (ONLY) urls = urls.filter((r) => r.type === ONLY);
 if (LIMIT) urls = urls.slice(0, LIMIT);
 
+/* RESUME. The live site's bot protection means a single pass will not finish: expect many partial runs. A url whose
+   raw HTML is already on disk is skipped, so every pass adds to the archive instead of starting over. --force
+   re-fetches regardless. */
+const FORCE = args.includes('--force');
+const already = (type, url) => {
+  const slug = safeSlug(new URL(url).pathname.replace(/\/$/, '').split('/').pop());
+  return existsSync(path.join(OUT, 'raw', type, `${slug}.html`));
+};
+if (!FORCE) {
+  const before = urls.length;
+  urls = urls.filter((r) => !already(r.type, r.url));
+  const done = before - urls.length;
+  if (done) console.log(`resume: ${done} already archived, ${urls.length} to go (--force re-fetches everything)`);
+}
+
 const byType = {};
 for (const r of urls) byType[r.type] = (byType[r.type] ?? 0) + 1;
 console.log(`${RUN ? 'RUN' : 'LIST'}  ${urls.length} url(s): ${Object.entries(byType).map(([k, v]) => `${k} ${v}`).join(', ')}`);
@@ -84,12 +101,29 @@ if (!RUN) {
 }
 
 /** One GET with a browser UA, retrying 429/5xx with a widening backoff. */
-async function get(url, tries = 4) {
+async function get(url, tries = 7) {
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetch(url, { headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml,image/*' }, redirect: 'follow' });
+      const r = await fetch(url, {
+        headers: {
+          'user-agent': UA,
+          accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+          'accept-language': 'en-GB,en;q=0.9',
+          'accept-encoding': 'gzip, deflate, br',
+          'sec-ch-ua': '"Chromium";v="131", "Not_A Brand";v="24"',
+          'sec-ch-ua-mobile': '?0',
+          'sec-ch-ua-platform': '"Windows"',
+          'sec-fetch-dest': 'document',
+          'sec-fetch-mode': 'navigate',
+          'sec-fetch-site': 'none',
+          'sec-fetch-user': '?1',
+          'upgrade-insecure-requests': '1',
+        },
+        redirect: 'follow',
+      });
       if (r.status === 429 || r.status >= 500) {
-        const wait = DELAY * (i + 2);
+        /* Exponential with jitter, and patient: the limiter punishes bursts for minutes, not seconds. */
+        const wait = Math.round(Math.min(DELAY * 2 ** (i + 1), 180000) * (0.75 + Math.random() * 0.5));
         console.log(`    ${r.status} -- backing off ${wait}ms`);
         await sleep(wait);
         continue;
@@ -148,7 +182,7 @@ function extract(html, url) {
   return out;
 }
 
-const safe = (s) => (s || 'index').replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 150);
+const safe = safeSlug;
 for (const d of ['raw', 'extracted', 'media']) mkdirSync(path.join(OUT, d), { recursive: true });
 
 const manifest = [];
