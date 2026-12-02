@@ -232,6 +232,56 @@ never a 404, never a soft-404 to the homepage.
 
 ---
 
+## 6a. DNS — FreshStore runs the whole zone, and email rides on it
+
+**FreshStore is the authoritative nameserver**, not just a record editor:
+
+```
+NS   ns1.freshstore.app.   ns2.freshstore.app.
+```
+
+So moving to Cloudflare Pages is not "re-point the A record". It is **moving the entire zone**, and every record has
+to be recreated at Cloudflare before the nameservers change, or things that have nothing to do with the website
+break.
+
+### The live zone, 3 December 2026
+
+| Type | Value | Why it matters |
+|---|---|---|
+| `A` | `79.127.134.225` | The edge. **Note:** the FreshStore panel shows `35.211.183.114` for `@` — the published zone serves a different address, so the panel is showing the origin, not what resolves. Confirm which before relying on either |
+| `AAAA` | `2400:52e0:1e02::1074:1` | **Not shown in the admin panel at all.** Drop it and IPv6 visitors fail |
+| `A` (www) | `143.244.56.53` | A separate address from the apex |
+| `MX` | `0 mx1.efwd.spaceship.net` · `0 mx2.efwd.spaceship.net` | **Email.** The panel showed only `mx1`; there are two |
+| `TXT` | `v=spf1 include:spf.efwd.spaceship.net ~all` | **Email.** Without it, outbound mail starts failing SPF |
+| `TXT` ×3 | `google-site-verification=xRJXRFzl…` / `FuT9DbWyVlqtzj…` / `avA5fCtaFMcHuu8…` | **Search Console.** Lose these and you lose verification — and with it the indexing data this migration is judged on |
+| `TXT` | `admitad-verification: 8676c50a62` | Affiliate network verification |
+
+### Two risks the website plan did not cover
+
+1. **Email is on this domain and is not part of the website.** Mail forwards through Spaceship
+   (`efwd.spaceship.net`). If the zone moves without the two MX records and the SPF record, **mail stops** — and
+   nobody notices until someone reports a bounce. Recreate MX and SPF *first*, verify mail flows, then move anything
+   else.
+2. **The admin panel is not a reliable inventory.** It omitted the `AAAA` record and the second `MX`, and it shows an
+   `@` address that differs from what actually resolves. Build the new zone from a **`dig` of the live domain**, not
+   from the panel. The table above is that dig.
+
+### Order of operations
+
+1. Create the zone in Cloudflare and enter **every** record above — email first.
+2. Lower TTLs on the records you intend to change (the panel shows `Auto` and 5 minutes/1 hour) and wait out the old
+   TTL **before** cutover, so a mistake is minutes to undo rather than hours.
+3. Deploy to Pages and verify on the `*.pages.dev` URL — no DNS involved.
+4. Change the nameservers at the registrar from `ns1/ns2.freshstore.app` to Cloudflare's.
+5. Attach the custom domain to the Pages project; let Cloudflare issue the certificate.
+6. **Verify in this order: email, then Search Console, then the site.** The site is the part you will notice
+   immediately; the other two fail silently.
+7. Keep the FreshStore account alive for the rollback window — but note that once the nameservers move, rolling back
+   means moving them back, which is hours, not minutes.
+
+**Do this after the archive, not before.** Moving DNS is the point of no return for `cdn.freshstore.cloud` and the
+live pages.
+
 ## 7. Decisions needed from you
 
 1. **Images.** Re-source, self-host, or launch without? This is the biggest single call and it gates Phase 2.
