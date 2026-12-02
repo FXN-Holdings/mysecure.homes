@@ -41,6 +41,7 @@
 // substituting a placeholder.
 import { mkdirSync, writeFileSync, existsSync, readFileSync, appendFileSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 const flag = (n, d = null) => {
@@ -53,7 +54,9 @@ const ONLY = flag('only');
 const LIMIT = Number(flag('limit', '0')) || 0;
 const DELAY = Number(flag('delay', '2500'));
 const OUT = path.resolve(flag('out', './archive'));
-const HERE = path.dirname(new URL(import.meta.url).pathname);
+/* fileURLToPath, not new URL(...).pathname: on Windows the latter yields "/E:/path", which
+   path.dirname turns into "\\E:\\path" and nothing resolves. */
+const HERE = path.dirname(fileURLToPath(import.meta.url));
 const INVENTORY = path.join(HERE, 'url-inventory.tsv');
 
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';

@@ -37,6 +37,7 @@
 // Both are reported per-post, so the gap is visible rather than guessed at.
 import { mkdirSync, writeFileSync, readFileSync, existsSync, copyFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 const flag = (n, d = null) => {
@@ -44,7 +45,9 @@ const flag = (n, d = null) => {
   return i >= 0 && args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : d;
 };
 const WRITE = args.includes('--write');
-const HERE = path.dirname(new URL(import.meta.url).pathname);
+/* fileURLToPath, not new URL(...).pathname: on Windows the latter yields "/E:/path", which
+   path.dirname turns into "\\E:\\path" and nothing resolves. */
+const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ARCHIVE = path.resolve(flag('archive', path.join(HERE, 'archive')));
 const OUT = path.resolve(flag('out', path.join(HERE, 'theme-content')));
 const AUTHOR_NAME = flag('author-name');
