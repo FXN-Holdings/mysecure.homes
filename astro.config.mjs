@@ -6,15 +6,21 @@ import { unified } from "@astrojs/markdown-remark";
 import rehypeSlug from "rehype-slug";
 import { siteConfig } from "./src/config/site.ts";
 
+import cloudflare from "@astrojs/cloudflare";
+
 export default defineConfig({
   site: siteConfig.siteUrl,
   integrations: [sitemap()],
+
   markdown: {
     processor: unified({
       rehypePlugins: [rehypeSlug],
     }),
   },
+
   vite: {
     plugins: [tailwindcss()],
   },
+
+  adapter: cloudflare(),
 });

@@ -37,11 +37,11 @@ for (const line of lines) {
   staticRules.push(`${path} / 301`);
 }
 
-// ── Splat rules (must be last) ────────────────────────────────────────────
-// Product category pages  (/categories/smart-lighting-1  etc.)
-splatRules.push("/categories/* / 301");
-// Product detail pages  (/products/ring-video-doorbell-4  etc.)
-splatRules.push("/products/* / 301");
+// ── Splat rules ──────────────────────────────────────────────────────────
+// /products/* and /categories/* are intentionally omitted: Astro SSR pages
+// at /products/[slug] and /brands/[slug] serve those routes directly.
+// Cloudflare Pages _redirects are evaluated before the Worker, so a splat
+// here would intercept the SSR pages before they could respond.
 
 // ── Write file ────────────────────────────────────────────────────────────
 const header = [

@@ -1,0 +1,91 @@
+---
+export const prerender = false;
+
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+
+const { slug } = Astro.params;
+const db = Astro.locals.runtime?.env?.DB;
+
+interface Brand {
+  id: number;
+  slug: string;
+  name: string;
+  logo_url: string | null;
+}
+
+interface ProductRow {
+  id: number;
+  slug: string;
+  title: string;
+  image_url: string | null;
+  min_price: number | null;
+}
+
+let brand: Brand | null = null;
+let products: ProductRow[] = [];
+
+if (db && slug) {
+  const row = await db
+    .prepare(`SELECT id, slug, name, logo_url FROM brands WHERE slug = ?`)
+    .bind(slug)
+    .first<Brand>();
+
+  if (row) {
+    brand = row;
+    const productRows = await db
+      .prepare(
+        `SELECT p.id, p.slug, p.title, p.image_url,
+                MIN(o.price) AS min_price
+         FROM products p
+         LEFT JOIN offers o ON o.product_id = p.id AND o.in_stock = 1
+         WHERE p.brand_id = ?
+         GROUP BY p.id
+         ORDER BY p.title ASC`,
+      )
+      .bind(brand.id)
+      .all<ProductRow>();
+    products = productRows.results ?? [];
+  }
+}
+
+if (!brand) {
+  return Astro.redirect("/", 302);
+}
+
+const title = `${brand.name} Products — ${siteConfig.name}`;
+const description = `Browse all ${brand.name} smart home security products at ${siteConfig.name}.`;
+---
+
+<BaseLayout title={title} description={description}>
+  <main class="mx-auto max-w-5xl px-4 py-10">
+    <h1 class="mb-8 text-3xl font-bold">{brand.name}</h1>
+
+    {products.length === 0 ? (
+      <p class="text-gray-500">No products listed yet.</p>
+    ) : (
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {products.map((product) => (
+          <li class="rounded-lg border p-4 hover:shadow-md transition-shadow">
+            <a href={`/products/${product.slug}/`} class="block">
+              {product.image_url && (
+                <img
+                  src={product.image_url}
+                  alt={product.title}
+                  class="mb-3 h-40 w-full object-contain"
+                  loading="lazy"
+                />
+              )}
+              <p class="font-semibold leading-tight">{product.title}</p>
+              {product.min_price != null && (
+                <p class="mt-1 text-sm text-blue-600 font-medium">
+                  From ${product.min_price.toFixed(2)}
+                </p>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </main>
+</BaseLayout>

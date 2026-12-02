@@ -3,7 +3,8 @@
 # Static rules first, splat rules last (CF Pages requirement).
 #
 # Static: 14 / 2100
-# Splats: 2 / 100
+# Splats: 0 / 100
+# Note: /products/* and /categories/* splats removed — SSR pages serve those routes now.
 /about / 301
 /contact / 301
 /newsletter / 301
@@ -18,6 +19,3 @@
 /brands/kasa-smart / 301
 /brands/amazon / 301
 /brands/aeotec / 301
-
-/categories/* / 301
-/products/* / 301
