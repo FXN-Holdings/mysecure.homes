@@ -1,1 +1,3 @@
 429	article-categories	https://mysecure.homes/article-category/smart-locks-entry
+429	articles	https://mysecure.homes/articles/get-started-with-home-automation
+429	articles	https://mysecure.homes/articles/wifi-vs-wired-automation

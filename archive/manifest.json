@@ -1,24 +1,29 @@
 {
-  "at": "2026-12-02T20:28:06.685Z",
-  "urls": 1,
-  "ok": 1,
-  "failed": 0,
+  "at": "2026-12-02T20:42:23.983Z",
+  "urls": 2,
+  "ok": 0,
+  "failed": 2,
   "images": {
-    "downloaded": 12,
+    "downloaded": 0,
     "failed": 0,
-    "distinct": 11
+    "distinct": 0
   },
   "rows": [
     {
-      "type": "article-categories",
-      "url": "https://mysecure.homes/article-category/doorbell-cameras",
-      "status": 200,
-      "bytes": 211991,
-      "ms": 187,
-      "words": 296,
-      "images": 11,
-      "jsonLd": 3,
-      "cover": "https://screenshots.freshstore.cloud/8417731/social-a697031524dfd7a6.jpg"
+      "type": "articles",
+      "url": "https://mysecure.homes/articles/get-started-with-home-automation",
+      "status": 429,
+      "bytes": 0,
+      "ms": 127376,
+      "error": "HTTP 429"
+    },
+    {
+      "type": "articles",
+      "url": "https://mysecure.homes/articles/wifi-vs-wired-automation",
+      "status": 429,
+      "bytes": 0,
+      "ms": 127200,
+      "error": "HTTP 429"
     }
   ]
 }

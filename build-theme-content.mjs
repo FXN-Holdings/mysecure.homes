@@ -98,28 +98,93 @@ const hubs = scrapedHubs.map((h) => ({
 const articleToHub = new Map();
 for (const h of hubs) for (const s of h.articleSlugs) if (!articleToHub.has(s)) articleToHub.set(s, h.name);
 
-/* ---- cover images ---------------------------------------------------------------------- */
+/* ---- cover images -----------------------------------------------------------------------
+ * How a post's cover is chosen, and why it is not og:image.
+ *
+ * Every FreshStore page sets og:image to the same generic social card
+ * (screenshots.freshstore.cloud/<id>/social-<hash>.jpg -- byte-identical across pages), so using it would give all
+ * 64 posts the same picture. The real per-article images live under cdn.freshstore.cloud/article/images/<id>/<n>/
+ * and their filenames are slug-like ("nest-video-doorbell-review-a-comprehensive-look.jpg"), so an article is
+ * matched to its image by comparing those filename words with the article slug.
+ *
+ * The images are harvested from every archived page, not just the article's own: each /article-category/ hub lists
+ * its articles with a thumbnail, so the 16 hubs alone supply covers for most of the 64 articles. That matters
+ * because the live site rate-limits hard, and it means a partial archive still produces usable covers.
+ */
 const mediaRoot = path.join(ARCHIVE, 'media');
-const localFor = (url) => {
-  try { const u = new URL(url); const p = path.join(mediaRoot, u.host, u.pathname.replace(/^\//, '')); return existsSync(p) && statSync(p).isFile() ? p : null; }
-  catch { return null; }
-};
-const scrapedBySlug = new Map(scrapedArticles.map((a) => [slugOf(a.url), a]));
 
-/* Skip site chrome: logo, locale flags, footer furniture. */
-const CHROME = /\/template\/|\/locale\/flag\/|logo|footer_/i;
-function coverFor(slug) {
-  const sc = scrapedBySlug.get(slug);
-  if (!sc) return null;
-  const candidates = [sc.ogImage, ...(sc.images || [])].filter(Boolean)
-    .map((u) => { try { return new URL(u, sc.url).href; } catch { return null; } }).filter(Boolean)
-    .filter((u) => !CHROME.test(u));
-  for (const c of candidates) {
-    const local = localFor(c);
-    if (local) return { local, remote: c };
+/* Site chrome and the generic social card are never a cover. */
+const NOT_A_COVER = /\/template\/|\/locale\/flag\/|logo|footer_|screenshots\.freshstore\.cloud/i;
+
+function walk(dir) {
+  const out = [];
+  if (!existsSync(dir)) return out;
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...walk(full));
+    else if (/\.(jpe?g|png|webp|gif)$/i.test(e.name)) out.push(full);
   }
-  return null;
+  return out;
 }
+
+const STOP = new Set('the a an and or for of to in with your you how what why is are best top guide review 2024 2025 2026 width jpg jpeg png webp'.split(' '));
+const tokens = (s) => new Set(String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w.length > 2 && !STOP.has(w)));
+
+/* Candidate images: every downloaded file that is not chrome, keyed by its filename tokens. */
+const candidates = walk(mediaRoot)
+  .filter((f) => !NOT_A_COVER.test(f.replace(mediaRoot, '')))
+  .map((f) => ({ file: f, toks: tokens(path.basename(f)), article: /[\\/]article[\\/]images[\\/]/.test(f) }));
+console.log(`media mirror: ${candidates.length} candidate image(s) (chrome and social cards excluded)`);
+
+/* Covers are assigned GLOBALLY, best match first, each image used at most once.
+ *
+ * Scoring per slug alone was not enough. "top-5-best-video-doorbells-for-2024" matched
+ * "wired-battery-video-doorbells-comparison-for-your-home" on two generic tokens ("video", "doorbells") and stole
+ * the image that genuinely belonged to "wired-vs-battery-video-doorbells" (four tokens). One image on two posts,
+ * and one of them plainly wrong.
+ *
+ * So: score every (slug, image) pair, sort by score, and walk the list taking each pair only while both the slug and
+ * the image are still unclaimed. A weak-but-unique match still wins its image; a weak match competing with a strong
+ * one loses. Anything below MIN_CONFIDENT is assigned but flagged for review rather than trusted silently -- a wrong
+ * cover is a visible error on a published page, so it is better surfaced than hidden.
+ */
+const MIN_HITS = 2;
+const MIN_CONFIDENT = 3; // token hits at which a match is trusted without review
+
+function assignCovers(slugs) {
+  const pairs = [];
+  for (const slug of slugs) {
+    const want = tokens(slug);
+    if (!want.size) continue;
+    for (const c of candidates) {
+      let hits = 0;
+      for (const t of want) if (c.toks.has(t)) hits++;
+      if (hits < MIN_HITS) continue;
+      const score = hits / Math.max(want.size, 1) + (c.article ? 0.25 : 0) - (c.toks.size > want.size * 3 ? 0.2 : 0);
+      pairs.push({ slug, cand: c, hits, score });
+    }
+  }
+  pairs.sort((a, b) => b.score - a.score || b.hits - a.hits);
+  const bySlug = new Map(), usedImage = new Set();
+  for (const p of pairs) {
+    if (bySlug.has(p.slug) || usedImage.has(p.cand.file)) continue;
+    bySlug.set(p.slug, {
+      local: p.cand.file,
+      remote: p.cand.file.replace(mediaRoot, 'https:/'),
+      hits: p.hits,
+      score: Number(p.score.toFixed(2)),
+      confident: p.hits >= MIN_CONFIDENT,
+    });
+    usedImage.add(p.cand.file);
+  }
+  return bySlug;
+}
+
+const allSlugs = articles.map((a) => (a.slug || '').trim()).filter(Boolean);
+const covers = assignCovers(allSlugs);
+const lowConfidence = [...covers.entries()].filter(([, v]) => !v.confident);
+console.log(`covers assigned: ${covers.size} of ${allSlugs.length}` +
+  (lowConfidence.length ? `  (${lowConfidence.length} low-confidence, flagged for review)` : ''));
 
 /* ---- emit ------------------------------------------------------------------------------ */
 const yaml = (s) => `"${String(s ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\s+/g, ' ').trim()}"`;
@@ -132,14 +197,20 @@ for (const a of articles) {
   if (!slug) continue;
   const body = a.content || '';
   const category = articleToHub.get(slug) ?? null;
-  const cover = coverFor(slug);
+  const cover = covers.get(slug) ?? null;
   const reasons = [];
   if (!cover) reasons.push('no cover image in the archive');
   if (!AUTHOR_NAME || !AUTHOR_ROLE) reasons.push('no author (pass --author-name and --author-role)');
   if (!category) reasons.push('no article-category could be derived from the archive');
   if (!body.trim()) reasons.push('empty body in the CSV');
 
-  const rec = { slug, title: a.title, category, cover: cover?.remote ?? null, words: stripTags(body).split(/\s+/).filter(Boolean).length, reasons };
+  const rec = {
+    slug, title: a.title, category, cover: cover?.remote ?? null,
+    coverFile: cover ? path.basename(cover.local) : null,
+    coverHits: cover?.hits ?? 0,
+    coverLowConfidence: Boolean(cover && !cover.confident),
+    words: stripTags(body).split(/\s+/).filter(Boolean).length, reasons,
+  };
   if (reasons.length) { blocked.push(rec); continue; }
 
   const fm = [
@@ -210,11 +281,20 @@ const report = [
   '|---|---:|---|',
   ...blocked.map((b) => `| \`${b.slug}\` | ${b.words} | ${b.reasons.join('; ')} |`),
   '',
+  '## Covers needing a human look',
+  '',
+  'Matched on only two shared words, so the image may belong to a different article. Each is assigned, but check it',
+  'before publishing -- a wrong cover is visible on the page.',
+  '',
+  '| slug | image | token hits |',
+  '|---|---|---:|',
+  ...written.filter((w) => w.coverLowConfidence).map((w) => `| \`${w.slug}\` | \`${w.coverFile}\` | ${w.coverHits} |`),
+  '',
   '## Ready',
   '',
-  '| slug | category | words |',
-  '|---|---|---:|',
-  ...written.map((w) => `| \`${w.slug}\` | ${w.category} | ${w.words} |`),
+  '| slug | category | words | cover |',
+  '|---|---|---:|---|',
+  ...written.map((w) => `| \`${w.slug}\` | ${w.category} | ${w.words} | ${w.coverLowConfidence ? '⚠️ review' : 'ok'} |`),
   '',
 ].join('\n');
 
