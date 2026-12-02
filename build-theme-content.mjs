@@ -79,8 +79,21 @@ const pick = (pattern) => {
   if (!f) throw new Error(`no CSV starting with "${pattern}" in ${HERE}`);
   return path.join(HERE, f);
 };
-const articles = readCsv(pick('articles-'));
-console.log(`articles CSV: ${articles.length} records`);
+/* Two article exports can sit side by side: the original, and a later one carrying cover_image_url. Prefer
+   whichever actually has the cover columns, rather than whichever readdir happens to return first. */
+function loadArticles() {
+  const files = readdirSync(HERE).filter((f) => f.startsWith('articles') && f.endsWith('.csv'));
+  if (!files.length) throw new Error(`no articles CSV in ${HERE}`);
+  const parsed = files.map((f) => ({ file: f, rows: readCsv(path.join(HERE, f)) }));
+  const withCovers = parsed.filter((p) => p.rows.length && 'cover_image_url' in p.rows[0]);
+  const chosen = (withCovers.length ? withCovers : parsed).sort((a, b) => b.rows.length - a.rows.length)[0];
+  const others = parsed.filter((p) => p.file !== chosen.file).map((p) => p.file);
+  console.log(`articles CSV: ${chosen.file} -- ${chosen.rows.length} records` +
+    (('cover_image_url' in (chosen.rows[0] ?? {})) ? ', with cover image urls' : ', NO cover image urls') +
+    (others.length ? `  (ignoring ${others.join(', ')})` : ''));
+  return chosen.rows;
+}
+const articles = loadArticles();
 
 const exDir = path.join(ARCHIVE, 'extracted');
 const load = (n) => (existsSync(path.join(exDir, `${n}.json`)) ? JSON.parse(readFileSync(path.join(exDir, `${n}.json`), 'utf8')) : []);
@@ -139,24 +152,52 @@ const candidates = walk(mediaRoot)
   .map((f) => ({ file: f, toks: tokens(path.basename(f)), article: /[\\/]article[\\/]images[\\/]/.test(f) }));
 console.log(`media mirror: ${candidates.length} candidate image(s) (chrome and social cards excluded)`);
 
-/* Covers are assigned GLOBALLY, best match first, each image used at most once.
+/* Covers come from the export when it supplies them, and are guessed only when it does not.
  *
- * Scoring per slug alone was not enough. "top-5-best-video-doorbells-for-2024" matched
- * "wired-battery-video-doorbells-comparison-for-your-home" on two generic tokens ("video", "doorbells") and stole
- * the image that genuinely belonged to "wired-vs-battery-video-doorbells" (four tokens). One image on two posts,
- * and one of them plainly wrong.
+ * The articles export now carries cover_image_url, og_image_url and thumbnail_image_url -- populated on all 64
+ * articles, all per-article, and all on cdn.freshstore.cloud. That is an authoritative mapping, so it replaces the
+ * filename-matching heuristic below for any row that has it.
  *
- * So: score every (slug, image) pair, sort by score, and walk the list taking each pair only while both the slug and
- * the image are still unclaimed. A weak-but-unique match still wins its image; a weak match competing with a strong
- * one loses. Anything below MIN_CONFIDENT is assigned but flagged for review rather than trusted silently -- a wrong
- * cover is a visible error on a published page, so it is better surfaced than hidden.
+ * The heuristic stays for rows without those columns (an older export, or another entity type). Scoring per slug
+ * alone was not enough there: "top-5-best-video-doorbells-for-2024" matched
+ * "wired-battery-video-doorbells-comparison-for-your-home" on two generic tokens and stole the image that belonged
+ * to "wired-vs-battery-video-doorbells", which matched on four. So pairs are scored, sorted, and taken only while
+ * both the slug and the image are unclaimed, and a weak match is flagged for review rather than trusted.
+ *
+ * Note the export's og_image_url is a real per-article image, unlike the og:image meta tag on the live pages, which
+ * is the same generic social card site-wide (screenshots.freshstore.cloud/<id>/social-<hash>.jpg).
  */
 const MIN_HITS = 2;
-const MIN_CONFIDENT = 3; // token hits at which a match is trusted without review
+const MIN_CONFIDENT = 3; // token hits at which a guessed match is trusted without review
 
-function assignCovers(slugs) {
+/** Local file for a remote URL, if the archive downloaded it. */
+const localForUrl = (url) => {
+  try {
+    const u = new URL(url);
+    const f = path.join(mediaRoot, u.host, u.pathname.replace(/^\//, ''));
+    return existsSync(f) && statSync(f).isFile() ? f : null;
+  } catch { return null; }
+};
+
+function assignCovers(rows) {
+  const out = new Map();
+  const needGuess = [];
+  for (const a of rows) {
+    const slug = (a.slug || '').trim();
+    if (!slug) continue;
+    /* cover first, then thumbnail, then og -- all three are per-article in this export. */
+    const declared = [a.cover_image_url, a.thumbnail_image_url, a.og_image_url]
+      .map((u) => String(u ?? '').trim()).find(Boolean);
+    if (declared) {
+      out.set(slug, { remote: declared, local: localForUrl(declared), fromExport: true, confident: true, hits: null });
+    } else {
+      needGuess.push(slug);
+    }
+  }
+
+  /* Only rows the export did not cover fall back to filename matching. */
   const pairs = [];
-  for (const slug of slugs) {
+  for (const slug of needGuess) {
     const want = tokens(slug);
     if (!want.size) continue;
     for (const c of candidates) {
@@ -168,26 +209,28 @@ function assignCovers(slugs) {
     }
   }
   pairs.sort((a, b) => b.score - a.score || b.hits - a.hits);
-  const bySlug = new Map(), usedImage = new Set();
+  const usedImage = new Set();
   for (const p of pairs) {
-    if (bySlug.has(p.slug) || usedImage.has(p.cand.file)) continue;
-    bySlug.set(p.slug, {
+    if (out.has(p.slug) || usedImage.has(p.cand.file)) continue;
+    out.set(p.slug, {
       local: p.cand.file,
       remote: p.cand.file.replace(mediaRoot, 'https:/'),
+      fromExport: false,
       hits: p.hits,
-      score: Number(p.score.toFixed(2)),
       confident: p.hits >= MIN_CONFIDENT,
     });
     usedImage.add(p.cand.file);
   }
-  return bySlug;
+  return out;
 }
 
-const allSlugs = articles.map((a) => (a.slug || '').trim()).filter(Boolean);
-const covers = assignCovers(allSlugs);
-const lowConfidence = [...covers.entries()].filter(([, v]) => !v.confident);
-console.log(`covers assigned: ${covers.size} of ${allSlugs.length}` +
-  (lowConfidence.length ? `  (${lowConfidence.length} low-confidence, flagged for review)` : ''));
+const covers = assignCovers(articles);
+const fromExport = [...covers.values()].filter((v) => v.fromExport).length;
+const lowConfidence = [...covers.values()].filter((v) => !v.confident).length;
+const notDownloaded = [...covers.values()].filter((v) => !v.local).length;
+console.log(`covers: ${covers.size} of ${articles.length}  (${fromExport} from the export's cover_image_url` +
+  (lowConfidence ? `, ${lowConfidence} guessed and flagged` : '') + ')');
+if (notDownloaded) console.log(`  ! ${notDownloaded} cover image(s) not downloaded yet -- run fetch-covers.mjs`);
 
 /* ---- emit ------------------------------------------------------------------------------ */
 const yaml = (s) => `"${String(s ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\s+/g, ' ').trim()}"`;
@@ -203,13 +246,14 @@ for (const a of articles) {
   const cover = covers.get(slug) ?? null;
   const reasons = [];
   if (!cover) reasons.push('no cover image in the archive');
+  else if (!cover.local) reasons.push(`cover known but not downloaded (${cover.remote.split('/').pop()}) -- run fetch-covers.mjs`);
   if (!AUTHOR_NAME || !AUTHOR_ROLE) reasons.push('no author (pass --author-name and --author-role)');
   if (!category) reasons.push('no article-category could be derived from the archive');
   if (!body.trim()) reasons.push('empty body in the CSV');
 
   const rec = {
     slug, title: a.title, category, cover: cover?.remote ?? null,
-    coverFile: cover ? path.basename(cover.local) : null,
+    coverFile: cover?.local ? path.basename(cover.local) : (cover ? cover.remote.split('/').pop() : null),
     coverHits: cover?.hits ?? 0,
     coverLowConfidence: Boolean(cover && !cover.confident),
     words: stripTags(body).split(/\s+/).filter(Boolean).length, reasons,
