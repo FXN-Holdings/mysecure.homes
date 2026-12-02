@@ -27,6 +27,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node build-worker.mjs",
     "check": "astro check",
     "release:check": "npm run check && npm run build && npm run format:check",
     "preview": "astro preview",
