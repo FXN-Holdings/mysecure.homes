@@ -3,7 +3,7 @@
 Migrating **mysecure.homes** off FreshStore onto a self-owned Astro build, keeping every indexed URL intact.
 
 This repository currently holds the **migration work** — the source export, the site analysis, and the tooling that
-turns both into theme-ready content. The Astro site itself lands here next.
+turns both into theme-ready content. The Astro site itself lands here next..
 
 ---
 
