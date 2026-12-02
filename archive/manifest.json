@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-02T20:28:06.685Z",
+  "urls": 1,
+  "ok": 1,
+  "failed": 0,
+  "images": {
+    "downloaded": 12,
+    "failed": 0,
+    "distinct": 11
+  },
+  "rows": [
+    {
+      "type": "article-categories",
+      "url": "https://mysecure.homes/article-category/doorbell-cameras",
+      "status": 200,
+      "bytes": 211991,
+      "ms": 187,
+      "words": 296,
+      "images": 11,
+      "jsonLd": 3,
+      "cover": "https://screenshots.freshstore.cloud/8417731/social-a697031524dfd7a6.jpg"
+    }
+  ]
+}
