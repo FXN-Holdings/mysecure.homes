@@ -64,15 +64,31 @@ node scrape-freshstore.mjs --run --images --delay 2500
 # 3. Turn it into theme content (dry run first)
 node build-theme-content.mjs
 node build-theme-content.mjs --write \
-  --author-name "..." --author-role "..."
+  --author-name "Kritin Curtis" --author-role "Editor"
 ```
 
-### Two things block step 3 today
+### What blocks step 3 today
 
 1. **Cover images.** The theme validates front matter with Zod and `cover` is required, so **no post compiles
-   without one**. Covers only exist on the live site, so step 2 must complete first.
-2. **The byline.** No author column exists in any CSV, and the theme requires `{name, role}`. A real named author is
-   also an E-E-A-T requirement here — Google treats home security as YMYL content.
+   without one**. The export names every cover on `cdn.freshstore.cloud`; `node fetch-covers.mjs --run` downloads them.
+2. **Article categories.** 56 of 64 articles get their category from the archived `/article-category/` pages, which
+   have not been captured yet.
+
+**Nothing Google indexed may change.** Folder names, URLs, slugs and titles stay exactly as they are on the live
+site. `build-theme-content.mjs` enforces the parts it controls:
+
+- each post folder is the original slug, and a slug not in `url-inventory.tsv` is refused rather than written;
+- the indexed `<title>` (`meta_title`, which differs from the on-page title on 60 of 64 articles), the meta
+  description and the canonical URL go into each post's `seo:` front matter, verbatim;
+- `categories.ts` carries each category's original URL slug (`categorySlugs`) and its title and description
+  (`categorySeo`), so `/article-category/alarm-systems1718377002-4902` is never "tidied" into `alarm-systems`.
+
+The theme's Zod schema and `<head>` layout must be extended to read `seo` and `categorySlugs` before launch.
+Until then it silently ignores them and falls back to the on-page title.
+
+**The byline is decided:** every article is credited to **Kritin Curtis, Editor**. No author column exists in any
+CSV and the theme requires `{name, role}`; a real named author is also an E-E-A-T requirement here, since Google
+treats home security as YMYL content.
 
 `build-theme-content.mjs` refuses to write an incomplete post rather than substituting a placeholder cover or
 inventing an author, and lists what is missing in `theme-content/NEEDS-ATTENTION.md`.
