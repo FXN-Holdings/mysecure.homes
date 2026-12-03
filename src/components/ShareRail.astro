@@ -8,13 +8,17 @@ import { siteConfig } from "@/config/site";
 /**
  * A persistent, vertically-stacked column of icon-only share buttons for the
  * left article rail — circular, unlabelled, same four targets every row.
+ * Tops out with a reading-progress ring around the read-time figure, filled
+ * as the reader scrolls the page.
  */
 interface Props {
   title: string;
   url?: string;
+  readMinutes?: number;
 }
 
-const { title, url } = Astro.props;
+const { title, url, readMinutes } = Astro.props;
+const circumference = 2 * Math.PI * 24;
 const shareUrl = url ?? new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
 const link = encodeURIComponent(shareUrl);
 const text = encodeURIComponent(title);
@@ -41,6 +45,29 @@ const targets = [
 ---
 
 <div class="share-rail">
+  {
+    readMinutes != null && (
+      <div class="share-rail-progress" data-progress-ring style={`--circumference:${circumference}`}>
+        <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+          <circle class="share-rail-progress-track" cx="28" cy="28" r="24" />
+          <circle
+            class="share-rail-progress-fill"
+            cx="28"
+            cy="28"
+            r="24"
+            stroke-dasharray={circumference}
+            stroke-dashoffset={circumference}
+            data-progress-circle
+          />
+        </svg>
+        <span class="share-rail-progress-label">
+          {readMinutes} min
+          <br />
+          read
+        </span>
+      </div>
+    )
+  }
   <ul class="share-rail-list">
     {
       targets.map((target) => (
@@ -74,6 +101,37 @@ const targets = [
 </div>
 
 <script>
+  const ring = document.querySelector<HTMLElement>("[data-progress-ring]");
+  const circle = ring?.querySelector<SVGCircleElement>("[data-progress-circle]");
+  const article = document.querySelector("[data-article-body]")?.closest("article");
+
+  if (ring && circle && article) {
+    const circumference = Number(ring.style.getPropertyValue("--circumference")) || 0;
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const rect = article.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      const total = rect.height - viewport;
+      const scrolled = -rect.top;
+      const progress = total > 0 ? Math.min(1, Math.max(0, scrolled / total)) : 0;
+      circle.style.strokeDashoffset = String(circumference * (1 - progress));
+    };
+
+    document.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+
   document.querySelectorAll<HTMLButtonElement>("[data-share-rail-copy]").forEach((button) => {
     let restore: number | undefined;
 
@@ -98,6 +156,50 @@ const targets = [
 </script>
 
 <style>
+  .share-rail-progress {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0 auto 0.9rem;
+  }
+
+  .share-rail-progress svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+  }
+
+  .share-rail-progress-track {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 3;
+  }
+
+  .share-rail-progress-fill {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 3;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 150ms linear;
+  }
+
+  .share-rail-progress-label {
+    position: relative;
+    font-size: 0.6rem;
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: center;
+    color: var(--muted-foreground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .share-rail-progress-fill {
+      transition: none;
+    }
+  }
+
   .share-rail-list {
     display: flex;
     flex-direction: column;
