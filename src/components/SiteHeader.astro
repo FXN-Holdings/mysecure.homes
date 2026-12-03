@@ -1,7 +1,7 @@
 ﻿---
 import { Image } from "astro:assets";
 import Icon from "@/components/Icon.astro";
-import { navigation, siteConfig } from "@/config/site";
+import { articleNavigation, productNavigation, siteConfig } from "@/config/site";
 import { getTrending, postHref, type Post } from "@/lib/posts";
 
 interface Props {
@@ -93,7 +93,7 @@ const currentPath = Astro.url.pathname;
       aria-label="Primary navigation"
     >
       {
-        navigation.slice(0, 3).map((item) => (
+        articleNavigation.slice(0, 5).map((item) => (
           <a
             href={item.href}
             class:list={[
@@ -105,6 +105,16 @@ const currentPath = Astro.url.pathname;
           </a>
         ))
       }
+      <span class="h-4 w-px bg-border" aria-hidden="true"></span>
+      <a
+        href="/categories/"
+        class:list={[
+          "story-link text-foreground/80 hover:text-foreground",
+          currentPath.startsWith("/categories/") && "text-primary",
+        ]}
+      >
+        Shop
+      </a>
     </nav>
 
     <div class="desktop-header-actions hidden items-center gap-2 xl:flex">
@@ -228,15 +238,16 @@ const currentPath = Astro.url.pathname;
       </button>
     </div>
 
-    <nav aria-label="Mobile navigation">
+    <nav aria-label="Article categories">
+      <p class="eyebrow mb-3 text-muted-foreground">Topics</p>
       <ul class="grid gap-1">
         {
-          navigation.map((item) => (
+          articleNavigation.map((item) => (
             <li>
               <a
                 href={item.href}
                 class:list={[
-                  "block border-b border-border py-3 font-display text-3xl font-bold leading-none",
+                  "block border-b border-border py-2.5 text-base font-semibold leading-none",
                   currentPath === item.href ? "text-primary" : "text-foreground",
                 ]}
               >
@@ -248,13 +259,35 @@ const currentPath = Astro.url.pathname;
       </ul>
     </nav>
 
-    <nav aria-label="Publication pages">
-      <p class="eyebrow mb-3 text-muted-foreground">Pages</p>
-      <ul class="grid gap-2.5 text-sm">
-        <li><a href="/articles/" class="story-link">All News</a></li>
-        <li><a href="/about/" class="story-link">About</a></li>
-        <li><a href="/contact/" class="story-link">Contact</a></li>
-        <li><a href="/privacy/" class="story-link">Privacy</a></li>
+    <nav aria-label="Product categories">
+      <p class="eyebrow mb-3 text-muted-foreground">Shop</p>
+      <ul class="grid gap-1">
+        {
+          productNavigation.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={[
+                  "block border-b border-border py-2.5 text-base font-semibold leading-none",
+                  currentPath === item.href ? "text-primary" : "text-foreground",
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href="/all-products/"
+            class:list={[
+              "block border-b border-border py-2.5 text-base font-semibold leading-none",
+              currentPath === "/all-products/" ? "text-primary" : "text-muted-foreground",
+            ]}
+          >
+            All Products →
+          </a>
+        </li>
       </ul>
     </nav>
 

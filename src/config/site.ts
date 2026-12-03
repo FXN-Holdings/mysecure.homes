@@ -1,4 +1,5 @@
 import { categories, categorySlugs } from "./categories";
+import { productCategories } from "./productCategories";
 
 export const siteConfig = {
   name: "MySecure.Homes",
@@ -28,7 +29,16 @@ export const siteConfig = {
   ],
 };
 
-export const navigation = categories.map((category) => ({
+export const articleNavigation = categories.map((category) => ({
   label: category,
   href: `/article-category/${categorySlugs[category]}/`,
 }));
+
+export const productNavigation = productCategories
+  .filter((cat) => cat.parentSlug === null)
+  .map((cat) => ({
+    label: cat.title,
+    href: `/categories/${cat.slug}/`,
+  }));
+
+export const navigation = [...articleNavigation, ...productNavigation];
