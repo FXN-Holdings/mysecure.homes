@@ -193,6 +193,7 @@
   --shadow-sm: var(--elev-sm);
   --shadow-md: var(--elev-md);
   --shadow-lg: var(--elev-lg);
+  --container-site: var(--container-site);
 }
 
 :root {
@@ -237,6 +238,10 @@
   /* Height of the sticky header. Sticky sidebars and scroll offsets read this,
      so resizing the header keeps everything aligned with it. */
   --header-height: 6.75rem;
+
+  /* Default page container width (1366px). Drives the `max-w-site` utility
+     used by the header, footer, and every page section. */
+  --container-site: 85.375rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.32, 0.44, 1);

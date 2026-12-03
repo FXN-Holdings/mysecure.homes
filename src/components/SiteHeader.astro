@@ -1,4 +1,4 @@
----
+﻿---
 import { Image } from "astro:assets";
 import Icon from "@/components/Icon.astro";
 import { navigation, siteConfig } from "@/config/site";
@@ -16,7 +16,7 @@ const currentPath = Astro.url.pathname;
 <header class="site-topbar sticky top-0 z-40 border-b border-border bg-surface" data-site-topbar>
   <div class="border-b border-border/70 text-[11px] text-muted-foreground">
     <div
-      class="mx-auto flex h-9 max-w-[1280px] items-center justify-between px-5 font-mono uppercase tracking-[0.2em] sm:px-6 lg:px-10"
+      class="mx-auto flex h-9 max-w-site items-center justify-between px-5 font-mono uppercase tracking-[0.2em] sm:px-6 lg:px-10"
     >
       <span class="hidden sm:inline">{siteConfig.tagline}</span>
       <div class="flex items-center gap-4">
@@ -44,7 +44,7 @@ const currentPath = Astro.url.pathname;
   </div>
 
   <div
-    class="site-header-main mx-auto flex min-h-18 max-w-[1280px] items-center justify-between gap-5 px-5 py-4 sm:px-6 lg:px-10"
+    class="site-header-main mx-auto flex min-h-18 max-w-site items-center justify-between gap-5 px-5 py-4 sm:px-6 lg:px-10"
   >
     <div class="flex items-center gap-3">
       <button
@@ -131,7 +131,7 @@ const currentPath = Astro.url.pathname;
 </header>
 
 <div class="border-b border-border bg-surface">
-  <div class="mx-auto flex h-10 max-w-[1280px] items-center gap-4 overflow-hidden px-5 sm:px-6 lg:px-10">
+  <div class="mx-auto flex h-10 max-w-site items-center gap-4 overflow-hidden px-5 sm:px-6 lg:px-10">
     <span class="eyebrow shrink-0 border-r border-border-strong pr-4 text-primary">
       Live wire
     </span>

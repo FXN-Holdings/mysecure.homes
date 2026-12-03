@@ -1,4 +1,4 @@
----
+﻿---
 import { getCollection } from "astro:content";
 import NewsletterSignup from "@/components/NewsletterSignup.astro";
 import PostCard from "@/components/PostCard.astro";
@@ -65,7 +65,7 @@ const structuredData = {
 <BaseLayout title={title} description={description} structuredData={structuredData}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-7xl px-6 pt-12 lg:px-10">
+    <section class="mx-auto max-w-site px-6 pt-12 lg:px-10">
       <div class="opener rule-top border-b border-border pt-4 pb-7">
         <div>
           <p class="eyebrow text-primary">Category</p>
@@ -80,7 +80,7 @@ const structuredData = {
       </div>
     </section>
 
-    <section class="mx-auto max-w-7xl px-6 pt-10 lg:px-10">
+    <section class="mx-auto max-w-site px-6 pt-10 lg:px-10">
       <div class="grid gap-x-8 gap-y-12 lg:grid-cols-[1fr_340px]">
         <div class="opener space-y-10">
           {lead && <PostCard post={lead} variant="hero" eager />}
@@ -111,7 +111,7 @@ const structuredData = {
       </div>
     </section>
 
-    <section class="mx-auto max-w-7xl px-6 pt-24 lg:px-10">
+    <section class="mx-auto max-w-site px-6 pt-24 lg:px-10">
       <NewsletterSignup />
     </section>
   </main>
