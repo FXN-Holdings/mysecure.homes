@@ -10,6 +10,7 @@ import {
   categories,
   categoryDescriptions,
   categoryFromSlug,
+  categorySeo,
   categorySlug,
   getByCategory,
   visiblePosts,
@@ -39,8 +40,11 @@ const sideRail = visiblePosts(allPosts)
   .filter((post) => post.data.category !== cat)
   .slice(0, 5);
 const countLabel = `${posts.length} ${posts.length === 1 ? "story" : "stories"}, newest first`;
-const title = `${cat} stories`;
-const description = categoryDescriptions[cat] ?? `Latest ${cat} reporting, analysis, and briefings on ${siteConfig.name}.`;
+const title = categorySeo[cat]?.title ?? `${cat} stories`;
+const description =
+  categorySeo[cat]?.description ??
+  categoryDescriptions[cat] ??
+  `Latest ${cat} reporting, analysis, and briefings on ${siteConfig.name}.`;
 const categoryUrl = new URL(`/article-category/${categorySlug(cat)}/`, siteConfig.siteUrl).toString();
 const structuredData = {
   "@context": "https://schema.org",

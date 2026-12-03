@@ -1,9 +1,9 @@
 import type { CollectionEntry } from "astro:content";
-import { categories, categoryDescriptions, categorySlugs, type Category } from "@/config/categories";
+import { categories, categoryDescriptions, categorySeo, categorySlugs, type Category } from "@/config/categories";
 import { authorProfiles } from "@/config/authors";
 
 export type Post = CollectionEntry<"posts">;
-export { categories, categoryDescriptions, type Category };
+export { categories, categoryDescriptions, categorySeo, type Category };
 
 export interface AuthorArchive {
   name: string;
