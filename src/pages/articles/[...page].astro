@@ -1,4 +1,4 @@
----
+﻿---
 import { getCollection } from "astro:content";
 import PostCard from "@/components/PostCard.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
@@ -30,7 +30,7 @@ const nextUrl = withTrailingSlash(page.url.next);
 <BaseLayout title={title} description={description} prevUrl={prevUrl} nextUrl={nextUrl}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-7xl px-6 pt-12 lg:px-10">
+    <section class="mx-auto max-w-site px-6 pt-12 lg:px-10">
       <div class="opener rule-top border-b border-border pt-4 pb-7">
         <div>
           <p class="eyebrow text-primary">Archive</p>
@@ -44,7 +44,7 @@ const nextUrl = withTrailingSlash(page.url.next);
       </div>
     </section>
 
-    <section class="mx-auto max-w-7xl px-6 pt-10 lg:px-10">
+    <section class="mx-auto max-w-site px-6 pt-10 lg:px-10">
       <div class="grid-cards col-rules-3 grid gap-x-8 gap-y-10 md:grid-cols-3">
         {
           page.data.map((post, index) => (

@@ -1,4 +1,4 @@
----
+﻿---
 import PostCard from "@/components/PostCard.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import type { Category, Post } from "@/lib/posts";
@@ -15,7 +15,7 @@ const { title, category, posts, layout = "grid", count } = Astro.props;
 const [lead, ...rest] = posts;
 ---
 
-<section class="mx-auto max-w-7xl px-5 pt-20 sm:px-6 lg:px-10">
+<section class="mx-auto max-w-site px-5 pt-20 sm:px-6 lg:px-10">
   <SectionHeader title={title} category={category} count={count} />
   {
     layout === "feature" && lead ? (

@@ -1,4 +1,4 @@
----
+﻿---
 import { getCollection } from "astro:content";
 import PostCard from "@/components/PostCard.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
@@ -53,7 +53,7 @@ const structuredData = {
 <BaseLayout title={title} description={description} structuredData={structuredData}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-7xl px-6 pt-12 lg:px-10">
+    <section class="mx-auto max-w-site px-6 pt-12 lg:px-10">
       <div
         class="grid gap-6 border-b border-border pb-8 md:grid-cols-[auto_minmax(0,1fr)] md:items-start"
       >
@@ -90,7 +90,7 @@ const structuredData = {
       </div>
     </section>
 
-    <section class="mx-auto max-w-7xl px-6 pt-10 lg:px-10">
+    <section class="mx-auto max-w-site px-6 pt-10 lg:px-10">
       <div class="mb-6 flex items-end justify-between gap-4">
         <h2 class="font-display text-2xl font-bold tracking-tight md:text-3xl">
           Latest by {author.name}
