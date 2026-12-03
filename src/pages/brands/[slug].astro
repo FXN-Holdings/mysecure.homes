@@ -1,11 +1,12 @@
 ---
 export const prerender = false;
 
+import { env } from "cloudflare:workers";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { siteConfig } from "@/config/site";
 
 const { slug } = Astro.params;
-const db = Astro.locals.runtime?.env?.DB;
+const db = (env as Env).DB ?? null;
 
 interface Brand {
   id: number;
@@ -43,7 +44,7 @@ if (db && slug) {
          GROUP BY p.id
          ORDER BY p.title ASC`,
       )
-      .bind(brand.id)
+      .bind(row.id)
       .all<ProductRow>();
     products = productRows.results ?? [];
   }
