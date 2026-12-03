@@ -77,9 +77,7 @@ const bestOffer = offers[0];
       {product.category_name && (
         <>
           {" / "}
-          <a href={`/article-category/${product.category_slug}/`} class="hover:underline">
-            {product.category_name}
-          </a>
+          <span>{product.category_name}</span>
         </>
       )}
       {" / "}
