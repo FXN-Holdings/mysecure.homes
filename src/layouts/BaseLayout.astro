@@ -11,6 +11,7 @@ interface Props {
   noindex?: boolean;
   prevUrl?: string;
   nextUrl?: string;
+  seoCanonical?: string;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -22,10 +23,11 @@ const {
   noindex = false,
   prevUrl,
   nextUrl,
+  seoCanonical,
   structuredData,
 } = Astro.props;
 
-const canonical = (Astro.props as any).seoCanonical ?? new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
+const canonical = seoCanonical ?? new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
 const absoluteImage = new URL(image, siteConfig.siteUrl).toString();
 const pageTitle = title === siteConfig.title ? title : `${title} | ${siteConfig.name}`;
 const defaultStructuredData = {
@@ -67,14 +69,7 @@ const BuyButton = Object.values(
       rel="preload"
       as="font"
       type="font/woff2"
-      href="/fonts/libre-franklin/LibreFranklin-Variable-latin.woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="/fonts/geist/Geist-Variable-latin.woff2"
+      href="/fonts/inter/Inter-Variable-latin.woff2"
       crossorigin
     />
     {prevUrl && <link rel="prev" href={new URL(prevUrl, siteConfig.siteUrl).toString()} />}

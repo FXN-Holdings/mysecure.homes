@@ -1,6 +1,6 @@
 /// <reference types="astro/client" />
 
-type Runtime = import("@astrojs/cloudflare").Runtime<Env>;
+type Runtime = import("@astrojs/cloudflare").Runtime;
 
 interface Env {
   DB: D1Database;
