@@ -111,7 +111,7 @@ const currentPath = Astro.url.pathname;
           type="button"
           class:list={[
             "story-link flex items-center gap-1 text-foreground/80 hover:text-foreground",
-            (currentPath === "/article-category/home-security-systems/" || currentPath === "/article-category/smart-locks-entry/") && "text-primary",
+            (currentPath === "/article-category/home-security-systems/" || currentPath === "/article-category/smart-locks-entry/" || currentPath === "/article-category/indoor-security/") && "text-primary",
           ]}
           aria-haspopup="true"
         >
@@ -135,13 +135,16 @@ const currentPath = Astro.url.pathname;
               role="menuitem"
             >Smart Locks &amp; Entry</a>
           </li>
+          <li role="none">
+            <a
+              href="/article-category/indoor-security/"
+              class:list={["block px-4 py-2.5 text-sm hover:bg-muted", currentPath === "/article-category/indoor-security/" ? "text-primary" : "text-foreground"]}
+              role="menuitem"
+            >Indoor Security</a>
+          </li>
         </ul>
       </div>
 
-      <a
-        href="/article-category/indoor-security/"
-        class:list={["story-link text-foreground/80 hover:text-foreground", currentPath === "/article-category/indoor-security/" && "text-primary"]}
-      >Indoor Security</a>
     </nav>
 
     <div class="desktop-header-actions hidden items-center gap-2 xl:flex">
@@ -288,7 +291,7 @@ const currentPath = Astro.url.pathname;
         </li>
         <!-- Smart Security group -->
         <li>
-          <a href="/article-category/home-security-systems/" class:list={["block border-b border-border py-2.5 text-base font-semibold leading-none", (currentPath === "/article-category/home-security-systems/" || currentPath === "/article-category/smart-locks-entry/") ? "text-primary" : "text-foreground"]}>Smart Security</a>
+          <a href="/article-category/home-security-systems/" class:list={["block border-b border-border py-2.5 text-base font-semibold leading-none", (currentPath === "/article-category/home-security-systems/" || currentPath === "/article-category/smart-locks-entry/" || currentPath === "/article-category/indoor-security/") ? "text-primary" : "text-foreground"]}>Smart Security</a>
           <ul class="border-b border-border">
             <li>
               <a href="/article-category/home-security-systems/" class:list={["block py-2 pl-4 text-sm", currentPath === "/article-category/home-security-systems/" ? "text-primary" : "text-muted-foreground", "hover:text-foreground"]}>Home Security Systems</a>
@@ -296,11 +299,14 @@ const currentPath = Astro.url.pathname;
             <li>
               <a href="/article-category/smart-locks-entry/" class:list={["block py-2 pl-4 text-sm", currentPath === "/article-category/smart-locks-entry/" ? "text-primary" : "text-muted-foreground", "hover:text-foreground"]}>Smart Locks &amp; Entry</a>
             </li>
+            <li>
+              <a href="/article-category/indoor-security/" class:list={["block py-2 pl-4 text-sm", currentPath === "/article-category/indoor-security/" ? "text-primary" : "text-muted-foreground", "hover:text-foreground"]}>Indoor Security</a>
+            </li>
           </ul>
         </li>
         {
           articleNavigation
-            .filter((item) => !["Doorbell Cameras", "Home Automation", "Smart Home Technology", "Home Security Systems", "Smart Locks & Entry"].includes(item.label))
+            .filter((item) => !["Doorbell Cameras", "Home Automation", "Smart Home Technology", "Home Security Systems", "Smart Locks & Entry", "Indoor Security"].includes(item.label))
             .map((item) => (
               <li>
                 <a
