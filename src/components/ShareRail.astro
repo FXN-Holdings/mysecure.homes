@@ -1,0 +1,158 @@
+---
+import clipboardText from "@/icons/phosphor/clipboard-text.svg?raw";
+import facebookLogo from "@/icons/phosphor/facebook-logo.svg?raw";
+import linkedinLogo from "@/icons/phosphor/linkedin-logo.svg?raw";
+import xLogo from "@/icons/phosphor/x-logo.svg?raw";
+import { siteConfig } from "@/config/site";
+
+/**
+ * A persistent, vertically-stacked column of icon-only share buttons for the
+ * left article rail — circular, unlabelled, same four targets every row.
+ */
+interface Props {
+  title: string;
+  url?: string;
+}
+
+const { title, url } = Astro.props;
+const shareUrl = url ?? new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
+const link = encodeURIComponent(shareUrl);
+const text = encodeURIComponent(title);
+
+const sized = (svg: string, size: number) => svg.replace("<svg", `<svg width="${size}" height="${size}"`);
+
+const targets = [
+  {
+    label: "Share on X",
+    icon: xLogo,
+    href: `https://x.com/intent/tweet?text=${text}&url=${link}`,
+  },
+  {
+    label: "Share on Facebook",
+    icon: facebookLogo,
+    href: `https://www.facebook.com/sharer/sharer.php?u=${link}`,
+  },
+  {
+    label: "Share on LinkedIn",
+    icon: linkedinLogo,
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${link}`,
+  },
+];
+---
+
+<div class="share-rail">
+  <ul class="share-rail-list">
+    {
+      targets.map((target) => (
+        <li>
+          <a
+            class="share-rail-icon-button"
+            href={target.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={target.label}
+            title={target.label}
+          >
+            <span class="share-rail-glyph" aria-hidden="true" set:html={sized(target.icon, 18)} />
+          </a>
+        </li>
+      ))
+    }
+    <li>
+      <button
+        type="button"
+        class="share-rail-icon-button"
+        data-share-rail-copy
+        data-copy-url={shareUrl}
+        aria-label="Copy link"
+        title="Copy link"
+      >
+        <span class="share-rail-glyph" aria-hidden="true" set:html={sized(clipboardText, 18)} />
+      </button>
+    </li>
+  </ul>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-share-rail-copy]").forEach((button) => {
+    let restore: number | undefined;
+
+    button.addEventListener("click", async () => {
+      const url = button.getAttribute("data-copy-url");
+      if (!url) return;
+
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+        await navigator.clipboard.writeText(url);
+        button.classList.add("is-copied");
+      } catch {
+        button.classList.add("is-error");
+      }
+
+      window.clearTimeout(restore);
+      restore = window.setTimeout(() => {
+        button.classList.remove("is-copied", "is-error");
+      }, 2400);
+    });
+  });
+</script>
+
+<style>
+  .share-rail-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .share-rail-icon-button {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    background: var(--card);
+    box-shadow: var(--elev-sm);
+    color: var(--foreground);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      transform 200ms var(--ease-out),
+      background-color 200ms var(--ease-out),
+      color 200ms var(--ease-out);
+  }
+
+  .share-rail-icon-button:hover {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    transform: translateY(-2px);
+  }
+
+  .share-rail-icon-button.is-copied {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .share-rail-glyph {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .share-rail-glyph :global(svg) {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .share-rail-icon-button {
+      transition: none;
+    }
+
+    .share-rail-icon-button:hover {
+      transform: none;
+    }
+  }
+</style>

@@ -5,6 +5,7 @@ import Icon from "@/components/Icon.astro";
 import NewsletterSignup from "@/components/NewsletterSignup.astro";
 import PostCard from "@/components/PostCard.astro";
 import ShareButton from "@/components/ShareButton.astro";
+import ShareRail from "@/components/ShareRail.astro";
 import ShareSheet from "@/components/ShareSheet.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
@@ -14,11 +15,13 @@ import {
   categoryAccent,
   categorySlug,
   formatDate,
+  getByCategory,
   getReadMinutes,
   getRelated,
+  getTrending,
   authorHref,
+  byNewest,
   postSlug,
-  tagSlug,
   visiblePosts,
   type Post,
 } from "@/lib/posts";
@@ -40,6 +43,14 @@ interface Props {
 const { post, allPosts } = Astro.props;
 const { Content } = await render(post);
 const related = getRelated(allPosts, post);
+const latestGuides = visiblePosts(allPosts)
+  .filter((item) => item.id !== post.id)
+  .sort(byNewest)
+  .slice(0, 3);
+const topics = categories.filter((category) => getByCategory(allPosts, category).length > 0);
+const featuredPosts = getTrending(allPosts, 4)
+  .filter((item) => item.id !== post.id)
+  .slice(0, 3);
 const currentIndex = allPosts.findIndex((item) => item.id === post.id);
 const previousPost = currentIndex > 0 ? allPosts[currentIndex - 1] : undefined;
 const nextPost =
@@ -52,18 +63,6 @@ const articleUrl = data.seo?.canonical ?? new URL(`/articles/${slug}/`, siteConf
 const imageUrl = data.cover.src.src;
 const absoluteImageUrl = new URL(imageUrl, siteConfig.siteUrl).toString();
 
-const headings = (post.body ?? "")
-  .split("\n")
-  .filter((line) => line.startsWith("## "))
-  .map((line) => {
-    const text = line.replace(/^##\s+/, "").trim();
-    const id = text
-      .toLowerCase()
-      .replace(/[^a-z0-9\s-]/g, "")
-      .trim()
-      .replace(/\s+/g, "-");
-    return { text, id };
-  });
 const authorUrl = new URL(authorHref(data.author.name), siteConfig.siteUrl).toString();
 const structuredData = [
   {
@@ -204,73 +203,8 @@ const structuredData = [
 
       <div class="mt-16 grid gap-8 lg:grid-cols-[1fr_minmax(0,720px)_1fr]">
         <aside class="article-rail hidden self-start lg:sticky lg:block">
-          <div class="article-rail-scroll space-y-8 overflow-y-auto pr-4">
-            <nav aria-label="All Categories">
-              <ul class="space-y-2 text-sm">
-                <li class="eyebrow mb-4 text-muted-foreground">All Categories</li>
-                {
-                  categories.map((category) => (
-                    <li>
-                      <a
-                        href={`/article-category/${categorySlug(category)}/`}
-                        class:list={[
-                          "story-link",
-                          category === data.category
-                            ? "text-primary"
-                            : "text-muted-foreground hover:text-foreground",
-                        ]}
-                      >
-                        {category}
-                      </a>
-                    </li>
-                  ))
-                }
-              </ul>
-            </nav>
-
-            {
-              data.tags.length > 0 && (
-                <nav aria-labelledby="article-tags">
-                  <p id="article-tags" class="eyebrow mb-4 text-muted-foreground">
-                    Tags
-                  </p>
-                  <ul class="flex flex-wrap gap-2">
-                    {data.tags.map((tag) => (
-                      <li>
-                        <a
-                          href={`/tag/${tagSlug(tag)}/`}
-                          class="button-quiet inline-flex px-2.5 py-1 font-mono text-[10px] tracking-[0.18em] uppercase"
-                        >
-                          {tag}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )
-            }
-
-            {
-              headings.length > 0 && (
-                <nav aria-labelledby="article-toc">
-                  <p id="article-toc" class="eyebrow mb-4 text-muted-foreground">
-                    Table of Contents
-                  </p>
-                  <ol class="space-y-3 text-sm">
-                    {headings.map((heading) => (
-                      <li>
-                        <a
-                          href={`#${heading.id}`}
-                          class="block leading-snug text-muted-foreground transition-colors hover:text-primary"
-                        >
-                          {heading.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
-              )
-            }
+          <div class="article-rail-scroll pr-4">
+            <ShareRail title={data.title} url={articleUrl} />
           </div>
         </aside>
         <div class="min-w-0">
@@ -316,6 +250,90 @@ const structuredData = [
             <NewsletterSignup variant="compact" />
           </div>
         </div>
+
+        <aside class="article-rail self-start lg:sticky">
+          <div class="space-y-10">
+            {
+              latestGuides.length > 0 && (
+                <nav aria-labelledby="latest-guides-heading">
+                  <p id="latest-guides-heading" class="eyebrow mb-4 text-muted-foreground">
+                    Latest guides
+                  </p>
+                  <ul class="space-y-1">
+                    {latestGuides.map((guide) => (
+                      <li>
+                        <PostCard post={guide} variant="horizontal" />
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )
+            }
+
+            {
+              topics.length > 0 && (
+                <nav aria-labelledby="topics-heading">
+                  <p id="topics-heading" class="eyebrow mb-4 text-muted-foreground">
+                    Topics
+                  </p>
+                  <ul class="flex flex-wrap gap-2">
+                    {topics.map((topic) => (
+                      <li>
+                        <a
+                          href={`/article-category/${categorySlug(topic)}/`}
+                          class:list={[
+                            "button-quiet inline-flex px-3 py-1.5 text-xs font-semibold",
+                            topic === data.category && "text-primary",
+                          ]}
+                        >
+                          {topic}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )
+            }
+
+            {
+              featuredPosts.length > 0 && (
+                <nav aria-labelledby="featured-posts-heading">
+                  <p id="featured-posts-heading" class="eyebrow mb-4 text-muted-foreground">
+                    Featured Posts
+                  </p>
+                  <ul class="space-y-5">
+                    {featuredPosts.map((featured) => (
+                      <li>
+                        <a href={`/articles/${postSlug(featured)}/`} class="story-tile group relative block">
+                          <div class="story-frame settle relative aspect-[4/3]">
+                            <Image
+                              src={featured.data.cover.src}
+                              alt={featured.data.cover.alt}
+                              widths={[360, 480, 640]}
+                              sizes="320px"
+                              loading="lazy"
+                              decoding="async"
+                              class="h-full w-full object-cover"
+                            />
+                            <div class="image-scrim" aria-hidden="true" />
+                            <div class="absolute inset-x-0 bottom-0 p-4">
+                              <h3 class="story-headline font-display text-base leading-[1.15] font-bold text-balance text-white">
+                                {featured.data.title}
+                              </h3>
+                              <p class="mt-2 font-mono text-[10px] tracking-[0.1em] text-white/80 uppercase">
+                                {featured.data.author.name} / {formatDate(featured.data.date)}
+                              </p>
+                            </div>
+                          </div>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )
+            }
+          </div>
+        </aside>
       </div>
     </article>
 
