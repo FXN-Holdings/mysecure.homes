@@ -13,15 +13,12 @@ const staticRules = [];
 const splatRules = [];
 
 // ── Static pages not built by the Astro site ──────────────────────────────
+// /about, /contact, /search, /categories and /all-products are real pages now -- listing them here
+// would 301 them away before Cloudflare Pages ever serves the page, since _redirects is checked first.
 const unmappedPages = {
-  "/about":          "/",
-  "/contact":        "/",
   "/newsletter":     "/",
-  "/all-products":   "/",
   "/special-offers": "/",
   "/brands":         "/articles/",
-  "/categories":     "/articles/",
-  "/search":         "/articles/",
   "/site-map":       "/articles/",
 };
 
@@ -38,10 +35,10 @@ for (const line of lines) {
 }
 
 // ── Splat rules ──────────────────────────────────────────────────────────
-// /products/* and /categories/* are intentionally omitted: Astro SSR pages
-// at /products/[slug] and /brands/[slug] serve those routes directly.
+// /products/*, /categories/* and /brands/<slug> are intentionally omitted: Astro pages at
+// /products/[slug], /categories/[slug] and /brands/[slug] serve those routes directly.
 // Cloudflare Pages _redirects are evaluated before the Worker, so a splat
-// here would intercept the SSR pages before they could respond.
+// here would intercept those pages before they could respond.
 
 // ── Write file ────────────────────────────────────────────────────────────
 const header = [

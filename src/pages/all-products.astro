@@ -1,0 +1,93 @@
+---
+export const prerender = false;
+
+import { env } from "cloudflare:workers";
+import { getCollection } from "astro:content";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+import { visiblePosts } from "@/lib/posts";
+
+interface ProductRow {
+  id: number;
+  slug: string;
+  title: string;
+  image_url: string | null;
+  category_name: string | null;
+  min_price: number | null;
+}
+
+const db = (env as Env).DB ?? null;
+let products: ProductRow[] = [];
+
+if (db) {
+  const productRows = await db
+    .prepare(
+      `SELECT p.id, p.slug, p.title, p.image_url, c.name AS category_name,
+              MIN(o.price) AS min_price
+       FROM products p
+       LEFT JOIN product_categories c ON c.id = p.category_id
+       LEFT JOIN offers o ON o.product_id = p.id AND o.in_stock = 1
+       GROUP BY p.id
+       ORDER BY p.title ASC`,
+    )
+    .all<ProductRow>();
+  products = productRows.results ?? [];
+}
+
+const allPosts = visiblePosts(await getCollection("posts"));
+---
+
+<BaseLayout
+  title="All Products"
+  description={`Every smart home security product ${siteConfig.name} tracks, in one place.`}
+>
+  <SiteHeader posts={allPosts} />
+  <main id="content" class="min-h-screen">
+    <section class="mx-auto max-w-site px-6 pt-12 lg:px-10">
+      <div class="opener rule-top border-b border-border pt-4 pb-7">
+        <p class="eyebrow text-primary">Shop</p>
+        <h1 class="mt-2 font-display text-5xl leading-[0.95] font-extrabold md:text-6xl">
+          All Products
+        </h1>
+        <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+          Browse the full catalog, or start from a <a href="/categories/" class="text-primary hover:underline">category</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-site px-6 pt-10 pb-16 lg:px-10">
+      {products.length === 0 ? (
+        <p class="text-muted-foreground">No products listed yet.</p>
+      ) : (
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {products.map((product) => (
+            <li class="rounded-lg border border-border p-4 transition-shadow hover:shadow-md">
+              <a href={`/products/${product.slug}/`} class="block">
+                {product.image_url && (
+                  <img
+                    src={product.image_url}
+                    alt={product.title}
+                    class="mb-3 h-40 w-full object-contain"
+                    loading="lazy"
+                  />
+                )}
+                {product.category_name && (
+                  <p class="eyebrow text-muted-foreground">{product.category_name}</p>
+                )}
+                <p class="font-semibold leading-tight">{product.title}</p>
+                {product.min_price != null && (
+                  <p class="mt-1 text-sm font-medium text-primary">
+                    From ${product.min_price.toFixed(2)}
+                  </p>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
