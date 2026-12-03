@@ -194,24 +194,35 @@ Your instruction was to create only good-quality pages. Applied to the measured 
 | Categories | 32 → **~24** | ✅ Build, after consolidation | Median 322 words; §6 merges the duplicates |
 | Static pages | 11 | ✅ Build all | Rewrite from the archive; no export data |
 | Brands | 107 → **4** | ⚠️ Build only the 4 with content | 103 are empty. An empty brand page is a liability |
-| **Products** | **294** | ❌ **Do not build as-is** | 293 median words, no images, no prices, no offers |
+| **Products** | **294** | ✅ **Build all** — decided 2026-12-03 | 293 median words; images/prices/offers must come from AtroPIM before publishing (see below) |
 
-**Result: ~119 quality URLs instead of 421.**
+**Result:** every one of the 421 original URLs gets a real page — no products redirect to their category.
 
 ### The product decision is the whole decision
 
-294 pages at ~293 words with no image and no price is the textbook thin-affiliate pattern. Published, they would be
-most of the site and would define how search engines see it. Three honest options:
+294 pages at ~293 words with no image and no price is the textbook thin-affiliate pattern. Published as the export
+stands, they would be most of the site and would define how search engines see it. Three honest options were on the
+table:
 
 1. **Don't publish product pages.** 301 all 293 to their category. The site becomes a security-advice publication with
    64 strong articles and 24 commercial categories. Lowest risk, fastest, and defensible on quality.
 2. **Publish a curated subset.** Pick the 30–50 products you can give real images, current prices, live offers and
-   first-hand commentary. 301 the rest. Best balance.
+   first-hand commentary. 301 the rest. Best balance of effort and risk.
 3. **Publish all 294.** Only viable *after* solving images and offers. Until then it recreates the problem you are
    migrating away from.
 
-**Recommendation: option 2**, starting from option 1's redirect map. Nothing stops you promoting a product page later
-— adding a URL is easy, removing an indexed one is not.
+**Decided 2026-12-03: option 3 — publish all 294.** This matches the SSR/D1 architecture already built
+(`src/pages/products/[slug].astro`, `/categories/[slug].astro` and `/all-products.astro` all query D1 expecting
+every product to exist, not a curated subset) rather than the doc's earlier recommendation of option 2.
+
+**This decision is conditional, not a free pass.** The whole reason option 3 was flagged "only viable after solving
+images and offers" is still true: `products`, `brands`, `product_categories` and `offers` in Cloudflare D1
+(`schema.sql`) are schema-only — zero rows, confirmed empty both locally and (absent evidence otherwise) in
+production. Every product/category/brand page currently renders its "No products listed yet" fallback. **Publishing
+all 294 is not done until the AtroPIM export (§2.7) actually populates real images, prices and offers for all 294** —
+until then, do not treat the empty-grid pages as finished, and do not let real traffic reach 294 pages of bare
+293-word copy with no image or price. The product descriptions themselves (the 293-word copy) are good enough to
+ship as-is; it is the missing commerce data that gates this.
 
 ### Not building ≠ 404
 
@@ -221,9 +232,10 @@ treats that as a soft 404). Mapping:
 
 | Dropped | Redirect target |
 |---|---|
-| `/products/<slug>` | its category, else `/all-products` |
 | `/brands/<slug>` (the 103 empty) | `/brands` |
 | merged categories | the surviving category |
+
+(`/products/<slug>` no longer drops: all 294 are being built per the decision above.)
 
 Keep that map in `data/static/redirects.json` so it is reviewable, testable and never lost.
 
@@ -364,7 +376,8 @@ this is the cheapest moment you will ever get to fix the taxonomy. Doing it late
 
 ## 7. Open questions
 
-1. **Product pages** — option 1, 2 or 3 in §3? This gates everything else.
+1. ~~**Product pages** — option 1, 2 or 3 in §3? This gates everything else.~~ **Decided 2026-12-03: option 3,
+   publish all 294** — see §3. Conditional on the AtroPIM export actually populating D1 before launch.
 2. **Topical scope** — does the site stay security-only (dropping climate and decorative lighting), or stay a general
    smart-home store? §6.4 assumes security-only.
 3. **Slug cleanup** — fix the title/slug mismatches and timestamp slugs with 301s, or keep the URLs exactly as indexed?
