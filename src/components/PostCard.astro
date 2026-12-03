@@ -1,11 +1,11 @@
 ---
 import { Image } from "astro:assets";
 import CategoryTag from "@/components/CategoryTag.astro";
-import { formatDate, getReadMinutes, postHref, type Post } from "@/lib/posts";
+import { categoryAccent, formatDate, getReadMinutes, postHref, type Post } from "@/lib/posts";
 
 interface Props {
   post: Post;
-  variant?: "hero" | "lead" | "medium" | "horizontal" | "ranked" | "editor";
+  variant?: "hero" | "lead" | "medium" | "horizontal" | "feedRow" | "ranked" | "editor";
   rank?: number;
   eager?: boolean;
 }
@@ -142,21 +142,49 @@ const imageLoading = eager ? "eager" : "lazy";
 }
 
 {
-  variant === "ranked" && (
+  variant === "feedRow" && (
     <a
       href={href}
-      class="story-tile group grid min-h-32 grid-cols-[3.25rem_minmax(0,1fr)] gap-5 border-t border-border pt-4 pb-6 sm:grid-cols-[3.75rem_minmax(0,1fr)]"
+      class="story-tile group grid grid-cols-[minmax(0,1fr)_84px] items-start gap-4 border-b border-border py-4 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_104px]"
     >
-      <span class="font-mono text-3xl leading-none font-normal text-muted-foreground/45 transition-colors group-hover:text-primary md:text-4xl">
-        {String(rank ?? 1).padStart(2, "0")}
+      <div class="min-w-0">
+        <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <CategoryTag category={data.category} />
+          <span class="font-mono text-[11px] text-muted-foreground">{dateLabel}</span>
+        </p>
+        <h3 class="story-headline mt-2 font-display text-base leading-[1.18] font-bold text-balance md:text-[1.05rem]">
+          {data.title}
+        </h3>
+      </div>
+      <div class="story-frame aspect-square">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={240}
+          height={240}
+          loading={imageLoading}
+          decoding="async"
+          class="h-full w-full object-cover"
+        />
+      </div>
+    </a>
+  )
+}
+
+{
+  variant === "ranked" && (
+    <a href={href} class="story-tile group grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4">
+      <span class="font-display text-[2.6rem] leading-[0.9] font-semibold tracking-[-0.04em] text-primary/30 transition-colors group-hover:text-primary">
+        {rank ?? 1}
       </span>
       <span class="min-w-0">
-        <CategoryTag category={data.category} />
-        <span class="story-headline mt-2 block font-display text-xl leading-[1.14] font-bold text-balance lg:text-2xl">
+        <span class="story-headline block font-display text-[1.2rem] leading-[1.2] font-semibold tracking-[-0.02em] text-balance">
           {data.title}
         </span>
-        <span class="mt-2 block font-mono text-[11px] text-muted-foreground">
-          {dateLabel} / {readLabel}
+        <span class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-muted-foreground">
+          <span class:list={["font-semibold", categoryAccent[data.category]]}>{data.category}</span>
+          <span aria-hidden="true">/</span>
+          <span>{readLabel}</span>
         </span>
       </span>
     </a>

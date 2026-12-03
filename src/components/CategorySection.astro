@@ -9,36 +9,39 @@ interface Props {
   posts: Post[];
   layout?: "feature" | "grid" | "rail";
   count?: number;
+  band?: boolean;
 }
 
-const { title, category, posts, layout = "grid", count } = Astro.props;
+const { title, category, posts, layout = "grid", count, band = false } = Astro.props;
 const [lead, ...rest] = posts;
 ---
 
-<section class="mx-auto max-w-site px-5 pt-20 sm:px-6 lg:px-10">
-  <SectionHeader title={title} category={category} count={count} />
-  {
-    layout === "feature" && lead ? (
-      <div class="grid-cards grid gap-x-8 gap-y-8 lg:grid-cols-[1.15fr_0.85fr]">
-        <PostCard post={lead} variant="lead" />
-        <div class="lg:border-l lg:border-border lg:pl-8">
-          {rest.map((post) => (
-            <PostCard post={post} variant="horizontal" />
+<section class:list={["pt-16 md:pt-24", band && "bg-surface py-16 md:py-24"]}>
+  <div class="mx-auto max-w-site px-5 sm:px-6 lg:px-10">
+    <SectionHeader title={title} category={category} count={count} />
+    {
+      layout === "feature" && lead ? (
+        <div class="grid-cards grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <PostCard post={lead} variant="lead" />
+          <div class="lg:border-l lg:border-border lg:pl-8">
+            {rest.map((post) => (
+              <PostCard post={post} variant="horizontal" />
+            ))}
+          </div>
+        </div>
+      ) : layout === "rail" ? (
+        <div class="grid-cards col-rules-2-4 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {posts.map((post) => (
+            <PostCard post={post} />
           ))}
         </div>
-      </div>
-    ) : layout === "rail" ? (
-      <div class="grid-cards col-rules-2-4 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
-        {posts.map((post) => (
-          <PostCard post={post} />
-        ))}
-      </div>
-    ) : (
-      <div class="grid-cards col-rules-3 grid gap-x-8 gap-y-10 md:grid-cols-3">
-        {posts.map((post) => (
-          <PostCard post={post} />
-        ))}
-      </div>
-    )
-  }
+      ) : (
+        <div class="grid-cards col-rules-3 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post) => (
+            <PostCard post={post} />
+          ))}
+        </div>
+      )
+    }
+  </div>
 </section>
