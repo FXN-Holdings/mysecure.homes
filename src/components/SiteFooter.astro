@@ -1,5 +1,5 @@
 ﻿---
-import { articleNavigation, productNavigation, siteConfig } from "@/config/site";
+import { featuredArticleNavigation, productNavigation, siteConfig } from "@/config/site";
 
 const safeSocials = siteConfig.socials.map((item) => ({
   ...item,
@@ -40,7 +40,7 @@ const safeSocials = siteConfig.socials.map((item) => ({
       <h2 class="eyebrow text-muted-foreground">Topics</h2>
       <ul class="mt-4 space-y-2 text-sm">
         {
-          articleNavigation.map((item) => (
+          featuredArticleNavigation.map((item) => (
             <li>
               <a href={item.href} class="story-link">
                 {item.label}

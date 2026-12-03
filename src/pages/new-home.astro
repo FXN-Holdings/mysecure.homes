@@ -1,0 +1,179 @@
+---
+import { getCollection } from "astro:content";
+import CategorySection from "@/components/CategorySection.astro";
+import LatestNewsList from "@/components/LatestNewsList.astro";
+import NewsletterSignup from "@/components/NewsletterSignup.astro";
+import PopularStories from "@/components/PopularStories.astro";
+import PostCard from "@/components/PostCard.astro";
+import SectionIndex from "@/components/SectionIndex.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+import { categories, categorySlug, type Category, visiblePosts } from "@/lib/posts";
+
+const allPosts = visiblePosts(await getCollection("posts"));
+const used = new Set<string>();
+const take = (source: typeof allPosts, count: number) => {
+  const picked = [];
+  for (const post of source) {
+    if (picked.length >= count) break;
+    if (used.has(post.id)) continue;
+    used.add(post.id);
+    picked.push(post);
+  }
+  return picked;
+};
+const takeCategory = (category: Category, count: number) =>
+  allPosts.filter((post) => post.data.category === category).slice(0, count);
+const countCategory = (category: Category) =>
+  allPosts.filter((post) => post.data.category === category).length;
+
+const hero = take(allPosts, 1)[0];
+const popular = take(
+  allPosts.filter((post) => post.data.trending),
+  6,
+);
+const latest = take(allPosts, 5);
+const latestGrid = take(allPosts, 4);
+
+const sectionPlan = [
+  { title: "Doorbell Cameras", category: "Doorbell Cameras", layout: "feature", count: 5 },
+  { title: "Home Automation", category: "Home Automation", layout: "rail", count: 4 },
+  { title: "Smart Home Technology", category: "Smart Home Technology", layout: "grid", count: 6 },
+  { title: "Home Security Systems", category: "Home Security Systems", layout: "rail", count: 4 },
+  { title: "Indoor Security", category: "Indoor Security", layout: "feature", count: 5 },
+  { title: "Smart Locks & Entry", category: "Smart Locks & Entry", layout: "grid", count: 3 },
+] as const;
+
+const sections = sectionPlan.map((section) => ({
+  ...section,
+  posts: takeCategory(section.category, section.count),
+  total: countCategory(section.category),
+}));
+
+const remaining = take(allPosts, 8);
+---
+
+<BaseLayout title={`${siteConfig.name} — ${siteConfig.tagline}`}>
+  <SiteHeader posts={allPosts} />
+  <main id="content" class="min-h-screen">
+    <h1 class="sr-only">{siteConfig.name} — {siteConfig.tagline}</h1>
+
+    <!-- Hero: full-width lead story -->
+    {hero && (
+      <section class="mx-auto max-w-site px-5 pt-8 sm:px-6 md:pt-12 lg:px-10">
+        <PostCard post={hero} variant="hero" eager />
+      </section>
+    )}
+
+    <!-- Latest: vertical list + grid -->
+    <section class="mx-auto max-w-site px-5 pt-14 sm:px-6 md:pt-20 lg:px-10" aria-labelledby="latest-heading">
+      <div class="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+        <h2 id="latest-heading" class="font-display text-3xl leading-[0.98] font-extrabold md:text-[2.6rem]">
+          Latest
+        </h2>
+        <a
+          href="/articles/"
+          class="button-quiet inline-flex min-h-9 items-center px-3.5 font-mono text-[10px] font-semibold tracking-[0.22em] uppercase"
+        >
+          All news
+        </a>
+      </div>
+      <div class="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <LatestNewsList posts={latest} eagerCount={2} />
+        <div class="col-rules-2 grid gap-y-8 sm:grid-cols-2 lg:grid-cols-1">
+          {latestGrid.slice(0, 2).map((post, index) => (
+            <PostCard post={post} eager={index < 2} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Most read -->
+    {popular.length > 0 && (
+      <div class="reveal">
+        <PopularStories posts={popular} />
+      </div>
+    )}
+
+    <!-- Desk 1 & 2 -->
+    {sections.slice(0, 2).map((section) => (
+      <CategorySection
+        title={section.title}
+        category={section.category}
+        posts={section.posts}
+        layout={section.layout}
+        count={section.total}
+      />
+    ))}
+
+    <!-- Every desk, one front page -->
+    <div class="reveal">
+      <SectionIndex posts={allPosts} />
+    </div>
+
+    <!-- Desk 3 & 4 -->
+    {sections.slice(2, 4).map((section) => (
+      <CategorySection
+        title={section.title}
+        category={section.category}
+        posts={section.posts}
+        layout={section.layout}
+        count={section.total}
+      />
+    ))}
+
+    <!-- Newsletter -->
+    <NewsletterSignup variant="split" />
+
+    <!-- Desk 5 & 6 -->
+    {sections.slice(4).map((section) => (
+      <CategorySection
+        title={section.title}
+        category={section.category}
+        posts={section.posts}
+        layout={section.layout}
+        count={section.total}
+      />
+    ))}
+
+    <!-- More from the newsroom -->
+    {remaining.length > 0 && (
+      <section class="mx-auto max-w-site px-5 pt-16 sm:px-6 md:pt-24 lg:px-10">
+        <div class="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+          <div class="max-w-xl">
+            <h2 class="font-display text-3xl leading-[0.98] font-extrabold md:text-[2.6rem]">
+              More from the newsroom
+            </h2>
+            <p class="mt-2.5 text-pretty text-sm leading-6 text-muted-foreground">
+              Everything else filed, newest first.
+            </p>
+          </div>
+          <a
+            href="/articles/"
+            class="button-quiet inline-flex min-h-9 items-center px-3.5 font-mono text-[10px] font-semibold tracking-[0.22em] uppercase"
+          >
+            All news
+          </a>
+        </div>
+        <div class="mb-9 flex flex-wrap gap-2">
+          {categories.map((category) => (
+            <a
+              href={`/article-category/${categorySlug(category)}/`}
+              class="button-quiet inline-flex min-h-8 items-center px-3 font-mono text-[10px] tracking-[0.18em] uppercase"
+            >
+              {category}
+            </a>
+          ))}
+        </div>
+        <div class="grid-cards col-rules-2-4 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {remaining.map((post) => (
+            <PostCard post={post} />
+          ))}
+        </div>
+      </section>
+    )}
+  </main>
+  <SiteFooter />
+</BaseLayout>

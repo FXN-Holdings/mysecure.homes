@@ -29,6 +29,20 @@ export const siteConfig = {
   ],
 };
 
+const mainCategories = [
+  "Doorbell Cameras",
+  "Home Automation",
+  "Smart Home Technology",
+  "Home Security Systems",
+  "Smart Locks & Entry",
+  "Indoor Security",
+] as const;
+
+export const featuredArticleNavigation = mainCategories.map((category) => ({
+  label: category,
+  href: `/article-category/${categorySlugs[category]}/`,
+}));
+
 export const articleNavigation = categories.map((category) => ({
   label: category,
   href: `/article-category/${categorySlugs[category]}/`,
