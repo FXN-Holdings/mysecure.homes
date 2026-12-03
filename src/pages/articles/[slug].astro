@@ -201,8 +201,8 @@ const structuredData = [
         </figcaption>
       </figure>
 
-      <div class="article-columns mt-16 grid lg:grid-cols-[15%_60%_25%]">
-        <aside class="article-rail hidden self-start lg:sticky lg:block">
+      <div class="article-columns mt-16 grid lg:grid-cols-[minmax(0,760px)_200px] xl:grid-cols-[15fr_60fr_25fr]">
+        <aside class="article-rail hidden self-start xl:sticky xl:block">
           <div class="article-rail-scroll pr-4">
             <ShareRail title={data.title} url={articleUrl} readMinutes={readMinutes} />
           </div>
@@ -435,7 +435,7 @@ const structuredData = [
      them grow together as the viewport widens, so spacing never looks too
      tight just above `lg` or too loose on an ultra-wide screen. */
   .article-columns {
-    gap: clamp(1.5rem, 1rem + 2.5vw, 4rem);
+    gap: clamp(1.25rem, 0.9rem + 2vw, 3.5rem);
   }
 
   /* Built client-side (see the script below), so these elements never carry
