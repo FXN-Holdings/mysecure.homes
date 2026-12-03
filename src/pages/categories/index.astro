@@ -1,0 +1,80 @@
+---
+import { getCollection } from "astro:content";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+import { getChildCategories, productCategories } from "@/config/productCategories";
+import { visiblePosts } from "@/lib/posts";
+
+const allPosts = visiblePosts(await getCollection("posts"));
+const roots = productCategories.filter((category) => category.parentSlug === null);
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Categories",
+      item: new URL("/categories/", siteConfig.siteUrl).toString(),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Shop by Category"
+  description={`Browse every smart home security category on ${siteConfig.name} — cameras, locks, alarms, lighting, and more.`}
+  structuredData={structuredData}
+>
+  <SiteHeader posts={allPosts} />
+  <main id="content" class="min-h-screen">
+    <section class="mx-auto max-w-site px-6 pt-12 lg:px-10">
+      <div class="opener rule-top border-b border-border pt-4 pb-7">
+        <p class="eyebrow text-primary">Categories</p>
+        <h1 class="mt-2 font-display text-5xl leading-[0.95] font-extrabold md:text-6xl">
+          Shop by Category
+        </h1>
+        <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+          Every product category on {siteConfig.name}, from entry-level motion sensors to whole-home
+          alarm systems.
+        </p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-site px-6 pt-10 pb-16 lg:px-10">
+      <div class="grid gap-x-8 gap-y-10 md:grid-cols-2">
+        {roots.map((root) => {
+          const children = getChildCategories(root.slug);
+          return (
+            <div class="rule-top border-b border-border pb-6">
+              <h2 class="font-display text-2xl font-extrabold tracking-tight">
+                <a href={`/categories/${root.slug}/`} class="hover:text-primary">
+                  {root.title}
+                </a>
+              </h2>
+              {children.length > 0 && (
+                <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
+                  {children.map((child) => (
+                    <li>
+                      <a
+                        href={`/categories/${child.slug}/`}
+                        class="text-sm text-muted-foreground hover:text-primary"
+                      >
+                        {child.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
