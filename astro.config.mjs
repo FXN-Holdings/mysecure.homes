@@ -20,6 +20,9 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    server: {
+      allowedHosts: ["dev.fxnstudio.com"],
+    },
   },
 
   adapter: cloudflare(),

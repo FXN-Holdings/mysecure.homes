@@ -725,7 +725,7 @@ html.has-open-search .site-topbar {
 
 .primary-navigation {
   flex: 1 1 auto;
-  justify-content: center;
+  justify-content: right;
   gap: clamp(1rem, 1.7vw, 1.5rem);
   min-width: 0;
 }

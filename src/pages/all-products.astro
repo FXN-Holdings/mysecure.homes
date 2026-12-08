@@ -15,79 +15,383 @@ interface ProductRow {
   title: string;
   image_url: string | null;
   category_name: string | null;
+  category_slug: string | null;
+  brand_name: string | null;
+  brand_slug: string | null;
   min_price: number | null;
 }
 
+interface CategoryRow { name: string; slug: string; count: number }
+interface BrandRow    { id: number; name: string; slug: string; count: number }
+
+const PAGE_SIZE = 20;
+
 const db = (env as Env).DB ?? null;
 let products: ProductRow[] = [];
+let categories: CategoryRow[] = [];
+let brands: BrandRow[] = [];
+let totalCount = 0;
+
+// Read filter params from URL
+const url = new URL(Astro.request.url);
+const categorySlug = url.searchParams.get("category") ?? "";
+const brandSlug    = url.searchParams.get("brand") ?? "";
+const sort         = url.searchParams.get("sort") ?? "title";
+const page         = Math.max(1, parseInt(url.searchParams.get("page") ?? "1", 10));
+const offset       = (page - 1) * PAGE_SIZE;
+
+const sortMap: Record<string, string> = {
+  "title":      "p.title ASC",
+  "price-asc":  "min_price ASC NULLS LAST",
+  "price-desc": "min_price DESC NULLS LAST",
+  "newest":     "p.id DESC",
+};
+const orderBy = sortMap[sort] ?? sortMap["title"];
 
 if (db) {
+  // Build dynamic WHERE
+  const conditions: string[] = [];
+  const args: (string | number)[] = [];
+
+  if (categorySlug) {
+    conditions.push("c.slug = ?");
+    args.push(categorySlug);
+  }
+  if (brandSlug) {
+    conditions.push("b.slug = ?");
+    args.push(brandSlug);
+  }
+  const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
+
+  // Count total
+  const countRow = await db
+    .prepare(
+      `SELECT COUNT(DISTINCT p.id) AS n
+       FROM products p
+       LEFT JOIN product_categories c ON c.id = p.category_id
+       LEFT JOIN brands b ON b.id = p.brand_id
+       ${where}`,
+    )
+    .bind(...args)
+    .first<{ n: number }>();
+  totalCount = countRow?.n ?? 0;
+
+  // Fetch products
   const productRows = await db
     .prepare(
-      `SELECT p.id, p.slug, p.title, p.image_url, c.name AS category_name,
+      `SELECT p.id, p.slug, p.title, p.image_url,
+              c.name AS category_name, c.slug AS category_slug,
+              b.name AS brand_name, b.slug AS brand_slug,
               MIN(o.price) AS min_price
        FROM products p
        LEFT JOIN product_categories c ON c.id = p.category_id
+       LEFT JOIN brands b ON b.id = p.brand_id
        LEFT JOIN offers o ON o.product_id = p.id AND o.in_stock = 1
+       ${where}
        GROUP BY p.id
-       ORDER BY p.title ASC`,
+       ORDER BY ${orderBy}
+       LIMIT ? OFFSET ?`,
     )
+    .bind(...args, PAGE_SIZE, offset)
     .all<ProductRow>();
   products = productRows.results ?? [];
+
+  // Sidebar: categories with product counts
+  const catRows = await db
+    .prepare(
+      `SELECT c.name, c.slug, COUNT(p.id) AS count
+       FROM product_categories c
+       JOIN products p ON p.category_id = c.id
+       GROUP BY c.id
+       ORDER BY count DESC, c.name ASC`,
+    )
+    .all<CategoryRow>();
+  categories = catRows.results ?? [];
+
+  // Sidebar: brands with product counts
+  const brandRows = await db
+    .prepare(
+      `SELECT b.id, b.name, b.slug, COUNT(p.id) AS count
+       FROM brands b
+       JOIN products p ON p.brand_id = b.id
+       GROUP BY b.id
+       ORDER BY count DESC, b.name ASC`,
+    )
+    .all<BrandRow>();
+  brands = brandRows.results ?? [];
 }
+
+const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+
+// Helper: build a URL preserving other params but changing one
+const filterHref = (key: string, value: string) => {
+  const p = new URLSearchParams(url.searchParams);
+  if (value) p.set(key, value);
+  else p.delete(key);
+  p.delete("page"); // reset to page 1 on filter change
+  const qs = p.toString();
+  return `/all-products${qs ? `?${qs}` : ""}`;
+};
+const pageHref = (n: number) => {
+  const p = new URLSearchParams(url.searchParams);
+  if (n > 1) p.set("page", String(n));
+  else p.delete("page");
+  const qs = p.toString();
+  return `/all-products${qs ? `?${qs}` : ""}`;
+};
 
 const allPosts = visiblePosts(await getCollection("posts"));
 ---
 
 <BaseLayout
-  title="All Products"
+  title="All Products | MySecure.Homes"
   description={`Every smart home security product ${siteConfig.name} tracks, in one place.`}
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-site px-6 pt-12 lg:px-10">
-      <div class="opener rule-top border-b border-border pt-4 pb-7">
+
+    <!-- Page header -->
+    <div class="mx-auto max-w-site px-5 pt-10 sm:px-6 lg:px-10">
+      <div class="border-b border-border pb-6">
         <p class="eyebrow text-primary">Shop</p>
-        <h1 class="mt-2 font-display text-5xl leading-[0.95] font-extrabold md:text-6xl">
+        <h1 class="mt-2 font-display text-5xl leading-[0.95] font-extrabold tracking-tight md:text-6xl">
           All Products
         </h1>
-        <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          Browse the full catalog, or start from a <a href="/categories/" class="text-primary hover:underline">category</a>.
+        <p class="mt-3 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+          {totalCount > 0 ? `${totalCount} products` : "Browse"}{categorySlug || brandSlug ? " matching your filters" : ""} — or start from a <a href="/categories/" class="text-primary hover:underline">category</a>.
         </p>
       </div>
-    </section>
+    </div>
 
-    <section class="mx-auto max-w-site px-6 pt-10 pb-16 lg:px-10">
-      {products.length === 0 ? (
-        <p class="text-muted-foreground">No products listed yet.</p>
-      ) : (
-        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((product) => (
-            <li class="rounded-lg border border-border p-4 transition-shadow hover:shadow-md">
-              <a href={`/products/${product.slug}/`} class="block">
-                {product.image_url && (
-                  <img
-                    src={product.image_url}
-                    alt={product.title}
-                    class="mb-3 h-40 w-full object-contain"
-                    loading="lazy"
-                  />
+    <!-- Layout: sidebar + grid -->
+    <div class="mx-auto max-w-site px-5 pt-8 pb-20 sm:px-6 lg:grid lg:grid-cols-[240px_1fr] lg:gap-10 lg:px-10">
+
+      <!-- ── Sidebar ── -->
+      <aside class="mb-8 lg:mb-0" aria-label="Product filters">
+
+        <!-- Sort -->
+        <div class="mb-8">
+          <h2 class="eyebrow mb-3 text-muted-foreground">Sort by</h2>
+          <ul class="space-y-1 text-sm">
+            {[
+              { value: "title",      label: "Name A–Z" },
+              { value: "price-asc",  label: "Price: low to high" },
+              { value: "price-desc", label: "Price: high to low" },
+              { value: "newest",     label: "Newest first" },
+            ].map(opt => (
+              <li>
+                <a
+                  href={filterHref("sort", opt.value)}
+                  class:list={[
+                    "flex items-center gap-2 rounded px-2 py-1.5 transition-colors",
+                    sort === opt.value
+                      ? "bg-primary/10 font-semibold text-primary"
+                      : "text-foreground/70 hover:bg-muted hover:text-foreground",
+                  ]}
+                  aria-current={sort === opt.value ? "page" : undefined}
+                >
+                  {sort === opt.value && (
+                    <span class="h-1.5 w-1.5 flex-none rounded-full bg-primary" aria-hidden="true"></span>
+                  )}
+                  {opt.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        {categories.length > 0 && (
+          <div class="mb-8">
+            <h2 class="eyebrow mb-3 text-muted-foreground">Category</h2>
+            <ul class="space-y-0.5 text-sm">
+              <li>
+                <a
+                  href={filterHref("category", "")}
+                  class:list={[
+                    "flex items-center justify-between rounded px-2 py-1.5 transition-colors",
+                    !categorySlug
+                      ? "bg-primary/10 font-semibold text-primary"
+                      : "text-foreground/70 hover:bg-muted hover:text-foreground",
+                  ]}
+                >
+                  <span>All categories</span>
+                </a>
+              </li>
+              {categories.map(cat => (
+                <li>
+                  <a
+                    href={filterHref("category", cat.slug)}
+                    class:list={[
+                      "flex items-center justify-between rounded px-2 py-1.5 transition-colors",
+                      categorySlug === cat.slug
+                        ? "bg-primary/10 font-semibold text-primary"
+                        : "text-foreground/70 hover:bg-muted hover:text-foreground",
+                    ]}
+                    aria-current={categorySlug === cat.slug ? "page" : undefined}
+                  >
+                    <span class="truncate">{cat.name}</span>
+                    <span class="ml-2 flex-none tabular-nums text-muted-foreground text-xs">{cat.count}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <!-- Brands -->
+        {brands.length > 0 && (
+          <div class="mb-8">
+            <h2 class="eyebrow mb-3 text-muted-foreground">Brand</h2>
+            <ul class="space-y-0.5 text-sm">
+              <li>
+                <a
+                  href={filterHref("brand", "")}
+                  class:list={[
+                    "flex items-center justify-between rounded px-2 py-1.5 transition-colors",
+                    !brandSlug
+                      ? "bg-primary/10 font-semibold text-primary"
+                      : "text-foreground/70 hover:bg-muted hover:text-foreground",
+                  ]}
+                >
+                  <span>All brands</span>
+                </a>
+              </li>
+              {brands.map(brand => (
+                <li>
+                  <a
+                    href={filterHref("brand", brand.slug)}
+                    class:list={[
+                      "flex items-center justify-between rounded px-2 py-1.5 transition-colors",
+                      brandSlug === brand.slug
+                        ? "bg-primary/10 font-semibold text-primary"
+                        : "text-foreground/70 hover:bg-muted hover:text-foreground",
+                    ]}
+                    aria-current={brandSlug === brand.slug ? "page" : undefined}
+                  >
+                    <span>{brand.name}</span>
+                    <span class="ml-2 flex-none tabular-nums text-muted-foreground text-xs">{brand.count}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <!-- Clear filters -->
+        {(categorySlug || brandSlug || sort !== "title") && (
+          <a href="/all-products" class="text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground">
+            Clear all filters
+          </a>
+        )}
+      </aside>
+
+      <!-- ── Product grid ── -->
+      <div>
+        {products.length === 0 ? (
+          <div class="py-16 text-center">
+            <p class="text-lg font-semibold">No products found</p>
+            <p class="mt-2 text-muted-foreground text-sm">Try a different category or brand.</p>
+            <a href="/all-products" class="mt-4 inline-block text-sm text-primary hover:underline">Clear filters</a>
+          </div>
+        ) : (
+          <>
+            <!-- Results bar -->
+            <div class="mb-5 flex items-center justify-between gap-4">
+              <p class="text-sm text-muted-foreground">
+                Showing {offset + 1}–{Math.min(offset + products.length, totalCount)} of {totalCount}
+              </p>
+              {totalPages > 1 && (
+                <p class="text-sm text-muted-foreground">Page {page} of {totalPages}</p>
+              )}
+            </div>
+
+            <!-- Grid -->
+            <ul class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              {products.map((product) => (
+                <li>
+                  <a
+                    href={`/products/${product.slug}/`}
+                    class="group flex h-full flex-col rounded-xl border border-border bg-surface p-4 transition-shadow hover:shadow-md"
+                  >
+                    <div class="mb-3 flex h-40 items-center justify-center overflow-hidden rounded-lg bg-muted">
+                      {product.image_url ? (
+                        <img
+                          src={product.image_url}
+                          alt={product.title}
+                          class="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span class="text-4xl text-muted-foreground/30" aria-hidden="true">📦</span>
+                      )}
+                    </div>
+                    {product.category_name && (
+                      <p class="eyebrow text-xs text-muted-foreground">{product.category_name}</p>
+                    )}
+                    <p class="mt-1 font-semibold leading-snug group-hover:text-primary transition-colors line-clamp-2 flex-1">
+                      {product.title}
+                    </p>
+                    {product.brand_name && (
+                      <p class="mt-1 text-xs text-muted-foreground">{product.brand_name}</p>
+                    )}
+                    {product.min_price != null && (
+                      <p class="mt-2 text-sm font-semibold text-primary">
+                        From ${product.min_price.toFixed(2)}
+                      </p>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <!-- Pagination -->
+            {totalPages > 1 && (
+              <nav class="mt-10 flex items-center justify-center gap-2" aria-label="Pagination">
+                {page > 1 && (
+                  <a href={pageHref(page - 1)}
+                    class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted transition-colors">
+                    ← Prev
+                  </a>
                 )}
-                {product.category_name && (
-                  <p class="eyebrow text-muted-foreground">{product.category_name}</p>
+                {Array.from({ length: totalPages }, (_, i) => i + 1)
+                  .filter(n => n === 1 || n === totalPages || Math.abs(n - page) <= 2)
+                  .reduce<(number | "…")[]>((acc, n, i, arr) => {
+                    if (i > 0 && n - (arr[i - 1] as number) > 1) acc.push("…");
+                    acc.push(n);
+                    return acc;
+                  }, [])
+                  .map((n) =>
+                    n === "…" ? (
+                      <span class="px-1 text-muted-foreground">…</span>
+                    ) : (
+                      <a
+                        href={pageHref(n as number)}
+                        class:list={[
+                          "inline-flex h-9 w-9 items-center justify-center rounded-lg text-sm font-medium transition-colors",
+                          n === page
+                            ? "bg-primary text-primary-foreground"
+                            : "border border-border hover:bg-muted",
+                        ]}
+                        aria-current={n === page ? "page" : undefined}
+                      >
+                        {n}
+                      </a>
+                    )
+                  )
+                }
+                {page < totalPages && (
+                  <a href={pageHref(page + 1)}
+                    class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted transition-colors">
+                    Next →
+                  </a>
                 )}
-                <p class="font-semibold leading-tight">{product.title}</p>
-                {product.min_price != null && (
-                  <p class="mt-1 text-sm font-medium text-primary">
-                    From ${product.min_price.toFixed(2)}
-                  </p>
-                )}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+              </nav>
+            )}
+          </>
+        )}
+      </div>
+    </div>
   </main>
   <SiteFooter />
 </BaseLayout>

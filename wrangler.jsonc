@@ -7,4 +7,11 @@
   "assets": {
     "directory": "./dist",
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mysecure-homes-products",
+      "database_id": "e932993a-3c6f-473f-b65d-6c348f093428",
+    },
+  ],
 }
