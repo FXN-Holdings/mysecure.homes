@@ -271,6 +271,7 @@ const productSchema = {
       class="mx-auto grid max-w-site gap-8 px-5 py-8 sm:px-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.85fr)_minmax(0,0.85fr)] lg:gap-10 lg:px-10"
     >
       <div
+        data-product-media
         class="flex aspect-[4/3] items-center justify-center rounded-2xl bg-white p-6 lg:aspect-square lg:max-h-[38rem] lg:w-full lg:p-10"
       >
         {
@@ -288,7 +289,7 @@ const productSchema = {
         }
       </div>
 
-      <div class="lg:py-4">
+      <div data-product-details class="lg:py-4">
         {
           product.brand_name && (
             <a
@@ -304,11 +305,23 @@ const productSchema = {
         </h1>
         {
           highlights.length > 0 && (
-            <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground marker:text-primary">
-              {highlights.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
+            <div data-highlights-wrap class="mt-4">
+              <ul
+                data-highlights-list
+                class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground marker:text-primary"
+              >
+                {highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                data-highlights-toggle
+                class="story-link mt-2 hidden text-sm font-semibold text-primary"
+              >
+                Read more
+              </button>
+            </div>
           )
         }
       </div>
@@ -381,6 +394,72 @@ const productSchema = {
         }
       </div>
     </div>
+
+    <script>
+      // Progressive enhancement only: without this, the Highlights list just
+      // renders in full. At the 3-column desktop layout, clamp it to the
+      // height of the product photo and offer a "Read more" toggle when its
+      // own content (brand link + h1 + list) would otherwise run taller.
+      function debounce<T extends (...args: never[]) => void>(fn: T, ms: number) {
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        return (...args: Parameters<T>) => {
+          clearTimeout(timer);
+          timer = setTimeout(() => fn(...args), ms);
+        };
+      }
+
+      const media = document.querySelector<HTMLElement>("[data-product-media]");
+      const details = document.querySelector<HTMLElement>("[data-product-details]");
+      const wrap = document.querySelector<HTMLElement>("[data-highlights-wrap]");
+      const list = wrap?.querySelector<HTMLElement>("[data-highlights-list]");
+      const toggle = wrap?.querySelector<HTMLButtonElement>("[data-highlights-toggle]");
+
+      if (media && details && wrap && list && toggle) {
+        const MIN_USEFUL_HEIGHT = 48;
+
+        const recompute = () => {
+          const isExpanded = wrap.dataset.expanded === "true";
+          if (isExpanded) return;
+
+          list.style.maxHeight = "";
+          list.style.overflow = "";
+          toggle.hidden = true;
+          delete list.dataset.collapsedHeight;
+
+          const isLargeLayout = window.matchMedia("(min-width: 64rem)").matches;
+          if (!isLargeLayout) return;
+
+          const overflowAmount = details.offsetHeight - media.offsetHeight;
+          if (overflowAmount <= 0) return;
+
+          const allowedListHeight = list.offsetHeight - overflowAmount;
+          if (allowedListHeight < MIN_USEFUL_HEIGHT) return;
+
+          list.style.maxHeight = `${allowedListHeight}px`;
+          list.style.overflow = "hidden";
+          list.dataset.collapsedHeight = String(allowedListHeight);
+          toggle.hidden = false;
+        };
+
+        recompute();
+        window.addEventListener("resize", debounce(recompute, 150));
+
+        toggle.addEventListener("click", () => {
+          const isExpanded = wrap.dataset.expanded === "true";
+          if (isExpanded) {
+            list.style.maxHeight = list.dataset.collapsedHeight
+              ? `${list.dataset.collapsedHeight}px`
+              : "";
+            toggle.textContent = "Read more";
+            wrap.dataset.expanded = "false";
+          } else {
+            list.style.maxHeight = "none";
+            toggle.textContent = "Read less";
+            wrap.dataset.expanded = "true";
+          }
+        });
+      }
+    </script>
 
     <!-- Details. Plain stacked sections with a sticky index, so the page reads
          and navigates the same with or without JavaScript. -->
