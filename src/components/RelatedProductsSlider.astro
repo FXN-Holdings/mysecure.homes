@@ -1,0 +1,172 @@
+---
+// Auto-advancing related-products row. Plain horizontal scroll with CSS
+// scroll-snap by default (works with no JS and on touch); the inline script
+// only adds auto-advance and the prev/next buttons' smooth-scroll behavior,
+// and backs off for reduced-motion readers and whenever the tab is hidden.
+import ProductTile from "@/components/ProductTile.astro";
+
+interface RelatedProduct {
+  slug: string;
+  title: string;
+  image_url: string | null;
+  min_price: number | null;
+}
+
+interface Props {
+  heading: string;
+  products: RelatedProduct[];
+}
+
+const { heading, products } = Astro.props;
+const trackId = `related-track-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+{
+  products.length > 0 && (
+    <div class="border-t border-border pt-10">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="font-display text-2xl font-bold tracking-tight">{heading}</h2>
+        <div class="flex shrink-0 gap-2">
+          <button
+            type="button"
+            data-slider-prev
+            aria-controls={trackId}
+            aria-label="Previous products"
+            class="story-link flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground/70 hover:border-foreground hover:text-foreground"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            data-slider-next
+            aria-controls={trackId}
+            aria-label="Next products"
+            class="story-link flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground/70 hover:border-foreground hover:text-foreground"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <ul
+        id={trackId}
+        data-slider-track
+        role="list"
+        aria-label={heading}
+        class="related-slider grid-cards mt-6 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2"
+      >
+        {products.map((item) => (
+          <li class="related-slider-item shrink-0 snap-start">
+            <ProductTile
+              slug={item.slug}
+              title={item.title}
+              image_url={item.image_url}
+              min_price={item.min_price}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+<style>
+  /* 1 column on phones, scaling up to 6 in a row at desktop width. Width-based
+     (not count-based) so the last partial card hints that the row scrolls. */
+  .related-slider-item {
+    width: calc(100% - 1.5rem);
+  }
+  @media (min-width: 30rem) {
+    .related-slider-item {
+      width: calc((100% - 1 * 1.5rem) / 2);
+    }
+  }
+  @media (min-width: 48rem) {
+    .related-slider-item {
+      width: calc((100% - 2 * 1.5rem) / 3);
+    }
+  }
+  @media (min-width: 64rem) {
+    .related-slider-item {
+      width: calc((100% - 5 * 1.5rem) / 6);
+    }
+  }
+  .related-slider {
+    scrollbar-width: none;
+  }
+  .related-slider::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  // Progressive enhancement only: the row above already works by touch/trackpad
+  // scroll with no JS. This adds the prev/next buttons' paging and auto-advance.
+  function setUpSlider(track: HTMLElement) {
+    const root = track.parentElement;
+    const prevButton = root?.querySelector<HTMLButtonElement>("[data-slider-prev]");
+    const nextButton = root?.querySelector<HTMLButtonElement>("[data-slider-next]");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+    const page = (direction: 1 | -1) => {
+      if (direction === 1 && atEnd()) {
+        track.scrollTo({ left: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      } else {
+        track.scrollBy({
+          left: direction * track.clientWidth,
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+        });
+      }
+    };
+
+    prevButton?.addEventListener("click", () => page(-1));
+    nextButton?.addEventListener("click", () => page(1));
+
+    if (prefersReducedMotion) return;
+
+    const ADVANCE_MS = 5000;
+    let timer: ReturnType<typeof setInterval> | null = null;
+    const start = () => {
+      if (timer || document.hidden) return;
+      timer = setInterval(() => page(1), ADVANCE_MS);
+    };
+    const stop = () => {
+      if (timer) clearInterval(timer);
+      timer = null;
+    };
+
+    start();
+    track.addEventListener("mouseenter", stop);
+    track.addEventListener("mouseleave", start);
+    track.addEventListener("focusin", stop);
+    track.addEventListener("focusout", start);
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-slider-track]").forEach(setUpSlider);
+</script>

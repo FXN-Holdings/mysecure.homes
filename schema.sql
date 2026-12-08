@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS products (
   ean          TEXT,
   highlights   TEXT, -- JSON array of strings
   specs        TEXT, -- JSON array of [name, value] pairs, from AtroPIM
+  faqs         TEXT, -- JSON array of [question, answer] pairs, not synced from AtroPIM yet
   created_at   TEXT DEFAULT (datetime('now')),
   updated_at   TEXT DEFAULT (datetime('now'))
 );

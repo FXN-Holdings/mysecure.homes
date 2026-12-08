@@ -445,11 +445,11 @@ a:hover .category-chip:not(.category-chip-on-image) {
    soft grey rather than the text colour, so it separates without competing
    with the headline sitting on it. */
 .rule-top {
-  border-top: 2px solid var(--rule);
+  border-top: 0;
 }
 
 .newsroom-footer {
-  border-top: 2px solid var(--rule);
+  border-top: 0;
 }
 
 /* Hairlines between grid columns, the way a newspaper sets them. The rule is

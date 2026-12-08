@@ -10,16 +10,37 @@ import catalog from "../../data/catalog.json";
 const tables = {
   brands: ["id", "slug", "name", "logo_url"],
   product_categories: ["id", "slug", "name", "description"],
-  products: ["id", "slug", "title", "brand_id", "category_id", "description", "content", "image_url", "asin", "mpn", "upc", "ean", "highlights", "specs"],
+  products: [
+    "id",
+    "slug",
+    "title",
+    "brand_id",
+    "category_id",
+    "description",
+    "content",
+    "image_url",
+    "asin",
+    "mpn",
+    "upc",
+    "ean",
+    "highlights",
+    "specs",
+    "faqs",
+  ],
   offers: ["product_id", "retailer", "price", "original_price", "affiliate_url", "in_stock"],
   direct_links: ["product_id", "retailer", "url", "price", "checked_at"],
 };
 
 const sqlite = new DatabaseSync(":memory:");
 for (const [table, columns] of Object.entries(tables)) {
-  sqlite.exec(`CREATE TABLE ${table} (${columns.map((c) => (c === "id" ? "id INTEGER PRIMARY KEY" : c)).join(", ")})`);
-  const insert = sqlite.prepare(`INSERT INTO ${table} VALUES (${columns.map(() => "?").join(", ")})`);
-  for (const row of (catalog as unknown as Record<string, Record<string, SQLInputValue>[]>)[table]) insert.run(...columns.map((c) => row[c] ?? null));
+  sqlite.exec(
+    `CREATE TABLE ${table} (${columns.map((c) => (c === "id" ? "id INTEGER PRIMARY KEY" : c)).join(", ")})`,
+  );
+  const insert = sqlite.prepare(
+    `INSERT INTO ${table} VALUES (${columns.map(() => "?").join(", ")})`,
+  );
+  for (const row of (catalog as unknown as Record<string, Record<string, SQLInputValue>[]>)[table])
+    insert.run(...columns.map((c) => row[c] ?? null));
 }
 sqlite.exec(`
   CREATE INDEX idx_products_brand ON products(brand_id);
