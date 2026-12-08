@@ -147,7 +147,7 @@ if (db && slug) {
     // best signal we have for popularity (no view/sales data is tracked).
     const popularRows = await db
       .prepare(
-        `SELECT p2.slug, p2.title, p2.image_url, MIN(o.price) AS min_price, COUNT(o.id) AS offer_count
+        `SELECT p2.slug, p2.title, p2.image_url, MIN(o.price) AS min_price, COUNT(o.product_id) AS offer_count
          FROM products p2
          LEFT JOIN offers o ON o.product_id = p2.id AND o.in_stock = 1
          WHERE p2.slug != ?
