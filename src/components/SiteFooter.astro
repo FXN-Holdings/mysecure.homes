@@ -12,12 +12,15 @@ const safeSocials = siteConfig.socials.map((item) => ({
     class="mx-auto grid max-w-site gap-10 px-5 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-10"
   >
     <div>
-      <a
-        href="/"
-        class="font-display text-3xl leading-none font-extrabold tracking-[-0.045em]"
-        aria-label={`${siteConfig.name} home`}
-      >
-        {siteConfig.name}
+      <a href="/" class="inline-flex" aria-label={`${siteConfig.name} home`}>
+        <img
+          src="/logo.png"
+          alt={siteConfig.name}
+          width="290"
+          height="100"
+          loading="lazy"
+          class="h-14 w-auto"
+        />
       </a>
       <p class="mt-5 max-w-sm text-sm leading-6 text-muted-foreground">{siteConfig.description}</p>
       <div class="mt-6 flex flex-wrap gap-2 text-muted-foreground">
