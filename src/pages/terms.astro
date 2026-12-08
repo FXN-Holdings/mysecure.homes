@@ -1,0 +1,74 @@
+---
+import { getCollection } from "astro:content";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+import { visiblePosts } from "@/lib/posts";
+
+const allPosts = visiblePosts(await getCollection("posts"));
+---
+
+<BaseLayout title="Terms & Conditions" description={`Terms and conditions for ${siteConfig.name}.`}>
+  <SiteHeader posts={allPosts} />
+  <main id="content" class="min-h-screen">
+    <section class="mx-auto max-w-4xl px-6 pt-12 lg:px-10">
+      <p class="eyebrow text-primary">Terms</p>
+      <h1 class="mt-3 font-display text-5xl leading-[0.95] font-extrabold md:text-7xl">
+        Terms & Conditions
+      </h1>
+      <p class="mt-6 max-w-2xl text-pretty text-xl text-muted-foreground">
+        These terms explain the rules for using this site, including how product recommendations
+        and affiliate links work.
+      </p>
+    </section>
+
+    <section class="mx-auto grid max-w-4xl gap-8 px-6 pt-14 text-muted-foreground lg:px-10">
+      <div>
+        <h2 class="font-display text-3xl font-bold text-foreground">Use of This Site</h2>
+        <p class="mt-4 leading-7">
+          Content on this site is provided for general informational purposes. Product details,
+          pricing, and availability are sourced from retailers and may change without notice; always
+          confirm current price and availability on the retailer's site before buying.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-foreground">Affiliate Disclosure</h2>
+        <p class="mt-4 leading-7">
+          Some links on this site are affiliate links. If you click through and make a purchase, we
+          may earn a commission at no extra cost to you. This does not influence which products we
+          cover or how they are described.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-foreground">Limitation of Liability</h2>
+        <p class="mt-4 leading-7">
+          This site is provided "as is" without warranties of any kind. We are not liable for any
+          loss or damage arising from your use of the site or from purchases made through
+          third-party retailers.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-foreground">Changes to These Terms</h2>
+        <p class="mt-4 leading-7">
+          We may update these terms from time to time. Continued use of the site after changes are
+          posted means you accept the updated terms.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-foreground">Contact</h2>
+        <p class="mt-4 leading-7">
+          Questions about these terms can be sent to <a
+            class="story-link text-primary"
+            href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a
+          >.
+        </p>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

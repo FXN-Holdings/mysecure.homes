@@ -86,11 +86,29 @@ const safeSocials = siteConfig.socials.map((item) => ({
   </div>
 
   <div class="border-t border-border">
+    <p class="mx-auto max-w-site px-5 py-6 text-xs leading-5 text-muted-foreground sm:px-6 lg:px-10">
+      <span class="font-semibold text-foreground">Affiliate disclosure:</span> When you click links
+      to various merchants on this site and make a purchase, this can result in this site earning a
+      commission. Affiliate programs and affiliations include, but are not limited to, the eBay
+      Partner Network, Walmart, Etsy, AliExpress and Amazon. As an Amazon Associate I earn from
+      qualifying purchases. Product prices and availability are accurate as of the date/time
+      indicated and are subject to change. Any price and availability information displayed on
+      Amazon at the time of purchase will apply to the purchase of this product. CERTAIN CONTENT
+      THAT APPEARS ON THIS SITE COMES FROM AMAZON. THIS CONTENT IS PROVIDED 'AS IS' AND IS SUBJECT
+      TO CHANGE OR REMOVAL AT ANY TIME.
+    </p>
+  </div>
+
+  <div class="border-t border-border">
     <div
       class="mx-auto flex max-w-site flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-10"
     >
       <p class="text-sm">Copyright 2026 {siteConfig.name}.</p>
-      <a href="/privacy/" class="story-link">Privacy</a>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/privacy/" class="story-link">Privacy Policy</a>
+        <a href="/terms/" class="story-link">Terms & Conditions</a>
+        <a href="/cookie-policy/" class="story-link">Cookie Policy</a>
+      </div>
     </div>
   </div>
 </footer>

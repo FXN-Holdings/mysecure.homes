@@ -1,0 +1,63 @@
+---
+import { getCollection } from "astro:content";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { siteConfig } from "@/config/site";
+import { visiblePosts } from "@/lib/posts";
+
+const allPosts = visiblePosts(await getCollection("posts"));
+---
+
+<BaseLayout title="Cookie Policy" description={`Cookie policy for ${siteConfig.name}.`}>
+  <SiteHeader posts={allPosts} />
+  <main id="content" class="min-h-screen">
+    <section class="mx-auto max-w-4xl px-6 pt-12 lg:px-10">
+      <p class="eyebrow text-primary">Cookies</p>
+      <h1 class="mt-3 font-display text-5xl leading-[0.95] font-extrabold md:text-7xl">
+        Cookie Policy
+      </h1>
+      <p class="mt-6 max-w-2xl text-pretty text-xl text-muted-foreground">
+        This page explains what cookies are, how this site uses them, and how you can control them.
+      </p>
+    </section>
+
+    <section class="mx-auto grid max-w-4xl gap-8 px-6 pt-14 text-muted-foreground lg:px-10">
+      <div>
+        <h2 class="font-display text-3xl font-bold text-foreground">What Are Cookies</h2>
+        <p class="mt-4 leading-7">
+          Cookies are small text files stored on your device by your browser. They let a site
+          remember your preferences and recognize your browser between visits.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-foreground">How We Use Cookies</h2>
+        <p class="mt-4 leading-7">
+          We may use cookies for essential site functionality, remembering preferences, measuring
+          traffic and performance, and tracking affiliate referrals when you click through to a
+          retailer.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-foreground">Managing Cookies</h2>
+        <p class="mt-4 leading-7">
+          Most browsers let you review, block, or delete cookies through their settings. Disabling
+          cookies may affect how parts of this site work.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-foreground">Contact</h2>
+        <p class="mt-4 leading-7">
+          Questions about this cookie policy can be sent to <a
+            class="story-link text-primary"
+            href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a
+          >.
+        </p>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
