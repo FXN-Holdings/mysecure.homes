@@ -65,6 +65,7 @@ interface RelatedProduct {
 let product: Product | null = null;
 let stores: Store[] = [];
 let related: RelatedProduct[] = [];
+let popular: RelatedProduct[] = [];
 
 if (db && slug) {
   const row = await db
@@ -135,12 +136,28 @@ if (db && slug) {
            WHERE c.slug = ? AND p2.slug != ?
            GROUP BY p2.id
            ORDER BY RANDOM()
-           LIMIT 12`,
+           LIMIT 6`,
         )
         .bind(row.category_slug, slug)
         .all<RelatedProduct>();
       related = relatedRows.results ?? [];
     }
+
+    // Popular products: most offers in stock across the whole catalog is the
+    // best signal we have for popularity (no view/sales data is tracked).
+    const popularRows = await db
+      .prepare(
+        `SELECT p2.slug, p2.title, p2.image_url, MIN(o.price) AS min_price, COUNT(o.id) AS offer_count
+         FROM products p2
+         LEFT JOIN offers o ON o.product_id = p2.id AND o.in_stock = 1
+         WHERE p2.slug != ?
+         GROUP BY p2.id
+         ORDER BY offer_count DESC, p2.id ASC
+         LIMIT 5`,
+      )
+      .bind(slug)
+      .all<RelatedProduct>();
+    popular = popularRows.results ?? [];
   }
 }
 
@@ -599,12 +616,12 @@ const productSchema = {
         </div>
 
         {
-          related.length > 0 && (
-            <aside aria-label="Related products" class="hidden lg:block">
+          popular.length > 0 && (
+            <aside aria-label="Popular products" class="hidden lg:block">
               <div class="sticky top-[calc(var(--header-height)+1.5rem)]">
-                <p class="eyebrow mb-3 text-muted-foreground">Related products</p>
+                <p class="eyebrow mb-3 text-muted-foreground">Popular products</p>
                 <ul class="space-y-4 border-l border-border text-sm">
-                  {related.slice(0, 5).map((item) => (
+                  {popular.map((item) => (
                     <li class="-ml-px border-l-2 border-transparent pl-4">
                       <a href={`/products/${item.slug}/`} class="group flex items-center gap-3">
                         <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-white">
@@ -643,7 +660,7 @@ const productSchema = {
 
     <!-- Related products -->
     <div class="mx-auto max-w-site px-5 pb-20 sm:px-6 lg:px-10">
-      <RelatedProductsSlider heading={`More in ${product.category_name}`} products={related} />
+      <RelatedProductsSlider heading="Related Products" products={related} />
     </div>
   </main>
 
