@@ -304,6 +304,15 @@ const productSchema = {
           {product.title}
         </h1>
         {
+          (product.upc || product.ean) && (
+            <p class="mt-1.5 font-mono text-xs tracking-wide text-muted-foreground">
+              {[product.upc && `UPC: ${product.upc}`, product.ean && `EAN: ${product.ean}`]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          )
+        }
+        {
           product.description && (
             <p class="mt-4 max-w-[65ch] text-pretty leading-relaxed text-muted-foreground">
               {product.description}
