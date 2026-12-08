@@ -414,7 +414,7 @@ const productSchema = {
               Description
             </h2>
             <div
-              class="max-w-[70ch] space-y-4 text-pretty leading-relaxed [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-5"
+              class="space-y-4 text-pretty leading-relaxed [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-5"
               set:html={product.content ?? product.description ?? ""}
             />
           </section>
@@ -481,7 +481,7 @@ const productSchema = {
                 <h2 id="heading-faq" class="mb-4 font-display text-2xl font-bold tracking-tight">
                   FAQ
                 </h2>
-                <div class="max-w-[70ch] divide-y divide-border border-y border-border">
+                <div class="divide-y divide-border border-y border-border">
                   {faqs.map(([question, answer]) => (
                     <details class="group py-4">
                       <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold marker:content-none">
