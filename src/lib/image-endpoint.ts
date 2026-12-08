@@ -14,7 +14,7 @@ export const prerender = false;
 export const GET: APIRoute = async (context) => {
   const query = new URL(context.request.url).searchParams;
   const href = query.get("href") ?? "";
-  if (!/^\/_astro\/cover\.[\w-]+\.(jpe?g|png)$/.test(href)) return new Response("Not found", { status: 404 });
+  if (!/^\/_astro\/cover\.[\w-]{8}\.(jpe?g|png|webp)$/.test(href)) return new Response("Not found", { status: 404 });
   // The full-size fallback in the <img> tag gets the largest menu size.
   const width = WIDTHS.includes(query.get("w") ?? "") ? query.get("w")! : "640";
   const key = `${href}|${width}`;
@@ -22,7 +22,7 @@ export const GET: APIRoute = async (context) => {
     const request = new Request(new URL(`/_image?${new URLSearchParams({ href, w: width, f: "webp" })}`, context.request.url));
     made.set(
       key,
-      Promise.resolve(resize({ ...context, request, logger: context.logger } as typeof context)).then(async (r) => ({
+      Promise.resolve(resize({ request, logger: context.logger } as typeof context)).then(async (r) => ({
         status: r.status,
         type: r.headers.get("content-type") ?? "text/plain",
         body: await r.arrayBuffer(),
