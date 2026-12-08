@@ -195,7 +195,6 @@ const barcode = barcodePath(code, 36);
 
 const tabs = [
   { id: "description", label: "Description" },
-  ...(highlights.length > 0 ? [{ id: "highlights", label: "Highlights" }] : []),
   { id: "specifications", label: "Specifications" },
   ...(faqs.length > 0 ? [{ id: "faq", label: "FAQ" }] : []),
   { id: "additional-info", label: "Additional info" },
@@ -304,19 +303,12 @@ const productSchema = {
           {product.title}
         </h1>
         {
-          (product.upc || product.ean) && (
-            <p class="mt-1.5 font-mono text-sm tracking-wide text-muted-foreground">
-              {[product.upc && `UPC: ${product.upc}`, product.ean && `EAN: ${product.ean}`]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
-          )
-        }
-        {
-          product.description && (
-            <p class="mt-4 max-w-[65ch] text-pretty leading-relaxed text-muted-foreground">
-              {product.description}
-            </p>
+          highlights.length > 0 && (
+            <ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground marker:text-primary">
+              {highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
           )
         }
       </div>
@@ -427,28 +419,6 @@ const productSchema = {
               set:html={product.content ?? product.description ?? ""}
             />
           </section>
-
-          {
-            highlights.length > 0 && (
-              <section
-                id="highlights"
-                aria-labelledby="heading-highlights"
-                class="scroll-mt-[calc(var(--header-height)+1.5rem)] border-t border-border pt-10"
-              >
-                <h2
-                  id="heading-highlights"
-                  class="mb-4 font-display text-2xl font-bold tracking-tight"
-                >
-                  Highlights
-                </h2>
-                <ul class="max-w-[70ch] list-disc space-y-2 pl-5 leading-relaxed marker:text-primary">
-                  {highlights.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
-              </section>
-            )
-          }
 
           <section
             id="specifications"
