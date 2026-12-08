@@ -9,6 +9,7 @@ import SiteFooter from "@/components/SiteFooter.astro";
 import { siteConfig } from "@/config/site";
 import { barcodePath } from "@/lib/barcode";
 import { visiblePosts } from "@/lib/posts";
+import ProductTile from "@/components/ProductTile.astro";
 
 const { slug } = Astro.params;
 
@@ -254,7 +255,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
               href={main.url}
               target="_blank"
               rel="noopener noreferrer sponsored"
-              class="mt-4 flex w-full items-center justify-center rounded-xl bg-primary px-6 py-3.5 font-semibold text-primary-foreground! transition-opacity hover:opacity-90"
+              class="button-primary mt-4 flex w-full items-center justify-center px-6 py-3.5 font-semibold"
             >
               {main.price != null ? `Buy at ${main.retailer}` : main.direct ? `Check price at ${main.retailer}` : `Search ${main.retailer}`}
             </a>
@@ -290,158 +291,126 @@ const allPosts = visiblePosts(await getCollection("posts"));
       </div>
     </div>
 
-    <!-- Tabs. Without JavaScript the three sections simply follow each other. -->
-    <div class="mx-auto max-w-site px-5 pb-16 sm:px-6 lg:px-10" data-tabs>
-      <div role="tablist" aria-label="Product details" class="flex gap-6 overflow-x-auto border-b border-border-strong sm:gap-10" hidden>
-        {tabs.map((tab, i) => (
-          <button
-            type="button"
-            role="tab"
-            id={`tab-${tab.id}`}
-            aria-controls={tab.id}
-            aria-selected={i === 0 ? "true" : "false"}
-            tabindex={i === 0 ? 0 : -1}
-            class="-mb-px shrink-0 cursor-pointer border-b-3 border-transparent py-4 font-semibold text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary aria-selected:border-primary aria-selected:text-foreground sm:text-lg"
-          >
+    <!-- Details. Plain stacked sections with a sticky index, so the page reads
+         and navigates the same with or without JavaScript. -->
+    <div class="mx-auto max-w-site px-5 pb-20 sm:px-6 lg:px-10">
+      <nav
+        aria-label="Product details"
+        class="sticky top-[var(--header-height)] z-10 -mx-5 mb-10 flex gap-6 overflow-x-auto border-b border-border bg-background px-5 sm:-mx-6 sm:px-6 lg:hidden"
+      >
+        {tabs.map((tab) => (
+          <a href={`#${tab.id}`} class="story-link shrink-0 py-3 text-sm font-semibold whitespace-nowrap text-muted-foreground">
             {tab.label}
-          </button>
+          </a>
         ))}
-      </div>
+      </nav>
 
-      <section id="description" aria-labelledby="tab-description" class="pt-8" data-panel>
-        <h2 class="mb-4 font-display text-2xl font-bold tracking-tight" data-panel-title>Description</h2>
-        <div class="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
-          <div
-            class="max-w-[70ch] space-y-4 text-pretty leading-relaxed [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-5"
-            set:html={product.content ?? product.description ?? ""}
-          />
-          {highlights.length > 0 && (
-            <div>
-              <h3 class="text-lg font-bold">Highlights</h3>
-              <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-primary">
-                {highlights.map((item) => <li>{item}</li>)}
-              </ul>
+      <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_12rem] lg:gap-14">
+        <div class="space-y-14">
+          <section
+            id="description"
+            aria-labelledby="heading-description"
+            class="scroll-mt-[calc(var(--header-height)+1.5rem)]"
+          >
+            <h2 id="heading-description" class="mb-4 font-display text-2xl font-bold tracking-tight">Description</h2>
+            <div class="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
+              <div
+                class="max-w-[70ch] space-y-4 text-pretty leading-relaxed [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-5"
+                set:html={product.content ?? product.description ?? ""}
+              />
+              {highlights.length > 0 && (
+                <div>
+                  <h3 class="text-lg font-bold">Highlights</h3>
+                  <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-primary">
+                    {highlights.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      </section>
+          </section>
 
-      <section id="specifications" aria-labelledby="tab-specifications" class="pt-8" data-panel>
-        <h2 class="mb-4 font-display text-2xl font-bold tracking-tight" data-panel-title>Specifications</h2>
-        {specs.length > 0 ? (
-          <dl class="gap-14 lg:columns-2">
-            {specs.map(([name, value]) => (
-              <div class="grid break-inside-avoid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 border-b border-border py-3">
-                <dt class="text-muted-foreground">{name}</dt>
-                <dd class="break-words font-medium">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : (
-          <p class="max-w-[65ch] leading-relaxed text-muted-foreground">
-            We have no confirmed specifications for this product yet. The store page lists the maker's own.
-          </p>
-        )}
-      </section>
+          <section
+            id="specifications"
+            aria-labelledby="heading-specifications"
+            class="scroll-mt-[calc(var(--header-height)+1.5rem)] border-t border-border pt-10"
+          >
+            <h2 id="heading-specifications" class="mb-4 font-display text-2xl font-bold tracking-tight">Specifications</h2>
+            {specs.length > 0 ? (
+              <dl class="gap-14 lg:columns-2">
+                {specs.map(([name, value]) => (
+                  <div class="grid break-inside-avoid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 border-b border-border py-3">
+                    <dt class="text-muted-foreground">{name}</dt>
+                    <dd class="break-words font-medium">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p class="max-w-[65ch] leading-relaxed text-muted-foreground">
+                We have no confirmed specifications for this product yet. The store page lists the maker's own.
+              </p>
+            )}
+          </section>
 
-      <section id="additional-info" aria-labelledby="tab-additional-info" class="pt-8" data-panel>
-        <h2 class="mb-4 font-display text-2xl font-bold tracking-tight" data-panel-title>Additional info</h2>
-        <p class="max-w-[65ch] leading-relaxed text-muted-foreground">
-          Use these numbers to check that a store is selling this exact product.
-        </p>
-        <!-- Styled after the label on the back of a device. -->
-        <div class="mt-6 grid max-w-3xl gap-8 rounded-md border-2 border-neutral-900 bg-white p-6 text-neutral-900 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-          <dl class="space-y-2">
-            {references.map(([name, value]) => (
-              <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-3">
-                <dt class="text-neutral-600">{name}</dt>
-                <dd class="break-words font-semibold tabular-nums">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          {barcode && (
-            <figure class="w-56 max-w-full text-center">
-              <svg viewBox="-9 0 113 36" role="img" aria-label={`Barcode ${code}`} shape-rendering="crispEdges">
-                <path d={barcode} fill="#000" />
-              </svg>
-              <figcaption class="mt-1 text-sm tabular-nums tracking-widest">{code}</figcaption>
-            </figure>
-          )}
+          <section
+            id="additional-info"
+            aria-labelledby="heading-additional-info"
+            class="scroll-mt-[calc(var(--header-height)+1.5rem)] border-t border-border pt-10"
+          >
+            <h2 id="heading-additional-info" class="mb-4 font-display text-2xl font-bold tracking-tight">Additional info</h2>
+            <p class="max-w-[65ch] leading-relaxed text-muted-foreground">
+              Use these numbers to check that a store is selling this exact product.
+            </p>
+            <!-- Styled after the label on the back of a device. -->
+            <div class="mt-6 grid max-w-3xl gap-8 border-2 border-neutral-900 bg-white p-6 text-neutral-900 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+              <dl class="space-y-2">
+                {references.map(([name, value]) => (
+                  <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-3">
+                    <dt class="text-neutral-600">{name}</dt>
+                    <dd class="break-words font-semibold tabular-nums">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {barcode && (
+                <figure class="w-56 max-w-full text-center">
+                  <svg viewBox="-9 0 113 36" role="img" aria-label={`Barcode ${code}`} shape-rendering="crispEdges">
+                    <path d={barcode} fill="#000" />
+                  </svg>
+                  <figcaption class="mt-1 text-sm tabular-nums tracking-widest">{code}</figcaption>
+                </figure>
+              )}
+            </div>
+          </section>
         </div>
-      </section>
+
+        <nav aria-label="On this page" class="hidden lg:block">
+          <div class="sticky top-[calc(var(--header-height)+1.5rem)]">
+            <p class="eyebrow mb-3 text-muted-foreground">On this page</p>
+            <ul class="space-y-1 border-l border-border text-sm">
+              {tabs.map((tab) => (
+                <li>
+                  <a
+                    href={`#${tab.id}`}
+                    class="-ml-px block border-l-2 border-transparent py-1 pl-4 text-foreground/70 transition-colors hover:border-foreground hover:text-foreground"
+                  >
+                    {tab.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+      </div>
     </div>
-
-    <script>
-      const root = document.querySelector<HTMLElement>("[data-tabs]");
-      if (root) {
-        const list = root.querySelector<HTMLElement>("[role=tablist]")!;
-        const tabs = [...list.querySelectorAll<HTMLButtonElement>("[role=tab]")];
-        const panels = [...root.querySelectorAll<HTMLElement>("[data-panel]")];
-        const select = (i: number) => {
-          tabs.forEach((tab, n) => {
-            tab.setAttribute("aria-selected", String(n === i));
-            tab.tabIndex = n === i ? 0 : -1;
-            panels[n].hidden = n !== i;
-          });
-        };
-        list.hidden = false;
-        panels.forEach((panel) => {
-          panel.setAttribute("role", "tabpanel");
-          panel.querySelector<HTMLElement>("[data-panel-title]")!.hidden = true;
-        });
-        tabs.forEach((tab, i) => {
-          tab.addEventListener("click", () => {
-            select(i);
-            history.replaceState(null, "", `#${panels[i].id}`);
-          });
-          tab.addEventListener("keydown", (event) => {
-            const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: -1 }[event.key];
-            if (next === undefined) return;
-            event.preventDefault();
-            const target = tabs.at(next % tabs.length)!;
-            target.focus();
-            target.click();
-          });
-        });
-        const open = () => select(Math.max(0, panels.findIndex((p) => `#${p.id}` === location.hash)));
-        open();
-        addEventListener("hashchange", open);
-      }
-    </script>
 
     <!-- Related products -->
     {related.length > 0 && (
       <div class="mx-auto max-w-site px-5 pb-20 sm:px-6 lg:px-10">
         <div class="border-t border-border pt-10">
           <h2 class="font-display text-2xl font-bold tracking-tight">More in {product.category_name}</h2>
-          <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul class="grid-cards col-rules-2-4 mt-6 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((item) => (
               <li>
-                <a
-                  href={`/products/${item.slug}/`}
-                  class="group flex flex-col rounded-xl border border-border bg-surface p-4 transition-shadow hover:shadow-md"
-                >
-                  <div class="mb-3 flex h-36 items-center justify-center overflow-hidden rounded-lg bg-muted">
-                    {item.image_url ? (
-                      <img
-                        src={item.image_url}
-                        alt={item.title}
-                        class="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <span class="text-3xl opacity-20" aria-hidden="true">📦</span>
-                    )}
-                  </div>
-                  <p class="font-semibold leading-snug group-hover:text-primary transition-colors line-clamp-2 flex-1 text-sm">
-                    {item.title}
-                  </p>
-                  {item.min_price != null && (
-                    <p class="mt-2 text-sm font-semibold text-primary">
-                      From ${item.min_price.toFixed(2)}
-                    </p>
-                  )}
-                </a>
+                <ProductTile slug={item.slug} title={item.title} image_url={item.image_url} min_price={item.min_price} />
               </li>
             ))}
           </ul>

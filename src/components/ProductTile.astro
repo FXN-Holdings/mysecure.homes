@@ -1,0 +1,51 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  image_url: string | null;
+  category_name?: string | null;
+  brand_name?: string | null;
+  min_price?: number | null;
+  eager?: boolean;
+}
+
+const {
+  slug,
+  title,
+  image_url,
+  category_name = null,
+  brand_name = null,
+  min_price = null,
+  eager = false,
+} = Astro.props;
+
+const usd = (n: number) => `$${n.toFixed(2)}`;
+---
+
+<a href={`/products/${slug}/`} class="story-tile flex h-full flex-col">
+  <div class="story-frame flex aspect-square items-center justify-center">
+    {
+      image_url ? (
+        <img
+          src={image_url}
+          alt={title}
+          class="h-full w-full object-contain p-4"
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+        />
+      ) : (
+        <span class="text-xs text-muted-foreground">No photo</span>
+      )
+    }
+  </div>
+  <div class="flex flex-1 flex-col pt-3.5">
+    {category_name && <p class="eyebrow text-muted-foreground">{category_name}</p>}
+    <p class="story-headline mt-2 line-clamp-2 flex-1 text-pretty font-display text-base leading-snug font-bold">
+      {title}
+    </p>
+    {brand_name && <p class="mt-1 text-xs text-muted-foreground">{brand_name}</p>}
+    {min_price != null && (
+      <p class="mt-2 font-mono text-sm font-semibold text-primary">From {usd(min_price)}</p>
+    )}
+  </div>
+</a>

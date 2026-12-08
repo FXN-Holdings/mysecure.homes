@@ -42,15 +42,13 @@ const safeSocials = siteConfig.socials.map((item) => ({
     <div>
       <h2 class="eyebrow text-muted-foreground">About</h2>
       <ul class="mt-4 space-y-2 text-sm">
+        <li><a href="/" class="story-link">Home</a></li>
         <li><a href="/about/" class="story-link">About</a></li>
-        <li><a href="/contact/" class="story-link">Contact</a></li>
         <li><a href="/contact/" class="story-link">Advertise</a></li>
-        <li><a href="/#newsletter" class="story-link">Newsletter</a></li>
-        <li><a href="/privacy/" class="story-link">Privacy</a></li>
-        <li><a href="/articles/" class="story-link">All Articles</a></li>
         <li><a href="/authors/" class="story-link">Authors</a></li>
         <li><a href="/rss.xml" class="story-link">RSS</a></li>
         <li><a href="/sitemap-index.xml" class="story-link">Sitemap</a></li>
+        <li><a href="/contact/" class="story-link">Contact Us</a></li>
       </ul>
     </div>
 
@@ -82,6 +80,7 @@ const safeSocials = siteConfig.socials.map((item) => ({
             </li>
           ))
         }
+        <li><a href="/articles/" class="story-link">All Articles</a></li>
       </ul>
     </div>
   </div>
@@ -91,7 +90,7 @@ const safeSocials = siteConfig.socials.map((item) => ({
       class="mx-auto flex max-w-site flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-10"
     >
       <p>Copyright 2026 {siteConfig.name}.</p>
-      <p>Built with Astro for fast editorial publishing.</p>
+      <a href="/privacy/" class="story-link">Privacy</a>
     </div>
   </div>
 </footer>

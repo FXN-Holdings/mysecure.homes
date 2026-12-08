@@ -1,0 +1,65 @@
+---
+interface Props {
+  page: number;
+  totalPages: number;
+  hrefFor: (page: number) => string;
+  label?: string;
+}
+
+const { page, totalPages, hrefFor, label = "Pagination" } = Astro.props;
+
+const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
+  .filter((n) => n === 1 || n === totalPages || Math.abs(n - page) <= 1)
+  .reduce<(number | "…")[]>((acc, n, i, arr) => {
+    if (i > 0 && n - (arr[i - 1] as number) > 1) acc.push("…");
+    acc.push(n);
+    return acc;
+  }, []);
+---
+
+{
+  totalPages > 1 && (
+    <nav class="flex flex-wrap items-center justify-between gap-4" aria-label={label}>
+      {page > 1 ? (
+        <a href={hrefFor(page - 1)} class="button-quiet inline-flex min-h-9 items-center px-3.5 font-mono text-[10px] font-semibold tracking-[0.22em] uppercase">
+          Previous
+        </a>
+      ) : (
+        <span class="eyebrow px-3.5 text-muted-foreground/50">Previous</span>
+      )}
+
+      <ul class="flex items-center gap-1.5">
+        {pages.map((n) => (
+          <li>
+            {n === "…" ? (
+              <span class="px-1 text-sm text-muted-foreground" aria-hidden="true">
+                …
+              </span>
+            ) : (
+              <a
+                href={hrefFor(n)}
+                aria-current={n === page ? "page" : undefined}
+                class:list={[
+                  "grid h-9 w-9 place-items-center border font-mono text-xs transition-colors",
+                  n === page
+                    ? "border-primary bg-primary text-primary-foreground!"
+                    : "border-border-strong text-foreground hover:border-foreground",
+                ]}
+              >
+                {n}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      {page < totalPages ? (
+        <a href={hrefFor(page + 1)} class="button-quiet inline-flex min-h-9 items-center px-3.5 font-mono text-[10px] font-semibold tracking-[0.22em] uppercase">
+          Next
+        </a>
+      ) : (
+        <span class="eyebrow px-3.5 text-muted-foreground/50">Next</span>
+      )}
+    </nav>
+  )
+}
