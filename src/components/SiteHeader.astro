@@ -82,7 +82,7 @@ const currentPath = Astro.url.pathname;
         aria-controls="site-search-dialog"
         aria-expanded="false"
         data-site-search-toggle
-        aria-label="Search Semnal stories"
+        aria-label={`Search ${siteConfig.name}`}
       >
         <Icon name="search" class="h-4 w-4 text-muted-foreground" />
       </a>
@@ -157,7 +157,7 @@ const currentPath = Astro.url.pathname;
           data-site-search-toggle
         >
           <Icon name="search" class="h-4 w-4 text-muted-foreground" />
-          <span class="sr-only">Search Semnal stories</span>
+          <span class="sr-only">Search {siteConfig.name}</span>
         </a>
       </div>
       <a
@@ -215,7 +215,7 @@ const currentPath = Astro.url.pathname;
     aria-labelledby="site-search-dialog-title"
   >
     <div class="flex items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-5">
-      <p id="site-search-dialog-title" class="eyebrow text-muted-foreground">Search Semnal</p>
+      <p id="site-search-dialog-title" class="eyebrow text-muted-foreground">Search {siteConfig.name}</p>
       <button
         type="button"
         class="site-search-close inline-grid h-9 w-9 place-items-center text-muted-foreground hover:text-foreground"
@@ -227,7 +227,7 @@ const currentPath = Astro.url.pathname;
       </button>
     </div>
     <form action="/search/" method="get" role="search" class="site-search" data-site-search-form>
-      <label for="site-search-dialog-input" class="sr-only">Search Semnal stories</label>
+      <label for="site-search-dialog-input" class="sr-only">Search {siteConfig.name}</label>
       <div class="site-search-field site-search-dialog-field">
         <Icon name="search" class="h-5 w-5 text-muted-foreground" />
         <input
