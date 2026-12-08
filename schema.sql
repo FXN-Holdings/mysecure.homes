@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS products (
   mpn          TEXT,
   upc          TEXT,
   ean          TEXT,
+  highlights   TEXT, -- JSON array of strings
   created_at   TEXT DEFAULT (datetime('now')),
   updated_at   TEXT DEFAULT (datetime('now'))
 );
