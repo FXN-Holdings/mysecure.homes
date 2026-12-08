@@ -348,7 +348,7 @@ a {
   color: inherit;
 }
 
-/* Libre Franklin is drawn wide; display sizes want the tracking pulled back in.
+/* Inter at display sizes wants the tracking pulled back slightly.
    It goes in the base layer so a `tracking-*` utility in the markup still wins. */
 @layer base {
   .font-display {
