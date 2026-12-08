@@ -36,7 +36,7 @@ const url = new URL(Astro.request.url);
 const categorySlug = url.searchParams.get("category") ?? "";
 const brandSlug    = url.searchParams.get("brand") ?? "";
 const sort         = url.searchParams.get("sort") ?? "title";
-const page         = Math.max(1, parseInt(url.searchParams.get("page") ?? "1", 10));
+const page         = Math.min(1000, Math.max(1, parseInt(url.searchParams.get("page") ?? "1", 10) || 1));
 const offset       = (page - 1) * PAGE_SIZE;
 
 const sortMap: Record<string, string> = {
@@ -45,7 +45,7 @@ const sortMap: Record<string, string> = {
   "price-desc": "min_price DESC NULLS LAST",
   "newest":     "p.id DESC",
 };
-const orderBy = sortMap[sort] ?? sortMap["title"];
+const orderBy = sortMap[Object.hasOwn(sortMap, sort) ? sort : "title"];
 
 if (db) {
   // Build dynamic WHERE

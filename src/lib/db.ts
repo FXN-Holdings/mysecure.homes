@@ -6,16 +6,22 @@
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import catalog from "../../data/catalog.json";
 
+// Columns the pages use. Every table exists even when the export has no rows for it.
+const tables = {
+  brands: ["id", "slug", "name", "logo_url"],
+  product_categories: ["id", "slug", "name", "description"],
+  products: ["id", "slug", "title", "brand_id", "category_id", "description", "content", "image_url", "asin", "mpn", "upc", "ean", "highlights", "specs"],
+  offers: ["product_id", "retailer", "price", "original_price", "affiliate_url", "in_stock"],
+  direct_links: ["product_id", "retailer", "url", "price", "checked_at"],
+};
+
 const sqlite = new DatabaseSync(":memory:");
-for (const [table, rows] of Object.entries(catalog as Record<string, Record<string, SQLInputValue>[]>)) {
-  const columns = Object.keys(rows[0] ?? {});
-  if (!columns.length) continue;
+for (const [table, columns] of Object.entries(tables)) {
   sqlite.exec(`CREATE TABLE ${table} (${columns.map((c) => (c === "id" ? "id INTEGER PRIMARY KEY" : c)).join(", ")})`);
-  const insert = sqlite.prepare(`INSERT INTO ${table} (${columns.join(", ")}) VALUES (${columns.map(() => "?").join(", ")})`);
-  for (const row of rows) insert.run(...columns.map((c) => row[c]));
+  const insert = sqlite.prepare(`INSERT INTO ${table} VALUES (${columns.map(() => "?").join(", ")})`);
+  for (const row of (catalog as unknown as Record<string, Record<string, SQLInputValue>[]>)[table]) insert.run(...columns.map((c) => row[c] ?? null));
 }
-// The pages join these even when there are no categories yet.
-sqlite.exec(`CREATE TABLE IF NOT EXISTS product_categories (id INTEGER PRIMARY KEY, slug, name, description);
+sqlite.exec(`
   CREATE INDEX idx_products_brand ON products(brand_id);
   CREATE INDEX idx_products_category ON products(category_id);
   CREATE INDEX idx_offers_product ON offers(product_id);

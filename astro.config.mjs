@@ -4,13 +4,30 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { unified } from "@astrojs/markdown-remark";
 import rehypeSlug from "rehype-slug";
+import { readFileSync } from "node:fs";
 import { siteConfig } from "./src/config/site.ts";
+import { productCategories } from "./src/config/productCategories.ts";
 
 import node from "@astrojs/node";
 
+/** @type {{ products: { slug: string }[], brands: { slug: string }[] }} */
+const catalog = JSON.parse(readFileSync(new URL("./data/catalog.json", import.meta.url), "utf8"));
+
 export default defineConfig({
   site: siteConfig.siteUrl,
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // Product pages are rendered by the server, so the sitemap cannot find them by itself.
+      customPages: [
+        ...catalog.products.map((p) => `/products/${p.slug}/`),
+        ...catalog.brands.map((b) => `/brands/${b.slug}/`),
+        ...productCategories.map((c) => `/categories/${c.slug}/`),
+      ].map((path) => siteConfig.siteUrl + path),
+      filter: (page) => !page.endsWith("/new-home/"),
+    }),
+  ],
+
+  image: { endpoint: { route: "/_image", entrypoint: "./src/lib/image-endpoint.ts" } },
 
   markdown: {
     processor: unified({
