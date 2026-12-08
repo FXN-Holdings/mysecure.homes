@@ -22,6 +22,10 @@ CREATE TABLE IF NOT EXISTS products (
   category_id  INTEGER REFERENCES product_categories(id),
   description  TEXT,
   image_url    TEXT,
+  asin         TEXT,
+  mpn          TEXT,
+  upc          TEXT,
+  ean          TEXT,
   created_at   TEXT DEFAULT (datetime('now')),
   updated_at   TEXT DEFAULT (datetime('now'))
 );
