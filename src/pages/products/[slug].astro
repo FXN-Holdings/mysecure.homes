@@ -65,7 +65,6 @@ interface RelatedProduct {
 let product: Product | null = null;
 let stores: Store[] = [];
 let related: RelatedProduct[] = [];
-let recentlyAdded: RelatedProduct[] = [];
 
 if (db && slug) {
   const row = await db
@@ -142,23 +141,6 @@ if (db && slug) {
         .all<RelatedProduct>();
       related = relatedRows.results ?? [];
     }
-
-    // The export sorts products by creation date before assigning `id`, so the
-    // highest ids are the most recently added products (see mysecure-catalog.mjs
-    // in the PIM repo).
-    const recentRows = await db
-      .prepare(
-        `SELECT p2.slug, p2.title, p2.image_url, MIN(o.price) AS min_price
-         FROM products p2
-         LEFT JOIN offers o ON o.product_id = p2.id AND o.in_stock = 1
-         WHERE p2.slug != ?
-         GROUP BY p2.id
-         ORDER BY p2.id DESC
-         LIMIT 5`,
-      )
-      .bind(slug)
-      .all<RelatedProduct>();
-    recentlyAdded = recentRows.results ?? [];
   }
 }
 
@@ -617,12 +599,12 @@ const productSchema = {
         </div>
 
         {
-          recentlyAdded.length > 0 && (
-            <aside aria-label="Recently added products" class="hidden lg:block">
+          related.length > 0 && (
+            <aside aria-label="Related products" class="hidden lg:block">
               <div class="sticky top-[calc(var(--header-height)+1.5rem)]">
-                <p class="eyebrow mb-3 text-muted-foreground">Recently added products</p>
+                <p class="eyebrow mb-3 text-muted-foreground">Related products</p>
                 <ul class="space-y-4 border-l border-border text-sm">
-                  {recentlyAdded.map((item) => (
+                  {related.slice(0, 5).map((item) => (
                     <li class="-ml-px border-l-2 border-transparent pl-4">
                       <a href={`/products/${item.slug}/`} class="group flex items-center gap-3">
                         <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-white">
