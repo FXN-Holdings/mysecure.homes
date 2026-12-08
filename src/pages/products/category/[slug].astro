@@ -1,7 +1,7 @@
 ---
 export const prerender = false;
 
-import { env } from "cloudflare:workers";
+import { db } from "@/lib/db";
 import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
@@ -10,7 +10,6 @@ import { siteConfig } from "@/config/site";
 import { visiblePosts } from "@/lib/posts";
 
 const { slug } = Astro.params;
-const db = (env as Env).DB ?? null;
 
 interface CategoryDetail {
   id: number;

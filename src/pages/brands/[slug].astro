@@ -1,12 +1,11 @@
 ---
 export const prerender = false;
 
-import { env } from "cloudflare:workers";
+import { db } from "@/lib/db";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { siteConfig } from "@/config/site";
 
 const { slug } = Astro.params;
-const db = (env as Env).DB ?? null;
 
 interface Brand {
   id: number;

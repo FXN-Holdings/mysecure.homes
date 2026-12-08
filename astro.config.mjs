@@ -6,7 +6,7 @@ import { unified } from "@astrojs/markdown-remark";
 import rehypeSlug from "rehype-slug";
 import { siteConfig } from "./src/config/site.ts";
 
-import cloudflare from "@astrojs/cloudflare";
+import node from "@astrojs/node";
 
 export default defineConfig({
   site: siteConfig.siteUrl,
@@ -25,5 +25,13 @@ export default defineConfig({
     },
   },
 
-  adapter: cloudflare(),
+  adapter: node({ mode: "standalone" }),
+  // deploy.sh builds into dist-new and swaps it in.
+  outDir: process.env.OUT_DIR || "./dist",
+  redirects: {
+    "/newsletter": "/",
+    "/special-offers": "/",
+    "/brands": "/articles/",
+    "/site-map": "/articles/",
+  },
 });

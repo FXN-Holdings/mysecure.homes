@@ -1,7 +1,7 @@
 ---
 export const prerender = false;
 
-import { env } from "cloudflare:workers";
+import { db } from "@/lib/db";
 import { getCollection } from "astro:content";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
@@ -26,7 +26,6 @@ interface BrandRow    { id: number; name: string; slug: string; count: number }
 
 const PAGE_SIZE = 20;
 
-const db = (env as Env).DB ?? null;
 let products: ProductRow[] = [];
 let categories: CategoryRow[] = [];
 let brands: BrandRow[] = [];

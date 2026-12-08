@@ -25,11 +25,22 @@ export data at all.
 | Layer | Choice |
 |---|---|
 | Framework | **Astro 7 + Tailwind 4** — the `semnal` theme from [`FXN-Holdings/XOCO-Themes`](https://github.com/FXN-Holdings/XOCO-Themes/tree/main/themes/semnal) |
-| Output | Static `dist/` — no server, no port |
-| Hosting | **Cloudflare Pages** |
-| Images | **Cloudflare R2** behind `media.mysecure.homes` |
-| Product data | **AtroPIM** (`pim.fxnstudio.com`), exported to JSON at build time |
+| Output | Articles and pages built ahead; product, brand and category pages rendered by the Node server |
+| Hosting | **Our own server** (see below), not Cloudflare Pages |
+| Product data | **AtroPIM** (`pim.fxnstudio.com`), exported to `data/catalog.json`; Cloudflare D1 is no longer used |
 | Forms | Pages Function + Resend |
+
+---
+
+## Hosting (since 9 Dec 2026)
+
+Preview: <https://dev.mysecure.homes> (hidden from search engines). The main domain is still on FreshStore, which also runs its DNS and email records.
+
+- Folder `/opt/sites/mysecure.homes`, branch `local-hosting`; `mysecure-homes.service` on 127.0.0.1:3015, log `/var/log/mysecure-homes.log`, nginx `/etc/nginx/sites-available/dev.mysecure.homes`.
+- Deploy: commit, then `./deploy.sh` (builds aside, swaps, rolls back if the site does not answer). Pushing does not deploy.
+- Product data: `node /opt/projects/pim.fxnstudio.com/sync/bin/export-mysecure.mjs --write`, then commit and deploy. Never edit `data/catalog.json` by hand.
+- `src/lib/db.ts` loads that file into an in-memory SQLite database with the same calls as D1, so page queries work unchanged.
+- Redirects for old addresses are in `astro.config.mjs`. The Pages project, D1 database and R2 bucket still exist, unused.
 
 ---
 
