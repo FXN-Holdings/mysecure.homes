@@ -305,7 +305,7 @@ const productSchema = {
         </h1>
         {
           (product.upc || product.ean) && (
-            <p class="mt-1.5 font-mono text-xs tracking-wide text-muted-foreground">
+            <p class="mt-1.5 font-mono text-sm tracking-wide text-muted-foreground">
               {[product.upc && `UPC: ${product.upc}`, product.ean && `EAN: ${product.ean}`]
                 .filter(Boolean)
                 .join(" · ")}
