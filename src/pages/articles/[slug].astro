@@ -432,6 +432,71 @@ const structuredData = [
 </script>
 
 <script>
+  // Transform inline FAQ section in article body into a styled accordion.
+  document.addEventListener("DOMContentLoaded", () => {
+    const body = document.querySelector(".article-body");
+    if (!body) return;
+
+    const h2s = Array.from(body.querySelectorAll("h2"));
+    const faqH2 = h2s.find((h) => /faq|frequently\s+asked/i.test(h.textContent ?? ""));
+    if (!faqH2) return;
+
+    // Find all h3+answer pairs between this h2 and the next h2
+    const items: { question: string; answerHtml: string; id: string }[] = [];
+    let el: Element | null = faqH2.nextElementSibling;
+    while (el && el.tagName !== "H2") {
+      if (el.tagName === "H3") {
+        const question = el.textContent?.trim() ?? "";
+        const id = el.id || question.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+        let answerHtml = "";
+        let next = el.nextElementSibling;
+        while (next && next.tagName !== "H3" && next.tagName !== "H2") {
+          answerHtml += next.outerHTML;
+          next = next.nextElementSibling;
+        }
+        if (question) items.push({ question, answerHtml, id });
+      }
+      el = el.nextElementSibling;
+    }
+    if (items.length === 0) return;
+
+    // Build the accordion section
+    const section = document.createElement("div");
+    section.className = "article-faq-section";
+    section.id = faqH2.id || "frequently-asked-questions";
+
+    const heading = document.createElement("h2");
+    heading.className = "faq-heading";
+    heading.textContent = "Frequently Asked Questions";
+    section.appendChild(heading);
+
+    const plusIcon = `<svg class="faq-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>`;
+
+    items.forEach(({ question, answerHtml }) => {
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.innerHTML = `<span>${question}</span>${plusIcon}`;
+      const answer = document.createElement("div");
+      answer.className = "faq-answer";
+      answer.innerHTML = answerHtml;
+      details.appendChild(summary);
+      details.appendChild(answer);
+      section.appendChild(details);
+    });
+
+    // Remove the original h2 and all content up to next h2
+    const toRemove: Element[] = [faqH2];
+    let rem: Element | null = faqH2.nextElementSibling;
+    while (rem && rem.tagName !== "H2") {
+      toRemove.push(rem);
+      rem = rem.nextElementSibling;
+    }
+    faqH2.parentNode?.insertBefore(section, faqH2);
+    toRemove.forEach((n) => n.remove());
+  });
+</script>
+
+<script>
   // Merge "Sources" links into "Useful resources" and render as Further reading card.
   document.addEventListener("DOMContentLoaded", () => {
     const body = document.querySelector(".article-body");
@@ -774,5 +839,76 @@ const structuredData = [
 
   :global(.further-reading-wrap li a:hover) {
     text-decoration: underline;
+  }
+
+  /* Article inline FAQ accordion */
+  :global(.article-faq-section) {
+    margin: 3.25rem 0 1.25rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+
+  :global(.article-faq-section .faq-heading) {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.018em;
+    line-height: 1.25;
+    color: var(--foreground);
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  :global(.article-faq-section details) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  :global(.article-faq-section details:first-of-type) {
+    border-top: 1px solid var(--border);
+  }
+
+  :global(.article-faq-section summary) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--foreground);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  :global(.article-faq-section summary::-webkit-details-marker) {
+    display: none;
+  }
+
+  :global(.article-faq-section summary .faq-icon) {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--primary);
+    transition: transform 200ms ease;
+  }
+
+  :global(.article-faq-section details[open] summary .faq-icon) {
+    transform: rotate(45deg);
+  }
+
+  :global(.article-faq-section .faq-answer) {
+    padding-bottom: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.72;
+    color: color-mix(in oklch, var(--foreground) 80%, transparent);
+    text-wrap: pretty;
+  }
+
+  :global(.article-faq-section .faq-answer p) {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
   }
 </style>
