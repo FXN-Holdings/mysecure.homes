@@ -115,7 +115,7 @@ const imageLoading = eager ? "eager" : "lazy";
   variant === "horizontal" && (
     <a
       href={href}
-      class="story-tile group grid grid-cols-[64px_minmax(0,1fr)] items-start gap-4 border-b border-border py-4 last:border-b-0"
+      class="story-tile group grid grid-cols-[64px_minmax(0,1fr)] items-start gap-5 border-b border-border py-4 last:border-b-0"
     >
       <div class="story-frame aspect-square">
         <Image
@@ -133,7 +133,7 @@ const imageLoading = eager ? "eager" : "lazy";
         <h3 class="story-headline mt-2 font-display text-base leading-[1.18] font-bold text-balance md:text-[1.05rem]">
           {data.title}
         </h3>
-        <p class="mt-2 font-mono text-[11px] text-muted-foreground">
+        <p class="story-meta mt-2 font-mono text-[11px] text-muted-foreground">
           {dateLabel} / {readLabel}
         </p>
       </div>
