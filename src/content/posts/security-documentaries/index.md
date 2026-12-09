@@ -1,10 +1,10 @@
 ---
-title: "Must-Watch Home Security Documentaries and Movies"
+title: "Home Security Documentaries Worth Watching, and What to Do After"
 seo:
-  title: "Top Home Security Documentaries to Watch"
-  description: "Discover must-watch documentaries and movies that reveal the importance of home security and keeping your loved ones safe."
+  title: "Home Security Documentaries Worth Watching"
+  description: "Three documentaries on data, surveillance and hacking, plus police advice on burglary and UK guidance on securing smart cameras once the credits roll."
   canonical: "https://mysecure.homes/articles/security-documentaries"
-excerpt: "Explore eye-opening films about home safety."
+excerpt: "The Great Hack, We Live in Public and We Are Legion cover data, surveillance and hacking. Here's what each one does and doesn't show, plus police advice on burglary and UK guidance on securing smart cameras."
 category: "Home Automation"
 date: 2026-09-23
 author:
@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.jpg
+  src: "./cover.jpg"
   alt: "Must-Watch Home Security Documentaries and Movies"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/security-documentaries"
@@ -20,56 +20,113 @@ trending: false
 draft: false
 ---
 
-<p>If you're looking to dive into the world of home security, there are some gripping home security documentaries and movies you won’t want to miss. They not only entertain, but they also shed light on the importance of protecting your home and family. Grab some popcorn, settle in, and get ready to learn a thing or two!</p>
+Three documentaries are worth your time: The Great Hack, We Live in Public and We Are Legion. All three tell real stories. None of them is fiction. They're about data, surveillance and hacking, not break-ins. So watch them alongside police advice on locks and lighting, plus the UK's official guidance on securing smart cameras.
 
-<p>One standout is "The Great Hack." This Netflix documentary explores how personal data can shape decisions, including your security systems. It shows just how interconnected our lives are and how important it is to stay informed about digital safety. This film is a real eye-opener about the vulnerabilities we all face, both online and offline.</p>
+**Quick pick**
 
-<p>Another must-watch is "The Takedown." This film mixes crime, technology, and home security in a thrilling way. It dives into how advanced tech is used to outsmart criminals. You’ll see just how crucial it is to stay a step ahead with your own security measures. You’ll probably find yourself feeling inspired to step up your home security game after watching it!</p>
+- Want to see how your personal data gets used? Watch The Great Hack.
+- Curious what living on camera does to people? Watch We Live in Public.
+- Interested in hacking as a form of protest? Watch We Are Legion.
+- If break-ins are your main worry, skip the films. The burglary figures and police tips below will help you more.
 
-<p>Don’t forget about "The Intruder," a gripping drama based on true events. It showcases the impact of home invasions and how terrifying they can be. This movie serves as a reminder of why investing in home security measures, like cameras and alarms, is so vital. It’ll definitely get you thinking about your own safety.</p>
+## Which documentaries are worth watching?
 
-<p>Home security documentaries and movies can be a fun way to educate yourself, and these picks are sure to leave an impression. Whether you’re just starting your home security journey or looking to reinforce what you already know, these films will keep you entertained while providing some serious food for thought!</p><h2>Pros</h2>
+### The Great Hack (2019)
 
-<ul>
-<li>Provides real-life insights into security challenges and solutions.</li>
+[The Great Hack](https://www.digitaltrends.com/movies/9-best-tech-documentaries/) was made by Karim Amer and Jehane Noujaim and released in early 2019. It covers the Cambridge Analytica scandal, in which data was harvested from millions of Facebook users. The scandal was so big that the film also covers the Trump campaign and the UK's Brexit Leave campaign. Digital Trends calls it "a powerful, compelling look at how user data can be weaponized". It also says the film turns dry, complex material into a "deeply unsettling narrative that grips throughout."
 
-<li>Highlights advancements in technology and smart home security products.</li>
+What it does: shows how data collected online can be turned against the people it came from. What it doesn't do: show you how to lock a door or set up a camera. If you want home security tips tonight, it's the wrong choice.
 
-<li>Stirs conversations about safety and community awareness.</li>
+### We Live in Public
 
-<li>Encourages proactive steps towards home security awareness.</li>
+[We Live in Public](https://www.digitaltrends.com/movies/9-best-tech-documentaries/) was edited from more than 5,000 hours of footage shot over 10 years. Digital Trends describes it as a "fascinating, funny, and sometimes disturbing document of dot-com era excess." It says the film still asks probing questions about our connected world today.
 
-<li>Offers diverse perspectives on crime and prevention strategies.</li>
-</ul>
+Watch it if you've wondered what being watched all the time does to people. It's about a culture of constant filming, so it won't help you pick equipment.
 
+### We Are Legion (2012)
 
+[We Are Legion](https://www.digitaltrends.com/movies/9-best-tech-documentaries/) is a documentary about the "hacktivist" collective Anonymous. It's a good pick if you want to learn about that group. It isn't about home devices.
 
-[product id="484"]
+## What is the real Kevin Mitnick story behind the hacker headlines?
 
-<h2>Cons</h2>
+[Engadget](https://www.engadget.com/kevin-mitnick-formerly-the-worlds-most-wanted-hacker-has-passed-away-084912966.html) describes Kevin Mitnick as once one of the world's most wanted computer hackers. While on supervised release, he broke into Pacific Bell's voicemail computers. Then, as a fugitive in the 90s, he kept hacking cell networks and company and government websites.
 
-<ul>
-<li>Some may feel the documentaries can be a bit biased, focusing on sensationalism.</li>
+He was caught in 1995. The charges were illegal use of a telephone access device and computer fraud. He spent five years in prison, and by the time he was freed he called it a "vacation". After that he became a White Hat hacker and cybersecurity consultant. Engadget reported in July 2023 that he had died on July 16, aged 59.
 
-<li>Not all films provide practical advice on improving your own home security.</li>
+He went after phone networks and computer systems, not houses. That's worth remembering when a film blurs online hacking and physical break-ins together.
 
-<li>Home Security Documentaries may leave you feeling anxious about safety rather than informed.</li>
+## How realistic are film burglaries and home invasions?
 
-<li>Availability varies, so not all titles may be accessible on popular streaming platforms.</li>
+Films love the intruder who creeps in while the family sleeps. Real burglaries usually look different. [Secured by Design](https://www.securedbydesign.com/home-security), a UK police initiative, says most burglaries happen when nobody is home. It adds that most aren't planned. Opportunists commit them.
 
-<li>Some documentaries may feel outdated, lacking current technology and techniques.</li>
-</ul>
+There are a lot of them. The US [Bureau of Justice Statistics](https://bjs.ojp.gov/library/publications/victimization-during-household-burglary) estimated 3.7 million burglaries a year on average from 2003 to 2007.
 
+When a burglary does turn violent, the masked stranger is less common than films suggest. In violent burglaries, victims knew the offender 65% of the time. The offender was a stranger 28% of the time. Some household members were home and faced violence during a completed burglary. Of the injuries they suffered, 9% were serious and 36% were minor.
 
+So the typical case is an empty house picked by an opportunist. That's why police advice focuses on two things: making a home harder to get into and making it look occupied.
 
+## What do police actually recommend to deter burglars?
 
+Most burglars are opportunists, so the advice is about removing easy chances. None of these steps guarantees that a break-in won't happen.
 
-<h2>Final Thoughts on Home Security Films</h2>
+- **Lock up every time.** Lock doors and windows whenever you leave the house, even if you're only in the garden. Double-lock UPVC doors by lifting the handle and turning the key ([Secured by Design](https://www.securedbydesign.com/home-security)).
+- **Add physical and electronic layers.** [Victoria Police](https://www.police.vic.gov.au/preventing-home-burglaries) recommend a security screen door, a monitored alarm system, cameras and sensor lighting. Our guides to [smart home alarms](/articles/best-smart-home-alarms) and [outdoor LED lighting](/articles/led-outdoor-lighting-guide) cover the options.
+- **Look like someone's home.** Put lights, a radio or the TV on timers so they come on at sensible times. Victoria Police suggest changing those times now and then.
 
-<p>When it comes to protecting your home, knowledge is power. Home security films provide not just entertainment but also valuable insights into how to keep your space safe. They highlight real-life stories, expert advice, and various security measures that can make a huge difference.</p>
+::product:ring-alarm-8-piece-kit-home-security-system::
 
-<p>Many of these home security documentaries dive deep into the psychology of criminals. They can help you understand what makes a home an attractive target and how simple changes, like installing a security system or enhancing outdoor lighting, can deter would-be intruders. You'll start thinking like a criminal (in a good way), getting ideas on how to secure your home effectively.</p>
+## Can smart cameras really be hacked, as the films suggest?
 
-<p>Watching these films isn't just about the thrill; it’s about knowledge and preparation. The more informed you are, the better decisions you can make for your home. You’ll discover tips that you might not have thought about before, from the latest tech gadgets to old-school methods that still work wonders.</p>
+Yes, but it's uncommon. The UK [National Cyber Security Centre](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) (NCSC) says live feeds or images from smart cameras can be accessed by unauthorised users "in rare cases". That puts your privacy at risk.
 
-<p>In the end, home security documentaries are both engaging and practical. Why not take a break, grab some popcorn, and watch a few? You’ll walk away entertained and armed with new ideas for keeping your home safe and sound.</p>
+The usual weak point is boring. Some cameras ship with a default password set by the manufacturer. Those passwords are often well known or easy to guess, such as "admin" or "00000".
+
+## How do I secure my cameras and connected devices?
+
+The NCSC guidance comes down to three steps:
+
+1. **Change the default password.** Pick something secure. The [NCSC](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) suggests joining three random words you'll remember.
+2. **Keep it updated.** Update the camera regularly. If it has an option to install software updates automatically, turn it on so you don't have to think about it.
+3. **Check your router.** Consider turning off UPnP and port forwarding, because criminals can exploit them to reach devices like cameras. Your router's manual or the manufacturer's website will explain how.
+
+If you have cameras indoors, our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips) cover where to put them and when to switch them off.
+
+::product:tapo-c101-1080p-indoor-security-camera::
+
+## How do I come away informed rather than anxious?
+
+Keep the risks in proportion. The [NCSC](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) calls camera feed access rare. [Secured by Design](https://www.securedbydesign.com/home-security) says most burglaries hit empty homes and are carried out by opportunists.
+
+Pick one thing to do tonight. Change one default password, or set one lamp on a timer. Then use our [home security checklist](/articles/secure-your-home-checklist) to work through the rest at your own pace.
+
+::product:ge-cync-color-changing-smart-led-light-bulbs-with-matter-compatibility-bluetooth-wi-fi-alexa-google-home-4-pk::
+
+## FAQ
+
+### Should I confront someone breaking into my home?
+
+No. [Victoria Police](https://www.police.vic.gov.au/preventing-home-burglaries) say not to confront the thief. Get out or find a safe place.
+
+### Where should I keep my keys?
+
+Keep every key out of sight and away from the letterbox, car keys included. [Secured by Design](https://www.securedbydesign.com/home-security) warns that a tool can be used to hook keys through the letterbox.
+
+### Is it safe to post holiday photos while I'm away?
+
+Victoria Police advise against it. Don't advertise holiday plans online, and wait until you're back before uploading holiday photos ([Victoria Police](https://www.police.vic.gov.au/preventing-home-burglaries)).
+
+## Useful resources
+
+- [NCSC: Smart security cameras](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) - official UK steps for passwords, updates and router settings
+- [Secured by Design: Home security](https://www.securedbydesign.com/home-security) - UK police advice on locks, keys and everyday habits
+- [Victoria Police: Preventing home burglaries](https://www.police.vic.gov.au/preventing-home-burglaries) - tips on alarms, lighting, timers and what to do during a break-in
+- [Bureau of Justice Statistics: Victimization during household burglary](https://bjs.ojp.gov/library/publications/victimization-during-household-burglary) - US figures on burglary rates, offenders and injuries
+
+## Sources
+
+- [Digital Trends: Best tech documentaries](https://www.digitaltrends.com/movies/9-best-tech-documentaries/)
+- [Engadget: Kevin Mitnick has passed away](https://www.engadget.com/kevin-mitnick-formerly-the-worlds-most-wanted-hacker-has-passed-away-084912966.html)
+- [Bureau of Justice Statistics: Victimization during household burglary](https://bjs.ojp.gov/library/publications/victimization-during-household-burglary)
+- [Secured by Design: Home security](https://www.securedbydesign.com/home-security)
+- [Victoria Police: Preventing home burglaries](https://www.police.vic.gov.au/preventing-home-burglaries)
+- [NCSC: Smart security cameras](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home)
