@@ -226,21 +226,28 @@ const tocFiltered = toc.filter(
           </div>
         </div>
 
-        {/* Cover image — full width, no radius, transitions to cream */}
-        <figure class="relative mt-0 overflow-hidden">
-          <Image
-            src={data.cover.src}
-            alt={data.cover.alt}
-            widths={[640, 960, 1200, 1600, 2000]}
-            sizes="(min-width: 1328px) 1328px, 100vw"
-            loading="eager"
-            decoding="async"
-            class="article-fg-cover-img"
-          />
-          <figcaption class="article-fg-cover-credit">
-            Photo: <a href={data.cover.creditUrl} rel="noreferrer">{data.cover.creditName}</a>
-          </figcaption>
-        </figure>
+        {/* Cover image — rounded, contained, figcaption below */}
+        <div class="mx-auto max-w-site px-5 sm:px-6 lg:px-10">
+          <figure class="article-fg-cover-figure">
+            <Image
+              src={data.cover.src}
+              alt={data.cover.alt}
+              widths={[640, 960, 1200, 1600, 2000]}
+              sizes="(min-width: 1328px) 1240px, calc(100vw - 2.5rem)"
+              loading="eager"
+              decoding="async"
+              class="article-fg-cover-img"
+            />
+            {data.cover.creditName && (
+              <figcaption class="article-fg-cover-credit">
+                {data.cover.creditUrl
+                  ? <a href={data.cover.creditUrl} rel="noreferrer">{data.cover.creditName}</a>
+                  : data.cover.creditName
+                }
+              </figcaption>
+            )}
+          </figure>
+        </div>
       </header>
 
       {/* ── Cream paper body ── */}
@@ -914,36 +921,46 @@ const tocFiltered = toc.filter(
     color: var(--muted-foreground);
   }
 
+  .article-fg-cover-figure {
+    position: relative;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .article-fg-cover-figure {
+      margin-top: 3rem;
+    }
+  }
+
   .article-fg-cover-img {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 7;
-    object-fit: contain;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
     object-position: center;
-    border-radius: 8px;
+    border-radius: 1rem;
   }
 
   @media (min-width: 768px) {
     .article-fg-cover-img {
-      aspect-ratio: 16 / 6;
+      aspect-ratio: auto;
+      height: 540px;
     }
   }
 
   .article-fg-cover-credit {
-    position: absolute;
-    bottom: 0.5rem;
-    right: 0.75rem;
-    font-size: 0.7rem;
-    color: rgba(255, 255, 255, 0.55);
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
   }
 
   .article-fg-cover-credit a {
-    color: rgba(255, 255, 255, 0.65);
+    color: var(--muted-foreground);
     text-decoration: none;
   }
 
   .article-fg-cover-credit a:hover {
-    color: #fff;
+    color: var(--foreground);
   }
 
   /* ── Article body ── */
