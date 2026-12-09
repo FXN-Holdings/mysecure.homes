@@ -202,6 +202,24 @@ const priceUpdated = main?.updated
       timeZone: "UTC",
     }) + (main.updated.includes("T") ? " UTC" : "")
   : null;
+
+// The price box lists the three cheapest stores, the block under Additional info the rest.
+const imageOf = (retailer: string) => {
+  const logo = storeLogos[retailer];
+  if (!logo) return null;
+  const { symbol, ...image } = logo;
+  return { image, symbol };
+};
+/** The price box has no room for logo and name, so it only uses logos that say the name. */
+const topLogo = (retailer: string) => {
+  const found = imageOf(retailer);
+  return found && !found.symbol ? found.image : null;
+};
+const TOP_STORES = 3;
+const topStores = stores.slice(0, TOP_STORES);
+const moreStores = stores.slice(TOP_STORES);
+// The oldest of their price checks, so the date is true for every price in the block.
+const moreStoresChecked = moreStores.flatMap((s) => s.updated ?? []).sort()[0];
 const savingsPct =
   main?.price && main.was && main.was > main.price
     ? Math.round((1 - main.price / main.was) * 100)
@@ -253,6 +271,7 @@ const tabs = [
   { id: "specifications", label: "Specifications" },
   ...(faqs.length > 0 ? [{ id: "faq", label: "FAQ" }] : []),
   { id: "additional-info", label: "Additional info" },
+  ...(moreStores.length > 0 ? [{ id: "more-stores", label: "More stores" }] : []),
 ];
 
 const allPosts = visiblePosts(await getCollection("posts"));
@@ -414,7 +433,7 @@ const productSchema = {
               </p>
 
               <ul class="mt-4 divide-y divide-border border-y border-border">
-                {stores.map((store) => (
+                {topStores.map((store) => (
                   <li>
                     <a
                       href={store.url}
@@ -422,10 +441,10 @@ const productSchema = {
                       rel="noopener noreferrer sponsored"
                       class="group flex items-center justify-between gap-3 py-3"
                     >
-                      {storeLogos[store.retailer] ? (
+                      {topLogo(store.retailer) ? (
                         <span class="flex h-9 w-24 shrink-0 items-center justify-center rounded-md bg-white px-2 py-1.5 ring-1 ring-border">
                           <img
-                            {...storeLogos[store.retailer]}
+                            {...topLogo(store.retailer)}
                             alt={store.retailer}
                             class="h-full w-full object-contain"
                           />
@@ -449,6 +468,14 @@ const productSchema = {
                   </li>
                 ))}
               </ul>
+              {moreStores.length > 0 && (
+                <a
+                  href="#more-stores"
+                  class="mt-3 inline-block text-sm font-semibold text-primary! hover:underline"
+                >
+                  See {moreStores.length} more {moreStores.length === 1 ? "store" : "stores"}
+                </a>
+              )}
 
               <a
                 href={main.url}
@@ -764,6 +791,73 @@ const productSchema = {
               }
             </div>
           </section>
+
+          {
+            moreStores.length > 0 && (
+              <section
+                id="more-stores"
+                aria-labelledby="heading-more-stores"
+                class="scroll-mt-[calc(var(--header-height)+1.5rem)] overflow-hidden rounded-lg border border-border bg-surface"
+              >
+                <div class="border-b border-border bg-muted px-4 py-4 sm:px-5">
+                  <h2
+                    id="heading-more-stores"
+                    class="font-display text-lg leading-snug font-bold tracking-tight"
+                  >
+                    More places to buy {product.title}
+                  </h2>
+                  <p class="mt-1 text-xs! text-muted-foreground">
+                    {moreStoresChecked &&
+                      `Prices checked ${new Date(moreStoresChecked).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}. `}
+                    Confirm the price on the store's site.
+                  </p>
+                </div>
+                <ul role="list" class="divide-y divide-border">
+                  {moreStores.map((store, i) => (
+                    <li>
+                      <a
+                        href={store.url}
+                        target="_blank"
+                        rel="noopener noreferrer sponsored"
+                        class="group flex items-center gap-3 px-4 py-3.5 sm:px-5"
+                      >
+                        {imageOf(store.retailer) ? (
+                          <span class="flex h-10 w-20 shrink-0 items-center justify-center rounded-md bg-white px-2 py-1.5 ring-1 ring-border sm:w-24">
+                            <img
+                              {...imageOf(store.retailer)!.image}
+                              alt=""
+                              loading="lazy"
+                              class="h-full w-full object-contain"
+                            />
+                          </span>
+                        ) : (
+                          <span class="flex h-10 w-20 shrink-0 items-center justify-center rounded-md bg-muted text-xs font-bold text-muted-foreground sm:w-24">
+                            {TOP_STORES + i + 1}
+                          </span>
+                        )}
+                        <span class="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                          <span class="leading-snug font-semibold break-words">{store.retailer}</span>
+                          {store.price != null ? (
+                            <span class="shrink-0 font-bold tabular-nums">
+                              {usd(store.price)}{" "}
+                              <span class="text-xs font-normal text-muted-foreground">USD</span>
+                            </span>
+                          ) : (
+                            <span class="shrink-0 text-xs text-muted-foreground">
+                              Check store price
+                            </span>
+                          )}
+                        </span>
+                        <span class="button-primary shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap sm:px-4">
+                          View deal <span aria-hidden="true">→</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
         </div>
 
         {
