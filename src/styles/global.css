@@ -243,13 +243,14 @@ video {
   max-width: 100%;
 }
 
-a {
-  color: inherit;
-}
-
-/* Headings: bold, tight tracking. In the base layer, so a size, weight or
-   `tracking-*` utility in the markup still wins. */
+/* Links inherit their colour by default. In the base layer, so a `text-*`
+   utility on a link still wins (unlayered rules would beat layered utilities).
+   Headings: bold, tight tracking, same reasoning. */
 @layer base {
+  a {
+    color: inherit;
+  }
+
   h1,
   h2,
   h3,
