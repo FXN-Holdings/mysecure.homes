@@ -1,10 +1,10 @@
 ---
 title: "Travel Security: Phone, Luggage, Room and Home Checks Before You Go"
 seo:
-  title: "Travel Security: Phone, Luggage, Room & Home Checks"
-  description: "How to lock a lost phone, track luggage with an AirTag, check a rental for hidden cameras, and secure your home alarm before a trip."
+  title: "Travel Security: Phone, Bag, Room and Home Checks"
+  description: "Set up Find Hub on your phone, track checked bags with an AirTag, sweep rentals for hidden cameras and secure your empty home before you travel."
   canonical: "https://mysecure.homes/articles/travel-security-solutions-simplified"
-excerpt: "A practical guide to locking a lost Android phone, tracking checked luggage with an AirTag, checking a rental room for hidden cameras, and arming your home alarm before you travel."
+excerpt: "Set up remote lock and erase on your phone, put a tracker in checked bags, check rentals for hidden cameras and secure your empty home. Here's what each step does and where it falls short."
 category: "Outdoor Security"
 date: 2026-08-22
 author:
@@ -20,118 +20,151 @@ trending: false
 draft: false
 ---
 
-Travel security gear splits into four jobs: locking or erasing a lost phone, tracking a checked bag, checking a rental room for hidden cameras, and arming your home alarm before you leave. Each tool helps you respond faster or find something missing. None of them stop a theft or break-in from happening in the first place.
+Set up remote lock and erase on your phone before you leave, put a tracker in any checked bag, check your room for hidden cameras when you arrive, and arm your home before you lock the door. None of this stops a thief or a snoop. These tools help you respond faster when something goes wrong.
 
-**Quick decision: where to start**
+**Where to start**
 
-- Android phone: set up Find Hub's Mark as lost before you travel, so you can lock the device with your PIN or password the moment it goes missing ([Google Account Help](https://support.google.com/android/answer/6160491)).
-- Checked bag: an AirTag can help you find it, but Precision Finding needs an iPhone 15 or later with Ultra Wideband support ([Apple](https://support.apple.com/109021)).
-- Staying in a rental: a few minutes checking the smoke detector and sweeping the room with your phone's flashlight is worth doing, even though hidden cameras are rare ([Tom's Guide](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy)).
-- Leaving the house empty: set the alarm and charge the doorbell before you walk out ([Avon and Somerset Police](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/pre-holiday-routine/)).
+- **Android phone:** turn on Find Hub and set a screen lock now. Remote lock and erase need Find Hub, and network finding needs the lock ([Google Account Help](https://support.google.com/android/answer/6160491?hl=en)).
+- **Checked bag:** an AirTag shows up on the map in Find My. The on-screen arrow, Precision Finding, needs an iPhone 15 or later ([Apple Support](https://support.apple.com/en-us/109021)).
+- **Hotel or rental:** check the smoke detector first, then do a lights-off sweep with your phone camera ([Tom's Guide](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy); [Engadget](https://www.engadget.com/2300439/how-to-use-phone-find-hidden-cameras/)).
+- **Empty house:** set the alarm and charge the video doorbell before you walk out ([Avon and Somerset Police](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/pre-holiday-routine/)).
 
-## If my phone is lost or stolen while traveling, how do I remotely lock, locate, or erase it?
+## What should I set up on my Android phone before I leave?
 
-If an Android phone goes missing, Find Hub's Mark as lost option locks it with your PIN, pattern, or password right away. On a phone running Android 17 or later with Fingerprint or Face Unlock, you can add two-step verification for extra protection ([Google Account Help](https://support.google.com/android/answer/6160491)).
+Do this at home, while the phone is still in your hand. Google says you can only secure or erase an Android device remotely if it ([Google Account Help](https://support.google.com/android/answer/6160491?hl=en)):
 
-Locating the phone relies on GPS, accurate to about 20 meters. It gets less reliable indoors or underground, so don't expect pinpoint accuracy in those situations ([Google Account Help](https://support.google.com/android/answer/6160491)).
+- has power
+- is connected to mobile data or Wi-Fi
+- is signed in to a Google Account
+- has Find Hub turned on
+- is visible on Google Play
 
-Erasing is the last resort, and for good reason. It permanently deletes your data, though it may not wipe an SD card. Once the device is factory reset, it stops showing up in Find Hub — you lose the ability to track it at all. Lock the phone first, and only erase once you've given up on getting it back ([Google Account Help](https://support.google.com/android/answer/6160491)).
+Next, set a PIN, pattern or password. Without one, your phone can't get help from the crowdsourced Find Hub network ([Google Account Help](https://support.google.com/android/answer/6160491?hl=en)). The same lock matters later. Mark as lost locks the device with the PIN, pattern or password it already has.
 
-If the phone is gone for good, your mobile carrier can use its IMEI number to disable it on the network. You'll find that number in your phone's settings or in Find Hub itself — worth writing down before you leave home ([Google Account Help](https://support.google.com/android/answer/6160491)).
+Then note the phone's IMEI number. Your mobile carrier can use it to disable the device, and you'll find it in the phone's settings or in Find Hub ([Google Account Help](https://support.google.com/android/answer/6160491?hl=en)). Keep a copy somewhere other than the phone. A note in your email works. So does a slip of paper in your bag.
 
-## How does an AirTag help track checked luggage, and what are its limits?
+## How do I lock, find or erase a lost phone abroad?
 
-An AirTag in your suitcase shows up in the Find My app, so you can check its last known location before your bag reaches the carousel. Precision Finding — the on-screen arrow that walks you to the exact spot — only works on an iPhone 15 or later, and only if that iPhone supports Ultra Wideband ([Apple](https://support.apple.com/109021)).
+Lock it first. In Find Hub, choose Mark as lost, which locks the phone with its existing PIN, pattern or password ([Google Account Help](https://support.google.com/android/answer/6160491?hl=en)). Do it the moment you notice the phone is gone. Securing it remotely only works if the phone still has power and a data or Wi-Fi connection.
 
-It has real limits in a crowded baggage hall. Walls and other objects between your phone and the AirTag can throw off accuracy ([Apple](https://support.apple.com/109021)). If the bag is still out of Bluetooth range, Precision Finding won't appear at all. You'll need the map location, directions, or the AirTag's built-in sound instead, and can try Precision Finding again once you're back within range ([Apple](https://support.apple.com/109021)).
+If you think it's nearby, use Play sound. It rings the phone at full volume for 5 minutes, even if it's set to silent or vibrate ([Google Account Help](https://support.google.com/android/answer/6160491?hl=en)). Handy when it's slipped under a hotel bed.
 
-The newer 2nd-generation AirTag adds Expanded Precision Finding, but it's choosier about hardware. It needs an iPhone Air or iPhone 15 or later, specifically excluding the iPhone 16e and 17e, and availability varies by region ([Apple](https://support.apple.com/126203)).
+Erase last. A remote erase permanently deletes the data on the phone, but it may not delete an SD card. Once the phone is factory reset, it's no longer available in Find Hub ([Google Account Help](https://support.google.com/android/answer/6160491?hl=en)). Only erase once you've decided it isn't coming back.
 
-AirTags are built with privacy in mind, too. Their Bluetooth identifiers change frequently, which is part of the design meant to stop them being used to track someone without their knowledge ([Apple](https://support.apple.com/en-in/HT212227)).
+Then call your carrier. With the IMEI number you saved, they can disable the device ([Google Account Help](https://support.google.com/android/answer/6160491?hl=en)).
+
+## Does an AirTag help find checked luggage?
+
+It tells you where the bag is. It can't move the bag for you. When the AirTag is out of Precision Finding range, Find My can still show it on a map, give you directions to its location and play a sound on its built-in speaker ([Apple Support](https://support.apple.com/en-us/109021)). For a bag that ended up at another airport, the map view is what you'll lean on. You can show it to the airline's baggage desk when you file a report.
+
+Near the carousel, Precision Finding can guide you to the bag on iPhone 15 and later. Apple warns that wall materials and objects between your iPhone and the AirTag can affect performance ([Apple Support](https://support.apple.com/en-us/109021)). A baggage hall packed with other suitcases has plenty of objects in the way.
+
+The 2nd-generation AirTag uses a CR2032 coin cell battery that you can replace yourself ([Apple Support](https://support.apple.com/en-us/126203)).
+
+## Which iPhones work with Precision Finding, and what's different about the 2nd-generation AirTag?
+
+Precision Finding needs an iPhone that supports Ultra Wideband. Apple lists iPhone 15 and later ([Apple Support](https://support.apple.com/en-us/109021)). On an older phone, plan on using the map.
+
+The 2nd-generation AirTag adds a second-generation Ultra Wideband chip and what Apple calls expanded Precision Finding ([Apple Support](https://support.apple.com/en-us/126203)). Its compatibility rules are narrower:
+
+- Expanded Precision Finding works with iPhone Air or iPhone 15 and later ([Apple Support](https://support.apple.com/en-us/126203)).
+- The iPhone 16e and iPhone 17e are excluded from expanded Precision Finding.
+- Your iPhone needs iOS 26.2.1 or later for the 2nd-gen AirTag to appear in Find My ([Apple Support](https://support.apple.com/en-us/109021)).
+
+So if you carry an iPhone 16e or 17e, the expanded range won't apply to you. Update iOS before the trip, too, or the new tag won't show up at all.
+
+The new AirTag is rated IP67, which Apple defines as a maximum depth of 1 meter for up to 30 minutes ([Apple Support](https://support.apple.com/en-us/126203)). Treat Apple's performance claims as the maker's own figures. They come from Apple's testing in December 2025, using preproduction AirTags and software paired with iPhone 17 models and iPhone Air.
 
 ## What should I do if my phone warns that an unknown tracker is moving with me?
 
-Both iPhones and Android phones can warn you when an unfamiliar tracker seems to be traveling with you. An alert like "AirTag Found Moving With You" means a Find My item or a compatible Bluetooth tracker has been detected with you over time, and its owner might be able to see its location ([Apple](https://support.apple.com/en-in/HT212227)).
+First, check Airplane Mode. An iPhone or iPad in Airplane Mode won't receive tracking notifications ([Apple Support](https://support.apple.com/en-us/119874)). Switch it off after you land so any alerts can come through.
 
-Turning off your own Bluetooth, location, or switching to Airplane Mode does nothing to stop that owner from seeing where the tracker is. On both iPhone and Android, you have to physically disable the tracker itself, following its maker's instructions ([Apple](https://support.apple.com/en-in/HT212227)); ([Google Account Help](https://support.google.com/android/answer/13658562)).
+Second, don't rely on changing settings on your own phone. Turning off Bluetooth, Location Services or Find My doesn't stop the tracker's owner from seeing where it is ([Apple Support](https://support.apple.com/en-us/119874)). The tracker itself has to be disabled.
 
-If you can't find the device and don't feel safe, Apple and Google give almost the same advice: go to a safe public location and contact law enforcement. Google adds that a trusted contact works too ([Apple](https://support.apple.com/en-in/HT212227)), ([Google Account Help](https://support.google.com/android/answer/13658562)).
+Think about evidence before you switch it off. Some trackers factory reset when turned off, which breaks the link to the original owner. Police then can't find out who owned it ([Google Android Help](https://support.google.com/android/answer/13658562?hl=en)). Google says you can turn the tracker off, or leave it on if you're worried that turning it off could be unsafe. On Android, take screenshots. Alerts are deleted after 48 hours.
 
-## How do I check a hotel room or vacation rental for hidden cameras, and how reliable are the tools?
+If you can't find the tracker and feel your safety is at risk, go to a safe public place and contact police ([Apple Support](https://support.apple.com/en-us/119874)).
 
-Hidden cameras in short-term rentals are relatively rare, but a quick check is still worth the few minutes it takes ([Tom's Guide](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy)).
+## How can I check a hotel room or Airbnb for hidden cameras?
 
-Start with the smoke detector. Security experts consistently point to it as the most popular hiding spot for a camera in accommodation — look for openings that don't belong, an odd shape, or an extra indicator light ([Tom's Guide](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy)).
+Start with the smoke detector. Security experts cited by Tom's Guide name it as the most popular hiding place for hidden cameras in accommodation ([Tom's Guide](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy)). Look closely. Don't take it apart.
 
-Then darken the room and sweep it with your phone or watch's flashlight. Camera lenses reflect light even when tiny, so an odd glint is worth a closer look ([Tom's Guide](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy)).
+Then turn the lights off and open your phone's camera app. Night-vision cameras give off infrared light, which can appear as purple or white dots on screen ([Engadget](https://www.engadget.com/2300439/how-to-use-phone-find-hidden-cameras/)). Pan slowly across anything that faces the bed or the shower.
 
-A network-scanning app such as Fing can show devices connected to the room's WiFi, flagging anything labeled "camera" or similarly obvious. It isn't foolproof: some cameras run on a separate network and simply won't show up on the list ([Tom's Guide](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy)).
+Last, run a Wi-Fi scanning app on the property's network. It can reveal obvious surveillance equipment ([Tom's Guide](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy)).
 
-Dedicated infrared lens detectors, roughly the size of a walkie-talkie, can help too. They often need to be close to a camera to work, and other electronics can set off false positives ([Tom's Guide](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy)).
+## Do camera-finding apps and detectors actually work?
 
-If you spot something suspicious, don't touch or disable it right away. Photograph it and its location as evidence. Unplugging a questionable electronic device is usually the safest first move — but never disable a smoke detector, since that creates a fire-safety risk of its own ([Tom's Guide](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy)).
+They catch some cameras and miss others. Each method has a known gap:
 
-## What are my rights if I find a hidden camera in a short-term rental?
+- Wi-Fi scanning apps miss cameras that run on a separate network ([Tom's Guide](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy)).
+- Network and Bluetooth scans miss cameras that record to local memory cards, because those won't show up on any scan ([Engadget](https://www.engadget.com/2300439/how-to-use-phone-find-hidden-cameras/)).
+- Portable detectors may need to be close to a camera to work, and other electronics can set off false positives ([Tom's Guide](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy)).
+- The phone-camera check only shows cameras that give off infrared light ([Engadget](https://www.engadget.com/2300439/how-to-use-phone-find-hidden-cameras/)).
 
-Once you've photographed the camera as evidence, report it to local authorities when you get the chance. If you're staying in an Airbnb, report it to the platform as well. Indoor surveillance violates Airbnb's terms of service, and a confirmed breach could get the listing removed ([Tom's Guide](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy)).
+A clean scan isn't proof the room is clear. Treat any beep as a reason to look closer.
 
-If you run your own indoor cameras at home, the privacy rules work differently — see our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips) for that side of it.
+## What should I do if I find a hidden camera in a rental?
 
-## What's the best way to secure smart home devices while I'm away on a trip?
+For a gadget you can't identify, unplugging it is often the safest first step. Never disable a smoke detector, though, as that creates fire safety risks and possible property damage ([Tom's Guide](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy)).
 
-Work through a short routine before you leave. Police advice is to make sure your burglar alarm is set, and that any video doorbell is fully charged and working before you walk out the door ([Avon and Somerset Police](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/pre-holiday-routine/)). A doorbell camera with a dead battery doesn't watch anything.
+Once you've confirmed it's a camera, change approach. Don't touch it. Photograph it, contact police and tell the booking platform's customer support ([Engadget](https://www.engadget.com/2300439/how-to-use-phone-find-hidden-cameras/)).
 
-If you use Ring, the app has three Modes — Disarmed, Home, and Away — and you decide what your alarm, sensors, doorbell, and cameras do in each one ([Ring](https://ring.com/us/en/support/articles/p0klz/Controlling-Your-Ring-Devices-with-Modes)). Away mode is the one to use while traveling.
+Make the police call yourself. A CNN report found Airbnb has no strict policy guiding staff to contact law enforcement in these incidents ([Engadget](https://www.engadget.com/2300439/how-to-use-phone-find-hidden-cameras/)). If you booked through Vrbo, its policy states affected guests may be eligible for a refund.
+
+If you run cameras in your own home or a place you let out, see our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips).
+
+## How do I secure my home before going away?
+
+Avon and Somerset Police give a short pre-holiday routine ([Avon and Somerset Police](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/pre-holiday-routine/)):
+
+- Set your burglar alarm before you leave, if you have one.
+- Check any video doorbell is fully charged and working.
+- Put lamps on timer plugs, or fit photosensitive bulbs that switch on when it gets dark, so the house looks occupied.
+- Don't post statuses or comments on social media about going on holiday or being away.
+
+If you're still deciding between doorbell types, our guide to [wired vs battery video doorbells](/articles/wired-vs-battery-video-doorbells) covers the charging trade-off. Shopping for an alarm before the trip? Start with our [smart home alarm picks](/articles/best-smart-home-alarms), then run through the [home security checklist](/articles/secure-your-home-checklist) on the day you lock up.
 
 ::product:ring-alarm-8-piece-kit-home-security-system::
 
-Check one thing before you rely on remote control from abroad: arming or disarming through the app needs a compatible paid Ring subscription. Owning the hardware alone isn't enough ([Ring](https://ring.com/us/en/support/articles/p0klz/Controlling-Your-Ring-Devices-with-Modes)).
-
-Two low-tech habits help alongside the alarm. Put lamps on timer plugs, or use photosensitive bulbs that switch on at dark, so the house looks occupied ([Avon and Somerset Police](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/pre-holiday-routine/)). And don't post on social media that you're going away or currently away — it's a direct tip-off that the house is empty ([Avon and Somerset Police](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/pre-holiday-routine/)).
-
-Check your insurance too. Most home insurance policies only pay a burglary claim on an empty house if there's evidence of forced entry, no matter how good your alarm or cameras are ([Avon and Somerset Police](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/pre-holiday-routine/)). If you're comparing systems before your trip, see our [smart home alarm picks](/articles/best-smart-home-alarms), and run through our [home security checklist](/articles/secure-your-home-checklist) before you lock up.
-
-## What software or hardware do these safety features actually need?
-
-The fine print on versions and models matters more than it should:
-
-- Android Mark as lost: locks the device with no version requirement; its optional two-step verification add-on needs Android 17 or later plus Fingerprint or Face Unlock ([Google Account Help](https://support.google.com/android/answer/6160491)).
-- AirTag Precision Finding: iPhone 15 or later, with Ultra Wideband support ([Apple](https://support.apple.com/109021)).
-- 2nd-generation AirTag Expanded Precision Finding: iPhone Air or iPhone 15 and later, excluding the 16e and 17e, with availability depending on region ([Apple](https://support.apple.com/126203)).
-- Unknown-tracker alerts on iPhone or iPad: iOS/iPadOS 14.5 at minimum; alerts for third-party compatible trackers need iOS/iPadOS 17.5 or later ([Apple](https://support.apple.com/en-in/HT212227)).
-- Unknown-tracker alerts on Android: Android 6.0 or later ([Google Account Help](https://support.google.com/android/answer/13658562)).
-
-If your phone or iPhone model falls below one of these, the underlying app may still work, but the specific feature — Precision Finding, two-step verification, or third-party tracker alerts — simply won't appear.
-
 ## FAQ
 
-**Is an AirTag safe to pack if my checked bag gets rained on?**
-It's rated IP67, built to survive being submerged up to 1 meter for up to 30 minutes under lab conditions, so splashes or a wet baggage hold aren't a real worry ([Apple](https://support.apple.com/126203)).
+### How common are hidden cameras in rentals?
 
-**Why would an unknown-tracker alert take a while to appear on Android?**
-Android's system needs you to have physically traveled with the tracker over time before it flags it, so there's often a delay rather than an instant warning ([Google Account Help](https://support.google.com/android/answer/13658562)).
+The full scale is unknown. A 2024 CNN report, cited by Engadget, found Airbnb processed 35,000 support tickets about surveillance devices in the preceding decade ([Engadget](https://www.engadget.com/2300439/how-to-use-phone-find-hidden-cameras/)). Airbnb said at the time that fewer than 0.1 percent of its properties had safety complaints, including camera-related ones. That figure comes from Airbnb itself.
 
-**If a tracker keeps following me, why does it sometimes look like a different device?**
-Trackers rotate their Bluetooth ID regularly — about once a day when away from their owner — so the same hidden tracker can appear to be a "new" one over a multi-day trip ([Google Account Help](https://support.google.com/android/answer/13658562)).
+### Can I find out who owns an AirTag I found?
 
-**Can a house sitter change my Ring alarm's mode while I'm traveling?**
-Only if you let them. Ring lets you control whether shared users are allowed to switch between Disarmed, Home, and Away ([Ring](https://ring.com/us/en/support/articles/p0klz/Controlling-Your-Ring-Devices-with-Modes)).
+Partly. Tap it with an NFC-capable phone. That opens a website showing its serial number and the last four digits of the registered owner's phone number ([Apple Support](https://support.apple.com/en-us/119874)).
+
+### How long does a manual tracker scan take on Android?
+
+About 10 seconds ([Google Android Help](https://support.google.com/android/answer/13658562?hl=en)).
+
+### Will an iPhone warn me about trackers made for Android, and the other way round?
+
+Yes, on recent software. Cross-platform unwanted-tracking alerts arrived in iOS 17.5 and on Android 6.0 and newer ([Apple Newsroom](https://www.apple.com/newsroom/2024/05/apple-and-google-deliver-support-for-unwanted-tracking-alerts-in-ios-and-android/)). Check your phone's version before you travel.
+
+### Will my home insurance pay out if I'm burgled while away?
+
+Read your policy before you go. Most policies only cover burglary claims on an unoccupied home if there are signs of forced entry ([Avon and Somerset Police](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/pre-holiday-routine/)).
 
 ## Useful resources
 
-- [Google Account Help: find, lock, or erase a lost Android device](https://support.google.com/android/answer/6160491) - step-by-step Find Hub instructions for Mark as lost, Erase, and GPS accuracy.
-- [Apple Support: AirTag and Find My](https://support.apple.com/109021) - how Precision Finding works and what affects its accuracy.
-- [Apple Support: unwanted tracking alerts](https://support.apple.com/en-in/HT212227) - how to read and respond to a tracker-moving-with-you warning.
-- [Tom's Guide: hidden cameras in hotels and Airbnbs](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy) - a room-by-room check and what detector apps can and can't catch.
-- [Avon and Somerset Police: pre-holiday routine](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/pre-holiday-routine/) - a checklist for securing the house before you travel.
+- [Google Account Help: find, secure or erase a lost Android device](https://support.google.com/android/answer/6160491?hl=en) - every Find Hub option and the conditions each one needs
+- [Apple Support: Precision Finding with AirTag](https://support.apple.com/en-us/109021) - which iPhones support Precision Finding and what to try when it doesn't appear
+- [Google Android Help: unknown tracker alerts](https://support.google.com/android/answer/13658562?hl=en) - how to scan for trackers and handle an alert
+- [Engadget: using your phone to find hidden cameras](https://www.engadget.com/2300439/how-to-use-phone-find-hidden-cameras/) - the infrared camera check and what to do after you find a camera
+- [Avon and Somerset Police: pre-holiday routine](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/pre-holiday-routine/) - police advice for leaving your home empty
 
 ## Sources
 
-- [Google Account Help: find, lock, or erase a lost Android device](https://support.google.com/android/answer/6160491)
-- [Apple Support: AirTag and Find My](https://support.apple.com/109021)
-- [Apple Support: AirTag (2nd generation) and Expanded Precision Finding](https://support.apple.com/126203)
-- [Apple Support: unwanted tracking alerts](https://support.apple.com/en-in/HT212227)
-- [Google Account Help: unknown tracker alerts on Android](https://support.google.com/android/answer/13658562)
+- [Google Account Help: find, secure or erase a lost Android device](https://support.google.com/android/answer/6160491?hl=en)
+- [Apple Support: Precision Finding with AirTag](https://support.apple.com/en-us/109021)
+- [Apple Support: AirTag (2nd generation)](https://support.apple.com/en-us/126203)
+- [Apple Support: unwanted tracking alerts](https://support.apple.com/en-us/119874)
+- [Google Android Help: unknown tracker alerts](https://support.google.com/android/answer/13658562?hl=en)
+- [Apple Newsroom: Apple and Google deliver support for unwanted tracking alerts](https://www.apple.com/newsroom/2024/05/apple-and-google-deliver-support-for-unwanted-tracking-alerts-in-ios-and-android/)
 - [Tom's Guide: hidden cameras in hotels and Airbnbs](https://www.tomsguide.com/home/home-security/hidden-cameras-in-hotels-and-airbnbs-are-more-common-than-you-think-5-ways-to-protect-your-privacy)
-- [Ring Support: controlling your Ring devices with Modes](https://ring.com/us/en/support/articles/p0klz/Controlling-Your-Ring-Devices-with-Modes)
+- [Engadget: how to use your phone to find hidden cameras](https://www.engadget.com/2300439/how-to-use-phone-find-hidden-cameras/)
 - [Avon and Somerset Police: pre-holiday routine](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/pre-holiday-routine/)
