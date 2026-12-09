@@ -154,7 +154,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
 
       <div class="border-b border-border pb-6">
         <p class="eyebrow text-primary">Category</p>
-        <h1 class="mt-2 font-display text-[2.5rem] leading-[0.95] font-bold tracking-tight">
+        <h1 class="mt-2 font-display text-[2.5rem] leading-tight font-bold tracking-tight">
           {category.name}
         </h1>
         {category.description && (
@@ -197,7 +197,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
                   aria-current={sort === opt.value ? "page" : undefined}
                 >
                   {sort === opt.value && (
-                    <span class="h-1.5 w-1.5 flex-none rounded-full bg-primary" aria-hidden="true"></span>
+                    <span class="h-1.5 w-1.5 flex-none rounded-full bg-brand" aria-hidden="true"></span>
                   )}
                   {opt.label}
                 </a>
@@ -336,7 +336,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
                         class:list={[
                           "inline-flex h-9 w-9 items-center justify-center rounded-lg text-sm font-medium transition-colors",
                           n === page
-                            ? "bg-primary text-primary-foreground"
+                            ? "bg-brand text-primary-foreground"
                             : "border border-border hover:bg-muted",
                         ]}
                         aria-current={n === page ? "page" : undefined}

@@ -259,14 +259,14 @@ const allPosts = visiblePosts(await getCollection("posts"));
         <span aria-current="page">{brand.name}</span>
       </nav>
       <div class="opener rule-top mt-4 border-b border-border pt-4 pb-7">
-        <h1 class="font-display text-[2.5rem] leading-[0.95] font-bold tracking-tight">
+        <h1 class="font-display text-[2.5rem] leading-tight font-bold tracking-tight">
           {brand.name}
         </h1>
         <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
           {dek}
         </p>
         <p
-          class="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-muted-foreground"
+          class="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-muted-foreground"
         >
           <span>{plural(totalCount, "product")}</span>
           {
@@ -313,7 +313,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
                     class="h-6 w-auto object-contain opacity-80 grayscale transition-[filter,opacity] duration-200 hover:opacity-100 hover:grayscale-0"
                   />
                 ) : (
-                  <span class="rounded-full border border-border px-3 py-1 text-sm font-medium text-foreground">
+                  <span class="rounded-lg border border-border px-3 py-1 text-sm font-medium text-foreground">
                     {retailer}
                   </span>
                 )}
@@ -333,12 +333,10 @@ const allPosts = visiblePosts(await getCollection("posts"));
               <li>
                 <a
                   href={`/categories/${cat.slug}/?brand=${brand!.slug}`}
-                  class="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-1.5 text-sm font-medium hover:border-primary hover:text-primary"
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-1.5 text-sm font-medium hover:border-primary hover:text-primary"
                 >
                   {cat.name}
-                  <span class="font-mono text-xs tabular-nums text-muted-foreground">
-                    {cat.count}
-                  </span>
+                  <span class="text-xs tabular-nums text-muted-foreground">{cat.count}</span>
                 </a>
               </li>
             ))}
@@ -407,7 +405,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
       faqs.length > 0 && (
         <section class="mx-auto max-w-site px-5 pt-10 pb-4 sm:px-6 lg:px-10">
           <div class="max-w-3xl border-t border-border pt-10">
-            <h2 class="font-display text-2xl font-extrabold tracking-tight">
+            <h2 class="font-display text-2xl font-bold tracking-tight">
               Common questions about {brand.name}
             </h2>
             <div class="mt-5 divide-y divide-border border-y border-border">
@@ -449,7 +447,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
                 <li>
                   <a
                     href={`/brands/${rb.slug}/`}
-                    class="inline-block rounded-full border border-border px-4 py-1.5 text-sm font-medium hover:border-primary hover:text-primary"
+                    class="inline-block rounded-lg border border-border px-4 py-1.5 text-sm font-medium hover:border-primary hover:text-primary"
                   >
                     {rb.name}
                   </a>

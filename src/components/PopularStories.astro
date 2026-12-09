@@ -1,4 +1,4 @@
-﻿---
+---
 import PostCard from "@/components/PostCard.astro";
 import type { Post } from "@/lib/posts";
 
@@ -16,7 +16,7 @@ const popularPosts = posts.slice(0, 6);
       <div class="max-w-xl">
         <h2
           id="popular-heading"
-          class="font-display text-3xl leading-[0.98] font-extrabold md:text-[2.6rem]"
+          class="font-display text-3xl leading-tight font-bold md:text-[2rem]"
         >
           Most read
         </h2>
@@ -26,7 +26,7 @@ const popularPosts = posts.slice(0, 6);
       </div>
       <a
         href="/articles/"
-        class="button-quiet inline-flex min-h-9 items-center px-3.5 font-mono text-[10px] font-semibold tracking-[0.22em] uppercase"
+        class="button-quiet inline-flex min-h-9 items-center px-3.5 text-sm font-semibold"
       >
         View archive
       </a>

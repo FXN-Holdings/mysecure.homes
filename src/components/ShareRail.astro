@@ -19,7 +19,8 @@ const shareUrl = url ?? new URL(Astro.url.pathname, siteConfig.siteUrl).toString
 const link = encodeURIComponent(shareUrl);
 const text = encodeURIComponent(title);
 
-const sized = (svg: string, size: number) => svg.replace("<svg", `<svg width="${size}" height="${size}"`);
+const sized = (svg: string, size: number) =>
+  svg.replace("<svg", `<svg width="${size}" height="${size}"`);
 
 const targets = [
   {
@@ -115,7 +116,7 @@ const targets = [
     place-items: center;
     border: 0;
     border-radius: 999px;
-    background: color-mix(in oklch, var(--primary) 10%, var(--surface));
+    background: color-mix(in srgb, var(--primary) 10%, var(--surface));
     box-shadow: var(--elev-sm);
     color: var(--primary);
     cursor: pointer;
@@ -127,13 +128,13 @@ const targets = [
   }
 
   .share-rail-icon-button:hover {
-    background: var(--primary);
+    background: var(--brand);
     color: var(--primary-foreground);
     transform: translateY(-2px);
   }
 
   .share-rail-icon-button.is-copied {
-    background: var(--primary);
+    background: var(--brand);
     color: var(--primary-foreground);
   }
 

@@ -16,7 +16,7 @@ const standfirst = categoryDescriptions[category];
   <div class="section-rule rule-top"></div>
   <div class="mt-4 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
     <div class="max-w-xl">
-      <h2 class="font-display text-3xl leading-[0.98] font-extrabold text-balance md:text-[2.6rem]">
+      <h2 class="font-display text-3xl leading-tight font-bold text-balance md:text-[2rem]">
         {title}
       </h2>
       <p class="mt-2.5 text-pretty text-sm leading-6 text-muted-foreground">{standfirst}</p>
@@ -31,7 +31,7 @@ const standfirst = categoryDescriptions[category];
       }
       <a
         href={`/article-category/${slug}/`}
-        class="button-quiet inline-flex min-h-9 items-center px-3.5 font-mono text-[10px] font-semibold tracking-[0.22em] uppercase"
+        class="button-quiet inline-flex min-h-9 items-center px-3.5 text-sm font-semibold"
       >
         See all
       </a>

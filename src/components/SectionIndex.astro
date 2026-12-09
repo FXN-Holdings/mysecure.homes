@@ -1,4 +1,4 @@
-﻿---
+---
 import {
   categories,
   categoryAccent,
@@ -29,7 +29,7 @@ const entries = categories
       <div class="max-w-xl">
         <h2
           id="desk-index-heading"
-          class="font-display text-3xl leading-[0.98] font-extrabold md:text-[2.6rem]"
+          class="font-display text-3xl leading-tight font-bold md:text-[2rem]"
         >
           {title}
         </h2>
@@ -39,7 +39,7 @@ const entries = categories
       </div>
       <a
         href="/articles/"
-        class="button-quiet inline-flex min-h-9 items-center px-3.5 font-mono text-[10px] font-semibold tracking-[0.22em] uppercase"
+        class="button-quiet inline-flex min-h-9 items-center px-3.5 text-sm font-semibold"
       >
         Full archive
       </a>
@@ -56,10 +56,10 @@ const entries = categories
               {entry.category}
             </a>
             <a href={postHref(entry.lead!)} class="story-tile group mt-2.5 block">
-              <p class="story-headline font-display text-base leading-[1.16] font-bold text-balance">
+              <p class="story-headline font-display text-base leading-snug font-bold text-balance">
                 {entry.lead!.data.title}
               </p>
-              <p class="mt-2 font-mono text-[11px] text-muted-foreground">
+              <p class="mt-2 text-[13px] text-muted-foreground">
                 {formatDate(entry.lead!.data.date)}
               </p>
             </a>

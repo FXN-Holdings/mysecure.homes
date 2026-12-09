@@ -42,12 +42,16 @@ const usd = (n: number) => `$${n.toFixed(2)}`;
   </div>
   <div class="flex flex-1 flex-col pt-3.5">
     {category_name && <p class="eyebrow text-muted-foreground">{category_name}</p>}
-    <p class="story-headline mt-2 line-clamp-2 flex-1 text-pretty font-display text-base leading-snug font-bold">
+    <p
+      class="story-headline mt-2 line-clamp-2 flex-1 text-pretty font-display text-base leading-snug font-bold"
+    >
       {title}
     </p>
     {brand_name && <p class="mt-1 text-xs text-muted-foreground">{brand_name}</p>}
-    {min_price != null && (
-      <p class="mt-2 font-mono text-sm font-semibold text-primary">From {usd(min_price)}</p>
-    )}
+    {
+      min_price != null && (
+        <p class="mt-2 text-sm font-semibold text-primary">From {usd(min_price)}</p>
+      )
+    }
   </div>
 </a>

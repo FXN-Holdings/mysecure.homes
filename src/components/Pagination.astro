@@ -22,7 +22,10 @@ const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
   totalPages > 1 && (
     <nav class="flex flex-wrap items-center justify-between gap-4" aria-label={label}>
       {page > 1 ? (
-        <a href={hrefFor(page - 1)} class="button-quiet inline-flex min-h-9 items-center px-3.5 font-mono text-[10px] font-semibold tracking-[0.22em] uppercase">
+        <a
+          href={hrefFor(page - 1)}
+          class="button-quiet inline-flex min-h-9 items-center px-3.5 text-sm font-semibold"
+        >
           Previous
         </a>
       ) : (
@@ -41,9 +44,9 @@ const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
                 href={hrefFor(n)}
                 aria-current={n === page ? "page" : undefined}
                 class:list={[
-                  "grid h-9 w-9 place-items-center border font-mono text-xs transition-colors",
+                  "grid h-9 w-9 place-items-center border text-xs transition-colors",
                   n === page
-                    ? "border-primary bg-primary text-primary-foreground!"
+                    ? "border-primary bg-brand text-primary-foreground!"
                     : "border-border-strong text-foreground hover:border-foreground",
                 ]}
               >
@@ -55,7 +58,10 @@ const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
       </ul>
 
       {page < totalPages ? (
-        <a href={hrefFor(page + 1)} class="button-quiet inline-flex min-h-9 items-center px-3.5 font-mono text-[10px] font-semibold tracking-[0.22em] uppercase">
+        <a
+          href={hrefFor(page + 1)}
+          class="button-quiet inline-flex min-h-9 items-center px-3.5 text-sm font-semibold"
+        >
           Next
         </a>
       ) : (

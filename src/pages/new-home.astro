@@ -77,12 +77,11 @@ const catCls = (cat: string): string =>
 ---
 
 <style>
-  .nh-shell { width: min(100% - 2.5rem, 80rem); margin-inline: auto; }
-  @media (min-width: 640px) { .nh-shell { width: min(100% - 4rem, 80rem); } }
+  .nh-shell { width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
+  @media (min-width: 640px) { .nh-shell { width: min(100% - 3rem, 78rem); } }
 
   .nh-title {
-    font-family: var(--font-display);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
     font-size: clamp(1.75rem, 3.2vw, 2.5rem);
     font-weight: 600;
     line-height: 1.05;
@@ -111,41 +110,42 @@ const catCls = (cat: string): string =>
     background: linear-gradient(
       to bottom,
       transparent 0%,
-      oklch(12% .02 266 / .15) 35%,
-      oklch(12% .02 266 / .65) 68%,
-      oklch(12% .02 266 / .88) 100%
+      rgb(17 24 39 / 15%) 35%,
+      rgb(17 24 39 / 65%) 68%,
+      rgb(17 24 39 / 88%) 100%
     );
   }
 
   .nh-pill {
     display: inline-flex; align-items: center;
-    border-radius: 999px;
-    padding: 0.28rem 0.65rem;
-    font-size: 0.75rem; font-weight: 600; line-height: 1.2;
+    border-radius: 8px;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75rem; font-weight: 600; line-height: 1.5;
     white-space: nowrap;
     color: #fff;
-    backdrop-filter: saturate(140%) blur(8px);
-    background: oklch(15% .02 266 / .55);
+    background: #111827;
   }
 
   .nh-chip {
     display: inline-flex; align-items: center;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    padding: 0 0.95rem;
-    min-height: 2.25rem;
-    font-size: 0.875rem; font-weight: 500;
-    color: var(--foreground);
-    transition: border-color .2s, background-color .2s, color .2s;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 0.875rem;
+    min-height: 2.75rem;
+    font-size: 0.875rem; font-weight: 400;
+    color: var(--muted-foreground);
+    transition: border-color .2s, color .2s;
   }
-  .nh-chip:hover { border-color: var(--foreground); background: var(--foreground); color: var(--background); }
+  .nh-chip:hover { border-color: var(--primary); color: var(--foreground); }
 
   .nh-more {
     display: inline-flex; align-items: center; gap: 0.4rem;
-    font-size: 0.9375rem; font-weight: 600; white-space: nowrap;
+    font-size: 1rem; font-weight: 600; white-space: nowrap;
+    color: var(--primary);
     transition: color .2s var(--ease-out);
   }
-  .nh-more:hover { color: var(--primary); }
+  .nh-more:hover { color: var(--brand-hover); }
+  :root[data-theme="dark"] .nh-more:hover { color: #fff; }
   .nh-more::after {
     content: "";
     width: 1rem; height: 1rem; flex: none;
@@ -156,39 +156,27 @@ const catCls = (cat: string): string =>
   }
   .nh-more:hover::after { transform: translateX(0.2rem); }
 
-  .nh-newsletter { background: var(--primary); color: var(--primary-foreground); }
+  .nh-newsletter { background: var(--brand); color: var(--primary-foreground); border-radius: 8px; }
   .nh-nl-input {
     border-radius: var(--radius-sm);
-    background: oklch(100% 0 0 / .1);
+    background: rgb(255 255 255 / 10%);
     width: 100%; min-width: 0; min-height: 3rem;
     color: var(--primary-foreground);
-    border: 1px solid oklch(100% 0 0 / .2);
+    border: 1px solid rgb(255 255 255 / 20%);
     outline: none; flex: 1;
     padding: 0 1rem; font-size: 1rem;
   }
-  .nh-nl-input::placeholder { color: oklch(100% 0 0 / .55); }
-  .nh-nl-input:focus { box-shadow: 0 0 0 3px oklch(100% 0 0 / .3); }
+  .nh-nl-input::placeholder { color: rgb(255 255 255 / 60%); }
+  .nh-nl-input:focus { box-shadow: 0 0 0 3px rgb(255 255 255 / 30%); }
   .nh-nl-btn {
     border-radius: var(--radius-sm); min-height: 3rem;
     border: 0; flex: none; padding: 0 1.4rem; font-weight: 600; cursor: pointer;
-    background: var(--foreground); color: var(--background);
-    transition: background-color .2s, color .2s;
+    background: #fff; color: #111827;
+    transition: background-color .2s;
   }
-  .nh-nl-btn:hover { background: var(--background); color: var(--foreground); }
+  .nh-nl-btn:hover { background: #f1f0ff; }
 
-  .nh-global  { color: oklch(50% .2 262) }
-  .nh-ai      { color: oklch(50% .14 226) }
-  .nh-market  { color: oklch(48% .13 155) }
-  .nh-ev      { color: oklch(52% .13 58) }
-  .nh-science { color: oklch(50% .18 302) }
-  .nh-startup { color: oklch(53% .19 28) }
-
-  :root[data-theme="dark"] .nh-global  { color: oklch(75% .14 258) }
-  :root[data-theme="dark"] .nh-ai      { color: oklch(80% .12 222) }
-  :root[data-theme="dark"] .nh-market  { color: oklch(80% .15 154) }
-  :root[data-theme="dark"] .nh-ev      { color: oklch(84% .14 80) }
-  :root[data-theme="dark"] .nh-science { color: oklch(80% .14 302) }
-  :root[data-theme="dark"] .nh-startup { color: oklch(78% .15 32) }
+  :is(.nh-global, .nh-ai, .nh-market, .nh-ev, .nh-science, .nh-startup) { color: var(--primary); }
 
   .nh-link { transition: color .2s }
   .group:hover .nh-link { color: var(--primary) }
@@ -213,7 +201,7 @@ const catCls = (cat: string): string =>
                 class="h-full w-full object-cover" loading="eager" fetchpriority="high" />
               <span class="nh-pill absolute top-4 left-4">{hero.data.category}</span>
             </div>
-            <h2 class="mt-6 font-display text-[clamp(2rem,4.4vw,3.35rem)] leading-[1.02] font-semibold tracking-[-0.035em]">
+            <h2 class="mt-6 font-display text-[clamp(2rem,4.4vw,3.35rem)] leading-tight font-bold tracking-tight">
               <span class="nh-link">{hero.data.title}</span>
             </h2>
             <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{hero.data.excerpt}</p>
@@ -227,7 +215,7 @@ const catCls = (cat: string): string =>
         <!-- Latest sidebar -->
         <aside aria-labelledby="latest-heading">
           <div class="mb-5 flex items-center justify-between gap-4">
-            <h2 id="latest-heading" class="font-display text-2xl font-semibold tracking-[-0.025em]">Latest</h2>
+            <h2 id="latest-heading" class="font-display text-2xl font-bold tracking-tight">Latest</h2>
             <a href="/articles/" class="nh-more text-sm">All articles</a>
           </div>
           <ul class="grid gap-5">
@@ -239,7 +227,7 @@ const catCls = (cat: string): string =>
                       <span class:list={["font-semibold", catCls(post.data.category)]}>{post.data.category}</span>
                       <span class="nh-sep">{formatDate(post.data.date)}</span>
                     </p>
-                    <h3 class="mt-1.5 font-display text-[1.0625rem] leading-[1.25] font-semibold tracking-[-0.015em]">
+                    <h3 class="mt-1.5 font-display text-[1.0625rem] leading-snug font-bold tracking-tight">
                       <span class="nh-link">{post.data.title}</span>
                     </h3>
                   </div>
@@ -266,7 +254,7 @@ const catCls = (cat: string): string =>
               <span class:list={["font-semibold", catCls(post.data.category)]}>{post.data.category}</span>
               <span class="nh-sep">{formatDate(post.data.date)}</span>
             </p>
-            <h3 class="mt-1.5 font-display text-[1.3rem] leading-[1.18] font-semibold tracking-[-0.02em]">
+            <h3 class="mt-1.5 font-display text-lg leading-snug font-bold tracking-tight">
               <span class="nh-link">{post.data.title}</span>
             </h3>
           </a>
@@ -288,9 +276,9 @@ const catCls = (cat: string): string =>
           {mostRead.map((post, i) => (
             <li>
               <a href={postHref(post)} class="group grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4">
-                <span class="font-display text-[2.6rem] leading-[0.9] font-semibold tracking-[-0.04em] text-primary/30 transition-colors group-hover:text-primary">{i + 1}</span>
+                <span class="font-display text-[2rem] leading-tight font-semibold tracking-tight text-primary/30 transition-colors group-hover:text-primary">{i + 1}</span>
                 <span class="min-w-0">
-                  <span class="block font-display text-[1.2rem] leading-[1.2] font-semibold tracking-[-0.02em]">
+                  <span class="block font-display text-[1.2rem] leading-snug font-semibold tracking-tight">
                     <span class="nh-link">{post.data.title}</span>
                   </span>
                   <span class="nh-meta mt-2 block">
@@ -325,7 +313,7 @@ const catCls = (cat: string): string =>
                   class="h-full w-full object-cover" loading="lazy" />
               </div>
               <p class="nh-meta mt-5"><span class="font-semibold nh-global">Home Security Systems</span><span class="nh-sep">{formatDate(homeSecPosts[0].data.date)}</span></p>
-              <h3 class="mt-2 font-display text-[clamp(1.6rem,2.6vw,2.15rem)] leading-[1.06] font-semibold tracking-[-0.03em]">
+              <h3 class="mt-2 font-display text-[clamp(1.6rem,2.6vw,2.15rem)] leading-tight font-bold tracking-tight">
                 <span class="nh-link">{homeSecPosts[0].data.title}</span>
               </h3>
               <p class="mt-3 max-w-xl leading-relaxed text-muted-foreground">{homeSecPosts[0].data.excerpt}</p>
@@ -338,7 +326,7 @@ const catCls = (cat: string): string =>
                 <a href={postHref(post)} class="group grid grid-cols-[minmax(0,1fr)_6rem] sm:grid-cols-[minmax(0,1fr)_7.5rem] items-start gap-4">
                   <div class="min-w-0">
                     <p class="nh-meta"><span class="font-semibold nh-global">Home Security Systems</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
-                    <h3 class="mt-1.5 font-display text-[1.0625rem] leading-[1.25] font-semibold tracking-[-0.015em]">
+                    <h3 class="mt-1.5 font-display text-[1.0625rem] leading-snug font-bold tracking-tight">
                       <span class="nh-link">{post.data.title}</span>
                     </h3>
                   </div>
@@ -376,7 +364,7 @@ const catCls = (cat: string): string =>
                 <div class="nh-scrim" aria-hidden="true"></div>
                 <div class="absolute inset-x-0 bottom-0 p-5">
                   <span class="nh-pill">Smart Home Technology</span>
-                  <h3 class="mt-3 font-display text-[1.35rem] leading-[1.15] font-semibold tracking-[-0.02em] text-white">{post.data.title}</h3>
+                  <h3 class="mt-3 font-display text-[1.35rem] leading-snug font-bold tracking-tight text-white">{post.data.title}</h3>
                   <p class="mt-2 text-sm text-white/75">{formatDate(post.data.date)}</p>
                 </div>
               </div>
@@ -406,13 +394,13 @@ const catCls = (cat: string): string =>
                     class="h-full w-full object-cover" loading="lazy" />
                 </span>
                 <span class="min-w-0">
-                  <span class:list={["block font-display text-xl font-semibold tracking-[-0.02em]", desk.cls]}>{desk.cat}</span>
+                  <span class:list={["block font-display text-xl font-semibold tracking-tight", desk.cls]}>{desk.cat}</span>
                   <span class="mt-0.5 block text-sm leading-snug text-muted-foreground line-clamp-2">{desk.desc}</span>
                 </span>
               </a>
               <a href={postHref(desk.lead)} class="group mt-5 block border-t border-border pt-4">
                 <span class="text-[0.8125rem] text-muted-foreground">Leading with</span>
-                <span class="mt-1 block font-display text-[1.0625rem] leading-snug font-semibold tracking-[-0.015em]">
+                <span class="mt-1 block font-display text-[1.0625rem] leading-snug font-semibold tracking-tight">
                   <span class="nh-link">{desk.lead.data.title}</span>
                 </span>
               </a>
@@ -441,7 +429,7 @@ const catCls = (cat: string): string =>
                   width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
               </div>
               <p class="nh-meta mt-4"><span class="font-semibold nh-market">Doorbell Cameras</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
-              <h3 class="mt-1.5 font-display text-[1.3rem] leading-[1.18] font-semibold tracking-[-0.02em]">
+              <h3 class="mt-1.5 font-display text-lg leading-snug font-bold tracking-tight">
                 <span class="nh-link">{post.data.title}</span>
               </h3>
             </a>
@@ -470,7 +458,7 @@ const catCls = (cat: string): string =>
                   width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
               </div>
               <p class="nh-meta mt-4"><span class="font-semibold nh-ev">Outdoor Security</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
-              <h3 class="mt-1.5 font-display text-[1.3rem] leading-[1.18] font-semibold tracking-[-0.02em]">
+              <h3 class="mt-1.5 font-display text-lg leading-snug font-bold tracking-tight">
                 <span class="nh-link">{post.data.title}</span>
               </h3>
             </a>
@@ -485,7 +473,7 @@ const catCls = (cat: string): string =>
       <section id="newsletter" class="nh-newsletter" aria-labelledby="nl-heading">
         <div class="nh-shell grid items-center gap-x-16 gap-y-8 py-16 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
           <div>
-            <h2 id="nl-heading" class="font-display leading-[1.05] font-semibold tracking-[-0.03em] text-[clamp(2rem,4vw,3rem)]">
+            <h2 id="nl-heading" class="font-display leading-tight font-bold tracking-tight text-[clamp(2rem,4vw,3rem)]">
               {siteConfig.newsletter.title}
             </h2>
             <p class="mt-3 max-w-xl leading-relaxed opacity-80 md:text-lg">{siteConfig.newsletter.description}</p>
@@ -523,7 +511,7 @@ const catCls = (cat: string): string =>
                   class="h-full w-full object-cover" loading="lazy" />
               </div>
               <p class="nh-meta mt-5"><span class="font-semibold nh-science">Indoor Security</span><span class="nh-sep">{formatDate(indoorPosts[0].data.date)}</span></p>
-              <h3 class="mt-2 font-display text-[clamp(1.6rem,2.6vw,2.15rem)] leading-[1.06] font-semibold tracking-[-0.03em]">
+              <h3 class="mt-2 font-display text-[clamp(1.6rem,2.6vw,2.15rem)] leading-tight font-bold tracking-tight">
                 <span class="nh-link">{indoorPosts[0].data.title}</span>
               </h3>
               <p class="mt-3 max-w-xl leading-relaxed text-muted-foreground">{indoorPosts[0].data.excerpt}</p>
@@ -536,7 +524,7 @@ const catCls = (cat: string): string =>
                 <a href={postHref(post)} class="group grid grid-cols-[minmax(0,1fr)_6rem] sm:grid-cols-[minmax(0,1fr)_7.5rem] items-start gap-4">
                   <div class="min-w-0">
                     <p class="nh-meta"><span class="font-semibold nh-science">Indoor Security</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
-                    <h3 class="mt-1.5 font-display text-[1.0625rem] leading-[1.25] font-semibold tracking-[-0.015em]">
+                    <h3 class="mt-1.5 font-display text-[1.0625rem] leading-snug font-bold tracking-tight">
                       <span class="nh-link">{post.data.title}</span>
                     </h3>
                   </div>
@@ -572,7 +560,7 @@ const catCls = (cat: string): string =>
                   width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
               </div>
               <p class="nh-meta mt-4"><span class="font-semibold nh-startup">Smart Locks &amp; Entry</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
-              <h3 class="mt-1.5 font-display text-[1.3rem] leading-[1.18] font-semibold tracking-[-0.02em]">
+              <h3 class="mt-1.5 font-display text-lg leading-snug font-bold tracking-tight">
                 <span class="nh-link">{post.data.title}</span>
               </h3>
             </a>
@@ -609,7 +597,7 @@ const catCls = (cat: string): string =>
               <span class:list={["font-semibold", catCls(post.data.category)]}>{post.data.category}</span>
               <span class="nh-sep">{formatDate(post.data.date)}</span>
             </p>
-            <h3 class="mt-1.5 font-display text-[1.3rem] leading-[1.18] font-semibold tracking-[-0.02em]">
+            <h3 class="mt-1.5 font-display text-lg leading-snug font-bold tracking-tight">
               <span class="nh-link">{post.data.title}</span>
             </h3>
           </a>

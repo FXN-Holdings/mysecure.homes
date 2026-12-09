@@ -253,13 +253,17 @@ const faqs: [string, string][] = product.faqs ? JSON.parse(product.faqs) : [];
 // Breadcrumb category trail: the static config (same source as /categories/[slug]) carries the
 // parent/child nesting the DB's single flat category_id does not, so a child category shows both
 // levels, matching the source site's "Home \ Parent \ Child \ Product" pattern.
-const productCategory = product.category_slug ? getProductCategory(product.category_slug) : undefined;
+const productCategory = product.category_slug
+  ? getProductCategory(product.category_slug)
+  : undefined;
 const parentCategory = productCategory?.parentSlug
   ? getProductCategory(productCategory.parentSlug)
   : undefined;
 const breadcrumbCategories = productCategory
   ? [
-      ...(parentCategory ? [{ title: parentCategory.title, href: `/categories/${parentCategory.slug}/` }] : []),
+      ...(parentCategory
+        ? [{ title: parentCategory.title, href: `/categories/${parentCategory.slug}/` }]
+        : []),
       { title: productCategory.title, href: `/categories/${productCategory.slug}/` },
     ]
   : product.category_name && product.category_slug
@@ -333,8 +337,15 @@ const productSchema = {
 };
 ---
 
-{/* Google requires offers, review or aggregateRating on a Product: without a price, the page keeps the site schema. */}
-<BaseLayout title={title} description={description} structuredData={productSchema.offers ? productSchema : undefined} noindex={product.noindex === 1}>
+{
+  /* Google requires offers, review or aggregateRating on a Product: without a price, the page keeps the site schema. */
+}
+<BaseLayout
+  title={title}
+  description={description}
+  structuredData={productSchema.offers ? productSchema : undefined}
+  noindex={product.noindex === 1}
+>
   <SiteHeader posts={allPosts} />
 
   <main id="content" class="min-h-screen">
@@ -365,7 +376,7 @@ const productSchema = {
       class="mx-auto grid max-w-site gap-8 px-5 py-8 sm:px-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-10 lg:px-10"
     >
       <div
-        class="flex aspect-[4/3] items-center justify-center rounded-[8px] bg-white p-6 lg:aspect-square lg:max-h-[38rem] lg:w-full lg:p-10"
+        class="flex aspect-[4/3] items-center justify-center rounded-lg bg-white p-6 lg:aspect-square lg:max-h-[38rem] lg:w-full lg:p-10"
       >
         {
           product.image_url ? (
@@ -395,7 +406,9 @@ const productSchema = {
             </a>
           )
         }
-        <h1 class="mt-1 text-balance font-display text-[2.5rem]! font-bold leading-tight tracking-tight">
+        <h1
+          class="mt-1 text-balance font-display text-[1.75rem]! font-bold leading-tight tracking-tight"
+        >
           {product.title}
         </h1>
         {
@@ -409,20 +422,22 @@ const productSchema = {
         }
       </div>
 
-      <div class="overflow-hidden rounded-[8px] border border-border bg-surface shadow-sm lg:self-start">
+      <div
+        class="overflow-hidden rounded-lg border border-border bg-surface shadow-sm lg:self-start"
+      >
         {
           main ? (
             <div>
               <div class="border-b border-border bg-primary/[0.06] px-5 pt-5 pb-4">
                 {main.price != null && (
                   <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span class="text-4xl font-extrabold tabular-nums tracking-tight">
+                    <span class="text-4xl font-bold tabular-nums tracking-tight">
                       {usd(main.price)}
                     </span>
                     {savingsPct && (
                       <span class="flex items-center gap-2">
                         <s class="text-base tabular-nums text-muted-foreground">{usd(main.was!)}</s>
-                        <span class="rounded-[8px] bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
+                        <span class="rounded-lg bg-brand px-2 py-0.5 text-xs font-bold text-primary-foreground">
                           -{savingsPct}%
                         </span>
                       </span>
@@ -445,7 +460,7 @@ const productSchema = {
                         class="group flex items-center justify-between gap-3 py-3"
                       >
                         {topLogo(store.retailer) ? (
-                          <span class="flex h-8 w-20 shrink-0 items-center justify-center rounded-[8px] bg-white px-2 py-1 ring-1 ring-border">
+                          <span class="flex h-8 w-20 shrink-0 items-center justify-center rounded-lg bg-white px-2 py-1 ring-1 ring-border">
                             <img
                               {...topLogo(store.retailer)}
                               alt={store.retailer}
@@ -463,7 +478,7 @@ const productSchema = {
                                 ? "Check price"
                                 : "Search"}
                           </span>
-                          <span class="shrink-0 rounded-[8px] border border-primary/40 px-3 py-1 text-xs font-semibold text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+                          <span class="shrink-0 rounded-lg border border-primary/40 px-3 py-1 text-xs font-semibold text-primary transition-colors group-hover:border-primary group-hover:bg-brand group-hover:text-primary-foreground">
                             View
                           </span>
                         </span>
@@ -485,7 +500,7 @@ const productSchema = {
                   href={main.url}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  class="button-primary flex w-full items-center justify-center gap-2 rounded-[8px] px-6 py-3.5 font-semibold"
+                  class="button-primary flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3.5 font-semibold"
                 >
                   {main.price != null
                     ? `Buy at ${main.retailer}`
@@ -554,15 +569,13 @@ const productSchema = {
       </nav>
 
       <!-- The right column is as wide as the price box above: its 0.95 of 3.15fr, after two 2.5rem gaps. -->
-      <div
-        class="lg:grid lg:grid-cols-[minmax(0,1fr)_calc((100%-5rem)*0.95/3.15)] lg:gap-x-10"
-      >
+      <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_calc((100%-5rem)*0.95/3.15)] lg:gap-x-10">
         <!-- Highlights has its own row, so Popular products starts level with Description. -->
         {
           tiles.length > 1 && (
             <section
               aria-labelledby="heading-highlights"
-              class="mb-14 rounded-[8px] border border-border bg-surface p-5 sm:p-6 lg:col-start-1"
+              class="mb-14 rounded-lg border border-border bg-surface p-5 sm:p-6 lg:col-start-1"
             >
               <h2
                 id="heading-highlights"
@@ -769,7 +782,7 @@ const productSchema = {
                         class="group flex items-center gap-3 px-4 py-3.5 sm:px-5"
                       >
                         {imageOf(store.retailer) ? (
-                          <span class="flex h-10 w-20 shrink-0 items-center justify-center rounded-[8px] bg-white px-2 py-1.5 ring-1 ring-border sm:w-24">
+                          <span class="flex h-10 w-20 shrink-0 items-center justify-center rounded-lg bg-white px-2 py-1.5 ring-1 ring-border sm:w-24">
                             <img
                               {...imageOf(store.retailer)!.image}
                               alt=""
@@ -778,12 +791,14 @@ const productSchema = {
                             />
                           </span>
                         ) : (
-                          <span class="flex h-10 w-20 shrink-0 items-center justify-center rounded-[8px] bg-muted text-xs font-bold text-muted-foreground sm:w-24">
+                          <span class="flex h-10 w-20 shrink-0 items-center justify-center rounded-lg bg-muted text-xs font-bold text-muted-foreground sm:w-24">
                             {TOP_STORES + i + 1}
                           </span>
                         )}
                         <span class="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                          <span class="leading-snug font-semibold break-words">{store.retailer}</span>
+                          <span class="leading-snug font-semibold break-words">
+                            {store.retailer}
+                          </span>
                           {store.price != null ? (
                             <span class="shrink-0 font-bold tabular-nums">
                               {usd(store.price)}{" "}
@@ -795,7 +810,7 @@ const productSchema = {
                             </span>
                           )}
                         </span>
-                        <span class="button-primary shrink-0 rounded-[8px] px-3 py-1.5 text-xs font-semibold whitespace-nowrap sm:px-4">
+                        <span class="button-primary shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap sm:px-4">
                           View deal <span aria-hidden="true">→</span>
                         </span>
                       </a>

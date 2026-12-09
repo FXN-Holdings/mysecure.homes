@@ -1,4 +1,4 @@
-﻿---
+---
 import { getCollection } from "astro:content";
 import PostCard from "@/components/PostCard.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
@@ -52,7 +52,7 @@ const structuredData = {
         class="grid gap-6 border-b border-border pb-8 md:grid-cols-[auto_minmax(0,1fr)] md:items-start"
       >
         <div
-          class="grid h-24 w-24 place-items-center overflow-hidden rounded-[8px] bg-primary font-display text-4xl font-bold text-primary-foreground md:h-32 md:w-32 md:text-5xl"
+          class="grid h-24 w-24 place-items-center overflow-hidden rounded-lg bg-brand font-display text-4xl font-bold text-primary-foreground md:h-32 md:w-32 md:text-5xl"
           aria-hidden={!author.avatarUrl}
         >
           {
@@ -72,7 +72,7 @@ const structuredData = {
         </div>
         <div>
           <p class="eyebrow text-primary">Author</p>
-          <h1 class="mt-2 font-display text-[2.5rem] leading-[0.95] font-bold">
+          <h1 class="mt-2 font-display text-[2.5rem] leading-tight font-bold">
             {author.name}
           </h1>
           <p class="mt-2 font-medium text-primary">{author.role}</p>

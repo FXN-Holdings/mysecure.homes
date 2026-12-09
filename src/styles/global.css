@@ -1,80 +1,8 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 @source "../**/*.{astro,ts,md}";
 
-/* Urbanist — display / heading font. Self-hosted variable font. */
-@font-face {
-  font-family: "Urbanist";
-  src: url("/fonts/urbanist/Urbanist-Variable-latin.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Urbanist";
-  src: url("/fonts/urbanist/Urbanist-Variable-latin-ext.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "Urbanist";
-  src: url("/fonts/urbanist/Urbanist-Variable-italic-latin.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Urbanist";
-  src: url("/fonts/urbanist/Urbanist-Variable-italic-latin-ext.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-
-/* Outfit — body / paragraph font for article pages. Self-hosted variable font. */
-@font-face {
-  font-family: "Outfit";
-  src: url("/fonts/outfit/Outfit-Variable-latin.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Outfit";
-  src: url("/fonts/outfit/Outfit-Variable-latin-ext.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-
-/* Inter (body text; font-mono is Inter too).
-   All self-hosted, so the theme makes no external font request. Licences sit
-   beside the files in public/fonts/. */
+/* Inter — body and headings. Urbanist — the wordmark only (`font-logo`).
+   Both are self-hosted variable fonts, so the theme makes no external font request. */
 @font-face {
   font-family: "Inter";
   src: url("/fonts/inter/Inter-Variable-latin.woff2") format("woff2-variations");
@@ -122,8 +50,8 @@
 }
 
 @font-face {
-  font-family: "Libre Franklin";
-  src: url("/fonts/libre-franklin/LibreFranklin-Variable-latin.woff2") format("woff2-variations");
+  font-family: "Urbanist";
+  src: url("/fonts/urbanist/Urbanist-Variable-latin.woff2") format("woff2-variations");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -133,61 +61,14 @@
 }
 
 @font-face {
-  font-family: "Libre Franklin";
-  src: url("/fonts/libre-franklin/LibreFranklin-Variable-latin-ext.woff2")
-    format("woff2-variations");
+  font-family: "Urbanist";
+  src: url("/fonts/urbanist/Urbanist-Variable-latin-ext.woff2") format("woff2-variations");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "Geist";
-  src: url("/fonts/geist/Geist-Variable-latin.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Geist";
-  src: url("/fonts/geist/Geist-Variable-latin-ext.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "Geist";
-  src: url("/fonts/geist/Geist-Variable-italic-latin.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Geist";
-  src: url("/fonts/geist/Geist-Variable-italic-latin-ext.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
     U+A720-A7FF;
 }
 
@@ -201,132 +82,121 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-hot: var(--hot);
-  --color-lime: var(--lime);
-  --color-violet-glow: var(--violet-glow);
-  --color-global: var(--global);
-  --color-ai: var(--ai);
-  --color-market: var(--market);
-  --color-ev: var(--ev);
-  --color-science: var(--science);
-  --color-startup: var(--startup);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-footer: var(--footer);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
+  --font-logo: var(--font-logo);
   --shadow-sm: var(--elev-sm);
   --shadow-md: var(--elev-md);
   --shadow-lg: var(--elev-lg);
   --container-site: var(--container-site);
 }
 
+/* One corner radius everywhere, the way the theme sets it. */
+@theme {
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --radius-3xl: 8px;
+  --radius-4xl: 8px;
+}
+
 :root {
   color-scheme: light;
-  --background: oklch(0.984 0.005 92);
-  --background-wash: oklch(0.963 0.008 92);
-  --surface: oklch(0.995 0.002 92);
-  --card: oklch(1 0 0);
-  --foreground: oklch(0.19 0.016 262);
-  --muted: oklch(0.952 0.006 92);
-  --muted-foreground: oklch(0.455 0.017 262);
-  --primary: oklch(0.475 0.175 258);
-  --primary-foreground: oklch(0.99 0 0);
-  --hot: oklch(0.475 0.175 258);
-  --lime: oklch(0.48 0.14 154);
-  --violet-glow: oklch(0.49 0.17 292);
-  --global: oklch(0.475 0.175 258);
-  --ai: oklch(0.465 0.135 224);
-  --market: oklch(0.44 0.13 155);
-  --ev: oklch(0.475 0.125 62);
-  --science: oklch(0.475 0.16 302);
-  --startup: oklch(0.49 0.165 28);
-  --border: oklch(0.24 0.02 262 / 13%);
-  --border-strong: oklch(0.24 0.02 262 / 26%);
 
-  /* Section rules. A soft grey, so a 2px rule reads as a divider rather than
-     a second headline. */
-  --rule: oklch(0.24 0.02 262 / 30%);
+  /* Neutral scale. */
+  --background: #ffffff;
+  --background-wash: #f9fafb;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --foreground: #111827;
+  --muted: #f3f4f6;
+  --muted-foreground: #4b5563;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --rule: #e5e7eb;
+  --footer: #f9fafb;
 
-  --elev-sm: 0 1px 2px oklch(0.2 0.02 262 / 6%);
-  --elev-md: 0 14px 34px -18px oklch(0.2 0.02 262 / 24%);
-  --elev-lg: 0 34px 70px -34px oklch(0.2 0.02 262 / 32%);
+  /* Brand. `--brand` is the solid fill behind white text and is the same in both
+     schemes; `--primary` is the ink used for links and labels, which lightens
+     on a dark page so it stays readable. */
+  --brand: #5955d1;
+  --brand-hover: #514dcc;
+  --primary: #5955d1;
+  --primary-foreground: #ffffff;
+  --primary-soft: #f1f0ff;
+  --accent: #ff9b1a;
 
-  --font-display:
-    Urbanist, "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    Arial, sans-serif;
-  --font-sans:
-    Outfit, "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Arial,
-    sans-serif;
+  --elev-sm: 0 1px 2px rgb(0 0 0 / 5%);
+  --elev-md: 0 6px 20px rgb(35 33 89 / 10%);
+  --elev-lg: 0 10px 30px rgb(35 33 89 / 16%);
+
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-logo: Urbanist, ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-sans);
 
   /* Height of the sticky header. Sticky sidebars and scroll offsets read this,
      so resizing the header keeps everything aligned with it. */
-  --header-height: 6.75rem;
+  --header-height: 5rem;
 
-  /* Default page container width (1366px). Drives the `max-w-site` utility
-     used by the header, footer, and every page section. */
-  --container-site: 85.375rem;
+  /* Page container width. Drives the `max-w-site` utility used by the header,
+     footer, and every page section. */
+  --container-site: 83rem;
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.32, 0.44, 1);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: oklch(0.145 0.006 265);
-  --background-wash: oklch(0.178 0.008 265);
-  --surface: oklch(0.178 0.008 265);
-  --card: oklch(0.19 0.009 265);
-  --foreground: oklch(0.968 0.003 265);
-  --muted: oklch(0.232 0.009 265);
-  --muted-foreground: oklch(0.72 0.013 265);
-  --primary: oklch(0.715 0.155 251);
-  --primary-foreground: oklch(0.15 0.01 265);
-  --hot: oklch(0.715 0.155 251);
-  --lime: oklch(0.78 0.18 153);
-  --violet-glow: oklch(0.78 0.16 302);
-  --global: oklch(0.73 0.15 251);
-  --ai: oklch(0.79 0.13 222);
-  --market: oklch(0.79 0.165 154);
-  --ev: oklch(0.83 0.155 83);
-  --science: oklch(0.79 0.16 302);
-  --startup: oklch(0.77 0.16 32);
-  --border: oklch(1 0 0 / 11%);
-  --border-strong: oklch(1 0 0 / 22%);
-  --rule: oklch(1 0 0 / 26%);
-  --elev-sm: 0 1px 2px oklch(0 0 0 / 40%);
-  --elev-md: 0 14px 34px -18px oklch(0 0 0 / 70%);
-  --elev-lg: 0 34px 70px -34px oklch(0 0 0 / 85%);
+  --background: #111827;
+  --background-wash: #1b2232;
+  --surface: #111827;
+  --card: #222324;
+  --foreground: #e5e7eb;
+  --muted: #1f2937;
+  --muted-foreground: #9ca3af;
+  --border: #313131;
+  --border-strong: #4b5563;
+  --rule: #374151;
+  --footer: #0a0a0a;
+  --primary: #9895ff;
+  --primary-soft: rgb(123 119 228 / 14%);
+  --elev-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --elev-md: 0 6px 20px rgb(0 0 0 / 45%);
+  --elev-lg: 0 10px 30px rgb(0 0 0 / 60%);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --background: oklch(0.145 0.006 265);
-    --background-wash: oklch(0.178 0.008 265);
-    --surface: oklch(0.178 0.008 265);
-    --card: oklch(0.19 0.009 265);
-    --foreground: oklch(0.968 0.003 265);
-    --muted: oklch(0.232 0.009 265);
-    --muted-foreground: oklch(0.72 0.013 265);
-    --primary: oklch(0.715 0.155 251);
-    --primary-foreground: oklch(0.15 0.01 265);
-    --hot: oklch(0.715 0.155 251);
-    --lime: oklch(0.78 0.18 153);
-    --violet-glow: oklch(0.78 0.16 302);
-    --global: oklch(0.73 0.15 251);
-    --ai: oklch(0.79 0.13 222);
-    --market: oklch(0.79 0.165 154);
-    --ev: oklch(0.83 0.155 83);
-    --science: oklch(0.79 0.16 302);
-    --startup: oklch(0.77 0.16 32);
-    --border: oklch(1 0 0 / 11%);
-    --border-strong: oklch(1 0 0 / 22%);
-    --rule: oklch(1 0 0 / 26%);
-    --elev-sm: 0 1px 2px oklch(0 0 0 / 40%);
-    --elev-md: 0 14px 34px -18px oklch(0 0 0 / 70%);
-    --elev-lg: 0 34px 70px -34px oklch(0 0 0 / 85%);
+    --background: #111827;
+    --background-wash: #1b2232;
+    --surface: #111827;
+    --card: #222324;
+    --foreground: #e5e7eb;
+    --muted: #1f2937;
+    --muted-foreground: #9ca3af;
+    --border: #313131;
+    --border-strong: #4b5563;
+    --rule: #374151;
+    --footer: #0a0a0a;
+    --primary: #9895ff;
+    --primary-soft: rgb(123 119 228 / 14%);
+    --elev-sm: 0 1px 2px rgb(0 0 0 / 40%);
+    --elev-md: 0 6px 20px rgb(0 0 0 / 45%);
+    --elev-lg: 0 10px 30px rgb(0 0 0 / 60%);
   }
 }
 
@@ -348,16 +218,11 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: 18px;
-  font-weight: 300;
-  font-synthesis-weight: none;
-  text-rendering: optimizeLegibility;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-}
-
-p {
-  font-size: 18px;
-  font-weight: 300;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Ensure form/interactive elements inherit the body font instead of
@@ -382,15 +247,31 @@ a {
   color: inherit;
 }
 
-/* Inter at display sizes wants the tracking pulled back slightly.
-   It goes in the base layer so a `tracking-*` utility in the markup still wins. */
+/* Headings: bold, tight tracking. In the base layer, so a size, weight or
+   `tracking-*` utility in the markup still wins. */
 @layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
   h1 {
-    font-size: 3rem;
+    font-size: 2.5rem;
+    line-height: 1.08;
   }
 
   .font-display {
-    letter-spacing: -0.018em;
+    letter-spacing: -0.025em;
+  }
+
+  :root[data-theme="dark"] :is(h1, h2, h3, h4, h5, h6) {
+    color: #ffffff;
   }
 }
 
@@ -408,11 +289,11 @@ a {
 
 :focus-visible {
   outline: 2px solid var(--primary);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 ::selection {
-  background: var(--hot);
+  background: var(--brand);
   color: var(--primary-foreground);
 }
 
@@ -422,10 +303,11 @@ a {
   top: 1rem;
   z-index: 100;
   transform: translateY(-150%);
-  background: var(--primary);
+  border-radius: 8px;
+  background: var(--brand);
   color: var(--primary-foreground);
-  padding: 0.75rem 1rem;
-  font-weight: 700;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
 }
 
 .skip-link:focus {
@@ -445,11 +327,10 @@ a {
    ========================================================================== */
 
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  line-height: 1.2;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
@@ -459,34 +340,29 @@ a {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
-  padding: 0.25rem 0.5rem;
-  background: color-mix(in oklch, currentColor 11%, transparent);
-  font-family: var(--font-mono);
+  padding: 0.125rem 0.5rem;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.25;
-  text-transform: uppercase;
+  line-height: 1.5;
   transition: background-color 200ms var(--ease-out);
 }
 
 .category-chip-on-image {
-  background: oklch(0 0 0 / 55%);
+  background: #111827;
   color: #fff;
-  backdrop-filter: blur(6px);
 }
 
 a:hover .category-chip:not(.category-chip-on-image) {
-  background: color-mix(in oklch, currentColor 20%, transparent);
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
 }
 
 /* A section rule the label sits flush on, rather than floating above. It is a
    soft grey rather than the text colour, so it separates without competing
    with the headline sitting on it. */
 .rule-top {
-  border-top: 0;
-}
-
-.newsroom-footer {
   border-top: 0;
 }
 
@@ -531,65 +407,47 @@ a:hover .category-chip:not(.category-chip-on-image) {
 }
 
 .button-primary {
-  border: 1px solid var(--primary);
-  background: var(--primary);
-  color: var(--primary-foreground) !important;
+  border: 1px solid var(--brand);
+  border-radius: 8px;
+  background: var(--brand);
+  color: var(--primary-foreground);
+  font-weight: 600;
   transition:
-    background-color 200ms var(--ease-out),
-    border-color 200ms var(--ease-out),
-    transform 200ms var(--ease-out);
+    background-color 200ms,
+    border-color 200ms;
 }
 
 .button-primary:hover,
 .button-primary:focus-visible {
-  border-color: var(--foreground);
-  background: var(--foreground);
-  color: var(--background) !important;
-}
-
-.button-primary:active {
-  transform: translateY(1px);
+  border-color: var(--brand-hover);
+  background: var(--brand-hover);
 }
 
 .button-quiet {
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   background: transparent;
   color: var(--foreground);
+  font-weight: 600;
   transition:
-    border-color 200ms var(--ease-out),
-    background-color 200ms var(--ease-out),
-    color 200ms var(--ease-out);
+    border-color 200ms,
+    color 200ms;
 }
 
 .button-quiet:hover,
 .button-quiet:focus-visible {
-  border-color: var(--foreground);
-  background: var(--foreground);
-  color: var(--background);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
+/* A plain text link: it changes colour on hover, nothing else. */
 .story-link {
-  position: relative;
-  display: inline-block;
+  transition: color 200ms;
 }
 
-.story-link::after {
-  position: absolute;
-  right: 0;
-  bottom: -0.18rem;
-  left: 0;
-  height: 1px;
-  content: "";
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 240ms var(--ease-out);
-}
-
-.story-link:hover::after,
-.story-link:focus-visible::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.story-link:hover,
+.story-link:focus-visible {
+  color: var(--primary);
 }
 
 /* Boxless story tile. Stories sit directly on the page: the picture and the
@@ -617,7 +475,7 @@ a:hover .category-chip:not(.category-chip-on-image) {
 
 .story-tile:hover .story-frame img,
 .story-tile:focus-visible .story-frame img {
-  transform: scale(1.045);
+  transform: scale(1.03);
 }
 
 .story-headline {
@@ -645,27 +503,24 @@ a:hover .category-chip:not(.category-chip-on-image) {
 }
 
 .card-lift:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-3px);
-  box-shadow: var(--elev-md);
+  border-color: var(--primary);
 }
 
 .icon-button {
   display: inline-grid;
   place-items: center;
   border: 1px solid var(--border-strong);
+  border-radius: 8px;
   color: var(--muted-foreground);
   transition:
-    border-color 200ms var(--ease-out),
-    color 200ms var(--ease-out),
-    background-color 200ms var(--ease-out);
+    border-color 200ms,
+    color 200ms;
 }
 
 .icon-button:hover,
 .icon-button:focus-visible {
-  border-color: var(--foreground);
-  background: var(--foreground);
-  color: var(--background);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 /* ==========================================================================
@@ -701,7 +556,7 @@ a:hover .category-chip:not(.category-chip-on-image) {
 /* One flat theme colour, so the block is light in light mode and dark in dark
    mode rather than a fixed slab of ink. */
 .newsletter {
-  border-block: 1px solid var(--border);
+  border-radius: 8px;
   background: var(--background-wash);
 }
 
@@ -709,11 +564,12 @@ a:hover .category-chip:not(.category-chip-on-image) {
   min-height: 3rem;
   width: 100%;
   border: 1px solid var(--border-strong);
+  border-radius: 8px;
   background: var(--background);
   padding: 0 1rem;
   color: var(--foreground);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   transition: border-color 200ms var(--ease-out);
 }
 
@@ -764,39 +620,6 @@ a:hover .category-chip:not(.category-chip-on-image) {
   box-shadow: var(--elev-md);
 }
 
-/* Once the header has left the top of the page, the small utility bar (tagline, Archive,
-   Newsletter, RSS, theme toggle) collapses away so only site-header-main (logo, nav, search)
-   stays visible in the stuck header. */
-.site-topbar-utility {
-  overflow: hidden;
-  max-height: 3rem;
-  opacity: 1;
-  transition:
-    max-height 220ms var(--ease-out),
-    opacity 160ms var(--ease-out),
-    border-color 220ms var(--ease-out);
-}
-
-.site-topbar.is-detached .site-topbar-utility {
-  max-height: 0;
-  opacity: 0;
-  border-color: transparent;
-}
-
-/* Keyboard focus inside the collapsed utility bar (Archive, Newsletter, RSS, theme toggle)
-   reopens it, so a focused link is never left invisible. */
-.site-topbar:focus-within .site-topbar-utility {
-  max-height: 3rem;
-  opacity: 1;
-  border-color: unset;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-topbar-utility {
-    transition: none;
-  }
-}
-
 .site-topbar:focus-within,
 html.has-open-menu .site-topbar,
 html.has-open-search .site-topbar {
@@ -806,7 +629,6 @@ html.has-open-search .site-topbar {
 .primary-navigation {
   flex: 1 1 auto;
   justify-content: right;
-  gap: clamp(1rem, 1.7vw, 1.5rem);
   min-width: 0;
 }
 
@@ -824,6 +646,7 @@ html.has-open-search .site-topbar {
   align-items: center;
   gap: 0.6rem;
   border: 1px solid var(--border-strong);
+  border-radius: 8px;
   background: var(--surface);
   padding: 0 0.75rem;
   color: var(--foreground);
@@ -831,7 +654,7 @@ html.has-open-search .site-topbar {
 
 .site-search-field:focus-within {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 16%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
 }
 
 .site-search-input {
@@ -853,27 +676,101 @@ html.has-open-search .site-topbar {
   cursor: pointer;
 }
 
-.site-search-desktop {
-  flex: 0 0 auto;
-  width: 2.5rem;
-}
-
-.site-search-toggle {
+.site-search-toggle,
+.header-icon-button {
   display: grid;
   width: 2.5rem;
-  min-height: 2.5rem;
+  height: 2.5rem;
   place-items: center;
   border: 0;
+  border-radius: 8px;
   background: transparent;
-  color: var(--foreground);
+  color: var(--muted-foreground);
   text-decoration: none;
-  transition: color 200ms var(--ease-out);
+  cursor: pointer;
+  transition:
+    color 200ms,
+    background-color 200ms;
 }
 
-.site-search-toggle:hover,
-.site-search-toggle:focus-visible,
+:is(.site-search-toggle, .header-icon-button):hover,
+:is(.site-search-toggle, .header-icon-button):focus-visible,
 .site-search-toggle[aria-expanded="true"] {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+/* Primary navigation: semibold 15px links that pick up a soft grey pill on hover. */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 8px;
+  padding: 0.625rem 1rem;
+  color: color-mix(in srgb, var(--foreground) 80%, var(--muted-foreground));
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 200ms,
+    background-color 200ms;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-group:hover > .nav-link {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.nav-link[aria-current="page"],
+.nav-link.is-current {
   color: var(--primary);
+}
+
+.nav-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 50;
+  display: none;
+  min-width: 14rem;
+  margin: 0;
+  padding: 0.75rem 0.5rem;
+  list-style: none;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow:
+    var(--elev-lg),
+    0 0 0 1px color-mix(in srgb, var(--foreground) 6%, transparent);
+}
+
+.nav-group:hover > .nav-menu,
+.nav-group:focus-within > .nav-menu {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.nav-menu a {
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.nav-menu a:hover,
+.nav-menu a:focus-visible {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.nav-menu a[aria-current="page"] {
+  color: var(--primary);
+  font-weight: 600;
 }
 
 .site-search-panel {
@@ -882,7 +779,8 @@ html.has-open-search .site-topbar {
   right: 0;
   z-index: 120;
   width: min(24rem, calc(100vw - 2rem));
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   background: var(--surface);
   box-shadow: var(--elev-lg);
 }
@@ -909,7 +807,7 @@ html.has-open-search .site-topbar {
   position: absolute;
   inset: 0;
   border: 0;
-  background: oklch(0 0 0 / 52%);
+  background: rgb(0 0 0 / 50%);
   cursor: default;
   backdrop-filter: blur(2px);
 }
@@ -919,7 +817,8 @@ html.has-open-search .site-topbar {
   z-index: 1;
   width: min(42rem, 100%);
   overflow: hidden;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   background: var(--surface);
   box-shadow: var(--elev-lg);
 }
@@ -931,6 +830,7 @@ html.has-open-search .site-topbar {
 .site-search-dialog-field {
   min-height: 4rem;
   border-width: 0 0 1px;
+  border-radius: 0;
   padding: 0 1rem;
 }
 
@@ -967,10 +867,9 @@ html.has-open-search .site-topbar {
   gap: 1rem;
   border-bottom: 1px solid var(--border);
   padding: 0.75rem 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted-foreground);
 }
@@ -1014,27 +913,23 @@ html.has-open-search .site-topbar {
   display: block;
   margin-top: 0.2rem;
   color: var(--foreground);
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  line-height: 1.2;
-  letter-spacing: -0.012em;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.375;
+  letter-spacing: -0.025em;
 }
 
 .site-search-result small {
   display: block;
   margin-top: 0.35rem;
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.8125rem;
 }
 
 .site-search-result-category {
   color: var(--primary);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 
 .search-page-result {
@@ -1059,11 +954,10 @@ html.has-open-search .site-topbar {
 .search-page-result h2 {
   margin: 0.45rem 0 0;
   color: var(--foreground);
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-size: 1.375rem;
   font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -0.018em;
+  line-height: 1.375;
+  letter-spacing: -0.025em;
   text-wrap: balance;
   transition: color 200ms var(--ease-out);
 }
@@ -1075,7 +969,8 @@ html.has-open-search .site-topbar {
 .search-page-result p {
   margin: 0.6rem 0 0;
   color: var(--muted-foreground);
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .search-page-result-meta {
@@ -1084,8 +979,7 @@ html.has-open-search .site-topbar {
   gap: 0.6rem;
   margin-top: 0.9rem;
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
 }
 
 .theme-toggle {
@@ -1094,13 +988,7 @@ html.has-open-search .site-topbar {
   color: inherit;
   cursor: pointer;
   padding: 0;
-  transition:
-    color 200ms var(--ease-out),
-    transform 400ms var(--ease-spring);
-}
-
-.theme-toggle:hover {
-  transform: rotate(-18deg);
+  transition: color 200ms;
 }
 
 .theme-icon-sun {
@@ -1129,6 +1017,7 @@ html.has-open-search body {
 .mobile-menu-toggle {
   position: relative;
   z-index: 110;
+  border-radius: 8px;
   color: var(--foreground);
   line-height: 1;
 }
@@ -1179,7 +1068,7 @@ html.has-open-menu .mobile-menu-label-close {
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: oklch(0 0 0 / 46%);
+  background: rgb(0 0 0 / 50%);
 }
 
 .mobile-menu-backdrop[hidden] {
@@ -1376,4 +1265,12 @@ html.can-reveal :is(.reveal, .grid-cards > *).is-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* The wordmark is dark artwork on a transparent ground, so on a dark page it
+   sits on a light plate to stay readable. */
+:root[data-theme="dark"] .site-logo {
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0.25rem 0.5rem;
 }

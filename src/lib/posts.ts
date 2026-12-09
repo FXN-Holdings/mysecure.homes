@@ -1,5 +1,11 @@
 import type { CollectionEntry } from "astro:content";
-import { categories, categoryDescriptions, categorySeo, categorySlugs, type Category } from "@/config/categories";
+import {
+  categories,
+  categoryDescriptions,
+  categorySeo,
+  categorySlugs,
+  type Category,
+} from "@/config/categories";
 import { authorProfiles } from "@/config/authors";
 
 export type Post = CollectionEntry<"posts">;
@@ -15,22 +21,22 @@ export interface AuthorArchive {
 }
 
 export const categoryAccent: Record<Category, string> = {
-  "Doorbell Cameras": "text-global",
-  "Smart Locks & Entry": "text-ai",
-  "Home Automation": "text-market",
-  "Smart Home Technology": "text-ev",
-  "Home Security Systems": "text-science",
-  "Indoor Security": "text-startup",
-  "DIY Home Security Tips": "text-global",
-  "Biometric Locks": "text-ai",
-  "Security System Installation": "text-market",
-  "IP Cameras": "text-ev",
-  "Smart Locks": "text-science",
-  "Alarm Systems": "text-startup",
-  "Outdoor Security": "text-global",
-  "Security Lighting": "text-ai",
-  "Smart Motion Sensors": "text-market",
-  "Smart Surveillance Cameras": "text-ev",
+  "Doorbell Cameras": "text-primary",
+  "Smart Locks & Entry": "text-primary",
+  "Home Automation": "text-primary",
+  "Smart Home Technology": "text-primary",
+  "Home Security Systems": "text-primary",
+  "Indoor Security": "text-primary",
+  "DIY Home Security Tips": "text-primary",
+  "Biometric Locks": "text-primary",
+  "Security System Installation": "text-primary",
+  "IP Cameras": "text-primary",
+  "Smart Locks": "text-primary",
+  "Alarm Systems": "text-primary",
+  "Outdoor Security": "text-primary",
+  "Security Lighting": "text-primary",
+  "Smart Motion Sensors": "text-primary",
+  "Smart Surveillance Cameras": "text-primary",
 };
 
 export const categorySlug = (category: Category) => categorySlugs[category];

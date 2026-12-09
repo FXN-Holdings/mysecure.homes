@@ -1,4 +1,4 @@
-﻿---
+---
 import { getCollection } from "astro:content";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
@@ -18,9 +18,7 @@ const description = `Meet the editors behind ${siteConfig.name}, who research an
     <section class="mx-auto max-w-site px-6 pt-12 lg:px-10">
       <div class="opener rule-top border-b border-border pt-4 pb-7">
         <p class="eyebrow text-primary">Authors</p>
-        <h1 class="mt-2 font-display text-[2.5rem] leading-[0.95] font-bold">
-          Contributors
-        </h1>
+        <h1 class="mt-2 font-display text-[2.5rem] leading-tight font-bold">Contributors</h1>
         <p class="mt-4 max-w-2xl text-muted-foreground">
           Browse author profiles and their latest reporting across {siteConfig.name}.
         </p>
@@ -33,7 +31,7 @@ const description = `Meet the editors behind ${siteConfig.name}, who research an
           authors.map((author, index) => (
             <a href={authorHref(author.name)} class="story-tile group block rule-top pt-4">
               <span class="flex items-center gap-4">
-                <span class="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-[8px] bg-primary font-display text-xl font-bold text-primary-foreground">
+                <span class="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-lg bg-brand font-display text-xl font-bold text-primary-foreground">
                   {author.avatarUrl ? (
                     <img
                       src={author.avatarUrl}
@@ -48,7 +46,7 @@ const description = `Meet the editors behind ${siteConfig.name}, who research an
                   )}
                 </span>
                 <span>
-                  <span class="story-headline block font-display text-2xl leading-[1.08] font-extrabold">
+                  <span class="story-headline block font-display text-2xl leading-tight font-bold">
                     {author.name}
                   </span>
                   <span class="mt-1 block text-sm text-muted-foreground">{author.role}</span>

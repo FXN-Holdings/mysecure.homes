@@ -40,8 +40,12 @@ if (bottom === top || low.price === high.price) {
   bottom = Math.max(0, bottom - step);
   top += step;
 }
-const ticks = Array.from({ length: Math.round((top - bottom) / step) + 1 }, (_, i) => bottom + i * step);
-const tickText = (n: number) => `$${step < 1 ? n.toFixed(2) : Math.round(n).toLocaleString("en-US")}`;
+const ticks = Array.from(
+  { length: Math.round((top - bottom) / step) + 1 },
+  (_, i) => bottom + i * step,
+);
+const tickText = (n: number) =>
+  `$${step < 1 ? n.toFixed(2) : Math.round(n).toLocaleString("en-US")}`;
 
 // Everything is placed in percent, so the chart fits any width without a script.
 const start = Date.parse(first.date);
@@ -52,9 +56,18 @@ const marks = points.map((point, i) => {
   const at = x(point);
   const from = i ? (x(points[i - 1]) + at) / 2 : 0;
   const to = i < points.length - 1 ? (x(points[i + 1]) + at) / 2 : 100;
-  return { point, from, width: to - from, inside: ((at - from) / (to - from)) * 100, top: y(point.price), right: at > 50 };
+  return {
+    point,
+    from,
+    width: to - from,
+    inside: ((at - from) / (to - from)) * 100,
+    top: y(point.price),
+    right: at > 50,
+  };
 });
-const path = points.map((p, i) => `${i ? "L" : "M"}${x(p).toFixed(2)} ${y(p.price).toFixed(2)}`).join("");
+const path = points
+  .map((p, i) => `${i ? "L" : "M"}${x(p).toFixed(2)} ${y(p.price).toFixed(2)}`)
+  .join("");
 ---
 
 <section
@@ -63,7 +76,10 @@ const path = points.map((p, i) => `${i ? "L" : "M"}${x(p).toFixed(2)} ${y(p.pric
   class="scroll-mt-[calc(var(--header-height)+1.5rem)] rounded-lg border border-border bg-surface"
 >
   <div class="rounded-t-lg border-b border-border bg-muted px-4 py-4 sm:px-5">
-    <h2 id="heading-price-history" class="font-display text-lg leading-snug font-bold tracking-tight">
+    <h2
+      id="heading-price-history"
+      class="font-display text-lg leading-snug font-bold tracking-tight"
+    >
       Price history
     </h2>
     <p class="mt-1 text-xs! text-muted-foreground">
@@ -121,7 +137,7 @@ const path = points.map((p, i) => `${i ? "L" : "M"}${x(p).toFixed(2)} ${y(p.pric
                   />
                   <span
                     class:list={[
-                      "absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary ring-2 ring-surface",
+                      "absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand ring-2 ring-surface",
                       points.length > 20 && "opacity-0 group-hover:opacity-100",
                     ]}
                     style={`left:${m.inside}%;top:${m.top}%`}
@@ -145,7 +161,9 @@ const path = points.map((p, i) => `${i ? "L" : "M"}${x(p).toFixed(2)} ${y(p.pric
             </div>
           </div>
           <details class="mt-4 text-sm">
-            <summary class="cursor-pointer font-semibold text-primary">See all recorded prices</summary>
+            <summary class="cursor-pointer font-semibold text-primary">
+              See all recorded prices
+            </summary>
             <table class="mt-3 w-full text-left">
               <thead class="text-xs text-muted-foreground">
                 <tr>

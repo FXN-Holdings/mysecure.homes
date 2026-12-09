@@ -26,7 +26,7 @@ const fieldId = isCompact
         <div>
           <h2
             id={`${fieldId}-heading`}
-            class="font-display text-2xl leading-[1.08] font-extrabold text-balance sm:text-[1.75rem]"
+            class="font-display text-2xl leading-tight font-bold text-balance sm:text-[1.75rem]"
           >
             {newsletter.title}
           </h2>
@@ -56,9 +56,7 @@ const fieldId = isCompact
               {newsletter.buttonLabel}
             </button>
           </form>
-          <p class="mt-4 font-mono text-[11px] leading-5 text-muted-foreground">
-            {newsletter.note}
-          </p>
+          <p class="mt-4 text-[13px] leading-5 text-muted-foreground">{newsletter.note}</p>
         </div>
       </div>
     </section>
@@ -74,7 +72,7 @@ const fieldId = isCompact
         <h2
           id={`${fieldId}-heading`}
           class:list={[
-            "font-display leading-[1.08] font-extrabold text-balance",
+            "font-display leading-tight font-bold text-balance",
             isCompact ? "text-xl sm:text-2xl" : "text-2xl sm:text-[1.75rem]",
           ]}
         >
@@ -105,7 +103,7 @@ const fieldId = isCompact
             {newsletter.buttonLabel}
           </button>
         </form>
-        <p class="mt-4 font-mono text-[11px] leading-5 text-muted-foreground">{newsletter.note}</p>
+        <p class="mt-4 text-[13px] leading-5 text-muted-foreground">{newsletter.note}</p>
       </div>
     </section>
   )

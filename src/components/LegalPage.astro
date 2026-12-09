@@ -55,46 +55,53 @@ const body = (await Astro.slots.render("default")).replace(
   <main id="content" class="min-h-screen pb-20">
     <section class="mx-auto max-w-site px-5 pt-12 sm:px-6 lg:px-10">
       <p class="eyebrow text-primary">{eyebrow}</p>
-      <h1 class="mt-3 font-display text-[2.5rem] leading-[0.95] font-bold">{title}</h1>
+      <h1 class="mt-3 font-display text-[2.5rem] leading-tight font-bold">{title}</h1>
       <p class="mt-6 max-w-3xl text-pretty text-xl text-muted-foreground">{intro}</p>
       <p class="mt-4 text-sm text-muted-foreground">Effective {legal.effectiveDate}</p>
     </section>
 
     <div class="mx-auto mt-10 max-w-site px-5 sm:px-6 lg:px-10">
-    <div class="grid gap-10 border-t border-border pt-10 lg:grid-cols-[17rem_minmax(0,1fr)] xl:gap-16">
-      {
-        toc.length > 1 && (
-          <aside>
-            <nav aria-labelledby="legal-toc-heading" class="legal-toc rounded-2xl border border-border bg-surface p-5">
-              <h2 id="legal-toc-heading" class="eyebrow text-muted-foreground">
-                On this page
-              </h2>
-              <ul class="mt-3 space-y-1 text-sm leading-snug">
-                {toc.map((entry) => (
-                  <li>
-                    <a href={`#${entry.id}`} data-toc-link={entry.id} set:html={entry.html} />
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </aside>
-        )
-      }
-
-      <div class="min-w-0">
+      <div
+        class="grid gap-10 border-t border-border pt-10 lg:grid-cols-[17rem_minmax(0,1fr)] xl:gap-16"
+      >
         {
-          summary.length > 0 && (
-            <div class="border border-border bg-card p-6">
-              <h2 class="font-display text-xl font-bold">In short</h2>
-              <ul class="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground">
-                {summary.map((item) => <li>{item}</li>)}
-              </ul>
-            </div>
+          toc.length > 1 && (
+            <aside>
+              <nav
+                aria-labelledby="legal-toc-heading"
+                class="legal-toc rounded-2xl border border-border bg-surface p-5"
+              >
+                <h2 id="legal-toc-heading" class="eyebrow text-muted-foreground">
+                  On this page
+                </h2>
+                <ul class="mt-3 space-y-1 text-sm leading-snug">
+                  {toc.map((entry) => (
+                    <li>
+                      <a href={`#${entry.id}`} data-toc-link={entry.id} set:html={entry.html} />
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </aside>
           )
         }
-        <div class="legal-body text-muted-foreground" set:html={body} />
+
+        <div class="min-w-0">
+          {
+            summary.length > 0 && (
+              <div class="border border-border bg-card p-6">
+                <h2 class="font-display text-xl font-bold">In short</h2>
+                <ul class="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground">
+                  {summary.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+          <div class="legal-body text-muted-foreground" set:html={body} />
+        </div>
       </div>
-    </div>
     </div>
   </main>
   <SiteFooter />
@@ -103,18 +110,25 @@ const body = (await Astro.slots.render("default")).replace(
 <script>
   // Highlight the section being read in the table of contents.
   const links = new Map(
-    [...document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")].map((a) => [a.dataset.tocLink!, a]),
+    [...document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")].map((a) => [
+      a.dataset.tocLink!,
+      a,
+    ]),
   );
   const headings = [...links.keys()]
     .map((id) => document.getElementById(id))
     .filter((h): h is HTMLElement => Boolean(h));
   if (headings.length && "IntersectionObserver" in window) {
     const setActive = (id: string) =>
-      links.forEach((a, key) => (key === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+      links.forEach((a, key) =>
+        key === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"),
+      );
     const visible = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id)));
+        entries.forEach((e) =>
+          e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id),
+        );
         const first = headings.find((h) => visible.has(h.id));
         if (first) setActive(first.id);
       },
@@ -140,7 +154,9 @@ const body = (await Astro.slots.render("default")).replace(
     padding: 0.3rem 0 0.3rem 0.75rem;
     color: var(--muted-foreground);
     text-decoration: none;
-    transition: color 150ms, border-color 150ms;
+    transition:
+      color 150ms,
+      border-color 150ms;
   }
 
   .legal-toc a:hover {
@@ -156,7 +172,6 @@ const body = (await Astro.slots.render("default")).replace(
   .legal-body :global(h2) {
     margin: 2.75rem 0 0.9rem;
     color: var(--foreground);
-    font-family: var(--font-display);
     font-size: 1.6rem;
     font-weight: 700;
     line-height: 1.2;
@@ -166,7 +181,6 @@ const body = (await Astro.slots.render("default")).replace(
   .legal-body :global(h3) {
     margin: 1.75rem 0 0.6rem;
     color: var(--foreground);
-    font-family: var(--font-display);
     font-size: 1.15rem;
     font-weight: 700;
   }

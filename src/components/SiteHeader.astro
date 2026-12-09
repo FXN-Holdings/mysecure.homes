@@ -1,4 +1,4 @@
-﻿---
+---
 import { Image } from "astro:assets";
 import Icon from "@/components/Icon.astro";
 import { articleNavigation, productNavigation, siteConfig } from "@/config/site";
@@ -11,42 +11,24 @@ interface Props {
 const { posts } = Astro.props;
 const trending = getTrending(posts, 6);
 const currentPath = Astro.url.pathname;
+
+const topLinks = [
+  { label: "Doorbell Cameras", href: "/article-category/doorbell-cameras/" },
+  { label: "Home Automation", href: "/article-category/home-automation/" },
+  { label: "Smart Home Technology", href: "/article-category/smart-home-technology/" },
+];
+const securityLinks = [
+  { label: "Home Security Systems", href: "/article-category/home-security-systems/" },
+  { label: "Smart Locks & Entry", href: "/article-category/smart-locks-entry/" },
+  { label: "Indoor Security", href: "/article-category/indoor-security/" },
+];
 ---
 
 <header class="site-topbar sticky top-0 z-40 border-b border-border bg-surface" data-site-topbar>
-  <div class="site-topbar-utility border-b border-border/70 text-[11px] text-muted-foreground">
-    <div
-      class="mx-auto flex h-9 max-w-site items-center justify-between px-5 font-mono uppercase tracking-[0.2em] sm:px-6 lg:px-10"
-    >
-      <span class="hidden sm:inline">{siteConfig.tagline}</span>
-      <div class="flex items-center gap-4">
-        <a href="/articles/" class="hover:text-foreground">Archive</a>
-        <a href="/#newsletter" class="text-primary hover:opacity-80">Newsletter</a>
-        <a
-          href="/rss.xml"
-          class="inline-grid place-items-center hover:text-foreground"
-          aria-label="RSS feed"
-        >
-          <span class="icon h-3.5 w-3.5" style="--icon: url('/icons/rss.svg')" aria-hidden="true"
-          ></span>
-        </a>
-        <button
-          type="button"
-          class="theme-toggle inline-grid place-items-center hover:text-foreground"
-          data-theme-toggle
-          aria-label="Switch color theme"
-        >
-          <Icon name="sun" class="theme-icon theme-icon-sun h-3.5 w-3.5" />
-          <Icon name="moon" class="theme-icon theme-icon-moon h-3.5 w-3.5" />
-        </button>
-      </div>
-    </div>
-  </div>
-
   <div
-    class="site-header-main mx-auto flex min-h-18 max-w-site items-center gap-5 px-5 py-4 sm:px-6 lg:px-10"
+    class="site-header-main mx-auto flex h-20 max-w-site items-center justify-between gap-4 px-5 sm:px-6 lg:px-10"
   >
-    <div class="flex items-center gap-3">
+    <div class="flex shrink-0 items-center gap-2">
       <button
         type="button"
         class="mobile-menu-toggle grid h-10 w-10 cursor-pointer place-items-center bg-transparent xl:hidden"
@@ -64,7 +46,7 @@ const currentPath = Astro.url.pathname;
         <span class="sr-only">Open navigation menu</span>
       </button>
 
-      <a href="/" class="inline-flex items-center" aria-label={`${siteConfig.name} home`}>
+      <a href="/" class="site-logo inline-flex items-center" aria-label={`${siteConfig.name} home`}>
         <img
           src="/logo.png"
           alt={siteConfig.name}
@@ -75,7 +57,116 @@ const currentPath = Astro.url.pathname;
       </a>
     </div>
 
-    <div class="compact-header-actions flex items-center gap-2 xl:hidden">
+    <div class="flex flex-1 items-center justify-end gap-1">
+      <nav
+        class="primary-navigation me-3 hidden items-center xl:flex"
+        aria-label="Primary navigation"
+      >
+        {
+          topLinks.map((item) => (
+            <a
+              href={item.href}
+              class="nav-link"
+              aria-current={currentPath === item.href ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+
+        <div class="nav-group relative flex">
+          <button
+            type="button"
+            class:list={[
+              "nav-link",
+              securityLinks.some((item) => item.href === currentPath) && "is-current",
+            ]}
+            aria-haspopup="true"
+          >
+            Smart Security
+            <svg
+              class="h-3 w-3 shrink-0 opacity-60"
+              viewBox="0 0 12 12"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 4l4 4 4-4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </button>
+          <ul class="nav-menu">
+            {
+              securityLinks.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="nav-group relative flex">
+          <button
+            type="button"
+            class:list={[
+              "nav-link",
+              (currentPath.startsWith("/all-products") || currentPath.startsWith("/categories/")) &&
+                "is-current",
+            ]}
+            aria-haspopup="true"
+          >
+            All Products
+            <svg
+              class="h-3 w-3 shrink-0 opacity-60"
+              viewBox="0 0 12 12"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 4l4 4 4-4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </button>
+          <ul class="nav-menu">
+            <li>
+              <a
+                href="/all-products/"
+                aria-current={currentPath === "/all-products/" ? "page" : undefined}
+              >
+                All Products
+              </a>
+            </li>
+            {
+              productNavigation.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </nav>
+
+      <button
+        type="button"
+        class="theme-toggle header-icon-button"
+        data-theme-toggle
+        aria-label="Switch color theme"
+      >
+        <Icon name="sun" class="theme-icon theme-icon-sun h-5 w-5" />
+        <Icon name="moon" class="theme-icon theme-icon-moon h-5 w-5" />
+      </button>
       <a
         href="/search/"
         class="site-search-toggle"
@@ -84,125 +175,17 @@ const currentPath = Astro.url.pathname;
         data-site-search-toggle
         aria-label={`Search ${siteConfig.name}`}
       >
-        <Icon name="search" class="h-4 w-4 text-muted-foreground" />
+        <Icon name="search" class="h-5 w-5" />
       </a>
     </div>
-
-    <nav
-      class="primary-navigation ml-auto hidden items-center gap-6 text-sm font-semibold xl:flex"
-      aria-label="Primary navigation"
-    >
-      <a
-        href="/article-category/doorbell-cameras/"
-        class:list={["story-link text-foreground/80 hover:text-foreground", currentPath === "/article-category/doorbell-cameras/" && "text-primary"]}
-      >Doorbell Cameras</a>
-      <a
-        href="/article-category/home-automation/"
-        class:list={["story-link text-foreground/80 hover:text-foreground", currentPath === "/article-category/home-automation/" && "text-primary"]}
-      >Home Automation</a>
-      <a
-        href="/article-category/smart-home-technology/"
-        class:list={["story-link text-foreground/80 hover:text-foreground", currentPath === "/article-category/smart-home-technology/" && "text-primary"]}
-      >Smart Home Technology</a>
-
-      <!-- Smart Security dropdown -->
-      <div class="group/smartsec relative">
-        <button
-          type="button"
-          class:list={[
-            "inline-flex items-center gap-1 whitespace-nowrap text-foreground/80 hover:text-foreground",
-            (currentPath === "/article-category/home-security-systems/" || currentPath === "/article-category/smart-locks-entry/" || currentPath === "/article-category/indoor-security/") && "text-primary",
-          ]}
-          aria-haspopup="true"
-        >
-          Smart Security
-          <svg class="h-3 w-3 flex-shrink-0 opacity-60 transition-transform duration-150 group-hover/smartsec:rotate-180" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-        <ul class="absolute left-0 top-full z-50 hidden min-w-52 border border-border bg-surface py-1 shadow-md group-hover/smartsec:block" role="menu">
-          <li role="none">
-            <a
-              href="/article-category/home-security-systems/"
-              class:list={["block px-4 py-2.5 text-sm hover:bg-muted", currentPath === "/article-category/home-security-systems/" ? "text-primary" : "text-foreground"]}
-              role="menuitem"
-            >Home Security Systems</a>
-          </li>
-          <li role="none">
-            <a
-              href="/article-category/smart-locks-entry/"
-              class:list={["block px-4 py-2.5 text-sm hover:bg-muted", currentPath === "/article-category/smart-locks-entry/" ? "text-primary" : "text-foreground"]}
-              role="menuitem"
-            >Smart Locks &amp; Entry</a>
-          </li>
-          <li role="none">
-            <a
-              href="/article-category/indoor-security/"
-              class:list={["block px-4 py-2.5 text-sm hover:bg-muted", currentPath === "/article-category/indoor-security/" ? "text-primary" : "text-foreground"]}
-              role="menuitem"
-            >Indoor Security</a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- All Products dropdown -->
-      <div class="group/allproducts relative">
-        <button
-          type="button"
-          class:list={[
-            "inline-flex items-center gap-1 whitespace-nowrap text-foreground/80 hover:text-foreground",
-            (currentPath.startsWith("/all-products") || currentPath.startsWith("/categories/")) && "text-primary",
-          ]}
-          aria-haspopup="true"
-        >
-          All Products
-          <svg class="h-3 w-3 flex-shrink-0 opacity-60 transition-transform duration-150 group-hover/allproducts:rotate-180" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-        <ul class="absolute left-0 top-full z-50 hidden min-w-56 border border-border bg-surface py-1 shadow-md group-hover/allproducts:block" role="menu">
-          <li role="none">
-            <a
-              href="/all-products/"
-              class:list={["block border-b border-border px-4 py-2.5 text-sm font-semibold hover:bg-muted", currentPath === "/all-products/" ? "text-primary" : "text-foreground"]}
-              role="menuitem"
-            >All Products</a>
-          </li>
-          {
-            productNavigation.map((item) => (
-              <li role="none">
-                <a
-                  href={item.href}
-                  class:list={["block px-4 py-2.5 text-sm hover:bg-muted", currentPath === item.href ? "text-primary" : "text-foreground"]}
-                  role="menuitem"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <div class="site-search-desktop">
-        <a
-          href="/search/"
-          class="site-search-toggle"
-          aria-controls="site-search-dialog"
-          aria-expanded="false"
-          data-site-search-toggle
-        >
-          <Icon name="search" class="h-4 w-4 text-muted-foreground" />
-          <span class="sr-only">Search {siteConfig.name}</span>
-        </a>
-      </div>
-    </nav>
   </div>
 </header>
 
-<div class="border-b border-border bg-surface">
-  <div class="mx-auto flex h-10 max-w-site items-center gap-4 overflow-hidden px-5 sm:px-6 lg:px-10">
-    <span class="eyebrow shrink-0 border-r border-border-strong pr-4 text-primary">
+<div class="border-b border-border bg-background-wash">
+  <div
+    class="mx-auto flex h-10 max-w-site items-center gap-4 overflow-hidden px-5 sm:px-6 lg:px-10"
+  >
+    <span class="shrink-0 border-r border-border-strong pr-4 text-sm font-semibold text-primary">
       Trending
     </span>
     <div class="flex-1 overflow-hidden">
@@ -211,9 +194,9 @@ const currentPath = Astro.url.pathname;
           [...trending, ...trending].map((post, index) => (
             <a
               href={postHref(post)}
-              class="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
+              class="shrink-0 text-muted-foreground transition-colors hover:text-primary"
             >
-              <span class="mr-2 font-mono text-[11px] text-primary">
+              <span class="mr-2 text-xs font-semibold text-primary">
                 {String((index % trending.length) + 1).padStart(2, "0")}
               </span>
               {post.data.title}
@@ -242,7 +225,9 @@ const currentPath = Astro.url.pathname;
     aria-labelledby="site-search-dialog-title"
   >
     <div class="flex items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-5">
-      <p id="site-search-dialog-title" class="eyebrow text-muted-foreground">Search {siteConfig.name}</p>
+      <p id="site-search-dialog-title" class="eyebrow text-muted-foreground">
+        Search {siteConfig.name}
+      </p>
       <button
         type="button"
         class="site-search-close inline-grid h-9 w-9 place-items-center text-muted-foreground hover:text-foreground"
@@ -288,14 +273,14 @@ const currentPath = Astro.url.pathname;
     <div class="flex items-center justify-between gap-6">
       <a
         href="/"
-        class="font-display text-3xl leading-none font-extrabold tracking-[-0.045em]"
+        class="font-logo text-2xl leading-none font-black tracking-tight"
         aria-label={`${siteConfig.name} home`}
       >
         {siteConfig.name}
       </a>
       <button
         type="button"
-        class="mobile-menu-close grid h-10 w-10 shrink-0 place-items-center border border-border-strong"
+        class="mobile-menu-close icon-button h-10 w-10 shrink-0"
         data-mobile-menu-close
         aria-label="Close navigation menu"
       >
@@ -308,32 +293,103 @@ const currentPath = Astro.url.pathname;
       <p class="eyebrow mb-3 text-muted-foreground">Topics</p>
       <ul class="grid gap-1">
         <li>
-          <a href="/article-category/doorbell-cameras/" class:list={["block border-b border-border py-2.5 text-base font-semibold leading-none", currentPath === "/article-category/doorbell-cameras/" ? "text-primary" : "text-foreground"]}>Doorbell Cameras</a>
+          <a
+            href="/article-category/doorbell-cameras/"
+            class:list={[
+              "block border-b border-border py-2.5 text-base font-semibold leading-none",
+              currentPath === "/article-category/doorbell-cameras/"
+                ? "text-primary"
+                : "text-foreground",
+            ]}>Doorbell Cameras</a
+          >
         </li>
         <li>
-          <a href="/article-category/home-automation/" class:list={["block border-b border-border py-2.5 text-base font-semibold leading-none", currentPath === "/article-category/home-automation/" ? "text-primary" : "text-foreground"]}>Home Automation</a>
+          <a
+            href="/article-category/home-automation/"
+            class:list={[
+              "block border-b border-border py-2.5 text-base font-semibold leading-none",
+              currentPath === "/article-category/home-automation/"
+                ? "text-primary"
+                : "text-foreground",
+            ]}>Home Automation</a
+          >
         </li>
         <li>
-          <a href="/article-category/smart-home-technology/" class:list={["block border-b border-border py-2.5 text-base font-semibold leading-none", currentPath === "/article-category/smart-home-technology/" ? "text-primary" : "text-foreground"]}>Smart Home Technology</a>
+          <a
+            href="/article-category/smart-home-technology/"
+            class:list={[
+              "block border-b border-border py-2.5 text-base font-semibold leading-none",
+              currentPath === "/article-category/smart-home-technology/"
+                ? "text-primary"
+                : "text-foreground",
+            ]}>Smart Home Technology</a
+          >
         </li>
         <!-- Smart Security group -->
         <li>
-          <a href="/article-category/home-security-systems/" class:list={["block border-b border-border py-2.5 text-base font-semibold leading-none", (currentPath === "/article-category/home-security-systems/" || currentPath === "/article-category/smart-locks-entry/" || currentPath === "/article-category/indoor-security/") ? "text-primary" : "text-foreground"]}>Smart Security</a>
+          <a
+            href="/article-category/home-security-systems/"
+            class:list={[
+              "block border-b border-border py-2.5 text-base font-semibold leading-none",
+              currentPath === "/article-category/home-security-systems/" ||
+              currentPath === "/article-category/smart-locks-entry/" ||
+              currentPath === "/article-category/indoor-security/"
+                ? "text-primary"
+                : "text-foreground",
+            ]}>Smart Security</a
+          >
           <ul class="border-b border-border">
             <li>
-              <a href="/article-category/home-security-systems/" class:list={["block py-2 pl-4 text-sm", currentPath === "/article-category/home-security-systems/" ? "text-primary" : "text-muted-foreground", "hover:text-foreground"]}>Home Security Systems</a>
+              <a
+                href="/article-category/home-security-systems/"
+                class:list={[
+                  "block py-2 pl-4 text-sm",
+                  currentPath === "/article-category/home-security-systems/"
+                    ? "text-primary"
+                    : "text-muted-foreground",
+                  "hover:text-foreground",
+                ]}>Home Security Systems</a
+              >
             </li>
             <li>
-              <a href="/article-category/smart-locks-entry/" class:list={["block py-2 pl-4 text-sm", currentPath === "/article-category/smart-locks-entry/" ? "text-primary" : "text-muted-foreground", "hover:text-foreground"]}>Smart Locks &amp; Entry</a>
+              <a
+                href="/article-category/smart-locks-entry/"
+                class:list={[
+                  "block py-2 pl-4 text-sm",
+                  currentPath === "/article-category/smart-locks-entry/"
+                    ? "text-primary"
+                    : "text-muted-foreground",
+                  "hover:text-foreground",
+                ]}>Smart Locks &amp; Entry</a
+              >
             </li>
             <li>
-              <a href="/article-category/indoor-security/" class:list={["block py-2 pl-4 text-sm", currentPath === "/article-category/indoor-security/" ? "text-primary" : "text-muted-foreground", "hover:text-foreground"]}>Indoor Security</a>
+              <a
+                href="/article-category/indoor-security/"
+                class:list={[
+                  "block py-2 pl-4 text-sm",
+                  currentPath === "/article-category/indoor-security/"
+                    ? "text-primary"
+                    : "text-muted-foreground",
+                  "hover:text-foreground",
+                ]}>Indoor Security</a
+              >
             </li>
           </ul>
         </li>
         {
           articleNavigation
-            .filter((item) => !["Doorbell Cameras", "Home Automation", "Smart Home Technology", "Home Security Systems", "Smart Locks & Entry", "Indoor Security"].includes(item.label))
+            .filter(
+              (item) =>
+                ![
+                  "Doorbell Cameras",
+                  "Home Automation",
+                  "Smart Home Technology",
+                  "Home Security Systems",
+                  "Smart Locks & Entry",
+                  "Indoor Security",
+                ].includes(item.label),
+            )
             .map((item) => (
               <li>
                 <a
@@ -410,7 +466,7 @@ const currentPath = Astro.url.pathname;
               />
               <span class="block p-3">
                 <span class="eyebrow text-primary">{String(index + 1).padStart(2, "0")}</span>
-                <span class="story-headline mt-1.5 block font-display text-base leading-[1.16] font-bold text-balance">
+                <span class="story-headline mt-1.5 block font-display text-base leading-snug font-bold text-balance">
                   {post.data.title}
                 </span>
               </span>

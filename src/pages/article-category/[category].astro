@@ -1,4 +1,4 @@
-﻿---
+---
 import { getCollection } from "astro:content";
 import NewsletterSignup from "@/components/NewsletterSignup.astro";
 import PostCard from "@/components/PostCard.astro";
@@ -45,7 +45,10 @@ const description =
   categorySeo[cat]?.description ??
   categoryDescriptions[cat] ??
   `Latest ${cat} reporting, analysis, and briefings on ${siteConfig.name}.`;
-const categoryUrl = new URL(`/article-category/${categorySlug(cat)}/`, siteConfig.siteUrl).toString();
+const categoryUrl = new URL(
+  `/article-category/${categorySlug(cat)}/`,
+  siteConfig.siteUrl,
+).toString();
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -66,14 +69,19 @@ const structuredData = {
 };
 ---
 
-<BaseLayout title={title} exactTitle={Boolean(categorySeo[cat]?.title)} description={description} structuredData={structuredData}>
+<BaseLayout
+  title={title}
+  exactTitle={Boolean(categorySeo[cat]?.title)}
+  description={description}
+  structuredData={structuredData}
+>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
     <section class="mx-auto max-w-site px-6 pt-12 lg:px-10">
       <div class="opener rule-top border-b border-border pt-4 pb-7">
         <div>
           <p class="eyebrow text-primary">Category</p>
-          <h1 class="mt-2 font-display text-[2.5rem] leading-[0.95] font-bold">
+          <h1 class="mt-2 font-display text-[2.5rem] leading-tight font-bold">
             {cat}
           </h1>
           <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
@@ -100,7 +108,7 @@ const structuredData = {
         <aside class="lg:border-l lg:border-border lg:pl-8" aria-labelledby="across-site-heading">
           <div class="article-rail sticky">
             <div class="rule-top mb-1 flex items-baseline justify-between gap-4 pt-3">
-              <h2 id="across-site-heading" class="font-display text-xl font-extrabold">
+              <h2 id="across-site-heading" class="font-display text-xl font-bold">
                 Across the site
               </h2>
               <span class="eyebrow text-primary animate-pulse-dot">Live</span>
