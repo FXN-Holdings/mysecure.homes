@@ -1,10 +1,10 @@
 ---
 title: "Building Your Own DIY Home Security System Kit"
 seo:
-  title: "DIY Home Security Kit: Parts, Setup and Limits"
-  description: "What a DIY alarm kit needs, where to place sensors, what happens in power or internet cuts, jamming test results and UK camera rules."
+  title: "DIY Home Security System Kit: Parts, Setup and Limits"
+  description: "What a DIY alarm kit needs, where sensors go, what happens in a power or internet cut, which systems resisted jamming, and what needs a subscription."
   canonical: "https://mysecure.homes/articles/diy-home-security-kits"
-excerpt: "What a basic DIY alarm kit needs, where each sensor goes, how it behaves in power and internet cuts, and what Consumer Reports found about jamming."
+excerpt: "Which parts a DIY alarm kit needs, where to put sensors, what still works in a power cut or internet outage, what needs a subscription, and which systems resisted jamming in Consumer Reports' tests."
 category: "DIY Home Security Tips"
 date: 2026-08-22
 author:
@@ -20,158 +20,129 @@ trending: false
 draft: false
 ---
 
-A basic DIY alarm kit needs a [base station](https://ring.com/support/articles/n67c7/Ring-Alarm-Gen-2-Setup-Instructions-and-Installation-Guide), [contact sensors on every easy-to-reach door and window](https://ring.com/support/articles/n67c7/Ring-Alarm-Gen-2-Setup-Instructions-and-Installation-Guide), a motion detector and a keypad. Cameras and a smart lock are optional extras. Plan for the limits too. Without professional monitoring, [nobody sends help unless you call](https://ring.com/support/articles/n67c7/Ring-Alarm-Gen-2-Setup-Instructions-and-Installation-Guide), and Ring's [cellular backup needs a paid subscription](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline).
+A basic DIY alarm kit is built around a base station, with contact sensors, a motion detector and a keypad linked to it. [Ring's 5-piece kit](https://www.consumerreports.org/home-garden/home-security-devices/ring-alarm-kit-5-piece/m396029/) adds a range extender. Know the limits before you buy. On Ring, [phone arming](https://ring.com/support/articles/ju1zx/Installing-and-using-Ring-Alarm-Contact-Sensor) and [cellular backup](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline) need a paid subscription.
 
-**Quick decision**
+## Which setup fits you?
 
-- **You'll always see alerts and can call for help yourself:** self-monitoring can work. If you can't, look at professional monitoring (see below).
-- **You worry about internet or power cuts:** budget for a subscription. On Ring, [cellular backup only works with one](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline).
-- **Jamming resistance matters most to you:** start with the five systems that [resisted jamming and replay attacks in Consumer Reports' tests](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/).
-- **You want to cover a detached garage or shed:** a single base-station kit like Ring's is the wrong tool. Its devices [should stay in the same building as the base station](https://ring.com/support/articles/ju1zx/Setting-Up-and-Using-Your-Ring-Alarm-Contact-Sensor).
+- **You want to arm and disarm from your phone.** Budget for a subscription. Ring requires a [paid plan for app arming and disarming](https://ring.com/support/articles/ju1zx/Installing-and-using-Ring-Alarm-Contact-Sensor).
+- **Internet outages worry you.** Ring's [cellular backup needs a compatible Ring subscription](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline).
+- **Jamming resistance matters most.** Start with the five systems that [resisted Consumer Reports' jamming and replay attacks](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/): Blue by ADT, Ecobee, Honeywell Home, Kangaroo and Ooma.
+- **You won't always be able to act on an alert yourself.** Compare monitored options in our [smart home alarm roundup](/articles/best-smart-home-alarms) before you commit to self-monitoring.
+- **You need to cover a detached garage or shed.** A single Ring kit is the wrong tool. Ring says [not to use contact sensors there](https://ring.com/support/articles/ju1zx/Installing-and-using-Ring-Alarm-Contact-Sensor).
 
-## What parts does a DIY home security kit need?
+## What parts does a basic DIY alarm kit need?
 
-Ring's setup guide shows how a typical kit fits together:
-
-- **Base station.** The hub. It [connects every alarm device to the app](https://ring.com/support/articles/n67c7/Ring-Alarm-Gen-2-Setup-Instructions-and-Installation-Guide) so you can control the system from anywhere.
-- **Range extender.** It [stretches the Z-Wave wireless network](https://ring.com/support/articles/n67c7/Ring-Alarm-Gen-2-Setup-Instructions-and-Installation-Guide) to reach devices far from the base station.
-- **Contact sensors.** A magnet and sensor pair for doors and windows.
-- **Motion detectors.** These cover rooms and hallways.
-- **Keypad.** You use it to arm and disarm the alarm.
-- **Siren.** It sounds when the alarm is triggered. On Ring, it [keeps working even if the base station goes offline](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline).
-
-The app may cost extra. On Ring, [arming and disarming from the app, plus some other features, need a paid subscription](https://ring.com/support/articles/ju1zx/Setting-Up-and-Using-Your-Ring-Alarm-Contact-Sensor). Check this before you assume the phone controls come free.
+Ring says its [Alarm Kits can come with four types of devices](https://support.ring.com/hc/en-us/articles/360040525211-Ring-Alarm-Base-Station): contact sensor, motion detector, keypad and range extender. All of them connect to a base station. The [5-piece kit listed by Consumer Reports](https://www.consumerreports.org/home-garden/home-security-devices/ring-alarm-kit-5-piece/m396029/) holds one of each, plus the base station. Kit contents vary, so read the box list.
 
 ::product:ring-alarm-8-piece-kit-home-security-system::
 
-A smart lock is optional. The Schlage Encode, for example, [locks and unlocks remotely through an app, lets you give friends and family their own access codes and shows a lock history](https://www.schlage.com/en/home/smart-locks/encode.html). Schlage says it has a [best-in-class BHMA rating for security, durability and finish](https://www.schlage.com/en/home/smart-locks/encode.html). That's the maker's own claim. For fitting one, see our [smart lock installation guide](/articles/easy-smart-lock-installation).
+What each part does:
 
-Cameras are optional too. Where you point them affects your legal duties, so read the camera section below first.
+- **Base station.** The hub. It uses a wireless system called [Z-Wave to connect with the other devices](https://support.ring.com/hc/en-us/articles/360040525211-Ring-Alarm-Base-Station).
+- **Contact sensor.** A sensor and magnet pair for a door or window. Mounting rules are in the next section.
+- **Keypad.** Arms and disarms the system at home. On the Alarm Pro it [still works on battery backup](https://support.ring.com/hc/en-us/articles/4404570435604-Alarm-Pro-Base-Station-Setup-and-Use).
+- **Range extender.** It [extends the range of the Z-Wave network](https://support.ring.com/hc/en-us/articles/360040525211-Ring-Alarm-Base-Station), so devices far from the base station stay connected.
 
-## How do you install a DIY alarm step by step?
+For mounting and app pairing in order, see our [step-by-step installation guide](/articles/step-by-step-guide-how-to-install-your-home-security-system).
 
-Here's a sensible order using the makers' own guidance:
+## Where should the base station and sensors go?
 
-1. **Place the base station.** SimpliSafe recommends keeping the base station and entry sensors [at least 3–5 feet (about 1–1.5 m) from Wi-Fi routers, large TVs and large appliances](https://support.simplisafe.com/articles/entry-sensor/testing-the-entry-sensor/65c4ee23fb78e01091edf13e) to avoid interference.
-2. **Keep everything in one building.** Ring says [not to use contact sensors in detached garages, warehouses or sheds](https://ring.com/support/articles/ju1zx/Setting-Up-and-Using-Your-Ring-Alarm-Contact-Sensor).
-3. **Fit contact sensors and motion detectors.** Placement rules are in the next section.
-4. **Mount the keypad.** Ring suggests the [hallway or the door you use most to come and go](https://ring.com/support/articles/n67c7/Ring-Alarm-Gen-2-Setup-Instructions-and-Installation-Guide).
-5. **Add the range extender** if any device sits far from the base station.
-6. **Run a test** of every sensor before you rely on the system (covered further down).
+Start with the base station. Ring advises a [central location](https://support.ring.com/hc/en-us/articles/360040525211-Ring-Alarm-Base-Station), which improves wireless coverage in all directions. Don't hide it in an attic or basement. Ring warns against [spots where the siren won't be heard](https://support.ring.com/hc/en-us/articles/4404570435604-Alarm-Pro-Base-Station-Setup-and-Use) if it goes off.
 
-Our [step-by-step installation guide](/articles/step-by-step-guide-how-to-install-your-home-security-system) goes into mounting and app pairing in more detail.
+Watch for interference too. SimpliSafe recommends keeping its base station and entry sensors [at least 3–5 feet from devices such as Wi-Fi routers and large appliances](https://support.simplisafe.com/articles/entry-sensor/testing-the-entry-sensor/65c4ee23fb78e01091edf13e). That advice is for SimpliSafe hardware. Check your own brand's manual for its figure.
 
-## Where should door, window and motion sensors go?
+For each door or window on a Ring system:
 
-**Contact sensors.** Ring recommends one on [every door and window that offers easy access](https://ring.com/support/articles/n67c7/Ring-Alarm-Gen-2-Setup-Instructions-and-Installation-Guide). That includes ground-floor windows. It also includes upper windows near anything an intruder could climb.
+1. Fix the [magnet to the door or window itself](https://ring.com/support/articles/ju1zx/Installing-and-using-Ring-Alarm-Contact-Sensor).
+2. Fix the sensor to the frame.
+3. Close it and check the gap. On Ring's 2nd-gen contact sensor, there should be no more than 1 inch (2.5 cm) between sensor and magnet.
+
+## Does the alarm keep working in a power cut or internet outage?
+
+Partly. The details below come from Ring's support pages. Other brands may behave differently.
+
+**Internet outage.** If the base station goes offline, [you can't control your devices through the app](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline). The system stays armed and the siren still works. Ring's cellular backup keeps the system monitoring when the internet drops, but it requires a compatible Ring subscription. Consumer Reports' listing for the Ring kit marks the cellular feature as ["Requires monitoring"](https://www.consumerreports.org/home-garden/home-security-devices/ring-alarm-kit-5-piece/m396029/).
+
+**Power cut.** On its backup battery, the standard base station runs with full features for 15 minutes. After that, it [only monitors sensors and sends alarm signals](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline) and shuts off everything else. The battery can last up to 24 hours, depending on use.
+
+The Alarm Pro behaves a little differently. You can still [arm and disarm from the keypad](https://support.ring.com/hc/en-us/articles/4404570435604-Alarm-Pro-Base-Station-Setup-and-Use), and the siren sounds on a break-in. Each optional Ring Power Pack adds up to 8 hours of power, or more. More on this in our page on [Ring security system power](/articles/ring-security-system-power).
+
+Who this setup is wrong for: anyone who needs the system to keep reporting through an internet outage but doesn't want a subscription.
+
+## Can you control the alarm from your phone for free?
+
+On Ring, not fully. [Digital arming and disarming, and certain other in-app features, require a compatible Ring subscription](https://ring.com/support/articles/ju1zx/Installing-and-using-Ring-Alarm-Contact-Sensor). Without one, you arm and disarm at the keypad.
+
+That changes the running cost. If you plan to arm the house from the car or the office, treat the subscription as part of the kit, not an extra.
+
+## How long do sensor batteries last, and how do you test them?
+
+SimpliSafe's entry sensor takes a [single CR-2032 lithium 3V battery with a life expectancy of up to 5 years](https://support.simplisafe.com/articles/entry-sensor/testing-the-entry-sensor/65c4ee23fb78e01091edf13e). That figure depends on placement and usage. Treat 5 years as a ceiling.
+
+::product:simplisafe-entry-sensor-4-pack::
+
+SimpliSafe recommends putting the system into Test Mode from time to time. It checks that each device still communicates with the base station. The steps:
+
+1. Put the system into [Test Mode](https://support.simplisafe.com/articles/entry-sensor/testing-the-entry-sensor/65c4ee23fb78e01091edf13e).
+2. Open and close each protected door and window.
+3. Listen. The base station announces "Entry Sensor" for each one that works.
+4. If a sensor fails, [replace its battery](https://support.simplisafe.com/articles/entry-sensor/the-base-station-wont-chime-when-an-entry-sensor-is-opened/671b9850a37b5926dab3bd42).
+
+Work room by room. A notepad helps you track which openings you've done.
+
+## Can a burglar jam or hack a wireless DIY alarm?
+
+Some systems can be jammed. Consumer Reports tested 10 DIY systems. Its testers [were able to jam five of them](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/):
+
+- Abode Iota All-In-One Kit
+- Cove Home Security System
+- Eufy 5-Piece Home Alarm Kit
+- Ring Alarm Security Kit (2nd gen.)
+- SimpliSafe The Essentials SS3-01
+
+The other five, named in the decision block above, resisted jamming and replay attacks.
 
 ::product:ecobee-smart-sensor-for-doors-windows::
 
-Put the [magnet on the door or window itself and the sensor on the frame](https://ring.com/support/articles/ju1zx/Setting-Up-and-Using-Your-Ring-Alarm-Contact-Sensor). On Ring's 2nd-gen contact sensor, the two parts can be [up to 1 inch (2.5 cm) apart when closed](https://ring.com/support/articles/ju1zx/Setting-Up-and-Using-Your-Ring-Alarm-Contact-Sensor). On a metal door, SimpliSafe advises [a thin piece of cardboard between the sensor and the door](https://support.simplisafe.com/articles/entry-sensor/testing-the-entry-sensor/65c4ee23fb78e01091edf13e).
+A system that can be jammed may still catch the attempt. SimpliSafe [rates Very Good because it detects jamming after just a few seconds](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/). Abode earns Good. It detects jamming after about a minute.
 
-**Motion detectors.** Ring's guidance has three rules:
+Keep the risk in proportion. Fred Garcia, a CR test engineer for privacy and security, says jamming attacks are [technically possible but very unlikely to happen in real life](https://www.consumerreports.org/home-garden/home-security-systems/can-burglar-jam-your-wireless-security-system-a8747147102/). CR cites FBI figures showing forcible entry, such as kicking in a door, was used in 55.7% of burglaries in 2019.
 
-- Mount [2.3 metres above the floor, if possible](https://ring.com/support/articles/n67c7/Ring-Alarm-Gen-2-Setup-Instructions-and-Installation-Guide).
-- Don't face a [heat source such as a stove, fireplace or window with direct sun](https://ring.com/support/articles/n67c7/Ring-Alarm-Gen-2-Setup-Instructions-and-Installation-Guide).
-- [Never face stairs](https://ring.com/support/articles/n67c7/Ring-Alarm-Gen-2-Setup-Instructions-and-Installation-Guide).
+## Can one kit cover a detached garage or shed?
 
-If you still get false triggers, try our guide to [fixing motion alerts](/articles/fix-motion-alerts-now).
+Not on Ring. Ring says [don't use the contact sensor inside detached garages, warehouses or sheds](https://ring.com/support/articles/ju1zx/Installing-and-using-Ring-Alarm-Contact-Sensor). Alarm devices should always be in the same building as the base station.
 
-## What happens to a DIY alarm in a power cut or internet outage?
-
-Ring's support pages spell out its behaviour. Other brands may differ.
-
-If the base station goes offline, the [system stays armed and the siren still works](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline). When the internet drops, for any reason, a [cellular backup takes over so the system keeps monitoring](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline). That backup needs a compatible Ring subscription. Without one, you lose it.
-
-Power cuts work differently. On battery backup, the base station [works normally for 15 minutes](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline). The battery holds [up to 24 hours, depending on usage](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline).
-
-## How long do sensor batteries last, and how do you test the system?
-
-Battery life depends on the device and brand. Ring's 2nd-gen contact sensor uses [two CR2032 coin-cell batteries, included in the box](https://ring.com/support/articles/ju1zx/Setting-Up-and-Using-Your-Ring-Alarm-Contact-Sensor). SimpliSafe's entry sensor takes one CR2032. SimpliSafe says it can last [up to 5 years, depending on placement and usage](https://support.simplisafe.com/articles/entry-sensor/testing-the-entry-sensor/65c4ee23fb78e01091edf13e). Keep a few spare CR2032 cells in a drawer.
-
-Testing is simple. SimpliSafe recommends [putting the system into Test Mode from time to time](https://support.simplisafe.com/articles/entry-sensor/testing-the-entry-sensor/65c4ee23fb78e01091edf13e) to check devices still talk to the base station. In Test Mode, open and close each protected door and window. The base station [announces "Entry Sensor"](https://support.simplisafe.com/articles/entry-sensor/testing-the-entry-sensor/65c4ee23fb78e01091edf13e) when a test works. If a sensor stays silent, check its battery and its distance from routers and big appliances.
-
-## Can a wireless DIY alarm be jammed or hacked?
-
-Yes, some can. In [Consumer Reports' tests of 10 DIY systems, only half withstood its jamming attacks](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/). Ten systems is a small sample.
-
-- **Jammed in CR's tests:** [Abode Iota All-In-One Kit, Cove, Eufy 5-Piece Home Alarm Kit, Ring Alarm Security Kit (2nd gen.) and SimpliSafe The Essentials SS3-01](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/).
-- **Resisted jamming and replay attacks:** [Blue by ADT, Ecobee, Honeywell Home, Kangaroo and Ooma](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/).
-
-Being jammable isn't the whole story. SimpliSafe [still rated Very Good because it detects jamming after a few seconds](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/). Ring rated [Fair for jamming, while Cove and Eufy rated Poor](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/).
-
-A Cove executive told CR the industry has [not seen significant real-world intrusions from jamming or replay attacks](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/). That's a manufacturer's view, not a test result.
-
-Privacy is a separate issue. Apart from Kangaroo, most systems CR tested got [middling-to-unfavourable data privacy scores](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/).
-
-## How do you secure your cameras and app accounts?
-
-The UK's National Cyber Security Centre gives these steps for smart devices:
-
-- [Change any default password](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home) as soon as you set the device up.
-- Use a strong password. The NCSC suggests [combining three random words](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home).
-- [Turn on 2-step verification](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home) if the device or app offers it.
-- [Switch on automatic updates](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home) where available.
-- If you don't need the device away from home Wi-Fi, [switch off remote access](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home).
-
-That last step only fits a device you never need to reach while you're out.
-
-## Do you need professional monitoring?
-
-It depends on who will act when the alarm goes off. Self-monitored, a Ring Alarm [still sounds, but it doesn't signal a monitoring centre](https://ring.com/support/articles/n67c7/Ring-Alarm-Gen-2-Setup-Instructions-and-Installation-Guide). Emergency responders only come if you call them yourself.
-
-That makes self-monitoring a poor fit if you often can't check your phone, or travel without someone nearby to respond. Professional monitoring has paperwork too. [Many local councils and municipalities require an alarm permit or registration](https://ring.com/support/articles/n67c7/Ring-Alarm-Gen-2-Setup-Instructions-and-Installation-Guide) for monitored alarms. Check with yours before you sign up. Our roundup of [smart home alarms](/articles/best-smart-home-alarms) compares options.
-
-## Where can you legally point outdoor security cameras?
-
-This section follows UK guidance from the Information Commissioner's Office (ICO). Rules elsewhere differ. The ICO says that [where possible, cameras should only capture your own property](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/).
-
-::product:kasa-smart-2k-qhd-outdoor-security-camera-home-automation::
-
-If a camera captures [someone else's property, a public area or a communal space, data protection law applies](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/). Then you must:
-
-- [Tell people you're using CCTV](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/), for example with a sign.
-- [Delete footage regularly or automatically](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/), or both.
-
-The ICO notes this [guidance is under review after the Data (Use and Access) Act and may change](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/).
+A range extender stretches the wireless reach. Ring's rule is about the building, though, not the distance. If your main worry is an outbuilding, a Ring kit is the wrong fit.
 
 ## FAQ
 
-### Do I need my neighbours' consent to record them?
+### Why doesn't my entry sensor chime when I open the door?
 
-Rarely. The ICO says [consent will rarely be required for home CCTV](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/). The duties above still apply if your camera sees beyond your boundary.
+Check its settings first. On SimpliSafe, a sensor set to off for Home or Away, or marked as a Secret Alert, [won't chime when the door or window opens](https://support.simplisafe.com/articles/entry-sensor/the-base-station-wont-chime-when-an-entry-sensor-is-opened/671b9850a37b5926dab3bd42).
 
-### What if someone I recorded asks for the footage?
+### Can one Ring account cover more than one home?
 
-In most cases, the ICO says the camera owner should [respond within one calendar month](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/). That covers requests to see footage, delete it or object to the recording.
+Yes. Ring allows [one base station per location](https://support.ring.com/hc/en-us/articles/360040525211-Ring-Alarm-Base-Station), but one account can hold up to 10 locations.
 
-### Should I put the alarm company's sticker in my window?
+### Should I put up the alarm company's yard sign?
 
-Consumer Reports says signs and decals can deter burglars. It advises [generic, unbranded signs](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/), so you don't reveal which system you own.
-
-### How long will my devices get security updates?
-
-Since 29 April 2024, UK law has required new smart devices to [meet basic cyber security requirements, including stating the product support end date](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home). Check that date before buying. Out-of-support devices are [easier to hack, or may stop working altogether](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home).
-
-### Can I control a smart lock by voice?
-
-Some locks allow it. The Schlage Encode [pairs with Alexa and Google Assistant](https://www.schlage.com/en/home/smart-locks/encode.html).
+Consumer Reports advises against it. Its advice is [not to advertise your system with branded yard signs and window decals](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/), so nobody can tell which system to target.
 
 ## Useful resources
 
-- [Ring Alarm Gen 2 Setup and Installation Guide](https://ring.com/support/articles/n67c7/Ring-Alarm-Gen-2-Setup-Instructions-and-Installation-Guide) - what each kit part does and where to place sensors, the keypad and motion detectors
-- [SimpliSafe: Testing the Entry Sensor](https://support.simplisafe.com/articles/entry-sensor/testing-the-entry-sensor/65c4ee23fb78e01091edf13e) - how Test Mode works, battery life and interference distances
-- [NCSC: Smart devices in the home](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home) - password, 2-step verification and update advice for connected devices
-- [Consumer Reports: DIY home security systems vulnerable to hacking](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/) - which tested systems resisted jamming and how they rated
-- [ICO: Domestic CCTV guidance](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/) - your duties if a home camera records beyond your boundary
+- [Ring: What to Know if Your Ring Alarm Goes Offline](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline) - how the base station behaves on battery and without internet, and what needs a subscription
+- [Ring: Installing and using Ring Alarm Contact Sensor](https://ring.com/support/articles/ju1zx/Installing-and-using-Ring-Alarm-Contact-Sensor) - mounting steps, gap limits and where not to use the sensor
+- [SimpliSafe: Testing the Entry Sensor](https://support.simplisafe.com/articles/entry-sensor/testing-the-entry-sensor/65c4ee23fb78e01091edf13e) - Test Mode steps, battery type and interference distances
+- [Consumer Reports: DIY home security systems vulnerable to hacking](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/) - which tested systems were jammed and which resisted
 
 ## Sources
 
-- [Ring: Ring Alarm Gen 2 Setup Instructions and Installation Guide](https://ring.com/support/articles/n67c7/Ring-Alarm-Gen-2-Setup-Instructions-and-Installation-Guide)
-- [Ring: Setting Up and Using Your Ring Alarm Contact Sensor](https://ring.com/support/articles/ju1zx/Setting-Up-and-Using-Your-Ring-Alarm-Contact-Sensor)
+- [Ring: Ring Alarm Base Station](https://support.ring.com/hc/en-us/articles/360040525211-Ring-Alarm-Base-Station)
 - [Ring: What to Know if Your Ring Alarm Goes Offline](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline)
-- [SimpliSafe: Testing the Entry Sensor](https://support.simplisafe.com/articles/entry-sensor/testing-the-entry-sensor/65c4ee23fb78e01091edf13e)
-- [Schlage: Encode Smart WiFi Deadbolt](https://www.schlage.com/en/home/smart-locks/encode.html)
-- [NCSC: Smart devices in the home](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home)
+- [Ring: Installing and using Ring Alarm Contact Sensor](https://ring.com/support/articles/ju1zx/Installing-and-using-Ring-Alarm-Contact-Sensor)
+- [Ring: Alarm Pro Base Station Setup and Use](https://support.ring.com/hc/en-us/articles/4404570435604-Alarm-Pro-Base-Station-Setup-and-Use)
 - [Consumer Reports: DIY home security systems vulnerable to hacking](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/)
-- [ICO: Domestic CCTV systems guidance for people using CCTV](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/)
+- [Consumer Reports: Can a burglar jam your wireless security system?](https://www.consumerreports.org/home-garden/home-security-systems/can-burglar-jam-your-wireless-security-system-a8747147102/)
+- [Consumer Reports: Ring Alarm Kit 5-Piece](https://www.consumerreports.org/home-garden/home-security-devices/ring-alarm-kit-5-piece/m396029/)
+- [SimpliSafe: Testing the Entry Sensor](https://support.simplisafe.com/articles/entry-sensor/testing-the-entry-sensor/65c4ee23fb78e01091edf13e)
+- [SimpliSafe: The Base Station won't chime when an Entry Sensor is opened](https://support.simplisafe.com/articles/entry-sensor/the-base-station-wont-chime-when-an-entry-sensor-is-opened/671b9850a37b5926dab3bd42)
