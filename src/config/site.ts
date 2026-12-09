@@ -26,7 +26,11 @@ export const siteConfig = {
     buttonLabel: "Subscribe",
     note: "Free. No spam. Unsubscribe any time.",
   },
+  // Put the profile link in `href`. While it is empty, the footer icon shares the site instead.
   socials: [
+    { label: "Facebook", href: "", icon: "/icons/facebook.svg" },
+    { label: "X", href: "", icon: "/icons/x.svg" },
+    { label: "WhatsApp", href: "", icon: "/icons/whatsapp.svg" },
     { label: "RSS", href: "/rss.xml", icon: "/icons/rss.svg" },
   ],
 };
