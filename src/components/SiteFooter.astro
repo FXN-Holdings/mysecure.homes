@@ -23,10 +23,10 @@ const socials = siteConfig.socials.map(({ label, href, icon }) => ({
 
 <footer class="newsroom-footer mt-28 bg-surface">
   <div
-    class="mx-auto grid max-w-site gap-10 px-5 py-14 sm:px-6 md:grid-cols-3 lg:grid-cols-[minmax(0,1fr)_repeat(3,minmax(13rem,auto))] lg:px-10"
+    class="mx-auto grid max-w-site gap-10 px-5 py-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_44rem] lg:px-10"
   >
-    <div class="md:col-span-3 lg:col-span-1">
-      <p class="max-w-sm md:max-w-2xl lg:max-w-sm text-sm leading-6 font-medium! text-muted-foreground">{siteConfig.footerDescription}</p>
+    <div>
+      <p class="max-w-md text-sm leading-6 font-medium! text-muted-foreground">{siteConfig.footerDescription}</p>
       <div class="mt-6 flex flex-wrap gap-2 text-muted-foreground">
         {
           socials.map((item) => (
@@ -45,49 +45,53 @@ const socials = siteConfig.socials.map(({ label, href, icon }) => ({
       </div>
     </div>
 
-    <div>
-      <h2 class="eyebrow text-muted-foreground">Topics</h2>
-      <ul class="mt-4 space-y-2 text-sm">
-        {
-          featuredArticleNavigation.map((item) => (
-            <li>
-              <a href={item.href} class="story-link">
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-        <li><a href="/articles/" class="story-link">All Articles</a></li>
-      </ul>
-    </div>
+    <!-- The last column is only as wide as its links, so it ends at the right edge; the space left
+         over is shared equally between the columns. -->
+    <div class="grid gap-10 md:grid-cols-[13rem_minmax(13rem,auto)_auto] md:justify-between">
+      <div>
+        <h2 class="eyebrow text-muted-foreground">Topics</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          {
+            featuredArticleNavigation.map((item) => (
+              <li>
+                <a href={item.href} class="story-link">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li><a href="/articles/" class="story-link">All Articles</a></li>
+        </ul>
+      </div>
 
-    <div>
-      <h2 class="eyebrow text-muted-foreground">Products</h2>
-      <ul class="mt-4 space-y-2 text-sm">
-        {
-          productNavigation.map((item) => (
-            <li>
-              <a href={item.href} class="story-link">
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-        <li><a href="/all-products/" class="story-link">All Products</a></li>
-      </ul>
-    </div>
+      <div>
+        <h2 class="eyebrow text-muted-foreground">Products</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          {
+            productNavigation.map((item) => (
+              <li>
+                <a href={item.href} class="story-link">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li><a href="/all-products/" class="story-link">All Products</a></li>
+        </ul>
+      </div>
 
-    <div>
-      <h2 class="eyebrow text-muted-foreground">About</h2>
-      <ul class="mt-4 space-y-2 text-sm">
-        <li><a href="/" class="story-link">Home</a></li>
-        <li><a href="/about/" class="story-link">Our Story</a></li>
-        <li><a href="/contact/" class="story-link">Advertise</a></li>
-        <li><a href="/authors/" class="story-link">Authors</a></li>
-        <li><a href="/rss.xml" class="story-link">RSS</a></li>
-        <li><a href="/sitemap-index.xml" class="story-link">Site Map</a></li>
-        <li><a href="/contact/" class="story-link">Get in Touch</a></li>
-      </ul>
+      <div>
+        <h2 class="eyebrow text-muted-foreground">About</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a href="/" class="story-link">Home</a></li>
+          <li><a href="/about/" class="story-link">Our Story</a></li>
+          <li><a href="/contact/" class="story-link">Advertise</a></li>
+          <li><a href="/authors/" class="story-link">Authors</a></li>
+          <li><a href="/rss.xml" class="story-link">RSS</a></li>
+          <li><a href="/sitemap-index.xml" class="story-link">Site Map</a></li>
+          <li><a href="/contact/" class="story-link">Get in Touch</a></li>
+        </ul>
+      </div>
     </div>
   </div>
 
