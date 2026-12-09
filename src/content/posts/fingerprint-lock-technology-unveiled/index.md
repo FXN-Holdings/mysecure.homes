@@ -1,10 +1,10 @@
 ---
-title: "Unraveling Fingerprint Smart Lock Technology"
+title: "How Fingerprint Smart Locks Work: Matching, Storage, Spoofing and Fixes"
 seo:
-  title: "The Future of Home Security: Fingerprint Smart Locks"
-  description: "Discover the latest in fingerprint smart lock technology with our in-depth article. Learn how this innovation can enhance security in your smart home."
+  title: "How Fingerprint Smart Locks Work: Storage, Spoofing, Fixes"
+  description: "How fingerprint smart locks match your finger, where prints are stored, whether fakes can fool them, and what to do in rain or when the batteries die."
   canonical: "https://mysecure.homes/articles/fingerprint-lock-technology-unveiled"
-excerpt: "Understanding How Fingerprint Smart Locks Work"
+excerpt: "A fingerprint lock compares a new scan with your enrolled data and decides if it's close enough. Here's how storage, spoofing, failed attempts, rain and dead batteries work."
 category: "Indoor Security"
 date: 2024-06-21
 author:
@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.jpg
+  src: "./cover.jpg"
   alt: "Unraveling Fingerprint Smart Lock Technology"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/fingerprint-lock-technology-unveiled"
@@ -20,30 +20,118 @@ trending: false
 draft: false
 ---
 
-<p>Fingerprint smart locks are revolutionizing the way we secure our homes and offices. But have you ever wondered how these futuristic devices actually work? Let's take a closer look at the technology behind fingerprint smart locks.</p>
+A fingerprint smart lock works like other biometric systems. It compares a new scan of your finger with the data stored when you enrolled, then decides whether the two are [close enough to be the same person](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics). It doesn't need an exact match. The NCSC says phones and computers normally store samples in a form that can't be reversed.
 
-<p>At the heart of a fingerprint smart lock is a biometric scanner that reads the unique fingerprint patterns of authorized users. When you register your fingerprint with the lock, the scanner creates a digital image of your fingerprint and stores it securely in its memory. When you place your finger on the scanner to unlock the door, the lock compares the scanned fingerprint with the stored image to verify your identity.</p>
+**Quick check before you buy**
 
-<p>Once your fingerprint has been successfully matched, the lock's mechanism is triggered to release the bolt and allow you access. Some fingerprint smart locks also come with additional features, such as PIN code entry or remote access via smartphone apps, to provide even greater security and convenience.</p>
+- **Your door gets a lot of rain:** at least one brand says fingerprint reading [may fail on rainy days](https://service.eufy.com/article-description/Fingerprint-Recognition-on-eufy-Smart-Lock-Not-Working), so you'll be using a code or the app then.
+- **You want to know where your prints go:** look for a maker that says the data is [stored on the lock, not in the cloud](https://service.eufy.com/article-description/Are-eufy-smart-locks-safe).
+- **A big household or lots of guests:** look at the published limits. One model holds [up to 50 fingerprints and 50 access codes](https://www.wyze.com/products/wyze-lock-bolt-v2).
+- **You expect a scanner to be impossible to fool:** the UK's National Cyber Security Centre (NCSC) says biometric systems [still have vulnerabilities](https://www.ncsc.gov.uk/collection/biometrics/how-biometrics-are-attacked).
 
-<p>Overall, fingerprint smart locks offer a convenient and secure way to protect your property without the need for keys or codes. With their advanced biometric technology, these locks provide a reliable and efficient way to keep your home or office safe from intruders.</p><h2>Benefits of Using Fingerprint Smart Locks</h2>
+If you're still comparing models, our [best biometric door locks](/articles/best-biometric-door-locks) roundup and the [fingerprint vs facial recognition comparison](/articles/smart-locks-fingerprint-vs-facial) cover the choice in more detail.
 
-<p>With the rapid advancements in technology, fingerprint smart locks have become the latest trend in home security. These innovative devices offer a wide range of benefits that make them a must-have for modern homeowners. One of the key advantages of using a fingerprint smart lock is the convenience it provides. Say goodbye to fumbling around for keys or worrying about losing them - with a simple touch of your finger, you can easily unlock your door in seconds.</p>
+## How does a fingerprint lock read and match your finger?
 
-<p>In addition to convenience, fingerprint smart locks also offer enhanced security. Unlike traditional locks that can be easily picked or tampered with, fingerprint smart locks utilize biometric technology to ensure that only authorized individuals have access to your home. This provides an additional layer of protection against intruders and gives you peace of mind knowing that your property is secure.</p>
+The NCSC explains it in its guidance on biometrics for phones and computers. The data captured when you sign in is [compared to the enrolled data stored on the device](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics). The system then judges whether the two are similar enough. That's a judgment call, not a pixel-for-pixel check.
 
-<p>Moreover, fingerprint smart locks are highly customizable and can be easily programmed to grant access to multiple users. Whether you have family members, friends, or trusted individuals who need access to your home, you can easily add their fingerprints to the system and control who can enter and exit your property. This level of flexibility makes fingerprint smart locks a versatile and practical solution for homeowners looking to enhance their security measures.</p><h2>Installation and Setup of Fingerprint Smart Locks</h2>
+Some locks also change what they store as you use them. Wyze says its Lock Bolt v2 [records pressure, angle and tiny skin shifts with every unlock](https://www.wyze.com/products/wyze-lock-bolt-v2) and refines its model each time. Treat that as the maker's description of its own product.
 
-<p>To install and set up a fingerprint smart lock, you first need to make sure you have all the necessary tools and equipment handy. Most fingerprint smart locks come with a user manual that provides step-by-step instructions on how to install them. Start by removing your existing door lock and carefully following the manufacturer's guidelines for installing the new fingerprint smart lock.</p>
+## Is an image of your fingerprint stored?
 
-<p>Next, you will need to program the fingerprint smart lock with your fingerprints. This process typically involves registering your fingerprints by placing them on the scanner one at a time. Make sure to follow the instructions carefully to ensure accurate registration. Once your fingerprints have been successfully programmed, you can customize the settings of your fingerprint smart lock, such as adjusting the sensitivity of the scanner or setting up access codes for additional security.</p>
+According to the NCSC's guidance for phones and computers, stored samples are normally held so that they [can't be reversed to reproduce the original fingerprint](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics). That guidance wasn't written about door locks. It also describes common practice, so it doesn't tell you how any single lock works.
 
-<p>After setting up your fingerprint smart lock, test it to make sure it is functioning properly. Try unlocking the door using your registered fingerprints and access codes to ensure they work as intended. If you encounter any issues during setup or testing, refer back to the user manual for troubleshooting tips. With your fingerprint smart lock successfully installed and programmed, you can now enjoy the convenience and security it provides for your home or office.</p><h2>Troubleshooting Common Issues with Fingerprint Smart Locks</h2>
+Check the manufacturer's privacy or security page for the model you're looking at.
 
-<p>Are you having trouble with your fingerprint smart lock? Don't worry, you're not alone. These high-tech devices are incredibly convenient, but they can sometimes be finicky. Here are some common issues you might encounter, and how to troubleshoot them.</p>
+## Where is your fingerprint data stored, and is it encrypted?
 
-<p>One frequent problem with fingerprint smart locks is that they can be a bit temperamental when it comes to recognizing your fingerprint. If you're having trouble getting the lock to open, try cleaning the fingerprint sensor with a soft cloth. Dirt and oils from your fingers can build up on the sensor and interfere with its ability to read your fingerprint accurately.</p>
+This depends on the brand, so read the support pages. Two examples:
 
-<p>Another issue you might run into is that the battery in your fingerprint smart lock is running low. If the lock starts acting up, like taking longer than usual to recognize your fingerprint or making strange beeping noises, it's probably time to replace the batteries. Most locks will give you a warning when the battery is getting low, but it's always a good idea to keep an eye on it yourself.</p>
+- Eufy says its smart locks store fingerprint and passcode data [locally rather than in the cloud](https://service.eufy.com/article-description/Are-eufy-smart-locks-safe). It says an AES128 encryption chip protects the fingerprint and in-app data.
+- Wyze says the Lock Bolt v2 is [encrypted so no one, including Wyze, can figure out your code and fingerprint data](https://www.wyze.com/products/wyze-lock-bolt-v2).
 
-<p>If your fingerprint smart lock is still not working properly after cleaning the sensor and replacing the batteries, it might be time to reset the lock. This will erase all stored fingerprints and settings, so you'll need to set it up again from scratch. Check the manufacturer's instructions for how to reset your specific lock model, as the process can vary.</p>
+These claims come from the companies. Nobody independent has checked them for this article. If you're unsure where a lock keeps your prints, ask the maker before you enrol anyone.
+
+::product:eufy-smart-lock-c220-fingerprint-deadbolt::
+
+## How many fingerprints and users can you add?
+
+Limits vary by model. Wyze lists the Lock Bolt v2 at [up to 50 total fingerprints and up to 50 access codes](https://www.wyze.com/products/wyze-lock-bolt-v2). It suggests fingerprints for frequent users and codes for family and guests.
+
+::product:wyze-auto-lock-bolt-v2-fingerprint-smart-deadbolt::
+
+The fingerprint limit is "total" fingerprints, so it isn't a count of people. If every person enrols two fingers, 50 slots covers 25 people (50 ÷ 2).
+
+## Can someone fool it with a fake fingerprint?
+
+It's possible. The NCSC calls this a presentation attack. An impostor uses [an artefact of some kind to mimic someone enrolled in the system](https://www.ncsc.gov.uk/collection/biometrics/how-biometrics-are-attacked). If someone captures an enrolled person's fingerprint, the NCSC says it could be used to make a matching fake.
+
+The defence is liveness checking. In its phone and computer guidance, the NCSC says modern devices [usually include "liveness" checks](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics) to stop this kind of attack. That guidance wasn't written about door locks. Before you buy, check whether the maker says its lock has liveness or anti-spoofing detection.
+
+The NCSC's overall view is blunt. Biometric systems have vulnerabilities, the industry is working on them, and [vulnerabilities remain](https://www.ncsc.gov.uk/collection/biometrics/how-biometrics-are-attacked).
+
+## What happens after repeated failed attempts?
+
+On phones and computers, the NCSC says only [a small number of biometric attempts are allowed](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics) before you have to enter a PIN or password. That limits brute-force guessing. Door locks handle failures their own way, so check the manual for your model.
+
+Wyze describes its approach. If someone keeps entering the wrong code or tries to force the bolt, the Lock Bolt v2 [sounds a built-in alarm and can alert you in the app](https://www.wyze.com/products/wyze-lock-bolt-v2).
+
+Your fallback code matters as much as the scanner. The NCSC notes that when a biometric system fails, people get sent to the backup method. That backup should be [no less secure than the biometric system](https://www.ncsc.gov.uk/collection/biometrics/how-biometrics-are-attacked). A PIN like 1234 undoes the work of a good fingerprint reader.
+
+## Why won't the lock recognise my finger?
+
+Work through these in order:
+
+1. **Clean and dry your finger.** Eufy says the sensor may not work properly [if your hand is wet, moist or dirty](https://service.eufy.com/article-description/Fingerprint-Recognition-on-eufy-Smart-Lock-Not-Working).
+2. **Wipe the scanner.** Check it for liquid or dirt and [clean it with a dry cloth](https://service.eufy.com/article-description/Fingerprint-Recognition-on-eufy-Smart-Lock-Not-Working).
+3. **Check the batteries.** The fingerprint scanner [fails when the lock's power goes out](https://service.eufy.com/article-description/Fingerprint-Recognition-on-eufy-Smart-Lock-Not-Working).
+4. **Check the weather.** On eufy locks, rain can stop fingerprint reading on purpose (more on that below).
+
+If you're setting up a new lock, our [smart lock installation guide](/articles/easy-smart-lock-installation) covers the fitting steps.
+
+## Does it work in rain or when the batteries die?
+
+**Rain:** Eufy says fingerprint recognition [may fail on rainy days](https://service.eufy.com/article-description/Fingerprint-Recognition-on-eufy-Smart-Lock-Not-Working). It's deliberate. Raindrops can keep setting off the sensor and drain too much power. You can still use the password, the eufy app, or the key.
+
+**Dead batteries:** the scanner stops working when the power goes out. Wyze's Lock Bolt v2 has an emergency port. If the batteries fully die while you're outside, you [connect a USB-C power bank, power the lock for a moment, and enter your code](https://www.wyze.com/products/wyze-lock-bolt-v2). Keep a small power bank in your bag or car if your lock works this way.
+
+**Backup methods:** Wyze lists [five ways to unlock](https://www.wyze.com/products/wyze-lock-bolt-v2) its lock:
+
+- fingerprint
+- PIN code on the touchscreen
+- the Wyze app
+- Alexa or Google Assistant
+- the included physical key
+
+Before you buy, check that any lock you're looking at has at least one backup that doesn't need power, like a key.
+
+::product:philips-fingerprint-door-lock-with-keys-biometric-entry::
+
+## FAQ
+
+**Are the accuracy figures on the box reliable?**
+Use them as a rough guide. The NCSC says manufacturer performance figures are [usually based on optimal testing conditions](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics) and may not hold up in real-world use.
+
+**Should I give guests a fingerprint or a code?**
+Wyze suggests [codes for family and guests and fingerprints for frequent users](https://www.wyze.com/products/wyze-lock-bolt-v2). Follow the NCSC's point about fallbacks and avoid guessable codes.
+
+**Can I unlock with a voice assistant?**
+Some locks support it. The Wyze Lock Bolt v2 lists [Alexa and Google Assistant](https://www.wyze.com/products/wyze-lock-bolt-v2) among its unlock methods. Check your model's compatibility list.
+
+**Is a fingerprint lock safer than a key?**
+It's different, but not immune to attack. The NCSC says biometric systems, [like all security systems, have vulnerabilities](https://www.ncsc.gov.uk/collection/biometrics/how-biometrics-are-attacked). For more on how biometric locks compare, see our [biometric door locks guide](/articles/biometric-door-locks-guide).
+
+## Useful resources
+
+- [NCSC: Using biometrics](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics) - how biometric matching, storage and liveness checks work on devices
+- [NCSC: How biometrics are attacked](https://www.ncsc.gov.uk/collection/biometrics/how-biometrics-are-attacked) - presentation attacks and why fallback methods need to be secure
+- [eufy: Fingerprint recognition not working](https://service.eufy.com/article-description/Fingerprint-Recognition-on-eufy-Smart-Lock-Not-Working) - troubleshooting for dirty sensors, power loss and rain
+- [Wyze Lock Bolt v2](https://www.wyze.com/products/wyze-lock-bolt-v2) - storage limits, unlock methods and the emergency USB-C port
+
+## Sources
+
+- [NCSC: How biometrics are attacked](https://www.ncsc.gov.uk/collection/biometrics/how-biometrics-are-attacked)
+- [NCSC: Using biometrics](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics)
+- [eufy: Are eufy smart locks safe?](https://service.eufy.com/article-description/Are-eufy-smart-locks-safe)
+- [eufy: Fingerprint recognition on eufy Smart Lock not working](https://service.eufy.com/article-description/Fingerprint-Recognition-on-eufy-Smart-Lock-Not-Working)
+- [Wyze Lock Bolt v2](https://www.wyze.com/products/wyze-lock-bolt-v2)
