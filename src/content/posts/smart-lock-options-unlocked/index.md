@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Unlocking Keyless Entry Smart Lock Options"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-lock-options-unlocked"

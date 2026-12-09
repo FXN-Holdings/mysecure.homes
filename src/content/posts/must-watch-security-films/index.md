@@ -12,8 +12,8 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.webp
-  alt: "Chilling Smart Home Security Films You Must Watch"
+  src: ./cover.jpg
+  alt: "A dark living room lit by a TV showing static, with a small security camera and a bowl of popcorn on the table"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/must-watch-security-films"
 trending: false

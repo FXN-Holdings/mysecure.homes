@@ -1,74 +1,146 @@
 ---
-import { getCollection } from "astro:content";
-import SiteFooter from "@/components/SiteFooter.astro";
-import SiteHeader from "@/components/SiteHeader.astro";
-import BaseLayout from "@/layouts/BaseLayout.astro";
+import LegalPage from "@/components/LegalPage.astro";
 import { siteConfig } from "@/config/site";
-import { visiblePosts } from "@/lib/posts";
+import { legal } from "@/config/legal";
 
-const allPosts = visiblePosts(await getCollection("posts"));
+const email = siteConfig.email;
 ---
 
-<BaseLayout title="Terms & Conditions" description={`Terms and conditions for ${siteConfig.name}.`}>
-  <SiteHeader posts={allPosts} />
-  <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-4xl px-6 pt-12 lg:px-10">
-      <p class="eyebrow text-primary">Terms</p>
-      <h1 class="mt-3 font-display text-5xl leading-[0.95] font-extrabold md:text-7xl">
-        Terms & Conditions
-      </h1>
-      <p class="mt-6 max-w-2xl text-pretty text-xl text-muted-foreground">
-        These terms explain the rules for using this site, including how product recommendations
-        and affiliate links work.
-      </p>
-    </section>
+<LegalPage
+  title="Terms of Use"
+  eyebrow="Terms"
+  description={`The terms for using ${siteConfig.name}: our guides and product information, affiliate links, your consumer rights in Australia, the UK, the EU and the US, and who we are.`}
+  intro={`The rules for using ${siteConfig.name}. They are written to work alongside the consumer protection laws that apply to you, not to take away from them.`}
+  summary={[
+    "The site is free to read. Our guides are general information, not professional advice.",
+    "We do not sell products. You buy from the store, on the store's terms and at the store's price.",
+    "We earn commissions from some links. This never changes the price you pay.",
+    "Nothing here limits the consumer rights you have under the law where you live.",
+  ]}
+>
+  <h2 id="about">1. About these terms</h2>
+  <p>
+    {siteConfig.name} ({siteConfig.siteUrl.replace("https://", "")}) is operated by <strong>{legal.businessName}</strong> (ABN {legal.abn}), {legal.postalAddress.join(", ")}
+    ("we", "us", "our"). By using the site you agree to these terms. If you do not agree, please do
+    not use the site. These terms apply together with our <a href="/privacy/">Privacy Policy</a>, <a href="/cookie-policy/">Cookie Policy</a>, <a href="/affiliate-disclosure/">Affiliate
+    Disclosure</a> and <a href="/disclaimer/">Disclaimer</a>.
+  </p>
 
-    <section class="mx-auto grid max-w-4xl gap-8 px-6 pt-14 text-muted-foreground lg:px-10">
-      <div>
-        <h2 class="font-display text-3xl font-bold text-foreground">Use of This Site</h2>
-        <p class="mt-4 leading-7">
-          Content on this site is provided for general informational purposes. Product details,
-          pricing, and availability are sourced from retailers and may change without notice; always
-          confirm current price and availability on the retailer's site before buying.
-        </p>
-      </div>
+  <h2 id="what-we-provide">2. What the site provides</h2>
+  <p>
+    {siteConfig.name} publishes guides, buying advice and product information about home security
+    and smart home products, and links to stores that sell them. We are a publisher, not a store: we
+    do not sell, ship or support any product, and we are not a party to anything you buy.
+  </p>
 
-      <div>
-        <h2 class="font-display text-3xl font-bold text-foreground">Affiliate Disclosure</h2>
-        <p class="mt-4 leading-7">
-          Some links on this site are affiliate links. If you click through and make a purchase, we
-          may earn a commission at no extra cost to you. This does not influence which products we
-          cover or how they are described.
-        </p>
-      </div>
+  <h2 id="information-only">3. General information, not professional advice</h2>
+  <p>
+    Our content is general information to help you research. It does not take your home, local
+    rules or circumstances into account, and it is not a substitute for advice from a qualified
+    professional. Work on mains-powered wiring (for example hard-wired doorbells, cameras or alarm
+    panels) may legally need a licensed electrician where you live. Always follow the manufacturer's
+    instructions. No security product or guide can guarantee that a break-in or other incident will
+    not happen. See our <a href="/disclaimer/">Disclaimer</a>.
+  </p>
 
-      <div>
-        <h2 class="font-display text-3xl font-bold text-foreground">Limitation of Liability</h2>
-        <p class="mt-4 leading-7">
-          This site is provided "as is" without warranties of any kind. We are not liable for any
-          loss or damage arising from your use of the site or from purchases made through
-          third-party retailers.
-        </p>
-      </div>
+  <h2 id="products-prices">4. Product information, prices and availability</h2>
+  <p>
+    Product details, specifications, images, prices and availability come from manufacturers and
+    stores, and can change at any time. We work to keep them accurate, but they may be out of date
+    or wrong when you see them. The price and terms shown by the store when you buy are the ones that
+    apply. For Amazon: price and availability information displayed on Amazon at the time of
+    purchase will apply to the purchase of the product.
+  </p>
+  <p>
+    Your purchase is a contract between you and the store. Delivery, returns, refunds, warranties
+    and product safety are matters for the store and the manufacturer, under their terms and your
+    consumer rights.
+  </p>
 
-      <div>
-        <h2 class="font-display text-3xl font-bold text-foreground">Changes to These Terms</h2>
-        <p class="mt-4 leading-7">
-          We may update these terms from time to time. Continued use of the site after changes are
-          posted means you accept the updated terms.
-        </p>
-      </div>
+  <h2 id="affiliate-links">5. Affiliate links</h2>
+  <p>
+    Some links are affiliate links: if you buy after clicking one, we may earn a commission at no
+    extra cost to you. This is explained in our <a href="/affiliate-disclosure/">Affiliate
+    Disclosure</a>.
+  </p>
 
-      <div>
-        <h2 class="font-display text-3xl font-bold text-foreground">Contact</h2>
-        <p class="mt-4 leading-7">
-          Questions about these terms can be sent to <a
-            class="story-link text-primary"
-            href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a
-          >.
-        </p>
-      </div>
-    </section>
-  </main>
-  <SiteFooter />
-</BaseLayout>
+  <h2 id="acceptable-use">6. Using the site</h2>
+  <p>You may read, share links to and print our pages for your own non-commercial use. Please do not:</p>
+  <ul>
+    <li>copy, republish or sell our content without written permission, beyond short quotes with a link back;</li>
+    <li>use automated tools to copy the site in bulk, or in a way that puts undue load on it;</li>
+    <li>try to gain unauthorised access to the site or its servers, or interfere with how they work;</li>
+    <li>use the site for anything unlawful, misleading or harmful.</li>
+  </ul>
+
+  <h2 id="intellectual-property">7. Our content and trademarks</h2>
+  <p>
+    The text, design and original images on {siteConfig.name} belong to {legal.businessName} or its
+    licensors. Product names, brands and logos belong to their owners. Mentioning them does not mean
+    those owners endorse us or that we are affiliated with them. Some product content comes from
+    Amazon and other stores: it is provided "as is" and may change or be removed at any time.
+  </p>
+
+  <h2 id="other-sites">8. Links to other websites</h2>
+  <p>
+    We link to stores, manufacturers and sources we cite. We do not control those sites and are not
+    responsible for their content, products, security or privacy practices. Their own terms apply.
+  </p>
+
+  <h2 id="consumer-rights">9. Your consumer rights</h2>
+  <p>
+    Nothing in these terms excludes, restricts or changes any right or remedy you have that the law
+    says cannot be excluded. That includes:
+  </p>
+  <ul>
+    <li>
+      in Australia, the consumer guarantees in the Australian Consumer Law (Schedule 2 to the <em>Competition and Consumer Act 2010</em> (Cth));
+    </li>
+    <li>in the United Kingdom, your rights under the <em>Consumer Rights Act 2015</em>;</li>
+    <li>in the European Union, the mandatory consumer protection rules of the country where you live;</li>
+    <li>in the United States, rights under federal and state laws that cannot be waived.</li>
+  </ul>
+
+  <h2 id="liability">10. Our responsibility to you</h2>
+  <p>
+    The site is free. To the extent the law allows, we provide it "as is" and "as available". We
+    give no promise that it will always be available, error-free or free of harmful code, and we are
+    not liable for indirect or consequential loss, or for loss caused by products or stores we link
+    to. Where the Australian Consumer Law lets us limit our liability for a failure to comply with a
+    consumer guarantee, our liability is limited to supplying the service again or paying for it to
+    be supplied again.
+  </p>
+  <p>
+    If you live in the UK or the EU, we are responsible for loss you suffer that is a foreseeable
+    result of our breaking these terms or failing to use reasonable care and skill. We are not
+    responsible for loss that was not foreseeable.
+  </p>
+  <p>
+    Nothing in these terms limits our liability for death or personal injury caused by our
+    negligence, for fraud or fraudulent misrepresentation, or for anything else that cannot be
+    limited by law.
+  </p>
+
+  <h2 id="changes">11. Changes to the site and these terms</h2>
+  <p>
+    We may update, change or remove content, or change these terms. The version on this page, with
+    its effective date, is the one that applies. If you keep using the site after a change, the new
+    terms apply from then on.
+  </p>
+
+  <h2 id="law">12. Governing law and disputes</h2>
+  <p>
+    These terms are governed by the laws of Western Australia, Australia, and the courts of Western
+    Australia have jurisdiction. If you are a consumer living in the UK, the EU or another country
+    whose law gives you the right, you also keep the protection of the mandatory laws of that
+    country, and you can bring a claim in your local courts. Please contact us first: most problems
+    can be sorted out quickly by email.
+  </p>
+
+  <h2 id="contact">13. Contact</h2>
+  <address>
+    {legal.businessName} (ABN {legal.abn})<br />
+    {legal.postalAddress.map((line) => <>{line}<br /></>)}
+    Email: <a href={`mailto:${email}`}>{email}</a>
+  </address>
+</LegalPage>

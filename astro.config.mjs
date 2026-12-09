@@ -4,12 +4,29 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { unified } from "@astrojs/markdown-remark";
 import rehypeSlug from "rehype-slug";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { siteConfig } from "./src/config/site.ts";
 import { productCategories } from "./src/config/productCategories.ts";
 import { priceHistoryPlugin } from "./src/lib/price-history-build.mjs";
 
 import node from "@astrojs/node";
+
+// Last-modified date for each article in the sitemap: the time of the last git commit that touched
+// it (articles are rewritten after publishing, so the publish date would understate changes).
+// Uncommitted or untracked articles get no date.
+const articleLastmod = new Map();
+for (const dir of readdirSync(new URL("./src/content/posts/", import.meta.url))) {
+  try {
+    const iso = execFileSync("git", ["log", "-1", "--format=%cI", "--", `src/content/posts/${dir}`], {
+      cwd: new URL(".", import.meta.url),
+      encoding: "utf8",
+    }).trim();
+    if (iso) articleLastmod.set(dir, iso);
+  } catch {
+    // Not a git checkout: leave lastmod out.
+  }
+}
 
 /** @type {{ products: { slug: string, noindex?: number }[], brands: { slug: string }[] }} */
 const catalog = JSON.parse(readFileSync(new URL("./data/catalog.json", import.meta.url), "utf8"));
@@ -25,7 +42,14 @@ export default defineConfig({
         ...catalog.brands.map((b) => `/brands/${b.slug}/`),
         ...productCategories.map((c) => `/categories/${c.slug}/`),
       ].map((path) => siteConfig.siteUrl + path),
-      filter: (page) => !page.endsWith("/new-home/"),
+      // Leave out pages that are noindex: the draft home page and the search page.
+      filter: (page) => !page.endsWith("/new-home/") && !page.endsWith("/search/"),
+      serialize(item) {
+        const m = /\/articles\/([^/]+)\/$/.exec(new URL(item.url).pathname);
+        const lastmod = m && articleLastmod.get(m[1]);
+        if (lastmod) item.lastmod = lastmod;
+        return item;
+      },
     }),
   ],
 

@@ -1,10 +1,10 @@
 ---
-title: "Stop False Motion Alerts Video Doorbell Today"
+title: "How to Stop False Motion Alerts on a Video Doorbell"
 seo:
-  title: "End False Alerts with Our Smart Video Doorbell"
-  description: "Tired of annoying false alerts from your video doorbell? Discover easy fixes and tips to stop those interruptions and enhance your smart home security."
+  title: "How to Stop False Motion Alerts on a Video Doorbell"
+  description: "Fix false doorbell alerts with tighter motion zones, person-only alerts, gradual sensitivity changes and the right mounting height, using Ring and Nest advice."
   canonical: "https://mysecure.homes/articles/fix-motion-alerts-now"
-excerpt: "Say goodbye to annoying alerts and enjoy a smarter way to monitor your home"
+excerpt: "Most false doorbell alerts come from a zone that's too broad, sensitivity set too high, or cars, trees, shadows and rain in view. Here's what to change first on Ring and Nest, and what each fix does to your recordings."
 category: "Doorbell Cameras"
 date: 2026-08-03
 author:
@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.webp
+  src: "./cover.webp"
   alt: "Stop False Motion Alerts Video Doorbell Today"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/fix-motion-alerts-now"
@@ -20,48 +20,152 @@ trending: false
 draft: false
 ---
 
-<p>False alerts can be super annoying, especially when you’re just trying to keep an eye on things. When you want to stop false motion alerts video doorbell, it’s helpful to understand why they happen in the first place. There are a few common culprits that often trigger these pesky notifications.</p>
+Most false doorbell alerts come down to a motion zone that's too broad, sensitivity set too high, or cars, trees, shadows and rain in view, [Ring says](https://blog.ring.com/home-security/reduce-false-alerts-from-ring-app/). Start by tightening zones and turning on Smart Alerts. [Ring says those two changes](https://blog.ring.com/home-security/reduce-false-alerts-from-ring-app/) fix most cases. Then check mounting height and angle.
 
-<p>First up, pets are a big reason. If you’ve got a dog or a cat prowling around, your doorbell might mistake them for intruders. These cameras can be smart, but sometimes they just aren’t great at figuring out the difference between a squirrel and a person. Adjusting the sensitivity settings or using pet-friendly features can help reduce these alerts.</p>
+**Which fix to try first**
 
-<p>Next, the weather can play a role. High winds, rain, or even falling leaves can cause your doorbell to go off when nothing’s really there. If you live in a particularly windy area, it might be worth checking if your device has an option to ignore motion detected by weather conditions.</p>
+- **Passing cars set it off:** pull the motion zone back so it ends before the street.
+- **Trees, bushes or flags set it off:** move the zone edges away from them.
+- **Animals and weather set it off:** switch to person-only alerts.
+- **Everything sets it off:** lower sensitivity one or two steps.
+- **Battery drains fast:** lower the motion frequency.
+- **None of that works:** check the mounting height and angle.
 
-<p>Lastly, if your camera has a wide field of view, it’s more likely to catch anything that moves within that range. This might include everything from cars passing by to a neighbor walking their dog. Reducing the camera’s field of view or customizing motion zones can be key in getting your alerts under control. Do some tinkering to find the right setup for your space, and you’ll be well on your way to stop false motion alerts video doorbell.</p><h2>Choosing the Right Video Doorbell</h2>
+## Why does my video doorbell alert when nobody is at the door?
 
-<p>Next, think about the features that matter most to you. Do you want a doorbell that integrates with other smart home devices? Or maybe one with night vision? A useful tip is to check if the doorbell can send alerts to your smartphone without flooding you with notifications. After all, the goal is to stop false motion alerts from a video doorbell and only notify you about what really matters.</p>
+Your doorbell is reacting to movement or light change it can't tell apart from a visitor. Ring lists three usual causes: [a zone that's too broad, sensitivity that's too high, or passing cars, swaying trees, shifting shadows and rain](https://blog.ring.com/home-security/reduce-false-alerts-from-ring-app/). Ring also calls wind-blown foliage [one of the most common causes of unwanted notifications](https://blog.ring.com/home-security/how-to-set-up-ring-motion-zones/).
 
-<p>Also, installation can be a game changer. Some video doorbells are easy to set up, while others might require extra tools or professional help. If you prefer a straightforward installation, look for battery-powered options or ones that work with your existing doorbell wiring. And hey, make sure you pick one that fits your home’s style too!</p>
+Google's list for Nest is similar. It includes [headlights or flashes entering the view](https://support.google.com/googlehome/answer/9230439?hl=en), changes in light levels, moving shadows, and swaying trees or bushes.
 
-<p>Finally, don’t forget to check reviews. Real user feedback can give you a good sense of potential issues or how well a product performs over time. No one likes surprises when it comes to home security, so taking the time to research can really pay off in the long run.</p>
+Sunlight counts too. Security.org warns that [direct sunlight or bright artificial lights can wash out footage and trigger false motion alerts](https://www.security.org/security-cameras/install/).
 
+Heat matters on some sensors. eufy says a car passing [15 meters from the front door can trigger a PIR sensor](https://service.eufy.com/article-description/How-does-dual-motion-detection-of-the-Video-Doorbell-Dual-battery-work) because of its heat. More on sensor types below.
 
+## How do I set motion zones so the doorbell ignores the street?
 
-[product id="507"]
+Draw the zone around the area you care about: your step, porch and path. Ring's advice is to set zones to [avoid unwanted motion from the road, flags, windchimes and other movement](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices). Then follow these steps:
 
-<h2>Features to Reduce False Alerts</h2>
+1. Leave out public sidewalks and streets. Ring says they [generate constant motion that leads to excessive alerts](https://blog.ring.com/home-security/how-to-set-up-ring-motion-zones/).
+2. If cars still trigger it, [pull the zone back so it stops before the street](https://blog.ring.com/home-security/reduce-false-alerts-from-ring-app/).
+3. Keep zone edges [away from trees and bushes](https://blog.ring.com/home-security/how-to-set-up-ring-motion-zones/).
+4. Add more zones only if you need them. Most Ring devices allow [up to three custom zones](https://blog.ring.com/home-security/how-to-set-up-ring-motion-zones/).
 
-<p>When you’re tired of getting spammed with notifications every time a squirrel runs by, it’s time to look for features that really help you stop false motion alerts video doorbell. You want something that can tell the difference between a harmless critter and an unwanted visitor.</p>
+Ring Motion Zones are [free for all Ring owners](https://blog.ring.com/home-security/how-to-set-up-ring-motion-zones/) and don't need a subscription.
 
-<p>Choose a doorbell that offers customizable motion detection zones. This way, you can set it up to ignore areas that often trigger alerts, like your neighbor’s cat or passing cars. You can focus on the more important spots where you actually want to get notifications.</p>
+Nest calls them Activity Zones, and each camera supports [up to 4 zones](https://support.google.com/googlehome/answer/9207697?hl=en). Google says [smaller, more precise zones should give more accurate alerts](https://support.google.com/googlehome/answer/9207697?hl=en). For a busy sidewalk, Google suggests the opposite approach. You [draw a zone over the sidewalk, then set notifications for activity outside that zone only](https://support.google.com/googlehome/answer/9230439?hl=en).
 
-<p>Amazing technology comes into play with some advanced models that use AI. These <a href="/categories/smart-doorbells-9">smart doorbells</a> learn what’s normal in your environment. Over time, they get smarter at filtering out the unnecessary stuff. You get fewer false alerts, and you’ll only be notified when it really matters.</p>
+On cost, Activity Zones [come with cameras and doorbells set up in the Google Home app](https://support.google.com/googlehome/answer/9207697?hl=en). Other cameras need a trial or paid Google Home Premium subscription. Our [Nest Video Doorbell review](/articles/nest-video-doorbell-review-a-comprehensive-look) covers that model in more detail.
 
-<p>Another great feature to look for is sensitivity settings. You can adjust how sensitive the motion detection is based on your location and the typical activity around your home. This means you can fine-tune it so you only get alerted for genuine motion.</p>
+::product:google-nest-battery-wireless-doorbell-camera-video-snow::
 
-<p>Lastly, don’t forget about user reviews. They can give you real-world insights into how well a doorbell actually performs in reducing false motion alerts. Get the scoop from people who’ve already taken the plunge before you make your decision.</p>
+## What motion sensitivity setting should I use?
 
+Use the highest setting that doesn't flood you. Then come down slowly. Ring explains that [lowering sensitivity reduces the detection range, which cuts false alerts](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices).
 
+Yes, you can overdo it. A shorter range means someone has to get closer before the doorbell reacts. Ring's own fix for a doorbell that's missing events is to [turn sensitivity back up](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices).
 
-[product id="372"]
+So go in small steps. Ring suggests lowering it [one or two notches at a time](https://blog.ring.com/home-security/reduce-false-alerts-from-ring-app/) rather than jumping to the lowest setting.
 
-<h2>Tips for Setting Up Your Device</h2>
+Fix the zone before you touch sensitivity. Ring recommends you [start with Motion Zones and Smart Alerts first](https://blog.ring.com/home-security/reduce-false-alerts-from-ring-app/).
 
-<p>Setting up your video doorbell to stop false motion alerts can be super simple! Here are some tips to help you get started the right way.</p>
+## Can I get alerts only for people, and do I need a subscription?
 
-<p>First things first, positioning is key. Make sure your video doorbell is installed at the right height and angle. Aim for about 4.5 to 5 feet off the ground and tilt it slightly downward. This way, it’ll pick up people at your door but avoid unnecessary notifications from passing cars or trees swaying in the wind.</p>
+Yes, on both Ring and Nest. On Ring, to cut alerts from animals, weather and general movement, [enable Person alerts only](https://blog.ring.com/home-security/reduce-false-alerts-from-ring-app/).
 
-<p>Next up, tweak the motion sensitivity settings. Most video doorbells let you adjust how sensitive they are to movement. If it’s too sensitive, you’ll get alerts every time a leaf moves! Find that sweet spot where it alerts you of actual visitors without being overly reactive.</p>
+Person-only alerts are the wrong choice if you want to hear about a dog in the yard or a car pulling into the drive. Pick the activity types that match what you actually care about.
 
-<p>Also, think about zones. Some devices allow you to set specific areas for motion detection. If you have a busy sidewalk or street nearby, make sure to exclude those zones. This can help you focus on what really matters—who’s at your front door. With these adjustments, you can really stop false motion alerts video doorbell!</p>
+Newer Nest cameras [analyze their video for people, animals and moving vehicles](https://support.google.com/googlehome/answer/9250426?hl=en). Nest also has a general motion detection option. Google warns it [can alert on minor movements like gently moving branches](https://support.google.com/googlehome/answer/9250426?hl=en). If you only want people, animals or vehicles, Google recommends leaving it off.
 
-<p>Lastly, regular software updates are super important. These often include fixes and improvements that can help reduce those pesky false alerts. Just keep your doorbell app updated, and it will continue to serve you well! </p>
+For Nest cameras set up in the Nest app, Google lists [fewer false alerts from light, shadows and branches](https://support.google.com/googlehome/answer/9250426?hl=en) as a Google Home Premium benefit. Check your plan before you count on that filtering.
+
+## Does filtering alerts also stop the doorbell from recording?
+
+Usually not. Alerts and recordings are separate settings. Ring notes that a recording can exist [even when no alert was sent](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices), and that recording requires a Ring subscription.
+
+Here's how each filter behaves:
+
+- **Ring Smart Alerts:** the device [still detects and records all motion](https://blog.ring.com/home-security/reduce-false-alerts-from-ring-app/). You only get notified for the activity types you chose.
+- **Ring Motion Zones:** activity outside your zones [won't trigger alerts or recordings](https://blog.ring.com/home-security/how-to-set-up-ring-motion-zones/). Live View still shows the full field of view.
+- **Ring Motion Schedules:** the device [keeps recording during scheduled windows](https://blog.ring.com/home-security/reduce-false-alerts-from-ring-app/). Push notifications pause until the schedule ends.
+- **Nest Activity Zones:** the camera [still streams its entire view and stores the footage in video history](https://support.google.com/googlehome/answer/9207697?hl=en).
+- **Nest event types turned off:** you get no notification, and [the event isn't marked in video history](https://support.google.com/googlehome/answer/9230439?hl=en). That makes it harder to find later.
+
+The Ring zone is the one to watch. Draw it too tight and you lose recordings of the edges, as well as alerts.
+
+## What height and angle should I mount a video doorbell at?
+
+Ring says doorbells should go [48 inches (1.22 m) from the ground for optimal motion detection](https://ring.com/support/articles/88ix9/Positioning-doorbells-and-security-cameras). Mount it [too high or too low](https://ring.com/support/articles/88ix9/Positioning-doorbells-and-security-cameras) and you may get inconsistent detection or unwanted motion events.
+
+Before drilling, look at what the lens will face. Ring lists [swaying trees, flags, bright lights and buildings](https://ring.com/support/articles/88ix9/Positioning-doorbells-and-security-cameras) as things that can trigger false alerts or block the view.
+
+Use a kit when the wall fights you:
+
+- **Wedge Kit (vertical angle):** for [angled siding, stairs, changes in elevation or a path leading to the door](https://ring.com/support/articles/88ix9/Positioning-doorbells-and-security-cameras). Most Ring models get [three stackable 5-degree mounts](https://ring.com/support/articles/90tcr/Using-a-Wedge-Kit-to-Properly-Position-your-Ring-Video-Doorbell), for up to 15 degrees up or down.
+- **Corner Kit (horizontal angle):** for a doorbell [on a corner or next to an adjacent wall](https://ring.com/support/articles/88ix9/Positioning-doorbells-and-security-cameras). Most Ring models get [three stackable 15-degree mounts](https://ring.com/support/articles/90tcr/Using-a-Wedge-Kit-to-Properly-Position-your-Ring-Video-Doorbell), for up to 45 degrees left or right.
+
+A Corner Kit also helps at night. Ring notes that [night-vision infrared can reflect off a nearby wall](https://ring.com/support/articles/90tcr/Using-a-Wedge-Kit-to-Properly-Position-your-Ring-Video-Doorbell), causing exposure problems. If you need both kits, Ring recommends [one of each, with the Wedge Kit stacked on top of the Corner Kit](https://ring.com/support/articles/90tcr/Using-a-Wedge-Kit-to-Properly-Position-your-Ring-Video-Doorbell).
+
+For wiring and mounting steps, see our [video doorbell installation guide](/articles/step-by-step-guide-to-installing-your-video-doorbell). Our [camera placement guide](/articles/home-security-camera-placement) covers sight lines around the rest of the house.
+
+## How do PIR, radar and AI person detection differ?
+
+They sense different things, so they fail in different ways. eufy explains that [PIR senses heat and infrared, while radar detects the movement of objects](https://service.eufy.com/article-description/How-does-dual-motion-detection-of-the-Video-Doorbell-Dual-battery-work).
+
+PIR alone reacts to warm things moving. That's why eufy says a hot car passing [15 meters away](https://service.eufy.com/article-description/How-does-dual-motion-detection-of-the-Video-Doorbell-Dual-battery-work) can cause a false alarm.
+
+A dual-sensor doorbell adds a second check. On eufy's model, a PIR trigger makes the radar scan the detection range. If the radar [finds no moving object, the doorbell doesn't notify you](https://service.eufy.com/article-description/How-does-dual-motion-detection-of-the-Video-Doorbell-Dual-battery-work).
+
+AI detection works on the picture itself. Newer Nest cameras [analyze video for people, animals and moving vehicles](https://support.google.com/googlehome/answer/9250426?hl=en), so they can sort what moved, not just whether something moved. They still get some wrong. See the FAQ below.
+
+::product:eufy-security-wireless-doorbell-camera-2k-resolution-human-detection::
+
+## Do motion frequency and schedules help battery life too?
+
+Frequency does. On battery-powered Ring devices, the "Frequently" setting keeps detection [always active and gives the shortest battery life](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices). Ring suggests a lower frequency if too much motion is being detected. "Periodically" gives [maximum battery life because detection takes a longer break after each alert](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices).
+
+That longer break is the trade-off. If several people often arrive close together, weigh it before you switch.
+
+Motion Schedules let you [pick times when you won't get alerts](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices), such as busy school-run hours. Ring's support pages don't link schedules to battery savings, and recording carries on during those windows, as covered above.
+
+For a sense of scale, Security.org says battery cameras [often last three to six months per charge](https://www.security.org/security-cameras/install/), depending on use and weather. If recharging bothers you, compare options in our guide to [wired vs battery video doorbells](/articles/wired-vs-battery-video-doorbells).
+
+::product:ring-wired-doorbell-plus-with-2k-video::
+
+## FAQ
+
+**Will Nest alert me if only part of a person is in the zone?**
+Yes, if People is selected. Google says you get an alert [even for a partial view of a person, such as an arm](https://support.google.com/googlehome/answer/9207697?hl=en). Keep that in mind when a zone sits close to a sidewalk.
+
+**Can AI detection mistake a person for a pet?**
+It can. Google gives the example of [a person crawling on the ground being misidentified as a pet](https://support.google.com/googlehome/answer/9230439?hl=en).
+
+**Why does my Nest doorbell miss packages at night?**
+In the dark, the distance at which it can [detect a package may be shorter](https://support.google.com/googlehome/answer/9230439?hl=en) because of low light.
+
+**Should I just switch alerts off?**
+No. Digital Trends warns that [turning off alerts can essentially disable your doorbell](https://www.digitaltrends.com/home/common-video-doorbell-problems-and-how-to-fix-them/). If you've paused them while testing, turn the sensors back on.
+
+**Will my filtering settings survive the end of a free trial?**
+Not always. Digital Trends notes that [some sensor or doorbell settings may only be available on a paid plan](https://www.digitaltrends.com/home/common-video-doorbell-problems-and-how-to-fix-them/). Check which of your settings depend on one before the trial ends.
+
+## Useful resources
+
+- [Ring: Motion Detection for Ring Devices](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices) - sensitivity, motion frequency, schedules and alert settings
+- [Ring: How to set up Ring Motion Zones](https://blog.ring.com/home-security/how-to-set-up-ring-motion-zones/) - drawing zones and what to leave out
+- [Ring: Positioning doorbells and security cameras](https://ring.com/support/articles/88ix9/Positioning-doorbells-and-security-cameras) - mounting height and when to use Wedge or Corner Kits
+- [Google: Activity Zones](https://support.google.com/googlehome/answer/9207697?hl=en) - setting up zones on Nest cameras and doorbells
+- [eufy: How dual motion detection works](https://service.eufy.com/article-description/How-does-dual-motion-detection-of-the-Video-Doorbell-Dual-battery-work) - how PIR and radar work together
+
+## Sources
+
+- [Ring: Motion Detection for Ring Devices](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices)
+- [Ring: Reduce false alerts from the Ring app](https://blog.ring.com/home-security/reduce-false-alerts-from-ring-app/)
+- [Ring: How to set up Ring Motion Zones](https://blog.ring.com/home-security/how-to-set-up-ring-motion-zones/)
+- [Ring: Positioning doorbells and security cameras](https://ring.com/support/articles/88ix9/Positioning-doorbells-and-security-cameras)
+- [Ring: Using a Wedge Kit to position your Ring Video Doorbell](https://ring.com/support/articles/90tcr/Using-a-Wedge-Kit-to-Properly-Position-your-Ring-Video-Doorbell)
+- [Google: Activity Zones](https://support.google.com/googlehome/answer/9207697?hl=en)
+- [Google: Camera and doorbell notifications](https://support.google.com/googlehome/answer/9230439?hl=en)
+- [Google: Camera event detection](https://support.google.com/googlehome/answer/9250426?hl=en)
+- [eufy: How dual motion detection works](https://service.eufy.com/article-description/How-does-dual-motion-detection-of-the-Video-Doorbell-Dual-battery-work)
+- [Security.org: Security camera installation](https://www.security.org/security-cameras/install/)
+- [Digital Trends: Common video doorbell problems and how to fix them](https://www.digitaltrends.com/home/common-video-doorbell-problems-and-how-to-fix-them/)

@@ -1,55 +1,242 @@
 ---
-import { getCollection } from "astro:content";
-import SiteFooter from "@/components/SiteFooter.astro";
-import SiteHeader from "@/components/SiteHeader.astro";
-import BaseLayout from "@/layouts/BaseLayout.astro";
+import LegalPage from "@/components/LegalPage.astro";
 import { siteConfig } from "@/config/site";
-import { visiblePosts } from "@/lib/posts";
+import { legal } from "@/config/legal";
 
-const allPosts = visiblePosts(await getCollection("posts"));
+const email = siteConfig.email;
 ---
 
-<BaseLayout title="Privacy Policy" description={`Privacy policy for ${siteConfig.name}.`}>
-  <SiteHeader posts={allPosts} />
-  <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-4xl px-6 pt-12 lg:px-10">
-      <p class="eyebrow text-primary">Privacy</p>
-      <h1 class="mt-3 font-display text-5xl leading-[0.95] font-extrabold md:text-7xl">
-        Privacy Policy
-      </h1>
-      <p class="mt-6 max-w-2xl text-pretty text-xl text-muted-foreground">
-        This page explains the types of information a publication may collect, how that information
-        can be used, and how readers can get in touch about privacy requests.
-      </p>
-    </section>
+<LegalPage
+  title="Privacy Policy"
+  eyebrow="Privacy"
+  description={`How ${siteConfig.name} handles personal information for readers in Australia, the UK, the EU and the US: what we collect, why, how long we keep it and your rights.`}
+  intro={`How ${siteConfig.name} handles personal information, and the rights you have wherever you read us from: Australia, the United Kingdom, the European Union or the United States.`}
+  summary={[
+    "You can read the whole site without an account and without telling us who you are.",
+    "We do not use analytics, advertising trackers or cookies on our own pages.",
+    `Our web server keeps a short technical log of visits (including your IP address) for ${legal.serverLogDays} days, for security.`,
+    "We never sell your personal information or share it for advertising.",
+    "When you click a link to a store, that store's own privacy policy applies from then on.",
+  ]}
+>
+  <h2 id="who-we-are">1. Who we are</h2>
+  <p>
+    {siteConfig.name} ({siteConfig.siteUrl.replace("https://", "")}) is operated by <strong>{legal.businessName}</strong> (ABN {legal.abn}), an Australian business. In this policy,
+    "we", "us" and "our" mean {legal.businessName}.
+  </p>
+  <p>
+    For readers in the European Economic Area (EEA) and the United Kingdom, {legal.businessName} is
+    the <strong>controller</strong> of your personal data under the EU General Data Protection
+    Regulation (GDPR) and the UK GDPR. In Australia we handle personal information in line with the
+    Australian Privacy Principles in the <em>Privacy Act 1988</em> (Cth).
+  </p>
+  <p>
+    Contact for anything in this policy: <a href={`mailto:${email}?subject=Privacy`}>{email}</a>, or
+    by post to {legal.businessName}, {legal.postalAddress.join(", ")}.
+  </p>
 
-    <section class="mx-auto grid max-w-4xl gap-8 px-6 pt-14 text-muted-foreground lg:px-10">
-      <div>
-        <h2 class="font-display text-3xl font-bold text-foreground">Information You Collect</h2>
-        <p class="mt-4 leading-7">
-          The site may collect newsletter email addresses, contact messages, analytics events, and
-          advertising-related data when those features are enabled.
-        </p>
-      </div>
+  <h2 id="what-we-collect">2. What we collect, why, and for how long</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Information</th>
+          <th scope="col">Why we use it</th>
+          <th scope="col">Legal basis (EEA/UK)</th>
+          <th scope="col">How long we keep it</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>Server logs</strong>, created automatically when you load a page: IP address,
+            date and time, the page requested, the referring page, browser and device type.
+          </td>
+          <td>To keep the site secure and working, detect abuse and fix errors.</td>
+          <td>Legitimate interests (running a secure website).</td>
+          <td>{legal.serverLogDays} days, then deleted automatically.</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Emails you send us</strong>: your name, email address, what you write and any
+            attachments.
+          </td>
+          <td>To reply, handle corrections, privacy requests or business enquiries.</td>
+          <td>Legitimate interests (answering you); legal obligation for privacy requests.</td>
+          <td>Up to 2 years after our last exchange, unless the law requires longer.</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Your theme choice</strong> (light or dark), saved in your own browser's local
+            storage.
+          </td>
+          <td>To show the site in the theme you picked.</td>
+          <td>Stored only on your device at your request; never sent to us.</td>
+          <td>Until you clear your browser's site data.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>Newsletter.</strong> The newsletter sign-up is not active yet, and no email addresses are
+    collected through it. Before it starts, we will update this policy to say which email provider
+    we use, and we will only send the newsletter to people who ask for it. Every issue will have an
+    unsubscribe link.
+  </p>
+  <p>
+    We do not ask for, and ask you not to send us, sensitive information such as health details,
+    government identifiers or financial account details.
+  </p>
+  <p>
+    <strong>Anonymity.</strong> You can read everything on {siteConfig.name} without identifying
+    yourself. You only give us personal information if you choose to email us.
+  </p>
 
-      <div>
-        <h2 class="font-display text-3xl font-bold text-foreground">How You Use It</h2>
-        <p class="mt-4 leading-7">
-          Collected data may be used for publishing, responding to inquiries, sending email,
-          measuring traffic, improving content, and complying with legal obligations.
-        </p>
-      </div>
+  <h2 id="links-to-stores">3. Links to stores and content from other sites</h2>
+  <p>
+    Many links on our product pages and in our guides go to stores such as Amazon, eBay and Walmart.
+    Many of these are affiliate links (see our <a href="/affiliate-disclosure/">Affiliate
+    Disclosure</a>). When you click one, you leave our site. The store, and the affiliate network
+    that tracks the referral, may set their own cookies and record that you came from us. What
+    happens from then on is governed by their privacy policies, not this one.
+  </p>
+  <p>
+    The stores pay us a commission on qualifying purchases. The reports we receive show things like
+    which products sold and the commission earned. They do not tell us who you are.
+  </p>
+  <p>
+    Product photos are loaded directly from the stores' image servers (mainly Amazon's). When your
+    browser loads one of these images, that server receives your IP address and browser details,
+    as it would for any web request. We do not use these images to track you.
+  </p>
 
-      <div>
-        <h2 class="font-display text-3xl font-bold text-foreground">Contact</h2>
-        <p class="mt-4 leading-7">
-          For privacy requests, contact <a
-            class="story-link text-primary"
-            href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a
-          >.
-        </p>
-      </div>
-    </section>
-  </main>
-  <SiteFooter />
-</BaseLayout>
+  <h2 id="sharing">4. Who we share information with</h2>
+  <ul>
+    <li>
+      <strong>Service providers</strong> who host and deliver the site and our email, and who process
+      data only on our instructions, such as our web hosting provider (OVHcloud).
+    </li>
+    <li><strong>Professional advisers</strong> (for example lawyers or accountants), where needed.</li>
+    <li>
+      <strong>Authorities</strong>, when the law requires it, or to protect our rights, our readers or
+      the public.
+    </li>
+    <li>
+      <strong>A buyer of the business</strong>, if {siteConfig.name} is sold or restructured. The
+      buyer would have to keep handling your information as this policy describes.
+    </li>
+  </ul>
+  <p>
+    <strong>We do not sell your personal information, and we do not share it for targeted or
+    cross-context behavioural advertising.</strong>
+  </p>
+
+  <h2 id="international">5. International transfers</h2>
+  <p>
+    We are based in Australia, and the servers and service providers we use may be in other
+    countries. If you are in the EEA or the UK, your information may therefore be processed outside
+    your region, including in Australia. Neither the EU nor the UK has made an adequacy decision for
+    Australia. Where a service provider processes your data in a country without an adequacy
+    decision, we rely on safeguards the GDPR and UK GDPR recognise, such as the European
+    Commission's standard contractual clauses and the UK International Data Transfer Addendum. You
+    can ask us for details.
+  </p>
+
+  <h2 id="security">6. How we protect it</h2>
+  <p>
+    The site is served only over encrypted connections (HTTPS). Access to servers and logs is limited
+    to the people who run the site, and logs are deleted on the schedule above. No system is
+    perfectly secure, but we keep what we hold to a minimum and protect what we keep. If a data
+    breach is likely to cause you serious harm, we will tell you and the relevant regulator as the
+    law requires, including under Australia's Notifiable Data Breaches scheme and the GDPR.
+  </p>
+
+  <h2 id="your-rights">7. Your rights</h2>
+
+  <h3>Everyone</h3>
+  <p>
+    You can ask us what personal information we hold about you, ask us to correct it, and ask us to
+    delete it. We do not charge for this.
+  </p>
+
+  <h3>EEA and United Kingdom</h3>
+  <p>Under the GDPR and UK GDPR you have the right to:</p>
+  <ul>
+    <li>access your personal data and get a copy of it;</li>
+    <li>have inaccurate data corrected;</li>
+    <li>have your data erased;</li>
+    <li>restrict how we use your data;</li>
+    <li>object to processing we base on legitimate interests;</li>
+    <li>data portability, where it applies;</li>
+    <li>withdraw consent at any time, where we rely on consent;</li>
+    <li>
+      complain to a data protection authority: in the UK, the <a href="https://ico.org.uk/make-a-complaint/" rel="noopener" target="_blank">Information
+      Commissioner's Office</a>; in the EEA, the authority in the country where you live or work (see
+      the <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en" rel="noopener" target="_blank">list of EU
+      authorities</a>).
+    </li>
+  </ul>
+  <p>We do not make decisions about you based solely on automated processing.</p>
+
+  <h3>Australia</h3>
+  <p>
+    Under the Australian Privacy Principles you can ask to access and correct the personal
+    information we hold about you. If you have a complaint, email us first. We will reply within 30
+    days. If you are not satisfied with our answer, you can complain to the <a href="https://www.oaic.gov.au/privacy/privacy-complaints" rel="noopener" target="_blank">Office of the
+    Australian Information Commissioner (OAIC)</a>.
+  </p>
+
+  <h3>United States</h3>
+  <p>
+    Depending on your state (for example California, Colorado, Connecticut, Virginia or Texas), you
+    may have the right to know what personal information we collect, access it, correct it, delete
+    it, and opt out of its sale, its sharing for targeted advertising, or profiling. We do not sell or
+    share personal information or use it for targeted advertising. We still treat a Global Privacy
+    Control signal from your browser as a valid opt-out request. We will not treat you differently
+    for using any of these rights. You can use an authorised agent to make a request; we may ask
+    them for proof that you authorised them. If we turn down your request, you can appeal by
+    replying to our answer, and we will respond within the time your state's law allows.
+  </p>
+  <p>
+    <strong>California.</strong> In the past 12 months we collected identifiers and internet
+    activity information (server log data such as IP addresses and the pages requested). If you
+    email us, we also collected the contents of your message. These come from you and your browser,
+    and we use them for the purposes in section 2. We have not sold or shared personal information,
+    including that of anyone under 16. We do not disclose personal information to third parties for
+    their own direct marketing (California's "Shine the Light" law).
+  </p>
+  <p>
+    <strong>Do Not Track.</strong> We do not track you across other websites, so Do Not Track
+    signals do not change how our site works.
+  </p>
+
+  <h3>How to make a request</h3>
+  <p>
+    Email <a href={`mailto:${email}?subject=Privacy request`}>{email}</a> with the subject
+    "Privacy request" and tell us what you would like. We may need to confirm your identity before
+    acting on it. We will usually reply within 30 days. If the law gives us longer (for example 45
+    days under some US state laws), we will tell you if we need the extra time.
+  </p>
+
+  <h2 id="children">8. Children</h2>
+  <p>
+    {siteConfig.name} is written for adults choosing security products for their homes. It is not
+    directed at children. We do not knowingly collect personal information from children under 16
+    (under 13 in the US). If you think a child has sent us personal information, contact us and we
+    will delete it.
+  </p>
+
+  <h2 id="changes">9. Changes to this policy</h2>
+  <p>
+    If we change how we handle personal information, for example by switching on the newsletter or
+    adding analytics, we will update this page and its effective date before the change takes
+    effect. If a change needs your consent, we will ask for it first.
+  </p>
+
+  <h2 id="contact">10. Contact</h2>
+  <address>
+    {legal.businessName} (ABN {legal.abn})<br />
+    {legal.postalAddress.map((line) => <>{line}<br /></>)}
+    Email: <a href={`mailto:${email}?subject=Privacy`}>{email}</a>
+  </address>
+</LegalPage>

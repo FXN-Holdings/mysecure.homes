@@ -12,8 +12,8 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
-  alt: "Step-by-Step Guide to Installing Your Video Doorbell"
+  src: ./cover.jpg
+  alt: "A person using a cordless drill to mount a video doorbell beside a front door, with a phone and tools on the step"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/step-by-step-guide-to-installing-your-video-doorbell"
 trending: false

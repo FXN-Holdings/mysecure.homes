@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Unlocking Top Benefits of Best Value Home Security"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/value-home-security-benefits"

@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { siteConfig } from "@/config/site";
+import { legal } from "@/config/legal";
 import { visiblePosts } from "@/lib/posts";
 
 const allPosts = visiblePosts(await getCollection("posts"));
@@ -11,7 +12,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
 
 <BaseLayout
   title="Contact"
-  description={`Contact ${siteConfig.name} for editorial, advertising, partnerships, and general publication inquiries.`}
+  description={`Contact ${siteConfig.name} for editorial questions, corrections to a guide or review, advertising and partnership enquiries, or general questions about the site.`}
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
@@ -48,6 +49,24 @@ const allPosts = visiblePosts(await getCollection("posts"));
           class="story-link mt-5 inline-block text-sm text-primary"
           href={`mailto:${siteConfig.email}?subject=Advertising inquiry`}>Advertise with us</a
         >
+      </article>
+    </section>
+
+    <section class="mx-auto max-w-4xl px-6 pt-6 pb-16 lg:px-10">
+      <article class="border border-border bg-card p-6">
+        <h2 class="font-display text-2xl font-bold">Business details</h2>
+        <p class="mt-3 text-sm leading-6 text-muted-foreground">
+          {siteConfig.name} is operated by {legal.businessName}.
+        </p>
+        <address class="mt-3 text-sm leading-6 text-muted-foreground not-italic">
+          {legal.businessName}<br />
+          ABN {legal.abn}<br />
+          {legal.postalAddress.map((line) => <>{line}<br /></>)}
+          Email: <a class="story-link text-primary" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+        </address>
+        <p class="mt-4 text-sm leading-6 text-muted-foreground">
+          Privacy requests: see our <a class="story-link text-primary" href="/privacy/#your-rights">Privacy Policy</a>.
+        </p>
       </article>
     </section>
   </main>

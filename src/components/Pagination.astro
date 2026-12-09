@@ -9,7 +9,8 @@ interface Props {
 const { page, totalPages, hrefFor, label = "Pagination" } = Astro.props;
 
 const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
-  .filter((n) => n === 1 || n === totalPages || Math.abs(n - page) <= 1)
+  // Up to 15 pages are all linked, so every page is one click from the first (crawl depth).
+  .filter((n) => totalPages <= 15 || n === 1 || n === totalPages || Math.abs(n - page) <= 1)
   .reduce<(number | "…")[]>((acc, n, i, arr) => {
     if (i > 0 && n - (arr[i - 1] as number) > 1) acc.push("…");
     acc.push(n);
@@ -28,7 +29,7 @@ const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
         <span class="eyebrow px-3.5 text-muted-foreground/50">Previous</span>
       )}
 
-      <ul class="flex items-center gap-1.5">
+      <ul class="flex flex-wrap items-center gap-1.5">
         {pages.map((n) => (
           <li>
             {n === "…" ? (

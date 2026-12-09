@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Mastering Wireless Outdoor Motion Detectors: The Essential Guide"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/outdoor-motion-detector-mastery"

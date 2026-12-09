@@ -194,7 +194,12 @@ const catCls = (cat: string): string =>
   .group:hover .nh-link { color: var(--primary) }
 </style>
 
-<BaseLayout title={`${siteConfig.name} — ${siteConfig.tagline}`}>
+{/* Title and description as indexed on the live site. */}
+<BaseLayout
+  title="Smart Home Security Solutions for Your Safety"
+  exactTitle
+  description="Discover smart home security solutions that protect your space. From cameras to alarms, find reliable products to keep your home safe and sound."
+>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
     <h1 class="sr-only">{siteConfig.name} — {siteConfig.tagline}</h1>

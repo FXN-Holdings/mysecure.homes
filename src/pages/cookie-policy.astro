@@ -1,63 +1,99 @@
 ---
-import { getCollection } from "astro:content";
-import SiteFooter from "@/components/SiteFooter.astro";
-import SiteHeader from "@/components/SiteHeader.astro";
-import BaseLayout from "@/layouts/BaseLayout.astro";
+import LegalPage from "@/components/LegalPage.astro";
 import { siteConfig } from "@/config/site";
-import { visiblePosts } from "@/lib/posts";
 
-const allPosts = visiblePosts(await getCollection("posts"));
+const email = siteConfig.email;
 ---
 
-<BaseLayout title="Cookie Policy" description={`Cookie policy for ${siteConfig.name}.`}>
-  <SiteHeader posts={allPosts} />
-  <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-4xl px-6 pt-12 lg:px-10">
-      <p class="eyebrow text-primary">Cookies</p>
-      <h1 class="mt-3 font-display text-5xl leading-[0.95] font-extrabold md:text-7xl">
-        Cookie Policy
-      </h1>
-      <p class="mt-6 max-w-2xl text-pretty text-xl text-muted-foreground">
-        This page explains what cookies are, how this site uses them, and how you can control them.
-      </p>
-    </section>
+<LegalPage
+  title="Cookie Policy"
+  eyebrow="Cookies"
+  description={`${siteConfig.name} sets no cookies and runs no analytics or advertising trackers. What the site stores on your device, and what happens when you click through to a store.`}
+  intro={`${siteConfig.name} does not set cookies. This page explains the one small thing the site stores in your browser, and what happens when you click through to a store.`}
+  summary={[
+    "No cookies are set by our own pages.",
+    "No analytics, advertising or social media trackers run on our pages.",
+    "Your light or dark theme choice is saved in your browser's local storage, only if you change it.",
+    "Stores you click through to set their own cookies under their own policies.",
+  ]}
+>
+  <h2 id="what-are-cookies">1. Cookies and similar technologies</h2>
+  <p>
+    Cookies are small files a website saves in your browser. Similar technologies include your
+    browser's local storage, tracking pixels and device fingerprinting. In the EU and the UK, the
+    ePrivacy rules (in the UK, the Privacy and Electronic Communications Regulations) require
+    consent before a site stores or reads anything on your device. The exception is what is strictly
+    necessary for a service you asked for.
+  </p>
 
-    <section class="mx-auto grid max-w-4xl gap-8 px-6 pt-14 text-muted-foreground lg:px-10">
-      <div>
-        <h2 class="font-display text-3xl font-bold text-foreground">What Are Cookies</h2>
-        <p class="mt-4 leading-7">
-          Cookies are small text files stored on your device by your browser. They let a site
-          remember your preferences and recognize your browser between visits.
-        </p>
-      </div>
+  <h2 id="what-we-use">2. What our site stores on your device</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Type</th>
+          <th scope="col">Purpose</th>
+          <th scope="col">Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>semnal-theme</code></td>
+          <td>Local storage (first party)</td>
+          <td>
+            Remembers whether you chose the light or dark theme. It is saved only when you use the
+            theme switch, and it is never sent to us.
+          </td>
+          <td>Until you clear your browser's site data</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    It stores a setting you asked for and nothing else, so it is strictly necessary and needs no
+    consent banner. We do not use cookies, analytics tools, advertising tags, social media pixels or
+    fingerprinting.
+  </p>
 
-      <div>
-        <h2 class="font-display text-3xl font-bold text-foreground">How We Use Cookies</h2>
-        <p class="mt-4 leading-7">
-          We may use cookies for essential site functionality, remembering preferences, measuring
-          traffic and performance, and tracking affiliate referrals when you click through to a
-          retailer.
-        </p>
-      </div>
+  <h2 id="third-parties">3. Stores and other sites</h2>
+  <ul>
+    <li>
+      <strong>Affiliate and store links.</strong> When you click a link to a store such as Amazon,
+      eBay or Walmart, you leave our site. The store and its affiliate network (for example Amazon
+      Associates, the eBay Partner Network or Impact for Walmart) may set cookies on their own sites
+      to record that you came from us. Those cookies fall under their cookie and privacy policies. See
+      our <a href="/affiliate-disclosure/">Affiliate Disclosure</a>.
+    </li>
+    <li>
+      <strong>Product images.</strong> Product photos load from the stores' image servers, mainly
+      Amazon's. Your browser sends those servers your IP address and browser details to fetch each
+      image. We do not ask them to set cookies.
+    </li>
+    <li>
+      <strong>Sharing.</strong> Share buttons open the network's own share page, or your device's
+      share sheet. No social media code loads on our pages until you click one.
+    </li>
+  </ul>
 
-      <div>
-        <h2 class="font-display text-3xl font-bold text-foreground">Managing Cookies</h2>
-        <p class="mt-4 leading-7">
-          Most browsers let you review, block, or delete cookies through their settings. Disabling
-          cookies may affect how parts of this site work.
-        </p>
-      </div>
+  <h2 id="control">4. Managing what is stored</h2>
+  <p>
+    You can delete the theme setting at any time by clearing this site's data in your browser
+    settings. Most browsers also let you block or delete cookies set by the stores you visit. The
+    help pages for <a href="https://support.google.com/chrome/answer/95647" rel="noopener" target="_blank">Chrome</a>, <a href="https://support.mozilla.org/kb/clear-cookies-and-site-data-firefox" rel="noopener" target="_blank">Firefox</a>, <a href="https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac" rel="noopener" target="_blank">Safari</a> and <a href="https://support.microsoft.com/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" rel="noopener" target="_blank">Edge</a> explain how.
+  </p>
 
-      <div>
-        <h2 class="font-display text-3xl font-bold text-foreground">Contact</h2>
-        <p class="mt-4 leading-7">
-          Questions about this cookie policy can be sent to <a
-            class="story-link text-primary"
-            href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a
-          >.
-        </p>
-      </div>
-    </section>
-  </main>
-  <SiteFooter />
-</BaseLayout>
+  <h2 id="changes">5. Changes</h2>
+  <p>
+    If we ever add cookies or tools that are not strictly necessary, such as analytics, we will
+    update this page first. Where the law requires it, including in the EU and the UK, we will also
+    ask for your consent before setting them, and you will be able to refuse or withdraw consent as
+    easily as you gave it.
+  </p>
+
+  <h2 id="contact">6. Contact</h2>
+  <p>
+    Questions about cookies or privacy: <a href={`mailto:${email}?subject=Cookies`}>{email}</a>. See
+    also our <a href="/privacy/">Privacy Policy</a>.
+  </p>
+</LegalPage>

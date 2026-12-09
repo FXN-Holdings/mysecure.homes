@@ -1,5 +1,6 @@
 ﻿---
 import { featuredArticleNavigation, productNavigation, siteConfig } from "@/config/site";
+import { legal } from "@/config/legal";
 
 // A network without a profile link in site.ts gets a button that shares the site.
 const link = encodeURIComponent(siteConfig.siteUrl);
@@ -110,7 +111,7 @@ const lastInFooter = <T extends { label: string }>(items: T[]) => [
       indicated and are subject to change. Any price and availability information displayed on
       Amazon at the time of purchase will apply to the purchase of this product. CERTAIN CONTENT
       THAT APPEARS ON THIS SITE COMES FROM AMAZON. THIS CONTENT IS PROVIDED 'AS IS' AND IS SUBJECT
-      TO CHANGE OR REMOVAL AT ANY TIME.
+      TO CHANGE OR REMOVAL AT ANY TIME. <a href="/affiliate-disclosure/" class="story-link text-primary">Read our affiliate disclosure</a>.
     </p>
   </div>
 
@@ -118,11 +119,15 @@ const lastInFooter = <T extends { label: string }>(items: T[]) => [
     <div
       class="mx-auto flex max-w-site flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-10"
     >
-      <p class="text-[14px]!">Copyright © 2026 mysecure.homes. All rights reserved.</p>
+      <p class="text-[14px]!">
+        © 2026 {legal.businessName} (ABN {legal.abn}). {siteConfig.name} is operated by {legal.businessName}.
+      </p>
       <div class="flex w-full flex-wrap items-center justify-end gap-4 text-right sm:w-auto">
         <a href="/privacy/" class="story-link">Privacy Policy</a>
-        <a href="/terms/" class="story-link">Terms & Conditions</a>
+        <a href="/terms/" class="story-link">Terms of Use</a>
         <a href="/cookie-policy/" class="story-link">Cookie Policy</a>
+        <a href="/affiliate-disclosure/" class="story-link">Affiliate Disclosure</a>
+        <a href="/disclaimer/" class="story-link">Disclaimer</a>
       </div>
     </div>
   </div>

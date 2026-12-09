@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Top Tips for Selecting Wireless Indoor Cameras"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/wireless-camera-selection-tips"

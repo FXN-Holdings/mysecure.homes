@@ -1,10 +1,10 @@
 ---
 title: "Pick the Right Smart Home Security Gear Fast"
 seo:
-  title: "Pick the Right Smart Home Security Gear Fast"
-  description: "Find the right smart home security gear quickly. We cover cameras, doorbells, sensors and smart locks, plus pros, cons and the questions to ask first."
+  title: "Smart Home Security Gear: What to Buy and Set Up"
+  description: "Which camera goes where, how much upload speed you need, cloud vs local storage costs, and how to lock down passwords and sensors before you rely on them."
   canonical: "https://mysecure.homes/articles/smart-home-security-gear"
-excerpt: "Here's how to figure out which cameras, sensors, locks and doorbells actually fit your home and your budget."
+excerpt: "Where to put a video doorbell and floodlight camera, how to check your upload speed and Wi-Fi, what cloud storage costs, and how to set up cameras and sensors safely."
 category: "Smart Locks & Entry"
 date: 2026-12-02
 author:
@@ -12,94 +12,164 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.jpeg
-  alt: "Pick the Right Smart Home Security Gear Fast"
+  src: "./cover.jpeg"
+  alt: "A video doorbell, indoor security camera, outdoor camera, door sensor and Wi-Fi router lined up on a wooden table by a window"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-home-security-gear"
 trending: false
 draft: false
 ---
 
-<p><a href="/articles/smart-home-security-64" data-fs-link="1">Smart home security</a> gear is worth getting when it covers the spots where trouble usually starts: your front door, your entry points, and the rooms you can't watch while you're out. Pick the spots you want covered first, then match the gear to them. A few cameras at the door and in key rooms will do more than a pile of gadgets you never set up.</p>
+Put a video doorbell at the front door and a floodlight camera on the driveway and backyard, as [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) suggests. Before you buy, add up each camera's upload speed and test Wi-Fi at the mounting spot. Then choose between paid cloud storage and free local storage, and change every default password.
 
-<p>Start by walking your home and listing what you want to see or know about. Front door and package spot? That points to a doorbell or outdoor camera. A back entrance, side gate or garage? Think outdoor camera with weatherproofing and decent night vision. Inside, a plug-in camera in a hallway or living room covers a lot of ground. If you're comparing the best smart home security camera for your setup, decide indoor or outdoor first, because that narrows the field fast.</p>
+**Quick pick by spot**
 
-<p>Next, look at how the camera gets power and how it connects. Some plug into a wall outlet, some run wire-free, and some need a Wi-Fi signal that actually reaches the spot. Stand where you plan to mount it and check your phone's Wi-Fi bars there. A weak signal gives you laggy video and missed alerts. The Blink Mini Indoor Smart Security Camera with Alexa, for example, is a plug-in indoor camera with 1080P HD video and motion detection, so it needs an outlet nearby. If you already use Alexa, voice control support is worth checking on any model you consider.</p>
+- **Front door:** a video doorbell. It works as a camera too, so you probably don't need a second one there ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/)).
+- **Driveway and backyard:** a floodlight camera, ideally where a floodlight already hangs.
+- **Side paths or spots where a bright light would annoy you or the neighbours:** a smaller battery or plug-in camera.
+- **Worried the camera itself gets stolen:** skip models that only save footage to a card inside the camera.
 
-<p>One thing people skip is the security of the gear itself. A camera is only useful if strangers can't get into its account. Set it up in this order: camera first, then your account, then your Wi-Fi router.</p>
+## Which device goes at the front door, driveway and backyard?
 
-<ul>
+At the front door, one device can do two jobs. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) says that if you have a video doorbell, you probably don't also need a wireless camera watching the front door. The catch is Wi-Fi. Doorbells sit outside, so their connection can be spotty in some homes.
 
-<li>Change every default password on the camera and its cloud account.</li>
+Power is the other question. [Wired doorbells](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/) need existing low-voltage doorbell wiring. In return they're slimmer and stand out less on the doorframe than battery models. Our [wired vs battery video doorbells](/articles/wired-vs-battery-video-doorbells) comparison goes through that choice.
 
-<li>Turn on multi-factor sign-in if the app offers it.</li>
+::product:arlo-2nd-gen-2k-video-doorbell-battery-wired::
 
-<li>Install updates for the camera, app, phone and router when they show up.</li>
+For the driveway and backyard, Consumer Reports points to floodlight cameras. If your house already has floodlights, those spots tend to be good camera spots too. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/) notes they're hardwired for power, mounted high and aimed at open areas like yards and driveways.
 
-<li>On your router, use WPA3 or WPA2 with AES, and consider putting smart devices on a guest network.</li>
+Installation is the hurdle with floodlight cameras. Swapping one in usually means shutting off power at the breaker box. Then you climb a ladder, take down the old light and wire in the new fixture. If that's off the table, a smaller battery or plug-in camera is easier: plug it in or charge it, connect it to Wi-Fi, and it's running. It also suits places where you don't want a powerful light turning on every time a person or car passes. For height and angles, see our [camera placement guide](/articles/home-security-camera-placement).
 
-</ul>
+## How much upload speed do your cameras need?
 
-<p>Before you buy, check whether the maker publishes update instructions, security notices and a clear way to reach support. In the US, some wireless smart devices carry the FCC's voluntary Cyber Trust Mark, which addresses cybersecurity but says nothing about privacy. Also keep in mind that a camera doesn't replace smoke and carbon monoxide alarms. Those alarms need to stay on every level and in sleeping areas, get tested monthly, and be replaced on the schedule printed on the unit. Carbon monoxide has no smell and you can't see it, so these alarms matter.</p>
+[Google](https://support.google.com/googlehome/answer/9245832?hl=en) says your plan needs enough upload bandwidth for the number of cameras you have.
 
-<h2>Cameras and Doorbells Worth Looking At</h2>
+Start with the per-device minimums:
 
-<p>Cameras and video doorbells do different jobs, so pick by the spot you want to cover. A doorbell sits at eye level and shows who walks up to the door. An outdoor camera mounted higher gives you a wider view of a driveway, yard or side gate. <a href="/categories/indoor-cameras-69" data-fs-link="2">Indoor cameras</a> watch a hallway or room, and they usually sit on a shelf or table.</p>
+- [Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices) devices adjust video quality to your speed but need at least 1 Mbps to work at all.
+- For the best 1080p video, [Google](https://support.google.com/googlenest/answer/9259110?hl=en) recommends at least 2 Mbps upload per Nest camera. It adds that DSL may not qualify.
+- The wired Nest Cam Outdoor (2nd gen) needs at least 3.3 Mbps for 2K video.
 
-<p>For the front door and yard, the Ring Security System: Floodlight, Doorbell, &amp; Spotlight Cameras bundles three kinds of outdoor coverage. The listing mentions 2K resolution with up to 6x zoom, Live View, Two-Way Talk and instant alerts. That mix suits someone who wants the door and the surrounding property watched together. If you only need one outdoor view, the Kasa Smart 2K QHD <a href="/categories/outdoor-cameras" data-fs-link="3">Outdoor Security</a> Camera is listed with an IP65 weatherproof rating and 2K video. Check the maker's manual for how it handles power and mounting before you choose a spot.</p>
+Then add them together. Each extra Ring device raises the speed you need. Ring's own example of a doorbell plus a camera comes to at least 5.5 Mbps. Do the same sum for your setup: three Nest cameras at 2 Mbps each need 6 Mbps (3 × 2). Find each model's figure in its manual and total them.
 
-[product id="540"]
+If you fall short, expect lower video quality, as long as a Ring device still gets its 1 Mbps minimum. Nest cameras automatically lower resolution and raise compression when bandwidth runs low. Note how Nest cameras use data, too. A camera without a 24/7 or event video history plan uploads video only while someone is watching the live feed.
 
-<p>Wire-free outdoor cameras are a different tradeoff. The Wireless Outdoor Security Cameras with AI Motion Detection are listed as 100% wire-free with magnetic mounting, so you can place them without running a cord. Battery cameras need recharging from time to time, so mount them where you can reach them. If you use a ladder to install one, set it on level ground and have someone steady it. Keep ladders well away from power lines and outdoor wiring.</p>
+## How do you test Wi-Fi where a doorbell or camera will go?
 
-<p>Indoors, match the camera to the room. The Eufy 4K <a href="/categories/indoor-cameras" data-fs-link="4">Indoor Security</a> Camera E30 is listed as pet friendly with two-way audio, which fits a living room where you want to check on animals while you're out. For a simple, low-fuss pick on a shelf, the WYZE Cam OG 1080p Wi-Fi Security Camera 2-pack gives you two cameras, and the listing describes it as indoor/outdoor and wired, with color night vision. Two cameras in one box is handy for covering both a front room and a back entrance. Whatever you choose, aim it at doors and walkways instead of windows, since glare and reflections can wash out the picture. Also check whether recording needs a paid subscription or local storage, and read that in the product's manual or app listing before you buy.</p>
+Use a speed test app on your phone. [Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices) recommends testing in two places:
 
-<h2>Sensors and Smart Locks Explained</h2>
+1. Stand next to your router and run a test.
+2. Stand exactly where the doorbell or camera will be mounted and run it again.
+3. Compare both upload results with the total you worked out above.
 
-<p>Door and window sensors are small two-piece contacts. One half goes on the door or window, the other on the frame, and the sensor sends an alert when the two halves separate. <a href="/categories/smart-sensors-6" data-fs-link="5">Motion sensors</a> watch a room or hallway for movement instead. Both kinds use a battery, so check the maker's manual for the battery type and how the app warns you when it runs low. Also check which hub, app or ecosystem a sensor works with before you buy. A sensor that doesn't talk to your cameras or your voice assistant won't do much for you.</p>
+If the result next to the router is less than 60% of the speed you pay for, Ring says to contact your internet provider.
 
-[product id="372"]
+If the router result is fine but the mounting spot is slow, the signal is the problem. After installation, Ring devices report signal strength as RSSI. You can check it in the Ring app under Device Health. Ring's first fix is moving the device closer to the router. It also suggests an eero mesh router to carry the signal further.
 
-<p>Placement matters more than the sensor itself. Put contact sensors on the doors a person would actually use, like the front door, the back door and any ground-floor window that opens. Skip upstairs windows unless there's a roof or balcony below them. For motion sensors, pick a hallway or a room people have to walk through, and mount them where the manual says. If you have pets, look for a model that says it handles them, and read how it does that, since pet settings vary by sensor. If a camera already covers that room, a separate motion sensor may be one device too many.</p>
+## Do you have to pay a monthly subscription?
 
-<p>Smart locks replace or sit on top of your deadbolt, and they come in a few kinds. Some swap the whole lock, some only replace the inside thumb-turn and keep your existing key and outside cylinder. Before you shop, check your door's deadbolt type and the thickness of the door, then confirm both against the lock's manual. Look at how it unlocks: keypad code, phone app, key, or a mix. Having a physical key or keypad as a backup helps if your phone dies or your Wi-Fi drops. Also check how the lock gets power, how it warns you about low batteries, and what it does if the batteries run out completely.</p>
+Often, if you want cloud storage. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) puts cloud plans at $1 to $30 a month, depending on the plan and the number of cameras. Over time that adds up. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/) says each year of cloud storage can easily cost as much as the camera itself.
 
-<p>Codes are where smart locks earn their keep. You can give a dog walker, a guest or a cleaner their own code and delete it later, instead of handing out keys. Set up the lock's app account as carefully as you set up your cameras. Don't use a code like your street number or birth year. Last, test the lock a few times with the door open before you rely on it, so you never end up locked out with the door shut behind you.</p>
+Some examples of what doorbells charge, from [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/):
 
-<h2>Pros</h2>
+- **Arlo Video Doorbell:** no free storage. Arlo Secure Plus gives 60 days of cloud video for $10 a month for one camera or $20 a month for unlimited cameras.
+- **Logitech Circle View Doorbell:** no free storage. It needs Apple iCloud+ for 10 days of storage: $1 a month for one camera, $3 for up to five, $10 for unlimited.
+- **Eufy Video Doorbell E340:** free storage on 8 GB of built-in memory. Eufy estimates that holds up to 90 days of motion clips.
+- **TP-Link Tapo TD25:** a microSD card up to 512 GB for local storage. Paid Tapo Care Premium adds 30 days of cloud clips.
 
-<ul>
+Cameras with free local storage include the following:
 
-<li>Indoor plug-in cameras let you check on a room from your phone, so you can see what's happening at home while you're away.</li>
+- The Reolink E1 Pro indoor camera records to a microSD card up to 256 GB. It offers 24/7 recording and people and pet detection with no subscription.
+- The [Lorex 2K Wi-Fi Floodlight](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/) stores video free on a microSD card up to 256 GB, and a 32 GB card comes in the box.
+- The Eufy Floodlight Camera E30 can expand to 16 TB with the optional HomeBase S380. That's worth considering for 24/7 recording.
 
-<li>Weatherproof outdoor cameras can cover a porch or yard in fine detail, so one camera can handle a spot that would otherwise need several.</li>
+Watch for hidden add-ons. The Blink Wired Floodlight Cam stores video locally for free only if you also buy a Sync Module 2 ($50) or Sync Module XR+ ($100). The Sync Module Core now bundled with the Blink Outdoor 4 Floodlight can't store footage locally at all.
 
-<li>Wire-free outdoor cameras skip the cords, which makes it easier to put a camera on different surfaces without running cable.</li>
+Free storage has a trade-off. Many no-subscription cameras can't recognise people, animals, vehicles, packages or faces. If you want alerts that only fire for a person, check that feature before you buy.
 
-<li>Multi-camera packs let you cover two spots in one purchase, with motion detection alerts sent through an app.</li>
+::product:eufy-security-wireless-doorbell-camera-2k-resolution-human-detection::
 
-</ul>
+## Is local or cloud storage safer if a burglar steals the camera?
 
-<h2>Cons</h2>
+It depends on where the local footage lives. If it sits on a microSD card inside the camera, [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) warns that an intruder could steal the camera to get rid of the evidence. If that worries you, pick a model with a separate base station or hub that keeps footage elsewhere in your home.
 
-<ul>
+Cloud storage keeps a copy off the property, but you give up some control. Consumer Reports notes that the company, or even hackers, could conceivably access your footage. [Steve Blair](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/), Consumer Reports' test engineer for privacy and security, says doorbell footage sent over the internet could be accessed, stored, shared, bought, sold or stolen. Our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) compares hub and card setups.
 
-<li>Most smart cameras depend on a Wi-Fi connection and a cloud account, so a weak signal, a router problem or an internet outage can interrupt live views and alerts.</li>
+## How do you keep hackers out of cameras and smart devices?
 
-<li>Each camera adds another login and another device your network has to protect, which means more accounts to manage.</li>
+Break-ins to camera feeds are rare but real. The UK's [National Cyber Security Centre](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) (NCSC) says live feeds or images can, in rare cases, be reached by unauthorised users. A common way in is a default password such as admin or 00000.
 
-<li>Plug-in indoor cameras need a nearby outlet, which limits where you can put them.</li>
+Work through this list for each device at setup, based on [NCSC guidance](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home):
 
-<li>Features like local-only storage, mobile alerts and integrations vary by model, and picking one can mean giving up another, so read the maker's manual before you buy.</li>
+- **Change any default password.** For cameras, the NCSC suggests joining three random words you'll remember.
+- **Turn on 2-step verification** if the device or its app offers it.
+- **Switch on automatic updates** where available. Google's [Nest camera spec sheet](https://support.google.com/googlenest/answer/9259110?hl=en) lists automatic security updates.
+- **Turn off remote access** if you never need the device away from home Wi-Fi. For cameras, that may also stop motion alerts and break links to Alexa, Google Home or Siri.
+- **Consider disabling UPnP and port forwarding** on your router, which criminals can use to reach cameras. Check your router's manual for how to do it. Turning off UPnP may break online gaming, media servers and some other smart devices.
 
-</ul>
+Check the support end date before you buy. Out-of-support devices are easier to hack or may stop working altogether. In the UK, since 29 April 2024, new smart devices must meet basic security rules, including stating that end date. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/) also scores cameras on 70 factors related to privacy and data security, which is worth reading before you buy.
 
-<h2>Questions to Ask Before You Buy</h2>
+## How should you mount door and window contact sensors?
 
-<p>Before you add anything to your cart, check what the maker publishes about security support. If a brand has none of that, expect to be on your own when something goes wrong. Also look for the Cyber Trust Mark, a label from the FCC's IoT Labeling Program with a QR code linking to a registry of product information. It launched in January 2025, and many products won't carry it yet, so treat it as a bonus and not a requirement. Wired devices aren't part of the program.</p>
+A contact sensor has two parts. One goes on the door or window and the other on the frame, says [SimpliSafe](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-overview-and-installation-guide/63447ec4eb3c8e382dd025fd). Its entry sensor reads the door as opened when the parts move more than 1.5 inches apart. Allowed gaps differ by brand. On the [Ring Contact Sensor (2nd Gen)](https://ring.com/support/articles/y44jn/Installing-Your-Contact-Sensor-Gen2), sensor and magnet must sit 1 inch or less apart.
 
-<p>Next, ask where your video lives. Some cameras store clips in the maker's cloud, some record locally, and some offer both. Local-only storage can cut down on remote exposure, but you may lose off-site backup, phone alerts or voice assistant links. Cloud setups give you those extras, but your clips depend on the company's servers and your internet connection.</p>
+::product:switchbot-motion-door-sensor-wireless-home-security-system::
 
-<p>Then think about your router, because every camera you add connects through it. Turn off remote management on the router if you don't need it.</p>
+Ring's placement rules:
 
-<p>Last, ask what happens if the company changes course. Cloud-dependent devices can lose features when a maker ends support, so check how long a brand keeps updating its products and whether the camera still does anything without the cloud. And one question belongs on every list: do you already have working smoke and carbon monoxide alarms? Smoke alarms should be replaced 10 years after the manufacture date printed on the unit. An expired alarm is a real blind spot. Sort that out first, then spend on cameras.</p>
+- Avoid the hinge side of the door.
+- Stay away from mail slots, where someone could reach in and tamper with the sensor.
+- Skip clear glass, where intruders could spot your setup.
+- Leave ½ inch of space around the sensor so you can slide it open to change batteries.
+
+Before using the adhesive strips, SimpliSafe says to clean the surface with an alcohol-based cleaner and let it dry completely.
+
+Metal is the common snag. SimpliSafe warns that metal doors and surfaces can cause interference, false alarms or false "open" readings. Its fix is a thin piece of cardboard between the sensor and the metal. Ring says steel doors and aluminium frames may occasionally interfere too, so test the sensor in place before you rely on it.
+
+## What happens when the internet or power goes out?
+
+Cameras and alarms behave differently. [Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices) says its doorbells and cameras need an active internet connection to work.
+
+Ring Alarm is built to keep going. If the [base station](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline) goes offline, the system stays armed and the siren still works. You just can't control it from the app. When the internet drops, a cellular backup takes over and keeps monitoring. That backup needs a compatible paid Ring subscription, so check your plan.
+
+::product:ring-alarm-8-piece-kit-home-security-system::
+
+In a power cut, the base station runs normally on battery for 15 minutes. After that it only monitors sensors and sends alarm signals, switching off everything else to save power. The battery lasts up to 24 hours depending on use. Our page on [Ring system power](/articles/ring-security-system-power) covers this in more detail.
+
+## FAQ
+
+**Can I run cameras off my phone's mobile hotspot?**
+[Google](https://support.google.com/googlehome/answer/9245832?hl=en) doesn't recommend streaming camera video over a mobile hotspot.
+
+**Will cameras count against an internet data cap?**
+They can. Google notes that some providers limit monthly data or charge extra above a limit. If your plan has a cap, check it before adding cameras that upload a lot of video.
+
+**Will the video look as sharp as the box says?**
+Not always. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) says most cameras it tests, of every type, don't deliver the promised HD quality under all conditions.
+
+**Does an outdoor camera stay weatherproof for good?**
+No. [Google](https://support.google.com/googlenest/answer/9259110?hl=en) says the outdoor Nest Cam's water and dust resistance decreases or is lost over time through wear, repair, disassembly or damage.
+
+## Useful resources
+
+- [Ring: Wi-Fi recommendations for Ring devices](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices) - upload speed needs, speed tests and signal strength
+- [Consumer Reports: Home security camera buying guide](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) - camera types, cloud costs and local storage risks
+- [Consumer Reports: Best cameras without a subscription](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/) - models that store video locally for free
+- [NCSC: Smart security cameras](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) - passwords, remote viewing and router settings
+- [Ring: What to know if your Ring Alarm goes offline](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline) - cellular backup and battery backup details
+
+## Sources
+
+- [Ring: Understanding Wi-Fi recommendations for Ring devices](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)
+- [Google Home Help: Camera bandwidth and data](https://support.google.com/googlehome/answer/9245832?hl=en)
+- [Google Nest Help: Nest Cam Outdoor specifications](https://support.google.com/googlenest/answer/9259110?hl=en)
+- [Consumer Reports: Home security camera buying guide](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/)
+- [Consumer Reports: Best home security cameras without a subscription](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/)
+- [Consumer Reports: Best floodlight security cameras](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)
+- [Consumer Reports: Best video doorbells](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/)
+- [NCSC: Smart devices in the home](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home)
+- [NCSC: Smart security cameras, using them safely in your home](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home)
+- [SimpliSafe: Entry sensor overview and installation guide](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-overview-and-installation-guide/63447ec4eb3c8e382dd025fd)
+- [Ring: Installing your Contact Sensor (2nd Gen)](https://ring.com/support/articles/y44jn/Installing-Your-Contact-Sensor-Gen2)
+- [Ring: What to know if your Ring Alarm goes offline](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline)

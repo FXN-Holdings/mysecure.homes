@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Do-it-Yourself: Installing Your Security System"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/do-it-yourself-installing-your-security-system"
