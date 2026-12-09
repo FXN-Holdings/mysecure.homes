@@ -233,16 +233,15 @@ const structuredData = [
                 aria-labelledby="toc-heading"
                 class="my-8 rounded-[8px] border border-border bg-surface p-5 sm:p-6"
               >
-                <h2 id="toc-heading" class="font-display text-lg font-bold tracking-tight">
-                  Table of contents
+                <h2 id="toc-heading" class="mb-4 font-display text-2xl font-bold tracking-tight">
+                  Contents
                 </h2>
-                <ul class="mt-3 space-y-2 leading-snug">
+                <ul class="space-y-0">
                   {toc.map((entry) => (
-                    <li class="flex items-start gap-2.5">
-                      <span class="mt-[0.45em] size-1.5 shrink-0 rounded-full bg-primary/60" aria-hidden="true" />
+                    <li class="border-b border-border py-2.5 leading-snug last:border-b-0">
                       <a
                         href={`#${entry.id}`}
-                        class="text-primary! hover:underline"
+                        class="text-primary! font-medium hover:underline"
                         set:html={entry.html}
                       />
                     </li>
@@ -491,7 +490,7 @@ const structuredData = [
     card.className = "further-reading-wrap";
     const heading = document.createElement("p");
     heading.className = "fr-heading";
-    heading.textContent = "Further reading";
+    heading.textContent = usefulHeading.textContent?.trim() ?? "Further reading";
     const subtitle = document.createElement("p");
     subtitle.className = "fr-subtitle";
     subtitle.textContent = "Independent sources if you want to read further:";
@@ -505,10 +504,8 @@ const structuredData = [
       a.rel = "noopener noreferrer";
       li.appendChild(a);
       if (desc) {
-        const span = document.createElement("span");
-        span.className = "fr-desc";
-        span.textContent = desc;
-        li.appendChild(span);
+        const sep = document.createTextNode(" – " + desc);
+        li.appendChild(sep);
       }
       ul.appendChild(li);
     });
@@ -734,53 +731,48 @@ const structuredData = [
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 1.25rem 1.5rem;
-    background: color-mix(in oklch, var(--primary) 5%, var(--surface));
+    background: var(--surface);
   }
 
   :global(.further-reading-wrap .fr-heading) {
-    margin: 0 0 0.25rem;
+    margin: 0 0 0.3rem;
     font-family: var(--font-display);
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 700;
     letter-spacing: -0.01em;
+    color: var(--foreground);
   }
 
   :global(.further-reading-wrap .fr-subtitle) {
-    margin: 0 0 0.85rem;
-    font-size: 0.875rem;
-    color: var(--muted-foreground);
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    color: var(--foreground);
   }
 
   :global(.further-reading-wrap ul) {
     margin: 0;
-    padding: 0;
-    list-style: none;
+    padding-left: 1.25rem;
+    list-style: disc;
   }
 
   :global(.further-reading-wrap li) {
-    padding: 0.45rem 0;
-    border-top: 1px solid var(--border);
+    padding: 0.1rem 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--foreground);
   }
 
-  :global(.further-reading-wrap li:first-child) {
-    border-top: none;
-    padding-top: 0;
+  :global(.further-reading-wrap li::marker) {
+    color: var(--foreground);
   }
 
   :global(.further-reading-wrap li a) {
-    font-weight: 600;
+    font-weight: 400;
     color: var(--primary);
     text-decoration: none;
   }
 
   :global(.further-reading-wrap li a:hover) {
     text-decoration: underline;
-  }
-
-  :global(.further-reading-wrap .fr-desc) {
-    display: block;
-    font-size: 0.8rem;
-    color: var(--muted-foreground);
-    margin-top: 0.1rem;
   }
 </style>
