@@ -166,36 +166,26 @@ const structuredData = [
   seoCanonical={articleUrl}
 >
   <SiteHeader posts={allPosts} />
+
+  {/* ── Breadcrumb — full site width, directly under header ── */}
+  <div class="mx-auto max-w-site px-5 pt-5 sm:px-6 lg:px-10">
+    <nav
+      aria-label="Breadcrumb"
+      class="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground"
+    >
+      <a href="/" class="hover:text-foreground hover:underline">Home</a>
+      <span aria-hidden="true">\</span>
+      <a href={categoryHref} class="hover:text-foreground hover:underline">{data.category}</a>
+      <span aria-hidden="true">\</span>
+      <span class="text-foreground">{data.title}</span>
+    </nav>
+  </div>
+
   <main id="content" class="min-h-screen">
     <article>
-      {/* ── Post header: breadcrumb, badges, title, dek, meta, cover image ── */}
-      <header class="mx-auto mt-8 max-w-site px-5 sm:px-6 lg:mt-14 lg:px-10">
+      {/* ── Post header: badges, title, dek, meta, cover image ── */}
+      <header class="mx-auto mt-8 max-w-site px-5 sm:px-6 lg:mt-10 lg:px-10">
         <div class="mx-auto max-w-4xl space-y-5">
-          {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" class="text-sm text-muted-foreground">
-            <ol class="flex flex-wrap items-center gap-1.5">
-              <li>
-                <a
-                  href="/"
-                  class="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
-                  >Home</a
-                >
-              </li>
-              <li aria-hidden="true" class="select-none">\</li>
-              <li>
-                <a
-                  href={categoryHref}
-                  class="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
-                  >{data.category}</a
-                >
-              </li>
-              <li aria-hidden="true" class="select-none">\</li>
-              <li class="line-clamp-1 max-w-[40ch] font-medium text-foreground">
-                {data.title}
-              </li>
-            </ol>
-          </nav>
-
           {/* Category badges */}
           <div class="flex flex-wrap items-center gap-2">
             <a
