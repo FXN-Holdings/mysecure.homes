@@ -434,7 +434,7 @@ const structuredData = [
 <script>
   // Transform inline FAQ section in article body into a styled accordion.
   document.addEventListener("DOMContentLoaded", () => {
-    const body = document.querySelector(".article-body");
+    const body = document.querySelector(".article-body:not(.article-intro)");
     if (!body) return;
 
     const h2s = Array.from(body.querySelectorAll("h2"));
@@ -499,7 +499,7 @@ const structuredData = [
 <script>
   // Merge "Sources" links into "Useful resources" and render as Further reading card.
   document.addEventListener("DOMContentLoaded", () => {
-    const body = document.querySelector(".article-body");
+    const body = document.querySelector(".article-body:not(.article-intro)");
     if (!body) return;
 
     // Find headings by text content
