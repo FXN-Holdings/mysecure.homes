@@ -218,7 +218,7 @@ const catCls = (cat: string): string =>
                 class="h-full w-full object-cover" loading="eager" fetchpriority="high" />
               <span class="nh-pill absolute top-4 left-4">{hero.data.category}</span>
             </div>
-            <h2 class="mt-6 font-display text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.08] font-semibold tracking-[-0.025em]">
+            <h2 class="mt-6 font-display text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.12] font-semibold tracking-[-0.02em]">
               <span class="nh-link">{hero.data.title}</span>
             </h2>
             <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{hero.data.excerpt}</p>
@@ -271,7 +271,7 @@ const catCls = (cat: string): string =>
               <span class:list={["font-semibold", catCls(post.data.category)]}>{post.data.category}</span>
               <span class="nh-sep">{formatDate(post.data.date)}</span>
             </p>
-            <h3 class="mt-1.5 font-display text-[1.3rem] leading-[1.18] font-semibold tracking-[-0.02em]">
+            <h3 class="mt-1.5 font-display text-[1.3rem] leading-[1.18] font-semibold tracking-[-0.02em] line-clamp-2">
               <span class="nh-link">{post.data.title}</span>
             </h3>
           </a>
@@ -475,7 +475,7 @@ const catCls = (cat: string): string =>
                   width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
               </div>
               <p class="nh-meta mt-4"><span class="font-semibold nh-ev">Outdoor Security</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
-              <h3 class="mt-1.5 font-display text-[1.3rem] leading-[1.18] font-semibold tracking-[-0.02em]">
+              <h3 class="mt-1.5 font-display text-[1.3rem] leading-[1.18] font-semibold tracking-[-0.02em] line-clamp-2">
                 <span class="nh-link">{post.data.title}</span>
               </h3>
             </a>
@@ -614,7 +614,7 @@ const catCls = (cat: string): string =>
               <span class:list={["font-semibold", catCls(post.data.category)]}>{post.data.category}</span>
               <span class="nh-sep">{formatDate(post.data.date)}</span>
             </p>
-            <h3 class="mt-1.5 font-display text-[1.3rem] leading-[1.18] font-semibold tracking-[-0.02em]">
+            <h3 class="mt-1.5 font-display text-[1.3rem] leading-[1.18] font-semibold tracking-[-0.02em] line-clamp-2">
               <span class="nh-link">{post.data.title}</span>
             </h3>
           </a>
