@@ -92,15 +92,18 @@ What to do with it:
 
 Outside the UK, the date may not be printed anywhere. Ask the manufacturer directly before you buy.
 
-## FAQ
+## Frequently Asked Questions
 
-**Will switching off remote viewing stop my camera working with Alexa or Google Home?**
+### Will switching off remote viewing stop my camera working with Alexa or Google Home?
+
 It might. The NCSC warns that turning it off [could stop the camera working with smart home devices such as Alexa, Google Home or Siri](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home). If you rely on voice control or a smart display, test it after you change the setting.
 
-**Do new devices sold in the UK still come with default passwords?**
+### Do new devices sold in the UK still come with default passwords?
+
 They shouldn't. The same UK law means manufacturers must ensure devices are [not shipped with default passwords](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home), which can be easily shared online. Older or second-hand cameras may still have one, so check.
 
-**Is there a router setting that affects camera security?**
+### Is there a router setting that affects camera security?
+
 Yes. Criminals can exploit UPnP and port forwarding to reach your devices. The NCSC suggests you [consider disabling UPnP and port forwarding on your router](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home). Your router's manual or the manufacturer's website will show where the settings are.
 
 ## Useful resources
