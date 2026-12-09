@@ -45,7 +45,12 @@ interface Props {
 
 const { post, allPosts } = Astro.props;
 // `::product:<slug>::` lines placed by the article engine become product boxes (lib/product-boxes.ts).
-const { intro, rest, toc } = splitForToc(await renderProductBoxes(post.rendered?.html ?? ""));
+const { intro, rest: rawRest, toc } = splitForToc(await renderProductBoxes(post.rendered?.html ?? ""));
+// Normalise FAQ headings to "Frequently Asked Questions" site-wide.
+const rest = rawRest.replace(
+  /(<h[2-6][^>]*>)\s*FAQs?\s*(<\/h[2-6]>)/gi,
+  '$1Frequently Asked Questions$2'
+);
 const related = getRelated(allPosts, post, 4);
 const latestGuides = visiblePosts(allPosts)
   .filter((item) => item.id !== post.id)
@@ -242,7 +247,7 @@ const structuredData = [
                       <a
                         href={`#${entry.id}`}
                         class="block py-2.5 text-sm font-medium leading-snug text-primary hover:underline"
-                        set:html={entry.html.replace(/^FAQs?$/i, 'Frequently Asked Questions')}
+                        set:html={entry.html.replace(/^\s*FAQs?\s*$/i, 'Frequently Asked Questions')}
                       />
                     </li>
                   ))}
