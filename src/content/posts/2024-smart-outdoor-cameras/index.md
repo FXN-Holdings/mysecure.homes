@@ -13,7 +13,7 @@ author:
 tags: []
 cover:
   src: ./cover.jpg
-  alt: "Top Outdoor Smart Surveillance Cameras 2024"
+  alt: "A dual-lens outdoor security camera mounted under the eaves of a house at dusk, with warm porch lights behind it"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/2024-smart-outdoor-cameras"
 trending: false

@@ -12,8 +12,8 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.webp
-  alt: "Eco-Friendly Smart Home Security for Sustainable Living"
+  src: ./cover.jpg
+  alt: "A solar-powered security camera mounted on a wood-clad wall, with green shrubs and rooftop solar panels behind it"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/green-smart-home-security"
 trending: false

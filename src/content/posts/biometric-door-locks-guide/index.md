@@ -12,8 +12,8 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.webp
-  alt: "Biometric Door Locks Safety: What You Need to Know"
+  src: ./cover.jpg
+  alt: "A finger pressing the glowing fingerprint sensor of a smart lock on a wooden front door"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/biometric-door-locks-guide"
 trending: false

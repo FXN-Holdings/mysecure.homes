@@ -13,7 +13,7 @@ author:
 tags: []
 cover:
   src: ./cover.jpg
-  alt: "Light Up Your Outdoors: The Ultimate LED Guide"
+  alt: "A backyard at dusk lit by LED path lights, tree uplights, patio string lights and a wall light"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/led-outdoor-lighting-guide"
 trending: false
