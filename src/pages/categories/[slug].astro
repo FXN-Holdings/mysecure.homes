@@ -52,16 +52,26 @@ const orderBy = sortMap[Object.hasOwn(sortMap, sort) ? sort : "title"];
 let products: ProductRow[] = [];
 let brands: BrandRow[] = [];
 let totalCount = 0;
-let categoryId: number | null = null;
+
+// A product is only ever assigned to a leaf category (AtroPIM rejects linking one to a category that
+// has children), so a parent category page must pull in every descendant's products too, not just
+// its own category_id, or a non-leaf category like "Indoor Security" would always show empty.
+function descendantSlugs(rootSlug: string): string[] {
+  const out = [rootSlug];
+  for (const child of getChildCategories(rootSlug)) out.push(...descendantSlugs(child.slug));
+  return out;
+}
 
 if (db) {
-  const categoryRow = await db
-    .prepare(`SELECT id FROM product_categories WHERE slug = ?`)
-    .bind(category.slug)
-    .first<{ id: number }>();
-  categoryId = categoryRow?.id ?? null;
+  const slugs = descendantSlugs(category.slug);
+  const categoryRows = await db
+    .prepare(`SELECT id FROM product_categories WHERE slug IN (${slugs.map(() => "?").join(",")})`)
+    .bind(...slugs)
+    .all<{ id: number }>();
+  const categoryIds = (categoryRows.results ?? []).map((r) => r.id);
 
-  if (categoryId) {
+  if (categoryIds.length) {
+    const inClause = categoryIds.map(() => "?").join(",");
     const brandCondition = brandSlug ? "AND b.slug = ?" : "";
     const brandArg = brandSlug ? [brandSlug] : [];
 
@@ -70,10 +80,10 @@ if (db) {
         `SELECT COUNT(DISTINCT p.id) AS n
          FROM products p
          LEFT JOIN brands b ON b.id = p.brand_id
-         WHERE p.category_id = ?
+         WHERE p.category_id IN (${inClause})
          ${brandCondition}`,
       )
-      .bind(categoryId, ...brandArg)
+      .bind(...categoryIds, ...brandArg)
       .first<{ n: number }>();
     totalCount = countRow?.n ?? 0;
 
@@ -85,13 +95,13 @@ if (db) {
          FROM products p
          LEFT JOIN brands b ON b.id = p.brand_id
          LEFT JOIN offers o ON o.product_id = p.id AND o.in_stock = 1
-         WHERE p.category_id = ?
+         WHERE p.category_id IN (${inClause})
          ${brandCondition}
          GROUP BY p.id
          ORDER BY ${orderBy}
          LIMIT ? OFFSET ?`,
       )
-      .bind(categoryId, ...brandArg, PAGE_SIZE, offset)
+      .bind(...categoryIds, ...brandArg, PAGE_SIZE, offset)
       .all<ProductRow>();
     products = productRows.results ?? [];
 
@@ -100,11 +110,11 @@ if (db) {
         `SELECT b.id, b.name, b.slug, COUNT(p.id) AS count
          FROM brands b
          JOIN products p ON p.brand_id = b.id
-         WHERE p.category_id = ?
+         WHERE p.category_id IN (${inClause})
          GROUP BY b.id
          ORDER BY count DESC, b.name ASC`,
       )
-      .bind(categoryId)
+      .bind(...categoryIds)
       .all<BrandRow>();
     brands = brandRows.results ?? [];
   }
