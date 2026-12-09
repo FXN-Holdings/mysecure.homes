@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.jpeg
+  src: ./cover.jpg
   alt: "Top Smart Home Security Tips for Buyers"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-security-tips"
