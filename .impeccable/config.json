@@ -8,6 +8,12 @@
         "value": "inter",
         "createdAt": "2026-12-08T12:34:34.898Z",
         "reason": "user confirmed: explicitly requested Inter as the global font"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-09T20:14:29.490Z",
+        "reason": "direction contract: user approved Consumer Electronics Field Guide direction which pins Instrument Serif as the display face (seed:a0b6ac8cb776684d)"
       }
     ]
   }
