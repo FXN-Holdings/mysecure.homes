@@ -1,10 +1,10 @@
 ---
 title: "How to Stop False Motion Alerts on a Video Doorbell"
 seo:
-  title: "Stop False Motion Alerts on a Video Doorbell"
-  description: "Fix false motion alerts on Ring, Nest, eufy and SimpliSafe doorbells with zone, sensitivity and mounting changes backed by each brand's own guidance."
+  title: "How to Stop False Motion Alerts on a Video Doorbell"
+  description: "Cut false motion alerts on Ring, Nest, eufy and SimpliSafe doorbells with tighter zones, lower sensitivity, person alerts and a better mounting angle."
   canonical: "https://mysecure.homes/articles/fix-motion-alerts-now"
-excerpt: "Most false motion alerts come from a wide zone, high sensitivity, or heat and light the camera can't tell apart from a visitor. Here's how to fix each cause, free or paid."
+excerpt: "False doorbell alerts often come from trees, shadows, glare and distant traffic. Here's how to cut them with motion zones, sensitivity, person-only alerts and mounting angle on Ring, Nest, eufy and SimpliSafe."
 category: "Doorbell Cameras"
 date: 2026-08-03
 author:
@@ -20,122 +20,114 @@ trending: false
 draft: false
 ---
 
-Most false alerts come from a motion zone that's too wide, sensitivity set too high, or the camera picking up cars, trees, shadows or heat from a vehicle. Zone and sensitivity fixes are free; person-only alerts often need a subscription. Narrowing zones is the wrong move if you also want alerts on deliveries or a pet in the yard.
+Most false alerts come from movement that isn't a visitor: [moving trees, sunlight, reflections and shadows](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras), plus [vehicles in the distance](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras). Fix them in order. Pull your motion zones in, lower sensitivity, then turn on person-only alerts. That last step needs a subscription or monitoring plan on Ring and SimpliSafe.
 
-**Which fix to try first**
+## Which fix should you try first?
 
-- Cars or the street set it off: pull the motion zone back so it stops before the road. [Ring](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras) says vehicles can trigger a motion alert even at its standard 30-foot detection range, so excluding busy streets and sidewalks from the zone helps.
-- A complex street with tires, pillars or windows keeps triggering a battery doorbell: [eufy](https://service.eufy.com/article-description/Too-Many-False-Detection-for-Battery-Doorbell) recommends setting an activity zone, lowering sensitivity in the app, then switching to Human Only detection instead of All Motions.
-- Animals, cars or weather set it off: switch to person-only filtering, which on Ring is part of [Smart Alerts](https://ring.com/support/articles/9qnpt/Refining-Your-Motion-Alerts-for-People-and-Other-Motions) and requires a compatible subscription.
-- Everything sets it off: lower the Motion Sensitivity slider — [Ring](https://ring.com/support/articles/b8i96/Motion-Sensitivity-Slider-for-Ring-Video-Doorbell-Elite) says this shortens the detection range and cuts false alerts, though you should raise it again if you start missing real events.
-- None of that works: check the mounting height and angle, covered further down.
+- **New Ring doorbell that detects nothing:** peel off the protective film. Ring says it [will prevent the device from detecting motion](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices).
+- **Traffic sets it off:** redraw the zones so they [avoid motion from the road](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices).
+- **Branches, glare or shadows set it off:** tighten the zone, [trim nearby branches or reposition the camera](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras).
+- **Everything sets it off:** [lower motion sensitivity](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices).
+- **Animals and other non-people set it off:** switch to person-only alerts, covered below.
+- **Nothing above works:** re-angle the doorbell away from foot and car traffic, as [SimpliSafe suggests](https://support.simplisafe.com/articles/video-doorbell-pro/too-many-motion-alerts-from-video-doorbell-pro).
 
-## Why does my video doorbell keep alerting when nobody's at the door?
+## Why does my video doorbell alert when nobody's at the door?
 
-Your camera is reacting to movement or light it can't tell apart from a visitor. [Ring](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras) lists moving trees, sunlight, reflections and shadows as common causes. It also notes that cars passing within the standard 30-foot detection range can still set it off. Ring's placement guidance separately flags swaying trees, flags, bright lights and nearby buildings in the camera's view as [common triggers](https://ring.com/support/articles/h9bo9/The-Security-Camera-Placement-Guide).
+Ring names [moving trees, sunlight, reflections and shadows](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras) as causes of unwanted motion alerts. Distance matters too. Ring's standard maximum detection range is 30 feet, but [larger objects farther away, such as vehicles, can still cause a motion alert](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras). So a doorbell facing a road can fire on traffic that never comes near your step.
 
-On doorbells that use a PIR sensor, the cause is often heat rather than light. [eufy](https://service.eufy.com/article-description/eufy-Device-s-Motion-Detection-Working-Logic) explains that PIR sensors detect heat signatures from both humans and non-human objects. A warm object moving past the door can trigger an alert the same way a person does. On busy or complex streets, eufy names [car tires, pillars, chandeliers, shadows, roads and windows](https://service.eufy.com/article-description/Too-Many-False-Detection-for-Battery-Doorbell) as frequent culprits for battery doorbells.
+Google explains the cause for its own devices. Nest cameras use [software that watches for changes in color and lighting](https://support.google.com/googlehome/answer/9230439?hl=en). That's why its list of false triggers includes light changes, moving shadows, swaying trees or bushes, and headlights. Google also says the [technology isn't perfect](https://support.google.com/googlehome/answer/9230439?hl=en). Tuning helps, but it won't turn every alert into a real visitor.
 
-Not every doorbell relies on heat alone. SimpliSafe's Video Doorbell Pro combines a [PIR sensor with AI image processing](https://support.simplisafe.com/articles/video-doorbell-pro/too-many-motion-alerts-from-video-doorbell-pro) to decide whether a scenery change is worth an alert. That's a different approach from a pure heat sensor.
+## How do I set motion zones so it ignores the street, cars and trees?
 
-## How do I set up motion zones so the doorbell ignores the street, cars and trees?
+Draw the zone around the area you want watched, usually the step and the path up to it. Leave the rest of the frame out.
 
-Draw the zone around the area you actually care about: the step, porch and path to your door. On Ring, you can add [up to three motion zones per device](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras). Ring's own advice is to note the paths people actually take to your door. Then redraw zones to [exclude areas you rarely see people use](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras), such as behind a locked gate, hedge or wall. If cars still trigger it, exclude the busy street or sidewalk from the zone outright. Ring notes that vehicles can still cause a motion alert even at its standard 30-foot detection range, so cutting those areas from the zone helps.
+On Ring, set zones [where you want to detect and record motion, and away from the road, flags, windchimes and other movement](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices). You can add [up to three motion zones per device](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras). Use them to cover the approach to your door, not the whole view.
 
-On battery-powered Ring devices, Ring says you may need to [turn on Advanced Motion Detection](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras) for zones to work as expected.
+Google's advice for Nest is to keep zones small. It says [the smaller and more precise the Activity Zone, the more accurate your alerts should be](https://support.google.com/googlehome/answer/9207697?hl=en). For a busy area you can't crop out, Google suggests the opposite approach. [Draw a zone around the busy sidewalk, then set notifications for activity outside that zone only](https://support.google.com/googlehome/answer/9230439?hl=en).
 
-Nest calls the same idea Activity Zones, and [each camera supports up to 4 of them](https://support.google.com/googlehome/answer/9207697). Google's advice runs opposite to "bigger is safer." A zone that's too large still lets outside objects trigger an in-zone alert, so [smaller, more precise zones give more accurate results](https://support.google.com/googlehome/answer/9207697). Don't let zones overlap, either. If two zones overlap and activity happens in both at once, Nest only sends [one notification](https://support.google.com/googlehome/answer/9207697), so you may miss which area actually triggered.
+Keep in mind that zones only filter what you draw. A tight box around the step won't flag someone who stops just outside it. If you want to know about the whole front path, include the whole path.
 
-::product:google-nest-battery-wireless-doorbell-camera-video-snow::
+## What sensitivity setting cuts false alerts without missing visitors?
 
-For wiring and step-by-step mounting, see our [guide to installing your video doorbell](/articles/step-by-step-guide-to-installing-your-video-doorbell). Our [camera placement guide](/articles/home-security-camera-placement) covers sight lines for the rest of the house, not just the door.
+Fix the zones first. Then change sensitivity a little at a time, and change only one setting at once so you know which one helped.
 
-## What sensitivity setting cuts false alerts without missing real visitors?
+Ring says [lowering Motion Sensitivity reduces the detection range, which helps decrease false alerts](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices). If the doorbell starts missing real events, Ring's advice is to turn it back up.
 
-Start with zones, then adjust sensitivity if you're still getting too many alerts. On Ring devices, the [Motion Sensitivity slider](https://ring.com/support/articles/b8i96/Motion-Sensitivity-Slider-for-Ring-Video-Doorbell-Elite) shortens the detection range as you lower it, which cuts false alerts. If the device starts missing real events, raise it back up. Also check that Privacy Zones aren't [blocking an area you actually want recorded](https://ring.com/support/articles/b8i96/Motion-Sensitivity-Slider-for-Ring-Video-Doorbell-Elite).
+SimpliSafe uses named levels. Its page says [High sensitivity detects any motion, which may cause frequent alerts](https://support.simplisafe.com/articles/video-doorbell-pro/video-doorbell-pro-motion-detection/664e31ab58dc7b70d83e6ac0), and it labels Medium as recommended. Start at Medium.
+
+On the eufy Video Doorbell Dual, the setting to change is distance. eufy says to [shorten the detection distance for both Motion Detection and Linger Detection](https://service.eufy.com/article-description/Too-Many-False-Detection-Being-Triggered-by-the-Video-Doorbell-Dual).
+
+::product:eufy-wired-video-doorbell-with-dual-cam::
+
+Deliveries complicate this. For the best Package Alert accuracy, Ring says to [set Motion Sensitivity to highest](https://ring.com/support/articles/9qnpt/setting-up-smart-alerts), and warns this might affect battery life and increase your notifications. Low sensitivity is the wrong choice if package alerts are the main reason you bought the doorbell. You'll have to decide which you value more: fewer alerts or more accurate package detection.
+
+## Can I get alerts only for people, and do I need a subscription?
+
+On most major brands you can filter for people. Whether it costs extra depends on the brand.
+
+- **Ring:** [Person Detection is available for all cameras and doorbells](https://ring.com/support/articles/9qnpt/setting-up-smart-alerts). Smart Alerts, which cover people, vehicles and packages, [require a Ring subscription](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices).
+- **eufy:** for its battery doorbells, eufy's fix for false detections is to go to Motion Detection and [choose "Human only" instead of "All Motions"](https://service.eufy.com/article-description/Too-Many-False-Detection-for-Battery-Doorbell).
+- **SimpliSafe:** [People Only motion detection is available with select monitoring plans](https://support.simplisafe.com/articles/video-doorbell-pro/video-doorbell-pro-motion-detection/664e31ab58dc7b70d83e6ac0).
+- **Nest:** with People selected, you get [an alert even if only part of a person, such as an arm, is within the zone](https://support.google.com/googlehome/answer/9207697?hl=en). Someone brushing the edge of your zone still counts, so draw zone edges with that in mind.
+
+Person-only filtering is wrong for you if you also want to know when a car pulls into the driveway. On Ring, Smart Alerts also cover vehicles and packages, so you can keep those categories switched on and drop the rest.
 
 ::product:ring-battery-doorbell-plus-2k-latest-model::
 
-SimpliSafe's Video Doorbell Pro uses three named levels instead of a slider. [High gives more frequent alerts, Medium is the default "normal" amount, and Low gives fewer alerts](https://support.simplisafe.com/articles/video-doorbell-pro/too-many-motion-alerts-from-video-doorbell-pro).
+## Does it matter whether my doorbell uses a PIR sensor?
 
-One easy miss on a brand-new doorbell: Ring devices ship with a [protective plastic film](https://ring.com/support/articles/b8i96/Motion-Sensitivity-Slider-for-Ring-Video-Doorbell-Elite) over the lens that blocks motion detection entirely. Remove it before you troubleshoot anything else.
+Doorbells detect motion in different ways, and each brand's fix follows from its own method. eufy says its [2K and 1080P battery doorbells have PIR sensors](https://service.eufy.com/article-description/Too-Many-False-Detection-for-Battery-Doorbell). SimpliSafe says all its video doorbells [use both video analytics and passive infrared (PIR)](https://support.simplisafe.com/articles/video-doorbell-pro/video-doorbell-pro-motion-detection/664e31ab58dc7b70d83e6ac0). Nest describes its detection as [software that looks for changes in color and lighting](https://support.google.com/googlehome/answer/9230439?hl=en).
 
-## Can I get alerts only for people, and does that need a subscription?
+Check your model's support page to see which method it uses. Then follow that brand's advice. For a eufy PIR battery doorbell, that means [Human only, an activity zone and lower sensitivity](https://service.eufy.com/article-description/Too-Many-False-Detection-for-Battery-Doorbell). For a Nest doorbell, triggers like headlights and shadows point you toward smaller zones or a zone drawn around the busy area. Our [video doorbell features explained](/articles/video-doorbell-features-explained) guide covers what the different detection settings mean.
 
-Yes, on more than one platform, and yes, it usually costs something. Ring's [Smart Alerts](https://ring.com/support/articles/9qnpt/Refining-Your-Motion-Alerts-for-People-and-Other-Motions) notify you when the device detects people, packages and vehicles on select devices. The feature needs a compatible Ring subscription. Within Smart Alerts you can set [separate preferences for Person, Vehicle and Other Motion](https://ring.com/support/articles/9qnpt/Refining-Your-Motion-Alerts-for-People-and-Other-Motions), so you don't have to go all-or-nothing. Person Detection itself is [available on every Ring camera and doorbell](https://ring.com/support/articles/9qnpt/Refining-Your-Motion-Alerts-for-People-and-Other-Motions). It works alongside Motion Zones to cut non-human alerts.
+::product:google-nest-battery-wireless-doorbell-camera-video-snow::
 
-Nest cameras check for general motion to catch anything besides a person, animal or vehicle. It learns the background scene and can fire on something as small as a swaying branch. Google's own advice is to [leave that general motion detection off](https://support.google.com/googlehome/answer/16594324) if people, animals and vehicles are all you want to hear about.
+## Does mounting angle affect false alerts?
 
-A Nest Aware subscription adds [more accurate alerts and fewer false ones from light, shadows and branches](https://support.google.com/googlehome/answer/16594324). Its pattern recognition is built so you likely [won't get notified for wind-blown tree branches](https://support.google.com/googlehome/answer/16594324). If you only need event recording at the door rather than continuous footage, Google positions the [base Nest Aware plan as enough for a doorbell camera](https://support.google.com/googlehome/answer/16593042), with Nest Aware Plus reserved for 24/7 recording.
+Yes. SimpliSafe says that if the Video Doorbell Pro is [angled toward a high-traffic area, adjusting the angle with the vertical angle bracket included in the box may resolve excessive motion events](https://support.simplisafe.com/articles/video-doorbell-pro/too-many-motion-alerts-from-video-doorbell-pro). Ring's advice for alerts from trees, sun and shadows includes [repositioning the camera and trimming nearby branches](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras).
 
-eufy takes a different route: its [Human Only mode](https://service.eufy.com/article-description/eufy-Device-s-Motion-Detection-Working-Logic) uses facial and body-shape analysis to filter out non-human triggers. One catch worth knowing: some eufy devices [automatically switch from Human Only by day to All Motions at night](https://service.eufy.com/article-description/eufy-Device-s-Motion-Detection-Working-Logic). That can explain a jump in false alerts after dark.
+Before you drill, hold the doorbell in place and look at the live view. Note the road, any plant that moves in wind, and any window or glass that throws reflections. Angle away from them where you can. Our [step-by-step guide to installing your video doorbell](/articles/step-by-step-guide-to-installing-your-video-doorbell) covers mounting, and the [camera placement guide](/articles/home-security-camera-placement) covers sight lines.
 
-::product:eufy-security-wireless-doorbell-camera-2k-resolution-human-detection::
+## I've changed zones and sensitivity. What else should I check?
 
-Person-only filtering is the wrong setting if you want to know about a delivery van, a cat in the yard, or anyone approaching from the driveway rather than on foot. Pick the categories that match what you actually want to know about.
-
-## What mounting height and angle gives the most accurate detection?
-
-Ring recommends mounting a doorbell [48 inches (1.22 m) from the ground](https://ring.com/support/articles/h9bo9/The-Security-Camera-Placement-Guide) for the best motion detection. Go too high or too low and you risk [inconsistent detection and unwanted motion events](https://ring.com/support/articles/h9bo9/The-Security-Camera-Placement-Guide) either way. Before you drill, look at what the lens will actually face. Ring flags [swaying trees, flags, bright lights and nearby buildings](https://ring.com/support/articles/h9bo9/The-Security-Camera-Placement-Guide) as things that trigger false alerts or block the view.
-
-If the wall or door angle doesn't cooperate, Ring sells correction hardware. A [Wedge Kit](https://ring.com/support/articles/uqi64/Using-a-Wedge-or-Corner-Kit-with-your-doorbell) stacks three 5-degree mounts to tilt the view up to 15 degrees up or down, useful for stairs or angled siding. A [Corner Kit](https://ring.com/support/articles/uqi64/Using-a-Wedge-or-Corner-Kit-with-your-doorbell) stacks three 15-degree mounts to swing the view up to 45 degrees left or right, for doorbells mounted on a corner.
-
-For the rest of the install, our [video doorbell installation guide](/articles/step-by-step-guide-to-installing-your-video-doorbell) walks through wiring and mounting.
-
-## If I narrow zones or turn off alert types, does the camera still record?
-
-That depends on which setting you touch. Nest has the clearest guidance here. Even after you set up Activity Zones, the camera [still streams its entire view and stores that footage in your video history](https://support.google.com/googlehome/answer/9207697) — the zones only change what gets flagged, not what gets kept.
-
-Deleting a zone later [doesn't erase any footage already recorded](https://support.google.com/googlehome/answer/9207697). It just removes the markers that showed where activity happened. Separately, Nest's event-type settings work the opposite way: Activity Zones can be set so your [camera only records within the enabled zones](https://support.google.com/googlehome/answer/16594324), letting you ignore busy or unimportant parts of the scene entirely.
-
-One thing narrowing alerts never changes: turning off motion alert notifications on SimpliSafe [won't turn off notifications for an actual doorbell-button press](https://support.simplisafe.com/articles/video-doorbell-pro/too-many-motion-alerts-from-video-doorbell-pro). That alert is separate from motion.
-
-## Why do sunlight, shadows or a vehicle's heat trip the sensor?
-
-Two different mechanisms are at work, depending on the sensor type. Light-based triggers — sunlight, reflections and shadows — confuse any camera that's watching for contrast changes in the scene. Ring lists these alongside [moving trees as common false-alert causes](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras), fixable by adjusting the zone, trimming branches, or repositioning the camera.
-
-Heat-based triggers are different. [eufy's PIR sensors detect heat signatures](https://service.eufy.com/article-description/eufy-Device-s-Motion-Detection-Working-Logic) from both people and non-human objects. That's why a warm car engine or sun-heated pavement can register the same as a person walking up. On a street with a lot going on, eufy names [roads, car tires and windows](https://service.eufy.com/article-description/Too-Many-False-Detection-for-Battery-Doorbell) specifically as repeat offenders for PIR-based battery doorbells.
-
-If your alerts spike after sunset specifically, check the detection mode. Some eufy devices [switch from Human Only during the day to All Motions at night automatically](https://service.eufy.com/article-description/eufy-Device-s-Motion-Detection-Working-Logic), then revert back in the morning. That alone can explain a run of nighttime false alerts that daytime settings don't show.
-
-## Are there privacy concerns if my motion zone covers a public sidewalk or a neighbor's property?
-
-Yes, and the responsibility sits with you, not the device maker. Ring's placement guidance tells owners to [check local regulations about recording audio and video](https://ring.com/support/articles/h9bo9/The-Security-Camera-Placement-Guide) in public spaces or at businesses. It also says you might need to position the camera away from a neighboring property. Ring is explicit that it's [your responsibility to set up the device in compliance with local law](https://ring.com/support/articles/h9bo9/The-Security-Camera-Placement-Guide), not a setting the manufacturer handles for you.
-
-Narrowing a motion zone changes which alerts you get, not what the lens can see. On Nest, Activity Zones don't change what's recorded either — the camera still streams and stores its [entire view, zone or not](https://support.google.com/googlehome/answer/9207697), per Google's own guidance. If a public path or a neighbor's yard is unavoidably in frame, that's a separate issue from motion alerts, and worth checking against your local rules before installation. For general sight-line planning around the rest of a property, our [camera placement guide](/articles/home-security-camera-placement) is a useful starting point.
+- **Lens film.** Ring devices are packaged with [a protective film that will prevent the device from detecting motion](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices). Check the front for a clear layer.
+- **Battery-device settings.** On a battery-powered Ring, you [might need to turn on Advanced Motion Detection to use Motion Zones](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras). If your zones seem to be ignored, start here. Our [wired vs battery video doorbells](/articles/wired-vs-battery-video-doorbells) guide explains other differences between the two.
+- **Overlapping zones.** On Nest, if zones overlap, [you only get a notification for the zone where the activity first occurred](https://support.google.com/googlehome/answer/9207697?hl=en). Separate them so each alert tells you where the motion was.
+- **Wi-fi signal.** Ring says [poor wifi signal strength can prevent its devices from performing optimal motion detection](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices). If detection is erratic after your other changes, check the signal at the door.
 
 ## FAQ
 
-**Does the plastic film on a new doorbell actually matter?**
-Yes. Ring devices ship with a [protective film over the lens](https://ring.com/support/articles/b8i96/Motion-Sensitivity-Slider-for-Ring-Video-Doorbell-Elite) that prevents motion detection entirely. Remove it before adjusting any other setting.
+### Why does my SimpliSafe doorbell still pick up the street at night?
 
-**If I disable motion alerts, will I still know when someone presses the button?**
-On SimpliSafe, yes. Disabling motion alert notifications [doesn't turn off doorbell-press notifications](https://support.simplisafe.com/articles/video-doorbell-pro/too-many-motion-alerts-from-video-doorbell-pro) — that's a separate alert type.
+SimpliSafe describes its Activity Zones as able to ignore busy streets or sidewalks [during the daytime](https://support.simplisafe.com/articles/video-doorbell-pro/video-doorbell-pro-motion-detection/664e31ab58dc7b70d83e6ac0). The page limits that claim to the daytime.
 
-**Do I need the top-tier Nest Aware plan just to filter alerts on a doorbell?**
-Not necessarily. Google says the [base Nest Aware plan, with events-only recording, is positioned as enough](https://support.google.com/googlehome/answer/16593042) if you only need to record activity at your door, reserving the Plus tier for continuous 24/7 recording.
+### Can I get an angle kit from SimpliSafe?
 
-**Why do I get more false alerts at night even with person-only detection on?**
-On some eufy devices, the system [switches from Human Only during the day to All Motions at night](https://service.eufy.com/article-description/eufy-Device-s-Motion-Detection-Working-Logic) automatically, then reverts in the morning — worth checking if your logs show a pattern tied to time of day.
+Yes. SimpliSafe says its [support team can send a Doorbell Angle Kit free of charge](https://support.simplisafe.com/articles/video-doorbell-pro/too-many-motion-alerts-from-video-doorbell-pro).
+
+### Will Ring Package Alerts catch a food delivery?
+
+Possibly not. Ring says [Package Alerts work best with medium-to-large shipping boxes, and envelopes, tubes, small boxes and food deliveries might not be detected](https://ring.com/support/articles/9qnpt/setting-up-smart-alerts).
+
+### Do Nest indoor and outdoor cameras need a subscription for Activity Zones?
+
+Yes. Google says [Nest Cam Indoor and Nest Cam Outdoor require a Google Home Premium subscription to use Activity Zones](https://support.google.com/googlehome/answer/9207697?hl=en). The tip names those two cameras.
 
 ## Useful resources
 
-- [Ring: Setting Up Motion Zones](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras) - how to draw and exclude areas from Ring motion zones.
-- [Ring: Refining Motion Alerts for People and Other Motions](https://ring.com/support/articles/9qnpt/Refining-Your-Motion-Alerts-for-People-and-Other-Motions) - setting up person, vehicle and other-motion alert types.
-- [Ring: The Security Camera Placement Guide](https://ring.com/support/articles/h9bo9/The-Security-Camera-Placement-Guide) - mounting height, angle and privacy guidance.
-- [Google Home: Create and Edit Activity Zones](https://support.google.com/googlehome/answer/9207697) - how Nest Activity Zones affect alerts and recording.
-- [eufy: Too Many False Detections for Battery Doorbell](https://service.eufy.com/article-description/Too-Many-False-Detection-for-Battery-Doorbell) - fixes for PIR-triggered false alerts on busy streets.
+- [Ring: Motion Detection for Ring Devices](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices) - sensitivity, the Smart Alerts subscription, wifi and the lens film note
+- [Google: Activity Zones for Nest](https://support.google.com/googlehome/answer/9207697?hl=en) - zone size, overlapping zones and how People alerts work
+- [eufy: Too Many False Detections for Battery Doorbell](https://service.eufy.com/article-description/Too-Many-False-Detection-for-Battery-Doorbell) - Human only and other fixes for PIR battery doorbells
+- [SimpliSafe: Video Doorbell Pro Motion Detection](https://support.simplisafe.com/articles/video-doorbell-pro/video-doorbell-pro-motion-detection/664e31ab58dc7b70d83e6ac0) - sensitivity levels, People Only and daytime Activity Zones
 
 ## Sources
 
-- [Ring: Setting Up Motion Zones to Fix Motion Alert Issues for Ring Cameras](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras)
-- [Ring: Refining Your Motion Alerts for People and Other Motions](https://ring.com/support/articles/9qnpt/Refining-Your-Motion-Alerts-for-People-and-Other-Motions)
-- [Ring: Motion Sensitivity Slider for Ring Video Doorbell Elite](https://ring.com/support/articles/b8i96/Motion-Sensitivity-Slider-for-Ring-Video-Doorbell-Elite)
-- [Ring: The Security Camera Placement Guide](https://ring.com/support/articles/h9bo9/The-Security-Camera-Placement-Guide)
-- [Ring: Using a Wedge or Corner Kit with your doorbell](https://ring.com/support/articles/uqi64/Using-a-Wedge-or-Corner-Kit-with-your-doorbell)
-- [Google Home: Create and Edit Activity Zones](https://support.google.com/googlehome/answer/9207697)
-- [Google Home: About Motion and Sound Detection](https://support.google.com/googlehome/answer/16594324)
-- [Google Home: Nest Aware Plans](https://support.google.com/googlehome/answer/16593042)
-- [eufy: eufy Device's Motion Detection Working Logic](https://service.eufy.com/article-description/eufy-Device-s-Motion-Detection-Working-Logic)
-- [eufy: Too Many False Detection for Battery Doorbell](https://service.eufy.com/article-description/Too-Many-False-Detection-for-Battery-Doorbell)
+- [Ring: Motion Detection for Ring Devices](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices)
+- [Ring: Setting Up Motion Zones to Fix Motion Alert Issues](https://ring.com/support/articles/q55xm/Setting-Up-Motion-Zones-to-Fix-Motion-Alert-Issues-for-Ring-Cameras)
+- [Ring: Setting Up Smart Alerts](https://ring.com/support/articles/9qnpt/setting-up-smart-alerts)
+- [Google: Activity Zones for Nest](https://support.google.com/googlehome/answer/9207697?hl=en)
+- [Google: Nest event detection and false alerts](https://support.google.com/googlehome/answer/9230439?hl=en)
+- [eufy: Too Many False Detections for Battery Doorbell](https://service.eufy.com/article-description/Too-Many-False-Detection-for-Battery-Doorbell)
+- [eufy: Too Many False Detections on Video Doorbell Dual](https://service.eufy.com/article-description/Too-Many-False-Detection-Being-Triggered-by-the-Video-Doorbell-Dual)
 - [SimpliSafe: Too Many Motion Alerts from Video Doorbell Pro](https://support.simplisafe.com/articles/video-doorbell-pro/too-many-motion-alerts-from-video-doorbell-pro)
+- [SimpliSafe: Video Doorbell Pro Motion Detection](https://support.simplisafe.com/articles/video-doorbell-pro/video-doorbell-pro-motion-detection/664e31ab58dc7b70d83e6ac0)
