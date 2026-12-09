@@ -53,7 +53,7 @@ const targets = [
             aria-label={target.label}
             title={target.label}
           >
-            <span class="share-rail-glyph" aria-hidden="true" set:html={sized(target.icon, 18)} />
+            <span class="share-rail-glyph" aria-hidden="true" set:html={sized(target.icon, 20)} />
           </a>
         </li>
       ))
@@ -67,7 +67,7 @@ const targets = [
         aria-label="Copy link"
         title="Copy link"
       >
-        <span class="share-rail-glyph" aria-hidden="true" set:html={sized(clipboardText, 18)} />
+        <span class="share-rail-glyph" aria-hidden="true" set:html={sized(clipboardText, 20)} />
       </button>
     </li>
   </ul>
@@ -110,14 +110,14 @@ const targets = [
 
   .share-rail-icon-button {
     display: grid;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 3rem;
+    height: 3rem;
     place-items: center;
     border: 0;
     border-radius: 999px;
-    background: var(--card);
+    background: color-mix(in oklch, var(--primary) 10%, var(--surface));
     box-shadow: var(--elev-sm);
-    color: var(--foreground);
+    color: var(--primary);
     cursor: pointer;
     text-decoration: none;
     transition:

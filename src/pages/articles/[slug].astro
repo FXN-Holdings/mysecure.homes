@@ -231,14 +231,15 @@ const structuredData = [
             toc.length > 1 && (
               <nav
                 aria-labelledby="toc-heading"
-                class="my-8 rounded-2xl border border-border bg-surface p-5 sm:p-6"
+                class="my-8 rounded-[8px] border border-border bg-surface p-5 sm:p-6"
               >
                 <h2 id="toc-heading" class="font-display text-lg font-bold tracking-tight">
                   Table of contents
                 </h2>
-                <ol class="mt-3 list-decimal space-y-2 pl-5 leading-snug marker:text-muted-foreground">
+                <ul class="mt-3 space-y-2 leading-snug">
                   {toc.map((entry) => (
-                    <li class="pl-1">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-[0.45em] size-1.5 shrink-0 rounded-full bg-primary/60" aria-hidden="true" />
                       <a
                         href={`#${entry.id}`}
                         class="text-primary! hover:underline"
@@ -246,7 +247,7 @@ const structuredData = [
                       />
                     </li>
                   ))}
-                </ol>
+                </ul>
               </nav>
             )
           }
@@ -295,89 +296,61 @@ const structuredData = [
           <div class="space-y-10">
             {
               featuredPosts.length > 0 && (
-                <nav aria-labelledby="featured-posts-heading">
-                  <div class="mb-4 flex items-center justify-between gap-4">
-                    <p id="featured-posts-heading" class="eyebrow text-muted-foreground">
-                      Featured Posts
-                    </p>
-                    <div class="flex shrink-0 gap-2">
-                      <button
-                        type="button"
-                        data-slider-prev
-                        aria-controls="featured-posts-track"
-                        aria-label="Previous featured post"
-                        class="flex h-8 w-8 items-center justify-center rounded-full border border-border text-foreground/70 hover:border-foreground hover:text-foreground"
-                      >
-                        <svg
-                          viewBox="0 0 24 24"
-                          width="16"
-                          height="16"
-                          aria-hidden="true"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        >
-                          <path d="M15 18l-6-6 6-6" />
-                        </svg>
-                      </button>
-                      <button
-                        type="button"
-                        data-slider-next
-                        aria-controls="featured-posts-track"
-                        aria-label="Next featured post"
-                        class="flex h-8 w-8 items-center justify-center rounded-full border border-border text-foreground/70 hover:border-foreground hover:text-foreground"
-                      >
-                        <svg
-                          viewBox="0 0 24 24"
-                          width="16"
-                          height="16"
-                          aria-hidden="true"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        >
-                          <path d="M9 18l6-6-6-6" />
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-                  <ul
-                    id="featured-posts-track"
-                    data-slider-track
-                    role="list"
-                    class="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth [scrollbar-width:none]"
-                  >
-                    {featuredPosts.map((featured) => (
-                      <li class="w-full shrink-0 snap-start">
-                        <a href={`/articles/${postSlug(featured)}/`} class="story-tile group relative block">
-                          <div class="story-frame settle relative aspect-[4/3]">
-                            <Image
-                              src={featured.data.cover.src}
-                              alt={featured.data.cover.alt}
-                              widths={[360, 480, 640]}
-                              sizes="(min-width: 1024px) 384px, calc(100vw - 3rem)"
-                              loading="lazy"
-                              decoding="async"
-                              class="h-full w-full object-cover"
-                            />
-                            <div class="image-scrim" aria-hidden="true" />
-                            <div class="absolute inset-x-0 bottom-0 p-4">
-                              <h3 class="story-headline font-display text-base leading-[1.15] font-bold text-balance text-white">
-                                {featured.data.title}
-                              </h3>
-                              <p class="mt-2 font-mono text-[10px] tracking-[0.1em] text-white/80 uppercase">
-                                {featured.data.category} / {formatDate(featured.data.date)}
-                              </p>
+                <nav aria-label="Featured posts">
+                  <div class="relative">
+                    <ul
+                      id="featured-posts-track"
+                      data-slider-track
+                      role="list"
+                      class="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth [scrollbar-width:none]"
+                    >
+                      {featuredPosts.map((featured) => (
+                        <li class="w-full shrink-0 snap-start">
+                          <a href={`/articles/${postSlug(featured)}/`} class="story-tile group relative block">
+                            <div class="story-frame settle relative aspect-[4/3]">
+                              <Image
+                                src={featured.data.cover.src}
+                                alt={featured.data.cover.alt}
+                                widths={[360, 480, 640]}
+                                sizes="(min-width: 1024px) 384px, calc(100vw - 3rem)"
+                                loading="lazy"
+                                decoding="async"
+                                class="h-full w-full object-cover"
+                              />
+                              <div class="image-scrim" aria-hidden="true" />
+                              <div class="absolute inset-x-0 bottom-0 p-4">
+                                <h3 class="story-headline font-display text-base leading-[1.15] font-bold text-balance text-white">
+                                  {featured.data.title}
+                                </h3>
+                              </div>
                             </div>
-                          </div>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                    <button
+                      type="button"
+                      data-slider-prev
+                      aria-controls="featured-posts-track"
+                      aria-label="Previous featured post"
+                      class="absolute left-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm hover:bg-black/60"
+                    >
+                      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6 6-6" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      data-slider-next
+                      aria-controls="featured-posts-track"
+                      aria-label="Next featured post"
+                      class="absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm hover:bg-black/60"
+                    >
+                      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18l6-6-6-6" />
+                      </svg>
+                    </button>
+                  </div>
                 </nav>
               )
             }
@@ -457,6 +430,109 @@ const structuredData = [
 
 <script>
   import "@/lib/auto-slider";
+</script>
+
+<script>
+  // Merge "Sources" links into "Useful resources" and render as Further reading card.
+  document.addEventListener("DOMContentLoaded", () => {
+    const body = document.querySelector(".article-body");
+    if (!body) return;
+
+    // Find headings by text content
+    const headings = Array.from(body.querySelectorAll("h2, h3"));
+    const usefulHeading = headings.find((h) =>
+      /useful\s+resources/i.test(h.textContent ?? "")
+    );
+    const sourcesHeading = headings.find((h) =>
+      /^sources?$/i.test((h.textContent ?? "").trim())
+    );
+
+    if (!usefulHeading) return;
+
+    // Collect links from a section (heading → next same-level heading or end)
+    function collectLinks(heading: Element) {
+      const links: { href: string; text: string; desc: string }[] = [];
+      let el = heading.nextElementSibling;
+      const tagName = heading.tagName;
+      while (el && el.tagName !== tagName) {
+        el.querySelectorAll("a[href]").forEach((a) => {
+          const href = a.getAttribute("href") ?? "";
+          const text = a.textContent?.trim() ?? "";
+          // description: text node after the link in its parent li
+          const li = a.closest("li");
+          let desc = "";
+          if (li) {
+            desc = Array.from(li.childNodes)
+              .filter((n) => n.nodeType === Node.TEXT_NODE)
+              .map((n) => n.textContent?.replace(/^[\s–\-:]+/, "").trim())
+              .filter(Boolean)
+              .join(" ");
+          }
+          if (href && text) links.push({ href, text, desc });
+        });
+        el = el.nextElementSibling;
+      }
+      return links;
+    }
+
+    const usefulLinks = collectLinks(usefulHeading);
+
+    // Collect sources links and merge (skip duplicates by href)
+    if (sourcesHeading) {
+      const sourceLinks = collectLinks(sourcesHeading);
+      const existing = new Set(usefulLinks.map((l) => l.href));
+      sourceLinks.forEach((l) => {
+        if (!existing.has(l.href)) usefulLinks.push(l);
+      });
+    }
+
+    // Build the card
+    const card = document.createElement("div");
+    card.className = "further-reading-wrap";
+    const heading = document.createElement("p");
+    heading.className = "fr-heading";
+    heading.textContent = "Further reading";
+    const subtitle = document.createElement("p");
+    subtitle.className = "fr-subtitle";
+    subtitle.textContent = "Independent sources if you want to read further:";
+    const ul = document.createElement("ul");
+    usefulLinks.forEach(({ href, text, desc }) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = text;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      li.appendChild(a);
+      if (desc) {
+        const span = document.createElement("span");
+        span.className = "fr-desc";
+        span.textContent = desc;
+        li.appendChild(span);
+      }
+      ul.appendChild(li);
+    });
+    card.appendChild(heading);
+    card.appendChild(subtitle);
+    card.appendChild(ul);
+
+    // Remove old useful resources section content (keep heading's section clean)
+    function removeSection(h: Element) {
+      let el = h.nextElementSibling;
+      const tag = h.tagName;
+      while (el && el.tagName !== tag) {
+        const next = el.nextElementSibling;
+        el.remove();
+        el = next;
+      }
+      h.remove();
+    }
+
+    // Insert card before the useful heading, then remove the original sections
+    usefulHeading.parentNode?.insertBefore(card, usefulHeading);
+    removeSection(usefulHeading);
+    if (sourcesHeading) removeSection(sourcesHeading);
+  });
 </script>
 
 <style>
@@ -651,5 +727,60 @@ const structuredData = [
 
   .article-body :global(:is(h2, h3, h4, h5, h6) strong) {
     font-weight: inherit;
+  }
+
+  :global(.further-reading-wrap) {
+    margin: 2.5rem 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    background: color-mix(in oklch, var(--primary) 5%, var(--surface));
+  }
+
+  :global(.further-reading-wrap .fr-heading) {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  :global(.further-reading-wrap .fr-subtitle) {
+    margin: 0 0 0.85rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+
+  :global(.further-reading-wrap ul) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :global(.further-reading-wrap li) {
+    padding: 0.45rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  :global(.further-reading-wrap li:first-child) {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  :global(.further-reading-wrap li a) {
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+  }
+
+  :global(.further-reading-wrap li a:hover) {
+    text-decoration: underline;
+  }
+
+  :global(.further-reading-wrap .fr-desc) {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted-foreground);
+    margin-top: 0.1rem;
   }
 </style>

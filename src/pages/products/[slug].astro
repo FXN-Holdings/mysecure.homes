@@ -292,7 +292,7 @@ const pricePoints = priceHistory[product.slug] ?? [];
 const tabs = [
   { id: "description", label: "Description" },
   { id: "specifications", label: "Specifications" },
-  ...(faqs.length > 0 ? [{ id: "faq", label: "FAQ" }] : []),
+  ...(faqs.length > 0 ? [{ id: "faq", label: "FAQs" }] : []),
   { id: "additional-info", label: "Additional info" },
   ...(moreStores.length > 0 ? [{ id: "more-stores", label: "More stores" }] : []),
   ...(pricePoints.length > 0 ? [{ id: "price-history", label: "Price history" }] : []),
@@ -395,7 +395,7 @@ const productSchema = {
             </a>
           )
         }
-        <h1 class="mt-1 text-balance font-display text-2xl! font-bold leading-tight tracking-tight">
+        <h1 class="mt-1 text-balance font-display text-[2.5rem]! font-bold leading-tight tracking-tight">
           {product.title}
         </h1>
         {
@@ -409,127 +409,126 @@ const productSchema = {
         }
       </div>
 
-      <div class="rounded-2xl border border-border bg-surface p-6 shadow-sm lg:self-start">
+      <div class="overflow-hidden rounded-[8px] border border-border bg-surface shadow-sm lg:self-start">
         {
           main ? (
             <div>
-              {main.price != null && (
-                <p class="text-xs font-bold uppercase tracking-wide text-primary">Lowest price</p>
-              )}
-              {main.price != null && (
-                <div class="mt-1 flex flex-wrap items-start justify-between gap-3">
-                  <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <div class="border-b border-border bg-primary/[0.06] px-5 pt-5 pb-4">
+                {main.price != null && (
+                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <span class="text-4xl font-extrabold tabular-nums tracking-tight">
                       {usd(main.price)}
                     </span>
                     {savingsPct && (
-                      <s class="text-lg tabular-nums text-muted-foreground">{usd(main.was!)}</s>
-                    )}
-                  </p>
-                  {savingsPct && (
-                    <span class="rounded-full bg-lime/15 px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-lime">
-                      Save {savingsPct}%
-                    </span>
-                  )}
-                </div>
-              )}
-              <p class="mt-1 text-xs! text-muted-foreground">
-                at {main.retailer}
-                {stores.length > 1 && ` · ${stores.length} retailers compared`}
-              </p>
-
-              <p class="mt-3 text-xs! leading-relaxed text-muted-foreground">
-                We may earn a commission from links on{" "}
-                <a href="/terms/" class="text-primary hover:underline">
-                  this page
-                </a>
-                , at no extra cost to you.
-              </p>
-
-              <ul class="mt-4 divide-y divide-border border-y border-border">
-                {topStores.map((store) => (
-                  <li>
-                    <a
-                      href={store.url}
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      class="group flex items-center justify-between gap-3 py-3"
-                    >
-                      {topLogo(store.retailer) ? (
-                        <span class="flex h-9 w-24 shrink-0 items-center justify-center rounded-md bg-white px-2 py-1.5 ring-1 ring-border">
-                          <img
-                            {...topLogo(store.retailer)}
-                            alt={store.retailer}
-                            class="h-full w-full object-contain"
-                          />
-                        </span>
-                      ) : (
-                        <span class="truncate font-medium">{store.retailer}</span>
-                      )}
-                      <span class="flex min-w-0 items-center gap-2">
-                        <span class="text-right leading-tight font-semibold tabular-nums">
-                          {store.price != null
-                            ? usd(store.price)
-                            : store.direct
-                              ? "Check price"
-                              : "Search"}
-                        </span>
-                        <span class="shrink-0 rounded-full border border-primary/30 px-3 py-1 text-xs font-semibold text-primary transition-colors group-hover:bg-primary group-hover:text-white">
-                          View
+                      <span class="flex items-center gap-2">
+                        <s class="text-base tabular-nums text-muted-foreground">{usd(main.was!)}</s>
+                        <span class="rounded-[8px] bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
+                          -{savingsPct}%
                         </span>
                       </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              {moreStores.length > 0 && (
-                <a
-                  href="#more-stores"
-                  class="mt-3 inline-block text-sm font-semibold text-primary! hover:underline"
-                >
-                  See {moreStores.length} more {moreStores.length === 1 ? "store" : "stores"}
-                </a>
-              )}
-
-              <a
-                href={main.url}
-                target="_blank"
-                rel="noopener noreferrer sponsored"
-                class="button-primary mt-5 flex w-full items-center justify-center gap-2 px-6 py-3.5 font-semibold"
-              >
-                {main.price != null
-                  ? `Buy at ${main.retailer}`
-                  : main.direct
-                    ? `Check price at ${main.retailer}`
-                    : `Search ${main.retailer}`}
-                <svg
-                  viewBox="0 0 24 24"
-                  width="16"
-                  height="16"
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </a>
-
-              {priceUpdated && (
-                <p class="mt-4 text-xs! leading-relaxed text-muted-foreground">
-                  Last price update was: <time datetime={main.updated}>{priceUpdated}</time>
+                    )}
+                  </div>
+                )}
+                <p class="mt-1 text-xs! text-muted-foreground">
+                  at {main.retailer}
+                  {stores.length > 1 && ` · ${stores.length} retailers compared`}
                 </p>
-              )}
+              </div>
+              <div class="px-5 pt-4">
+                <ul class="divide-y divide-border">
+                  {topStores.map((store) => (
+                    <li>
+                      <a
+                        href={store.url}
+                        target="_blank"
+                        rel="noopener noreferrer sponsored"
+                        class="group flex items-center justify-between gap-3 py-3"
+                      >
+                        {topLogo(store.retailer) ? (
+                          <span class="flex h-8 w-20 shrink-0 items-center justify-center rounded-[8px] bg-white px-2 py-1 ring-1 ring-border">
+                            <img
+                              {...topLogo(store.retailer)}
+                              alt={store.retailer}
+                              class="h-full w-full object-contain"
+                            />
+                          </span>
+                        ) : (
+                          <span class="truncate text-sm font-semibold">{store.retailer}</span>
+                        )}
+                        <span class="flex min-w-0 items-center gap-2.5">
+                          <span class="text-right font-bold tabular-nums leading-tight">
+                            {store.price != null
+                              ? usd(store.price)
+                              : store.direct
+                                ? "Check price"
+                                : "Search"}
+                          </span>
+                          <span class="shrink-0 rounded-[8px] border border-primary/40 px-3 py-1 text-xs font-semibold text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+                            View
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                {moreStores.length > 0 && (
+                  <a
+                    href="#more-stores"
+                    class="mt-2 mb-4 inline-block text-sm font-semibold text-primary! hover:underline"
+                  >
+                    +{moreStores.length} more {moreStores.length === 1 ? "store" : "stores"}
+                  </a>
+                )}
+              </div>
+              <div class="px-5 pt-4 pb-5">
+                <a
+                  href={main.url}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored"
+                  class="button-primary flex w-full items-center justify-center gap-2 rounded-[8px] px-6 py-3.5 font-semibold"
+                >
+                  {main.price != null
+                    ? `Buy at ${main.retailer}`
+                    : main.direct
+                      ? `Check price at ${main.retailer}`
+                      : `Search ${main.retailer}`}
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+                <p class="mt-3 text-xs! leading-relaxed text-muted-foreground">
+                  We may earn a commission from links on{" "}
+                  <a href="/terms/" class="text-primary hover:underline">
+                    this page
+                  </a>
+                  , at no extra cost to you.
+                  {priceUpdated && (
+                    <>
+                      {" · "}Updated <time datetime={main.updated}>{priceUpdated}</time>.
+                    </>
+                  )}
+                </p>
+              </div>
             </div>
           ) : (
-            <p class="mt-8 text-muted-foreground">
-              No store has this product right now.{" "}
-              <a href="/all-products/" class="text-primary! hover:underline">
-                Browse other products
-              </a>
-            </p>
+            <div class="p-6">
+              <p class="text-muted-foreground">
+                No store has this product right now.{" "}
+                <a href="/all-products/" class="text-primary! hover:underline">
+                  Browse other products
+                </a>
+              </p>
+            </div>
           )
         }
       </div>
@@ -563,7 +562,7 @@ const productSchema = {
           tiles.length > 1 && (
             <section
               aria-labelledby="heading-highlights"
-              class="mb-14 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-start-1"
+              class="mb-14 rounded-[8px] border border-border bg-surface p-5 sm:p-6 lg:col-start-1"
             >
               <h2
                 id="heading-highlights"
@@ -661,14 +660,17 @@ const productSchema = {
                 aria-labelledby="heading-faq"
                 class="scroll-mt-[calc(var(--header-height)+1.5rem)] border-t border-border pt-10"
               >
-                <h2 id="heading-faq" class="mb-4 font-display text-2xl font-bold tracking-tight">
-                  FAQ
+                <h2 id="heading-faq" class="mb-5 font-display text-2xl font-bold tracking-tight">
+                  FAQs
                 </h2>
-                <div class="divide-y divide-border border-y border-border">
-                  {faqs.map(([question, answer]) => (
-                    <details class="group py-4">
-                      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold marker:content-none">
-                        {question}
+                <div class="space-y-3">
+                  {faqs.map(([question, answer], i) => (
+                    <details class="group rounded-[8px] border border-border bg-surface">
+                      <summary class="flex cursor-pointer list-none items-start gap-3 p-4 font-semibold marker:content-none">
+                        <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-[6px] bg-primary/10 text-xs font-bold text-primary">
+                          {i + 1}
+                        </span>
+                        <span class="flex-1">{question}</span>
                         <svg
                           viewBox="0 0 24 24"
                           width="18"
@@ -679,12 +681,12 @@ const productSchema = {
                           stroke-width="2"
                           stroke-linecap="round"
                           stroke-linejoin="round"
-                          class="shrink-0 transition-transform group-open:rotate-45"
+                          class="mt-0.5 shrink-0 transition-transform group-open:rotate-45"
                         >
                           <path d="M12 5v14M5 12h14" />
                         </svg>
                       </summary>
-                      <p class="mt-3 text-pretty leading-relaxed text-muted-foreground">{answer}</p>
+                      <p class="px-4 pb-4 pl-[3.25rem] text-pretty leading-relaxed text-muted-foreground">{answer}</p>
                     </details>
                   ))}
                 </div>
@@ -770,7 +772,7 @@ const productSchema = {
                         class="group flex items-center gap-3 px-4 py-3.5 sm:px-5"
                       >
                         {imageOf(store.retailer) ? (
-                          <span class="flex h-10 w-20 shrink-0 items-center justify-center rounded-md bg-white px-2 py-1.5 ring-1 ring-border sm:w-24">
+                          <span class="flex h-10 w-20 shrink-0 items-center justify-center rounded-[8px] bg-white px-2 py-1.5 ring-1 ring-border sm:w-24">
                             <img
                               {...imageOf(store.retailer)!.image}
                               alt=""
@@ -779,7 +781,7 @@ const productSchema = {
                             />
                           </span>
                         ) : (
-                          <span class="flex h-10 w-20 shrink-0 items-center justify-center rounded-md bg-muted text-xs font-bold text-muted-foreground sm:w-24">
+                          <span class="flex h-10 w-20 shrink-0 items-center justify-center rounded-[8px] bg-muted text-xs font-bold text-muted-foreground sm:w-24">
                             {TOP_STORES + i + 1}
                           </span>
                         )}
@@ -796,7 +798,7 @@ const productSchema = {
                             </span>
                           )}
                         </span>
-                        <span class="button-primary shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap sm:px-4">
+                        <span class="button-primary shrink-0 rounded-[8px] px-3 py-1.5 text-xs font-semibold whitespace-nowrap sm:px-4">
                           View deal <span aria-hidden="true">→</span>
                         </span>
                       </a>
