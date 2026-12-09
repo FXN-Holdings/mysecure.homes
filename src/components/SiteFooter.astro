@@ -27,18 +27,18 @@ const socials = siteConfig.socials.map(({ label, href, icon }) => ({
   >
     <div>
       <p class="max-w-md text-sm leading-6 font-medium! text-muted-foreground">{siteConfig.footerDescription}</p>
-      <div class="mt-6 flex flex-wrap gap-2 text-muted-foreground">
+      <div class="mt-5 -ml-2 flex flex-wrap gap-5 text-primary lg:gap-2.5 xl:gap-5">
         {
           socials.map((item) => (
             <a
               href={item.href}
-              class="icon-button h-10 w-10"
+              class="inline-grid h-10 w-10 place-items-center transition-colors hover:text-foreground"
               aria-label={item.name}
               title={item.name}
               target={item.href.startsWith("http") ? "_blank" : undefined}
               rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
             >
-              <span class="icon h-4 w-4" style={`--icon: url('${item.icon}')`} aria-hidden="true" />
+              <span class="icon h-6 w-6" style={`--icon: url('${item.icon}')`} aria-hidden="true" />
             </a>
           ))
         }
@@ -89,7 +89,7 @@ const socials = siteConfig.socials.map(({ label, href, icon }) => ({
           <li><a href="/authors/" class="story-link">Authors</a></li>
           <li><a href="/rss.xml" class="story-link">RSS</a></li>
           <li><a href="/sitemap-index.xml" class="story-link">Site Map</a></li>
-          <li><a href="/contact/" class="story-link">Get in Touch</a></li>
+          <li><a href="/contact/" class="story-link">Contact</a></li>
         </ul>
       </div>
     </div>
