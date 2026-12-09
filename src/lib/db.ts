@@ -26,6 +26,8 @@ const tables = {
     "highlights",
     "specs",
     "faqs",
+    // 1 = hidden from search engines (product never confirmed); set in pim sync/config/mysecure-pages.json.
+    "noindex",
   ],
   offers: ["product_id", "retailer", "price", "original_price", "affiliate_url", "in_stock"],
   direct_links: ["product_id", "retailer", "url", "price", "checked_at"],
@@ -55,3 +57,8 @@ const statement = (sql: string, args: SQLInputValue[] = []) => ({
 });
 
 export const db = { prepare: (sql: string) => statement(sql) };
+
+/** Merged duplicate product pages: old slug -> the slug of the page kept for the same product (301). */
+export const productRedirects = new Map(
+  ((catalog as unknown as { redirects?: { from: string; to: string }[] }).redirects ?? []).map((r) => [r.from, r.to]),
+);

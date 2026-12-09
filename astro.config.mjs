@@ -11,7 +11,7 @@ import { priceHistoryPlugin } from "./src/lib/price-history-build.mjs";
 
 import node from "@astrojs/node";
 
-/** @type {{ products: { slug: string }[], brands: { slug: string }[] }} */
+/** @type {{ products: { slug: string, noindex?: number }[], brands: { slug: string }[] }} */
 const catalog = JSON.parse(readFileSync(new URL("./data/catalog.json", import.meta.url), "utf8"));
 
 export default defineConfig({
@@ -20,7 +20,8 @@ export default defineConfig({
     sitemap({
       // Product pages are rendered by the server, so the sitemap cannot find them by itself.
       customPages: [
-        ...catalog.products.map((p) => `/products/${p.slug}/`),
+        // Pages hidden from search engines (noindex) stay out of the sitemap.
+        ...catalog.products.filter((p) => !p.noindex).map((p) => `/products/${p.slug}/`),
         ...catalog.brands.map((b) => `/brands/${b.slug}/`),
         ...productCategories.map((c) => `/categories/${c.slug}/`),
       ].map((path) => siteConfig.siteUrl + path),

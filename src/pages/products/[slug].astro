@@ -1,7 +1,7 @@
 ---
 export const prerender = false;
 
-import { db } from "@/lib/db";
+import { db, productRedirects } from "@/lib/db";
 import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
@@ -18,6 +18,10 @@ import RelatedProductsSlider from "@/components/RelatedProductsSlider.astro";
 
 const { slug } = Astro.params;
 
+// A merged duplicate: send visitors and search engines to the page kept for the same product.
+const movedTo = slug ? productRedirects.get(slug) : undefined;
+if (movedTo) return Astro.redirect(`/products/${movedTo}/`, 301);
+
 interface Product {
   id: number;
   slug: string;
@@ -27,6 +31,7 @@ interface Product {
   highlights: string | null;
   specs: string | null;
   faqs: string | null;
+  noindex: number | null;
   image_url: string | null;
   mpn: string | null;
   upc: string | null;
@@ -84,7 +89,7 @@ let popular: RelatedProduct[] = [];
 if (db && slug) {
   const row = await db
     .prepare(
-      `SELECT p.id, p.slug, p.title, p.description, p.content, p.highlights, p.specs, p.faqs,
+      `SELECT p.id, p.slug, p.title, p.description, p.content, p.highlights, p.specs, p.faqs, p.noindex,
               p.image_url, p.mpn, p.upc, p.ean, p.asin,
               b.name AS brand_name, b.slug AS brand_slug,
               c.name AS category_name, c.slug AS category_slug
@@ -314,7 +319,7 @@ const productSchema = {
 };
 ---
 
-<BaseLayout title={title} description={description} structuredData={productSchema}>
+<BaseLayout title={title} description={description} structuredData={productSchema} noindex={product.noindex === 1}>
   <SiteHeader posts={allPosts} />
 
   <main id="content" class="min-h-screen">
