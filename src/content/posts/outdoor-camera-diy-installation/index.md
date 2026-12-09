@@ -2,9 +2,9 @@
 title: "How to Install an Outdoor Security Camera Yourself in 8 Steps"
 seo:
   title: "Install an Outdoor Security Camera Yourself: 8 Steps"
-  description: "Fit an outdoor security camera yourself: tools, Wi-Fi checks, mounting height, drilling into brick or wood, power, privacy rules and securing the account."
+  description: "Tools, drill bits, Wi-Fi checks, mounting height, glare and privacy rules for fitting an outdoor security camera yourself, from Ring, Nest and Arlo guidance."
   canonical: "https://mysecure.homes/articles/outdoor-camera-diy-installation"
-excerpt: "The tools you need, what's in the box, mounting height, Wi-Fi checks, drilling by wall type, power options, privacy rules and account security, all taken from manufacturer, police and regulator guidance."
+excerpt: "The tools, drill bits, Wi-Fi checks, mounting height and privacy rules you need to fit an outdoor security camera yourself, based on Ring, Google Nest and Arlo guidance."
 category: "Outdoor Security"
 date: 2024-06-21
 author:
@@ -20,153 +20,165 @@ trending: false
 draft: false
 ---
 
-To install an outdoor camera yourself, you need a [Phillips screwdriver and a drill](https://ring.com/support/articles/79grg/installing-outdoor-cam-stick-up-cam-3rd-gen-for-battery-or-solar-use) for masonry, plus the screws and anchors from the box. Set it up [in the app first](https://support.google.com/googlenest/answer/10919314?hl=en&ref_topic=9300124). Check the Wi-Fi at the spot. Mount it [at least 2 m high, angled slightly down](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips). Then confirm the view in the app and secure the account.
+To install an outdoor camera yourself, you'll need a drill, a [masonry bit for brick, stucco or concrete](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery), and the [wall plate, anchors and screws from the box](https://support.google.com/googlehome/answer/10919314?hl=en). Add the camera to its app before you mount it. Check the Wi-Fi at the spot. Then mount it about 2 m high, [tilted slightly down](https://support.google.com/googlenest/answer/9208999?hl=en).
 
-**The 8 steps at a glance**
+## The 8 steps at a glance
 
-1. Charge the battery and add the camera to the app.
+1. Charge the battery and add the camera to its app.
 2. Check the Wi-Fi signal where the camera will go.
 3. Choose the height and angle.
 4. Rule out glare, glass and views of other people's property.
 5. Drill and fit the mounting plate.
 6. Run and fix the power cable, if you use one.
-7. Check the view in Live View, by day and at night.
 8. Change passwords, turn on updates and review router settings.
 
-**Which power option suits you?**
+## Which power option suits you?
 
-- **Battery only:** no cable to run. A full charge takes [around 5 to 10 hours](https://ring.com/gb/en/support/articles/03vq7/doorbell-security-camera-faq), depending on whether you charge from a USB port or a wall outlet.
-- **Plug-in:** a cable runs to an adapter, and you [screw the adapter to the wall](https://ring.com/support/articles/dm7hq/Installing-Stick-Up-Cam-gen-3-plugin).
-- **Battery and plug-in together:** the Ring Outdoor Cam supports this, and Ring calls it [Dual Power mode](https://ring.com/support/articles/79grg/installing-outdoor-cam-stick-up-cam-3rd-gen-for-battery-or-solar-use).
-- **Hard-wired:** you'll need the power off at the fuse box, and the law where you live [may require a qualified electrician](https://ring.com/gb/en/support/articles/03vq7/doorbell-security-camera-faq).
+Ring sells cameras in [three power types: battery-powered, plug-in and hardwired](https://ring.com/support/articles/03vq7/Ring-Video-Doorbell-and-Security-Camera-Frequently-Asked-Questions). Each one changes how the install goes.
 
-Ring cameras are the wrong choice if your only internet is a phone hotspot. Ring devices [won't work with a mobile phone hotspot](https://ring.com/gb/en/support/articles/03vq7/doorbell-security-camera-faq).
+- **Battery:** no cable to run. A full recharge takes [4 to 10 hours, depending on the device](https://ring.com/support/articles/03vq7/Ring-Video-Doorbell-and-Security-Camera-Frequently-Asked-Questions).
+- **Plug-in:** Ring says to [choose a location near an outlet](https://ring.com/support/articles/8nyla/installing-outdoor-cam-2k-plug-in). If there's no socket close to the spot you want, this option gets awkward.
+- **Hardwired:** the law where you live may require [permits plus professional installation](https://ring.com/support/articles/03vq7/Ring-Video-Doorbell-and-Security-Camera-Frequently-Asked-Questions). That makes it the wrong pick for a weekend DIY job unless you've checked local rules.
 
-## What tools and parts do you need, and what comes in the box?
+One more check before you buy. Ring devices [won't work with a mobile phone hotspot](https://ring.com/support/articles/03vq7/Ring-Video-Doorbell-and-Security-Camera-Frequently-Asked-Questions). If a hotspot is your only internet, a Ring camera is the wrong choice.
 
-The tool list is short. Ring lists two tools for its Outdoor Cam: a Phillips-head screwdriver and an optional drill with a [6 mm (0.24 in) bit](https://ring.com/support/articles/79grg/installing-outdoor-cam-stick-up-cam-3rd-gen-for-battery-or-solar-use). Google's list for the Nest Cam (battery) is longer. It covers a [Phillips screwdriver, a power drill, a 2 mm pilot bit, a 6.5 mm (¼ in) bit for wall anchors, a 13 mm bit for passing a cable through a wall, and a ladder](https://support.google.com/googlenest/answer/10919314?hl=en&ref_topic=9300124).
+::product:blink-outdoor-4-wireless-smart-security-cameras-3-pack::
 
-Here's what the manufacturers say comes in the box:
+## What tools and drill bits do you need, and what comes in the box?
 
-- **Nest Cam (battery):** a [wall plate, wall anchors and screws](https://support.google.com/googlenest/answer/10919314?hl=en&ref_topic=9300124).
-- **Ring Outdoor Cam:** mounting screws and [wall clips for the cable](https://ring.com/support/articles/79grg/installing-outdoor-cam-stick-up-cam-3rd-gen-for-battery-or-solar-use).
-- **Ring plug-in models:** screws to [fix the power adapter to the wall](https://ring.com/support/articles/dm7hq/Installing-Stick-Up-Cam-gen-3-plugin).
+Bit sizes differ by model, so read your own camera's list. Here's what the makers state:
 
-Ring says to use [only the included mounting screws](https://ring.com/support/articles/79grg/installing-outdoor-cam-stick-up-cam-3rd-gen-for-battery-or-solar-use), so don't swap them for screws from your toolbox. Google sells its weatherproof cable as an optional extra, in [16 ft (5 m) or 33 ft (10 m) lengths](https://support.google.com/googlenest/answer/10919314?hl=en&ref_topic=9300124).
+- **Ring Outdoor Cam Plus (battery):** a drill with a [1/4 in (6 mm) masonry bit, listed as optional](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery).
+- **Ring Outdoor Cam 2K Plug-In:** a smaller [3/16 in (5 mm) masonry bit, also optional](https://ring.com/support/articles/8nyla/installing-outdoor-cam-2k-plug-in).
+- **Nest Cam (battery):** a [¼ in (6.5 mm) bit for the wall anchors and a ½ in (13 mm) bit](https://support.google.com/googlehome/answer/10919314?hl=en) if you need to pass a power cable through a wall.
 
-## Should you set it up in the app before or after mounting?
+In the box, the Nest Cam (battery) comes with [a wall plate, wall anchors and screws](https://support.google.com/googlehome/answer/10919314?hl=en). The Ring Outdoor Cam Plus includes [wall anchors](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery) for masonry. Ring's plug-in model adds [cable clips](https://ring.com/support/articles/8nyla/installing-outdoor-cam-2k-plug-in) for fixing the power lead to the wall.
 
-Before. Google says to [add the Nest Cam (battery) to the Google Home app before you install it](https://support.google.com/googlenest/answer/10919314?hl=en&ref_topic=9300124).
+## Should you set up the camera in the app before or after mounting it?
 
-Charge the battery first too. Ring's Quick Release Battery is full [when only the green light stays lit](https://ring.com/support/articles/dm7hq/Installing-Stick-Up-Cam-gen-3-plugin). Peel the protective film off the camera before it goes up. If you leave it on, [motion detection and the view won't work properly](https://ring.com/support/articles/79grg/installing-outdoor-cam-stick-up-cam-3rd-gen-for-battery-or-solar-use).
+Before. Google says to [add the Nest Cam (battery) to the Google Home app before you install it](https://support.google.com/googlehome/answer/10919314?hl=en).
 
-## How do you check the Wi-Fi is strong enough at the spot?
+Ring's order is similar. Its steps start with [fully charging the battery](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery). Next you download the app and scan the QR code. Only after that do you choose a location. Doing it this way round means you can test the camera at the spot before a single hole goes in the wall.
 
-Do this before you drill. Arlo advises [three or four bars of signal](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips) where the camera will sit. A weak connection matters. When a Ring device goes offline, you [can't see live video, get alerts or record events](https://ring.com/support/articles/01k1y/How-To-Improve-Ring-Device-Internet-Connection).
+## How do you check the Wi-Fi signal, and should you use 2.4 GHz or 5 GHz?
 
-On the 2.4 GHz vs 5 GHz choice:
+Take the set-up camera to the exact spot and look at the signal icon in the app. Arlo says to aim for [three or four bars of signal strength](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips) where the camera will sit.
 
-- [All Ring devices work on 2.4 GHz](https://ring.com/gb/en/support/articles/03vq7/doorbell-security-camera-faq), but only some can use 5 GHz.
-- If a camera keeps disconnecting, Ring suggests [trying a 2.4 GHz network instead of 5 GHz](https://ring.com/support/articles/01k1y/How-To-Improve-Ring-Device-Internet-Connection).
-- Running [more than one Wi-Fi router](https://ring.com/support/articles/01k1y/How-To-Improve-Ring-Device-Internet-Connection) can cause connection problems with Ring devices.
+Walls matter. Arlo notes that range drops with [each wall, ceiling or other major obstruction](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips) between the camera and the router. A spot on the far side of the house, behind two brick walls, is the one to test hardest.
 
-Use WPA2 encryption on your network where you can. Ring recommends it [over the older WEP standard](https://ring.com/gb/en/support/articles/03vq7/doorbell-security-camera-faq).
+On frequency, [all Ring devices work on 2.4 GHz](https://ring.com/support/articles/03vq7/Ring-Video-Doorbell-and-Security-Camera-Frequently-Asked-Questions), and only some also support 5 GHz. Check whether your model is dual-band. If it isn't, it has to join your 2.4 GHz network.
 
 ## How high and at what angle should you mount the camera?
 
-Go head height or a bit above, tilted down. Arlo recommends [at least 7 ft (2 m), aimed slightly downward](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips). Google suggests [6 to 6.5 ft (1.8 to 2 m)](https://support.google.com/googlenest/answer/9208999) for the Nest Cam (battery). It also says a slight downward angle catches faces, even under a hat. Keep the area you care about close. An average-height adult should be [no more than 20 ft away](https://support.google.com/googlenest/answer/9208999) for good detail.
+Aim for roughly head height or a bit above, tilted down. The makers differ slightly:
 
-Think about which way people will walk. Arlo's sensor is [much more sensitive to side-to-side movement](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips) than to someone walking straight at the camera. Aim it so people cross the frame.
+- Google recommends [6 to 6.5 ft (1.8 to 2 m)](https://support.google.com/googlenest/answer/9208999?hl=en) for the Nest Cam (battery).
+- Arlo recommends [at least 7 feet (2 meters)](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips), aimed slightly downward.
 
-Height also helps against tampering. Secured by Design says cameras should be [placed where they aren't easily reached](https://www.securedbydesign.com/guidance/crime-prevention-advice/vehicle-crime/cctv-security-advice). In high-crime areas they may need vandal-resistant housings. Going higher with a Nest Cam? Above 6.5 ft (2 m), Google says to [fit the secure loop accessory](https://support.google.com/googlenest/answer/10919314?hl=en&ref_topic=9300124). For more on coverage, see our [camera placement guide](/articles/home-security-camera-placement).
+Follow your own brand's figure. For Nest, height is also a safety point. Google's safety guide says to [install no more than 2 m (6.5 ft) above the floor](https://support.google.com/product-documentation/answer/10748606?hl=en) unless the camera is permanently secured, because a falling camera could hurt someone. Above that height, use the [secure loop accessory](https://support.google.com/googlehome/answer/10919314?hl=en).
 
-## Where should you avoid pointing it?
+Tilt the camera so it [can see people's faces, even under a hat](https://support.google.com/googlenest/answer/9208999?hl=en). Keep the area you care about close. Google says an average-height adult should be [no more than 20 ft away](https://support.google.com/googlenest/answer/9208999?hl=en) for good detail.
 
-Start with light. Google says to [avoid backlighting](https://support.google.com/googlenest/answer/9208999) and to mount the camera in shade, such as under an eave. Leave room around the lens, though. Walls, light fittings or eaves [within 2.5 in (6.4 cm)](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips) of the camera can cause glare or hazy video, especially at night.
+Think about the path people walk. Arlo's motion sensor is [much more sensitive to side-to-side movement](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips) than to someone walking straight at the camera. Angle it so visitors cross the frame.
 
-Glass is another one. Arlo's motion sensor works worse [through glass, plastic or a mirror](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips).
+In high-crime areas, Secured by Design says cameras should sit where they're [not easily accessible](https://www.securedbydesign.com/guidance/crime-prevention-advice/vehicle-crime/cctv-security-advice). They may also need vandal-resistant housings.
 
-Plants grow. Secured by Design says to plan for [growth through the seasons](https://www.securedbydesign.com/guidance/crime-prevention-advice/vehicle-crime/cctv-security-advice) so a shrub doesn't block the view in summer.
+## Where should you avoid pointing the camera?
+
+Google says to [avoid backlighting](https://support.google.com/googlenest/answer/9208999?hl=en) and to mount the camera in shade, such as under an eave, or fit a small shade above it. If glare persists, move the camera a little higher and angle it further down.
+
+Don't tuck it in too tightly, though. Walls, light fittings or eaves within [2.5 inches (6.4 cm)](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips) of the camera's sides or front can cause glare or hazy video, mostly at night. Ring also says to avoid spots where [nearby objects can interfere with the field of view](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery).
+
+Other spots to avoid:
+
+- **Through glass:** Arlo's motion sensor [performs worse through glass, plastic or a mirror](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips). Mount the camera outside rather than in a window.
+- **Facing a busy street:** every passing car [sets the camera off](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips), which can drain a battery.
+- **Behind growing plants:** Secured by Design says to plan for [growth through the seasons](https://www.securedbydesign.com/guidance/crime-prevention-advice/vehicle-crime/cctv-security-advice) so a shrub doesn't block the view in summer.
+- **Neighbours' property:** keep the view [inside your property boundaries](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips). The legal side is covered further down.
+
+The goal, in Secured by Design's words, is [images of recognition quality](https://www.securedbydesign.com/guidance/crime-prevention-advice/vehicle-crime/cctv-security-advice) that light doesn't spoil. Our [camera placement guide](/articles/home-security-camera-placement) covers spot-by-spot coverage in more detail.
 
 ## How do you drill and mount on wood, brick, stucco or concrete?
 
-Check what's behind the wall first. Ring warns: [don't drill into your home's electrical wiring](https://ring.com/support/articles/79grg/installing-outdoor-cam-stick-up-cam-3rd-gen-for-battery-or-solar-use), and avoid spots with wiring behind the plate. If you're drilling right through the wall for a cable, Google says to check the hole won't [interfere with wiring or plumbing](https://support.google.com/googlenest/answer/10919314?hl=en&ref_topic=9300124). Call an electrician or plumber if you're unsure.
+Check what's behind the wall first. Google says to make sure a hole [doesn't interfere with your home's wiring or plumbing](https://support.google.com/googlehome/answer/10919314?hl=en). If you're not sure, call an electrician or plumber before drilling.
 
-Then mount by surface:
+Then work through it:
 
-- **Wood:** screw the mounting plate [straight into the wall](https://ring.com/support/articles/79grg/installing-outdoor-cam-stick-up-cam-3rd-gen-for-battery-or-solar-use). No pilot holes needed.
-- **Concrete, brick or stucco:** hold the plate up as a guide and mark four holes. Drill [6 mm pilot holes](https://ring.com/support/articles/79grg/installing-outdoor-cam-stick-up-cam-3rd-gen-for-battery-or-solar-use), then fix the plate with the included mounting screws.
+1. Hold the mounting plate against the wall as a guide and mark the screw holes. For the Ring plug-in camera, leave [5.5 in (14 cm) of space in every direction](https://ring.com/support/articles/8nyla/installing-outdoor-cam-2k-plug-in).
+2. On stucco, brick or concrete, drill with a [masonry bit and fit the included wall anchors](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery). Use the bit size your model lists.
+3. On wood or any other surface, Google's rule applies: use [screws and anchors suited to your wall type](https://support.google.com/product-documentation/answer/10748606?hl=en), and follow local building regulations.
+4. Screw the plate on and attach the camera.
 
-Victoria Police advises [attaching the camera securely to the house](https://www.police.vic.gov.au/installing-cctv). The Ring Outdoor Cam has [two security screw locations](https://ring.com/support/articles/dm7hq/Installing-Stick-Up-Cam-gen-3-plugin) to help with this.
+## What are your power options, and how do you run the cable outdoors?
 
-## How do you power the camera and run the cable?
+A battery camera skips this step. For a plug-in camera, Ring says to [anchor the power cable to the wall or ceiling with the included cable clips](https://ring.com/support/articles/8nyla/installing-outdoor-cam-2k-plug-in). Keep the rubber cap from the power port somewhere safe. Push it back in whenever the power adapter isn't connected.
 
-For Ring's plug-in adapter outdoors, press PUSH to take off the indoor faceplate. Then [connect the outdoor power cable until it clicks](https://ring.com/support/articles/dm7hq/Installing-Stick-Up-Cam-gen-3-plugin). Screw the adapter to the wall with the supplied screws.
+Nest sells an optional weatherproof cable in [16 ft (5 m) or 33 ft (10 m) lengths](https://support.google.com/googlehome/answer/10919314?hl=en). It can plug in indoors or into a weatherproof outdoor outlet. To pass it through a wall, use the ½ in bit from the tools list. The Nest charger cable is a different matter: it's [not water resistant](https://support.google.com/product-documentation/answer/10748606?hl=en) and shouldn't be exposed to liquids, so don't use it outside.
 
-Fix the cable along the wall with the [included wall clips](https://ring.com/support/articles/79grg/installing-outdoor-cam-stick-up-cam-3rd-gen-for-battery-or-solar-use). On brick or stucco, drill 6 mm holes and fit anchors before the clips go on. Google's weatherproof cable can plug in [indoors or into a weatherproof outdoor outlet](https://support.google.com/googlenest/answer/10919314?hl=en&ref_topic=9300124).
+Hardwiring is where DIY stops for many people. Ring says to [turn off the power at the breaker](https://ring.com/support/articles/03vq7/Ring-Video-Doorbell-and-Security-Camera-Frequently-Asked-Questions) before working with any wires, and to check local laws and building codes first. Our piece on [Ring power options](/articles/ring-security-system-power) compares the choices.
 
-For anything hard-wired, [switch off power at the breaker or fuse box](https://ring.com/gb/en/support/articles/03vq7/doorbell-security-camera-faq) before you start, because of the shock risk. Our piece on [Ring power options](/articles/ring-security-system-power) goes into more detail.
+## How do you secure the camera and your account?
+
+The UK's National Cyber Security Centre (NCSC) gives a short list. Start with the password. If the camera has a default one, [change it to a secure one](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home). Three random words you'll remember work well.
+
+Then:
+
+- **Updates:** update the camera regularly, and [switch on automatic updates](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) if offered.
+- **Router:** consider [disabling UPnP and port forwarding](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home). Your router's manual or maker's website explains how. The trade-off is that turning off UPnP may stop some things working, such as online gaming and media servers. Other smart devices can be affected too.
+- **Remote viewing:** if you don't need to watch footage over the internet, the NCSC recommends [turning that feature off](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home).
+
+If you're still choosing a camera, Secured by Design recommends products with its [Secure Connected Device accreditation](https://www.securedbydesign.com/guidance/crime-prevention-advice/vehicle-crime/cctv-security-advice). Bear in mind that Secured by Design runs that scheme itself.
 
 ## What privacy rules apply to an outdoor camera?
 
-Keep the view on your own land. Arlo says to [limit the field of view to your property](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips) and avoid neighbouring premises. It also says to avoid public leisure spots like parks, benches or café tables. Victoria Police gives the same advice on [neighbours' property](https://www.police.vic.gov.au/installing-cctv). It also suggests covering entry points, the driveway and the street in front of your house.
+Keeping the view on your own land is the simplest route. In the UK, the Information Commissioner's Office (ICO) says [data protection law applies](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/) once your camera captures someone else's property, a public area or a communal space. That covers the street in front of your house.
 
-In the UK, that street view has legal consequences. The ICO says [data protection law applies](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/) once your camera captures someone else's property, a public area or a communal space. You then need to tell people you use CCTV, for example with a sign. People you've recorded can also make requests, such as asking for footage. The owner should usually respond [within one calendar month](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/).
+If that happens, the ICO says you must:
 
-The ICO notes this guidance is [under review because of the Data (Use and Access) Act](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/) and may change. Outside the UK, check local rules. Some regions [require signs](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips) telling people the area is monitored.
+- let people know you use CCTV, for example with a sign;
+- delete the footage regularly, automatically, or both.
 
-## How do you secure the camera against hackers?
-
-Start with the password. The UK NCSC warns that some cameras ship with [well-known or guessable defaults like admin or 00000](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home). Change it. The NCSC suggests joining three random words you'll remember.
-
-Then work through the rest of the NCSC's advice:
-
-- Update the camera regularly, and [switch on automatic updates](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) if offered.
-- Consider turning off UPnP and port forwarding on your router. Your router's manual explains how.
-- If you don't need remote viewing, the NCSC recommends turning it off.
-
-If you're still choosing a camera, Secured by Design recommends products with its [Secure Connected Device accreditation](https://www.securedbydesign.com/guidance/crime-prevention-advice/vehicle-crime/cctv-security-advice). Bear in mind that Secured by Design runs that scheme.
-
-Last, open [Live View in the app](https://ring.com/support/articles/dm7hq/Installing-Stick-Up-Cam-gen-3-plugin) and rotate the camera until it covers the area you want. Check it again after dark. Victoria Police says images must be [clear enough to identify offenders](https://www.police.vic.gov.au/installing-cctv), day and night. If alerts misfire afterwards, see [how to fix motion alerts](/articles/fix-motion-alerts-now).
+The ICO adds that this guidance is [under review because of the Data (Use and Access) Act](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/) and may change. Face identification brings its own rules. Google says that depending on where you live, you [might need consent](https://support.google.com/googlenest/answer/9208999?hl=en) before your camera helps identify visitors.
 
 ## FAQ
 
-**Will a battery camera keep working in winter?**
-Ring says its battery cameras are generally rated for [-20 °C to 50 °C](https://ring.com/gb/en/support/articles/03vq7/doorbell-security-camera-faq).
+### Is an outdoor camera waterproof?
 
-**Can I point the camera out of a window instead of mounting it outside?**
-You can, but Google says it [might perform more poorly](https://support.google.com/googlenest/answer/9208999).
+Not necessarily. The Nest Cam (battery) is [rated IP54 weather resistant but is not waterproof](https://support.google.com/product-documentation/answer/10748606?hl=en).
 
-**Do I need visitors' consent to record them?**
-In the UK, the ICO says [consent will rarely be required](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/) for home CCTV. Face recognition is different: in some places you may need [consent to identify visitors](https://support.google.com/googlenest/answer/9208999).
+### Will the camera work in freezing or hot weather?
 
-**How much footage should I keep?**
-For evidence, Secured by Design recommends [31 days of recording and storage](https://www.securedbydesign.com/guidance/crime-prevention-advice/vehicle-crime/cctv-security-advice). Our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) covers the options.
+Within limits. Google says the Nest Cam works best between [–4° and 104° F (–20° and 40° C)](https://support.google.com/product-documentation/answer/10748606?hl=en). Store it between –4° and 140° F (–20° and 60° C).
 
-**Is a dummy camera a cheap alternative?**
-Victoria Police advises [making cameras visible and not using fake ones](https://www.police.vic.gov.au/installing-cctv).
+### Can I reuse the mounting plate from my old Ring camera?
 
-**Does the camera need upkeep once it's up?**
-Yes. Secured by Design says to check cameras regularly, for example [clearing spider webs and making sure moisture isn't getting in](https://www.securedbydesign.com/guidance/crime-prevention-advice/vehicle-crime/cctv-security-advice).
+Not for the Outdoor Cam Plus. Its plate is larger, and [plates from other cameras can't be used](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery) with it.
+
+### How long should I keep recordings?
+
+For footage to be useful as evidence, Secured by Design says a system should be able to [record and store 31 days](https://www.securedbydesign.com/guidance/crime-prevention-advice/vehicle-crime/cctv-security-advice). If you record beyond your boundary in the UK, you still need to delete footage regularly. Our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) covers where to keep it.
+
+### What if someone I recorded asks for the footage?
+
+In the UK, the ICO says the owner should usually [respond within one calendar month](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/).
 
 ## Useful resources
 
-- [Arlo: Camera placement tips](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips) - height, motion direction, glare, Wi-Fi bars and privacy advice
-- [Google Nest: Camera placement](https://support.google.com/googlenest/answer/9208999) - mounting heights, face capture, shade and backlighting
-- [NCSC: Smart security cameras](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) - how to change default passwords, turn on automatic updates and adjust router settings
-- [ICO: Domestic CCTV guidance](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/) - UK rules when your camera records beyond your boundary
-- [Ring: Improve device internet connection](https://ring.com/support/articles/01k1y/How-To-Improve-Ring-Device-Internet-Connection) - fixing dropouts and Wi-Fi band choices
+- [Ring: Installing Outdoor Cam Plus (battery)](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery) - tools, set-up order and masonry mounting steps
+- [Google Nest: camera placement](https://support.google.com/googlenest/answer/9208999?hl=en) - height, angle, glare and backlighting advice
+- [Arlo: Camera Placement Tips](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips) - signal strength, motion sensor behaviour and spots to avoid
+- [NCSC: Smart security cameras](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) - how to set a secure password, turn on updates and change router settings
+- [ICO: Domestic CCTV guidance](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/) - UK rules when your camera sees beyond your boundary
 
 ## Sources
 
-- [Ring: Installing Outdoor Cam for battery or solar use](https://ring.com/support/articles/79grg/installing-outdoor-cam-stick-up-cam-3rd-gen-for-battery-or-solar-use)
-- [Ring: Installing Stick Up Cam plug-in](https://ring.com/support/articles/dm7hq/Installing-Stick-Up-Cam-gen-3-plugin)
-- [Ring: Improve device internet connection](https://ring.com/support/articles/01k1y/How-To-Improve-Ring-Device-Internet-Connection)
-- [Ring: Doorbell and security camera FAQ](https://ring.com/gb/en/support/articles/03vq7/doorbell-security-camera-faq)
-- [Arlo: Camera placement tips](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips)
-- [Google Nest: Camera placement](https://support.google.com/googlenest/answer/9208999)
-- [Google Nest: Install Nest Cam (battery)](https://support.google.com/googlenest/answer/10919314?hl=en&ref_topic=9300124)
-- [NCSC: Smart security cameras](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home)
-- [ICO: Domestic CCTV guidance](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/)
-- [Victoria Police: Installing CCTV](https://www.police.vic.gov.au/installing-cctv)
+- [Ring: Installing Outdoor Cam Plus (battery)](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery)
+- [Ring: Installing Outdoor Cam 2K Plug-In](https://ring.com/support/articles/8nyla/installing-outdoor-cam-2k-plug-in)
+- [Ring: Video Doorbell and Security Camera FAQ](https://ring.com/support/articles/03vq7/Ring-Video-Doorbell-and-Security-Camera-Frequently-Asked-Questions)
+- [Google: Install Nest Cam (battery)](https://support.google.com/googlehome/answer/10919314?hl=en)
+- [Google: Nest Cam safety and product information](https://support.google.com/product-documentation/answer/10748606?hl=en)
+- [Google Nest: camera placement](https://support.google.com/googlenest/answer/9208999?hl=en)
+- [Arlo: Camera Placement Tips](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips)
+- [NCSC: Smart security cameras: using them safely in your home](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home)
+- [ICO: Domestic CCTV systems guidance](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/)
 - [Secured by Design: CCTV security advice](https://www.securedbydesign.com/guidance/crime-prevention-advice/vehicle-crime/cctv-security-advice)
