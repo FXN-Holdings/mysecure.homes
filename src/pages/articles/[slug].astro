@@ -1,12 +1,9 @@
 ---
 import { Image, getImage } from "astro:assets";
 import { getCollection } from "astro:content";
-import Icon from "@/components/Icon.astro";
 import NewsletterSignup from "@/components/NewsletterSignup.astro";
 import PostCard from "@/components/PostCard.astro";
-import ReadingTime from "@/components/ReadingTime.astro";
 import ShareButton from "@/components/ShareButton.astro";
-import ShareRail from "@/components/ShareRail.astro";
 import ShareSheet from "@/components/ShareSheet.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
@@ -170,96 +167,125 @@ const structuredData = [
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <article class="mx-auto max-w-site px-6 pt-10 pb-16 lg:px-10">
-      <header class="opener">
-        <div>
-          <a
-            href={categoryHref}
-            class:list={["category-chip text-[13px]", categoryAccent[data.category]]}
-          >
-            {data.category}
-          </a>
-        </div>
-        <h1 class="mt-5 max-w-5xl font-display text-[2.5rem]! leading-tight font-bold text-balance">
-          {data.title}
-        </h1>
-        <p class="mt-5 max-w-3xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          {data.excerpt}
-        </p>
+    <article>
+      {/* ── Post header: breadcrumb, badges, title, dek, meta, cover image ── */}
+      <header class="mx-auto mt-8 max-w-site px-5 sm:px-6 lg:mt-14 lg:px-10">
+        <div class="mx-auto max-w-4xl space-y-5">
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" class="text-sm text-muted-foreground">
+            <ol class="flex flex-wrap items-center gap-2">
+              <li>
+                <a
+                  href="/"
+                  class="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
+                  >Home</a
+                >
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <a
+                  href={categoryHref}
+                  class="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
+                  >{data.category}</a
+                >
+              </li>
+            </ol>
+          </nav>
 
-        <div
-          class="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-t border-border pt-4"
-        >
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px]">
-            <span class="inline-flex min-w-0 items-center gap-1.5 text-muted-foreground">
-              <Icon name="user" class="h-3 w-3" />
-              By <a
-                href={authorHref(data.author.name)}
-                class="story-link text-foreground hover:text-primary">{data.author.name}</a
-              >
-            </span>
-            <span class="text-muted-foreground/50" aria-hidden="true">/</span>
-            <time
-              class="inline-flex min-w-0 items-center gap-1.5 text-muted-foreground"
-              datetime={data.date.toISOString()}
+          {/* Category badges */}
+          <div class="flex flex-wrap items-center gap-2">
+            <a
+              href={categoryHref}
+              class:list={["category-chip text-[13px]", categoryAccent[data.category]]}
             >
-              <Icon name="calendar" class="h-3 w-3" />
-              {formatDate(data.date, "long")}
-            </time>
-            <span class="text-muted-foreground/50" aria-hidden="true">/</span>
-            <span class="inline-flex min-w-0 items-center gap-1.5 text-muted-foreground">
-              <Icon name="clock" class="h-3 w-3" />
-              {readMinutes} min read
-            </span>
+              {data.category}
+            </a>
           </div>
 
-          <ShareButton />
-        </div>
-      </header>
+          {/* Title */}
+          <h1
+            class="max-w-4xl text-[2rem] leading-[1.22] font-bold tracking-tight text-pretty lg:text-[2.75rem] lg:leading-[1.205]"
+          >
+            {data.title}
+          </h1>
 
-      <figure class="mt-10">
-        <div class="story-frame settle h-[clamp(260px,42vw,540px)]">
+          {/* Dek / excerpt */}
+          <p class="text-base leading-[1.7] text-muted-foreground">
+            {data.excerpt}
+          </p>
+
+          {/* Divider */}
+          <hr class="w-full border-t border-black/10 dark:border-white/10" />
+
+          {/* Author + meta + share */}
+          <div class="flex min-w-0 flex-wrap items-center gap-5">
+            <div class="article-meta-author relative flex min-w-0 max-w-full items-center text-sm">
+              <span class="article-author-avatar" aria-hidden="true">
+                {data.author.name.charAt(0).toUpperCase()}
+              </span>
+              <div class="ms-3 min-w-0">
+                <p class="block font-semibold text-foreground">{data.author.name}</p>
+                <div
+                  class="mt-1.5 flex flex-wrap items-center gap-x-2 text-[14px] leading-[21px] text-muted-foreground"
+                >
+                  <span class="whitespace-nowrap">
+                    <time datetime={data.date.toISOString()}
+                      >Published {formatDate(data.date, "long")}</time
+                    >
+                  </span>
+                  <span aria-hidden="true">•</span>
+                  <span class="whitespace-nowrap">{readMinutes} min read</span>
+                </div>
+              </div>
+              <a
+                href={authorHref(data.author.name)}
+                class="absolute inset-0"
+                aria-label={`Author: ${data.author.name}`}></a>
+            </div>
+            <div class="ms-auto">
+              <ShareButton />
+            </div>
+          </div>
+        </div>
+
+        {/* Cover image — full container width */}
+        <figure class="relative mt-8 sm:mt-12">
           <Image
             src={data.cover.src}
             alt={data.cover.alt}
             widths={[640, 960, 1200, 1600, 2000]}
-            sizes="(min-width: 1280px) 1216px, calc(100vw - 3rem)"
+            sizes="(min-width: 1280px) 1248px, calc(100vw - 2rem)"
             loading="eager"
             decoding="async"
-            class="h-full w-full object-cover object-center"
+            class="aspect-video w-full rounded-2xl object-cover object-center md:aspect-auto md:h-[500px]"
           />
-        </div>
-        <figcaption class="mt-2.5 text-sm text-muted-foreground">
-          Image: <a
-            href={data.cover.creditUrl}
-            rel="noreferrer"
-            class="story-link hover:text-primary">{data.cover.creditName}</a
-          >
-        </figcaption>
-      </figure>
+          <figcaption class="mt-2 text-xs text-muted-foreground">
+            Image: <a
+              href={data.cover.creditUrl}
+              rel="noreferrer"
+              class="story-link hover:text-primary">{data.cover.creditName}</a
+            >
+          </figcaption>
+        </figure>
+      </header>
 
-      <div class="mt-16 grid gap-8 lg:grid-cols-[auto_minmax(0,1.95fr)_minmax(0,1fr)] xl:gap-12">
-        <aside class="article-rail hidden self-start lg:sticky lg:block">
-          <div class="article-rail-scroll">
-            <ReadingTime minutes={readMinutes} />
-            <ShareRail title={data.title} url={articleUrl} />
-          </div>
-        </aside>
-        <div class="min-w-0">
+      {/* ── Article body + right sidebar ── */}
+      <div class="mx-auto mt-12 max-w-site flex flex-col px-5 sm:px-6 lg:flex-row lg:px-10">
+        <div class="article-main w-full min-w-0 lg:w-3/5 xl:w-2/3 xl:pe-20">
           <div class="article-body article-intro" set:html={intro} />
           {
             toc.length > 1 && (
               <nav
                 aria-labelledby="toc-heading"
-                class="my-8 rounded-lg bg-background-wash px-5 py-5 sm:px-6"
+                class="toc-box not-prose mb-8 rounded-[12px] px-7 pt-6 pb-[22px]"
               >
-                <h2
+                <p
                   id="toc-heading"
-                  class="mb-4 font-display text-2xl font-bold tracking-tight text-foreground"
+                  class="mb-3.5 text-[1.35rem] leading-tight font-bold tracking-[-0.6px] text-foreground"
                 >
                   Contents
-                </h2>
-                <ul>
+                </p>
+                <ul class="space-y-2.5">
                   {toc
                     .filter(
                       (entry) =>
@@ -268,10 +294,10 @@ const structuredData = [
                         ),
                     )
                     .map((entry) => (
-                      <li class="border-b-0">
+                      <li class="text-[16px] leading-[1.5625] text-foreground">
                         <a
                           href={`#${entry.id}`}
-                          class="block py-2 text-base font-medium leading-snug text-primary hover:underline"
+                          class="toc-link font-semibold underline decoration-1 underline-offset-[5px] hover:text-muted-foreground"
                           set:html={entry.html.replace(
                             /^\s*FAQs?\s*$/i,
                             "Frequently Asked Questions",
@@ -324,18 +350,77 @@ const structuredData = [
           </div>
         </div>
 
-        <aside class="article-rail min-w-0 self-start">
+        <aside
+          class="article-sidebar mt-12 w-full self-start lg:mt-0 lg:w-2/5 lg:ps-10 xl:w-1/3 xl:ps-0"
+        >
           <div class="space-y-10">
+            {/* ── Latest guides ── */}
             {
               latestGuides.length > 0 && (
                 <nav aria-labelledby="latest-guides-heading">
-                  <p id="latest-guides-heading" class="eyebrow mb-4 text-muted-foreground">
-                    Latest guides
-                  </p>
-                  <ul class="space-y-1 [&_h3]:text-[15px]! [&_h3]:font-medium! [&_h3]:[letter-spacing:0.2px] [&_.story-meta]:hidden">
+                  <div class="mb-4 flex items-center gap-2 text-foreground">
+                    <span aria-hidden="true" class="text-sm leading-none">
+                      ✦
+                    </span>
+                    <h2 id="latest-guides-heading" class="text-[1.2rem] leading-tight font-bold">
+                      Latest guides
+                    </h2>
+                  </div>
+                  <div class="flex flex-col gap-3">
                     {latestGuides.map((guide) => (
+                      <div class="relative flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition hover:shadow-md">
+                        <div class="min-w-0 flex-1">
+                          <a
+                            href={`/articles/${postSlug(guide)}/`}
+                            class="line-clamp-2 text-[15px] leading-snug font-bold text-foreground after:absolute after:inset-0 hover:text-primary"
+                          >
+                            {guide.data.title}
+                          </a>
+                          <p class="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+                            <time datetime={guide.data.date.toISOString()}>
+                              {formatDate(guide.data.date, "long")}
+                            </time>
+                            <span aria-hidden="true">•</span>
+                            <span>{getReadMinutes(guide)} min read</span>
+                          </p>
+                        </div>
+                        <Image
+                          src={guide.data.cover.src}
+                          alt={guide.data.cover.alt}
+                          widths={[108, 216]}
+                          sizes="108px"
+                          loading="lazy"
+                          decoding="async"
+                          class="h-[83px] w-[108px] shrink-0 rounded-xl object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </nav>
+              )
+            }
+
+            {/* ── Topics chips ── */}
+            {
+              topics.length > 0 && (
+                <nav aria-labelledby="topics-heading-side">
+                  <div class="mb-4 flex items-center gap-2 text-foreground">
+                    <span aria-hidden="true" class="text-sm leading-none">
+                      ✦
+                    </span>
+                    <h2 id="topics-heading-side" class="text-[1.2rem] leading-tight font-bold">
+                      Topics
+                    </h2>
+                  </div>
+                  <ul class="flex flex-wrap gap-2">
+                    {topics.map((topic) => (
                       <li>
-                        <PostCard post={guide} variant="horizontal" />
+                        <a
+                          href={`/article-category/${categorySlug(topic)}/`}
+                          class="inline-flex rounded-lg border border-border px-4 py-2 text-[15px] text-foreground transition hover:border-foreground"
+                        >
+                          {topic}
+                        </a>
                       </li>
                     ))}
                   </ul>
@@ -343,127 +428,67 @@ const structuredData = [
               )
             }
 
-            {
-              topics.length > 0 && (
-                <nav aria-labelledby="topics-heading" class="topics-panel">
-                  <div class="topics-panel-header">
-                    <span class="topics-panel-star" aria-hidden="true">
-                      ✦
-                    </span>
-                    <span id="topics-heading">Browse by category</span>
-                  </div>
-                  <ul class="topics-list">
-                    <li>
-                      <a href="/articles/" class="topics-item topics-item-all">
-                        <span class="topics-item-name">All articles</span>
-                        <span class="topics-count">{allPosts.length}</span>
-                      </a>
-                    </li>
-                    {topics.map((topic) => {
-                      const count = getByCategory(allPosts, topic).length;
-                      const isActive = topic === data.category;
-                      return (
-                        <li>
-                          <a
-                            href={`/article-category/${categorySlug(topic)}/`}
-                            class:list={["topics-item", isActive && "topics-item-active"]}
-                          >
-                            <span class="topics-item-emoji" aria-hidden="true">
-                              {categoryEmoji[topic] ?? "📂"}
-                            </span>
-                            <span class="topics-item-name">{topic}</span>
-                            <span class="topics-count">{count}</span>
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </nav>
-              )
-            }
-
+            {/* ── Featured posts carousel ── */}
             {
               featuredPosts.length > 0 && (
-                <nav
-                  aria-label="Featured posts"
-                  class="lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]"
-                >
-                  <div class="relative">
+                <nav aria-label="Featured posts" class="lg:sticky lg:top-7">
+                  <div class="mb-4 flex items-center gap-2 text-foreground">
+                    <span aria-hidden="true" class="text-sm leading-none">
+                      ✦
+                    </span>
+                    <h2 class="text-[1.2rem] leading-tight font-bold">Featured Posts</h2>
+                  </div>
+                  <div class="relative overflow-hidden rounded-2xl">
                     <ul
                       id="featured-posts-track"
                       data-slider-track
                       role="list"
-                      class="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth [scrollbar-width:none]"
+                      class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none]"
                     >
                       {featuredPosts.map((featured) => (
-                        <li class="w-full shrink-0 snap-start">
+                        <li class="min-w-0 shrink-0 grow-0 basis-full">
                           <a
                             href={`/articles/${postSlug(featured)}/`}
-                            class="story-tile group relative block"
+                            class="group relative block h-[250px] overflow-hidden"
                           >
-                            <div class="story-frame settle relative aspect-[4/3]">
-                              <Image
-                                src={featured.data.cover.src}
-                                alt={featured.data.cover.alt}
-                                widths={[360, 480, 640]}
-                                sizes="(min-width: 1024px) 384px, calc(100vw - 3rem)"
-                                loading="lazy"
-                                decoding="async"
-                                class="h-full w-full object-cover"
-                              />
-                              <div class="image-scrim" aria-hidden="true" />
-                              <div class="absolute inset-x-0 bottom-0 p-4">
-                                <h3 class="story-headline font-display text-base leading-snug font-bold text-balance text-white">
-                                  {featured.data.title}
-                                </h3>
-                              </div>
-                            </div>
+                            <Image
+                              src={featured.data.cover.src}
+                              alt={featured.data.cover.alt}
+                              widths={[360, 480, 640]}
+                              sizes="(min-width: 1024px) 384px, calc(100vw - 3rem)"
+                              loading="lazy"
+                              decoding="async"
+                              class="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105"
+                            />
+                            <span
+                              class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+                              aria-hidden="true"
+                            />
+                            <span class="absolute inset-x-0 bottom-0 p-5">
+                              <span class="block text-lg leading-snug font-bold text-balance text-white">
+                                {featured.data.title}
+                              </span>
+                              <span class="mt-2 block text-xs text-white/80">
+                                {featured.data.author.name} on{" "}
+                                {formatDate(featured.data.date, "long")}
+                              </span>
+                            </span>
                           </a>
                         </li>
                       ))}
                     </ul>
-                    <button
-                      type="button"
-                      data-slider-prev
-                      aria-controls="featured-posts-track"
-                      aria-label="Previous featured post"
-                      class="absolute left-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg bg-black/40 text-white backdrop-blur-sm hover:bg-black/60"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="16"
-                        height="16"
-                        aria-hidden="true"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      >
-                        <path d="M15 18l-6-6 6-6" />
-                      </svg>
-                    </button>
-                    <button
-                      type="button"
-                      data-slider-next
-                      aria-controls="featured-posts-track"
-                      aria-label="Next featured post"
-                      class="absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg bg-black/40 text-white backdrop-blur-sm hover:bg-black/60"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="16"
-                        height="16"
-                        aria-hidden="true"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      >
-                        <path d="M9 18l6-6-6-6" />
-                      </svg>
-                    </button>
+                  </div>
+                  <div class="mt-3 flex justify-center gap-2" id="featured-posts-dots">
+                    {featuredPosts.map((_, i) => (
+                      <button
+                        type="button"
+                        class:list={[
+                          "featured-dot size-2.5 rounded-full transition",
+                          i === 0 ? "bg-foreground" : "bg-border",
+                        ]}
+                        aria-label={`Go to slide ${i + 1}`}
+                      />
+                    ))}
                   </div>
                 </nav>
               )
@@ -473,7 +498,7 @@ const structuredData = [
       </div>
     </article>
 
-    <section class="reveal mx-auto max-w-site px-6 pt-16 lg:px-10">
+    <section class="reveal mx-auto max-w-site px-5 pt-16 sm:px-6 lg:px-10">
       <div class="section-rule rule-top"></div>
       <div class="mt-4 mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div class="max-w-xl">
@@ -502,6 +527,26 @@ const structuredData = [
 
 <script>
   import "@/lib/auto-slider";
+
+  // Sync featured-posts dot indicators with the slider scroll position.
+  document.addEventListener("DOMContentLoaded", () => {
+    const track = document.getElementById("featured-posts-track");
+    const dots = document.querySelectorAll<HTMLElement>("#featured-posts-dots .featured-dot");
+    if (!track || !dots.length) return;
+    const update = () => {
+      const idx = Math.round(track.scrollLeft / track.clientWidth);
+      dots.forEach((d, i) => {
+        d.classList.toggle("bg-foreground", i === idx);
+        d.classList.toggle("bg-border", i !== idx);
+      });
+    };
+    track.addEventListener("scroll", update, { passive: true });
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => {
+        track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+      });
+    });
+  });
 </script>
 
 <script>
@@ -1149,5 +1194,47 @@ const structuredData = [
   .topics-item-active .topics-count {
     background: rgb(255 255 255 / 18%);
     color: #fff;
+  }
+
+  /* ── Table of contents ── */
+  /* Light: soft indigo-50 (#eef2ff); Dark: deep navy (#1c2540) — matches reference. */
+  .toc-box {
+    background-color: #eef2ff;
+  }
+
+  :root[data-theme="dark"] .toc-box {
+    background-color: #1c2540;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .toc-box {
+      background-color: #1c2540;
+    }
+  }
+
+  /* TOC links: foreground ink, 1-px underline offset-5 (matches reference). */
+  .toc-link {
+    color: var(--foreground);
+    text-decoration-color: var(--foreground);
+  }
+
+  .toc-link:hover {
+    color: var(--muted-foreground);
+    text-decoration-color: var(--muted-foreground);
+  }
+
+  /* ── Author avatar (initial fallback) ── */
+  .article-author-avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--brand);
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1;
   }
 </style>
