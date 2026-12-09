@@ -7,6 +7,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import { siteConfig } from "@/config/site";
+import { getProductCategory } from "@/config/productCategories";
 import { barcodePath } from "@/lib/barcode";
 import { visiblePosts } from "@/lib/posts";
 import RelatedProductsSlider from "@/components/RelatedProductsSlider.astro";
@@ -179,6 +180,22 @@ const savingsPct =
 const highlights: string[] = product.highlights ? JSON.parse(product.highlights) : [];
 const specs: [string, string][] = product.specs ? JSON.parse(product.specs) : [];
 const faqs: [string, string][] = product.faqs ? JSON.parse(product.faqs) : [];
+
+// Breadcrumb category trail: the static config (same source as /categories/[slug]) carries the
+// parent/child nesting the DB's single flat category_id does not, so a child category shows both
+// levels, matching the source site's "Home \ Parent \ Child \ Product" pattern.
+const productCategory = product.category_slug ? getProductCategory(product.category_slug) : undefined;
+const parentCategory = productCategory?.parentSlug
+  ? getProductCategory(productCategory.parentSlug)
+  : undefined;
+const breadcrumbCategories = productCategory
+  ? [
+      ...(parentCategory ? [{ title: parentCategory.title, href: `/categories/${parentCategory.slug}/` }] : []),
+      { title: productCategory.title, href: `/categories/${productCategory.slug}/` },
+    ]
+  : product.category_name && product.category_slug
+    ? [{ title: product.category_name, href: `/products/category/${product.category_slug}/` }]
+    : [];
 const references = (
   [
     ["Brand", product.brand_name],
@@ -242,25 +259,20 @@ const productSchema = {
     <div class="mx-auto max-w-site px-5 pt-6 sm:px-6 lg:px-10">
       <nav
         aria-label="Breadcrumb"
-        class="flex flex-wrap items-center gap-1 text-sm text-muted-foreground"
+        class="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground"
       >
         <a href="/" class="hover:text-foreground hover:underline">Home</a>
-        <span aria-hidden="true">/</span>
-        <a href="/all-products/" class="hover:text-foreground hover:underline">Products</a>
         {
-          product.category_name && (
+          breadcrumbCategories.map((crumb) => (
             <>
-              <span aria-hidden="true">/</span>
-              <a
-                href={`/products/category/${product.category_slug}/`}
-                class="hover:text-foreground hover:underline"
-              >
-                {product.category_name}
+              <span aria-hidden="true">\</span>
+              <a href={crumb.href} class="hover:text-foreground hover:underline">
+                {crumb.title}
               </a>
             </>
-          )
+          ))
         }
-        <span aria-hidden="true">/</span>
+        <span aria-hidden="true">\</span>
         <span class="text-foreground">{product.title}</span>
       </nav>
     </div>
