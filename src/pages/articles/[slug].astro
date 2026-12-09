@@ -556,6 +556,7 @@ const structuredData = [
     }
 
     // Build the card
+    const VISIBLE = 3;
     const card = document.createElement("div");
     card.className = "further-reading-wrap";
     const heading = document.createElement("p");
@@ -565,8 +566,9 @@ const structuredData = [
     subtitle.className = "fr-subtitle";
     subtitle.textContent = "Independent sources if you want to read further:";
     const ul = document.createElement("ul");
-    usefulLinks.forEach(({ href, text, desc }) => {
+    usefulLinks.forEach(({ href, text, desc }, i) => {
       const li = document.createElement("li");
+      if (i >= VISIBLE) li.className = "fr-hidden";
       const a = document.createElement("a");
       a.href = href;
       a.textContent = text;
@@ -582,6 +584,18 @@ const structuredData = [
     card.appendChild(heading);
     card.appendChild(subtitle);
     card.appendChild(ul);
+    if (usefulLinks.length > VISIBLE) {
+      const toggle = document.createElement("a");
+      toggle.href = "#";
+      toggle.className = "fr-view-more";
+      toggle.textContent = `View more (${usefulLinks.length - VISIBLE} more)`;
+      toggle.addEventListener("click", (e) => {
+        e.preventDefault();
+        card.querySelectorAll(".fr-hidden").forEach((el) => el.classList.remove("fr-hidden"));
+        toggle.remove();
+      });
+      card.appendChild(toggle);
+    }
 
     // Remove old useful resources section content (keep heading's section clean)
     function removeSection(h: Element) {
@@ -821,8 +835,8 @@ const structuredData = [
 
   :global(.further-reading-wrap ul) {
     margin: 0;
-    padding-left: 1.25rem;
-    list-style: disc;
+    padding-left: 0;
+    list-style-type: none;
   }
 
   :global(.further-reading-wrap li) {
@@ -832,8 +846,8 @@ const structuredData = [
     color: var(--foreground);
   }
 
-  :global(.further-reading-wrap li::marker) {
-    color: var(--foreground);
+  :global(.further-reading-wrap li.fr-hidden) {
+    display: none;
   }
 
   :global(.further-reading-wrap li a) {
@@ -843,6 +857,20 @@ const structuredData = [
   }
 
   :global(.further-reading-wrap li a:hover) {
+    text-decoration: underline;
+  }
+
+  :global(.further-reading-wrap .fr-view-more) {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--primary);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  :global(.further-reading-wrap .fr-view-more:hover) {
     text-decoration: underline;
   }
 
