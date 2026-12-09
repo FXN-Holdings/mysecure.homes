@@ -1,0 +1,87 @@
+---
+import LegalPage from "@/components/LegalPage.astro";
+import { siteConfig } from "@/config/site";
+import { legal } from "@/config/legal";
+
+const email = siteConfig.email;
+---
+
+<LegalPage
+  title="Affiliate Disclosure"
+  eyebrow="How we earn money"
+  description={`How ${siteConfig.name} earns money: affiliate links to Amazon, eBay, Walmart and other stores, what that means for you, and how we keep our recommendations independent.`}
+  intro={`${siteConfig.name} is free to read. We earn money when readers buy through some of our links to stores. Here is how that works.`}
+  summary={[
+    "Many product links are affiliate links. If you buy after clicking one, we may earn a commission.",
+    "You pay the same price either way.",
+    "As an Amazon Associate we earn from qualifying purchases.",
+    "Commissions do not decide what we recommend or what our guides say.",
+  ]}
+>
+  <h2 id="how-it-works">1. How affiliate links work</h2>
+  <p>
+    When you click a link to a store on {siteConfig.name} and then buy something, the store may pay
+    us a small commission. This includes the "check price" and store buttons on our product pages
+    and product links in our guides. The commission comes out of the store's margin. It does not add
+    anything to the price you pay, and you do not have to use our links.
+  </p>
+
+  <h2 id="programs">2. Programs we take part in</h2>
+  <p>
+    {legal.businessName} takes part in affiliate programs including, but not limited to:
+  </p>
+  <ul>
+    <li>
+      the <strong>Amazon Services LLC Associates Program</strong>. As an Amazon Associate we earn from
+      qualifying purchases;
+    </li>
+    <li>the <strong>eBay Partner Network</strong>;</li>
+    <li><strong>Walmart</strong> (through the Impact affiliate network);</li>
+    <li>other stores and networks, such as Etsy and AliExpress, from time to time.</li>
+  </ul>
+  <p>
+    Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. Certain
+    content that appears on this site comes from Amazon. This content is provided "as is" and is
+    subject to change or removal at any time.
+  </p>
+
+  <h2 id="independence">3. How we keep recommendations independent</h2>
+  <ul>
+    <li>
+      We decide what to cover and what to recommend from product specifications, published test
+      results and the sources we cite, not from commission rates.
+    </li>
+    <li>
+      Brands and stores cannot pay to change what a guide says about their product or to remove
+      criticism.
+    </li>
+    <li>
+      If we ever publish sponsored content, or receive a product or payment linked to a piece of
+      content, we will label that content clearly at the top as "Sponsored" or "Advertising" and name
+      the sponsor.
+    </li>
+    <li>We include stores and products we do not earn from when they are the better choice for readers.</li>
+  </ul>
+
+  <h2 id="prices">4. Prices and availability</h2>
+  <p>
+    Prices and availability shown on {siteConfig.name} are accurate as of the date and time
+    indicated, and are subject to change. The price and availability shown by the store when you buy
+    are the ones that apply. For Amazon, price and availability information displayed on Amazon at
+    the time of purchase will apply to the purchase of the product.
+  </p>
+
+  <h2 id="why">5. Why we tell you this</h2>
+  <p>
+    You should know when a publisher can earn money from a recommendation. Advertising and
+    consumer laws also require this disclosure, including the US Federal Trade Commission's
+    Endorsement Guides, the UK CAP Code and consumer protection rules, EU consumer law, and the
+    Australian Consumer Law. That is why we also show a short affiliate notice at the foot of every
+    page.
+  </p>
+
+  <h2 id="contact">6. Questions</h2>
+  <p>
+    Questions about how we earn money or choose products: <a href={`mailto:${email}?subject=Affiliate disclosure`}>{email}</a>.
+  </p>
+</LegalPage>
