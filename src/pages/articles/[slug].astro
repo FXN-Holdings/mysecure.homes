@@ -438,7 +438,7 @@ const tocFiltered = toc.filter(
                   latestGuides.length > 0 && (
                     <nav aria-labelledby="latest-guides-heading">
                       <div class="mb-4 flex items-center gap-2">
-                        <span aria-hidden="true" class="text-sm leading-none text-[#e84c3d]">
+                        <span aria-hidden="true" class="text-sm leading-none text-[var(--primary)]">
                           ✦
                         </span>
                         <h2
@@ -487,7 +487,7 @@ const tocFiltered = toc.filter(
                   topics.length > 0 && (
                     <nav aria-labelledby="topics-heading-side">
                       <div class="mb-4 flex items-center gap-2">
-                        <span aria-hidden="true" class="text-sm leading-none text-[#e84c3d]">
+                        <span aria-hidden="true" class="text-sm leading-none text-[var(--primary)]">
                           ✦
                         </span>
                         <h2
@@ -518,7 +518,7 @@ const tocFiltered = toc.filter(
                   featuredPosts.length > 0 && (
                     <nav aria-label="Featured posts">
                       <div class="mb-4 flex items-center gap-2">
-                        <span aria-hidden="true" class="text-sm leading-none text-[#e84c3d]">
+                        <span aria-hidden="true" class="text-sm leading-none text-[var(--primary)]">
                           ✦
                         </span>
                         <h2 class="text-[1.1rem] leading-tight font-bold text-foreground">
@@ -571,7 +571,7 @@ const tocFiltered = toc.filter(
                             type="button"
                             class:list={[
                               "featured-dot size-2 rounded-full transition",
-                              i === 0 ? "bg-[#1a2744]" : "bg-border",
+                              i === 0 ? "bg-[var(--foreground)]" : "bg-border",
                             ]}
                             aria-label={`Go to slide ${i + 1}`}
                           />
@@ -639,7 +639,7 @@ const tocFiltered = toc.filter(
     const updateDots = () => {
       const idx = Math.round(track.scrollLeft / track.clientWidth);
       dots.forEach((d, i) => {
-        d.classList.toggle("bg-[#1a2744]", i === idx);
+        d.classList.toggle("bg-[var(--foreground)]", i === idx);
         d.classList.toggle("bg-border", i !== idx);
       });
     };
@@ -909,14 +909,14 @@ const tocFiltered = toc.filter(
   .fg-progress-bar {
     height: 100%;
     width: 0%;
-    background: #e84c3d;
+    background: var(--primary);
     transition: width 80ms linear;
   }
 
   /* ── Article field guide header ── */
   .article-fg-header {
-    background: #1a2744;
-    color: #f8f5ee;
+    background: var(--background);
+    color: var(--foreground);
   }
 
   .article-fg-breadcrumb {
@@ -925,25 +925,25 @@ const tocFiltered = toc.filter(
     align-items: center;
     gap: 0.25rem 0.4rem;
     font-size: 0.8125rem;
-    color: rgba(248, 245, 238, 0.45);
+    color: var(--muted-foreground);
   }
 
   .article-fg-breadcrumb a {
-    color: rgba(248, 245, 238, 0.6);
+    color: var(--muted-foreground);
     text-decoration: none;
     transition: color 150ms;
   }
 
   .article-fg-breadcrumb a:hover {
-    color: #f8f5ee;
+    color: var(--foreground);
   }
 
   .fg-sep {
-    color: rgba(248, 245, 238, 0.25);
+    color: var(--border);
   }
 
   .fg-bc-current {
-    color: rgba(248, 245, 238, 0.65);
+    color: var(--foreground);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -955,10 +955,10 @@ const tocFiltered = toc.filter(
     align-items: center;
     gap: 0.35rem;
     padding: 0.3rem 0.9rem;
-    border: 1px solid rgba(232, 76, 61, 0.45);
+    border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
     border-radius: 100px;
-    background: rgba(232, 76, 61, 0.1);
-    color: #e84c3d;
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    color: var(--primary);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -970,18 +970,17 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-category:hover {
-    background: rgba(232, 76, 61, 0.18);
-    border-color: rgba(232, 76, 61, 0.65);
-    color: #e84c3d;
+    background: color-mix(in srgb, var(--primary) 18%, transparent);
+    border-color: color-mix(in srgb, var(--primary) 65%, transparent);
+    color: var(--primary);
   }
 
   .article-fg-title {
-    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
     font-size: clamp(1.875rem, 4.5vw, 3rem);
-    font-weight: 400;
+    font-weight: 700;
     line-height: 1.18;
     letter-spacing: -0.02em;
-    color: #f8f5ee;
+    color: var(--foreground);
     text-wrap: balance;
     margin: 1.25rem 0 0;
   }
@@ -990,14 +989,14 @@ const tocFiltered = toc.filter(
     margin: 1.1rem 0 0;
     font-size: 1.0625rem;
     line-height: 1.65;
-    color: rgba(248, 245, 238, 0.68);
+    color: var(--muted-foreground);
     max-width: 54ch;
   }
 
   .article-fg-meta {
     margin-top: 1.75rem;
     padding-top: 1.25rem;
-    border-top: 1px solid rgba(248, 245, 238, 0.1);
+    border-top: 1px solid var(--border);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1017,7 +1016,7 @@ const tocFiltered = toc.filter(
     height: 2.5rem;
     flex-shrink: 0;
     border-radius: 50%;
-    background: #e84c3d;
+    background: var(--primary);
     color: #fff;
     font-size: 1rem;
     font-weight: 700;
@@ -1028,7 +1027,7 @@ const tocFiltered = toc.filter(
     display: block;
     font-size: 0.875rem;
     font-weight: 600;
-    color: #f8f5ee;
+    color: var(--foreground);
   }
 
   .article-fg-meta-line {
@@ -1038,16 +1037,16 @@ const tocFiltered = toc.filter(
     gap: 0.25rem 0.5rem;
     margin-top: 0.2rem;
     font-size: 0.8rem;
-    color: rgba(248, 245, 238, 0.55);
+    color: var(--muted-foreground);
   }
 
   .article-fg-cover-img {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 7;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
-    border-radius: 0;
+    border-radius: 8px;
   }
 
   @media (min-width: 768px) {
@@ -1073,35 +1072,15 @@ const tocFiltered = toc.filter(
     color: #fff;
   }
 
-  /* ── Cream paper body ── */
+  /* ── Article body ── */
   .article-fg-body {
-    --fg-bg: #f8f5ee;
-    --fg-text: #2a3550;
-    --fg-text-muted: #5a6a8a;
-    --fg-heading: #1a2744;
-    --fg-link: #1a4079;
-    --fg-border: rgba(26, 39, 68, 0.12);
+    --fg-bg: var(--background);
+    --fg-text: var(--foreground);
+    --fg-text-muted: var(--muted-foreground);
+    --fg-heading: var(--foreground);
+    --fg-link: var(--primary);
+    --fg-border: var(--border);
     background: var(--fg-bg);
-  }
-
-  :root[data-theme="dark"] .article-fg-body {
-    --fg-bg: #0e1a2b;
-    --fg-text: #c8d4e8;
-    --fg-text-muted: #7a8fa8;
-    --fg-heading: #d8e4f8;
-    --fg-link: #93aed8;
-    --fg-border: rgba(140, 160, 200, 0.14);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .article-fg-body {
-      --fg-bg: #0e1a2b;
-      --fg-text: #c8d4e8;
-      --fg-text-muted: #7a8fa8;
-      --fg-heading: #d8e4f8;
-      --fg-link: #93aed8;
-      --fg-border: rgba(140, 160, 200, 0.14);
-    }
   }
 
   .article-fg-layout {
@@ -1155,7 +1134,7 @@ const tocFiltered = toc.filter(
     padding: 1rem 1.25rem;
     border: 1px solid var(--fg-border);
     border-radius: 10px;
-    background: rgba(26, 39, 68, 0.04);
+    background: var(--muted);
   }
 
   .fg-disclosure-icon {
@@ -1186,32 +1165,28 @@ const tocFiltered = toc.filter(
   }
 
   .fg-disclosure a:hover {
-    color: #e84c3d;
+    color: var(--primary);
   }
 
-  /* ── Article body text — cream context ── */
+  /* ── Article body text ── */
   .article-fg-body .article-body :global(p) {
-    font-family: "Nunito Sans", var(--font-sans);
     color: var(--fg-text);
     line-height: 1.8;
   }
 
   .article-fg-body .article-body :global(li) {
-    font-family: "Nunito Sans", var(--font-sans);
     color: var(--fg-text);
   }
 
   .article-fg-body .article-body :global(h2) {
-    font-family: "Instrument Serif", Georgia, serif;
-    font-weight: 400;
+    font-weight: 700;
     font-size: 1.625rem;
     letter-spacing: -0.02em;
     color: var(--fg-heading);
   }
 
   .article-fg-body .article-body :global(h3) {
-    font-family: "Instrument Serif", Georgia, serif;
-    font-weight: 400;
+    font-weight: 700;
     font-size: 1.25rem;
     letter-spacing: -0.015em;
     color: var(--fg-heading);
@@ -1224,7 +1199,7 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-body .article-body :global(blockquote) {
-    border-inline-start-color: #e84c3d;
+    border-inline-start-color: var(--primary);
     color: var(--fg-heading);
   }
 
@@ -1233,11 +1208,11 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-body .article-body :global(a:hover) {
-    color: #e84c3d;
+    color: var(--primary);
   }
 
   .article-fg-body .article-body :global(li::marker) {
-    color: #e84c3d;
+    color: var(--primary);
   }
 
   .article-fg-body .article-body :global(hr) {
@@ -1247,7 +1222,7 @@ const tocFiltered = toc.filter(
   /* ── Field guide TOC (dotted-rule list) ── */
   .article-fg-toc {
     margin: 2rem 0 2.5rem;
-    border-top: 2px solid #1a2744;
+    border-top: 2px solid var(--border);
     border-bottom: 1px solid var(--fg-border);
     padding: 1.25rem 0;
     counter-reset: fg-toc;
@@ -1272,14 +1247,14 @@ const tocFiltered = toc.filter(
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #e84c3d;
+    color: var(--primary);
   }
 
   .fg-toc-label-icon {
     width: 0.9rem;
     height: 0.9rem;
     flex-shrink: 0;
-    color: #e84c3d;
+    color: var(--primary);
   }
 
   .fg-toc-list {
@@ -1308,9 +1283,8 @@ const tocFiltered = toc.filter(
     content: counter(fg-toc, decimal-leading-zero);
     flex-shrink: 0;
     min-width: 1.75rem;
-    font-family: "Instrument Serif", Georgia, serif;
     font-size: 0.875rem;
-    color: #e84c3d;
+    color: var(--primary);
     line-height: 1.4;
   }
 
@@ -1323,7 +1297,7 @@ const tocFiltered = toc.filter(
   }
 
   .fg-toc-list li a:hover {
-    color: #e84c3d !important;
+    color: var(--primary) !important;
   }
 
   /* ── Field guide info panel (sidebar) ── */
@@ -1335,13 +1309,13 @@ const tocFiltered = toc.filter(
   }
 
   :root[data-theme="dark"] .fg-panel {
-    background: #1a2744;
+    background: var(--foreground);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .fg-panel {
-      background: #1a2744;
+      background: var(--foreground);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
     }
   }
@@ -1351,8 +1325,8 @@ const tocFiltered = toc.filter(
     align-items: center;
     gap: 0.5rem;
     padding: 0.9rem 1.25rem;
-    background: #1a2744;
-    color: #f8f5ee;
+    background: var(--foreground);
+    color: var(--background);
     font-size: 0.8125rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -1363,7 +1337,7 @@ const tocFiltered = toc.filter(
     width: 1rem;
     height: 1rem;
     flex-shrink: 0;
-    color: #c9b458;
+    color: var(--primary);
   }
 
   .fg-panel-stats {
@@ -1391,14 +1365,14 @@ const tocFiltered = toc.filter(
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #e84c3d;
+    color: var(--primary);
     margin-bottom: 0.2rem;
   }
 
   .fg-panel-stat dd {
     font-size: 0.875rem;
     font-weight: 600;
-    color: #1a2744;
+    color: var(--foreground);
     line-height: 1.4;
     margin: 0;
   }
@@ -1419,7 +1393,7 @@ const tocFiltered = toc.filter(
   }
 
   .fg-panel-stat dd a:hover {
-    color: #e84c3d;
+    color: var(--primary);
     text-decoration: underline;
   }
 
@@ -1433,7 +1407,7 @@ const tocFiltered = toc.filter(
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #e84c3d;
+    color: var(--primary);
     margin: 0 0 0.75rem;
   }
 
@@ -1474,11 +1448,11 @@ const tocFiltered = toc.filter(
     min-width: 1.1rem;
     font-size: 0.6875rem;
     font-weight: 700;
-    color: #e84c3d;
+    color: var(--primary);
   }
 
   .fg-panel-toc-list li a {
-    color: #1a2744;
+    color: var(--foreground);
     text-decoration: none;
     line-height: 1.4;
     transition: color 150ms;
@@ -1495,7 +1469,7 @@ const tocFiltered = toc.filter(
   }
 
   .fg-panel-toc-list li a:hover {
-    color: #e84c3d;
+    color: var(--primary);
   }
 
   .fg-rule-top {
@@ -1554,7 +1528,7 @@ const tocFiltered = toc.filter(
     margin-bottom: 0.4rem;
     padding: 0.15rem 0.65rem;
     border-radius: 20px;
-    background: #1a2744;
+    background: var(--foreground);
     color: #fff;
     font-size: 0.65rem;
     font-weight: 700;
@@ -1564,7 +1538,7 @@ const tocFiltered = toc.filter(
 
   /* TOP PICK gets signal red */
   .article-body :global([data-rank="1"] .product-box-rank) {
-    background: #e84c3d;
+    background: var(--primary);
   }
 
   .article-body :global(.product-box p) {
@@ -1573,7 +1547,7 @@ const tocFiltered = toc.filter(
 
   .article-body :global(.product-box-brand) {
     margin-top: 0.3rem;
-    color: #2d6a4f;
+    color: var(--primary);
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -1585,11 +1559,11 @@ const tocFiltered = toc.filter(
     font-size: 1.025rem;
     font-weight: 700;
     line-height: 1.3;
-    color: #1a2744;
+    color: var(--foreground);
   }
 
   .article-body :global(.product-box-title a) {
-    color: #1a2744;
+    color: var(--foreground);
     font-size: inherit;
     font-weight: inherit;
     letter-spacing: normal;
@@ -1597,7 +1571,7 @@ const tocFiltered = toc.filter(
   }
 
   .article-body :global(.product-box-title a:hover) {
-    color: #e84c3d;
+    color: var(--primary);
     text-decoration: none;
   }
 
@@ -1624,7 +1598,7 @@ const tocFiltered = toc.filter(
   }
 
   .article-body :global(.product-box-col-heading--pros) {
-    color: #2d6a4f;
+    color: var(--primary);
   }
 
   .article-body :global(.product-box-col-heading--cons) {
@@ -1643,14 +1617,14 @@ const tocFiltered = toc.filter(
     padding-left: 1.35rem;
     font-size: 0.875rem !important;
     line-height: 1.5;
-    color: #2a3550;
+    color: var(--foreground);
   }
 
   .article-body :global(.product-box-points li::before) {
     content: "✓";
     position: absolute;
     left: 0;
-    color: #2d6a4f;
+    color: var(--primary);
     font-weight: 700;
   }
 
@@ -1670,7 +1644,7 @@ const tocFiltered = toc.filter(
     align-items: center;
     gap: 0.35rem;
     padding: 0.6rem 1.25rem;
-    background: #1a2744;
+    background: var(--foreground);
     color: #fff;
     border-radius: 8px;
     font-size: 0.875rem;
@@ -1680,7 +1654,7 @@ const tocFiltered = toc.filter(
   }
 
   .article-body :global(.product-box-cta:hover) {
-    background: #e84c3d;
+    background: var(--primary);
     color: #fff;
     text-decoration: none;
   }
@@ -1922,7 +1896,7 @@ const tocFiltered = toc.filter(
     flex-shrink: 0;
     width: 20px;
     height: 20px;
-    color: #e84c3d;
+    color: var(--primary);
     transition: transform 200ms ease;
   }
 
@@ -1962,8 +1936,8 @@ const tocFiltered = toc.filter(
 
   /* ── Browser surfaces ── */
   .article-fg-body ::selection {
-    background: #1a2744;
-    color: #f8f5ee;
+    background: var(--foreground);
+    color: var(--background);
   }
 
   .article-fg-body ::-webkit-scrollbar {
