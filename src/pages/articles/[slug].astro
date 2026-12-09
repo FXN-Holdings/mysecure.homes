@@ -253,7 +253,7 @@ const structuredData = [
                   {previousPost && (
                     <a href={`/articles/${postSlug(previousPost)}/`} class="story-tile group block">
                       <span class="eyebrow text-muted-foreground">Previous</span>
-                      <span class="story-headline mt-2.5 block font-display text-xl leading-[1.14] font-bold text-balance">
+                      <span class="story-headline mt-2.5 block font-display text-[15px] leading-snug font-semibold text-balance">
                         {previousPost.data.title}
                       </span>
                     </a>
@@ -263,7 +263,7 @@ const structuredData = [
                   {nextPost && (
                     <a href={`/articles/${postSlug(nextPost)}/`} class="story-tile group block">
                       <span class="eyebrow text-muted-foreground">Next</span>
-                      <span class="story-headline mt-2.5 block font-display text-xl leading-[1.14] font-bold text-balance">
+                      <span class="story-headline mt-2.5 block font-display text-[15px] leading-snug font-semibold text-balance">
                         {nextPost.data.title}
                       </span>
                     </a>
@@ -280,48 +280,6 @@ const structuredData = [
 
         <aside class="article-rail min-w-0 self-start lg:sticky">
           <div class="space-y-10">
-            {
-              latestGuides.length > 0 && (
-                <nav aria-labelledby="latest-guides-heading">
-                  <p id="latest-guides-heading" class="eyebrow mb-4 text-muted-foreground">
-                    Latest guides
-                  </p>
-                  <ul class="space-y-1 [&_h3]:text-[14px]! [&_h3]:font-medium! [&_p]:text-[12px]!">
-                    {latestGuides.map((guide) => (
-                      <li>
-                        <PostCard post={guide} variant="horizontal" />
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )
-            }
-
-            {
-              topics.length > 0 && (
-                <nav aria-labelledby="topics-heading">
-                  <p id="topics-heading" class="eyebrow mb-4 text-muted-foreground">
-                    Topics
-                  </p>
-                  <ul class="flex flex-wrap gap-2">
-                    {topics.map((topic) => (
-                      <li>
-                        <a
-                          href={`/article-category/${categorySlug(topic)}/`}
-                          class:list={[
-                            "button-quiet inline-flex px-3 py-1.5 text-xs font-semibold",
-                            topic === data.category && "text-primary",
-                          ]}
-                        >
-                          {topic}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )
-            }
-
             {
               featuredPosts.length > 0 && (
                 <nav aria-labelledby="featured-posts-heading">
@@ -410,6 +368,48 @@ const structuredData = [
                 </nav>
               )
             }
+
+            {
+              latestGuides.length > 0 && (
+                <nav aria-labelledby="latest-guides-heading">
+                  <p id="latest-guides-heading" class="eyebrow mb-4 text-muted-foreground">
+                    Latest guides
+                  </p>
+                  <ul class="space-y-1 [&_h3]:text-[14px]! [&_h3]:font-medium! [&_p]:text-[12px]!">
+                    {latestGuides.map((guide) => (
+                      <li>
+                        <PostCard post={guide} variant="horizontal" />
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )
+            }
+
+            {
+              topics.length > 0 && (
+                <nav aria-labelledby="topics-heading">
+                  <p id="topics-heading" class="eyebrow mb-4 text-muted-foreground">
+                    Topics
+                  </p>
+                  <ul class="flex flex-wrap gap-2">
+                    {topics.map((topic) => (
+                      <li>
+                        <a
+                          href={`/article-category/${categorySlug(topic)}/`}
+                          class:list={[
+                            "button-quiet inline-flex px-3 py-1.5 text-xs font-semibold",
+                            topic === data.category && "text-primary",
+                          ]}
+                        >
+                          {topic}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )
+            }
           </div>
         </aside>
       </div>
@@ -462,9 +462,9 @@ const structuredData = [
 
   .article-body :global(:is(h2, h3, h4, h5, h6)) {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.018em;
-    line-height: 1.08;
+    line-height: 1.25;
     text-wrap: balance;
   }
 
@@ -473,19 +473,19 @@ const structuredData = [
     border-top: 1px solid var(--border);
     padding-top: 1.5rem;
     scroll-margin-top: calc(var(--header-height) + 1.5rem);
-    font-size: clamp(1.75rem, 3vw, 2.2rem);
+    font-size: 1.5rem;
   }
 
   .article-body :global(h3) {
     margin: 2.5rem 0 1rem;
     scroll-margin-top: calc(var(--header-height) + 1.5rem);
-    font-size: clamp(1.4rem, 2.25vw, 1.7rem);
+    font-size: 1.1rem;
   }
 
   .article-body :global(:is(h4, h5, h6)) {
     margin: 2rem 0 0.85rem;
     scroll-margin-top: calc(var(--header-height) + 1.5rem);
-    font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+    font-size: 1rem;
   }
 
   .article-body :global(blockquote) {
@@ -549,5 +549,9 @@ const structuredData = [
 
   .article-body :global(strong) {
     font-weight: 650;
+  }
+
+  .article-body :global(:is(h2, h3, h4, h5, h6) strong) {
+    font-weight: inherit;
   }
 </style>
