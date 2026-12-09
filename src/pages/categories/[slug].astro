@@ -10,6 +10,7 @@ import ProductTile from "@/components/ProductTile.astro";
 import Pagination from "@/components/Pagination.astro";
 import { siteConfig } from "@/config/site";
 import { getChildCategories, getProductCategory } from "@/config/productCategories";
+import { descendantSlugs } from "@/lib/categories";
 import { visiblePosts } from "@/lib/posts";
 
 interface ProductRow {
@@ -56,11 +57,6 @@ let totalCount = 0;
 // A product is only ever assigned to a leaf category (AtroPIM rejects linking one to a category that
 // has children), so a parent category page must pull in every descendant's products too, not just
 // its own category_id, or a non-leaf category like "Indoor Security" would always show empty.
-function descendantSlugs(rootSlug: string): string[] {
-  const out = [rootSlug];
-  for (const child of getChildCategories(rootSlug)) out.push(...descendantSlugs(child.slug));
-  return out;
-}
 
 if (db) {
   const slugs = descendantSlugs(category.slug);

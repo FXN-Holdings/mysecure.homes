@@ -10,6 +10,8 @@ import ProductTile from "@/components/ProductTile.astro";
 import Pagination from "@/components/Pagination.astro";
 import { siteConfig } from "@/config/site";
 import { visiblePosts } from "@/lib/posts";
+import { productCategories } from "@/config/productCategories";
+import { descendantSlugs } from "@/lib/categories";
 
 interface ProductRow {
   id: number;
@@ -55,8 +57,10 @@ if (db) {
   const args: (string | number)[] = [];
 
   if (categorySlugs.length) {
-    conditions.push(`c.slug IN (${categorySlugs.map(() => "?").join(",")})`);
-    args.push(...categorySlugs);
+    // A category also covers the products of its subcategories.
+    const slugs = [...new Set(categorySlugs.flatMap(descendantSlugs))];
+    conditions.push(`c.slug IN (${slugs.map(() => "?").join(",")})`);
+    args.push(...slugs);
   }
   if (brandSlugs.length) {
     conditions.push(`b.slug IN (${brandSlugs.map(() => "?").join(",")})`);
@@ -97,17 +101,25 @@ if (db) {
     .all<ProductRow>();
   products = productRows.results ?? [];
 
-  // Sidebar: categories with product counts
+  // Sidebar: main categories only, each counting its subcategories' products too
   const catRows = await db
     .prepare(
       `SELECT c.name, c.slug, COUNT(p.id) AS count
        FROM product_categories c
        JOIN products p ON p.category_id = c.id
-       GROUP BY c.id
-       ORDER BY count DESC, c.name ASC`,
+       GROUP BY c.id`,
     )
     .all<CategoryRow>();
-  categories = catRows.results ?? [];
+  const counts = new Map((catRows.results ?? []).map((c) => [c.slug, c.count]));
+  categories = productCategories
+    .filter((c) => !c.parentSlug)
+    .map((c) => ({
+      name: c.title,
+      slug: c.slug,
+      count: descendantSlugs(c.slug).reduce((sum, s) => sum + (counts.get(s) ?? 0), 0),
+    }))
+    .filter((c) => c.count > 0)
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
   // Sidebar: brands with product counts
   const brandRows = await db
