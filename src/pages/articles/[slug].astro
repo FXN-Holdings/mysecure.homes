@@ -28,6 +28,7 @@ import {
 } from "@/lib/posts";
 import { siteConfig } from "@/config/site";
 import { splitForToc } from "@/lib/article-toc";
+import { renderProductBoxes } from "@/lib/product-boxes";
 
 export async function getStaticPaths() {
   const allPosts = visiblePosts(await getCollection("posts"));
@@ -43,7 +44,8 @@ interface Props {
 }
 
 const { post, allPosts } = Astro.props;
-const { intro, rest, toc } = splitForToc(post.rendered?.html ?? "");
+// `::product:<slug>::` lines placed by the article engine become product boxes (lib/product-boxes.ts).
+const { intro, rest, toc } = splitForToc(await renderProductBoxes(post.rendered?.html ?? ""));
 const related = getRelated(allPosts, post, 4);
 const latestGuides = visiblePosts(allPosts)
   .filter((item) => item.id !== post.id)
@@ -183,7 +185,7 @@ const structuredData = [
       </header>
 
       <figure class="mt-10">
-        <div class="story-frame settle h-[clamp(260px,42vw,540px)]">
+        <div class="story-frame settle relative h-[clamp(260px,42vw,540px)]">
           <Image
             src={data.cover.src}
             alt={data.cover.alt}
@@ -193,6 +195,7 @@ const structuredData = [
             decoding="async"
             class="h-full w-full object-cover object-center"
           />
+          <div class="cover-scrim" aria-hidden="true"></div>
         </div>
         <figcaption
           class="mt-2.5 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase"
@@ -507,6 +510,91 @@ const structuredData = [
     margin: 0;
     font-size: inherit;
     line-height: inherit;
+  }
+
+  /* Product boxes (lib/product-boxes.ts). */
+  .article-body :global(.product-box) {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    margin: 2rem 0;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .article-body :global(.product-box-media) {
+    flex: none;
+    width: 7rem;
+    aspect-ratio: 1;
+    border-radius: 0.5rem;
+    background: var(--muted);
+    overflow: hidden;
+  }
+
+  .article-body :global(.product-box-media img) {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: contain;
+    padding: 0.5rem;
+  }
+
+  .article-body :global(.product-box p) {
+    margin: 0;
+  }
+
+  .article-body :global(.product-box-brand) {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .article-body :global(.product-box-title) {
+    margin-top: 0.2rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .article-body :global(.product-box-title a) {
+    color: var(--foreground);
+    text-decoration: none;
+  }
+
+  .article-body :global(.product-box-title a:hover) {
+    text-decoration: underline;
+  }
+
+  .article-body :global(.product-box-points) {
+    margin: 0.4rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .article-body :global(.product-box-points li) {
+    margin: 0.15rem 0;
+  }
+
+  .article-body :global(.product-box-cta) {
+    display: inline-block;
+    margin-top: 0.6rem;
+    color: var(--primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 30rem) {
+    .article-body :global(.product-box) {
+      align-items: flex-start;
+    }
+
+    .article-body :global(.product-box-media) {
+      width: 5rem;
+    }
   }
 
   .article-body :global(:is(ul, ol)) {
