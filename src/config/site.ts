@@ -31,6 +31,7 @@ export const siteConfig = {
     { label: "Facebook", href: "", icon: "/icons/facebook.svg" },
     { label: "X", href: "", icon: "/icons/x.svg" },
     { label: "WhatsApp", href: "", icon: "/icons/whatsapp.svg" },
+    { label: "Instagram", href: "", icon: "/icons/instagram.svg" },
     { label: "RSS", href: "/rss.xml", icon: "/icons/rss.svg" },
   ],
 };
