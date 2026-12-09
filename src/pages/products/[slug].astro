@@ -15,6 +15,7 @@ import { keySpecs } from "@/lib/product-highlights";
 import priceHistory from "virtual:price-history";
 import PriceHistory from "@/components/PriceHistory.astro";
 import RelatedProductsSlider from "@/components/RelatedProductsSlider.astro";
+import catalog from "../../../data/catalog.json";
 
 const { slug } = Astro.params;
 
@@ -196,10 +197,23 @@ if (!product) {
   return Astro.redirect("/all-products/", 302);
 }
 
-const title = product.title;
+// Supplier titles often run well past the ~60 characters search engines show in a result;
+// shorten only the <title>/og:title at a word or punctuation boundary. The on-page heading
+// below keeps the full product.title.
+const title =
+  product.title.length <= 60
+    ? product.title
+    : product.title.slice(0, 59).replace(/[\s,;:.\-–—(]+\S*$/, "") + "…";
 const description =
   product.description ??
   `Buy ${product.title} at the best price. Compare offers and find the best deal.`;
+// brand_id is unset for some catalog items; only use a brand name already recognized in our
+// own brands table, matched against the product's own title, never a brand invented here.
+const brandName =
+  product.brand_name ??
+  catalog.brands.find((b) =>
+    new RegExp(`^${b.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(product.title),
+  )?.name;
 const usd = (n: number) => `$${n.toFixed(2)}`;
 const main = stores[0];
 const priceUpdated = main?.updated
@@ -292,7 +306,7 @@ const productSchema = {
   name: product.title,
   description: product.description ?? undefined,
   image: product.image_url ?? undefined,
-  brand: product.brand_name ? { "@type": "Brand", name: product.brand_name } : undefined,
+  brand: brandName ? { "@type": "Brand", name: brandName } : undefined,
   mpn: product.mpn ?? undefined,
   gtin13: product.ean ?? undefined,
   gtin12: product.upc ?? undefined,

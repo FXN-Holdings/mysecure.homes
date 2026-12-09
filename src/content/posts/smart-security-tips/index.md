@@ -2,7 +2,7 @@
 title: "Top Smart Home Security Tips for Buyers"
 seo:
   title: "Essential Smart Home Security Tips"
-  description: "Discover practical security tips for smart home buyers to enhance safety and peace of mind."
+  description: "Discover practical security tips for smart home buyers to enhance safety and peace of mind, from choosing the right devices to setting them up well."
   canonical: "https://mysecure.homes/articles/smart-security-tips"
 excerpt: "Simple advice to keep your home safe."
 category: "Home Automation"

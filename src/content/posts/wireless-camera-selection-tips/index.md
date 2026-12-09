@@ -1,7 +1,7 @@
 ---
 title: "Top Tips for Selecting Wireless Indoor Cameras"
 seo:
-  title: "Essential advice for choosing indoor wireless security cameras"
+  title: "Advice for choosing a wireless indoor security camera"
   description: "Learn the top tips for selecting the best wireless indoor cameras for your home automation needs. Find the perfect camera to keep your home safe and secure."
   canonical: "https://mysecure.homes/articles/wireless-camera-selection-tips"
 excerpt: "Choosing the best wireless indoor cameras"

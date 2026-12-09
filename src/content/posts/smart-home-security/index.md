@@ -2,7 +2,7 @@
 title: "Boost Your Life with Smart Home Security Integration"
 seo:
   title: "Enhance Your Life with Smart Security"
-  description: "Learn how smart home security can boost your safety and convenience with easy integration and advanced features."
+  description: "Learn how smart home security can boost your safety and convenience with easy integration, advanced features, and devices that work well together."
   canonical: "https://mysecure.homes/articles/smart-home-security"
 excerpt: "Discover how smart security enhances your life."
 category: "Home Automation"
