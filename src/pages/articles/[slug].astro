@@ -294,6 +294,48 @@ const structuredData = [
         <aside class="article-rail min-w-0 self-start lg:sticky">
           <div class="space-y-10">
             {
+              latestGuides.length > 0 && (
+                <nav aria-labelledby="latest-guides-heading">
+                  <p id="latest-guides-heading" class="eyebrow mb-4 text-muted-foreground">
+                    Latest guides
+                  </p>
+                  <ul class="space-y-1 [&_h3]:text-[14px]! [&_h3]:font-medium! [&_p]:text-[12px]!">
+                    {latestGuides.map((guide) => (
+                      <li>
+                        <PostCard post={guide} variant="horizontal" />
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )
+            }
+
+            {
+              topics.length > 0 && (
+                <nav aria-labelledby="topics-heading">
+                  <p id="topics-heading" class="eyebrow mb-4 text-muted-foreground">
+                    Topics
+                  </p>
+                  <ul class="flex flex-wrap gap-2">
+                    {topics.map((topic) => (
+                      <li>
+                        <a
+                          href={`/article-category/${categorySlug(topic)}/`}
+                          class:list={[
+                            "button-quiet inline-flex px-3 py-1.5 text-xs font-semibold",
+                            topic === data.category && "text-primary",
+                          ]}
+                        >
+                          {topic}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )
+            }
+
+            {
               featuredPosts.length > 0 && (
                 <nav aria-label="Featured posts">
                   <div class="relative">
@@ -350,48 +392,6 @@ const structuredData = [
                       </svg>
                     </button>
                   </div>
-                </nav>
-              )
-            }
-
-            {
-              latestGuides.length > 0 && (
-                <nav aria-labelledby="latest-guides-heading">
-                  <p id="latest-guides-heading" class="eyebrow mb-4 text-muted-foreground">
-                    Latest guides
-                  </p>
-                  <ul class="space-y-1 [&_h3]:text-[14px]! [&_h3]:font-medium! [&_p]:text-[12px]!">
-                    {latestGuides.map((guide) => (
-                      <li>
-                        <PostCard post={guide} variant="horizontal" />
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )
-            }
-
-            {
-              topics.length > 0 && (
-                <nav aria-labelledby="topics-heading">
-                  <p id="topics-heading" class="eyebrow mb-4 text-muted-foreground">
-                    Topics
-                  </p>
-                  <ul class="flex flex-wrap gap-2">
-                    {topics.map((topic) => (
-                      <li>
-                        <a
-                          href={`/article-category/${categorySlug(topic)}/`}
-                          class:list={[
-                            "button-quiet inline-flex px-3 py-1.5 text-xs font-semibold",
-                            topic === data.category && "text-primary",
-                          ]}
-                        >
-                          {topic}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
                 </nav>
               )
             }
