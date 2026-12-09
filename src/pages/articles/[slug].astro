@@ -762,7 +762,7 @@ const structuredData = [
 
   .article-body :global(:is(ul, ol)) {
     margin: 1.5rem 0;
-    padding-left: 1.25rem;
+    padding-left: 0;
     font-size: 1rem;
     line-height: 1.72;
   }
@@ -770,6 +770,7 @@ const structuredData = [
   .article-body :global(li) {
     margin: 0.55rem 0;
     padding-left: 0.35rem;
+    font-size: 1rem;
     color: color-mix(in oklch, var(--foreground) 92%, transparent);
   }
 
@@ -790,6 +791,9 @@ const structuredData = [
 
   .article-body :global(a) {
     color: var(--primary);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.2px;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
