@@ -291,7 +291,7 @@ const structuredData = [
           </div>
         </div>
 
-        <aside class="article-rail min-w-0 self-start lg:sticky">
+        <aside class="article-rail min-w-0 self-start">
           <div class="space-y-10">
             {
               latestGuides.length > 0 && (
@@ -337,7 +337,7 @@ const structuredData = [
 
             {
               featuredPosts.length > 0 && (
-                <nav aria-label="Featured posts">
+                <nav aria-label="Featured posts" class="lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]">
                   <div class="relative">
                     <ul
                       id="featured-posts-track"
