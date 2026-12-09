@@ -1,7 +1,54 @@
 ﻿@import "tailwindcss";
 @source "../**/*.{astro,ts,md}";
 
-/* Inter (all text; font-mono, for eyebrows and meta, is Inter too).
+/* Urbanist — display / heading font. Self-hosted variable font. */
+@font-face {
+  font-family: "Urbanist";
+  src: url("/fonts/urbanist/Urbanist-Variable-latin.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Urbanist";
+  src: url("/fonts/urbanist/Urbanist-Variable-latin-ext.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Urbanist";
+  src: url("/fonts/urbanist/Urbanist-Variable-italic-latin.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Urbanist";
+  src: url("/fonts/urbanist/Urbanist-Variable-italic-latin-ext.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+/* Inter (body text; font-mono is Inter too).
    All self-hosted, so the theme makes no external font request. Licences sit
    beside the files in public/fonts/. */
 @font-face {
@@ -182,7 +229,7 @@
   --elev-lg: 0 34px 70px -34px oklch(0.2 0.02 262 / 32%);
 
   --font-display:
-    Inter, "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    Urbanist, "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     Arial, sans-serif;
   --font-sans:
     Inter, "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Arial,
