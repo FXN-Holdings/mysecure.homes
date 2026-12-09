@@ -19,6 +19,13 @@ const socials = siteConfig.socials.map(({ label, href, icon }) => ({
         ? `${siteConfig.name} on ${label}`
         : `Share ${siteConfig.name} on ${label}`,
 }));
+
+/** Smart Home Technology goes to the bottom of its column; the header keeps its own order. */
+const isLast = (item: { label: string }) => item.label === "Smart Home Technology";
+const lastInFooter = <T extends { label: string }>(items: T[]) => [
+  ...items.filter((item) => !isLast(item)),
+  ...items.filter(isLast),
+];
 ---
 
 <footer class="newsroom-footer mt-28 bg-surface">
@@ -52,7 +59,7 @@ const socials = siteConfig.socials.map(({ label, href, icon }) => ({
         <h2 class="eyebrow text-muted-foreground">Topics</h2>
         <ul class="mt-4 space-y-2 text-sm">
           {
-            featuredArticleNavigation.map((item) => (
+            lastInFooter(featuredArticleNavigation).map((item) => (
               <li>
                 <a href={item.href} class="story-link">
                   {item.label}
@@ -60,7 +67,6 @@ const socials = siteConfig.socials.map(({ label, href, icon }) => ({
               </li>
             ))
           }
-          <li><a href="/articles/" class="story-link">All Articles</a></li>
         </ul>
       </div>
 
@@ -68,7 +74,7 @@ const socials = siteConfig.socials.map(({ label, href, icon }) => ({
         <h2 class="eyebrow text-muted-foreground">Products</h2>
         <ul class="mt-4 space-y-2 text-sm">
           {
-            productNavigation.map((item) => (
+            lastInFooter(productNavigation).map((item) => (
               <li>
                 <a href={item.href} class="story-link">
                   {item.label}
@@ -76,7 +82,6 @@ const socials = siteConfig.socials.map(({ label, href, icon }) => ({
               </li>
             ))
           }
-          <li><a href="/all-products/" class="story-link">All Products</a></li>
         </ul>
       </div>
 
@@ -86,8 +91,8 @@ const socials = siteConfig.socials.map(({ label, href, icon }) => ({
           <li><a href="/" class="story-link">Home</a></li>
           <li><a href="/about/" class="story-link">Our Story</a></li>
           <li><a href="/contact/" class="story-link">Advertise</a></li>
-          <li><a href="/authors/" class="story-link">Authors</a></li>
-          <li><a href="/rss.xml" class="story-link">RSS</a></li>
+          <li><a href="/articles/" class="story-link">All Articles</a></li>
+          <li><a href="/all-products/" class="story-link">All Products</a></li>
           <li><a href="/sitemap-index.xml" class="story-link">Site Map</a></li>
           <li><a href="/contact/" class="story-link">Contact</a></li>
         </ul>
