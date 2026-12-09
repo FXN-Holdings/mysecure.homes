@@ -1,10 +1,10 @@
 ---
 title: "Smart Home Security Devices: Which to Buy First and What They Cost to Run"
 seo:
-  title: "Smart Home Security Devices: What to Buy First"
-  description: "Which smart security device to buy first, what subscriptions cost, and how to set up cameras, doorbells, locks and lights, using police and NCSC advice."
+  title: "Smart Security Devices: Costs and What to Buy First"
+  description: "Compare running costs for smart cameras and doorbells, from local storage to cloud plans, with figures from Consumer Reports, Ring and Philips Hue."
   canonical: "https://mysecure.homes/articles/must-have-smart-security-devices"
-excerpt: "Police advice gives a sensible starting list: a monitored alarm, cameras, sensor lighting and a video doorbell. Here's what each does and doesn't do, which features need a subscription, and the settings to change on day one."
+excerpt: "A camera or doorbell's running cost often matters more than its price tag. Here's what each device does, what it costs to subscribe, and how to pick the right first buy."
 category: "Smart Home Technology"
 date: 2026-08-22
 author:
@@ -20,132 +20,115 @@ trending: false
 draft: false
 ---
 
-No single device suits every home, but police advice gives you a sensible starting list. [Victoria Police](https://www.police.vic.gov.au/preventing-home-burglaries) recommend a monitored alarm, cameras and sensor lighting, plus a video doorbell for talking to callers remotely. Smart locks add remote access. Check running costs first, because [some video doorbells](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/) keep smart alerts behind a subscription.
+There's no single "right first" device — it depends on the job you need done, and what it costs to keep running. A wireless camera can cost as much to run every year as it did to buy, once you add cloud storage ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880)). Check subscription costs, power and wiring before you choose.
 
 ## Which smart security device should you buy first?
 
-Start with the job you need done. Each device below covers one job.
+Match the device to one job, then check its running cost and power needs before buying.
 
-**Quick picks**
-
-- **You want to answer the door when you're out:** a video doorbell. [Victoria Police](https://www.police.vic.gov.au/preventing-home-burglaries) suggest one so you can deal with whoever rings from wherever you are. If you're hardwiring a Ring doorbell and your transformer sits outside Ring's listed voltage range, Ring says to [use compatible Ring accessories](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell) instead (see the wiring section below).
-- **You want someone to call for help when the alarm goes off:** a monitored alarm. With SimpliSafe's monitoring plans, [arming the system is the only way](https://support.simplisafe.com/articles/using-your-system/how-to-arm-or-disarm-your-system/654ea5456f05f82e4e35bd22) to make sure an agent can request emergency dispatch. If you often forget to arm things, you'll get less out of it.
-- **You want to let people in while you're away:** a smart lock with a Wi-Fi bridge. On Yale locks, [the bridge](https://www.yalehome.com/ae/en/products/smart-door-locks/accessories/yale-connect-wi-fi-bridge) handles remote locking and sharing.
-- **You want to see inside the house:** an indoor camera. All four of [Consumer Reports' top indoor picks](https://www.consumerreports.org/home-garden/home-security-cameras/best-wireless-home-security-cameras-of-the-year-a1535263710/) offer free local storage and need mains power. That makes them wrong for a spot with no socket nearby.
-- **You want the house to look lived-in on a small budget:** lights on timers. Police in [Avon and Somerset](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/lighting/) suggest a plug-in time switch on a lamp.
-
-::product:eufy-security-5-piece-home-alarm-kit::
-
-The same Victoria Police list also includes a security screen door. That's a reminder that physical security belongs on the list next to the smart gear.
-
-## Do smart cameras and doorbells need a paid subscription?
-
-Often, for some features. Check what the free tier covers before you buy.
-
-[Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-wireless-home-security-cameras-of-the-year-a1535263710/) gives one example of running costs. Arlo Secure Plus costs $10 a month for one camera or $20 a month for unlimited cameras, with 60 days of cloud storage. Over a year, one camera on that plan comes to $120 (12 × $10).
-
-Smart alerts are a common paywall. The Wyze Duo Cam Video Doorbell needs a [Wyze Cam Plus subscription](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/) before it will tell people, pets, packages and vehicles apart. Consumer Reports names missing smart features without a subscription as one of the Arlo Video Doorbell's two weak spots. Philips Hue works the same way. You need a [paid Secure plan](https://www.philips-hue.com/en-us/explore-hue/blog/security-lighting-guide) for alerts that say whether motion was a person, animal, vehicle or package.
-
-Some privacy controls need a plan too. On Ring, turning audio streaming and recording on or off [requires a compatible Ring subscription](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app).
-
-Free local storage is one way to avoid a monthly fee, but check the hardware. Blink cameras sold with the Sync Module Core [can't save footage to a USB drive](https://www.consumerreports.org/home-garden/home-security-cameras/best-wireless-home-security-cameras-of-the-year-a1535263710/). For that you need the separate Sync Module 2. For more on recording without the cloud, see our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras).
-
-## Can a video doorbell run on your existing doorbell wiring?
-
-Some can. Check your transformer first. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/) notes that some battery doorbells can also connect to existing low-voltage wiring for continuous power.
-
-Ring says to use an existing transformer [only if it falls within its listed ranges](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell). Otherwise, use compatible Ring accessories. Two of the listed ranges:
-
-- **Ring battery doorbells and Video Doorbell Elite:** 8 to 24VAC, 50/60 Hz, 5VA to 40VA.
-- **Video Doorbell Wired:** 10 to 24VAC, 50/60 Hz, 8VA to 40VA.
-
-Don't guess. Ring warns that an incompatible power source can damage the doorbell and cause an electric shock. Depending on where you live, you may also need a qualified electrician for the install. Our [video doorbell installation guide](/articles/step-by-step-guide-to-installing-your-video-doorbell) walks through the steps.
-
-::product:ring-battery-video-doorbell-hd-wireless-camera::
-
-## How do you stop indoor cameras watching or recording when you're home?
-
-Use the privacy settings in the app, and know their limits. On Ring, you can set [up to two Privacy Zones per device](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app). These are areas the camera won't show or record. Point them at a sofa, a bedroom door or a neighbour's window.
-
-Privacy Zones have gaps. Motion behind a blocked area can still be detected and start a recording. Some models don't offer the feature at all.
-
-Audio is a separate switch. As noted above, Ring puts the audio on/off control behind a subscription.
-
-If you never check the camera from outside the house, the UK's [National Cyber Security Centre](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) recommends turning off remote viewing over the internet. There are more placement and settings ideas in our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips).
+- **Want to see inside a room without paying monthly?** A wired indoor camera with a microSD slot does the job for free. The [Eufy Indoor Cam S350](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880) stores footage locally on a card up to 128 gigabytes, but it must stay plugged in — wrong for a spot with no nearby socket.
+- **Want to see who's at the door?** A video doorbell can run on battery or on your home's existing wiring, depending on the model. Check your transformer first (details below).
+- **Want someone to respond when an alarm goes off?** On SimpliSafe, two-way talk through an indoor camera during an alarm needs the Pro Plus, Pro or Core monitoring plan ([SimpliSafe](https://support.simplisafe.com/articles/alarm-event-monitoring/what-happens-during-an-alarm/6344794f013ba90af0bce6a5)), and outdoor alarm monitoring is restricted to Pro Plus or Pro only.
+- **Want the biggest free storage pool?** Eufy's optional HomeBase S380 hub expands local storage up to 16 terabytes, which matters if you plan to record continuously ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880)).
 
 ::product:tp-link-tapo-1080p-indoor-security-camera-for-home::
 
-## How private is camera footage and data?
+## Do smart cameras and doorbells need a paid subscription?
 
-Less private than many buyers assume. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-wireless-home-security-cameras-of-the-year-a1535263710/) warns that footage may not always be secure or private from the companies that make the cameras. It also calls weak data privacy a common problem among the cameras it tests.
+Often, for some features — the free tier usually covers the basics. Philips Hue's free tier includes 24-hour video history, live streaming, light and sound alarms, and instant notifications, with no subscription at all ([Philips Hue](https://www.philips-hue.com/en-us/explore-hue/propositions/smart-home-security/subscription-plans)). Paid tiers stretch that further: Hue's Basic plan extends video history to 30 days and adds activity zones and smarter alerts, while its Plus plan reaches 60 days of history.
 
-Outsiders can get in too, though rarely. The [NCSC](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) says that in rare cases unauthorised people can get into live feeds or images.
+Two common paywalls to watch for. On Ring, turning Audio Streaming and Recording on or off requires a compatible paid subscription — you can't toggle sound without one. And AI object recognition of people, pets, vehicles or packages usually needs a paid plan too, because that processing runs on the manufacturer's cloud servers rather than the camera itself ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880)).
 
-Encryption changes who can see your video. Philips Hue says its Secure cameras use [end-to-end encryption by default](https://www.philips-hue.com/en-us/explore-hue/blog/security-lighting-guide), with a key only the user has. That's the maker's own description. If privacy from the company matters most to you, look for this setting before you buy.
+## How much does it cost to run a camera or doorbell per year?
 
-## How do you keep cameras, locks and other devices from being hacked?
+Wireless cameras are cheap to buy but not always cheap to run. Consumer Reports found many well-rated models at $100 or less, but warned that cloud storage "can easily cost as much as the camera itself for every year you subscribe" ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880)).
 
-Work through these settings on day one. Most come from [NCSC guidance](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) on smart cameras.
+Typical published plans:
 
-1. **Change the default password.** Use a secure one. Joining three random words you'll remember is the NCSC's suggested method.
-2. **Turn on automatic updates.** Update the camera regularly, and switch on automatic software updates if it offers them.
-3. **Turn on two-factor authentication.** Philips Hue [supports and recommends 2FA](https://www.philips-hue.com/en-us/explore-hue/blog/security-lighting-guide) on Hue accounts. Check your other security apps for the same option.
-4. **Check your router.** The NCSC suggests you consider turning off UPnP and port forwarding. Your router's manual or maker's website will show how.
+- **Arlo Secure Plus**: $10 a month for one camera, or $20 a month for unlimited cameras, with 60 days of cloud storage. One camera on the monthly rate adds up to $120 a year (12 × $10).
+- **Eufy Cloud Storage**: $4 a month ($40 a year) for one camera, or $14 a month ($140 a year) for unlimited cameras, with 30 days of storage.
+- **Tapo Care Premium**: from $3.49 a month ($35 a year) for one camera up to $12 a month ($120 a year) for 10 cameras, with 30 days of storage.
+- **Wyze Cam Plus**: $3 a month for one camera, with 14 days of storage and advanced detection alerts.
+- **Philips Hue**: $39.99 per camera a year on the Basic plan, or $99.99 a year flat for up to 10 cameras on the Plus plan.
 
-The router step has a cost. Turning off UPnP can stop some apps and devices working, including online gaming, media servers and other smart devices. Test your other gear after you change it.
+::product:arlo-2k-video-doorbell-with-chime-and-alerts::
 
-## Can you lock, unlock and share access to a smart lock remotely?
+(All figures from [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbell-cameras-of-the-year-a1115426074/) and [Philips Hue](https://www.philips-hue.com/en-us/explore-hue/propositions/smart-home-security/subscription-plans).)
 
-On Yale locks, yes, with an extra box. Connecting the lock to the [Yale Connect Wi-Fi Bridge](https://www.yalehome.com/ae/en/products/smart-door-locks/accessories/yale-connect-wi-fi-bridge) lets you lock or unlock from anywhere. You can also share access, view activity and get notifications. The bridge also turns on voice assistant connections and instant alerts.
+## Can a new video doorbell use my home's existing doorbell wiring?
 
-Setup is simple. The bridge plugs into a power socket near the lock and joins your home Wi-Fi. That means you need a socket within reach of the door. In the Yale Home app you can send digital keys to family, friends or other people you trust.
+Sometimes, but check your transformer before you buy anything. Ring says its battery doorbells and the Video Doorbell Elite can run off an existing transformer if it falls within 8 to 24VAC and 5 to 40VA. Outside that range, Ring says to use a compatible Ring accessory instead — "only use an existing doorbell transformer within the ranges specified below or compatible Ring accessories to power your device" ([Ring](https://ring.com/us/en/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell)).
 
-Before buying, check whether your lock talks to your alarm. On SimpliSafe, locking the door with the Smart Lock [doesn't arm the system](https://support.simplisafe.com/articles/using-your-system/how-to-arm-or-disarm-your-system/654ea5456f05f82e4e35bd22), though unlocking it can disarm it. Our [smart lock installation guide](/articles/easy-smart-lock-installation) covers fitting.
+::product:ring-battery-doorbell-plus-2k-latest-model::
 
-## Do smart lights on timers or away modes deter burglars?
+Some wired models don't work with your existing chime at all. Ring's Wired Doorbell 4K Pro and 2K Plus are both incompatible with your current mechanical or electronic chime, with one narrow exception: the 4K Pro can work with it if it's powered over Ethernet (PoE). The 2K Plus has no such workaround — it simply won't ring an existing chime. Hardwiring can also mean hiring an electrician: "Installation by a qualified electrician might be required in your area... permits plus professional installation might be required by law." Ring also warns of a shock hazard and says to cut power at the breaker before starting any hardwired install.
 
-Police advice supports them as part of a plan. [Avon and Somerset Police](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/lighting/) say a dark house is much more likely to be targeted, because it can signal nobody's home. They say motion-sensor floodlights and timer-controlled indoor lights make a home look occupied and raise the risk of intruders being seen.
+If wiring feels like too much, some doorbells give you a choice. The [Eufy Video Doorbell C31](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbell-cameras-of-the-year-a1115426074/) runs on a quick-release battery or can be hardwired to existing doorbell wiring for continuous power. For the step-by-step mechanics, see our [guide to wired vs. battery doorbells](/articles/wired-vs-battery-video-doorbells).
 
-Vary the pattern. Both [Victoria Police](https://www.police.vic.gov.au/preventing-home-burglaries) and Avon and Somerset Police advise changing the on and off times so they don't become predictable. Victoria Police also suggest putting a radio or TV on a timer.
+## How do I stop an indoor camera recording or streaming when I'm home?
 
-Smart bulbs can do this for you. Hue's Mimic Presence feature [turns lights on and off in different rooms](https://www.philips-hue.com/en-us/explore-hue/blog/security-lighting-guide) to look like normal activity. That's the maker's description, not a police finding. A cheap plug-in timer does the basic job too.
+Use the app's privacy controls, but know their limits. Ring lets you create up to two Privacy Zones per device — blacked-out areas the camera won't show or record. You can also turn off audio entirely so recordings carry no sound, though that switch needs a compatible Ring subscription ([Ring](https://support.ring.com/hc/en-gb/articles/360027979331-Understanding-Privacy-Zones)).
 
-::product:feit-electric-smart-plug-for-home-and-business::
+Privacy Zones have a real gap. Motion behind a blocked area can still be detected and still trigger a recording — the zone hides the picture, not the trigger. Our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips) cover placement choices that avoid this problem altogether.
+
+## How private and secure is my camera footage, really?
+
+Less private than many buyers assume, according to Consumer Reports testing. CR scores cameras on two separate things: data privacy — how the manufacturer collects, uses and shares your data — and data security, meaning protection against outside hackers ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880)). Even a top-rated model like the Eufy Indoor Cam S350 scores poorly on data privacy, which CR says is typical for the entire category, not an outlier.
+
+Footage travels over the internet, and that has consequences. CR's test engineer for privacy and security, Steve Blair, puts it directly: video doorbells give "users access to video and audio footage over the internet, which presents the possibility for this data to be accessed, stored, shared, bought, sold, and/or stolen" ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbell-cameras-of-the-year-a1115426074/)).
+
+## What practical steps protect your cameras and footage?
+
+Basic installation habits matter as much as software settings. Police guidance on CCTV and video doorbells covers four steps:
+
+1. Mount the camera or doorbell securely to the house.
+2. Make sure the system has enough storage capacity for the recordings you expect to keep.
+3. Keep the storage device itself hidden, secured, and backed up to an offsite location.
+4. Understand and configure the security settings on your home network.
+
+(All from [Victoria Police](https://www.police.vic.gov.au/installing-cctv).) For camera positioning that also respects your neighbours, see our guide to [home security camera placement](/articles/home-security-camera-placement).
+
+## Which devices support local storage instead of a subscription?
+
+Local storage avoids a monthly bill, but the hardware has to support it — check before you buy.
+
+- **[Eufy Indoor Cam S350](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880)**: wired, microSD up to 128GB, sold separately.
+- **Reolink E1 Pro**: wired, free microSD storage up to 256GB, plus 24/7 recording, people and pet detection, a siren, and activity zones built in — no subscription needed.
+- **Blink Wired Floodlight Cam**: stores locally without a subscription, but only after buying a separate Sync Module 2 ($50) or Sync Module XR+ ($100).
+- **Eufy Video Doorbell C31**: free storage on a microSD card up to 128GB, or a hard drive up to 16TB via an optional $150 HomeBase S380 hub ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbell-cameras-of-the-year-a1115426074/)).
+
+::product:eufy-security-wireless-doorbell-camera-2k-resolution-human-detection::
+
+If you're comparing microSD against hub-based setups across different brands, our [guide to local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) breaks down the hardware options.
 
 ## FAQ
 
-**Will my existing chime still work with a new video doorbell?**
-Not always. Ring says the [Wired Doorbell 4K Pro and Wired Doorbell 2K Plus](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell) don't work with existing chimes. The exception is the 4K Pro when it's powered by PoE. On the hardwired Eufy C31, turning on 24/7 recording and preroll means [bypassing your chime](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/). Eufy sells a $40 add-on chime.
+**If I turn on a Privacy Zone, does it hide old recordings too?**
+No. Blocked areas become a permanent part of a recording once it's made. You can't edit or remove them from footage recorded before you set up the zone ([Ring](https://support.ring.com/hc/en-gb/articles/360027979331-Understanding-Privacy-Zones)).
 
-**Does my alarm do anything in Off Mode?**
-On SimpliSafe, no burglary sensor works in Off Mode. That covers [entry, motion and glass-break sensors](https://support.simplisafe.com/articles/using-your-system/how-to-arm-or-disarm-your-system/654ea5456f05f82e4e35bd22).
+**Do all Ring cameras support Privacy Zones?**
+No. The feature isn't available on the Ring Pan-Tilt Indoor Cam, the Stick Up Cam with Pan-Tilt Mount, or the first-generation Stick Up Cam and Video Doorbell.
 
-**Do motion-sensor lights cause false alarms?**
-They can. [Avon and Somerset Police](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/lighting/) note that passive infra-red lights are easily set off by animals and visitors. That can make them less effective and cause needless alarm.
+**Can I point my camera at my neighbour's yard?**
+Police guidance says no — cameras should cover only your own property, avoiding "angles that capture your neighbours' property" ([Victoria Police](https://www.police.vic.gov.au/installing-cctv)).
 
-**How long is cloud video kept?**
-It depends on the service and plan. Hue Secure deletes cloud videos [after 30 or 60 days](https://www.philips-hue.com/en-us/explore-hue/blog/security-lighting-guide), depending on your plan.
-
-**Do all Ring cameras have Privacy Zones?**
-No. The feature isn't available on the [Pan-Tilt Indoor Cam](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app), the Stick Up Cam with Pan-Tilt Mount, or the first-generation Stick Up Cam and Video Doorbell.
+**Does end-to-end encryption mean the company can't see my footage?**
+Philips Hue lists end-to-end encryption among its Secure plan's features. That said, Consumer Reports still rates most security cameras, including strong overall performers, poorly on data privacy — the measure of how the maker itself handles your data, separate from encryption.
 
 ## Useful resources
 
-- [NCSC: Smart security cameras](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) - step-by-step settings for passwords, updates, remote viewing and router options.
-- [Ring hardwiring guidelines](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell) - transformer voltage ranges for each Ring doorbell and chime compatibility notes.
-- [Consumer Reports: Best wireless home security cameras](https://www.consumerreports.org/home-garden/home-security-cameras/best-wireless-home-security-cameras-of-the-year-a1535263710/) - top indoor cameras, storage options and subscription prices.
-- [Avon and Somerset Police: Lighting](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/lighting/) - police advice on security lighting, timers and motion sensors.
-- [Victoria Police: Preventing home burglaries](https://www.police.vic.gov.au/preventing-home-burglaries) - a wider checklist covering doors, alarms, cameras and timers.
+- [Consumer Reports — cameras without a subscription](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880) - local-storage camera options and running-cost context.
+- [Consumer Reports — video doorbells](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbell-cameras-of-the-year-a1115426074/) - subscription pricing across major doorbell brands.
+- [Ring — hardwiring guidelines](https://ring.com/us/en/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell) - transformer compatibility and electrical safety steps.
+- [Ring — Privacy Zones support](https://support.ring.com/hc/en-gb/articles/360027979331-Understanding-Privacy-Zones) - how Privacy Zones work and which models support them.
+- [Philips Hue — subscription plans](https://www.philips-hue.com/en-us/explore-hue/propositions/smart-home-security/subscription-plans) - free vs. paid feature and pricing breakdown.
 
 ## Sources
 
-- [NCSC: Smart security cameras - using them safely in your home](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home)
-- [Ring: Guidelines for hardwiring your Ring Video Doorbell](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell)
-- [Ring: Using privacy features in the Ring app](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app)
-- [SimpliSafe: How to arm or disarm your system](https://support.simplisafe.com/articles/using-your-system/how-to-arm-or-disarm-your-system/654ea5456f05f82e4e35bd22)
-- [Yale Connect Wi-Fi Bridge](https://www.yalehome.com/ae/en/products/smart-door-locks/accessories/yale-connect-wi-fi-bridge)
-- [Philips Hue: Security lighting guide](https://www.philips-hue.com/en-us/explore-hue/blog/security-lighting-guide)
-- [Consumer Reports: Best wireless home security cameras](https://www.consumerreports.org/home-garden/home-security-cameras/best-wireless-home-security-cameras-of-the-year-a1535263710/)
-- [Consumer Reports: Best video doorbells](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/)
-- [Victoria Police: Preventing home burglaries](https://www.police.vic.gov.au/preventing-home-burglaries)
-- [Avon and Somerset Police: Lighting](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/lighting/)
+- [Victoria Police — Installing CCTV](https://www.police.vic.gov.au/installing-cctv)
+- [SimpliSafe — What happens during an alarm](https://support.simplisafe.com/articles/alarm-event-monitoring/what-happens-during-an-alarm/6344794f013ba90af0bce6a5)
+- [Consumer Reports — Best home security cameras without a subscription](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880)
+- [Ring — Guidelines for hardwiring your Ring video doorbell](https://ring.com/us/en/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell)
+- [Ring — Understanding Privacy Zones](https://support.ring.com/hc/en-gb/articles/360027979331-Understanding-Privacy-Zones)
+- [Philips Hue — Subscription plans](https://www.philips-hue.com/en-us/explore-hue/propositions/smart-home-security/subscription-plans)
+- [Consumer Reports — Best video doorbell cameras of the year](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbell-cameras-of-the-year-a1115426074/)
