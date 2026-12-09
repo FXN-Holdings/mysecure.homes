@@ -45,8 +45,14 @@ const mainCategories = [
   "Indoor Security",
 ] as const;
 
+const footerLabelOverrides: Partial<Record<string, string>> = {
+  "Smart Home Technology": "Smart Home",
+  "Home Security Systems": "Home Security",
+  "Smart Locks & Entry": "Locks & Entry",
+};
+
 export const featuredArticleNavigation = mainCategories.map((category) => ({
-  label: category,
+  label: footerLabelOverrides[category] ?? category,
   href: `/article-category/${categorySlugs[category]}/`,
 }));
 
