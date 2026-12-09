@@ -63,7 +63,16 @@ const data = post.data;
 const slug = postSlug(post);
 const readMinutes = getReadMinutes(post);
 const categoryHref = `/article-category/${categorySlug(data.category)}/`;
-const articleUrl = data.seo?.canonical ?? new URL(`/articles/${slug}/`, siteConfig.siteUrl).toString();
+// Canonical URLs end in "/", like the sitemap and internal links. Canonicals imported from the old
+// site lack the slash, so a canonical on this site is normalised to the slash form.
+const ownUrl = new URL(`/articles/${slug}/`, siteConfig.siteUrl).toString();
+const articleUrl = (() => {
+  const c = data.seo?.canonical;
+  if (!c) return ownUrl;
+  const u = new URL(c, siteConfig.siteUrl);
+  if (u.origin === new URL(siteConfig.siteUrl).origin && !u.pathname.endsWith("/")) u.pathname += "/";
+  return u.toString();
+})();
 // Share and schema image: a 1200px JPEG (the size social networks use), not the full-size original.
 const imageUrl = (await getImage({ src: data.cover.src, width: 1200, format: "jpg" })).src;
 const absoluteImageUrl = new URL(imageUrl, siteConfig.siteUrl).toString();
