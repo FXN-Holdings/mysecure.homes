@@ -1,10 +1,10 @@
 ---
 title: "How to Choose a Biometric Door Lock: Lab Tests, Grades, Backups and Fit"
 seo:
-  title: "How to Choose a Biometric Door Lock: Tests and Fit"
-  description: "Pick a biometric door lock by its kick-in and drilling results, security grade, backup access and door fit. What fingerprint and face locks do and don't do."
+  title: "How to Choose a Biometric Door Lock: Tests, Grades, Fit"
+  description: "Biometric locks are no harder to force than standard deadbolts. Compare lab test results, grades, backup PINs, battery life and door fit before you buy."
   canonical: "https://mysecure.homes/articles/best-biometric-door-locks"
-excerpt: "A fingerprint or face reader changes how you open a lock, not how hard it is to break. Here's how to check lab results, security grades, backups and door fit before you buy."
+excerpt: "A fingerprint, face or palm lock is just as open to forced entry as a standard lock. Here's how to compare lab results, grades, backup PINs, battery life and door fit before you buy."
 category: "Smart Locks & Entry"
 date: 2026-08-03
 author:
@@ -20,124 +20,129 @@ trending: false
 draft: false
 ---
 
-Choose a biometric door lock that scored well in independent kick-in, lock-picking and drilling tests, has a backup way in and fits your door. The reader changes how you open the lock. It doesn't make the lock stronger. In [Consumer Reports' lab tests](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/), fingerprint locks that held up to kick-ins ranged from decent to poor against drilling.
+A fingerprint, face or palm lock isn't automatically more secure than a standard deadbolt. [Consumer Reports says smart locks are just as susceptible to forced entry](https://www.consumerreports.org/home-garden/door-locks/buying-guide/) as ordinary locks and may be open to digital hacks. Pick one with strong kick-in, picking and drilling results, a strong backup PIN or key, and specs that match your door.
 
-**Quick check before you buy:**
+**Quick check before you buy**
 
-- **Steel front doors:** Eufy says its Smart Lock R20 is built for wood doors, and [it doesn't recommend it for steel doors](https://service.eufy.com/article-description/Specifications-of-the-Smart-Lock-R20). Check the door material on any model's spec sheet.
-- **Charging:** At default settings, the Lockly Visage face-recognition lock [needs charging every month](https://www.tomsguide.com/us/best-smart-locks,review-3352.html). Skip it if you don't want to recharge often.
-- **Drilling:** Look at drilling scores separately from kick-in scores. Some locks do well on one and badly on the other (details below).
-- **Household size:** Check how many fingerprints or faces the lock can store. Capacities range from 20 to 100 (see below).
+- **Steel doors:** Eufy says its Smart Lock R20 is meant for wood doors, and [it doesn't recommend it for steel doors](https://service.eufy.com/article-description/Specifications-of-the-Smart-Lock-R20). Check the door material on any model's spec sheet.
+- **Hollow-core doors:** Consumer Reports warns that [weak doors, in particular hollow-core doors, may give way before the lock does](https://www.consumerreports.org/home-garden/door-locks/buying-guide/). Sort out the door before you spend on a lock.
+- **A fingerprint as the only way in:** The UK's National Cyber Security Centre advises against relying on a biometric by itself, partly because [for any biometric there will be a percentage of the population for whom it just doesn't work](https://www.ncsc.gov.uk/collection/biometrics/general-principles). Choose a lock with a key or PIN as well.
 
-## Is a fingerprint lock more secure than a standard deadbolt?
+## Is a fingerprint or face lock more secure than a standard deadbolt?
 
-Not automatically. Consumer Reports [runs the same kick-in test on smart and conventional locks](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/). A custom jig swings a 100-pound steel battering ram against a locked door. That means a smart lock's score sits on the same scale as an ordinary deadbolt's.
+No, not by default. Consumer Reports lists this as a downside of smart locks: they're [just as susceptible to forced entry as nonconnected locks, and potentially vulnerable to digital hacks](https://www.consumerreports.org/home-garden/door-locks/buying-guide/). The reader adds a way to open the lock. The bolt, the strike plate and the door still decide what happens when someone kicks or drills.
 
-A biometric reader adds another way to get in, and that has its own risks. The UK's National Cyber Security Centre warns that [biometric systems still have weaknesses](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics), such as spoofed biometrics and attacks on the devices themselves. Its guidance is written for phones and computers rather than door locks. The general point still applies: a fingerprint is a convenience feature, not armour.
+Drilling is where most locks struggle. In CR's testing, [an ordinary cordless drill disabled the cylinders in 2 minutes or less](https://www.consumerreports.org/home-garden/door-locks/buying-guide/) on all but the high-security locks. A biometric lock that also has a key cylinder carries that same exposure.
 
-## Which security grades should I look for?
+So judge the lock on its forced-entry results first. Treat the scanner as a convenience feature. If you're still choosing between scanner types, our [fingerprint vs facial recognition comparison](/articles/smart-locks-fingerprint-vs-facial) covers the trade-offs.
 
-Two US grades show up on smart lock spec sheets. Eufy says its FamiLock S3 Max palm vein lock is [certified ANSI/BHMA Grade 1](https://www.eufy.com/products/e85v0jy1). Schlage lists its Encode WiFi Deadbolt as [ANSI/BHMA A156.40-2015 Grade AAA](https://www.schlage.com/en/home/products/BE489WBCAMFFF.html) for security, durability and finish. Both ratings come from the makers' own product pages.
+## Which biometric locks held up best against kick-ins, picking and drilling?
 
-In the UK, the police crime-prevention site Secured by Design recommends [a solid door and frame with a British Standard mortice lock and an automatic deadlocking rim latch](https://crimeprevention.securedbydesign.com/securing-houses/doors-front-and-back). A Master Locksmiths Association locksmith can check whether your locks and hinges are British Standard approved. They can also reinforce the frame with London and Birmingham bars. If you're reviewing every entry point, our [home security checklist](/articles/secure-your-home-checklist) helps.
+Consumer Reports runs brute-force tests on smart locks. For the kick test, [a 100-pound ram is raised to increasing heights up to eight times, or until the lock fails](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/). At least half of the locks fail. Those get a second round on a new sample fitted with a reinforced box strike plate.
 
-## Which biometric locks did lab tests find hardest to break?
+Two fingerprint locks from those tests show how uneven the results can be:
 
-Consumer Reports tested these smart locks against kick-ins, picking and drilling. The first two are fingerprint models:
+- **Eufy Smart Lock Touch & WiFi S230:** [strong scores for kick-ins and lock-picking, and a decent score for drilling](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/).
+- **Kwikset Halo Touch:** withstood kick-ins and lock-picking well, but CR found it [highly susceptible to attacks with a cordless drill](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/).
 
-- **Eufy Smart Lock Touch & WiFi S230:** [strong scores for kick-ins and lock-picking](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/) and a decent score for drilling.
-- **Kwikset Halo Touch:** withstood kick-ins and lock-picking well. CR found it badly exposed to attacks with a cordless drill.
-- **Yale Assure Lock 2 Plus:** held up against kick-ins and can't be picked because it has no keyway. It scored poorly on drilling, while the standard Assure Lock 2 scored excellent.
+Both did well against kicks. Only one held up reasonably against a drill. Read each score on its own rather than trusting a single headline rating.
 
-The Yale result shows why one headline score isn't enough. A keyless design removes picking as a risk. It didn't help against a drill.
+::product:eufy-smart-lock-c220-fingerprint-deadbolt::
 
-The door frame matters too. At least half the locks CR tests [fail the kick-in test](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/). CR then retests them with a reinforced box strike plate, which it calls a basic DIY upgrade that improves security.
+CR also names locks to avoid. The Defiant Round smart lock from Home Depot's Hubspace system has plenty of smart features, but CR says it [can't hold up against kick-ins, drilling and lock picking](https://www.consumerreports.org/home-garden/door-locks/best-and-worst-door-locks-a1022071701/). App features tell you nothing about strength.
 
-## Where is my fingerprint or face data stored, and is it encrypted?
+## What do ANSI/BHMA grades and British Standards mean?
 
-It depends on the model, so check the product page. Eufy says the FamiLock S3 Max keeps palm vein data [stored locally on the lock](https://www.eufy.com/products/e85v0jy1) rather than elsewhere. Schlage says the Encode uses a [secure, encrypted connection](https://www.schlage.com/en/home/products/BE489WBCAMFFF.html). That describes the connection, not how fingerprint data is stored.
+US industry grades run from 1 to 3. According to Consumer Reports, [Grade 1 locks are the most difficult to disable](https://www.consumerreports.org/home-garden/door-locks/buying-guide/), and the grades seem to track with CR's own ratings.
 
-The NCSC advises that when a third-party product runs its own biometric check, you should [find out how its biometric templates are protected](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics). A smart lock is that kind of product. If the maker doesn't say where templates live, ask before you buy.
+Some smart locks list a different grade format. Schlage rates its Encode deadbolt [ANSI/BHMA A156.40-2015 Grade AAA in security, durability and finish](https://www.schlage.com/en/home/products/BE489WBCAMFFF.html). It says the Encode Plus is [certified highest in security, durability and finish](https://www.schlage.com/en/home/products/BE499WBCENFFF.html). Both claims come from the makers' own product pages.
 
-## How many users can a biometric lock store, and how fast is it?
+In the UK, the police-backed Secured by Design site advises that [the door and frame should be of solid construction with a British Standard mortice lock and an automatic deadlocking rim latch](https://crimeprevention.securedbydesign.com/securing-houses/doors-front-and-back). That advice covers two locks and the frame. Check how a smart lock would fit alongside it before you replace anything. Our [home security checklist](/articles/secure-your-home-checklist) helps you review the other doors and windows too.
 
-Capacity varies a lot:
+## Will a biometric lock fit my door?
 
-- **Eufy smart locks:** [up to 100 passcodes and 50 fingerprints](https://support.eufy.com/s/article/How-many-passcodes-and-fingerprints-can-the-eufy-smart-lock-store) across multiple users.
-- **Eufy FamiLock S3 Max:** [palm vein data for 50 people](https://www.eufy.com/products/e85v0jy1).
-- **Lockly Visage:** [up to 100 faces](https://www.tomsguide.com/us/best-smart-locks,review-3352.html), with recognition within a second.
-- **Yale Assure Lock 2 Touch:** [up to 20 fingerprints](https://www.yalehome.com/us/en/stories/news/yale-home-expands-best-selling-smart-lock-collection), according to Yale's press release.
+Measure before you order. Then compare three numbers with the spec sheet:
 
-On speed and accuracy, Eufy says the R20 [recognizes a fingerprint within 0.3 seconds](https://service.eufy.com/article-description/Specifications-of-the-Smart-Lock-R20). It also claims a 98% pass rate, so about 2 in every 100 tries could fail. Its claimed error ratio is 1 in 10,000,000. Treat those as best-case numbers. The NCSC notes that manufacturers' accuracy figures [usually come from ideal test conditions](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics) and may not hold up in real use.
+- **Door thickness.** Schlage says the Encode fits [doors 1-3/8 in to 1-3/4 in thick](https://www.schlage.com/en/home/products/BE489WBCAMFFF.html). Eufy says the FamiLock S3 Max fits [doors 35-55 mm thick](https://www.eufy.com/products/e85v0jy1).
+- **Backset.** The Encode takes a 2-3/8 in or 2-3/4 in backset, per the same Schlage page.
+- **Crossbore.** Eufy's R20 needs a [38 mm or 54 mm crossbore](https://service.eufy.com/article-description/Specifications-of-the-Smart-Lock-R20).
+
+If any of the three doesn't match, you'll need a different model or extra work on the door. Door material belongs on the same list, as the quick check above shows.
+
+## Where is my fingerprint, face or palm data stored, and can it be spoofed?
+
+Storage first. The NCSC explains that when matching happens on the device, [biometric data is encrypted and stored using secure hardware-backed storage, which makes it non-recoverable](https://www.ncsc.gov.uk/collection/biometrics/general-principles). When processing happens on servers instead, the data is [at risk of large-scale breaches if those servers are compromised](https://www.ncsc.gov.uk/collection/biometrics/general-principles).
+
+So look for a lock that keeps the data on the lock. Eufy says the FamiLock S3 Max keeps [all data stored locally on the lock](https://www.eufy.com/products/e85v0jy1). If a maker's page doesn't say where the data lives, ask before you buy.
+
+Now spoofing. The NCSC calls it a presentation attack, where [an impostor uses an artefact of some kind to impersonate a valid user](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics). Modern devices usually add liveness checks to stop this. Eufy describes the S3 Max's palm vein scanning as forgery-resistant. In a Tom's Guide review, the reviewer [couldn't trick the Lockly Visage face scanner with paper pictures or digital photos](https://www.tomsguide.com/home/smart-home/lockly-visage-smart-lock-review-facial-and-fingerprint-recognition-at-a-cost) of people in their household. That's one reviewer and one lock.
 
 ::product:wyze-palm-lock-with-biometric-recognition::
 
-Deciding between a fingerprint reader and a face reader? See [fingerprint vs facial recognition smart locks](/articles/smart-locks-fingerprint-vs-facial).
+## How many users can it store, and how accurate is it in real use?
+
+Capacity differs a lot between models:
+
+- **Yale Assure Lock 2 Touch:** [up to 20 fingerprints](https://www.yalehome.com/us/en/stories/news/yale-home-expands-best-selling-smart-lock-collection).
+- **Eufy FamiLock S3 Max:** [palm vein data for 50 family members](https://www.eufy.com/products/e85v0jy1).
+
+Count the people who need access, then check the figure on the spec sheet.
+
+For accuracy, Eufy claims the R20 has an [accurate recognition pass rate of 98%](https://service.eufy.com/article-description/Specifications-of-the-Smart-Lock-R20). Put the other way, about 2 in every 100 tries could fail (100 minus 98). Treat that as a best case. The NCSC notes that manufacturer figures are [usually based on optimal testing conditions, so may not be achievable in real world conditions](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics).
 
 ## What happens if the batteries die or the reader fails?
 
-Eufy rates the R20 battery at [about 180 days with 10 locks or unlocks a day](https://service.eufy.com/article-description/Specifications-of-the-Smart-Lock-R20). The Schlage Encode runs on four AA batteries for [up to six months of typical use](https://www.schlage.com/en/home/products/BE489WBCAMFFF.html). It warns you on the touchscreen and in the app before they run out, and it comes with one physical backup key.
+Battery life and backups vary by model:
 
-The Eufy S3 Max has more layers. When its lithium battery runs low, standard AAA batteries take over, but [only PIN-code locking and unlocking keeps working](https://www.eufy.com/products/e85v0jy1). It also has a backup key and an emergency power port.
+- **Schlage Encode:** four AA batteries, [up to six months with typical use](https://www.schlage.com/en/home/products/BE489WBCAMFFF.html). A low-battery warning shows on the touchscreen and in the app. One physical backup key comes in the box.
+- **Eufy R20:** Eufy's lab simulation puts battery life at [approximately 180 days at 10 locks or unlocks a day](https://service.eufy.com/article-description/Smart-Lock-R20-FAQ). A busier door will drain it faster.
+- **Eufy FamiLock S3 Max:** when the lithium battery runs low, [standard batteries provide emergency power for PIN code access only](https://www.eufy.com/products/e85v0jy1). Other functions stop working.
+- **Lockly Visage:** Tom's Guide found the battery [needs charging every month at default settings, with a 3% drop a day](https://www.tomsguide.com/home/smart-home/lockly-visage-smart-lock-review-facial-and-fingerprint-recognition-at-a-cost). It's the wrong pick if a monthly charging chore will get skipped.
 
-::product:philips-fingerprint-door-lock-with-keys-biometric-entry::
+Whatever the backup, make the PIN strong. The NCSC says a fallback method [should be strong enough to protect the device by itself](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics). Otherwise attackers can force the device back to the weaker option. Skip birthdays and repeated digits.
 
-Make sure the backup PIN is a strong one. The NCSC says the fallback PIN should be [strong enough to protect the device by itself](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics), because attackers can force a device back to it. Skip birthdays and repeated digits.
+::product:teeho-te002-fingerprint-keypad-deadbolt::
 
-## Can I install a biometric smart lock myself?
+## Can I install it myself, and should I add a reinforced strike plate?
 
-Usually, if the lock fits your door. Schlage says the Encode [installs with just a screwdriver and needs no wiring](https://www.schlage.com/en/home/products/BE489WBCAMFFF.html). It fits doors 1-3/8 to 1-3/4 inches thick with a 2-3/8 or 2-3/4 inch backset. The Encode Plus also [needs only a screwdriver and no hardwiring](https://www.schlage.com/en/home/support/faqs/schlage-encode-plus.html). Tom's Guide had the Eufy E330, which replaces your deadbolt, [on the door and connected to Wi-Fi in about 15 minutes](https://www.tomsguide.com/us/best-smart-locks,review-3352.html).
+Often, yes. Schlage says the Encode installs [in minutes with just a screwdriver, no hardwiring required](https://www.schlage.com/en/home/products/BE489WBCAMFFF.html). Our [smart lock installation guide](/articles/easy-smart-lock-installation) walks through the steps.
 
-Measure before you order. Check door thickness and backset, which is the distance from the door edge to the centre of the bolt hole. Compare both with the spec sheet. The Eufy S3 Max, for example, fits [doors 35–55 mm thick](https://www.eufy.com/products/e85v0jy1). Our [smart lock installation guide](/articles/easy-smart-lock-installation) covers the steps.
-
-::product:ghome-smart-fingerprint-door-lock::
-
-## Does it work with my phone, and can I give guests temporary access?
-
-Most smart locks let you [create, revoke, delete and time-limit access](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/) from your phone. Two examples:
-
-- **Eufy E330:** if a guest shouldn't enrol a fingerprint, you can [make permanent or temporary keypad codes](https://www.tomsguide.com/us/best-smart-locks,review-3352.html) in the app.
-- **Lockly Visage:** shares keys through Apple Home, so guests tap a phone or Apple Watch. It can also make one-time codes and hold up to 49 revocable access codes.
-
-Apple home keys need [an iPhone XS or later on iOS 15 or later](https://www.yalehome.com/us/en/stories/news/yale-home-expands-best-selling-smart-lock-collection), or an Apple Watch Series 4 or later on watchOS 8 or later. If your phone is older, plan on codes or fingerprints instead.
-
-## How do I keep a connected lock safe from hacking?
-
-Start with the settings you control. With the Schlage Encode Plus and Apple Home Key, you can [require Face ID or Touch ID](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/) as an extra check in case your phone is stolen. Turn it on.
-
-Next, clean out guest access. Delete codes for the dog walker or the builder once the job ends. Time-limit any code you can. Keep the backup PIN long, as covered above. For wider network habits, see our [smart home security tips](/articles/smart-home-security-tips).
+Add the strike plate while you're at it. Paolo Fu, CR's test engineer for door locks, says kick-test failures are [more often than not caused by the short screws used to attach the strike plate to the doorframe](https://www.consumerreports.org/home-garden/door-locks/best-and-worst-door-locks-a1022071701/). CR found that [swapping a stock strike plate for a box strike with 3-inch screws significantly improved kick-in resistance](https://www.consumerreports.org/home-garden/door-locks/buying-guide/) for most locks. A box strike costs as little as $5 online.
 
 ## FAQ
 
-**Will a fingerprint reader work with wet or greasy fingers?**
-Some will. Tom's Guide said the Eufy E330's reader [never failed to recognize prints](https://www.tomsguide.com/us/best-smart-locks,review-3352.html), even with fingers wet from rain or covered in pizza grease. That's one model, so don't assume it holds for every lock.
+**What happens if someone keeps trying the wrong fingerprint?**
+It depends on the lock. On the Eufy R20, [fingerprint recognition is disabled for 3 minutes after 5 consecutive failures](https://service.eufy.com/article-description/Smart-Lock-R20-FAQ) by default.
 
-**Can I still use an Apple home key if my iPhone needs charging?**
-According to Yale, home keys [keep working on iPhone for hours](https://www.yalehome.com/us/en/stories/news/yale-home-expands-best-selling-smart-lock-collection) after it needs charging, through power reserve. They also work on Apple Watch in Low Power Mode.
+**Can I lock the door with my palm on the FamiLock S3 Max?**
+No. Eufy says [the palm vein can only be used to unlock, not to lock](https://www.eufy.com/products/e85v0jy1).
 
-**Could someone rebuild my fingerprint from the stored data?**
-The NCSC says stored biometric samples are [normally held in a form that can't be reversed](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics) to recreate the original face or fingerprint. "Normally" isn't a guarantee for every product, so check how your lock's maker handles templates.
+**Does a face lock work in the dark or with sunglasses?**
+One did in testing. The Tom's Guide reviewer found the Lockly Visage [identified them in sunglasses and in pitch-black](https://www.tomsguide.com/home/smart-home/lockly-visage-smart-lock-review-facial-and-fingerprint-recognition-at-a-cost) with only a distant street lamp for light. Don't assume every face lock does the same.
 
-**Do smart locks warn you about forced entry?**
-Some do. Schlage says the Encode has a [built-in, customizable alarm](https://www.schlage.com/en/home/products/BE489WBCAMFFF.html) for door movement and forced entry attempts.
+**The box doesn't show a security grade. Where do I find it?**
+Check the maker's website. Consumer Reports notes that [packages don't always display that information](https://www.consumerreports.org/home-garden/door-locks/buying-guide/).
 
 ## Useful resources
 
-- [Consumer Reports: Best Smart Locks](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/) - kick-in, picking and drilling results and how the tests work
-- [Tom's Guide: Best Smart Locks](https://www.tomsguide.com/us/best-smart-locks,review-3352.html) - hands-on notes on fingerprint and face locks, installation and guest access
-- [NCSC: Using Biometrics](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics) - how biometric templates are stored and why fallback PINs matter
-- [Secured by Design: Doors, Front and Back](https://crimeprevention.securedbydesign.com/securing-houses/doors-front-and-back) - UK police advice on door, frame and lock standards
-- [Eufy Support: Passcode and Fingerprint Capacity](https://support.eufy.com/s/article/How-many-passcodes-and-fingerprints-can-the-eufy-smart-lock-store) - how many users a Eufy lock can store
+- [Consumer Reports door lock buying guide](https://www.consumerreports.org/home-garden/door-locks/buying-guide/) - how CR tests locks, what grades mean and the strike plate upgrade
+- [Consumer Reports best smart locks](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/) - kick-in, picking and drilling results for smart locks
+- [NCSC: Using biometrics](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics) - spoofing, accuracy claims and fallback PINs explained
+- [NCSC: Biometrics general principles](https://www.ncsc.gov.uk/collection/biometrics/general-principles) - on-device vs server storage of biometric data
+- [Secured by Design: Doors front and back](https://crimeprevention.securedbydesign.com/securing-houses/doors-front-and-back) - UK police-backed advice on doors, frames and locks
 
 ## Sources
 
-- [Consumer Reports: Best Smart Locks](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/)
-- [Tom's Guide: Best Smart Locks](https://www.tomsguide.com/us/best-smart-locks,review-3352.html)
-- [Yale Home: Smart Lock Collection News](https://www.yalehome.com/us/en/stories/news/yale-home-expands-best-selling-smart-lock-collection)
-- [Eufy Support: Passcode and Fingerprint Capacity](https://support.eufy.com/s/article/How-many-passcodes-and-fingerprints-can-the-eufy-smart-lock-store)
-- [Eufy: Smart Lock R20 Specifications](https://service.eufy.com/article-description/Specifications-of-the-Smart-Lock-R20)
-- [Eufy: FamiLock S3 Max](https://www.eufy.com/products/e85v0jy1)
-- [Schlage: Encode WiFi Deadbolt](https://www.schlage.com/en/home/products/BE489WBCAMFFF.html)
-- [Schlage: Encode Plus FAQs](https://www.schlage.com/en/home/support/faqs/schlage-encode-plus.html)
-- [NCSC: Using Biometrics](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics)
-- [Secured by Design: Doors, Front and Back](https://crimeprevention.securedbydesign.com/securing-houses/doors-front-and-back)
+- [Consumer Reports: Best smart locks of the year](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/)
+- [Consumer Reports: Door lock buying guide](https://www.consumerreports.org/home-garden/door-locks/buying-guide/)
+- [Consumer Reports: Best and worst door locks](https://www.consumerreports.org/home-garden/door-locks/best-and-worst-door-locks-a1022071701/)
+- [NCSC: Using biometrics](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics)
+- [NCSC: Biometrics general principles](https://www.ncsc.gov.uk/collection/biometrics/general-principles)
+- [Schlage Encode WiFi Deadbolt](https://www.schlage.com/en/home/products/BE489WBCAMFFF.html)
+- [Schlage Encode Plus Deadbolt](https://www.schlage.com/en/home/products/BE499WBCENFFF.html)
+- [Eufy FamiLock S3 Max](https://www.eufy.com/products/e85v0jy1)
+- [Eufy: Specifications of the Smart Lock R20](https://service.eufy.com/article-description/Specifications-of-the-Smart-Lock-R20)
+- [Eufy: Smart Lock R20 FAQ](https://service.eufy.com/article-description/Smart-Lock-R20-FAQ)
+- [Yale Home: Smart lock collection news](https://www.yalehome.com/us/en/stories/news/yale-home-expands-best-selling-smart-lock-collection)
+- [Tom's Guide: Lockly Visage review](https://www.tomsguide.com/home/smart-home/lockly-visage-smart-lock-review-facial-and-fingerprint-recognition-at-a-cost)
+- [Secured by Design: Doors front and back](https://crimeprevention.securedbydesign.com/securing-houses/doors-front-and-back)
