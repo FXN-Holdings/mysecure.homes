@@ -2,7 +2,7 @@
 title: "Boost Your Smart Home Security Experience Today"
 seo:
   title: "Enhance Your Smart Home Security"
-  description: "Discover smart home security tips and products that help protect your home and loved ones effectively and effortlessly."
+  description: "Discover smart home security tips and products that help protect your home and loved ones effectively, effortlessly, and without blowing your budget."
   canonical: "https://mysecure.homes/articles/boost-security-today"
 excerpt: "Enhance your home's safety with smart solutions."
 category: "DIY Home Security Tips"

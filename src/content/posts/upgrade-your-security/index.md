@@ -2,7 +2,7 @@
 title: "Upgrade Your Smart Home Security Experience Today"
 seo:
   title: "Enhance Your Home Security Today"
-  description: "Discover smart home security solutions that provide safety, convenience, and peace of mind for you and your family."
+  description: "Discover smart home security solutions that provide safety, convenience, and peace of mind for you and your family, without a complicated setup."
   canonical: "https://mysecure.homes/articles/upgrade-your-security"
 excerpt: "Enhance your home protection with smart tech."
 category: "Smart Home Technology"

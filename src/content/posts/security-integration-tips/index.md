@@ -1,10 +1,10 @@
 ---
-title: "Smart Security Integration Tips: Getting Cameras, Locks and Lights to Work Together"
+title: "Smart Security Integration: Can Cameras, Locks and Lights Share One App?"
 seo:
-  title: "Smart Security Integration: Cameras, Locks and Lights"
-  description: "How to get cameras, locks and lights from different brands working together: Matter, hubs, motion-triggered lights, wiring and security settings."
+  title: "Can Cameras, Locks and Lights Share One App?"
+  description: "Matter lets locks and lights cross apps, but cameras mostly don't. See which devices integrate, which need a hub, and what Ring or Reolink will cost you."
   canonical: "https://mysecure.homes/articles/security-integration-tips"
-excerpt: "Cameras, locks and lights from different brands can run in one app if each device supports that app or Matter. This guide covers when you need a hub, how to set up motion-triggered lights, what each device needs for wiring and power, and how to secure your devices."
+excerpt: "Matter lets most locks, lights and sensors work across different apps, but cameras don't follow the same rules yet. Here's what actually syncs, what still needs its own app, and what each device costs to run."
 category: "DIY Home Security Tips"
 date: 2026-10-04
 author:
@@ -20,141 +20,121 @@ trending: false
 draft: false
 ---
 
-You can run cameras, locks and lights from different brands in one app, but only when each device supports that app or the [Matter standard](https://csa-iot.org/newsroom/matter-1-4-enables-more-capable-smart-homes/). Matter lets one device join several systems at once. You don't always need a hub: an iPhone on iOS 18 can [control Matter gear in Apple Home without one](https://support.apple.com/en-us/102135). Cameras are the usual gap.
+You can mix camera, lock and light brands in one app, but only when each device supports that app or carries the Matter standard. Matter lets a single device join several ecosystems at once, which is how mixed-brand setups work. Cameras are the exception: Apple's Matter device list skips them, so most camera apps stay separate.
 
-**Quick pick: which ecosystem fits the gear you already own?**
+### Quick pick: which ecosystem fits the gear you already own?
 
-- **Ring doorbell or cameras:** Alexa. Ring motion can trigger [Alexa Routines](https://ring.com/support/articles/g6hqn/Creating-a-Routine-with-Alexa-and-your-Ring-Device) once the accounts are linked.
-- **Nest cameras:** Google Home. Camera-event automations only work with [Nest cameras set up in the Google Home app](https://support.google.com/googlehome/answer/15684394?hl=en-GB).
-- **iPhone household with lights, locks and sensors:** Apple Home. It supports [Matter lights, locks, switches and sensors](https://support.apple.com/en-us/102135), but cameras aren't on its Matter list.
-- **Mixed brands:** Buy Matter devices where you can. They can be [added to more than one ecosystem](https://support.apple.com/en-us/102135).
+- **Blink Mini owners:** your camera only works with Alexa, not Google Assistant, [according to TechRadar's review](https://www.techradar.com/reviews/blink-mini).
+- **Own a Ring camera or doorbell?** You'll need to turn on Ring's Modes feature before Alexa can arm or disarm it by voice. [Ring says](https://support.ring.com/hc/en-us/articles/360020893671) Ring Alarm comes with Modes on already, but cameras and doorbells don't.
+- **Running an iPhone household with locks and lights?** Apple Home supports Matter locks, lights, switches and sensors, but [not security cameras](https://support.apple.com/en-us/HT213441).
+- **Have a Nest x Yale lock?** Google Home controls it alongside other [Works with Google locks](https://support.google.com/googlehome/answer/10042812), so you're not stuck in one app for locks.
+- **Buying new gear and want flexibility?** Favour devices built on Matter's multi-admin feature, which [lets one device join several ecosystems at once](https://csa-iot.org/newsroom/matter-multi-admin/).
 
-## Do you need a hub or Matter to make different brands work together?
+## Can I mix camera, lock and light brands in one app?
 
-Matter is a shared standard. The industry group behind it says its Multi-Admin feature lets you [connect Matter devices to multiple smart home systems](https://csa-iot.org/newsroom/matter-1-4-enables-more-capable-smart-homes/). Apple confirms it from its side. A Matter accessory [already paired with another app can be added from any app that supports Matter](https://support.apple.com/en-us/102135). That means a Matter lock could sit in Apple Home and Google Home at the same time.
+Mostly yes, for locks and lights. Mostly no, for cameras, at least inside the same automation rules.
 
-Whether you need a hub depends on your phone and the device's radio. Here's what [Apple's guidance](https://support.apple.com/en-us/102135) says:
+Matter is built so a device paired in one app can be added to other apps too. Apple explains that you can "add Matter accessories that were previously paired with other apps from any app that supports the Matter smart home standard" ([Apple](https://support.apple.com/en-us/HT213441)). The standards body behind Matter calls this multi-admin, and says it "allows users to choose the brands and devices they love" and connect devices "to multiple apps and ecosystems locally, securely, and simultaneously" ([CSA-IOT](https://csa-iot.org/newsroom/matter-multi-admin/)).
 
-- With iOS 18 or later, an iPhone can add and control Matter accessories in the Home app without a home hub.
-- Apple still recommends a home hub "for the best experience" with Matter and Thread accessories.
-- Thread accessories need a Thread-enabled hub: Apple TV 4K, HomePod (2nd generation), HomePod mini or a compatible third-party Thread border router.
-- The exception is iPhone 15 Pro and later on iOS 18. These can control Thread accessories without a hub.
+::product:leviton-decora-smart-switch-wi-fi-2nd-gen-works-with-matter-my-leviton-alexa-google-assistant-apple-home-wired-or-wireless-3-way-white::
 
-Matter doesn't cover everything. Apple's supported Matter types include air conditioners, bridges, lights, locks, outlets, switches, thermostats, blinds and several sensor types. Cameras aren't on the list. Expect to keep cameras in their own brand's app, or in the ecosystem that supports them directly.
+Google Home goes further for some products: it can control both the Nest x Yale Lock and other "Works with Google" locks in the same app ([Google](https://support.google.com/googlehome/answer/10042812)). One catch: passcode creation for a keypad lock only works with compatible Matter locks or the Nest x Yale Lock specifically, not every lock you add. And if you're building an automation that locks a door, Google Home's automation action won't support locks that require a PIN code at all.
 
-## Will your existing devices work with the ecosystem you pick?
+## What exactly is Matter, and does it work across different ecosystem apps?
 
-Partly, in many cases. Google notes that [compatibility may vary for third-party devices](https://support.google.com/googlehome/answer/15684394?hl=en-GB). Its example is a light that switches on and off in Google Home but won't dim. Locks have a limit too. Google Home automations can lock smart locks, but locks that require PIN codes aren't supported.
+Matter is a shared smart home standard that device makers build into locks, lights, sensors and similar hardware, so one gadget can work with more than one company's app. Its multi-admin feature is the part that matters here. It "allows users to choose the brands and devices they love, the experiences and ecosystems they'll work with, and know their smart home will be able to grow with them" ([CSA-IOT](https://csa-iot.org/newsroom/matter-multi-admin/)). The same source says multi-admin connects a device "to multiple apps and ecosystems locally, securely, and simultaneously."
 
-Check each product's current compatibility before you build around it. When TechRadar reviewed the Blink Mini (first in June 2021), it [worked only with Alexa, not Google Assistant](https://www.techradar.com/reviews/blink-mini). That may have changed since. The same reviewer found the Mini couldn't arm or disarm itself when you left or came home. You had to press the button in the app. If you want automatic arming, that camera was the wrong choice at the time of the review.
+Apple's own documentation backs this up from its side. A Matter accessory already set up in another app can be added into Apple Home too ([Apple](https://support.apple.com/en-us/HT213441)). What Matter can't do is make every device type work this way. Cameras are the clear gap, covered below.
 
-## How do you make lights turn on when a camera or doorbell detects motion?
+## Do I need a smart home hub, or can my phone run Matter/Thread devices alone?
 
-**In Google Home**, create an automation with a camera event as the starter and lights as the action. Google gives this example: "If motion is detected on the front door camera between 10.00 p.m. and 6.00 a.m., [turn on the porch light, wait 2 minutes and then turn on the living room light](https://support.google.com/googlehome/answer/15684394?hl=en-GB)." The time window stops the lights firing in daylight. The delay staggers the second light.
+It depends on your phone, your iOS version, and which Apple support page you read. With iOS 18 or later, an iPhone can add and control Matter accessories in the Home app with no separate hub. An iPhone 15 Pro or Pro Max can go further and control Thread-based accessories without a hub too ([Apple](https://support.apple.com/en-us/HT213441)). Apple still recommends setting up a home hub "for the best experience," even when it's not strictly required.
 
-Two limits apply. Camera-event starters only work with Nest cameras set up in the Google Home app, including migrated legacy cameras. Google also warns that camera detection may not always be reliable, and lighting, camera position and weather can all affect it. Don't make a camera-triggered lamp your only outdoor light. If alerts misfire, see our guide to [fixing motion alerts](/articles/fix-motion-alerts-now). Google's "Help me create" tool, which drafts automations for you, needs a paid Google Home Premium subscription.
+That's not the whole picture, though. A different Apple support page states plainly: "You must set up a home hub to add Matter accessories to the Home app" ([Apple](https://support.apple.com/102557)). And for anything beyond basic pairing — automations, notifications, remote control — Apple says you still need a Thread-enabled home hub or a compatible third-party Thread border router, even if you paired the accessory straight from an iOS 18 iPhone ([Apple](https://support.apple.com/102078)).
 
-**In Alexa with Ring**, Routines follow a [simple formula: when this happens, do that](https://ring.com/support/articles/g6hqn/Creating-a-Routine-with-Alexa-and-your-Ring-Device). Ring's example is a doorbell detecting motion and Alexa announcing "Motion at the front door". To set one up:
+Read that as: you might get away without a hub for simple setups, but a hub is the safer bet if you want full automation, especially for Thread-based locks.
 
-::product:ring-battery-doorbell-plus-2k-latest-model::
+## Why don't cameras work the same way as locks and lights?
 
-1. Link your Ring account to Alexa first. Ring says this has to happen before you can build a Routine.
-2. Set the "when this happens" part to a Ring event, such as your doorbell detecting motion.
-3. Pick the action you want Alexa to take.
+Because the Matter standard that makes locks and lights portable between apps doesn't cover cameras. Apple spells out exactly which Matter accessory types the Home app supports: "air conditioners, bridges, lights, locks, outlets, switches, thermostats, blinds and shades, and sensors (motion, ambient light, contact, temperature, and humidity)" ([Apple](https://support.apple.com/en-us/HT213441)). Security cameras aren't on that list.
 
-Budget for the running cost. Ring says its video recording features need a compatible Ring subscription.
+That's why most camera setups still run through the manufacturer's own app or ecosystem link, rather than through Matter. A Blink Mini, a Ring doorbell and a Nest camera each have their own route into Alexa or Google Home. There isn't a universal one yet.
 
-## Are cameras and doorbells battery-powered or wired, and what do they need?
+## How do I set up a motion-triggered automation, and how reliable is it?
 
-Read the product name carefully. "WiFi" usually describes the network connection, not the power. The [Reolink Video Doorbell WiFi](https://reolink.com/product/reolink-video-doorbell-wifi/) connects over Wi-Fi but needs wired power. It works with most doorbell power systems (16V AC, 50/60 Hz, 30 VA). If you're unsure about your wiring, Reolink suggests asking an electrician. On the network side, it supports 2.4GHz Wi-Fi for wider coverage and 5GHz for faster speed.
+In Google Home, an automation can tie a camera event to a light action. Google's own example: "If motion is detected on the front door camera between 10:00 PM and 6:00 AM, turn on the porch light, wait 2 minutes, and then turn on the living room light" ([Google](https://support.google.com/googlehome/answer/15684394)). The time window keeps it from firing at midday. The wait staggers the two lights instead of flicking them on together.
+
+Reliability has a real limit. Google warns that a camera's "ability to detect faces, people, packages, and animals may not always be reliable," and that "lighting, camera position, and weather may cause variability in camera performance." Treat a camera-triggered porch light as a backup, not your only outdoor light. If alerts are firing at the wrong times, or not firing at all, our guide on [fixing motion alerts](/articles/fix-motion-alerts-now) walks through common causes.
+
+One more limit worth knowing: triggering an automation from "familiar face" detection, rather than plain motion, requires a paid Google Home Premium subscription.
+
+## Will my existing Ring, Nest or Blink camera integrate, and what will I lose if it doesn't?
+
+Partly, and it depends on the device.
+
+Ring cameras and doorbells need a manual step before Alexa can arm or disarm them by voice. Ring says "Ring Alarm systems come with Modes already enabled, so no setup is required. If you have Ring cameras or doorbells, you'll need to enable Modes first" ([Ring](https://support.ring.com/hc/en-us/articles/360020893671)). Disarming by voice also needs a four-digit passcode set up first, for security. Recorded footage is gated behind a subscription too: "A subscription is required to review recorded video on your cameras and doorbells. Without a subscription, you can view live video and respond to alerts as they happen" ([Ring](https://ring.com/support/articles/lw54x/ring-subscriptions)). New Ring devices get an automatic 30-day free trial before that subscription kicks in.
+
+::product:ring-battery-video-doorbell-hd-wireless-camera::
+
+Blink cameras have their own gaps. Per TechRadar's review of the Blink Mini, the camera "is only compatible with Alexa," not Google Assistant, so a Google Home household is the wrong fit for it ([TechRadar](https://www.techradar.com/reviews/blink-mini)). It also has to stay plugged in at all times — it isn't one of Blink's battery-powered models — and it can't arm or disarm itself automatically when you leave or come home. You press a button in the app every time.
+
+## Is my camera or doorbell battery-powered, or does it need wiring — and what does the wiring need to handle?
+
+Check the product page, not just the name. "WiFi" in a doorbell's name usually describes its network connection, not its power source. The Reolink Video Doorbell WiFi is a wired model: "You need to power it via a power adapter, or via the pre-existing doorbell wiring (12-24V AC; 24V DC)" ([Reolink](https://support.reolink.com/hc/en-us/articles/12704251320345-FAQs-Video-Doorbell-WiFi)). If your existing doorbell wiring falls inside that range, you likely don't need an electrician. If you're not sure, that's a reasonable thing to ask one.
+
+Once it's wired, you choose how it records: continuously to a micro SD card or NVR, or only "when a person/motion is detected during the scheduled time periods." Motion-only recording saves storage space. Continuous recording gives you a full timeline if something happens between triggers.
 
 ::product:reolink-2k-wifi-video-doorbell-camera::
 
-Reolink's advice on choosing:
+If you're still weighing wired against battery-powered options, our guide to [wired vs battery video doorbells](/articles/wired-vs-battery-video-doorbells) covers that trade-off in more depth.
 
-- **Wired doorbell:** a front door with existing wiring, where you want continuous power and less maintenance.
-- **Battery doorbell:** rentals, gates, side entrances or anywhere without doorbell wiring.
+## Do I need a neutral wire for a smart light switch?
 
-A wired model is the wrong pick for a renter who can't touch the wiring. Our [wired vs battery video doorbell comparison](/articles/wired-vs-battery-video-doorbells) goes into more detail.
+Usually, yes — most smart switches, as opposed to smart bulbs, need a neutral wire to work. Tom's Guide puts it simply: "Most homes built after the 1980s have a neutral wire throughout the space, case closed" ([Tom's Guide](https://www.tomsguide.com/news/diy-smart-home-whats-a-neutral-wire-and-what-do-to-if-you-dont-have-one)). More precisely, if your home was built or majorly renovated after 1990, you most likely have one. Before 1980, you most likely don't. The 1980s themselves are a toss-up.
 
-Indoor cameras can be wired too. The [Blink Mini has to be plugged in at all times](https://www.techradar.com/reviews/blink-mini) and comes with a 6.5 ft / 2m power cable. Plan your placement around a socket. Running costs: after the free trial, reviewing saved footage cost $3 / £2.50 a month when TechRadar reviewed it in 2021. The alternative was a Sync Module 2 plus a USB drive for local storage. Our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) covers that route.
-
-## Do you need a neutral wire for a smart light switch?
-
-Often, yes. Tom's Guide, writing about US homes, says [pre-1980 homes most likely lack the neutral wiring smart switches need](https://www.tomsguide.com/news/diy-smart-home-whats-a-neutral-wire-and-what-do-to-if-you-dont-have-one). Homes built or heavily renovated after 1990 most likely have it. The 1980s could go either way.
+To check for sure, open a switch box if you know how to do it safely, or have an electrician do it. "If you see a white wire coming out of the gang box, you likely have a neutral wire."
 
 ::product:white-smart-switch-with-neutral-wire-for-alexa-integration::
 
-A white wire coming out of the switch box usually means you have a neutral. Only check yourself if you know how to do it safely. Otherwise, have an electrician look.
-
-If there's no neutral, you have two options:
-
-1. **Have an electrician install one.** This means opening up walls.
-2. **Use smart bulbs, or smart switches built to work without a neutral.**
-
-No-neutral switches can bring their own extra hardware. The Lutron Caseta no-neutral dimmer needs a separate Lutron bridge connected to your router for Alexa or Google Assistant voice control. Matter 1.4 also adds [dedicated device types for in-wall switches](https://csa-iot.org/newsroom/matter-1-4-enables-more-capable-smart-homes/) that control lights, fans and other wired loads.
-
-Before any electrical work, Tom's Guide advises consulting a licensed electrician and checking local building codes.
-
-## How do you protect connected cameras and devices from hacking?
-
-The UK National Cyber Security Centre gives these steps for [smart devices in the home](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home):
-
-1. If the device comes with a default password, change it.
-2. Make the new password hard to guess, for example by combining three random words.
-3. If the device or app offers 2-step verification (2SV), turn it on.
-4. If you don't need to reach the device away from your home Wi-Fi, switch off remote access.
-
-Step 4 is a trade-off for cameras. Turning off remote access means you can't check the feed while you're out. Decide device by device. Indoor cameras raise their own questions, which our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips) cover.
-
-## How do you keep devices updated, and for how long?
-
-The NCSC advises [switching on automatic updates](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home) for each smart device, where that option exists.
-
-Updates don't last forever. The NCSC suggests treating a device's support end date as a "use by" date. After it, the device gets easier to hack. In the UK, finding that date has become simpler. Since 29 April 2024, the law has required smart devices to meet basic cyber security requirements, including stating the product support end date. Check that date before you buy, especially for cameras and locks you expect to keep for years.
-
-## Does making your home look occupied help deter burglars?
-
-It's official police advice. [Secured by Design](https://www.securedbydesign.com/guidance/crime-prevention-advice/ensure-your-home-is-secure), the official police security initiative, recommends timer plugs on lamps and radios to make a house seem occupied. It also suggests photosensitive bulbs that switch on as it gets dark. The page doesn't include any study or figures showing how much this helps.
-
-::product:lutec-72w-led-security-lights-motion-sensor-outdoor::
-
-Its technical manager says most burglars are opportunists who want to get in and out quickly, so a secure home acts as a deterrent. No lighting setup guarantees a break-in won't happen. Before you go away, Secured by Design also advises:
-
-- Set your intruder alarm. If you don't have one, consider an approved alarm system.
-- Switch on any external security lighting.
-- Secure gates and other access points.
+No neutral, and don't want to open up walls? Tom's Guide gives two non-demolition options: "use any of the best smart light bulbs or use smart switches that work without a neutral wire." Our guide to [how smart WiFi bulbs work](/articles/wifi-smart-bulb-mechanics) covers the bulb route if switches aren't practical in your home.
 
 ## FAQ
 
-**Will a video doorbell still record if the internet goes down?**
-It depends on the model. The [Reolink Video Doorbell WiFi](https://reolink.com/product/reolink-video-doorbell-wifi/) can still record locally without internet. Remote live viewing, push notifications and other internet-dependent features stop working until the connection comes back.
+### Can I connect more than six smart lights without a separate bridge?
 
-**Can I keep my old mechanical chime with the Reolink doorbell?**
-Check with Reolink first. Its FAQ says the doorbell doesn't work with other brands' chimes or existing mechanical chimes, and that you use the included Reolink Chime instead. Elsewhere, the same page says it can be wired to an existing mechanical chime.
+It depends on the brand. Google Home lets you connect up to 6 Philips Hue Bluetooth lights directly, with no Hue bridge needed. "Upgrade to a Philips Hue bridge to set up more than 6 lights" ([Google](https://support.google.com/googlehome/answer/9298768)).
 
-**Can my Wi-Fi router act as a Thread border router?**
-Some can. Matter 1.4 allows routers and access points to be [certified as both a Wi-Fi access point and a Thread border router](https://csa-iot.org/newsroom/matter-1-4-enables-more-capable-smart-homes/). A certified router covers Matter devices on either technology.
+### Can an Apple TV work as my Thread hub for locks and lights?
 
-**Will adding one device to several apps get easier?**
-Possibly. Matter 1.4 adds Enhanced Multi-Admin, which can connect devices to multiple ecosystems automatically after a single user consent. It's optional, so platforms may or may not implement it.
+Yes. Apple says "Thread-enabled Matter accessories require a Thread-enabled home hub, such as HomePod mini or Apple TV 4K (3rd generation or later) Wi-Fi + Ethernet, or a supported third-party border router" ([Apple](https://support.apple.com/102557)).
+
+### What happens if my wired doorbell loses its Wi-Fi connection?
+
+With the Reolink Video Doorbell WiFi, local recording keeps going. "The doorbell camera can still detect motion/person and record videos on the SD card... But it cannot send alerts to your mobile devices and you cannot live view it" ([Reolink](https://support.reolink.com/hc/en-us/articles/12704251320345-FAQs-Video-Doorbell-WiFi)).
+
+### Will a battery-powered Thread accessory work right away after the iOS 18 update?
+
+Not always. Apple notes: "If you have a battery-powered accessory, it requires a firmware update from the manufacturer to be compatible with iOS 18" ([Apple](https://support.apple.com/102078)). Check the manufacturer's app for an update before assuming it's broken.
 
 ## Useful resources
 
-- [NCSC: Smart devices in the home](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home) - step-by-step security settings and what support end dates mean
-- [Apple: Matter accessories in the Home app](https://support.apple.com/en-us/102135) - hub requirements and the list of supported Matter accessory types
-- [Google Home Help: Automations](https://support.google.com/googlehome/answer/15684394?hl=en-GB) - how starters and actions work, plus camera and lock limits
-- [Tom's Guide: What's a neutral wire](https://www.tomsguide.com/news/diy-smart-home-whats-a-neutral-wire-and-what-do-to-if-you-dont-have-one) - how to tell if you have one and your options if you don't
-- [Secured by Design: Ensure your home is secure](https://www.securedbydesign.com/guidance/crime-prevention-advice/ensure-your-home-is-secure) - police crime prevention advice for when you're away
+- [Apple: Use Matter accessories with the Home app](https://support.apple.com/en-us/HT213441) - which Matter device types Apple Home supports, and how hub-free pairing works.
+- [CSA-IOT: Matter multi-admin](https://csa-iot.org/newsroom/matter-multi-admin/) - how multi-admin lets one device join several apps at once.
+- [Google Home automations help](https://support.google.com/googlehome/answer/15684394) - setting up camera-to-light automations and their limits.
+- [Tom's Guide: neutral wire explainer](https://www.tomsguide.com/news/diy-smart-home-whats-a-neutral-wire-and-what-do-to-if-you-dont-have-one) - how to check for a neutral wire and what to do without one.
+- [Reolink Video Doorbell WiFi FAQ](https://support.reolink.com/hc/en-us/articles/12704251320345-FAQs-Video-Doorbell-WiFi) - power and recording specifics for a wired doorbell.
 
 ## Sources
 
-- [NCSC: Smart devices in the home](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home)
-- [Ring: Creating a Routine with Alexa and your Ring device](https://ring.com/support/articles/g6hqn/Creating-a-Routine-with-Alexa-and-your-Ring-Device)
-- [Google Home Help: Automations](https://support.google.com/googlehome/answer/15684394?hl=en-GB)
-- [Apple Support: Matter accessories in the Home app](https://support.apple.com/en-us/102135)
-- [Connectivity Standards Alliance: Matter 1.4](https://csa-iot.org/newsroom/matter-1-4-enables-more-capable-smart-homes/)
-- [Reolink: Video Doorbell WiFi](https://reolink.com/product/reolink-video-doorbell-wifi/)
+- [Apple: Use Matter accessories with the Home app](https://support.apple.com/en-us/HT213441)
+- [Apple: Set up Thread accessories](https://support.apple.com/102078)
+- [Apple: Set up a home hub](https://support.apple.com/102557)
+- [CSA-IOT: Matter multi-admin](https://csa-iot.org/newsroom/matter-multi-admin/)
+- [Google Home: Create and manage automations](https://support.google.com/googlehome/answer/15684394)
+- [Google Home: Set up Philips Hue lights](https://support.google.com/googlehome/answer/9298768)
+- [Google Home: Control locks](https://support.google.com/googlehome/answer/10042812)
+- [Ring: Modes with Alexa](https://support.ring.com/hc/en-us/articles/360020893671)
+- [Ring Protect subscriptions](https://ring.com/support/articles/lw54x/ring-subscriptions)
 - [TechRadar: Blink Mini review](https://www.techradar.com/reviews/blink-mini)
-- [Tom's Guide: What's a neutral wire and what to do if you don't have one](https://www.tomsguide.com/news/diy-smart-home-whats-a-neutral-wire-and-what-do-to-if-you-dont-have-one)
-- [Secured by Design: Ensure your home is secure](https://www.securedbydesign.com/guidance/crime-prevention-advice/ensure-your-home-is-secure)
+- [Tom's Guide: neutral wire explainer](https://www.tomsguide.com/news/diy-smart-home-whats-a-neutral-wire-and-what-do-to-if-you-dont-have-one)
+- [Reolink Video Doorbell WiFi FAQ](https://support.reolink.com/hc/en-us/articles/12704251320345-FAQs-Video-Doorbell-WiFi)
