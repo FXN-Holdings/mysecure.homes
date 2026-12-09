@@ -1,10 +1,10 @@
 ---
 title: "Best Video Doorbells: Ratings, Subscription Costs and Local Storage"
 seo:
-  title: "Best Video Doorbells: Costs, Storage & Ratings"
-  description: "Compare video doorbell subscription costs, free local storage options and installation needs from TechRadar, Consumer Reports, Ring, Arlo, Nest and Eufy."
+  title: "Best Video Doorbells: Ratings, Fees and Local Storage"
+  description: "Compare video doorbell ratings, Ring, Arlo and iCloud+ subscription costs, Eufy local storage, transformer checks and cold-weather battery limits."
   canonical: "https://mysecure.homes/articles/top-5-best-video-doorbells-for-2024"
-excerpt: "Video doorbells differ a lot on subscription costs and free storage. Some, like the Eufy Dual and C31, record locally with no monthly fee; Ring, Arlo, Nest and Apple-linked models mostly need a paid plan to save or review footage. This guide breaks down costs, storage limits and wiring compatibility by brand."
+excerpt: "TechRadar's top pick, why Consumer Reports leaves Ring off its list, what Ring, Arlo and iCloud+ plans cost, and which Eufy doorbells store clips locally for free."
 category: "Doorbell Cameras"
 date: 2024-06-14
 author:
@@ -20,135 +20,139 @@ trending: false
 draft: false
 ---
 
+[TechRadar](https://www.techradar.com/home/home-security/best-video-doorbells) names the Philips 7000 Series its top video doorbell for 2026, while [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/) ranks no Ring model at the very top of its ratings. Ring and the Logitech Circle View need a paid plan to keep recordings. Arlo holds back some smart features without one. Several Eufy models store clips locally, free.
+
 ## Which doorbell fits your situation?
 
-Some video doorbells record free of charge; others need a paid plan to save or review footage. The [Eufy Video Doorbell Dual](https://www.techradar.com/home/home-security/best-video-doorbells) and [Eufy C31](https://www.consumerreports.org/video-doorbells/best-video-doorbells-of-the-year/) store footage locally with no subscription. Ring, Arlo and Apple-linked doorbells all require a paid plan to record, review missed visits or keep cloud footage.
+- **You want no monthly fee:** a Eufy with built-in storage, such as the E340 or the wired S330 ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/)).
+- **Your household uses only iPhones and Apple Home:** the Logitech Circle View, which needs a paid iCloud+ plan plus a HomePod or Apple TV ([Consumer Reports](https://www.consumerreports.org/video-doorbells/best-google-nest-and-ring-video-doorbell-alternatives-a8421987923/)).
+- **Privacy comes first:** the SimpliSafe Doorbell Pro SS3 ([Consumer Reports](https://www.consumerreports.org/video-doorbells/best-google-nest-and-ring-video-doorbell-alternatives-a8421987923/)).
+- **You want a Ring and your old chime:** skip the Wired Doorbell 4K Pro and 2K Plus, or plan on a Chime Kit Mini ([Ring](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell)).
+- **Your winters stay below freezing:** think twice about a battery Nest Doorbell, because it can't charge below 32°F (0°C) ([Google Nest Help](https://support.google.com/googlehome/answer/11830989?hl=en)).
 
-- **Want recordings without a monthly fee?** The [Eufy Video Doorbell Dual](https://www.techradar.com/home/home-security/best-video-doorbells) ships with a base station holding 16GB of local storage, and the Eufy C31 stores everything on a microSD card up to 128GB — both skip a subscription ([Consumer Reports](https://www.consumerreports.org/video-doorbells/best-video-doorbells-of-the-year/)).
-- **Need Alexa, Google Assistant and HomeKit together?** The Arlo Video Doorbell is one of the few that works with all three at once ([TechRadar](https://www.techradar.com/home/home-security/best-video-doorbells)).
-- **Already have a wired chime you want to keep?** The Arlo Video Doorbell 2K can hardwire into existing doorbell wiring and ring your current chime; Ring's Wired Doorbell 4K Pro and 2K Plus generally can't ([Consumer Reports](https://www.consumerreports.org/video-doorbells/best-video-doorbells-of-the-year/), [Ring](https://ring.com/us/en/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell)).
-- **Homes in freezing climates:** A battery-powered Nest Doorbell won't recharge below 32°F/0°C, so a wired doorbell avoids that failure point ([Google Home support](https://support.google.com/googlehome/answer/11830989)).
+Our [wired vs battery video doorbells](/articles/wired-vs-battery-video-doorbells) comparison covers the power choice in more depth.
 
-::product:eufy-c31-2k-fhd-video-doorbell-camera::
+## Which video doorbell do independent testers rate best overall?
 
-For a wider side-by-side look, see our guide to [choosing between video doorbells](/articles/video-doorbell-comparison-find-your-perfect-match).
+[TechRadar](https://www.techradar.com/home/home-security/best-video-doorbells) picked the Philips 7000 Series as its best video doorbell of 2024. It cited sharp picture quality, ease of use and value for money. In 2026 it's still TechRadar's top pick.
 
-## Which video doorbell is rated best overall, and do testers agree?
+There's one catch. TechRadar found a 10-second delay in two-way audio, which it thinks probably comes from the doorbell recording at the same time. That lag makes conversations frustrating. If you want to talk to callers the moment they ring, this is the wrong doorbell for you.
 
-TechRadar names the Philips 7000 Series its top overall pick. Separately, that doorbell has enough onboard storage (8GB) that it doesn't need a cloud subscription ([TechRadar](https://www.techradar.com/home/home-security/best-video-doorbells)).
+[Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/) takes a different angle on Ring. Its list of the best video doorbells leaves Ring out, because no Ring model breaks into the very top of its ratings at this time. If a top independent rating matters to you, look past Ring for now.
 
-Consumer Reports takes a different line. Its 2026 list of top video doorbells leaves Ring out entirely, because no Ring model currently scores high enough to reach the top of its ratings ([Consumer Reports](https://www.consumerreports.org/video-doorbells/best-video-doorbells-of-the-year/)).
+## Do Ring, Arlo and Apple Home doorbells need a subscription?
 
-So the two testers don't agree on a single champion. If you want a model that a major tester currently ranks near the top, a Ring doorbell isn't on Consumer Reports' list right now.
+Ring does, if you want anything saved. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbell-cameras-without-a-subscription-a1134473783/) says you need a subscription to save recordings and to get features like person alerts. [TechRadar](https://www.techradar.com/home/home-security/best-video-doorbells) says the same of the Ring Battery Video Doorbell Plus: recorded footage and smart alerts aren't available without a paid plan. Some competitors offer free onboard storage instead. If fee-free storage matters to you, the Battery Video Doorbell Plus is a poor match.
 
-## Do I need a subscription for a Ring, Nest, Arlo or Apple-linked doorbell?
+Arlo sits in the middle. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/) lists the lack of certain smart features without a subscription as one of the Arlo Video Doorbell's two weak spots.
 
-Yes, mostly — and what you lose without one depends on the brand.
+Apple-based doorbells depend on two paid or extra pieces. The Logitech Circle View stores video only in iCloud, and only if you pay for a storage plan ([Consumer Reports](https://www.consumerreports.org/video-doorbells/best-google-nest-and-ring-video-doorbell-alternatives-a8421987923/)). It also needs an Apple home hub, either a HomePod or an Apple TV, to process alerts for people, animals and vehicles. [Apple](https://support.apple.com/guide/icloud/icloud-homekit-secure-video-mme054c72692/icloud) explains that the hub analyzes the video on the device to decide whether it should be recorded to iCloud. No hub means no smart alerts. No iCloud+ plan means no saved video.
 
-Ring doorbells need a Ring Protect subscription to review recorded video. Without one, you only get live view and alerts in real time; nothing is saved for you to look back on ([Ring](https://ring.com/support/articles/lw54x/General-Information-on-Ring-Protect-SubscriptionPlans)). The Ring Battery Video Doorbell Plus has no built-in or wired local storage at all, so recorded footage and smart alerts simply don't work without a paid plan ([TechRadar](https://www.techradar.com/home/home-security/best-video-doorbells)).
+## How much do the plans cost, and how many days of footage do they keep?
 
-Arlo doorbells are a partial exception. The Arlo Video Doorbell connects to Alexa, Google Assistant and HomeKit without any subscription. But to review who came to the door after you missed the call, you need Arlo Secure ([TechRadar](https://www.techradar.com/home/home-security/best-video-doorbells)).
+- **Ring:** $5 to $20 per month ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbell-cameras-without-a-subscription-a1134473783/)). Over a year that's 12 × $5 = $60 at the low end and 12 × $20 = $240 at the top. Consumer Reports says the fees end up costing more than the doorbell itself after just a few years.
+- **Arlo Secure Plus:** $10 per month for one camera or $20 per month for unlimited cameras, with 60 days of cloud video storage ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/)).
+- **iCloud+ for the Logitech Circle View:** 10 days of storage at $1 per month for one camera, $3 per month for up to five, or $10 per month for unlimited cameras ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/)).
 
-::product:arlo-2nd-gen-2k-video-doorbell-battery-wired::
+[Apple's guide](https://support.apple.com/guide/icloud/icloud-homekit-secure-video-mme054c72692/icloud) confirms the window: you can view the last 10 days of activity in the Home app. On plan size, Apple says the 50 GB plan lets you add a single camera.
 
-Apple-linked doorbells, like the Logitech Circle View, have no free storage tier at all. You need an iCloud+ plan, starting at $1 a month for one camera, just to get 10 days of stored video ([Consumer Reports](https://www.consumerreports.org/video-doorbells/best-video-doorbells-of-the-year/)).
+Ten days is well short of the 60 days Arlo Secure Plus keeps. With an Apple setup, save any clip you need before it ages out.
 
-## Which video doorbells record and store video locally with no monthly fee?
+## Which doorbells store video locally with no monthly fee?
 
-Several doorbells save footage on-device or to a base station, so there's no recurring bill.
+- **Eufy E340 and wired S330:** 8GB of built-in memory, which Eufy estimates will hold up to 90 days of motion-triggered clips ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/)).
+- **Eufy Video Doorbell Dual:** footage goes to the HomeBase 2 bundled with the doorbell, which provides 16GB for clips ([TechRadar](https://www.techradar.com/home/home-security/crisp-video-excellent-subject-detection-and-no-hidden-fees-the-3-best-subscription-free-video-doorbells-recommended-by-a-smart-home-tech-editor)).
 
-- **Philips 7000 Series** – 8GB of onboard storage, no cloud plan needed ([TechRadar](https://www.techradar.com/home/home-security/best-video-doorbells)).
-- **Eufy Video Doorbell Dual** – ships with a HomeBase 2 offering 16GB of free local storage ([TechRadar](https://www.techradar.com/home/home-security/best-video-doorbells)). Eufy estimates that 16GB holds up to 180 days of footage, based on 30 twenty-second clips a day ([Eufy](https://service.eufy.com/article-description/Video-Doorbell-Dual-Battery-FAQ-Before-You-Buy)).
-- **Eufy Video Doorbell C31** – records to a microSD card up to 128GB, no subscription required ([Consumer Reports](https://www.consumerreports.org/video-doorbells/best-video-doorbells-of-the-year/)).
-- **Eufy Video Doorbell E340** – 8GB of built-in memory, which Eufy estimates can hold up to 90 days of motion-triggered clips ([Consumer Reports](https://www.consumerreports.org/video-doorbells/best-video-doorbells-of-the-year/)).
-- **Eufy Video Doorbell (Wired) S330** – facial recognition, person detection and package detection all work without a subscription, which is unusual among competing doorbells ([Consumer Reports](https://www.consumerreports.org/video-doorbells/best-video-doorbells-of-the-year/)).
-- **TP-Link Tapo doorbells** – support microSD cards up to 512GB for free local storage ([TP-Link](https://www.tp-link.com/support/faq/3048/)).
+Eufy's [storage FAQ for the C31 and C30](https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Storage-Information-FAQ) gives a guide to how long 16GB lasts. It says 16GB can hold up to 180 days when the doorbell records 30 videos a day at 20 seconds each. That's 30 × 20 seconds, or 10 minutes of video a day. A busy front door with more events will fill up sooner.
 
-::product:tp-link-tapo-2k-video-doorbell-with-night-vision::
+::product:smart-e340-video-doorbell-hd-dual-cameras::
 
-None of these cards ship in the box, so budget for one separately. Our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) covers card types and recorders in more detail.
+Both the 90-day and 180-day figures are Eufy's own estimates. Treat them as a ceiling. Our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) covers recorders and storage options in more detail.
 
-## How much do subscription plans cost, and how long do they keep footage?
+## Will a new doorbell work with my existing transformer, wiring and chime?
 
-Costs and retention periods vary a lot by brand.
+Find your doorbell transformer and read its rating before you buy. Then compare it with the doorbell's requirements.
 
-Ring Protect keeps motion event videos in the cloud for up to 180 days from the recording date ([Ring](https://ring.com/support/articles/lw54x/General-Information-on-Ring-Protect-SubscriptionPlans)). On the Wired Doorbell 4K Pro, package, person and vehicle detection and 24/7 recording both need that subscription too ([Ring](https://ring.com/support/products/doorbells/wired-doorbell-4k-pro)).
+- **Ring battery doorbells and the Video Doorbell Elite:** these can hardwire to a transformer rated 8 to 24VAC, 50/60 Hz, 5VA to 40VA ([Ring](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell)).
+- **Ring Video Doorbell Wired (UK):** works with most standard 8 to 24 VAC doorbell transformers. If you buy a new one, Ring recommends at least 8VA, and it must be under 40VA ([Ring UK](https://support.ring.com/hc/en-gb/articles/360054984332)).
 
-Arlo Secure Plus costs $10 a month for one camera, or $20 a month for unlimited cameras, and gives 60 days of cloud video storage ([Consumer Reports](https://www.consumerreports.org/video-doorbells/best-video-doorbells-of-the-year/)).
+UK homes have one more trap. If your chime runs directly on 230V with no step-down transformer to bring it to 8 to 24 VAC, the Video Doorbell Wired is not compatible. Ring says a qualified electrician must fit a Ring DIN Rail Transformer (2nd Generation) instead ([Ring UK](https://support.ring.com/hc/en-gb/articles/360054984332)).
 
-Google Home Premium (Nest Aware) controls how much event history you keep. Without it, a battery-powered Nest Doorbell gives only 3 hours of event video previews. A Standard plan raises that to up to 30 days; an Advanced plan stretches it to up to 60 days ([Google Home support](https://support.google.com/googlehome/answer/9681538)).
+Chimes are a separate check. Ring's Wired Doorbell 4K Pro and Wired Doorbell 2K Plus don't work with existing chimes ([Ring](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell)). The exception is a 4K Pro powered by PoE. Otherwise, Ring points you to a Chime Kit Mini for an indoor chime. On the UK Video Doorbell Wired, your existing chime stops working once it's installed. You'd need a Ring Chime or an Alexa-enabled speaker to hear a chime indoors ([Ring UK](https://support.ring.com/hc/en-gb/articles/360054984332)).
 
-Apple's iCloud+ starts at $0.99 a month in the US for 50GB, which includes HomeKit Secure Video recording for one camera. The $2.99 a month, 200GB tier extends that support to up to five cameras ([Apple support](https://support.apple.com/en-us/108047)). The Logitech Circle View Doorbell needs that iCloud+ plan to get just 10 days of stored video ([Consumer Reports](https://www.consumerreports.org/video-doorbells/best-video-doorbells-of-the-year/)).
+If you rent, raise a transformer swap or a dead chime with your landlord first.
 
-## Will a new doorbell work with my existing wiring, transformer and chime?
+## Do I need an electrician or a permit to hardwire a doorbell?
 
-Sometimes — check your transformer and chime before you buy.
+Possibly. [Ring](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell) says installation by a qualified electrician might be required in your area. It tells you to check local laws and building codes before doing electrical work, because permits and professional installation might be required by law. Ring also warns that an incompatible power source can damage the doorbell and cause electric shock.
 
-Ring's battery doorbells and the Video Doorbell Elite need an existing transformer rated 8 to 24VAC and 5VA to 40VA if you hardwire them; an incompatible transformer can block installation without an upgrade ([Ring](https://ring.com/us/en/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell)). Ring also warns that hardwiring may legally require a qualified electrician and permits, depending on local codes ([Ring](https://ring.com/us/en/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell)).
+Mains-powered models raise the stakes. [TechRadar](https://www.techradar.com/home/home-security/best-video-doorbells) recommends professional installation for the mains-powered Arlo Video Doorbell.
 
-Chimes are a separate issue. Ring's Wired Doorbell 4K Pro and 2K Plus generally can't ring a home's existing mechanical or digital chime, unless the 4K Pro runs on PoE power ([Ring](https://ring.com/us/en/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell)).
+If your setup is a standard low-voltage swap and local rules allow it, our [video doorbell installation guide](/articles/step-by-step-guide-to-installing-your-video-doorbell) walks through the steps.
 
-Arlo handles this differently. The Arlo Video Doorbell 2K has a rechargeable battery, but you can also hardwire it to your home's existing doorbell wiring for continuous power, and it will ring your current chime ([Consumer Reports](https://www.consumerreports.org/video-doorbells/best-video-doorbells-of-the-year/)).
+## Will a battery doorbell work and charge in freezing weather?
 
-Eufy's transformer requirements differ between its battery and wired doorbells. The battery Video Doorbell Dual needs 8-24VAC at 10-40VA if you hardwire it ([Eufy](https://service.eufy.com/article-description/Video-Doorbell-Dual-Battery-FAQ-Before-You-Buy)). The wired version needs 16-24VAC at 30VA for one doorbell, or 24VAC at 40VA if you're installing two ([Eufy](https://service.eufy.com/article-description/Which-type-of-transformer-works-with-the-Video-Doorbell-Dual-Wired)).
+It will work for a while, but it won't charge. The Nest Doorbell (battery) has a minimum operating temperature of -4°F (-20°C) ([Google Nest Help](https://support.google.com/googlehome/answer/11830989?hl=en)). Between -4°F and 32°F (0°C), the battery still powers the doorbell but can't charge, and it may drain faster than usual. Close to -4°F, it may get less than half the battery life it has in warm weather.
 
-If you'd rather skip wiring questions entirely, the Ring Battery Video Doorbell Plus mounts wirelessly in under 30 minutes, with no hub required ([TechRadar](https://www.techradar.com/home/home-security/best-video-doorbells)). For step-by-step fitting instructions, see our [video doorbell installation guide](/articles/step-by-step-guide-to-installing-your-video-doorbell).
+Wiring it in doesn't solve this. Google says the doorbell keeps working in that range, but the battery drains because it can't be charged. If it runs flat, the doorbell shuts down and you have to bring it inside to charge.
 
-::product:ring-battery-doorbell-plus-2k-latest-model::
+So a battery Nest Doorbell is a poor choice where temperatures stay below freezing for long stretches.
 
-## Which doorbells work with Alexa, Google Assistant and HomeKit at the same time?
+::product:blink-wired-doorbell-2k-with-continuous-power::
 
-Only one doorbell on these lists covers all three platforms at once. The Arlo Video Doorbell integrates with Alexa, Google Assistant and HomeKit simultaneously ([TechRadar](https://www.techradar.com/home/home-security/best-video-doorbells)).
+## Which doorbells work with Alexa, Google Home and Apple Home?
 
-The Eufy Video Doorbell Dual works with Alexa and Google Assistant, but it doesn't support HomeKit ([TechRadar](https://www.techradar.com/home/home-security/best-video-doorbells)). It also connects only to 2.4GHz Wi-Fi, not 5GHz, so check your router setup before buying ([Eufy](https://service.eufy.com/article-description/Video-Doorbell-Dual-Battery-FAQ-Before-You-Buy)).
+The Philips 7000 Series can be paired with Alexa or Google Assistant, so you can operate it through a smart speaker ([TechRadar](https://www.techradar.com/home/home-security/crisp-video-excellent-subject-detection-and-no-hidden-fees-the-3-best-subscription-free-video-doorbells-recommended-by-a-smart-home-tech-editor)).
 
-If you run an Apple home, skip the Eufy Dual and look for a doorbell with HomeKit Secure Video support instead.
+For Apple Home, the Logitech Circle View is built around Apple's system. That tight integration has a cost. It works only with iPhones, so it's wrong for any household with Android phones ([Consumer Reports](https://www.consumerreports.org/video-doorbells/best-google-nest-and-ring-video-doorbell-alternatives-a8421987923/)).
 
-## Do battery-powered doorbells like the Nest Doorbell struggle in cold weather?
+## Which doorbells do best on privacy?
 
-Yes, in a specific way: they stop charging, not just work less well.
+[Consumer Reports](https://www.consumerreports.org/video-doorbells/best-google-nest-and-ring-video-doorbell-alternatives-a8421987923/) points privacy-minded buyers to the SimpliSafe Doorbell Pro SS3. It was the only model in its ratings with a high data privacy score, the highest of any doorbell in its tests.
 
-Below freezing (32°F/0°C), the lithium-ion battery in a Nest camera or doorbell can't charge at all ([Google Home support](https://support.google.com/googlehome/answer/11830989)). The battery can still operate down to -4°F, but it needs at least 32°F to begin recharging again ([Google Home support](https://support.google.com/googlehome/answer/11830989)).
+Other brands have marks against them:
 
-Hardwiring doesn't fully solve this. Even when connected to existing doorbell wiring, a battery-powered Nest Doorbell only gets trickle-charged through those wires; it still runs off the battery. In freezing weather, that battery can drain faster than it's topped up, and the doorbell can shut down ([Google Home support](https://support.google.com/googlehome/answer/11830989)). It also never gets 24/7 continuous video history, wired or not ([Google Home support](https://support.google.com/googlehome/answer/9681538)).
+- **Ring:** Consumer Reports notes that Ring and some other camera brands may share your footage without your consent ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbell-cameras-without-a-subscription-a1134473783/)).
+- **Arlo:** its other weak spot is lackluster data privacy ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/)).
+- **Eufy:** in November 2022, Eufy had a security issue where camera feeds could be accessed with a media player ([Consumer Reports](https://www.consumerreports.org/video-doorbells/best-google-nest-and-ring-video-doorbell-alternatives-a8421987923/)).
 
-A wired doorbell avoids the charging problem outright. Ring's Wired Doorbell 4K Pro, by comparison, is rated to operate between -4°F and 118.4°F ([Ring](https://ring.com/support/products/doorbells/wired-doorbell-4k-pro)).
-
-## What happens to my Ring recordings if I cancel my subscription?
-
-Your past events don't disappear from the app's history list — but you can't watch them. Ring says past recorded events might still appear in your history, but you cannot view or recover them once your subscription ends ([Ring](https://ring.com/support/articles/lw54x/General-Information-on-Ring-Protect-SubscriptionPlans)).
-
-That makes cancelling a one-way decision for any footage already recorded. If you think you might need an old clip later, download it before your plan lapses.
+On the Apple side, HomeKit Secure Video footage is end-to-end encrypted ([Apple](https://support.apple.com/guide/icloud/icloud-homekit-secure-video-mme054c72692/icloud)).
 
 ## FAQ
 
-**Do new Ring doorbells come with a free trial?**
-Yes. Setting up a new or certified refurbished compatible Ring device starts an automatic free 30-day trial of Ring Protect ([Ring](https://ring.com/support/articles/lw54x/General-Information-on-Ring-Protect-SubscriptionPlans)). That trial is a reasonable window to decide if the ongoing cost is worth it for you.
+### Does HomeKit Secure Video use up my iCloud storage?
 
-**What microSD card speed do I need for reliable local recording?**
-On TP-Link's Tapo doorbells, the minimum recommended speed is Class 10, U1 or V10. Cards below that threshold may not support continuous recording reliably ([TP-Link](https://www.tp-link.com/support/faq/3048/)).
+No. [Apple](https://support.apple.com/guide/icloud/icloud-homekit-secure-video-mme054c72692/icloud) says none of the video counts toward your iCloud storage. You still need the iCloud+ plan to record.
 
-**Can the Eufy Video Doorbell Dual back up footage to Apple iCloud?**
-No. Eufy says that for security reasons, the Video Doorbell Dual doesn't support uploading video to personal cloud backup services like iCloud ([Eufy](https://service.eufy.com/article-description/Video-Doorbell-Dual-Battery-FAQ-Before-You-Buy)).
+### Are Eufy's local recordings encrypted?
+
+For the C31 and C30, yes. When the doorbell detects an event, it records, encrypts the video with AES 256-bit encryption, then moves it to local storage ([Eufy](https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Storage-Information-FAQ)).
+
+### Does Arlo make a doorbell I can fit without wiring?
+
+Yes. Alongside the mains-powered Arlo Video Doorbell, Arlo offers a battery-powered version called the Arlo Essential Video Doorbell Wire-Free ([TechRadar](https://www.techradar.com/home/home-security/best-video-doorbells)).
+
+### Is there a small, cheap doorbell that works without a subscription?
+
+[Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbell-cameras-without-a-subscription-a1134473783/) calls the TP-Link Tapo D130 one of the smallest and least expensive doorbell cameras you can buy. It says the D130 offers a bunch of features without a subscription.
 
 ## Useful resources
 
-- [TechRadar – best video doorbells](https://www.techradar.com/home/home-security/best-video-doorbells) - head-to-head notes on storage, platform support and installation for each pick.
-- [Consumer Reports – best video doorbells of the year](https://www.consumerreports.org/video-doorbells/best-video-doorbells-of-the-year/) - ratings, subscription pricing and storage details across many models.
-- [Ring – Ring Protect subscription plans](https://ring.com/support/articles/lw54x/General-Information-on-Ring-Protect-SubscriptionPlans) - what you get with and without a Ring subscription.
-- [Google Home support – storage and subscription plans](https://support.google.com/googlehome/answer/9681538) - Nest Aware plan tiers and event video history limits.
-- [Apple support – iCloud+ pricing](https://support.apple.com/en-us/108047) - current storage tiers and HomeKit Secure Video camera limits.
+- [Consumer Reports: Best video doorbells of the year](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/) - current picks, Arlo and iCloud+ plan prices, and Eufy built-in storage estimates
+- [Ring: Guidelines for hardwiring your Ring Video Doorbell](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell) - transformer ratings, chime compatibility and electrician guidance
+- [Google Nest Help: battery in cold weather](https://support.google.com/googlehome/answer/11830989?hl=en) - operating and charging temperatures for Nest battery devices
+- [Apple: iCloud HomeKit Secure Video](https://support.apple.com/guide/icloud/icloud-homekit-secure-video-mme054c72692/icloud) - how recording, encryption and plan sizes work
+- [Eufy: Video Doorbell C31/C30 storage FAQ](https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Storage-Information-FAQ) - how long local storage lasts and how clips are encrypted
 
 ## Sources
 
-- [TechRadar](https://www.techradar.com/home/home-security/best-video-doorbells)
-- [Consumer Reports](https://www.consumerreports.org/video-doorbells/best-video-doorbells-of-the-year/)
-- [Ring – Ring Protect plans](https://ring.com/support/articles/lw54x/General-Information-on-Ring-Protect-SubscriptionPlans)
-- [Ring – hardwiring guidelines](https://ring.com/us/en/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell)
-- [Ring – Wired Doorbell 4K Pro](https://ring.com/support/products/doorbells/wired-doorbell-4k-pro)
-- [Google Home support – storage plans](https://support.google.com/googlehome/answer/9681538)
-- [Google Home support – cold weather](https://support.google.com/googlehome/answer/11830989)
-- [Apple support – iCloud+ pricing](https://support.apple.com/en-us/108047)
-- [TP-Link support](https://www.tp-link.com/support/faq/3048/)
-- [Eufy support – Video Doorbell Dual FAQ](https://service.eufy.com/article-description/Video-Doorbell-Dual-Battery-FAQ-Before-You-Buy)
-- [Eufy support – Dual transformer guide](https://service.eufy.com/article-description/Which-type-of-transformer-works-with-the-Video-Doorbell-Dual-Wired)
+- [Ring: Guidelines for hardwiring your Ring Video Doorbell](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell)
+- [Ring UK: Video Doorbell Wired installation](https://support.ring.com/hc/en-gb/articles/360054984332)
+- [Google Nest Help: battery in cold weather](https://support.google.com/googlehome/answer/11830989?hl=en)
+- [Apple: iCloud HomeKit Secure Video](https://support.apple.com/guide/icloud/icloud-homekit-secure-video-mme054c72692/icloud)
+- [Consumer Reports: Best video doorbells of the year](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/)
+- [Consumer Reports: Best video doorbell cameras without a subscription](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbell-cameras-without-a-subscription-a1134473783/)
+- [TechRadar: Best video doorbells](https://www.techradar.com/home/home-security/best-video-doorbells)
+- [TechRadar: Best subscription-free video doorbells](https://www.techradar.com/home/home-security/crisp-video-excellent-subject-detection-and-no-hidden-fees-the-3-best-subscription-free-video-doorbells-recommended-by-a-smart-home-tech-editor)
+- [Eufy: Video Doorbell C31/C30 storage FAQ](https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Storage-Information-FAQ)
+- [Consumer Reports: Best Google Nest and Ring video doorbell alternatives](https://www.consumerreports.org/video-doorbells/best-google-nest-and-ring-video-doorbell-alternatives-a8421987923/)
