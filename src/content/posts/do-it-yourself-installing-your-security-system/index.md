@@ -114,7 +114,7 @@ In the UK, the Information Commissioner's Office (ICO) says owners should, where
 
 Indoor cameras raise different questions. See our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips).
 
-## FAQ
+## Frequently Asked Questions
 
 ### Do people my camera records need to give consent?
 

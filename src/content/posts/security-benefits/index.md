@@ -133,7 +133,7 @@ Check these points if you run a business or want everything handled for you.
 
 A traditional company suits people who want installation and monitoring arranged in one package. [Security.org](https://www.security.org/home-security-systems/ring-alarm/) says ADT's main platform includes 24/7 professional monitoring and professional installation. Ring treats both as optional add-ons. It also credits ADT and Vivint with some of the most advanced equipment in the industry. That's what the higher price buys.
 
-## FAQ
+## Frequently Asked Questions
 
 ### Does switching to self-monitoring cancel my professional monitoring plan?
 

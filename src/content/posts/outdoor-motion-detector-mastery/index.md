@@ -118,18 +118,22 @@ Check these in order:
 
 For model comparisons, see our [outdoor motion sensor roundup](/articles/top-10-outdoor-motion-sensors).
 
-## FAQ
+## Frequently Asked Questions
 
-**Can wind set off a motion sensor?**
+### Can wind set off a motion sensor?
+
 Yes. SimpliSafe lists force that vibrates or moves the sensor, [like a strong gust of wind](https://support.simplisafe.com/articles/motion-sensor-gen-2/motion-sensor-gen-2-false-alarms/644ab9d5d7b5e532463ec26a), as a cause of false alarms. Fix the bracket firmly to something solid.
 
-**Can insects cause false alarms?**
+### Can insects cause false alarms?
+
 They can. SimpliSafe says [a small insect crawling right in front of it](https://support.simplisafe.com/articles/motion-sensor-gen-2/motion-sensor-gen-2-false-alarms/644ab9d5d7b5e532463ec26a) can trigger the sensor. Check the lens for spiders and webs if you get alerts with nothing on the footage.
 
-**Will temperature changes through the day trigger it?**
+### Will temperature changes through the day trigger it?
+
 SimpliSafe says the sensor [should not trigger](https://support.simplisafe.com/articles/motion-sensor-gen-2/motion-sensor-gen-2-false-alarms/644ab9d5d7b5e532463ec26a) as long as the change in ambient temperature is gradual. Sudden heat, such as a vent blowing across it, is a different matter.
 
-**Should I put it on a flat wall or a corner?**
+### Should I put it on a flat wall or a corner?
+
 Inside a room, a corner. Ring says a corner gives [more complete coverage](https://ring.com/gb/en/support/articles/3osk6/Setting-up-and-Using-Your-Ring-Alarm-Motion-Detector) than a flat wall, but that advice is for sensors inside the home. For an outdoor unit, follow its own manual.
 
 ## Useful resources

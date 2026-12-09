@@ -121,7 +121,7 @@ Chimes are where models differ. Running on battery alone, the Nest Doorbell (Bat
 
 The Ring Battery Doorbell costs about twice as much as the Ring Wired Doorbell. [Tom's Guide](https://www.tomsguide.com/face-off/ring-video-doorbell-3-vs-doorbell-pro) still rates it better value. It works with your existing chime, so there's no extra equipment to buy. Its battery backup also keeps it going if the power goes out. For tools and steps, follow our [video doorbell installation guide](/articles/step-by-step-guide-to-installing-your-video-doorbell).
 
-## FAQ
+## Frequently Asked Questions
 
 ### Does Ring require two-step login?
 

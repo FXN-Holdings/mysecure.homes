@@ -103,7 +103,7 @@ The UK National Cyber Security Centre lists these steps.
 3. **Switch off remote viewing if you don't use it.** The NCSC recommends disabling internet viewing you don't need.
 4. **Check your router.** Consider turning off UPnP and port forwarding, which criminals can exploit. Your router's manual or maker's website explains how.
 
-## FAQ
+## Frequently Asked Questions
 
 ### Is eye level fine for a camera?
 

@@ -101,7 +101,7 @@ Look for the security support period. The NCSC says to treat it as a ["use by" d
 
 In the UK, this date has to be published. Manufacturers [must state the minimum length of time](https://www.ncsc.gov.uk/blog-post/smart-devices-law) the device will receive security updates. Breaking the law is a criminal offence, with fines [up to £10 million or 4% of qualifying worldwide revenue](https://www.ncsc.gov.uk/blog-post/smart-devices-law), whichever is higher.
 
-## FAQ
+## Frequently Asked Questions
 
 ### Does setting the thermostat higher heat the house faster?
 

@@ -111,18 +111,22 @@ Use this as a checklist:
 
 For models compared side by side, see our [best biometric door locks](/articles/best-biometric-door-locks) roundup.
 
-## FAQ
+## Frequently Asked Questions
 
-**Is the keypad PIN a weak spot on a fingerprint lock?**
+### Is the keypad PIN a weak spot on a fingerprint lock?
+
 It can be, because finger oil and moisture leave marks on the keys. Tapo's Trace Protection feature is designed to [prevent smudge attacks](https://www.tp-link.com/us/support/faq/4328/), where someone works out your PIN from that residue.
 
-**Will a tamper alarm stop a break-in?**
+### Will a tamper alarm stop a break-in?
+
 Don't count on it. CR says [a few smart locks have tamper alarms](https://www.consumerreports.org/home-garden/door-locks/buying-guide/) in the lock body, meant to scare off burglars. An alarm is a deterrent. It isn't a barrier.
 
-**Do NIST's authentication rules apply to my front door?**
+### Do NIST's authentication rules apply to my front door?
+
 No. NIST SP 800-63B states that it [does not address authentication for physical access](https://pages.nist.gov/800-63-4/sp800-63b.html), such as entering a building. It's useful for your app login, not for the lock hardware.
 
-**Does Consumer Reports earn money when I buy a lock it rates?**
+### Does Consumer Reports earn money when I buy a lock it rates?
+
 It may. CR says it [may earn affiliate commissions](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/) when readers shop through retailer links on its site. Its lab scores are still the only outside test results cited here.
 
 ## Useful resources

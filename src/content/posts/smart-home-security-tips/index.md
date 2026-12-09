@@ -95,18 +95,22 @@ Before you buy:
 
 Find the support end date. The NCSC says to treat it as a ["use by" date](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home) that tells you how long the device stays safe to use. In the UK this is now easier to find. Since 29 April 2024, smart devices must meet [basic cyber security rules, including stating the support end date](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home). If the date is soon, or the device is already out of support, pick something else.
 
-## FAQ
+## Frequently Asked Questions
 
-**Do I need the newest model to be secure?**
+### Do I need the newest model to be secure?
+
 No. The NCSC says you [don't need the latest or most expensive device](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home). Just avoid ones that are unsupported or whose support ends soon.
 
-**Should I turn off remote viewing on my camera?**
+### Should I turn off remote viewing on my camera?
+
 If you don't need it, the NCSC recommends you [disable it](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home). Be aware you may lose motion alerts. The camera may also stop working with Alexa, Google Home or Siri.
 
-**Can I control Matter devices when I'm away from home?**
+### Can I control Matter devices when I'm away from home?
+
 Only with an internet-connected controller in the house, [such as a smart speaker or hub](https://csa-iot.org/all-solutions/matter/matter-faq/). Matter is a local technology.
 
-**Can I try a Ring plan before paying?**
+### Can I try a Ring plan before paying?
+
 Yes. Setting up a new or certified refurbished Ring device [starts a free 30-day Ring Protect trial automatically](https://ring.com/support/articles/lw54x/comparing-ring-home-plans). Accessories don't count. Put a reminder in your calendar before it ends.
 
 ## Useful resources

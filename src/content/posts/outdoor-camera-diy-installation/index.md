@@ -129,7 +129,7 @@ Once you record beyond your boundary, you must let people know you're using CCTV
 
 These are UK rules. Outside the UK, check your own local law before aiming a camera past your boundary.
 
-## FAQ
+## Frequently Asked Questions
 
 ### Can I reuse the mounting plate from my old Ring camera?
 

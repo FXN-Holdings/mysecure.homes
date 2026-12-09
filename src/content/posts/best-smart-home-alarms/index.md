@@ -117,21 +117,26 @@ For sensors, SimpliSafe's placement tips are a sound starting point:
 2. In a room with 3 or more windows, use one motion sensor instead of several entry sensors.
 3. Mount motion sensors in a corner, [6 feet above the floor](https://simplisafe.com/home-security-system-beacon), to cover the most of the room.
 
-## FAQ
+## Frequently Asked Questions
 
-**Are there fees on top of the monthly plan?**
+### Are there fees on top of the monthly plan?
+
 There can be. Ring warns that, depending on your local jurisdiction, you may pay [extra fees for permits, false alarms or Alarm Verified Guard Response](https://ring.com/support/articles/l3amz/Getting-Started-with-Your-Ring-Alarm-System).
 
-**How long do I have to return a kit?**
+### How long do I have to return a kit?
+
 SimpliSafe has a [60-day return policy and Ring has 30 days](https://www.safewise.com/home-security-systems/simplisafe-vs-ring/).
 
-**Does SimpliSafe's Standard plan save camera footage?**
+### Does SimpliSafe's Standard plan save camera footage?
+
 No. SimpliSafe notes that the Standard plan [does not include camera recordings](https://support.simplisafe.com/articles/alarm-event-monitoring/what-are-the-service-plan-options).
 
-**Can I pay someone to install SimpliSafe for me?**
+### Can I pay someone to install SimpliSafe for me?
+
 Yes. SimpliSafe's [professional setup starts at $124.99](https://simplisafe.com/home-security-system-beacon).
 
-**Can a monitored plan lower my insurance?**
+### Can a monitored plan lower my insurance?
+
 On SimpliSafe, insurance discounts are on the list of features that [need a professionally monitored plan](https://support.simplisafe.com/articles/alarm-event-monitoring/what-are-the-service-plan-options). Ask your insurer what proof they want.
 
 ## Useful resources

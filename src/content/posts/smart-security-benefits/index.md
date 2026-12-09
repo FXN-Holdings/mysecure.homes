@@ -112,7 +112,7 @@ Aim for quiet when you're home and alerts when you're not. The tools differ by b
 
 Write your schedule down once. Then leave it alone for a week before changing anything.
 
-## FAQ
+## Frequently Asked Questions
 
 ### Does snoozing Ring alerts stop the doorbell or recordings?
 

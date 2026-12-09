@@ -111,21 +111,26 @@ Look at the settings before you look at the features. Can you change the default
 
 Matter certification is another signal. The [Matter FAQ](https://csa-iot.org/all-solutions/matter/matter-faq/) says each Matter device has its own identity, so only genuine, certified devices can join your network. If a product isn't on Matter yet, don't buy it on the hope of an update. That decision is up to the maker.
 
-## FAQ
+## Frequently Asked Questions
 
-**Can I control Matter devices when I'm away from home?**
+### Can I control Matter devices when I'm away from home?
+
 Matter is local, according to the [Matter FAQ](https://csa-iot.org/all-solutions/matter/matter-faq/). So devices that only use Matter need an internet-connected controller at home, such as a smart speaker or hub, before you can control them while you're away.
 
-**Will my Zigbee or Z-Wave sensors work with Matter?**
+### Will my Zigbee or Z-Wave sensors work with Matter?
+
 They can join through a bridge ([Matter FAQ](https://csa-iot.org/all-solutions/matter/matter-faq/)).
 
-**A device won't set up unless UPnP is on. What should I do?**
+### A device won't set up unless UPnP is on. What should I do?
+
 Turn UPnP on to add the device, then turn it off again afterwards, as [CISA](https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5) advises.
 
-**Can I cancel a carbon monoxide alarm with Ring monitoring?**
+### Can I cancel a carbon monoxide alarm with Ring monitoring?
+
 No. [Ring](https://ring.com/support/articles/8q7tt/Preventing-Motion-Detector-False-Alarms) says CO alarms can't be canceled once they go off.
 
-**Does SimpliSafe charge businesses differently?**
+### Does SimpliSafe charge businesses differently?
+
 Yes. [Business plans](https://support.simplisafe.com/pages/monitoring-plans) cost $3.33 a day for Pro Plus, $2.33 for Pro, $1.17 for Core and 83¢ for Standard.
 
 ## Useful resources

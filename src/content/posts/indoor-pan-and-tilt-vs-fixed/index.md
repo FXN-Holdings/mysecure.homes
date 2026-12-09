@@ -113,15 +113,18 @@ The UK National Cyber Security Centre has [plain guidance for smart cameras](htt
 3. **Turn on two-step verification.** It's available for Nest cameras, including the Nest Cam Indoor, according to [Google](https://support.google.com/googlehome/answer/9259110?hl=en-GB).
 4. **Check your router.** The [NCSC](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) advises considering turning off UPnP and port forwarding, because attackers can exploit them. Your router's manual or the maker's website explains how.
 
-## FAQ
+## Frequently Asked Questions
 
-**How far up and down can a pan-tilt camera tilt?**
+### How far up and down can a pan-tilt camera tilt?
+
 It varies a lot by model. Ring lists 169° of tilt for the [Pan-Tilt Indoor Cam](https://ring.com/support/products/cameras/pan-tilt-indoor-cam?page=1) and 175° vertical coverage for the [2K version](https://ring.com/support/products/cameras/pan-tilt-indoor-cam-2k?page=1). eufy lists 96° for its [Pan & Tilt model](https://service.eufy.com/article-description/Introducing-eufy-Indoor-Cam-1080p-Pan-Tilt). A wider tilt range helps if the camera sits high on a shelf and you want to see the floor.
 
-**How long will a camera keep getting security updates?**
+### How long will a camera keep getting security updates?
+
 Check each maker's support page. Ring promises security updates for the [Pan-Tilt Indoor Cam](https://ring.com/support/products/cameras/pan-tilt-indoor-cam?page=1) until at least four years after it's last sold new on Ring's websites.
 
-**Should I leave remote viewing switched on?**
+### Should I leave remote viewing switched on?
+
 Only if you use it. The [NCSC](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) recommends turning off the feature that lets you view footage over the internet if you don't need it.
 
 ## Useful resources

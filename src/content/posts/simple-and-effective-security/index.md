@@ -111,18 +111,22 @@ Do a factory reset before you sell it or give it away. The NCSC says this [retur
 
 If the device is past its support end date, think twice before passing it on. The new owner would get a device the NCSC describes as easier to hack.
 
-## FAQ
+## Frequently Asked Questions
 
-**Should I use WEP if my doorbell supports it?**
+### Should I use WEP if my doorbell supports it?
+
 No. Ring supports WEP but [doesn't recommend it](https://support.ring.com/hc/en-gb/articles/115004666066-Ring-Video-Doorbell-and-Security-Camera-FAQ) because it's an older standard and less secure.
 
-**Do I need remote access turned on?**
+### Do I need remote access turned on?
+
 Only if you use the device away from home. The NCSC says to [switch off remote access](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home) if you don't need it when you're off your home Wi-Fi.
 
-**Will pets keep setting off my motion lights?**
+### Will pets keep setting off my motion lights?
+
 They might. Police note that passive infra-red lights are [easily activated by animals and visitors](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/lighting/). That can make them less effective and cause unnecessary alarm.
 
-**What internet speed does a wired video doorbell need?**
+### What internet speed does a wired video doorbell need?
+
 The Ring Wired Doorbell Plus needs an upload speed of [at least 1 Mbps](https://support.ring.com/hc/en-us/articles/209622213-Ring-Video-Doorbell-Pro-Information). Ring recommends 2 Mbps for best performance. Test your upload speed, not just download, before you buy.
 
 ## Useful resources

@@ -121,24 +121,30 @@ In the UK, it's allowed, but it brings duties. If your camera captures someone e
 
 The ICO says this guidance is under review because of the Data (Use and Access) Act and may change. It covers UK law only, so check local rules if you live elsewhere.
 
-## FAQ
+## Frequently Asked Questions
 
-**Does a neighbour need to agree to being recorded?**
+### Does a neighbour need to agree to being recorded?
+
 In the UK, the ICO says consent [will rarely be required](https://ico.org.uk/for-the-public/home-cctv-systems/) for home CCTV. The duties above still apply if you record beyond your boundary.
 
-**How fast do I have to answer a request for footage?**
+### How fast do I have to answer a request for footage?
+
 If someone you recorded asks for their footage or makes another data request, the ICO says you should usually reply [within one calendar month](https://ico.org.uk/for-the-public/home-cctv-systems/).
 
-**Do Ring cameras record without a plan?**
+### Do Ring cameras record without a plan?
+
 No. Ring says [recording requires a Ring subscription](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices). Budget for that if you choose Ring.
 
-**How long does a battery camera last between charges?**
+### How long does a battery camera last between charges?
+
 It depends on use. In Tom's Guide's test, the Wyze battery dropped [about 10% over a week](https://www.tomsguide.com/best-picks/best-outdoor-security-cameras) in a busy area, and heavy spotlight use changes that.
 
-**Can solar power stop me having to recharge?**
+### Can solar power stop me having to recharge?
+
 It can on some models. Tom's Guide never had to recharge or replace the EufyCam 3's batteries [after months of use](https://www.tomsguide.com/best-picks/best-outdoor-security-cameras), thanks to its large battery and built-in solar panels.
 
-**Does Consumer Reports make money from its recommendations?**
+### Does Consumer Reports make money from its recommendations?
+
 It earns affiliate commissions from retailer links. It says [100% of those fees](https://www.consumerreports.org/home-garden/home-security-cameras/best-outdoor-security-cameras-of-the-year-a2913488128/) go to its nonprofit mission.
 
 ## Useful resources

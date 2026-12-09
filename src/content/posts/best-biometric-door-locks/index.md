@@ -109,18 +109,22 @@ Often, yes. Schlage says the Encode installs [in minutes with just a screwdriver
 
 Add the strike plate while you're at it. Paolo Fu, CR's test engineer for door locks, says kick-test failures are [more often than not caused by the short screws used to attach the strike plate to the doorframe](https://www.consumerreports.org/home-garden/door-locks/best-and-worst-door-locks-a1022071701/). CR found that [swapping a stock strike plate for a box strike with 3-inch screws significantly improved kick-in resistance](https://www.consumerreports.org/home-garden/door-locks/buying-guide/) for most locks. A box strike costs as little as $5 online.
 
-## FAQ
+## Frequently Asked Questions
 
-**What happens if someone keeps trying the wrong fingerprint?**
+### What happens if someone keeps trying the wrong fingerprint?
+
 It depends on the lock. On the Eufy R20, [fingerprint recognition is disabled for 3 minutes after 5 consecutive failures](https://service.eufy.com/article-description/Smart-Lock-R20-FAQ) by default.
 
-**Can I lock the door with my palm on the FamiLock S3 Max?**
+### Can I lock the door with my palm on the FamiLock S3 Max?
+
 No. Eufy says [the palm vein can only be used to unlock, not to lock](https://www.eufy.com/products/e85v0jy1).
 
-**Does a face lock work in the dark or with sunglasses?**
+### Does a face lock work in the dark or with sunglasses?
+
 One did in testing. The Tom's Guide reviewer found the Lockly Visage [identified them in sunglasses and in pitch-black](https://www.tomsguide.com/home/smart-home/lockly-visage-smart-lock-review-facial-and-fingerprint-recognition-at-a-cost) with only a distant street lamp for light. Don't assume every face lock does the same.
 
-**The box doesn't show a security grade. Where do I find it?**
+### The box doesn't show a security grade. Where do I find it?
+
 Check the maker's website. Consumer Reports notes that [packages don't always display that information](https://www.consumerreports.org/home-garden/door-locks/buying-guide/).
 
 ## Useful resources

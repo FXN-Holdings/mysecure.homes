@@ -128,7 +128,7 @@ Lost your phone with an August lock? Go to lostphone.august.com to [disable the 
 
 ::product:eufy-smart-lock-c220-fingerprint-deadbolt::
 
-## FAQ
+## Frequently Asked Questions
 
 ### Can Android phones use a wallet key like Apple Home Key?
 

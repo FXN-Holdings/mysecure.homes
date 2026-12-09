@@ -121,7 +121,7 @@ One app means one account guarding more of your home. These steps come from the 
 
 On iPhone, some protection is built in. [Apple](https://support.apple.com/en-us/102135) says Matter pairing keys stored in iCloud Keychain are end-to-end encrypted. Apps also have to ask permission before they can add an accessory to your home. Decline requests from apps you don't recognise.
 
-## FAQ
+## Frequently Asked Questions
 
 ### Can I add accessories to Apple Home from a Mac?
 

@@ -101,7 +101,7 @@ Pick one thing to do tonight. Change one default password, or set one lamp on a 
 
 ::product:ge-cync-color-changing-smart-led-light-bulbs-with-matter-compatibility-bluetooth-wi-fi-alexa-google-home-4-pk::
 
-## FAQ
+## Frequently Asked Questions
 
 ### Should I confront someone breaking into my home?
 

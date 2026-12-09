@@ -126,7 +126,7 @@ Some hubs let you choose either connection. The [Ring Alarm Base Station](https:
 
 The same approach works with Thread. A border router sits on your network, and the battery sensors talk to it over the Thread mesh ([Google](https://support.google.com/googlehome/answer/12391458?hl=en-SG)). Our [security integration tips](/articles/security-integration-tips) cover getting mixed systems to work together.
 
-## FAQ
+## Frequently Asked Questions
 
 ### How much storage does a wired camera recorder need?
 

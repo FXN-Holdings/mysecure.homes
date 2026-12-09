@@ -107,18 +107,22 @@ Before you buy, check that any lock you're looking at has at least one backup th
 
 ::product:philips-fingerprint-door-lock-with-keys-biometric-entry::
 
-## FAQ
+## Frequently Asked Questions
 
-**Are the accuracy figures on the box reliable?**
+### Are the accuracy figures on the box reliable?
+
 Use them as a rough guide. The NCSC says manufacturer performance figures are [usually based on optimal testing conditions](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics) and may not hold up in real-world use.
 
-**Should I give guests a fingerprint or a code?**
+### Should I give guests a fingerprint or a code?
+
 Wyze suggests [codes for family and guests and fingerprints for frequent users](https://www.wyze.com/products/wyze-lock-bolt-v2). Follow the NCSC's point about fallbacks and avoid guessable codes.
 
-**Can I unlock with a voice assistant?**
+### Can I unlock with a voice assistant?
+
 Some locks support it. The Wyze Lock Bolt v2 lists [Alexa and Google Assistant](https://www.wyze.com/products/wyze-lock-bolt-v2) among its unlock methods. Check your model's compatibility list.
 
-**Is a fingerprint lock safer than a key?**
+### Is a fingerprint lock safer than a key?
+
 It's different, but not immune to attack. The NCSC says biometric systems, [like all security systems, have vulnerabilities](https://www.ncsc.gov.uk/collection/biometrics/how-biometrics-are-attacked). For more on how biometric locks compare, see our [biometric door locks guide](/articles/biometric-door-locks-guide).
 
 ## Useful resources

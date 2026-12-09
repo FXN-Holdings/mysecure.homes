@@ -101,24 +101,30 @@ Police suggest [timers on lights, the radio or TV](https://www.police.vic.gov.au
 
 What you post matters too. Police advise [not advertising holiday plans online](https://www.police.vic.gov.au/preventing-home-burglaries) and holding off on holiday photos until you're back. For more trip prep, see our [travel security guide](/articles/travel-security-solutions-simplified).
 
-## FAQ
+## Frequently Asked Questions
 
-**How does Consumer Reports test a lock's kick-in resistance?**
+### How does Consumer Reports test a lock's kick-in resistance?
+
 Its engineers swing a [100-pound steel ram](https://www.consumerreports.org/home-garden/door-locks/buying-guide/) at a section of door with the deadbolt fitted. They do it eight times from increasing heights, or until the lock fails.
 
-**Will a box strike help if my door is hollow-core?**
+### Will a box strike help if my door is hollow-core?
+
 It may not be enough on its own. Consumer Reports warns that weak doors, especially hollow-core ones, [may give way before the lock does](https://www.consumerreports.org/home-garden/door-locks/buying-guide/). Whatever lock you buy, it advises fitting a heavy-duty metal box strike with the screws provided.
 
-**Should I keep deadlocks locked when I'm home?**
+### Should I keep deadlocks locked when I'm home?
+
 No. Victoria Police say to [leave the deadlock unlocked while you're inside](https://www.police.vic.gov.au/preventing-home-burglaries) so you can get out if there's a fire.
 
-**Can I get Ring verification codes without text messages?**
+### Can I get Ring verification codes without text messages?
+
 Yes. In Ring's Control Center you can choose [text message or an authenticator app](https://ring.com/support/articles/rn49j/Get-to-Know-Two-Step-Verification).
 
-**Do sellers have to tell me how long a smart device will get support?**
+### Do sellers have to tell me how long a smart device will get support?
+
 In the UK, yes. Since 29 April 2024, the law requires smart devices to meet basic cyber security rules, which [include stating the product support end date](https://ncsc.gov.uk/guidance/smart-devices-in-the-home).
 
-**What do burglars tend to take?**
+### What do burglars tend to take?
+
 In US data, completed burglaries involving theft of an electronic device or household appliance [rose from 28% in 2001 to 34% in 2011](https://bjs.ojp.gov/library/publications/household-burglary-1994-2011).
 
 ## Useful resources

@@ -106,18 +106,22 @@ Your smart home platform matters too. TechRadar's advice for Alexa households is
 
 ::product:ring-battery-doorbell-plus-2k-latest-model::
 
-## FAQ
+## Frequently Asked Questions
 
-**Does a Google Home Premium subscription upload all my video?**
+### Does a Google Home Premium subscription upload all my video?
+
 For cameras, Google says that if you subscribe, [your camera streams all video to the cloud](https://support.google.com/googlehome/answer/9259110?hl=en) for offsite storage.
 
-**Does one subscription cover more than the doorbell?**
+### Does one subscription cover more than the doorbell?
+
 Google calls Google Home Premium a [whole home paid subscription](https://support.google.com/googlenest/answer/9233159?hl=en), so it isn't tied to a single device.
 
-**Does the subscription's emergency calling work in the UK?**
+### Does the subscription's emergency calling work in the UK?
+
 No. Google says [emergency calling is only available in the US](https://support.google.com/googlenest/answer/9233159?hl=en).
 
-**How long will Google support the doorbell with updates?**
+### How long will Google support the doorbell with updates?
+
 Google promises [five years of security updates](https://store.google.com/gb/product/nest_doorbell_battery_specs?hl=en-GB) for the Nest Doorbell (battery).
 
 ## Useful resources

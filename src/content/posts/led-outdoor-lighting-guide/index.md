@@ -91,7 +91,7 @@ Mains-powered lights are a different job. Ring's Floodlight Cam Wired Pro runs o
 
 For the parts of a security setup you can handle yourself, our [DIY installation guide](/articles/do-it-yourself-installing-your-security-system) walks through the steps.
 
-## FAQ
+## Frequently Asked Questions
 
 ### Is one small garden spotlight enough to light a tree or the front of a house?
 

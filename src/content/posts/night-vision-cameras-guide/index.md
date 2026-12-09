@@ -114,21 +114,26 @@ The ICO says owners should, where possible, [position cameras to only capture th
 
 Night vision doesn't change the rules. An infrared camera aimed over a fence records the same space at night as it does by day. For cameras inside the home, read our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips).
 
-## FAQ
+## Frequently Asked Questions
 
-**Why has my camera gone grey in the middle of the day?**
+### Why has my camera gone grey in the middle of the day?
+
 Ring cameras switch to night vision [when it's too dark, even during the day](https://ring.com/support/articles/odu0k/fixing-audio-and-video-issues). Deep shade or a dark porch can trigger it, and the result can be grey or discoloured video.
 
-**Can someone blind my camera by shining a torch at it?**
+### Can someone blind my camera by shining a torch at it?
+
 Nest cameras can [figure out when someone's trying to blind them](https://support.google.com/googlehome/answer/9249162?hl=en) with a flashlight, and night vision is designed to stay on. Other brands may behave differently, so check your maker's support pages.
 
-**Do I need my neighbours' consent to record?**
+### Do I need my neighbours' consent to record?
+
 Under ICO guidance, [consent will rarely be required for home CCTV](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/). That doesn't remove your data protection duties if the camera covers areas beyond your property.
 
-**What if a neighbour asks for a copy of footage of them?**
+### What if a neighbour asks for a copy of footage of them?
+
 In most cases you should [respond within one calendar month](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/).
 
-**Is the ICO guidance final?**
+### Is the ICO guidance final?
+
 No. The ICO says its home CCTV guidance is [under review because of the Data (Use and Access) Act](https://ico.org.uk/your-data-matters/domestic-cctv-systems-guidance-for-people-using-cctv/) and may change.
 
 ## Useful resources

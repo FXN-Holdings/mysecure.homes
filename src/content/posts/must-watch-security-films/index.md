@@ -92,7 +92,7 @@ The penalties are serious. Breaking the act is a criminal offence, with fines of
 
 If your camera did come with a default password, step 1 above still applies: the NCSC says to [change it to a secure one](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home).
 
-## FAQ
+## Frequently Asked Questions
 
 ### What should I do if I think someone has got into my camera?
 

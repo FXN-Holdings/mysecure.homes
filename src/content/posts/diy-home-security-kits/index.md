@@ -114,7 +114,7 @@ Not on Ring. Ring says [don't use the contact sensor inside detached garages, wa
 
 A range extender stretches the wireless reach. Ring's rule is about the building, though, not the distance. If your main worry is an outbuilding, a Ring kit is the wrong fit.
 
-## FAQ
+## Frequently Asked Questions
 
 ### Why doesn't my entry sensor chime when I open the door?
 

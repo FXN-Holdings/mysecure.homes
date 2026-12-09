@@ -112,18 +112,22 @@ Check the router too. CISA says to [check the router maker's website for the lat
 
 Watch for end of support. Once a manufacturer stops supporting a device, the NCSC says it becomes [easier to hack, or may stop working altogether](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home). A camera that no longer gets updates is a candidate for replacement, even if it still records.
 
-## FAQ
+## Frequently Asked Questions
 
-**What happens if I miss the monitoring centre's test call?**
+### What happens if I miss the monitoring centre's test call?
+
 SimpliSafe says [you'll get a voicemail, but it will not result in a request for dispatch](https://support.simplisafe.com/articles/using-your-system/how-to-test-your-system/634718aa6658077da966ed79).
 
-**How loud is the siren when I test it?**
+### How loud is the siren when I test it?
+
 SimpliSafe's Extra Siren is [105 dB](https://support.simplisafe.com/articles/using-your-system/how-to-test-your-system/634718aa6658077da966ed79), and the company says to protect your ears during the test.
 
-**Can I put a camera right next to my Wi-Fi router?**
+### Can I put a camera right next to my Wi-Fi router?
+
 Reolink says to keep cameras [at least 1 metre from wireless devices, including Wi-Fi routers and phones](https://support.reolink.com/hc/en-us/articles/360006379253-Reolink-Camera-Installation-Tips/), to avoid interference.
 
-**How do I find out how long a device will get security updates?**
+### How do I find out how long a device will get security updates?
+
 In the UK, since 29 April 2024, new smart devices must meet basic cyber security requirements, which [include stating the product support end date](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home). Look for that date before you buy.
 
 ## Useful resources

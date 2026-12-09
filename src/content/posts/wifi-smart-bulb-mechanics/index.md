@@ -114,18 +114,22 @@ The limits are clearest for Hue, because Philips publishes them:
 
 Range is the other ceiling. Bluetooth reaches [about 30 ft (10 m)](https://www.philips-hue.com/en-us/explore-hue/blog/bluetooth-led-lights), so a bulb at the far end of the house may be out of reach of your phone. Zigbee bulbs on a bridge form a mesh, which Philips says extends coverage.
 
-## FAQ
+## Frequently Asked Questions
 
-**I bought a smart bulb second-hand. What should I do first?**
+### I bought a smart bulb second-hand. What should I do first?
+
 Factory-reset it before use. Australia's cyber agency advises this so [previous owners no longer have access](https://www.cyber.gov.au/protect-yourself/securing-your-devices/how-secure-your-devices/internet-things-devices) to your data or the device.
 
-**How long is a smart bulb safe to keep using?**
+### How long is a smart bulb safe to keep using?
+
 Until the maker stops supporting it. The NCSC says out-of-support devices are easier to hack or may stop working. It suggests treating the support date as [a 'use by' date](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home).
 
-**What security should a new smart device come with?**
+### What security should a new smart device come with?
+
 In Australia, rules for devices bought on or after 4 March 2026 require [no default passwords, a clear way to report security issues and a defined period of security updates](https://www.cyber.gov.au/protect-yourself/securing-your-devices/how-secure-your-devices/internet-things-devices). Those make a sensible checklist wherever you shop.
 
-**What does the Hue Bridge Pro add besides more lights?**
+### What does the Hue Bridge Pro add besides more lights?
+
 Philips names MotionAware, which [adapts lighting based on human presence and movement](https://www.philips-hue.com/en-us/explore-hue/faq/controls/do-i-need-a-hue-bridge).
 
 ## Useful resources

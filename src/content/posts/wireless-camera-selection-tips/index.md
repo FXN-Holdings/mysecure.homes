@@ -110,7 +110,7 @@ Here's how these models scored in Consumer Reports' tests:
 
 Several of these are budget models. CR calls the Tapo C225 good value at its sub-$50 price. A good result in one category doesn't guarantee good results in the others, so check the data privacy score alongside the video scores.
 
-## FAQ
+## Frequently Asked Questions
 
 ### Is DSL fast enough for an indoor camera?
 

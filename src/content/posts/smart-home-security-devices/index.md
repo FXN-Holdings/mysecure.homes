@@ -94,18 +94,22 @@ Google lists [128-bit AES encryption with TLS/SSL](https://support.google.com/go
 
 For any brand, read the privacy settings in the app. That's where you'll see what's shared and can turn off what you don't want.
 
-## FAQ
+## Frequently Asked Questions
 
-**Does turning on Ring's encryption protect clips I already recorded?**
+### Does turning on Ring's encryption protect clips I already recorded?
+
 No. Ring says videos recorded before you enabled end-to-end encryption [are still accessible](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption) while it's on. Delete older clips you don't want kept.
 
-**Will Google keep updating the Nest Cam Outdoor (wired, 2nd gen)?**
+### Will Google keep updating the Nest Cam Outdoor (wired, 2nd gen)?
+
 Google says [legally required software and security updates will be provided](https://support.google.com/googlehome/answer/9259110?hl=en-GB) for that model.
 
-**What do Australia's smart device rules require?**
+### What do Australia's smart device rules require?
+
 They require [no default passwords, a clear way to report security issues and a defined period for security updates](https://www.cyber.gov.au/protect-yourself/securing-your-devices/how-secure-your-devices/internet-things-devices).
 
-**Do these steps apply to smart locks and door sensors too?**
+### Do these steps apply to smart locks and door sensors too?
+
 Yes. The NCSC's advice on default passwords, 2SV, updates and remote access covers [smart devices in the home](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home) in general, not only cameras.
 
 ## Useful resources

@@ -131,18 +131,22 @@ At the low end, the Lockin Veno Solar [face model starts at $199](https://www.to
 
 Once you've chosen, our [easy smart lock installation guide](/articles/easy-smart-lock-installation) walks through fitting it.
 
-## FAQ
+## Frequently Asked Questions
 
-**Will a smart lock warn me if someone is tampering with it?**
+### Will a smart lock warn me if someone is tampering with it?
+
 Not always. The Eufy Smart Lock Touch & WiFi has [no tamper alarm and no door sensor](https://www.consumerreports.org/home-garden/door-locks/eufy-smart-lock-touch-and-wifi-review-a7775760064/), so it can't tell you if the door is open. Check the spec sheet if you want either feature.
 
-**Does face unlock work the moment I walk up?**
+### Does face unlock work the moment I walk up?
+
 On some models you have to start it. On the Lockly Visage, the TechRadar reviewer [tapped a small circle on the outside screen](https://www.techradar.com/home/home-security/lockly-visage-zeno-series-deadbolt-smart-lock-review) first. After that, it worked almost instantly.
 
-**Do face recognition locks carry a security grade?**
+### Do face recognition locks carry a security grade?
+
 Some list one. The Lockin Veno Solar has an [ANSI Grade 3 certification](https://www.tomsguide.com/home/smart-home/lockin-veno-solar-review). Look for the grade on the box or spec page and compare it across models.
 
-**Is a palm scan an option instead of a face or finger?**
+### Is a palm scan an option instead of a face or finger?
+
 Yes, on some locks. Lockin sells the Veno Solar in a [palm version as well as a face version](https://www.tomsguide.com/home/smart-home/lockin-veno-solar-review), both starting at $199.
 
 ## Useful resources

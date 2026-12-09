@@ -114,7 +114,7 @@ Consumer Reports scores these two things separately, and the 2K lands at opposit
 
 If privacy is your main worry, weigh that score before buying. A SmartHub adds a secure personal network and local storage, per [Arlo](https://kb.arlo.com/000063725/Arlo-Video-Doorbell-2K-2nd-Generation-Spec-Sheet-AVD4001), which gives you an option besides cloud-only recording.
 
-## FAQ
+## Frequently Asked Questions
 
 ### Which Wi-Fi band does the 2nd Gen doorbell use?
 

@@ -99,7 +99,7 @@ That makes a small start sensible. Cover the main entry doors first, live with t
 
 ::product:switchbot-motion-door-sensor-wireless-home-security-system::
 
-## FAQ
+## Frequently Asked Questions
 
 ### When does Ring's free trial start?
 

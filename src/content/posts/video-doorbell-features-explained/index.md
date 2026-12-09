@@ -121,21 +121,26 @@ There can be. [TechRadar's reviewer](https://www.techradar.com/reviews/philips-7
 
 Wi-Fi makes it worse. With connection problems, the reviewer found the audio cut in and out, so visitors struggled to understand them. If quick chats with couriers are your main use, that doorbell is a poor match. Look for delay comments in reviews of any model you shortlist, and test the signal at your door first.
 
-## FAQ
+## Frequently Asked Questions
 
-**Will a new Ring wired doorbell work with my existing indoor chime?**
+### Will a new Ring wired doorbell work with my existing indoor chime?
+
 Not every model. [Ring says](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell) the Wired Doorbell 4K Pro and Wired Doorbell 2K Plus aren't compatible with existing chimes. The exception is the 4K Pro when it's powered by PoE.
 
-**Why can't I find motion zones on my battery Ring doorbell?**
+### Why can't I find motion zones on my battery Ring doorbell?
+
 On battery-powered Ring devices, you [might need to turn on Advanced Motion Detection](https://ring.com/support/articles/85pqb/Using-Camera-Motion-Zones) before motion zones are available.
 
-**Does 24/7 recording keep clips as long as motion clips?**
+### Does 24/7 recording keep clips as long as motion clips?
+
 Not always. [Ring says](https://ring.com/support/articles/1nce1/Understanding-and-Adjusting-Your-Video-Storage-Time) some features, such as 24/7 Recording, may have shorter video storage times.
 
-**Does resetting a Ring doorbell change how long videos are kept?**
+### Does resetting a Ring doorbell change how long videos are kept?
+
 It can. Ring's [UK help page](https://support.help.ring.com/hc/en-gb/articles/360047871752-Adjusting-your-video-storage-time) says storage time reverts to 30 days if a device is reset or replaced. Check the setting again after a reset.
 
-**Can I run a video doorbell from a mobile hotspot?**
+### Can I run a video doorbell from a mobile hotspot?
+
 [Google recommends against](https://support.google.com/googlehome/answer/9245832?hl=en) streaming camera video over a mobile hotspot.
 
 ## Useful resources

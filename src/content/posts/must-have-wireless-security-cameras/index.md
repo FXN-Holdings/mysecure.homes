@@ -116,18 +116,22 @@ Cameras don't get updates forever. On Arlo's lineup page, the Arlo Pro 2 shows [
 
 Being discontinued doesn't mean support has ended. The Arlo Pro 4 is [not available for purchase but still actively supported](https://kb.arlo.com/000063734/Arlo-Pro-4-Spec-Sheet-VMC4041P-VMC4050P). Before you buy any camera, and especially a used one, look it up on the maker's support pages. Check those pages again every year or so.
 
-## FAQ
+## Frequently Asked Questions
 
-**Can I leave the Arlo Pro 4 charging cable plugged in outdoors?**
+### Can I leave the Arlo Pro 4 charging cable plugged in outdoors?
+
 No. The camera is weather resistant, but Arlo says the included magnetic charging cable is [for indoor use only](https://kb.arlo.com/000062512/Arlo-Pro-4-FAQ).
 
-**Will turning off remote viewing break anything?**
+### Will turning off remote viewing break anything?
+
 It can. The NCSC notes that disabling remote viewing [may also stop motion alerts and smart-home features](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home). Try it and check which features you still need.
 
-**Do I need an Arlo hub for the Pro 4?**
+### Do I need an Arlo hub for the Pro 4?
+
 No. The hub is optional, and the camera [connects to your router directly](https://kb.arlo.com/000062512/Arlo-Pro-4-FAQ). Add one if you want local storage or less Wi-Fi traffic.
 
-**Can I charge Arlo's solar cameras without sunlight?**
+### Can I charge Arlo's solar cameras without sunlight?
+
 Yes. Arlo lists [indoor USB-C charging](https://kb.arlo.com/000063709/Arlo-Camera-and-Video-Doorbell-Product-Lineup) as well as the built-in panel.
 
 ## Useful resources

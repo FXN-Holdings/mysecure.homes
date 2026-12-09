@@ -123,7 +123,7 @@ Know where the video goes. For older Nest cameras, Google says the subscription-
 
 ::product:eufy-solocam-s340-dual-lens-solar-security-camera::
 
-## FAQ
+## Frequently Asked Questions
 
 ### Does the Hue outdoor sensor support Matter?
 

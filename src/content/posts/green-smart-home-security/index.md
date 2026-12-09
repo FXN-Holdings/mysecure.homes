@@ -99,21 +99,26 @@ The UK National Cyber Security Centre's camera guidance was [published on 3 Marc
 - Turn off remote viewing over the internet if you don't need it. This may also stop motion alerts and smart home integrations.
 - Consider turning off UPnP and port forwarding on your router. Criminals can use them to reach cameras.
 
-## FAQ
+## Frequently Asked Questions
 
-**Can I swap the battery in a solar camera?**
+### Can I swap the battery in a solar camera?
+
 It depends on the model. Arlo's solar camera has a built-in [14,790 mAh battery that can't be removed](https://kb.arlo.com/000063773/Arlo-Essential-Solar-Security-Camera-Spec-Sheet). Check the spec sheet before you buy if you want to replace the battery later.
 
-**Does a hub help battery life?**
+### Does a hub help battery life?
+
 Arlo says its optional SmartHub [may improve battery life](https://kb.arlo.com/000063773/Arlo-Essential-Solar-Security-Camera-Spec-Sheet). It also adds a secure personal network and supports local storage. See our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras).
 
-**Will an outdoor camera stay weatherproof for years?**
+### Will an outdoor camera stay weatherproof for years?
+
 Not forever. Google says water and dust resistance [decrease over time](https://support.google.com/googlehome/answer/9259110?hl=en-GB) with normal wear, repair, disassembly or damage. In TechRadar's test, the Ring camera and panel came through [snow, frost, heavy rain and storms](https://www.techradar.com/homes/smart-home/home-security/ring-spotlight-cam-pro-solar-review) undamaged, but that test ran about two months.
 
-**Does a pan-and-tilt patrol mode wear the camera out?**
+### Does a pan-and-tilt patrol mode wear the camera out?
+
 It might. The Tapo app warns that Patrol Mode [may shorten the motor's life](https://www.techradar.com/home/home-security/tp-link-tapo-c660-kit-review). That mode moves the camera between saved positions.
 
-**How do I get rid of an old sensor?**
+### How do I get rid of an old sensor?
+
 Philips says to dispose of the Hue outdoor sensor [according to local rules, not with household waste](https://www.philips-hue.com/en-us/p/hue-outdoor-sensor/046677570989). Check your council or local authority for electronics drop-off points.
 
 ## Useful resources

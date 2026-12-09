@@ -127,7 +127,7 @@ If you're still deciding between doorbell types, our guide to [wired vs battery 
 
 ::product:ring-alarm-8-piece-kit-home-security-system::
 
-## FAQ
+## Frequently Asked Questions
 
 ### How common are hidden cameras in rentals?
 

@@ -104,15 +104,18 @@ No. Secured by Design puts it bluntly: you can have the best security in the wor
 
 The organisation also says academic research over 20 years has shown its [accredited products reduced burglary where they were installed](https://www.securedbydesign.com/about-us/news/keeping-your-home-safe-and-secure). That claim comes from the body that runs the accreditation scheme, so weigh it with that in mind.
 
-## FAQ
+## Frequently Asked Questions
 
-**Can I switch off remote viewing to make my camera more private?**
+### Can I switch off remote viewing to make my camera more private?
+
 You can, but there's a trade-off. The NCSC notes that this [may also stop motion alerts](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) and could stop the camera working with Alexa, Google Home or Siri.
 
-**What happens when a camera's support ends?**
+### What happens when a camera's support ends?
+
 Out-of-support smart devices are [easier to hack and may stop working altogether](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home). Plan to replace the camera around its stated end date.
 
-**Are low bollard lights along the path good enough?**
+### Are low bollard lights along the path good enough?
+
 Not as your main light. Police say bollard lighting [often fails to light faces well enough and is easy to tamper with](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/lighting/).
 
 ## Useful resources

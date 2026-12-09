@@ -116,7 +116,7 @@ Start with the login. A Consumers Union privacy expert advises against default c
 
 Before buying, check how the maker handles your data. Consumer Reports scores each camera on [70 factors covering privacy practices and data security](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/). Encryption claims are worth reading too. eufy says C31 videos are [encrypted with AES-256](https://www.eufy.com/products/t8223111).
 
-## FAQ
+## Frequently Asked Questions
 
 ### Can I run cameras over my phone's mobile hotspot?
 

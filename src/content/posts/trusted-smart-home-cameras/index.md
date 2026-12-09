@@ -107,7 +107,7 @@ The law sets two rules that matter for camera buyers:
 
 The penalties are heavy. Breaking the Act is a criminal offence, with fines of up to £10 million or 4% of qualifying worldwide revenue, whichever is higher.
 
-## FAQ
+## Frequently Asked Questions
 
 ### How high should I mount a Ring Stick Up Cam?
 

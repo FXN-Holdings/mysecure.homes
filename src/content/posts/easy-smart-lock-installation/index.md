@@ -123,7 +123,7 @@ Drilling is one risk. With all but the high-security locks CR tests, an ordinary
 
 Another upgrade sits in the frame. CR found that the kick-in resistance of most locks improved significantly after swapping a stock strike plate for a box strike with 3-inch screws. A box strike costs as little as $5 online. If your main goal is a stronger door, spend on the deadbolt and strike before the smart features. Our [home security checklist](/articles/secure-your-home-checklist) lists other low-cost steps.
 
-## FAQ
+## Frequently Asked Questions
 
 ### My door's crossbore is 1-1/2 inches. Does that change anything?
 

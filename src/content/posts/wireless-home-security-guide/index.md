@@ -107,15 +107,18 @@ Yes. You can start without monitoring on SimpliSafe and switch it on later. With
 
 ::product:eufy-security-5-piece-home-alarm-kit::
 
-## FAQ
+## Frequently Asked Questions
 
-**Can I put ordinary AA batteries in the SimpliSafe Base Station?**
+### Can I put ordinary AA batteries in the SimpliSafe Base Station?
+
 No. SimpliSafe warns that [regular single-use batteries can negatively impact the Base Station](https://support.simplisafe.com/en_GB/articles/wifi-troubleshooting/will-my-simplisafe-system-still-work-if-i-lose-power-or-wifi-connection). It relies on its built-in rechargeable backup.
 
-**Does Ring run its own monitoring center?**
+### Does Ring run its own monitoring center?
+
 No. Ring states that it [does not own its monitoring center](https://ring.com/support/articles/laku4/Using-Ring-Alarm-Pro-during-power-and-internet-outages).
 
-**How do I find out how long a device will get security updates?**
+### How do I find out how long a device will get security updates?
+
 In the UK, look for the support end date. Since 29 April 2024, new smart devices must meet [basic cyber security requirements, including stating the product support end date](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home).
 
 ## Useful resources

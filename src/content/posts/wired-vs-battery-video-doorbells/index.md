@@ -106,12 +106,14 @@ Device-level security commitments differ by brand. TP-Link says its doorbells ta
 
 Before you install anything, think about how the picture is framed and who else it might capture. Our guide to [indoor camera privacy](/articles/indoor-camera-privacy-tips) walks through steps for limiting what any camera, indoor or at the door, records.
 
-## FAQ
+## Frequently Asked Questions
 
-**What's the difference between the eufy C30 and C31 doorbells?**
+### What's the difference between the eufy C30 and C31 doorbells?
+
 Continuous recording. eufy confirms that 24/7 recording is available only on the C31, not the C30 ([eufy](https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Recording-Features-FAQ)).
 
-**Can I connect a eufy video doorbell to a third-party NVR?**
+### Can I connect a eufy video doorbell to a third-party NVR?
+
 No. eufy says neither the C31 nor the C30 supports the ONVIF standard, so neither integrates with a third-party network video recorder ([eufy](https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Recording-Features-FAQ)). That applies regardless of whether you run the doorbell wired or on battery.
 
 ## Useful resources

@@ -108,7 +108,7 @@ The police question differs by storage type too. Law enforcement can get cloud f
 
 ::product:wyze-cam-v4-2-5k-indoor-outdoor-security-camera::
 
-## FAQ
+## Frequently Asked Questions
 
 ### Why can't I switch on Package Detection on my Ring doorbell?
 

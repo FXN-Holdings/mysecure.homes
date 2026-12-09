@@ -117,24 +117,30 @@ False "open" alerts on a metal door are a known problem. SimpliSafe says metal s
 
 Then recheck the gap. When it's closed, it still has to be 1.5 inches or less.
 
-## FAQ
+## Frequently Asked Questions
 
-**What happens if the power goes out?**
+### What happens if the power goes out?
+
 The SimpliSafe Gen 3 base station has a [battery backup that lasts up to 24 hours](https://support.simplisafe.com/articles/base-station/base-station-gen-3-overview-and-installation-guide/6344927d77e4972f8fca9f30). Other brands differ, so check yours.
 
-**How loud is the siren?**
+### How loud is the siren?
+
 On the SimpliSafe Gen 3 base station, it's [100 dB](https://support.simplisafe.com/articles/base-station/base-station-gen-3-overview-and-installation-guide/6344927d77e4972f8fca9f30).
 
-**I set the alarm off by accident. What now?**
+### I set the alarm off by accident. What now?
+
 On Ring, [disarm within 30 seconds](https://ring.com/support/articles/8q7tt/Preventing-Motion-Detector-False-Alarms) and no signal goes to professional monitoring.
 
-**Can I point an indoor camera out through a window?**
+### Can I point an indoor camera out through a window?
+
 Security.org advises against it. Indoor cameras with [PIR motion detection don't work through glass](https://www.security.org/security-cameras/placement-guide/).
 
-**Should cameras go in bedrooms or bathrooms?**
+### Should cameras go in bedrooms or bathrooms?
+
 Security.org says to [leave bedrooms and bathrooms out for privacy](https://www.security.org/security-cameras/placement-guide/). Our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips) cover the rest of the house.
 
-**Is it fine to keep using an old camera?**
+### Is it fine to keep using an old camera?
+
 Check whether the maker still supports it. The NCSC warns that out-of-support devices are [easier to hack, or may stop working altogether](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home).
 
 ## Useful resources

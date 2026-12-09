@@ -108,24 +108,30 @@ Local storage doesn't make a camera safe if anyone can log in to it. The UK's [N
 
 Turn on two-factor authentication on your camera account if the brand offers it. [TP-Link says Tapo offers 2FA and encrypted video](https://www.tp-link.com/us/home-networking/cloud-camera/tapo-c402/). For more setup steps, see our [indoor IP camera tips](/articles/indoor-ip-camera-tips).
 
-## FAQ
+## Frequently Asked Questions
 
-**Does a new camera come with a microSD card?**
+### Does a new camera come with a microSD card?
+
 Usually not with Reolink. [Its devices don't include a card](https://support.reolink.com/articles/360005143453-How-to-Choose-microSD-Card-for-Reolink-Device/) unless you buy one with the device.
 
-**Do I need a card if I only want live view?**
+### Do I need a card if I only want live view?
+
 For Reolink, no. The card only holds recordings, and [the device works without one](https://support.reolink.com/articles/360005143453-How-to-Choose-microSD-Card-for-Reolink-Device/) if you don't need them.
 
-**How often should I replace the card?**
+### How often should I replace the card?
+
 Every few years. [TP-Link says](https://www.tp-link.com/us/support/faq/3048/) cards wear out from constant reading and writing, and replacing them lowers the risk of failure.
 
-**Can I use an SSD in the eufy HomeBase?**
+### Can I use an SSD in the eufy HomeBase?
+
 Yes. The S380 HomeBase takes a [hard disk drive or solid-state drive that uses SATA](https://support.au.eufy.com/support/solutions/articles/154000201603-how-to-expand-the-local-storage-of-the-s380-homebase-homebase-3-).
 
-**Will Arlo save my manual recordings to the USB drive?**
+### Will Arlo save my manual recordings to the USB drive?
+
 No. [Arlo saves only automatically triggered recordings locally](https://kb.arlo.com/000062816/How-do-I-enable-or-disable-local-storage-for-my-Arlo-SmartHub-or-Base-Station). Manual recordings go only to the cloud.
 
-**Can police get footage I store at home?**
+### Can police get footage I store at home?
+
 Yes, with a court order. According to [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/), the difference with local storage is that you'll know it's happening.
 
 ## Useful resources

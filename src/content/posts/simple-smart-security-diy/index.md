@@ -91,7 +91,7 @@ Keep track of the support end date too. If you bought a Ring Video Doorbell Wire
 
 When video lags or drops, Google's first fix is to [move the doorbell and router closer together](https://support.google.com/googlehome/answer/10732535?hl=en) if you can. Moving the router is often easier than moving a mounted doorbell. If alerts come late or arrive with no video, look at our guide to [fixing motion alerts](/articles/fix-motion-alerts-now).
 
-## FAQ
+## Frequently Asked Questions
 
 ### Should I turn off remote viewing?
 

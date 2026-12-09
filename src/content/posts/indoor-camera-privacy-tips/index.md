@@ -91,21 +91,26 @@ Australia's eSafety Commissioner lists warning signs of coercive control. One is
 
 eSafety says these risks [can rapidly increase during and after relationship separation](https://www.esafety.gov.au/key-topics/domestic-family-violence/coercive-control). If this sounds familiar, it suggests making an online safety plan and getting help from [police, 1800RESPECT or another specialist support service](https://www.esafety.gov.au/key-topics/domestic-family-violence/coercive-control).
 
-## FAQ
+## Frequently Asked Questions
 
-**Does unplugging a battery camera turn it off?**
+### Does unplugging a battery camera turn it off?
+
 No. Google says an unplugged battery-powered camera [keeps working for as long as its battery is charged](https://support.google.com/googlenest/answer/9247651).
 
-**If I turn on Ring's encryption, are my old videos protected too?**
+### If I turn on Ring's encryption, are my old videos protected too?
+
 No. Videos recorded before you enabled it [are still accessible](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption) in the usual way. Only new recordings are encrypted.
 
-**How many privacy zones can I set on a Ring camera?**
+### How many privacy zones can I set on a Ring camera?
+
 [Up to two per device](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app). If you need to mask more of a room, move the camera.
 
-**I moved my camera after moving house. Is my privacy zone still in the right place?**
+### I moved my camera after moving house. Is my privacy zone still in the right place?
+
 Probably not. Ring says that if the camera position moves, [the Privacy Zone will no longer block the desired area](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app). Redraw it every time you re-mount the camera.
 
-**Will turning off UPnP break anything else?**
+### Will turning off UPnP break anything else?
+
 It might. The NCSC warns it [may stop online gaming, media servers and other smart devices](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) from working. Test those after you change the setting.
 
 ## Useful resources

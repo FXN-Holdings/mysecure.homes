@@ -118,7 +118,7 @@ Other brands have marks against them:
 
 On the Apple side, HomeKit Secure Video footage is end-to-end encrypted ([Apple](https://support.apple.com/guide/icloud/icloud-homekit-secure-video-mme054c72692/icloud)).
 
-## FAQ
+## Frequently Asked Questions
 
 ### Does HomeKit Secure Video use up my iCloud storage?
 

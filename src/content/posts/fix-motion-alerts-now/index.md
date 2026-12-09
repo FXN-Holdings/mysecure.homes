@@ -116,7 +116,7 @@ Check the front of the device first. Ring devices ship with [a protective film c
 
 Film off and still missing visitors? Sensitivity may now be set too low. Ring's advice for missed motion events is to try increasing Motion Sensitivity.
 
-## FAQ
+## Frequently Asked Questions
 
 ### Will Ring Package Alerts catch a food delivery?
 

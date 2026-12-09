@@ -103,7 +103,7 @@ If the signal looks fine, our guide to [fixing motion alerts](/articles/fix-moti
 
 A Ring camera records and alerts. It can't stop anyone from coming to your door. Treat it as a way to see what happened, and keep it online so it can.
 
-## FAQ
+## Frequently Asked Questions
 
 ### Do I need a permit for Ring Alarm?
 

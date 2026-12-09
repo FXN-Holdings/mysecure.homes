@@ -107,7 +107,7 @@ If yours records beyond your boundary, the ICO says you must [let people know yo
 
 This guidance may change. The ICO says it is [under review because of the Data (Use and Access) Act](https://ico.org.uk/for-the-public/home-cctv-systems/). Check the page again before you rely on it.
 
-## FAQ
+## Frequently Asked Questions
 
 ### Can I use an indoor camera to monitor a nanny or cleaner?
 

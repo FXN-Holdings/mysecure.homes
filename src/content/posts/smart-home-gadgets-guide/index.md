@@ -114,18 +114,22 @@ Next, read reviews of both the product and the manufacturer, as the NCSC advises
 
 Finally, check what the device needs to work fully. That means any bridge, as with Hue. It also means any subscription, as with Ring recordings. Both add to the real cost of the gadget.
 
-## FAQ
+## Frequently Asked Questions
 
-**How many lights can one Hue Bridge run?**
+### How many lights can one Hue Bridge run?
+
 One Bridge supports up to 50 lights and 12 accessories ([Philips](https://www.philips-hue.com/en-us/explore-hue/faq/controls/what-is-the-hue-bridge)).
 
-**Can other people in my household use Ring Live View?**
+### Can other people in my household use Ring Live View?
+
 Yes. Live View is available to Shared Users as well as the main account holder, without a subscription ([Ring Help](https://ring.com/support/articles/sjo2f/live-view-for-doorbells-and-cameras)).
 
-**How long does Ring Protect keep recordings?**
+### How long does Ring Protect keep recordings?
+
 Motion-triggered recordings are stored in the cloud for up to 180 days, so you can review, save or share them ([Ring blog](https://blog.ring.com/home-security/ring-cameras-without-subscription/)).
 
-**Can I record a live session longer than 10 minutes?**
+### Can I record a live session longer than 10 minutes?
+
 Extended Live View records Live View for up to 30 minutes at a time. Ring's page says it needs a compatible Ring subscription ([Ring Help](https://ring.com/support/articles/sjo2f/live-view-for-doorbells-and-cameras)).
 
 ## Useful resources
