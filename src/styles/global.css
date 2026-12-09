@@ -1,8 +1,31 @@
 @import "tailwindcss";
 @source "../**/*.{astro,ts,md}";
 
-/* Inter — body and headings. Urbanist — the wordmark only (`font-logo`).
+/* Outfit — body and headings. Urbanist — the wordmark only (`font-logo`).
    Both are self-hosted variable fonts, so the theme makes no external font request. */
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/outfit/outfit-latin.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/outfit/outfit-latin-ext.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
 @font-face {
   font-family: "Inter";
   src: url("/fonts/inter/Inter-Variable-latin.woff2") format("woff2-variations");
@@ -141,8 +164,8 @@
   --elev-md: 0 6px 20px rgb(35 33 89 / 10%);
   --elev-lg: 0 10px 30px rgb(35 33 89 / 16%);
 
-  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
-  --font-display: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: Outfit, ui-sans-serif, system-ui, sans-serif;
+  --font-display: Outfit, ui-sans-serif, system-ui, sans-serif;
   --font-logo: Urbanist, ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-sans);
 
