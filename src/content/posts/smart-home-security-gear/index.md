@@ -1,10 +1,10 @@
 ---
-title: "Pick the Right Smart Home Security Gear: Doorbell, Floodlight or Small Camera"
+title: "Doorbell, Floodlight or Small Camera: Which One Goes Where?"
 seo:
-  title: "Doorbell, Floodlight or Small Camera: Which to Pick"
-  description: "Where to put a video doorbell, floodlight camera or small camera, how much upload speed you need, mounting heights, and what video storage costs."
+  title: "Doorbell, Floodlight or Small Camera: Where Each Goes"
+  description: "Where to put a video doorbell, floodlight camera or small camera, how high to mount each, how much upload speed you need, and what storage costs."
   canonical: "https://mysecure.homes/articles/smart-home-security-gear"
-excerpt: "Which device goes where, how much upload speed it needs, how high to mount it, and what you'll pay to keep the video."
+excerpt: "A video doorbell for the front door, a floodlight camera where a wired floodlight already hangs, and a small camera where a bright light would be a nuisance. Plus mounting heights, upload needs and storage costs."
 category: "Smart Locks & Entry"
 date: 2026-12-02
 author:
@@ -20,147 +20,144 @@ trending: false
 draft: false
 ---
 
-Put a [video doorbell](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) at the front door, a [floodlight camera](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/) where a wired floodlight already hangs, and a small battery or plug-in camera where a bright light would be a nuisance. Then check two things before you buy: upload speed at the mounting spot, and what you'll pay to keep the video.
+Put a video doorbell at the front door, a floodlight camera where a wired floodlight already hangs ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/)), and a small plug-in or battery camera where a bright light would be a nuisance ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)). Then check two things before you buy: upload speed at the mounting spot, and what you'll pay to keep the video.
 
 **Quick pick**
 
-- **Front door:** a video doorbell. Consumer Reports says it usually replaces a separate camera aimed at that door ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/)).
-- **Driveway or back yard with an existing floodlight:** a floodlight camera, if you can wire it into the electrical box.
-- **Side paths and quieter spots:** a small battery or plug-in camera.
-- **Anywhere you want 24/7 recording:** a camera on wired power. Google's Nest Cam (battery) records events only unless it's connected to power ([Google](https://support.google.com/googlehome/answer/9681538?hl=en)).
+- **Front door:** a video doorbell. If you have one, you probably don't also need a wireless camera watching that door, says [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/).
+- **Driveway or yard with a wired floodlight:** a floodlight camera. Most models replace an existing floodlight and wire into the electrical box.
+- **Side paths, quieter spots and indoors:** a small camera. You plug it in or charge the battery, connect it to WiFi, and it's ready ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)).
+- **Anywhere you want 24/7 recording:** a camera on wired power. Google's Nest Cam (battery) needs a power source for 24/7 history ([Google](https://support.google.com/googlehome/answer/16593318?hl=en)).
 
 ## What does each device do, and who is it wrong for?
 
-A video doorbell covers the front door and does double duty there. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) says that if you have one, you probably don't also need a wireless camera watching the same door. That saves buying two devices for one entrance.
+A video doorbell watches the front step and answers the door. Most use low-voltage wiring from an existing doorbell. Some run on batteries, which [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) calls handy if your home lacks a wired doorbell or is a rental. It only covers the entrance it's fixed to.
 
-::product:ring-battery-video-doorbell-hd-wireless-camera::
+::product:eufy-security-wireless-doorbell-camera-2k-resolution-human-detection::
 
-Floodlight cameras take more work. Most models are built to replace an existing floodlight, so you have to wire them into an electrical box (same source). If you can't do that wiring at your home, pick something else.
+A floodlight camera pairs a camera with a bright light. Most are built to replace an existing floodlight, though some battery and plug-in models exist (same source). Skip it where you don't want a powerful light switching on every time a person or vehicle passes. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/) suggests a smaller camera for those spots, and calls small cameras easier to set up. Some battery cameras, such as Google's Nest Cam (battery), can't record around the clock on battery power. The 24/7 section below explains.
 
-The reward is a good position. Existing floodlights tend to be hardwired for power, high above the ground and pointed at yards and driveways, according to [Consumer Reports' floodlight guide](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/). Those are the traits you want in a camera spot anyway.
+None of the three works alone. Ring says its doorbells and cameras need an active internet connection to function ([Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)). If your wifi doesn't reach the spot, fix that first.
 
-Small battery or plug-in cameras are the easy option. You plug one in or charge the battery, connect it to wifi and it's ready (same source). Consumer Reports suggests them for places where you don't want a powerful light turning on every time a person or vehicle passes. If you want round-the-clock recording, read the 24/7 section below first: Google's Nest battery models have limits there.
+## Can you install a floodlight camera without a wired light or an electrician?
 
-One caution for every type. Don't trust the resolution printed on the box. Consumer Reports says most cameras it tests, from any category, don't deliver the promised high-definition video under all conditions ([buying guide](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/)).
+Yes, with the right model. A standard install means you shut off power at the breaker box, get up on a ladder, remove the old floodlight and wire in the new fixture ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)). You can also call an electrician to do it for you.
 
-## How high and where should you mount a doorbell or camera?
+No wired light where you want one? Look at battery or plug-in models. Consumer Reports points to the Blink Outdoor 4 Floodlight Camera as one example. The whole kit runs on batteries, so you can place it just about anywhere outside your home.
 
-Ring publishes specific mounting heights in its [positioning guide](https://ring.com/gb/en/support/articles/88ix9/Positioning-doorbells-and-security-cameras). Work through it in this order:
+## How high and at what angle should you mount each device?
 
-1. Stand at the spot first. Look for anything that could trigger false alerts or block the view. Ring lists swaying trees, flags, bright lights and buildings.
-2. Mount a doorbell 1.2 metres from the ground.
-3. Mount an outdoor camera 2.5 to 3 metres up, with a 20-degree downward tilt.
-4. Put an indoor camera in a corner of the room. Ring says that gives the largest coverage.
+Ring's [positioning guide](https://ring.com/support/articles/88ix9/Positioning-doorbells-and-security-cameras) gives specific heights. Measure before you drill.
+
+1. **Doorbell:** 48 inches (1.22 m) from the ground. Ring gives this as the height for optimal motion detection.
+2. **Doorbell on an awkward approach:** angled siding, stairs, changes in elevation or a path leading to the door may call for a Wedge Kit to adjust the vertical angle.
+3. **Outdoor camera:** 8 to 10 feet (2.5 to 3 m) up, tilted down 20 degrees.
+4. **Indoor camera:** up to 8 feet (2.5 m), in a corner of the room for the largest coverage.
 
 ::product:tp-link-tapo-1080p-indoor-security-camera-for-home::
 
-Measure with a tape before you drill. Ring gives the doorbell height for optimal motion detection and the outdoor camera height for optimal performance. Our [camera placement guide](/articles/home-security-camera-placement) has more on choosing angles.
+Two checks before you commit. Test the wifi at the exact spot, and keep it free from obstructions and items that might cause interference. Then look at what the lens will see. Ring notes you might need to position the camera away from neighboring properties. Our [camera placement guide](/articles/home-security-camera-placement) covers angles in more detail. The [video doorbell install guide](/articles/step-by-step-guide-to-installing-your-video-doorbell) walks through fitting the doorbell itself.
 
-## How much upload speed do your cameras need?
+## How much upload speed do several cameras need?
 
-Cameras send video out of your home, so upload speed is the figure to check. Google says your internet plan needs enough upload bandwidth for the number of cameras you have ([Google Nest help](https://support.google.com/googlehome/answer/9245832?hl=en)).
+Cameras send video out of your home, so upload is the number to check. Most internet plans have lower upload than download bandwidth, says [Google](https://support.google.com/googlehome/answer/9245832?hl=en). Your plan needs enough upload for the number of cameras you run.
 
-Start with the per-device minimums:
+Ring devices adjust video quality to your connection but need at least 1 Mbps to work ([Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)). For several devices, add their needs together. Ring's example pairs a 2 Mbps doorbell with a 3.5 Mbps camera: 2 + 3.5 = 5.5 Mbps, the minimum to run both.
 
-- **Ring:** devices need at least 1 Mbps to work, and they adjust video quality to the speed they get ([Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)).
-- **Nest at 1080p:** Google recommends at least 2 Mbps of upload per camera ([Google](https://support.google.com/googlehome/answer/9259110?hl=en)).
+That total isn't the whole load. Phones, laptops, tablets, gaming consoles and extra cameras all share the same upload ([Ring](https://ring.com/support/articles/xp7mi/Finding-Your-Internet-Upload-Speed)). Recording mode matters too. A Nest camera with 24/7 or event video history streams live video and uses bandwidth whenever it's on ([Google](https://support.google.com/googlehome/answer/9245832?hl=en)).
 
-Then add them up. Ring's own example pairs a 2 Mbps doorbell with a 3.5 Mbps camera, so your internet should be at least 5.5 Mbps to run both ([Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)). The same logic works for Nest. Three 1080p cameras at 2 Mbps each need at least 6 Mbps of upload (3 × 2 = 6).
+If the numbers don't fit:
 
-Recording mode changes the load. A Nest camera with 24/7 or event video history streams live video and uses bandwidth whenever it's turned on ([Google](https://support.google.com/googlehome/answer/9245832?hl=en)). Plan for that upload all day, every day.
+- Lower the camera's video quality in its settings to cut its bandwidth ([Google](https://support.google.com/googlehome/answer/9245832?hl=en)).
+- Ask your internet provider to upgrade your plan or troubleshoot slow upload ([Ring](https://ring.com/support/articles/xp7mi/Finding-Your-Internet-Upload-Speed)).
+- Check the speed Ring measures itself. It runs a periodic upload test in Mbps, which you can view in Device Health.
 
-## How do you check wifi strength at the mounting spot, and what if it's weak?
+## How do you test weak wifi at the mounting spot and fix it?
 
-A weak link costs more than picture quality. When a Ring device goes offline, you can't view live video, get alerts or record events ([Ring](https://ring.com/support/articles/01k1y/How-To-Improve-Ring-Device-Internet-Connection)).
+A weak link costs more than picture quality. If a Ring device falls offline, you can't view live video, get alerts or record events ([Ring](https://ring.com/support/articles/2ki93/Checking-Your-Ring-Device-Wifi-Signal-Strength)).
 
-Test before you mount:
+Test in this order:
 
-1. Run a speed test on your phone next to the router. Then run another where the device will go ([Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)).
-2. If the result by the router is less than 60% of the speed you pay for, call your internet provider (same source).
-3. If the router result is fine but the mounting spot is slow, look at your home wifi.
+1. Check the wifi signal strength where the device will go ([Ring](https://ring.com/support/articles/01k1y/How-To-Improve-Ring-Device-Internet-Connection)).
+2. Run a speed test next to your router, then another at the device's location ([Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)). Both slow points to your service. Only the second slow points to placement.
 
-Fixes Ring suggests for weak wifi:
+Wifi gets weaker with distance from the router. Brick, stucco or metal walls, large appliances, electronics and mirrors weaken it further (same source).
 
-- Move the device closer to the router ([Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)).
-- If it keeps disconnecting, connect it to a 2.4GHz network instead of 5GHz ([Ring signal guide](https://ring.com/support/articles/2ki93/Checking-Your-Ring-Device-Wifi-Signal-Strength)).
-- Count your routers. Ring says having more than one wifi router can cause connection problems with its devices (same source).
-- Restart your router and modem, then test your speed again ([Ring](https://ring.com/support/articles/01k1y/How-To-Improve-Ring-Device-Internet-Connection)).
-- Consider a mesh system. Ring names its eero mesh router, an Amazon/Ring-affiliated product, so weigh that suggestion with that in mind.
+Fixes Ring suggests:
 
-## Do you have to pay a monthly subscription?
+- Move the device closer to the router ([Ring](https://ring.com/support/articles/01k1y/How-To-Improve-Ring-Device-Internet-Connection)).
+- Set it up on another network, such as a guest network, or on 2.4 GHz instead of 5 GHz.
+- Run one router. More than one wifi router can cause connection problems, so remove one or use Bridge mode ([Ring](https://ring.com/support/articles/2ki93/Checking-Your-Ring-Device-Wifi-Signal-Strength)).
+- Reboot your router and modem, wait five minutes, then reboot the affected devices ([Ring](https://ring.com/support/articles/xp7mi/Finding-Your-Internet-Upload-Speed)).
+- For lasting problems, consider a mesh wifi system. Ring gives eero as an example ([Ring](https://ring.com/support/articles/2ki93/Checking-Your-Ring-Device-Wifi-Signal-Strength)).
 
-Not for live view on Nest. Google says every Nest camera can show its live video stream in the app anytime, with or without a subscription ([Google](https://support.google.com/googlehome/answer/9681538?hl=en)). Saved history is where the free tier runs thin. Newer wired models keep up to 6 hours of event video previews without paying. Those are the Nest Cam Indoor (wired, 3rd gen), Nest Cam Outdoor (wired, 2nd gen) and Nest Doorbell (wired, 3rd gen).
+## Do you need a monthly subscription, and what do you get free?
 
-Longer history usually means paying for cloud storage. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) puts plans at $1 to $30 per month, depending on the plan and how many cameras you use. That adds up fast. A year of cloud storage can cost as much as the camera itself, says [Consumer Reports' no-subscription roundup](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/).
+Not to watch live. Every Nest camera shows its live stream in the app, with or without a subscription ([Google](https://support.google.com/googlehome/answer/16593318?hl=en)). Saved video is where free tiers differ:
 
-Skipping the plan has a different cost. Many no-subscription cameras can't recognise people, animals, vehicles, packages or faces. The reason is that recognition often runs on the company's servers rather than inside the camera (same source). If you want alerts that tell a person from a passing car, check whether that feature needs a plan before you buy.
+- **Newer battery models** (Nest Cam battery, Nest Doorbell battery): up to 3 hours of event video history free.
+- **Newest wired models** (Nest Cam Indoor wired 3rd gen, Nest Cam Outdoor wired 2nd gen, Nest Doorbell wired 3rd gen): up to 6 hours of event video previews free ([Google](https://support.google.com/googlehome/answer/9681538?hl=en)).
+- **Most older Nest models:** photo snapshots of detected activity up to 3 hours back ([Google](https://support.google.com/googlehome/answer/16593318?hl=en)). Event or 24/7 history needs a Google Home Premium subscription ([Google](https://support.google.com/googlehome/answer/9681538?hl=en)).
 
-## Which cameras store video locally, and what's the catch?
+Longer history usually means paying. Cloud storage plans run from $1 to $30 a month, depending on the plan and number of cameras ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/)). Blink charges $3 a month ($30 a year) for one camera, or $10 a month ($100 a year) for unlimited cameras, each with 60 days of motion clips ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)). A year of cloud storage can cost as much as the camera itself ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/)).
 
-Consumer Reports lists several models that save video without a subscription:
-
-- **Reolink E1 Pro (wired, indoor):** saves to a microSD card up to 256 GB, supports 24/7 recording, and detects people and pets ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/)).
-- **Blink Wired Floodlight Cam:** stores recordings locally only if you buy a hub, either the Blink Sync Module 2 at $50 or the Sync Module XR+ at $100 (same source). Count that hub in the price.
-- **Eufy Floodlight Camera E30:** the optional HomeBase S380 expands local storage up to 16 TB. Consumer Reports says to consider it if you plan to use the camera's 24/7 recording ([floodlight guide](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)).
-
-The catch is where the card sits. With microSD storage inside the camera, an intruder can steal the camera and take the footage with it ([buying guide](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/)). A separate hub or base station keeps the recordings away from the camera. Our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) has more on card and hub setups.
+Skipping the plan has its own cost. Many no-subscription cameras can't recognise people, animals, vehicles, packages or faces (same source). Recognition often runs on the company's servers rather than the camera. Local storage is the other route. Consumer Reports lists the wired Reolink E1 Pro, which records 24/7 to a microSD card of up to 256 GB and detects people and pets. Our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) compares card and hub setups.
 
 ## Can a battery camera record 24/7?
 
-Not on the Nest battery models Google documents ([Google](https://support.google.com/googlehome/answer/9681538?hl=en)):
+Not on the Nest battery models Google documents:
 
-- The Nest Cam (battery) has 24/7 video history only when it's connected to a power source. On battery it keeps event history only, even on the Advanced plan of Google Home Premium.
-- The Nest Doorbell (battery) can't do 24/7 video history at all, even with the optional wired installation.
+- The Nest Cam (battery) gets 24/7 video history only when connected to a power source ([Google](https://support.google.com/googlehome/answer/16593318?hl=en)). Running on battery, it keeps event history only, even on the Advanced plan of Google Home Premium ([Google](https://support.google.com/googlehome/answer/9681538?hl=en)).
+- The Nest Doorbell (battery) can't do 24/7 history at all, even with the optional wired installation ([Google](https://support.google.com/googlehome/answer/16593318?hl=en)).
 
-If continuous recording is the goal, choose a camera built for wired power from the start. The Nest Doorbell (battery) is the wrong pick for that job, wired or not. Our comparison of [wired vs battery video doorbells](/articles/wired-vs-battery-video-doorbells) goes through the other trade-offs.
+If continuous recording is the goal, choose a wired camera from the start. Budget upload for it as well, since a 24/7 camera streams the whole time it's on. Our [wired vs battery video doorbells](/articles/wired-vs-battery-video-doorbells) comparison covers the other trade-offs.
 
 ::product:blink-wired-doorbell-2k-with-continuous-power::
 
-## How do you stop your cameras from being hacked or spied on?
+## How do you keep camera footage private?
 
-You can't control how a company runs its servers. You can choose carefully and switch on what's offered.
+Start with where the video lives. With a microSD card inside the camera, an intruder could steal the camera to get rid of the evidence ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/)). A separate base station keeps recordings away from the camera.
 
-- **Turn on 2-step verification.** Google lists it as available for Nest cameras, along with automatic security updates and 128-bit AES encryption with TLS/SSL ([Google](https://support.google.com/googlehome/answer/9259110?hl=en)). Leave the automatic updates on.
-- **Look for end-to-end encryption.** Only a small number of cameras offer it. It encrypts video in transit between your home and the company, and at rest on the company's servers ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/)).
-- **Check privacy scores before you buy.** Consumer Reports rates each camera's data privacy and data security using 70 factors ([floodlight guide](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)).
+Cloud storage carries a different risk. Law enforcement can request footage directly from the manufacturer without your knowledge, potentially with a court order (same source). Encryption narrows who can read it. A small number of cameras offer end-to-end encryption, which covers video in transit and at rest on the company's servers. Look for it on the spec sheet before you buy.
 
-For cameras inside bedrooms and living rooms, see our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips).
+Don't read a high overall rating as strong privacy. Consumer Reports evaluates 70 privacy and data security factors per camera ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)). It also finds lackluster data privacy is par for the course, even among top-rated models ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/)). Check the privacy and security scores separately from the video score.
 
 ## FAQ
 
-### Can I run my cameras on a mobile hotspot?
+### Can I run a camera from my phone's mobile hotspot?
 
-Google advises against it. Its help page says streaming camera video over a mobile hotspot isn't recommended ([Google](https://support.google.com/googlehome/answer/9245832?hl=en)).
+Google doesn't recommend streaming camera video over a mobile hotspot ([Google](https://support.google.com/googlehome/answer/9245832?hl=en)).
 
-### Is DSL fast enough for 1080p cameras?
+### Will 24/7 recording eat into my data allowance?
 
-It may not be. Google says DSL may not qualify for its recommended 2 Mbps upload per camera at 1080p ([Google](https://support.google.com/googlehome/answer/9259110?hl=en)). Run the two-spot speed test above to see what you actually get.
+It can. Some internet providers limit how much data you use per month, or charge an extra fee if you go over ([Google](https://support.google.com/googlehome/answer/9245832?hl=en)). Read your plan's terms before switching on continuous history.
 
-### What speed does 2K video need?
+### How long does Nest keep cloud video?
 
-On the Nest Cam Outdoor (wired, 2nd gen), 2K resolution needs a connection of at least 3.3 Mbps ([Google](https://support.google.com/googlehome/answer/9259110?hl=en)). Count that camera higher than the 2 Mbps per 1080p camera when you add up your upload total.
+All video history is deleted on a rolling basis ([Google](https://support.google.com/googlehome/answer/9681538?hl=en)). The number of days depends on your plan.
 
-### Can I point an indoor camera out of a window?
+### Is the HD resolution printed on the box accurate?
 
-Ring advises against it. Facing a window, screen or other transparent barrier can cause problems with motion detection and video quality ([Ring](https://ring.com/gb/en/support/articles/88ix9/Positioning-doorbells-and-security-cameras)). Use an outdoor camera for the view outside.
+Not always. Consumer Reports says most cameras it tests, from any category, don't deliver the promised high-definition video under all conditions ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/)).
 
 ## Useful resources
 
-- [Ring: Understanding wifi recommendations](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices) - how to add up upload speed across devices and test it in two places
-- [Ring: Positioning doorbells and security cameras](https://ring.com/gb/en/support/articles/88ix9/Positioning-doorbells-and-security-cameras) - mounting heights, tilt and what to check around the spot
-- [Google Nest: video history and subscriptions](https://support.google.com/googlehome/answer/9681538?hl=en) - what each Nest model records with and without a plan
-- [Consumer Reports: home security camera buying guide](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) - camera types, storage costs and encryption explained
-- [Consumer Reports: cameras without a subscription](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/) - models with local storage and their extra costs
+- [Ring: Positioning doorbells and security cameras](https://ring.com/support/articles/88ix9/Positioning-doorbells-and-security-cameras) - mounting heights, tilt angles and when to use a Wedge Kit.
+- [Ring: Understanding wifi recommendations](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices) - per-device upload needs and the two-location speed test.
+- [Google Nest: Camera bandwidth help](https://support.google.com/googlehome/answer/9245832?hl=en) - upload bandwidth, data caps and quality settings.
+- [Google Nest: Video history without a subscription](https://support.google.com/googlehome/answer/16593318?hl=en) - what each Nest model saves for free and the battery limits on 24/7.
+- [Consumer Reports: Home security camera buying guide](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) - device types, storage costs and privacy trade-offs.
 
 ## Sources
 
+- [Ring: Positioning doorbells and security cameras](https://ring.com/support/articles/88ix9/Positioning-doorbells-and-security-cameras)
 - [Ring: Understanding wifi recommendations for Ring devices](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)
+- [Ring: Finding your internet upload speed](https://ring.com/support/articles/xp7mi/Finding-Your-Internet-Upload-Speed)
 - [Ring: Checking your Ring device wifi signal strength](https://ring.com/support/articles/2ki93/Checking-Your-Ring-Device-Wifi-Signal-Strength)
 - [Ring: How to improve Ring device internet connection](https://ring.com/support/articles/01k1y/How-To-Improve-Ring-Device-Internet-Connection)
-- [Ring: Positioning doorbells and security cameras](https://ring.com/gb/en/support/articles/88ix9/Positioning-doorbells-and-security-cameras)
-- [Google Nest Help: camera bandwidth](https://support.google.com/googlehome/answer/9245832?hl=en)
-- [Google Nest Help: video history and subscriptions](https://support.google.com/googlehome/answer/9681538?hl=en)
-- [Google Nest Help: camera specifications](https://support.google.com/googlehome/answer/9259110?hl=en)
-- [Consumer Reports: best home security cameras without a subscription](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/)
-- [Consumer Reports: home security camera buying guide](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/)
-- [Consumer Reports: best floodlight security cameras](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)
+- [Google Nest: Camera bandwidth help](https://support.google.com/googlehome/answer/9245832?hl=en)
+- [Google Nest: Video history without a subscription](https://support.google.com/googlehome/answer/16593318?hl=en)
+- [Google Nest: Video history and Google Home Premium](https://support.google.com/googlehome/answer/9681538?hl=en)
+- [Consumer Reports: Home security camera buying guide](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/)
+- [Consumer Reports: Best floodlight security cameras](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)
+- [Consumer Reports: Best home security cameras without a subscription](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/)
