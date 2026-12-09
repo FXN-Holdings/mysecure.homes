@@ -39,6 +39,7 @@ Preview: <https://dev.mysecure.homes> (hidden from search engines). The main dom
 - Folder `/opt/sites/mysecure.homes`, branch `local-hosting`; `mysecure-homes.service` on 127.0.0.1:3015, log `/var/log/mysecure-homes.log`, nginx `/etc/nginx/sites-available/dev.mysecure.homes`.
 - Deploy: commit, then `./deploy.sh` (builds aside, swaps, rolls back if the site does not answer). Pushing does not deploy.
 - Product data: `node /opt/projects/pim.fxnstudio.com/sync/bin/export-mysecure.mjs --write`, then commit and deploy. Never edit `data/catalog.json` by hand.
+- Merged and hidden product pages (9 Dec 2026): duplicates of one product get a 301 to the page kept, and products nobody could confirm are `noindex` and left out of the sitemap. Both lists live in `/opt/projects/pim.fxnstudio.com/sync/config/mysecure-pages.json`; remove a line there and re-export to undo it.
 - `src/lib/db.ts` loads that file into an in-memory SQLite database with the same calls as D1, so page queries work unchanged.
 - Redirects for old addresses are in `astro.config.mjs`. The Pages project, D1 database and R2 bucket still exist, unused.
 
