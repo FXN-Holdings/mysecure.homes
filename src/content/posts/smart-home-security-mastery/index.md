@@ -1,10 +1,10 @@
 ---
-title: "Mastering Smart Home Security Systems: Your Complete Guide"
+title: "Smart Home Security Systems: What to Buy, What It Costs and How to Set It Up Safely"
 seo:
-  title: "Ultimate Guide to Smart Home Security Systems"
-  description: "Learn how to protect your home with the latest smart security systems. From cameras to alarms, this complete guide has everything you need to stay safe."
+  title: "Smart Home Security Systems: Costs, Parts and Safe Setup"
+  description: "What a smart home security system costs to monitor, which parts you need, how to secure cameras and your router, and what happens in a power cut."
   canonical: "https://mysecure.homes/articles/smart-home-security-mastery"
-excerpt: "Everything you need to know about setting up smart home security systems"
+excerpt: "Professional monitoring ran $15 to $53 a month in a Consumer Reports survey, and self-monitoring is usually free. This guide covers part prices, Matter compatibility, locking down cameras and routers, power cuts and false alarm fines."
 category: "Home Security Systems"
 date: 2024-06-21
 author:
@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.jpg
+  src: "./cover.jpg"
   alt: "Mastering Smart Home Security Systems: Your Complete Guide"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-home-security-mastery"
@@ -20,32 +20,128 @@ trending: false
 draft: false
 ---
 
-<p>First and foremost, it's important to consider your specific security needs. Do you live in a high-crime area or a safe neighborhood? How many entry points does your home have? Do you have valuable items that need extra protection? By assessing your individual needs, you can determine what features are essential for your Smart Home Security System.</p>
+A smart home security system is a base station plus sensors, and two choices shape what it costs: the monitoring and the parts. Professional monitoring ran $15 to $53 a month in a [Consumer Reports survey](https://www.consumerreports.org/home-garden/home-security-systems/buying-guide/). Self-monitoring usually has no monthly fee. After that, lock down your passwords and router, then plan for power cuts.
 
-<p>Another important factor to consider is the type of monitoring you prefer. Some Smart Home Security Systems offer professional monitoring services, while others rely on DIY monitoring through your smartphone. Professional monitoring can provide peace of mind knowing that someone is watching over your home 24/7, while DIY monitoring can save you money and allow for more flexibility in how you monitor your home.</p>
+**Quick decision**
 
-<p>Finally, consider the scalability and compatibility of the Smart Home Security System you choose. If you plan on expanding your system in the future, make sure the system you choose can accommodate additional devices. Additionally, check to see if the system is compatible with other smart home devices you already own, such as smart locks or cameras. This will ensure that all your devices work seamlessly together to provide complete protection for your home.</p><h2>Setting Up Your Smart Home Devices</h2>
+- **Lowest monthly bill:** monitor it yourself. Most companies charge nothing for this, though Ecobee and Ring do charge ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-systems/buying-guide/)).
+- **Lowest up-front cost:** sign a contract. **Lowest cost over the years:** don't ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-systems/buying-guide/)).
+- **Want cellular backup without a separate bill:** professional monitoring usually includes it ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-systems/buying-guide/)).
 
-<p>Once you have everything you need, start by choosing a central hub for your smart home security system. This hub will serve as the main control center for all your devices, allowing you to easily monitor and manage them from one place. Most smart home security systems come with their own hubs, but make sure to check compatibility with your existing devices.</p>
+## How much does professional monitoring cost compared with monitoring it yourself?
 
-<p>Next, it's time to set up your individual smart devices, such as cameras, sensors, and smart locks. Follow the manufacturer's instructions carefully to ensure proper installation. Make sure to place cameras in strategic locations for maximum coverage, and test sensors to make sure they are detecting movement and other activities accurately.</p>
+With professional monitoring, a call center gets the alert when your alarm goes off. With self-monitoring, the alert comes to your phone and you decide what happens next.
 
-<p>After setting up your devices, don't forget to secure your network to prevent hackers from accessing your smart home security system. Change default passwords, enable two-factor authentication, and regularly update your software to stay ahead of potential security threats. By taking these steps and following best practices, you can enjoy a secure and efficient smart home security system that brings peace of mind to you and your family.</p><h2>Maximizing Security Features for Peace of Mind</h2>
+In the [Consumer Reports survey](https://www.consumerreports.org/home-garden/home-security-systems/buying-guide/), professionally monitored brands cost $15 to $53 a month. Only brands with enough answers on pricing were counted. Some charge by the year instead. Eufy, Kangaroo and Roku charge $100 a year for professional monitoring.
 
-<p>In an age where technology is making our homes smarter than ever, ensuring the security of our living spaces is of utmost importance. Smart Home Security Systems have revolutionized the way we protect our homes, offering convenience, control, and peace of mind like never before. By maximizing the security features of these systems, you can take your home security to the next level.</p>
+::product:eufy-security-5-piece-home-alarm-kit::
 
-<p>One of the key ways to maximize the security features of Smart Home Security Systems is to ensure that all entry points are covered. This means installing sensors on doors and windows, as well as motion detectors in key areas of your home. By doing so, you can be alerted immediately if there is any suspicious activity, allowing you to take action swiftly.</p>
+Self-monitoring is usually free. That isn't true everywhere, because Ecobee and Ring charge a monthly fee even if you watch the system yourself.
 
-<p>Another important aspect of maximizing security features is to take advantage of remote monitoring capabilities. Many Smart Home Security Systems offer mobile apps that allow you to monitor your home from anywhere in the world. This means you can check in on your home, receive real-time alerts, and even control your security system remotely. By staying connected to your home at all times, you can have peace of mind knowing that your home is safe and secure.</p>
+[SimpliSafe lists its home plans](https://support.simplisafe.com/pages/monitoring-plans) as a daily price:
 
-<p>Lastly, consider integrating your Smart Home Security System with other smart devices in your home. By connecting your security system to devices such as smart locks, cameras, and lights, you can create a comprehensive security ecosystem that works seamlessly together. This integration not only enhances the overall effectiveness of your security system but also adds an extra layer of convenience to your everyday life. With these tips in mind, you can truly master your Smart Home Security System and enjoy the peace of mind that comes with knowing your home is safe and secure.</p><h2>Troubleshooting Common Smart Home Security Issues</h2>
+- Pro and Pro Plus: $1.66 to $2.66 a day
+- Core: $1.10 a day
+- Standard: 76¢ a day
+- Self Monitoring with camera recordings: 33¢ a day
 
-<p>Is your Smart Home Security System acting up? Don't worry, we've got you covered! Here are some common issues you may encounter, along with simple ways to troubleshoot them.</p>
+Daily pricing can look smaller than it is. Standard at 76¢ a day comes to $22.80 over 30 days (76¢ × 30).
 
-<p>1. <strong> Connectivity Problems: </strong> If your smart devices are not connecting to the system, check your Wi-Fi network first. Make sure your router is working properly and that all devices are in range. Restarting your router or resetting the devices can often solve this issue.</p>
+Think about contracts too. Consumer Reports says a contract lowers what you pay at the start. Skipping one saves more in the long run.
 
-<p>2. <strong> Software Glitches: </strong> Occasionally, software updates can cause bugs in your system. Make sure all your devices are running the latest firmware and update them if necessary. If the problem persists, try resetting the devices to factory settings.</p>
+## Which parts do you need, and where should they go?
 
-<p>3. <strong> False Alarms: </strong> Getting false alarms can be frustrating. Check the sensitivity settings on your motion sensors and cameras. Make sure there are no obstructions or reflections triggering the alarms. Adjusting the settings or repositioning the devices can usually solve this issue.</p>
+Start with the base station. According to [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-systems/buying-guide/), it usually has a built-in siren, backup batteries and a backup cellular connection. Everything else reports to it.
 
-<p>Remember, troubleshooting Smart Home Security Systems is all about patience and attention to detail. By following these simple tips, you can ensure that your system is running smoothly and keeping your home secure at all times.</p>
+Then add pieces one at a time:
+
+- **Contact sensors** go on doors and windows. One costs about $15 to $50 for a DIY system.
+- **Motion sensors** suit rooms with several doors or windows. Some are set up so pets won't trigger them.
+- **Cameras** cost about $35 to $200, depending on the model. Our [camera placement guide](/articles/home-security-camera-placement) covers where to aim them.
+- **Smart locks** are one of the device types the [Matter standard](https://csa-iot.org/all-solutions/matter/matter-faq/) supports.
+
+::product:switchbot-motion-door-sensor-wireless-home-security-system::
+
+Watch the total. Starter kits are advertised cheap, but Consumer Reports warns you can easily spend more than $1,000 once you buy every part you want. Compare bundles in our [DIY home security kits](/articles/diy-home-security-kits) roundup before you add parts one by one.
+
+For motion detectors, [Ring advises](https://ring.com/support/articles/8q7tt/Preventing-Motion-Detector-False-Alarms) mounting them 7.5 feet off the ground, in a corner, facing the middle of the room. Don't aim one at stairs or anywhere the floor level changes suddenly. Glass-break sensors shouldn't sit on tables or shelves where things get put down and picked up all day.
+
+## Will it work with Matter, Alexa, Google Home or Apple Home?
+
+It depends on the device type. The [Matter FAQ](https://csa-iot.org/all-solutions/matter/matter-faq/) lists door locks and safety and security sensors as supported. It lists cameras and smoke and CO devices as types still being defined. So if you want cameras through Matter, check each model before you assume it'll work.
+
+Older gear is a gamble. Whether an existing device gets a Matter update depends on its hardware and on whether the maker chooses to release one.
+
+One security setting affects compatibility. The [NCSC](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) says turning off a camera's remote viewing makes it safer. The catch is you may lose motion alerts, and the camera may stop working with Alexa, Google Home or Siri.
+
+## How do you stop hackers getting into cameras, locks and the alarm?
+
+The [UK National Cyber Security Centre](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) says strangers getting into camera feeds is rare, but it does happen. A common way in is the factory password. Some cameras ship with one that's well known or easy to guess, like "admin" or "00000".
+
+Work through these steps on the camera:
+
+1. Change the default password. The NCSC suggests joining three random words you'll remember.
+2. Update the camera regularly. Switch on automatic updates if it offers them.
+3. Think about turning off UPnP and port forwarding on your router, since criminals can misuse both. Your router's manual will show where the settings are.
+
+Then the router. [CISA](https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5), the US cybersecurity agency, gives this advice:
+
+- Use a Wi-Fi passphrase of 5 to 7 unrelated words, at least 16 characters in total.
+- Check that the router uses WPA3 Personal or WPA2 AES encryption.
+- Put smart home devices on your guest Wi-Fi if all they need is internet access.
+- Update the router's firmware to fix known holes. Some routers can do this automatically.
+
+## What happens to the alarm if the power or Wi-Fi goes out?
+
+Most base stations carry backup batteries and a cellular connection for this ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-systems/buying-guide/)). Cellular backup has a monthly fee. It's usually built into the price of professional monitoring, so self-monitors should check whether they'd pay extra.
+
+::product:ring-alarm-14-piece-kit::
+
+Ring gives specific numbers for its [Alarm Pro](https://ring.com/support/articles/d0l8m/Using-Ring-Alarm-Pro-During-Power-and-Internet-Outages). The internal battery lasts up to 24 hours in Low Power Mode. On battery, it shuts off most features and its Wi-Fi, even if your internet is still up. To keep everything running, you can connect up to three Ring Power Packs. Each adds up to eight hours, so three give up to 24 hours (3 × 8). With a compatible subscription, it also gets 3 GB of cellular data a month for internet outages. More on this in our [Ring power guide](/articles/ring-security-system-power).
+
+## How do you stop false alarms, and will your town fine you?
+
+You might be fined. [Ring warns](https://ring.com/support/articles/8q7tt/Preventing-Motion-Detector-False-Alarms) that some local areas penalize false alarms. Depending on where you live, you may also pay for an alarm permit ([Ring](https://ring.com/support/articles/d0l8m/Using-Ring-Alarm-Pro-During-Power-and-Internet-Outages)). Ask your local authority before you sign up for monitoring.
+
+Ring's tips focus on placement and sensitivity. Keep motion detectors from facing windows, heat sources or air vents. If you have pets, turn down the sensitivity so they're less likely to set it off. If you trip a Ring Alarm by mistake, disarm it within 30 seconds and no signal goes to the monitoring center. For camera alerts that won't stop, see [fixing motion alerts](/articles/fix-motion-alerts-now).
+
+## How can you check a device is secure before you buy it?
+
+Look at the settings before you look at the features. Can you change the default password? Does the camera offer automatic updates? The [NCSC](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) recommends both, so a device without them makes those steps harder.
+
+Matter certification is another signal. The [Matter FAQ](https://csa-iot.org/all-solutions/matter/matter-faq/) says each Matter device has its own identity, so only genuine, certified devices can join your network. If a product isn't on Matter yet, don't buy it on the hope of an update. That decision is up to the maker.
+
+## FAQ
+
+**Can I control Matter devices when I'm away from home?**
+Matter is local, according to the [Matter FAQ](https://csa-iot.org/all-solutions/matter/matter-faq/). So devices that only use Matter need an internet-connected controller at home, such as a smart speaker or hub, before you can control them while you're away.
+
+**Will my Zigbee or Z-Wave sensors work with Matter?**
+They can join through a bridge ([Matter FAQ](https://csa-iot.org/all-solutions/matter/matter-faq/)).
+
+**A device won't set up unless UPnP is on. What should I do?**
+Turn UPnP on to add the device, then turn it off again afterwards, as [CISA](https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5) advises.
+
+**Can I cancel a carbon monoxide alarm with Ring monitoring?**
+No. [Ring](https://ring.com/support/articles/8q7tt/Preventing-Motion-Detector-False-Alarms) says CO alarms can't be canceled once they go off.
+
+**Does SimpliSafe charge businesses differently?**
+Yes. [Business plans](https://support.simplisafe.com/pages/monitoring-plans) cost $3.33 a day for Pro Plus, $2.33 for Pro, $1.17 for Core and 83¢ for Standard.
+
+## Useful resources
+
+- [NCSC: Smart security cameras](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) - how to change default passwords, turn on updates and handle remote viewing and router settings on smart cameras
+- [CISA: Project Upskill Module 5](https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5) - how to secure your home router and Wi-Fi
+- [Matter FAQ](https://csa-iot.org/all-solutions/matter/matter-faq/) - which device types Matter supports and how bridges work
+- [Consumer Reports home security buying guide](https://www.consumerreports.org/home-garden/home-security-systems/buying-guide/) - monitoring costs, contracts and part prices
+- [Ring: Preventing motion detector false alarms](https://ring.com/support/articles/8q7tt/Preventing-Motion-Detector-False-Alarms) - where to mount motion detectors and glass-break sensors, and how to adjust sensitivity for pets
+
+## Sources
+
+- [NCSC: Smart security cameras - using them safely in your home](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home)
+- [CISA: Project Upskill Module 5](https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5)
+- [Connectivity Standards Alliance: Matter FAQ](https://csa-iot.org/all-solutions/matter/matter-faq/)
+- [Consumer Reports: Home security systems buying guide](https://www.consumerreports.org/home-garden/home-security-systems/buying-guide/)
+- [SimpliSafe: Monitoring plans](https://support.simplisafe.com/pages/monitoring-plans)
+- [Ring: Using Ring Alarm Pro during power and internet outages](https://ring.com/support/articles/d0l8m/Using-Ring-Alarm-Pro-During-Power-and-Internet-Outages)
+- [Ring: Preventing motion detector false alarms](https://ring.com/support/articles/8q7tt/Preventing-Motion-Detector-False-Alarms)
