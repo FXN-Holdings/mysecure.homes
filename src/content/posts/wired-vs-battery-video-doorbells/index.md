@@ -1,10 +1,10 @@
 ---
 title: "Wired vs Battery Video Doorbells: Power, Wiring, Battery Life and Privacy Compared"
 seo:
-  title: "Wired vs Battery Video Doorbells: Which Should You Pick?"
-  description: "Wired or battery video doorbell? Compare transformer needs, battery life, cold-weather charging, chime support and privacy, using Ring, Google and CR guidance."
+  title: "Wired vs Battery Video Doorbells: Which Fits Your Home?"
+  description: "Compare wired and battery video doorbells: power needs, transformer specs, battery life by brand, cold-weather limits, and chime compatibility."
   canonical: "https://mysecure.homes/articles/wired-vs-battery-video-doorbells"
-excerpt: "Wired or battery video doorbell? Check your wiring and transformer, see how long batteries last and what cold does to them, and learn the chime and privacy trade-offs before you buy."
+excerpt: "A practical comparison of wired and battery video doorbells covering transformer specs, battery life, cold-weather performance, chime compatibility, and privacy controls — so you can pick the right setup for your home."
 category: "Doorbell Cameras"
 date: 2026-08-03
 author:
@@ -20,153 +20,117 @@ trending: false
 draft: false
 ---
 
-Pick a wired video doorbell if you have working low-voltage doorbell wiring and want extras like 24/7 recording, which [some wired models offer](https://www.consumerreports.org/home-garden/home-security-cameras/how-to-install-a-video-doorbell-camera-a4162043099/). Pick a battery model if you have no wiring or want a cheaper option. Expect one to six months between charges, depending on the model and how much it records.
+Pick wired if you already have working doorbell wiring and a transformer matching your model's power needs, especially for continuous recording. Pick battery if you have no wiring or want to skip electrical work; recharge intervals vary by brand and how often it records. A video doorbell only records and sends alerts; it doesn't stop anyone from ringing your bell.
 
-**Quick decision**
+### Quick decision
 
-- **Go wired** if there are two wires behind your current doorbell button, your transformer supplies 16 to 24 volts, and you're comfortable with electrical work or happy to pay someone. These checks come from [Consumer Reports' installation guide](https://www.consumerreports.org/home-garden/home-security-cameras/how-to-install-a-video-doorbell-camera-a4162043099/).
-- **Go battery** if you have no doorbell wiring. A quiet door helps: Google says a Nest Doorbell (battery) lasts [about 6 months at 2 to 5 recorded events a day](https://support.google.com/googlenest/answer/10901611).
-- **Go battery with a wired option** if you have wiring but a weaker transformer. Ring's battery doorbells accept [8 to 24 VAC and 5 to 40 VA](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell) when hardwired.
-- **Think twice about battery** if your winters sit below freezing for long stretches. A Nest battery [won't charge below 32°F (0°C)](https://support.google.com/googlenest/answer/10901611), even on doorbell wiring.
+- **Go wired** if you have low-voltage doorbell wiring and a transformer rated for your model. Ring's base Wired doorbell needs 8-24 VAC at 8VA to 40VA, while its Pro-tier wired doorbells need 16-24 VAC at 10VA to 40VA ([Ring](https://ring.com/gb/en/support/articles/ae586/Checking-if-your-existing-doorbell-wiring-is-compatible-with-Ring-Video-Doorbells)).
+- **Go battery** if you have no wiring, or your transformer is weak. Ring's battery doorbells can trickle-charge from a transformer rated as low as 5VA ([Ring](https://ring.com/gb/en/support/articles/ae586/Checking-if-your-existing-doorbell-wiring-is-compatible-with-Ring-Video-Doorbells)).
+- **Go battery-hardwired** if you have wiring but want to keep your existing chime working. On the eufy C31, choosing "Use Existing Chime" still trickle-charges the battery, just not at full power, and it skips 24/7 recording ([eufy](https://www.eufy.com/us/products/t8223111)).
+- **Think twice about battery-only** if winters near you sit at or below freezing for long stretches. Nest batteries stop charging below 32°F (0°C) ([Google](https://support.google.com/googlehome/answer/11830989?hl=en)).
 
-## How can you tell if your home has doorbell wiring and a usable transformer?
+## Should I choose a wired or battery-powered video doorbell for my home?
 
-Start at the front door. Consumer Reports' testing lead suggests you [unscrew your doorbell and look for two wires coming out of the wall](https://www.consumerreports.org/home-garden/home-security-cameras/how-to-install-a-video-doorbell-camera-a4162043099/). No wires means a battery doorbell is your option.
+The right answer depends on what's already behind your doorbell button and what you want the camera to do. eufy recommends its dual-power C31 specifically for homes that already have doorbell wiring and want 24/7 recording, while pointing out it can still run on its removable 6,500mAh battery when needed ([eufy](https://www.eufy.com/us/products/t8223111)). TP-Link takes a similar position with its Tapo TD25: the doorbell runs up to 8 months on battery alone, but Pre-Roll recording and full 24/7 continuous recording only work once it's hardwired ([TP-Link](https://www.tp-link.com/us/products/details/td25.html)).
 
-If you find wires, track down the transformer. Ring describes it as [a small metal box, often located away from the indoor chime](https://ring.com/support/articles/nrv6o/Troubleshooting-power-for-hardwired-doorbells), in places like a garage, basement, attic or closet. Once you find it, [read the voltage (V) and volt-amp (VA) numbers printed on it](https://ring.com/support/articles/nrv6o/Troubleshooting-power-for-hardwired-doorbells).
+::product:eufy-c31-2k-fhd-video-doorbell-camera::
 
-A label only tells you what the transformer is rated for. Google says [measuring the voltage on the doorbell wires is the most accurate check](https://support.google.com/googlehome/answer/9247132?hl=en). Use a multimeter with metal probes. Pen-shaped no-contact testers [may not be sensitive enough](https://support.google.com/googlehome/answer/9247132?hl=en) to give a correct reading.
+If you're weighing specific models against each other, our [video doorbell comparison](/articles/video-doorbell-comparison-find-your-perfect-match) breaks down more of these trade-offs side by side.
 
-Look at the chime too. If it runs only on batteries and has no wires, it [won't work with a Nest doorbell](https://support.google.com/googlehome/answer/9247132?hl=en). To check a wired chime against Ring's compatibility list, find the model number, which is [often printed inside the chime cover](https://ring.com/support/articles/i05nc/In-home-chime-kit-compatibility-list-for-Wired-Doorbell-Plus-and-Pro).
+## How do I check whether I already have doorbell wiring and a strong enough transformer?
 
-## What voltage and VA does each type need?
+Start by removing your existing chime cover. Ring says you can often spot a transformer built into the chime by checking for a printed voltage label, something like 8V, 12V or 24V ([Ring](https://ring.com/gb/en/support/articles/ae586/Checking-if-your-existing-doorbell-wiring-is-compatible-with-Ring-Video-Doorbells)).
 
-Consumer Reports says wired video doorbells [typically need 16 to 24 volts](https://www.consumerreports.org/home-garden/home-security-cameras/how-to-install-a-video-doorbell-camera-a4162043099/) from the transformer. Below 16 V isn't enough power. Above 24 V could damage the doorbell.
+Some older systems run on mains voltage instead of a low-voltage transformer. Ring warns that in some countries wired doorbells operate this way, and connecting a Ring doorbell directly to mains voltage will damage it ([Ring](https://ring.com/gb/en/support/articles/ae586/Checking-if-your-existing-doorbell-wiring-is-compatible-with-Ring-Video-Doorbells)). Confirm you're dealing with low voltage before you connect anything.
 
-Ring publishes exact ranges in its [hardwiring guidelines](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell):
+Check the wire itself too. Ring recommends 16- to 20-gauge wire for a hardwired doorbell; wire that's too thin or too thick might not deliver enough power to the device ([Ring](https://ring.com/us/en/support/articles/69b8t/Solving-Power-Problems-with-Video-Doorbell-Pro)). For the full install walk-through once you've confirmed your wiring, our [step-by-step video doorbell installation guide](/articles/step-by-step-guide-to-installing-your-video-doorbell) covers the rest.
 
-- Wired Doorbell Plus, Pro, 2K Plus and 4K Pro: 16 to 24 VAC, 10 to 40 VA.
-- Battery doorbells and the Video Doorbell Elite, when hardwired: 8 to 24 VAC, 5 to 40 VA.
+## What exact voltage and VA range does my transformer need to supply for a specific doorbell model?
 
-The [Battery Doorbell Pro's product page](https://ring.com/support/products/doorbells/battery-doorbell-pro?page=1) lists the same 8 to 24 VAC, 5 to 40 VA range. That wider window is why a battery model can sometimes run on an older, weaker transformer that a fully wired model would reject.
+Requirements vary by model, so check the exact figures before you buy or wire anything in:
 
-VA matters as well as volts. Ring notes that features such as [Package Detection and Bird's Eye View need more power](https://ring.com/support/articles/nrv6o/Troubleshooting-power-for-hardwired-doorbells) and may call for a higher-VA transformer.
+- Ring Video Doorbell Wired: 8-24 VAC, 50/60Hz, 8VA to 40VA ([Ring](https://ring.com/gb/en/support/articles/ae586/Checking-if-your-existing-doorbell-wiring-is-compatible-with-Ring-Video-Doorbells)).
+- Ring Video Doorbell Pro, Wired Video Doorbell Pro and Wired Doorbell 2K Plus: 16-24 VAC, 50/60Hz, 10VA to 40VA — a higher-output transformer than the base Wired model needs.
+- Ring battery doorbells, hardwired: 8-24 VAC, 50/60Hz, 5VA to 40VA, lower than any wired model, which is why an older or weaker transformer can still work for a battery doorbell.
+- eufy C31: 16-24V AC, 10VA to 40VA, to unlock full hardwired 24/7 recording ([eufy](https://www.eufy.com/us/products/t8223111)).
 
-If yours falls short, you have two routes. Ring's own replacement supplies [16 VAC at 30 VA](https://ring.com/support/articles/nrv6o/Troubleshooting-power-for-hardwired-doorbells). Consumer Reports says a hardware-store transformer costs [about $20](https://www.consumerreports.org/home-garden/home-security-cameras/how-to-install-a-video-doorbell-camera-a4162043099/). Don't guess at a match. Ring warns that [incompatible power sources can damage your device and cause electric shock](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell).
+::product:ring-wired-doorbell-plus-with-2k-video::
 
-## How long does a doorbell battery last, and how long does a recharge take?
+To work out a transformer's own VA rating, multiply its printed voltage by its amperage. Ring gives an example: a transformer labeled 8V and 1.0A works out to 8VA, enough for the base Wired doorbell but not for the Pro-tier models ([Ring](https://ring.com/gb/en/support/articles/ae586/Checking-if-your-existing-doorbell-wiring-is-compatible-with-Ring-Video-Doorbells)).
 
-Ring says its batteries are [made to last for months between charges](https://ring.com/support/articles/9iatk/troubleshooting-battery-performance), though some conditions drain them faster. Consumer Reports gives a wider range of [one to six months](https://www.consumerreports.org/home-garden/home-security-cameras/how-to-install-a-video-doorbell-camera-a4162043099/), depending on the model and how much it records.
+If your transformer falls short, Ring sells a replacement rated at 16 VAC, 30 VA ([Ring](https://ring.com/us/en/support/articles/69b8t/Solving-Power-Problems-with-Video-Doorbell-Pro)). Don't swap in a lighting transformer or other non-approved power source instead — Ring says this might damage the device ([Ring](https://ring.com/us/en/support/articles/69b8t/Solving-Power-Problems-with-Video-Doorbell-Pro)).
 
-Google ties Nest Doorbell (battery) life to [recorded events per day](https://support.google.com/googlenest/answer/10901611):
+## How long does a battery doorbell last between charges, and how long does a full recharge take?
 
-- Quiet door, 2 to 5 events: about 6 months.
-- Typical door, 13 to 16 events: about 2.5 months.
-- Busy door, 25 to 30 events: about 1 month.
+Battery life depends heavily on how much a doorbell records. Google says a Nest Doorbell (battery) lasts about 6 months with 2 to 5 recorded events a day, but only about 1 month when it's recording 25 to 30 events a day ([Google](https://support.google.com/googlenest/answer/10901611?hl=en)). That's roughly a one-to-six-month range depending on how busy your door is. If alerts are firing constantly, our guide to [fixing frequent motion alerts](/articles/fix-motion-alerts-now) covers how to cut false triggers down.
 
-So a door on a busy path could mean a recharge every month. If your alerts fire constantly, our guide to [fixing motion alerts](/articles/fix-motion-alerts-now) covers how to cut them down.
+::product:google-nest-battery-doorbell-ivy-color::
 
-Recharging takes longer than most people expect. A Ring battery can take [up to 10 hours](https://ring.com/support/articles/9iatk/troubleshooting-battery-performance) to charge fully. A Nest battery typically takes [about 5 hours with a 7.5W adapter](https://support.google.com/googlenest/answer/10901611), which is sold separately.
+Other brands quote similar ballparks. eufy advertises up to 180 days for the C31's removable 6,500mAh battery, though it notes actual life varies with use ([eufy](https://www.eufy.com/us/products/t8223111)). TP-Link claims up to 8 months for the Tapo TD25 on battery power alone ([TP-Link](https://www.tp-link.com/us/products/details/td25.html)).
 
-::product:google-nest-battery-wireless-doorbell-camera-video-snow::
+Recharging takes longer than a phone. A Ring battery can take up to 10 hours to charge fully and needs a charging source rated at least 1 amp ([Ring](https://ring.com/au/en/support/articles/w57m8/Charging-your-Ring-Video-Doorbell-battery-with-hardwiring)). A Nest Doorbell (battery) typically takes about 5 hours using a compatible 7.5W AC adapter, sold separately ([Google](https://support.google.com/googlenest/answer/10901611?hl=en)).
 
-Nest gives some warning before it dies. With about 24 hours of charge left, it [switches to doorbell-only mode](https://support.google.com/googlenest/answer/10901611) and alerts only on button presses.
+## Can a 'battery' doorbell be hardwired for trickle charging while still running on battery?
 
-## Can you hardwire a battery doorbell to keep it charged and ring your chime?
+Yes, on several models. But hardwiring a battery doorbell doesn't turn it into a wired one. Ring says you can connect a battery-powered doorbell to existing doorbell wiring or a low-voltage transformer to provide a trickle charge instead of charging by USB ([Ring](https://ring.com/au/en/support/articles/w57m8/Charging-your-Ring-Video-Doorbell-battery-with-hardwiring)). A compatible solar panel or solar charger works the same way, as an alternative to hardwiring ([Ring](https://ring.com/au/en/support/articles/w57m8/Charging-your-Ring-Video-Doorbell-battery-with-hardwiring)).
 
-Some models allow it. The Ring Battery Doorbell Pro can be [hardwired to existing doorbell wiring for trickle charging and to work with your chime](https://ring.com/support/products/doorbells/battery-doorbell-pro?page=1). It can also use a plug-in adapter or solar charging. The Nest Doorbell (battery) can [run on battery alone or connect to doorbell wires for continuous charging](https://support.google.com/googlehome/answer/9247132?hl=en).
+Google describes the same split for Nest. When a Nest Doorbell (battery) is hardwired, the wires don't power the unit directly — they trickle-charge the battery, and the doorbell still runs off that battery charge ([Google](https://support.google.com/googlehome/answer/11830989?hl=en)). Connecting it to doorbell system wires gradually charges the battery instead of requiring manual top-ups ([Google](https://support.google.com/googlenest/answer/10481582?hl=en)), and even on an outlet adapter, the doorbell still runs on battery power — the outlet just means fewer manual charges ([Google](https://support.google.com/googlenest/answer/10481582?hl=en)). After its first full charge, a tethered Nest battery doorbell is deliberately capped at about 80% to extend battery lifespan ([Google](https://support.google.com/googlenest/answer/10901611?hl=en)).
 
-::product:ring-battery-doorbell-4k-pro-with-night-vision::
+On the eufy C31, the removable battery pack stays inserted even while the doorbell is hardwired, and hardwiring is what unlocks 24/7 recording and 5-second pre-roll, provided you bypass your existing chime ([eufy](https://www.eufy.com/us/products/t8223111)).
 
-Know what the wires actually do. On the Nest, they [don't power the doorbell directly](https://support.google.com/googlehome/answer/11830989?hl=en). They trickle-charge the battery, and the doorbell runs from that charge. No doorbell wiring at all? Ring sells a [plug-in adapter](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell) that lets its battery doorbells run on wired power.
+## Will a wired or hardwired battery doorbell still work with my existing indoor mechanical/digital chime?
 
-Fully wired doesn't guarantee your chime rings. Check the model:
+Not always, and the answer depends on the exact model. Existing chimes generally fall into two types, mechanical or digital, and figuring out which one you have by its sound is the first step toward checking compatibility ([Ring](https://ring.com/support/articles/i05nc/In-home-chime-kit-compatibility-list-for-Wired-Doorbell-Plus-and-Pro)).
 
-- Ring's Wired Doorbell 2K Plus and non-PoE 4K Pro [aren't compatible with in-home chimes](https://ring.com/support/articles/i05nc/In-home-chime-kit-compatibility-list-for-Wired-Doorbell-Plus-and-Pro). You'd need Ring's Chime Kit Mini to hear them indoors.
-- The Ring Video Doorbell Wired and Peephole Cam [also can't use in-home chime kits](https://ring.com/support/articles/i05nc/In-home-chime-kit-compatibility-list-for-Wired-Doorbell-Plus-and-Pro).
-- A hardwired Eufy C31 can record 24/7 and show 5 seconds of pre-event footage, but [those features mean bypassing your existing chime](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/).
-- The TP-Link Tapo TD25 can ring an existing chime if wired that way, but [you then lose 24/7 recording](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/).
+Some higher-end wired Ring doorbells can't ring any in-home chime at all. Ring's 2K and 4K wired doorbells, including Wired Doorbell 2K Plus and the non-PoE Wired Doorbell 4K Pro, aren't compatible with any in-home chimes ([Ring](https://ring.com/support/articles/i05nc/In-home-chime-kit-compatibility-list-for-Wired-Doorbell-Plus-and-Pro)). For those models, you'd need a separate Chime Kit Mini accessory to hear alerts indoors. Pairing the wrong transformer or chime kit with a Ring doorbell can also damage the equipment, so it's worth confirming before you connect anything ([Ring](https://ring.com/support/articles/i05nc/In-home-chime-kit-compatibility-list-for-Wired-Doorbell-Plus-and-Pro)).
 
-If the indoor chime matters to you, confirm support before you buy.
+Other brands tie chime support to which features you want. On the eufy C31, keeping your existing chime working means the doorbell receives only a low charging current, with 24/7 recording and pre-roll switched off ([eufy](https://www.eufy.com/us/products/t8223111)). TP-Link's Tapo TD25 runs the trade-off in reverse: its 24/7 continuous recording hardwired mode doesn't support an existing chime at all ([TP-Link](https://www.tp-link.com/us/products/details/td25.html)).
 
-## What does freezing weather do to battery doorbells?
+## How badly does cold weather affect battery life and charging on a video doorbell?
 
-Cold shortens battery life. Ring says rechargeable batteries [drain faster when it's cold outside](https://ring.com/support/articles/9iatk/troubleshooting-battery-performance). Google puts a number on it: near -4°F (-20°C), a Nest battery [may last less than half as long](https://support.google.com/googlehome/answer/11830989?hl=en) as it does in warm weather.
+Cold hits battery doorbells two ways: it drains them faster, and it can stop them charging altogether.
 
-Charging is the bigger problem. Ring devices are [designed to stop charging below freezing](https://ring.com/support/articles/6nmmg/Troubleshooting-Ring-Doorbell-and-Camera-Batteries-in-Cold-Weather), so you may have to bring the battery inside. Nest batteries have a [minimum charging temperature of 32°F (0°C)](https://support.google.com/googlehome/answer/11830989?hl=en). Wiring doesn't fix this. Between -4°F and 32°F, a wired Nest keeps working but can't charge. It can drain fully and shut down, and then [you'll need to bring it inside to charge](https://support.google.com/googlehome/answer/11830989?hl=en).
+Google sets a minimum charging temperature of 32°F (0°C) for Nest battery cameras and doorbells; below that, they can't charge at all ([Google](https://support.google.com/googlehome/answer/11830989?hl=en)). Between -4°F and 32°F, the battery keeps powering the device but won't recharge, and drains more quickly than usual in that range. Near -4°F (-20°C) itself, battery life can drop to less than half of what it is in warm weather ([Google](https://support.google.com/googlehome/answer/11830989?hl=en)).
 
-The effect is temporary. Ring says battery life [returns to normal once the weather warms up and the battery is recharged](https://ring.com/support/articles/6nmmg/Troubleshooting-Ring-Doorbell-and-Camera-Batteries-in-Cold-Weather). Its devices are rated to operate between -4°F and 122°F (-20°C to 50°C). Heat brings its own limit: some Ring devices enter a cooldown mode that [limits features and temporarily lowers video quality](https://ring.com/support/articles/6nmmg/Troubleshooting-Ring-Doorbell-and-Camera-Batteries-in-Cold-Weather).
+Even plugged in or hardwired, charging doesn't resume below freezing — a Nest battery only charges slowly close to that mark and not at all below it ([Google](https://support.google.com/googlenest/answer/10901611?hl=en)). There's one exception worth knowing: unlike the battery doorbell, Nest's battery camera is powered directly by its wiring when hardwired, so it keeps operating down to -4°F even though the battery itself still won't recharge in that cold ([Google](https://support.google.com/googlehome/answer/11830989?hl=en)).
 
-Who is a battery doorbell wrong for? Anyone facing weeks below freezing who can't easily take the battery indoors.
+eufy rates the C31's operating range down to -4°F (-20°C) as well, in line with the limits other brands quote ([eufy](https://www.eufy.com/us/products/t8223111)).
 
-## Do wired doorbells perform better than battery models?
+## What privacy and security risks come with installing a video doorbell, and how do I reduce them?
 
-Sometimes, and the sources give specific examples. In Consumer Reports' tests, the battery Eufy S330 did well overall, but its [video quality and response time weren't as good as the wired version](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/). That's one pair of models. It doesn't show that every battery doorbell is slower.
+A video doorbell records whoever walks up to your door, and sometimes a strip of the street or a neighbor's porch too. Some models give you a way to limit that. TP-Link says many of its cameras include physical shutters and privacy zones, which put you in control of blocking certain areas from view ([TP-Link](https://www.tp-link.com/us/products/details/td25.html)).
 
-::product:eufy-wired-video-doorbell-with-dual-cam::
+::product:tp-link-tapo-2k-video-doorbell-with-night-vision::
 
-Features are the clearer difference. Consumer Reports says some wired models offer [more advanced motion alert options](https://www.consumerreports.org/home-garden/home-security-cameras/how-to-install-a-video-doorbell-camera-a4162043099/), such as zones that block out a busy street, and even 24/7 recording. As the chime section shows, some battery models unlock 24/7 recording only when hardwired.
+Device-level security commitments differ by brand. TP-Link says its doorbells take part in the CISA-sponsored "Secure by Design" pledge as part of its approach to security ([TP-Link](https://www.tp-link.com/us/products/details/td25.html)).
 
-Size differs too. Wired doorbells need low-voltage wiring but are [much smaller and slimmer](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/), so they stand out less on a doorframe. Battery models still have a price case: Consumer Reports says they're [generally less expensive than wired models](https://www.consumerreports.org/home-garden/home-security-cameras/how-to-install-a-video-doorbell-camera-a4162043099/) and remain an option even if you have wiring. For a model-by-model view, see our [video doorbell comparison](/articles/video-doorbell-comparison-find-your-perfect-match).
-
-## Can you install a wired video doorbell yourself?
-
-Often, yes. Consumer Reports has installed [over 60 video doorbells](https://www.consumerreports.org/home-garden/home-security-cameras/how-to-install-a-video-doorbell-camera-a4162043099/) and says you can do the work yourself. It also says manufacturer instructions caused plenty of head-scratchers.
-
-Check the law where you live first. Ring says [permits plus professional installation might be required](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell), so read your local laws and building codes. For its wired Nest doorbell, Google says a [licensed electrician must install any new transformer in Europe and Australia](https://support.google.com/googlehome/answer/9247132?hl=en). In the US or Canada, Google recommends one if you need a new transformer.
-
-Consumer Reports says you can swap an out-of-range transformer yourself by [moving the wires to the matching terminals on a new one](https://www.consumerreports.org/home-garden/home-security-cameras/how-to-install-a-video-doorbell-camera-a4162043099/), or you can hire an electrician. Its advice is direct: if you're not comfortable with any part of the job, especially electrical work, hire a professional. For mounting and app setup, follow our [step-by-step video doorbell installation guide](/articles/step-by-step-guide-to-installing-your-video-doorbell).
-
-## What privacy risks come with a video doorbell?
-
-The camera sends video and audio over the internet. Consumer Reports' privacy and security test engineer warns this means the footage [could be accessed, stored, shared, bought, sold or stolen](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/).
-
-Encryption narrows who can see it. With Ring's optional end-to-end encryption on, [only your enrolled phones can view videos](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption), and Ring's own services can't access them. There are trade-offs:
-
-- Encrypted videos [can't be viewed through Alexa, Fire TV or ring.com](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption).
-- If every recovery method fails, [your encrypted videos can't be accessed](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption).
-
-Recording neighbors carries legal duties in the UK. The ICO's home CCTV guidance [covers smart doorbells](https://ico.org.uk/for-the-public/home-cctv-systems/). If the camera captures someone else's property, a public area or a communal space, data protection law applies. You then need to let people know, for example with a sign, delete footage regularly and respond to requests from people you've recorded. The ICO says this guidance is [under review after the Data (Use and Access) Act](https://ico.org.uk/for-the-public/home-cctv-systems/), so check it before you set up. Careful aim helps keep you inside your boundary; our [camera placement guide](/articles/home-security-camera-placement) shows how to frame a doorway.
+Before you install anything, think about how the picture is framed and who else it might capture. Our guide to [indoor camera privacy](/articles/indoor-camera-privacy-tips) walks through steps for limiting what any camera, indoor or at the door, records.
 
 ## FAQ
 
-**Can I run two wired doorbells from one transformer?**
-Possibly. Ring says multiple hardwired doorbells on a single transformer [might need a higher VA rating](https://ring.com/support/articles/nrv6o/Troubleshooting-power-for-hardwired-doorbells).
+**What's the difference between the eufy C30 and C31 doorbells?**
+Continuous recording. eufy confirms that 24/7 recording is available only on the C31, not the C30 ([eufy](https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Recording-Features-FAQ)).
 
-**What gauge should the doorbell wire be?**
-Ring recommends [16- to 20-gauge wire](https://ring.com/support/articles/nrv6o/Troubleshooting-power-for-hardwired-doorbells). Wire outside that range may not deliver enough power.
-
-**Why won't my wired battery doorbell charge to 100%?**
-It's deliberate. Wired, plug-in and solar Ring devices with a battery pack [stop charging before 100%](https://ring.com/support/articles/9iatk/troubleshooting-battery-performance) to reduce wear. A wired Nest Doorbell (battery) [charges only to 80%](https://support.google.com/googlenest/answer/10901611).
-
-**Does end-to-end encryption affect battery life?**
-It can. Ring says the number and type of enrolled devices [may affect user experience and battery life](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption).
-
-**What internet speed does a battery doorbell need?**
-For the Ring Battery Doorbell Pro, Ring lists a [minimum upload speed of 2.5 Mbps](https://ring.com/support/products/doorbells/battery-doorbell-pro?page=1) for best performance.
-
-**Do I need my neighbors' consent to record in the UK?**
-The ICO says [consent will rarely be required](https://ico.org.uk/for-the-public/home-cctv-systems/) for home CCTV. The duties above still apply if you record beyond your boundary.
+**Can I connect a eufy video doorbell to a third-party NVR?**
+No. eufy says neither the C31 nor the C30 supports the ONVIF standard, so neither integrates with a third-party network video recorder ([eufy](https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Recording-Features-FAQ)). That applies regardless of whether you run the doorbell wired or on battery.
 
 ## Useful resources
 
-- [Ring: Guidelines for hardwiring your video doorbell](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell) - voltage and VA ranges for each Ring model, plus chime and permit notes.
-- [Google Nest: Doorbell (battery) battery life](https://support.google.com/googlenest/answer/10901611) - battery estimates by daily events, charge times and cold-weather charging limits.
-- [Consumer Reports: How to install a video doorbell camera](https://www.consumerreports.org/home-garden/home-security-cameras/how-to-install-a-video-doorbell-camera-a4162043099/) - wiring checks, transformer voltage and when to call a professional.
-- [ICO: Home CCTV systems](https://ico.org.uk/for-the-public/home-cctv-systems/) - UK rules for doorbells and cameras that record beyond your property.
+- [Ring: Checking doorbell wiring compatibility](https://ring.com/gb/en/support/articles/ae586/Checking-if-your-existing-doorbell-wiring-is-compatible-with-Ring-Video-Doorbells) - exact VAC/VA ranges for each Ring doorbell model.
+- [Ring: Solving power problems with Video Doorbell Pro](https://ring.com/us/en/support/articles/69b8t/Solving-Power-Problems-with-Video-Doorbell-Pro) - wire gauge, replacement transformer specs, and approved power sources.
+- [Google: Cold weather and your Nest cameras and doorbells](https://support.google.com/googlehome/answer/11830989?hl=en) - charging and operating temperature limits by model.
+- [Google: Nest Doorbell (battery) charging and battery life](https://support.google.com/googlenest/answer/10901611?hl=en) - battery life by activity level and recharge times.
+- [eufy Video Doorbell C31 product page](https://www.eufy.com/us/products/t8223111) - hardwiring, battery, and chime trade-offs for one dual-power model.
 
 ## Sources
 
-- [Ring: Guidelines for Hardwiring Your Ring Video Doorbell](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell)
-- [Ring: Troubleshooting power for hardwired doorbells](https://ring.com/support/articles/nrv6o/Troubleshooting-power-for-hardwired-doorbells)
-- [Ring: Troubleshooting battery performance](https://ring.com/support/articles/9iatk/troubleshooting-battery-performance)
-- [Ring: Doorbell and camera batteries in cold weather](https://ring.com/support/articles/6nmmg/Troubleshooting-Ring-Doorbell-and-Camera-Batteries-in-Cold-Weather)
-- [Ring: Battery Doorbell Pro support](https://ring.com/support/products/doorbells/battery-doorbell-pro?page=1)
-- [Ring: In-home chime kit compatibility list](https://ring.com/support/articles/i05nc/In-home-chime-kit-compatibility-list-for-Wired-Doorbell-Plus-and-Pro)
-- [Ring: Using video end-to-end encryption](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption)
-- [Google Nest: Doorbell (battery) battery life](https://support.google.com/googlenest/answer/10901611)
-- [Google: Nest doorbell batteries in cold weather](https://support.google.com/googlehome/answer/11830989?hl=en)
-- [Google: Check Nest doorbell compatibility](https://support.google.com/googlehome/answer/9247132?hl=en)
-- [Consumer Reports: How to install a video doorbell camera](https://www.consumerreports.org/home-garden/home-security-cameras/how-to-install-a-video-doorbell-camera-a4162043099/)
-- [Consumer Reports: Best video doorbells](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/)
-- [ICO: Home CCTV systems](https://ico.org.uk/for-the-public/home-cctv-systems/)
+- [Ring: Checking doorbell wiring compatibility](https://ring.com/gb/en/support/articles/ae586/Checking-if-your-existing-doorbell-wiring-is-compatible-with-Ring-Video-Doorbells)
+- [Ring: Solving power problems with Video Doorbell Pro](https://ring.com/us/en/support/articles/69b8t/Solving-Power-Problems-with-Video-Doorbell-Pro)
+- [Ring: In-home chime kit compatibility](https://ring.com/support/articles/i05nc/In-home-chime-kit-compatibility-list-for-Wired-Doorbell-Plus-and-Pro)
+- [Ring: Charging your battery doorbell with hardwiring](https://ring.com/au/en/support/articles/w57m8/Charging-your-Ring-Video-Doorbell-battery-with-hardwiring)
+- [Google: Cold weather and your Nest cameras and doorbells](https://support.google.com/googlehome/answer/11830989?hl=en)
+- [Google: Nest Doorbell (battery) charging and battery life](https://support.google.com/googlenest/answer/10901611?hl=en)
+- [Google: Connecting Nest Doorbell (battery) power sources](https://support.google.com/googlenest/answer/10481582?hl=en)
+- [eufy Video Doorbell C31 product page](https://www.eufy.com/us/products/t8223111)
+- [eufy: C31/C30 recording features FAQ](https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Recording-Features-FAQ)
+- [TP-Link Tapo TD25 product page](https://www.tp-link.com/us/products/details/td25.html)
