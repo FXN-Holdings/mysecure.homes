@@ -29,14 +29,14 @@ const lastInFooter = <T extends { label: string }>(items: T[]) => [
 ];
 ---
 
-<footer class="mt-24 bg-footer">
+<footer class="relative mt-24 bg-footer">
   <div
     class="mx-auto grid max-w-site gap-12 px-5 py-16 sm:px-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,3fr)] lg:gap-16 lg:px-10 lg:py-20"
   >
     <div class="flex max-w-sm flex-col gap-5">
       <a
         href="/"
-        class="site-logo inline-flex items-center self-start"
+        class="site-logo inline-flex shrink-0 items-center self-start"
         aria-label={`${siteConfig.name} home`}
       >
         <img
@@ -54,15 +54,16 @@ const lastInFooter = <T extends { label: string }>(items: T[]) => [
       </p>
       <a
         href="mailto:contact@mysecure.homes"
-        class="story-link text-lg font-bold break-all text-foreground">contact@mysecure.homes</a
+        class="text-[18px] font-bold break-all text-foreground transition-colors hover:text-primary"
+        >contact@mysecure.homes</a
       >
-      <ul class="flex flex-wrap gap-2">
+      <ul class="flex flex-wrap gap-2" aria-label={`${siteConfig.name} on social media and feeds`}>
         {
           socials.map((item) => (
             <li>
               <a
                 href={item.href}
-                class="icon-button size-9"
+                class="inline-flex size-9 items-center justify-center rounded-lg border border-border-strong text-muted-foreground transition hover:border-primary hover:text-primary"
                 aria-label={item.name}
                 title={item.name}
                 target={item.href.startsWith("http") ? "_blank" : undefined}
@@ -80,14 +81,19 @@ const lastInFooter = <T extends { label: string }>(items: T[]) => [
       </ul>
     </div>
 
-    <div class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3">
-      <div>
-        <h2 class="eyebrow text-foreground">Topics</h2>
-        <ul class="mt-5 space-y-3 text-sm text-muted-foreground">
+    <nav aria-label="Footer" class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+      <div class="text-sm">
+        <h2 class="font-logo text-[0.8125rem] font-bold tracking-wider text-foreground uppercase">
+          Topics
+        </h2>
+        <ul class="mt-5 space-y-3.5">
           {
             lastInFooter(featuredArticleNavigation).map((item) => (
               <li>
-                <a href={item.href} class="story-link">
+                <a
+                  href={item.href}
+                  class="text-muted-foreground transition-colors hover:text-primary"
+                >
                   {item.label}
                 </a>
               </li>
@@ -96,13 +102,18 @@ const lastInFooter = <T extends { label: string }>(items: T[]) => [
         </ul>
       </div>
 
-      <div>
-        <h2 class="eyebrow text-foreground">Products</h2>
-        <ul class="mt-5 space-y-3 text-sm text-muted-foreground">
+      <div class="text-sm">
+        <h2 class="font-logo text-[0.8125rem] font-bold tracking-wider text-foreground uppercase">
+          Products
+        </h2>
+        <ul class="mt-5 space-y-3.5">
           {
             lastInFooter(productNavigation).map((item) => (
               <li>
-                <a href={item.href} class="story-link">
+                <a
+                  href={item.href}
+                  class="text-muted-foreground transition-colors hover:text-primary"
+                >
                   {item.label}
                 </a>
               </li>
@@ -111,27 +122,94 @@ const lastInFooter = <T extends { label: string }>(items: T[]) => [
         </ul>
       </div>
 
-      <div>
-        <h2 class="eyebrow text-foreground">Company</h2>
-        <ul class="mt-5 space-y-3 text-sm text-muted-foreground">
-          <li><a href="/" class="story-link">Home</a></li>
-          <li><a href="/about/" class="story-link">About Us</a></li>
-          <li><a href="/articles/" class="story-link">Topics</a></li>
-          <li><a href="/brands/" class="story-link">Brands</a></li>
-          <li><a href="/all-products/" class="story-link">Products</a></li>
-          <li><a href="/sitemap-index.xml" class="story-link">Sitemap</a></li>
-          <li><a href="/contact/" class="story-link">Contact Us</a></li>
+      <div class="text-sm">
+        <h2 class="font-logo text-[0.8125rem] font-bold tracking-wider text-foreground uppercase">
+          The site
+        </h2>
+        <ul class="mt-5 space-y-3.5">
+          <li>
+            <a href="/" class="text-muted-foreground transition-colors hover:text-primary">Home</a>
+          </li>
+          <li>
+            <a href="/about/" class="text-muted-foreground transition-colors hover:text-primary"
+              >About Us</a
+            >
+          </li>
+          <li>
+            <a href="/articles/" class="text-muted-foreground transition-colors hover:text-primary"
+              >Topics</a
+            >
+          </li>
+          <li>
+            <a href="/brands/" class="text-muted-foreground transition-colors hover:text-primary"
+              >Brands</a
+            >
+          </li>
+          <li>
+            <a
+              href="/all-products/"
+              class="text-muted-foreground transition-colors hover:text-primary">Products</a
+            >
+          </li>
+          <li>
+            <a
+              href="/sitemap-index.xml"
+              class="text-muted-foreground transition-colors hover:text-primary">Sitemap</a
+            >
+          </li>
+          <li>
+            <a href="/contact/" class="text-muted-foreground transition-colors hover:text-primary"
+              >Contact Us</a
+            >
+          </li>
         </ul>
       </div>
-    </div>
+
+      <div class="text-sm">
+        <h2 class="font-logo text-[0.8125rem] font-bold tracking-wider text-foreground uppercase">
+          Legal
+        </h2>
+        <ul class="mt-5 space-y-3.5">
+          <li>
+            <a href="/privacy/" class="text-muted-foreground transition-colors hover:text-primary"
+              >Privacy Policy</a
+            >
+          </li>
+          <li>
+            <a href="/terms/" class="text-muted-foreground transition-colors hover:text-primary"
+              >Terms of Use</a
+            >
+          </li>
+          <li>
+            <a
+              href="/cookie-policy/"
+              class="text-muted-foreground transition-colors hover:text-primary">Cookie Policy</a
+            >
+          </li>
+          <li>
+            <a
+              href="/affiliate-disclosure/"
+              class="text-muted-foreground transition-colors hover:text-primary"
+              >Affiliate Disclosure</a
+            >
+          </li>
+          <li>
+            <a
+              href="/disclaimer/"
+              class="text-muted-foreground transition-colors hover:text-primary">Disclaimer</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
   </div>
 
   <div class="mx-auto max-w-site px-5 sm:px-6 lg:px-10">
-    <p
-      class="rounded-lg border border-border bg-background px-4 py-3 text-xs leading-relaxed text-muted-foreground"
+    <div
+      class="rounded-lg border border-border bg-background px-5 py-4 text-xs leading-relaxed text-muted-foreground"
     >
-      <span class="font-semibold text-foreground">Affiliate disclosure:</span> When you click links to
-      various merchants on this site and make a purchase, this can result in this site earning a commission.
+      <strong class="font-semibold text-foreground">Affiliate disclosure:</strong> When you click links
+      to various merchants on this site and make a purchase, this can result in this site earning a commission.
       Affiliate programs and affiliations include, but are not limited to, the eBay Partner Network, Walmart,
       Etsy, AliExpress and Amazon. As an Amazon Associate I earn from qualifying purchases. Product prices
       and availability are accurate as of the date/time indicated and are subject to change. Any price
@@ -141,23 +219,17 @@ const lastInFooter = <T extends { label: string }>(items: T[]) => [
         href="/affiliate-disclosure/"
         class="underline underline-offset-2 hover:text-primary">Read our affiliate disclosure</a
       >.
-    </p>
+    </div>
   </div>
 
   <div
-    class="mx-auto flex max-w-site flex-col items-start justify-between gap-3 px-5 py-6 text-muted-foreground sm:flex-row sm:items-center sm:px-6 lg:px-10"
+    class="mx-auto flex max-w-site flex-col gap-3 px-5 py-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10"
   >
-    <p class="text-sm">
+    <p class="text-[14px]">
       © 2026 {legal.businessName} (ABN {legal.abn}). {siteConfig.name} is operated by {
         legal.businessName
       }.
     </p>
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-      <a href="/privacy/" class="story-link">Privacy Policy</a>
-      <a href="/terms/" class="story-link">Terms of Use</a>
-      <a href="/cookie-policy/" class="story-link">Cookie Policy</a>
-      <a href="/affiliate-disclosure/" class="story-link">Affiliate Disclosure</a>
-      <a href="/disclaimer/" class="story-link">Disclaimer</a>
-    </div>
+    <a href="#top" class="transition-colors hover:text-primary">Back to top ↑</a>
   </div>
 </footer>
