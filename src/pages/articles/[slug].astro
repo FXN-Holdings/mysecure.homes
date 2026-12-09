@@ -674,6 +674,45 @@ const tocFiltered = toc.filter(
 </script>
 
 <script>
+  // Classify ul lists in the article body with different bullet styles.
+  document.addEventListener("DOMContentLoaded", () => {
+    const bodies = document.querySelectorAll<HTMLElement>(".article-body");
+    const cycleClasses = ["", "list-check", "list-diamond", "list-dash"] as const;
+
+    bodies.forEach((body) => {
+      const uls = Array.from(
+        body.querySelectorAll<HTMLElement>(
+          "ul:not(.product-box-points):not(.product-box-cons-points):not(.fg-toc-list)"
+        )
+      ).filter((ul) => !ul.closest(".product-box") && !ul.closest(".further-reading-wrap") && !ul.closest("ul"));
+
+      let cycleIdx = 0;
+      uls.forEach((ul) => {
+        // Find the closest preceding heading
+        let prev: Element | null = ul.previousElementSibling;
+        while (prev && !["H2", "H3", "H4"].includes(prev.tagName)) {
+          prev = prev.previousElementSibling;
+        }
+        const headingText = prev?.textContent?.toLowerCase() ?? "";
+
+        if (/pros?|benefit|feature|advantage|why\s|reason|include/.test(headingText)) {
+          ul.classList.add("list-check");
+        } else if (/cons?|drawback|disadvantage|downside|limit|issue|problem/.test(headingText)) {
+          ul.classList.add("list-dash");
+        } else if (/tip|key\s|important|note|remember|consider|thing/.test(headingText)) {
+          ul.classList.add("list-diamond");
+        } else {
+          // Cycle through styles for visual variety
+          const cls = cycleClasses[cycleIdx % cycleClasses.length];
+          if (cls) ul.classList.add(cls);
+          cycleIdx++;
+        }
+      });
+    });
+  });
+</script>
+
+<script>
   // Merge "Sources" links into "Useful resources" and render as Further reading card.
   document.addEventListener("DOMContentLoaded", () => {
     const body = document.querySelector(".article-body:not(.article-intro)");
@@ -1672,21 +1711,97 @@ const tocFiltered = toc.filter(
     line-height: inherit;
   }
 
-  .article-body :global(:is(ul, ol)) {
+  /* ── ol (numbered) keeps default styling ── */
+  .article-body :global(ol) {
     margin: 1.5rem 0;
     padding-left: 2rem;
     font-size: 1.1rem;
     line-height: 1.7;
   }
 
-  .article-body :global(li) {
+  .article-body :global(ol li) {
     margin: 0.55rem 0;
     font-size: 1.1rem;
     color: color-mix(in srgb, var(--foreground) 92%, transparent);
   }
 
-  .article-body :global(li::marker) {
+  .article-body :global(ol li::marker) {
     color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* ── ul: strip default disc, custom ::before symbols ── */
+  .article-body :global(ul) {
+    margin: 1.5rem 0;
+    padding-left: 0;
+    list-style: none;
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+
+  .article-body :global(ul > li) {
+    position: relative;
+    margin: 0.55rem 0;
+    padding-left: 1.75rem;
+    font-size: 1.1rem;
+    color: color-mix(in srgb, var(--foreground) 92%, transparent);
+  }
+
+  /* Style 1 (default): primary chevron › */
+  .article-body :global(ul > li::before) {
+    content: '›';
+    position: absolute;
+    left: 0.25rem;
+    top: -0.05em;
+    color: var(--primary);
+    font-size: 1.3em;
+    font-weight: 700;
+    line-height: inherit;
+  }
+
+  /* Style 2: green check ✓ — benefits / pros / features */
+  .article-body :global(ul.list-check > li::before) {
+    content: '✓';
+    left: 0.2rem;
+    top: 0.05em;
+    font-size: 0.95em;
+    color: #4ade80;
+    font-weight: 700;
+  }
+
+  /* Style 3: filled diamond ◆ — tips / key points / important */
+  .article-body :global(ul.list-diamond > li::before) {
+    content: '◆';
+    left: 0.3rem;
+    top: 0.2em;
+    font-size: 0.55em;
+    color: var(--primary);
+    font-weight: 400;
+  }
+
+  /* Style 4: em dash — — cons / drawbacks / variety */
+  .article-body :global(ul.list-dash > li::before) {
+    content: '—';
+    left: 0.1rem;
+    top: 0;
+    font-size: 0.9em;
+    color: var(--muted-foreground);
+    font-weight: 600;
+  }
+
+  /* Nested ul: compact dash */
+  .article-body :global(ul ul) {
+    margin-top: 0.4rem;
+    margin-bottom: 0.25rem;
+    padding-left: 0.5rem;
+  }
+
+  .article-body :global(ul ul > li::before) {
+    content: '–';
+    left: 0.2rem;
+    font-size: 0.9em;
+    color: var(--muted-foreground);
+    font-weight: 400;
   }
 
   .article-body :global(img) {
