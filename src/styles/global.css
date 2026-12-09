@@ -287,10 +287,6 @@ p {
   font-size: 1rem;
 }
 
-h1 {
-  font-size: 3rem;
-}
-
 img,
 svg,
 video {
@@ -305,6 +301,10 @@ a {
 /* Inter at display sizes wants the tracking pulled back slightly.
    It goes in the base layer so a `tracking-*` utility in the markup still wins. */
 @layer base {
+  h1 {
+    font-size: 3rem;
+  }
+
   .font-display {
     letter-spacing: -0.018em;
   }
