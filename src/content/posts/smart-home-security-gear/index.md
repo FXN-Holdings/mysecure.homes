@@ -1,10 +1,10 @@
 ---
 title: "Pick the Right Smart Home Security Gear Fast"
 seo:
-  title: "Smart Home Security Gear: What to Buy and Set Up"
-  description: "Which camera goes where, how much upload speed you need, cloud vs local storage costs, and how to lock down passwords and sensors before you rely on them."
+  title: "Pick the Right Smart Home Security Gear Fast"
+  description: "Compare video doorbells, floodlight and battery cameras on placement, Wi-Fi needs, storage costs and subscriptions, based on Ring, Google and CR data."
   canonical: "https://mysecure.homes/articles/smart-home-security-gear"
-excerpt: "Where to put a video doorbell and floodlight camera, how to check your upload speed and Wi-Fi, what cloud storage costs, and how to set up cameras and sensors safely."
+excerpt: "A video doorbell, a floodlight camera and a small battery camera each suit different spots, and each comes with its own Wi-Fi, storage and subscription costs. Here's what the sources actually say about picking and running one."
 category: "Smart Locks & Entry"
 date: 2026-12-02
 author:
@@ -20,156 +20,121 @@ trending: false
 draft: false
 ---
 
-Put a video doorbell at the front door and a floodlight camera on the driveway and backyard, as [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) suggests. Before you buy, add up each camera's upload speed and test Wi-Fi at the mounting spot. Then choose between paid cloud storage and free local storage, and change every default password.
+**Quick pick by location**
+- Front door: a video doorbell.
+- Driveway or backyard: a floodlight camera, ideally at a spot where a floodlight already hangs.
+- Side paths or spots where a bright light would be a nuisance: a smaller battery or plug-in camera, which just plugs in or charges and connects to Wi-Fi.
 
-**Quick pick by spot**
+## Where should a video doorbell, floodlight camera, or small camera actually go?
 
-- **Front door:** a video doorbell. It works as a camera too, so you probably don't need a second one there ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/)).
-- **Driveway and backyard:** a floodlight camera, ideally where a floodlight already hangs.
-- **Side paths or spots where a bright light would annoy you or the neighbours:** a smaller battery or plug-in camera.
-- **Worried the camera itself gets stolen:** skip models that only save footage to a card inside the camera.
+A doorbell's job is the front door; that's where it mounts, full stop. For wider coverage, Consumer Reports says the best spot for a floodlight camera is often one you already have: existing floodlights are "hardwired for power, high above the ground, and facing open areas like yards and driveways," which makes them good camera spots too ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)).
 
-## Which device goes at the front door, driveway and backyard?
+A smaller battery or plug-in camera fits where a floodlight doesn't belong. Consumer Reports recommends them for "places where you don't want a powerful light turning on every time a person or vehicle passes by," since all you do is plug it in or charge the battery, then connect it to Wi-Fi (same source). For more on angles and mounting height, see [home security camera placement](/articles/home-security-camera-placement).
 
-At the front door, one device can do two jobs. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) says that if you have a video doorbell, you probably don't also need a wireless camera watching the front door. The catch is Wi-Fi. Doorbells sit outside, so their connection can be spotty in some homes.
+::product:wyze-cam-pan-v3-indoor-outdoor-security-camera::
 
-Power is the other question. [Wired doorbells](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/) need existing low-voltage doorbell wiring. In return they're slimmer and stand out less on the doorframe than battery models. Our [wired vs battery video doorbells](/articles/wired-vs-battery-video-doorbells) comparison goes through that choice.
+## How much upload speed do your Ring or Nest cameras actually need?
 
-::product:arlo-2nd-gen-2k-video-doorbell-battery-wired::
+Start with the per-device minimum. A Ring device "will adjust video quality based on your internet speed, but needs at least 1 Mbps to work" ([Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)). Add more devices and the total climbs: Ring says plainly that "when you have more than one Ring device, your wifi speed requirements will increase" (same source). Two Ring devices at the 1 Mbps minimum each already add up to at least 2 Mbps (1+1) combined, before either one asks for more to show sharper video. Running a Ring Smart Lighting Bridge too? Add its own minimum of 1 Mbps, with 2 Mbps recommended for best performance ([Ring](https://ring.com/support/articles/92bd2/Test-Your-Wifi-Connections)).
 
-For the driveway and backyard, Consumer Reports points to floodlight cameras. If your house already has floodlights, those spots tend to be good camera spots too. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/) notes they're hardwired for power, mounted high and aimed at open areas like yards and driveways.
+Nest cameras work on the same principle. Google says that because "Google Nest cameras and doorbells upload video to the cloud," that upload "requires a portion of your internet bandwidth," and your plan needs "enough upload bandwidth to support the number of cameras you have" ([Google](https://support.google.com/googlehome/answer/9245832)). One thing changes the math, though: a camera with no 24/7 or event-history plan "only uploads video to the Nest service when someone's watching live video," so it uses far less bandwidth day to day than one recording continuously (same source).
 
-Installation is the hurdle with floodlight cameras. Swapping one in usually means shutting off power at the breaker box. Then you climb a ladder, take down the old light and wire in the new fixture. If that's off the table, a smaller battery or plug-in camera is easier: plug it in or charge it, connect it to Wi-Fi, and it's running. It also suits places where you don't want a powerful light turning on every time a person or car passes. For height and angles, see our [camera placement guide](/articles/home-security-camera-placement).
+## How do you test Wi-Fi strength at the exact spot you want to mount a camera?
 
-## How much upload speed do your cameras need?
+Run a speed test, but run it in the right place. Ring's basic method is simple: "run a speed test on your computer or phone" ([Ring](https://ring.com/support/articles/92bd2/Test-Your-Wifi-Connections)). To test the exact spot where you want to mount a camera, "connect your mobile device to the same wifi as your Ring device" and run the test again standing right there (same source). Ring's wider troubleshooting advice follows a similar two-step order: "first check if your wifi signal is strong enough where you put the device. Then make sure your internet is fast enough by testing your internet speed online" ([Ring](https://ring.com/au/en/support/articles/2ki93/Checking-Your-Ring-Device-Wifi-Signal-Strength)).
 
-[Google](https://support.google.com/googlehome/answer/9245832?hl=en) says your plan needs enough upload bandwidth for the number of cameras you have.
+Compare the result against what you pay for. Ring says you should contact your provider if "you're getting less than 60% of the internet speed you're paying for" ([Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)). Its wifi-testing guide puts the same advice directly: "if the speeds from your test are lower than what you pay for, reach out to your internet provider" ([Ring](https://ring.com/support/articles/92bd2/Test-Your-Wifi-Connections)).
 
-Start with the per-device minimums:
+If your overall internet speed checks out but the signal is still weak at the mounting spot, that points to placement, not your plan. Once installed, Ring devices report a signal number called RSSI, which measures "the quality of your Ring device's wifi connection" (same source). Thick walls make this worse: Ring names "walls made of brick, stucco, or metal" as signal-blockers worth mounting around, not through ([Ring](https://ring.com/support/articles/92bd2/Test-Your-Wifi-Connections)). A few fixes to try, roughly in order:
 
-- [Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices) devices adjust video quality to your speed but need at least 1 Mbps to work at all.
-- For the best 1080p video, [Google](https://support.google.com/googlenest/answer/9259110?hl=en) recommends at least 2 Mbps upload per Nest camera. It adds that DSL may not qualify.
-- The wired Nest Cam Outdoor (2nd gen) needs at least 3.3 Mbps for 2K video.
+- Move the device closer to your router.
+- Switch it to a 2.4GHz network instead of 5GHz, since 2.4GHz travels farther through walls ([Ring](https://ring.com/au/en/support/articles/2ki93/Checking-Your-Ring-Device-Wifi-Signal-Strength)).
+- Check you're not running more than one wifi router at home; Ring says that "can cause connection problems" on its own (same source).
+- Add a mesh router, such as eero, to carry the signal further ([Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)).
 
-Then add them together. Each extra Ring device raises the speed you need. Ring's own example of a doorbell plus a camera comes to at least 5.5 Mbps. Do the same sum for your setup: three Nest cameras at 2 Mbps each need 6 Mbps (3 × 2). Find each model's figure in its manual and total them.
+## Do you have to pay a monthly subscription for video storage?
 
-If you fall short, expect lower video quality, as long as a Ring device still gets its 1 Mbps minimum. Nest cameras automatically lower resolution and raise compression when bandwidth runs low. Note how Nest cameras use data, too. A camera without a 24/7 or event video history plan uploads video only while someone is watching the live feed.
+Often, yes, if you want cloud storage, and the cost adds up. Consumer Reports points out that a camera's low sticker price is misleading: cloud storage "can easily cost as much as the camera itself for every year you subscribe" ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880)). Some real examples from Consumer Reports' testing:
 
-## How do you test Wi-Fi where a doorbell or camera will go?
+- Arlo Video Doorbell: no free storage. Arlo Secure Plus gives 60 days of cloud video for $10 a month for one camera, or $20 a month for unlimited cameras ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074)).
+- Logitech Circle View Doorbell: no free storage either. It leans on Apple iCloud+ for 10 days of storage, at $1 a month for one camera, $3 for up to five, or $10 for unlimited (same source).
+- Blink's floodlight and outdoor cameras: $3 a month (or $30 a year) for one camera's 60 days of motion clips, or $10 a month (or $100 a year) for unlimited cameras ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)).
+- Eufy's cloud plan: $4 a month per camera for 30 days of footage, or $14 a month for unlimited cameras (same source).
 
-Use a speed test app on your phone. [Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices) recommends testing in two places:
+::product:arlo-2k-video-doorbell-with-chime-and-alerts::
 
-1. Stand next to your router and run a test.
-2. Stand exactly where the doorbell or camera will be mounted and run it again.
-3. Compare both upload results with the total you worked out above.
+Google's wired Nest Cam Outdoor shows how thin a free tier can be. Without any paid plan, it keeps "up to 6 hours" of short event-preview clips, each "up to 10 seconds" long ([Google](https://store.google.com/product/nest_cam_outdoor_wired_2nd_gen_specs)). Getting 30 or 60 days of real event history means buying the Standard or Advanced tier of Google Home Premium, sold separately, and 24/7 continuous recording with 10 days of history needs the Advanced tier specifically (same source).
 
-If the result next to the router is less than 60% of the speed you pay for, Ring says to contact your internet provider.
+## Which doorbells and cameras offer free local storage, and what's the catch?
 
-If the router result is fine but the mounting spot is slow, the signal is the problem. After installation, Ring devices report signal strength as RSSI. You can check it in the Ring app under Device Health. Ring's first fix is moving the device closer to the router. It also suggests an eero mesh router to carry the signal further.
+A handful of models skip the subscription entirely, but nearly all have a condition attached.
 
-## Do you have to pay a monthly subscription?
+- Eufy Video Doorbell C31: stores everything on a microSD card up to 128GB, "no subscription required" ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074)).
+- Reolink E1 Pro: a wired camera with free local storage on a microSD card up to 256GB, plus 24/7 recording and person/pet detection built in ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880)).
+- TP-Link Kasa Smart Pan & Tilt KC410S: free local storage on a microSD card up to 512GB, though the card itself isn't included (same source).
+- Eufy Floodlight Camera E30: free on a microSD card up to 128GB, or up to 16TB on a hard drive with the optional $150 HomeBase S380 hub ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)).
+- Blink Outdoor 4 Floodlight Camera: free storage, but only with a $50 Sync Module 2 plus a separately bought USB flash drive up to 256GB (same source). Watch this one closely: Blink now often ships the newer Sync Module Core, which "doesn't let you store footage locally on a USB flash drive," so you'd have to buy the older Sync Module 2 yourself just to get free storage at all (same source).
 
-Often, if you want cloud storage. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) puts cloud plans at $1 to $30 a month, depending on the plan and the number of cameras. Over time that adds up. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/) says each year of cloud storage can easily cost as much as the camera itself.
+Eufy's HomeBase hub is worth a closer look if you want local storage with more headroom. It comes with "non-removable 16GB local storage" built in, free, which Eufy estimates holds "3 months' worth of videos for a system with 1 camera" at a modest 10 motion events a day, 20 seconds each ([Eufy](https://service.eufy.com/article-description/About-S380-HomeBase-Storage)). Add your own SATA hard drive, up to 16TB, and that stretches to "years of videos for a system with 1 camera" (same source). Consumer Reports makes a related point about this same hub: if you plan to use 24/7 continuous recording, that's exactly when the extra hard-drive storage starts to matter ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880)).
 
-Some examples of what doorbells charge, from [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/):
+One catch applies to any local storage that fills up: once a Eufy HomeBase gets close to full, it starts deleting older recordings automatically to make room for new ones ([Eufy](https://service.eufy.com/article-description/About-S380-HomeBase-Storage)). That's different from a cloud plan, where your footage window is a fixed number of days set by the subscription tier, not by how full a card or drive happens to be. For more on hub and card setups, see [best local storage for IP cameras](/articles/best-local-storage-for-ip-cameras).
 
-- **Arlo Video Doorbell:** no free storage. Arlo Secure Plus gives 60 days of cloud video for $10 a month for one camera or $20 a month for unlimited cameras.
-- **Logitech Circle View Doorbell:** no free storage. It needs Apple iCloud+ for 10 days of storage: $1 a month for one camera, $3 for up to five, $10 for unlimited.
-- **Eufy Video Doorbell E340:** free storage on 8 GB of built-in memory. Eufy estimates that holds up to 90 days of motion clips.
-- **TP-Link Tapo TD25:** a microSD card up to 512 GB for local storage. Paid Tapo Care Premium adds 30 days of cloud clips.
+## Local storage or cloud storage: what do you give up without a subscription?
 
-Cameras with free local storage include the following:
+The main trade-off is smart alerts. Consumer Reports found that subscription-free cameras mostly "lack intelligent object recognition of people, animals, vehicles, packages, and faces," because that recognition "often happens on a company's servers rather than the camera itself" ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880)). The Wyze Duo Cam doorbell is a direct example: without a Wyze Cam Plus subscription, you don't get "smart alerts for people, pets, packages, and vehicles" at all ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074)). A motion alert still fires either way, it just won't tell you whether it's a delivery driver or a raccoon.
 
-- The Reolink E1 Pro indoor camera records to a microSD card up to 256 GB. It offers 24/7 recording and people and pet detection with no subscription.
-- The [Lorex 2K Wi-Fi Floodlight](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/) stores video free on a microSD card up to 256 GB, and a 32 GB card comes in the box.
-- The Eufy Floodlight Camera E30 can expand to 16 TB with the optional HomeBase S380. That's worth considering for 24/7 recording.
+Local storage has its own selling point: it stays on your property. Eufy markets this directly, saying its HomeBase "uses enterprise-level encryption to store all data in your home, only you can access it" ([Eufy](https://service.eufy.com/article-description/About-S380-HomeBase-Storage)). That's worth weighing if you'd rather your footage never touch a company's cloud servers at all, even temporarily.
 
-Watch for hidden add-ons. The Blink Wired Floodlight Cam stores video locally for free only if you also buy a Sync Module 2 ($50) or Sync Module XR+ ($100). The Sync Module Core now bundled with the Blink Outdoor 4 Floodlight can't store footage locally at all.
+## What's the real difference between wired and battery-powered doorbells or floodlight cameras?
 
-Free storage has a trade-off. Many no-subscription cameras can't recognise people, animals, vehicles, packages or faces. If you want alerts that only fire for a person, check that feature before you buy.
+Installation effort is the biggest gap. Consumer Reports describes the standard floodlight camera swap plainly: "you have to shut off the power at your breaker box, get up on a ladder, remove the old floodlight, and wire in the new fixture" ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)). Battery and plug-in models skip all of that; you charge or plug in, then connect to Wi-Fi (same source). Wired cameras also ship with hardware to match: Google's wired Nest Cam Outdoor comes with roughly a 5.5-meter outdoor power cable ([Google](https://store.google.com/product/nest_cam_outdoor_wired_2nd_gen_specs)), which gives you some reach from an outlet but is still a cable you need to route during install.
 
-::product:eufy-security-wireless-doorbell-camera-2k-resolution-human-detection::
+Battery doorbells sit in between. Many "can also be connected to existing low-voltage doorbell wiring for continuous power" instead of running on battery alone ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074)). Hardwiring can unlock extra features, too: the Eufy Video Doorbell C31 only offers 24/7 recording and 5-second preroll footage once hardwired, though doing so bypasses your home's existing chime unless you add Eufy's own $40 chime (same source). Stay on battery alone and you trade some features for mounting flexibility, plus a battery you'll need to recharge: Wyze rates the Duo Cam's battery at three to six months per charge (same source). A low or dead battery is also a basic cause of connection drops on battery-powered gear, something wired devices don't have to worry about ([Ring](https://ring.com/au/en/support/articles/2ki93/Checking-Your-Ring-Device-Wifi-Signal-Strength)). For a closer look at this trade-off, see [wired vs battery video doorbells](/articles/wired-vs-battery-video-doorbells).
 
-## Is local or cloud storage safer if a burglar steals the camera?
+## How do you secure a new camera or doorbell against hacking?
 
-It depends on where the local footage lives. If it sits on a microSD card inside the camera, [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) warns that an intruder could steal the camera to get rid of the evidence. If that worries you, pick a model with a separate base station or hub that keeps footage elsewhere in your home.
+Start before you even mount it. Change the default password as soon as you set the device up: CISA warns that "default passwords are easily found online, so they don't provide any protection" ([CISA](https://www.cisa.gov/news-events/alerts/2019/12/31/secure-new-internet-connected-devices)). Turn on multi-factor authentication if the manufacturer offers it, since it adds a layer beyond the password alone (same source). Keep the device's software current, too: manufacturers "often issue patches" once they learn about a vulnerability, and an unpatched device stays exposed (same source).
 
-Cloud storage keeps a copy off the property, but you give up some control. Consumer Reports notes that the company, or even hackers, could conceivably access your footage. [Steve Blair](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/), Consumer Reports' test engineer for privacy and security, says doorbell footage sent over the internet could be accessed, stored, shared, bought, sold or stolen. Our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) compares hub and card setups.
-
-## How do you keep hackers out of cameras and smart devices?
-
-Break-ins to camera feeds are rare but real. The UK's [National Cyber Security Centre](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) (NCSC) says live feeds or images can, in rare cases, be reached by unauthorised users. A common way in is a default password such as admin or 00000.
-
-Work through this list for each device at setup, based on [NCSC guidance](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home):
-
-- **Change any default password.** For cameras, the NCSC suggests joining three random words you'll remember.
-- **Turn on 2-step verification** if the device or its app offers it.
-- **Switch on automatic updates** where available. Google's [Nest camera spec sheet](https://support.google.com/googlenest/answer/9259110?hl=en) lists automatic security updates.
-- **Turn off remote access** if you never need the device away from home Wi-Fi. For cameras, that may also stop motion alerts and break links to Alexa, Google Home or Siri.
-- **Consider disabling UPnP and port forwarding** on your router, which criminals can use to reach cameras. Check your router's manual for how to do it. Turning off UPnP may break online gaming, media servers and some other smart devices.
-
-Check the support end date before you buy. Out-of-support devices are easier to hack or may stop working altogether. In the UK, since 29 April 2024, new smart devices must meet basic security rules, including stating that end date. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/) also scores cameras on 70 factors related to privacy and data security, which is worth reading before you buy.
-
-## How should you mount door and window contact sensors?
-
-A contact sensor has two parts. One goes on the door or window and the other on the frame, says [SimpliSafe](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-overview-and-installation-guide/63447ec4eb3c8e382dd025fd). Its entry sensor reads the door as opened when the parts move more than 1.5 inches apart. Allowed gaps differ by brand. On the [Ring Contact Sensor (2nd Gen)](https://ring.com/support/articles/y44jn/Installing-Your-Contact-Sensor-Gen2), sensor and magnet must sit 1 inch or less apart.
-
-::product:switchbot-motion-door-sensor-wireless-home-security-system::
-
-Ring's placement rules:
-
-- Avoid the hinge side of the door.
-- Stay away from mail slots, where someone could reach in and tamper with the sensor.
-- Skip clear glass, where intruders could spot your setup.
-- Leave ½ inch of space around the sensor so you can slide it open to change batteries.
-
-Before using the adhesive strips, SimpliSafe says to clean the surface with an alcohol-based cleaner and let it dry completely.
-
-Metal is the common snag. SimpliSafe warns that metal doors and surfaces can cause interference, false alarms or false "open" readings. Its fix is a thin piece of cardboard between the sensor and the metal. Ring says steel doors and aluminium frames may occasionally interfere too, so test the sensor in place before you rely on it.
-
-## What happens when the internet or power goes out?
-
-Cameras and alarms behave differently. [Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices) says its doorbells and cameras need an active internet connection to work.
-
-Ring Alarm is built to keep going. If the [base station](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline) goes offline, the system stays armed and the siren still works. You just can't control it from the app. When the internet drops, a cellular backup takes over and keeps monitoring. That backup needs a compatible paid Ring subscription, so check your plan.
-
-::product:ring-alarm-8-piece-kit-home-security-system::
-
-In a power cut, the base station runs normally on battery for 15 minutes. After that it only monitors sensors and sends alarm signals, switching off everything else to save power. The battery lasts up to 24 hours depending on use. Our page on [Ring system power](/articles/ring-security-system-power) covers this in more detail.
+Go through the device's security settings rather than leaving the factory defaults in place; CISA frames this as tailoring features "to meet your needs and requirements" instead of accepting whatever ships out of the box (same source). And weigh how connected the device really needs to be: once it's online, CISA notes it's "connected to millions of other computers, which could allow attackers access to your device" (same source). That's not a reason to avoid smart cameras, but it's a reason to lock down the basics first.
 
 ## FAQ
 
-**Can I run cameras off my phone's mobile hotspot?**
-[Google](https://support.google.com/googlehome/answer/9245832?hl=en) doesn't recommend streaming camera video over a mobile hotspot.
+**Will my camera or doorbell work if my internet connection drops?**
+No. Ring says plainly that its doorbells and cameras "require an active internet connection to function" ([Ring](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)); wifi signal alone isn't enough without a working connection behind it.
 
-**Will cameras count against an internet data cap?**
-They can. Google notes that some providers limit monthly data or charge extra above a limit. If your plan has a cap, check it before adding cameras that upload a lot of video.
+**Can I run my cameras over a mobile hotspot instead of home Wi-Fi?**
+Google advises against it for Nest cameras: "it's not recommended to stream camera video with a mobile hotspot" ([Google](https://support.google.com/googlehome/answer/9245832)).
 
-**Will the video look as sharp as the box says?**
-Not always. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) says most cameras it tests, of every type, don't deliver the promised HD quality under all conditions.
+**What happens if a 24/7-recording camera goes over my provider's data cap?**
+It depends on your ISP. Google notes "some internet providers limit how much data you can use per month, or they charge an extra fee if you go over the limit" (same source).
 
-**Does an outdoor camera stay weatherproof for good?**
-No. [Google](https://support.google.com/googlenest/answer/9259110?hl=en) says the outdoor Nest Cam's water and dust resistance decreases or is lost over time through wear, repair, disassembly or damage.
+**Can I cut data use without giving up 24/7 recording completely?**
+Partly. Google points to presence-based automations that "turn your camera on and off automatically" when you arrive or leave, which cuts how much a 24/7 camera actually streams (same source).
+
+**Does every camera work with Apple's iCloud+ storage plans?**
+No. Apple says HomeKit Secure Video "requires a supported iCloud plan, compatible HomeKit-enabled security camera, and a supported device running as a home hub" ([Apple](https://support.apple.com/en-us/108047)) — all three, not just the subscription.
+
+**Is an outdoor camera actually weatherproof?**
+Check the rating rather than assume it. Google's wired Nest Cam Outdoor, for instance, is rated "IP65" for weather resistance ([Google](https://store.google.com/product/nest_cam_outdoor_wired_2nd_gen_specs)); other models vary.
 
 ## Useful resources
 
-- [Ring: Wi-Fi recommendations for Ring devices](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices) - upload speed needs, speed tests and signal strength
-- [Consumer Reports: Home security camera buying guide](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) - camera types, cloud costs and local storage risks
-- [Consumer Reports: Best cameras without a subscription](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/) - models that store video locally for free
-- [NCSC: Smart security cameras](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) - passwords, remote viewing and router settings
-- [Ring: What to know if your Ring Alarm goes offline](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline) - cellular backup and battery backup details
+- [Ring - Understanding wifi recommendations for Ring devices](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices) - per-device upload minimums and signal-strength basics.
+- [Google Nest - bandwidth and data use](https://support.google.com/googlehome/answer/9245832) - how Nest cameras use upload bandwidth and data caps.
+- [Consumer Reports - best floodlight security cameras](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/) - placement, install effort and storage costs for floodlight cameras.
+- [Consumer Reports - best video doorbells](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074) - storage and wiring details for several doorbell models.
+- [CISA - secure new internet-connected devices](https://www.cisa.gov/news-events/alerts/2019/12/31/secure-new-internet-connected-devices) - steps for locking down a new smart device.
 
 ## Sources
 
-- [Ring: Understanding Wi-Fi recommendations for Ring devices](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)
-- [Google Home Help: Camera bandwidth and data](https://support.google.com/googlehome/answer/9245832?hl=en)
-- [Google Nest Help: Nest Cam Outdoor specifications](https://support.google.com/googlenest/answer/9259110?hl=en)
-- [Consumer Reports: Home security camera buying guide](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/)
-- [Consumer Reports: Best home security cameras without a subscription](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/)
-- [Consumer Reports: Best floodlight security cameras](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)
-- [Consumer Reports: Best video doorbells](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074/)
-- [NCSC: Smart devices in the home](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home)
-- [NCSC: Smart security cameras, using them safely in your home](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home)
-- [SimpliSafe: Entry sensor overview and installation guide](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-overview-and-installation-guide/63447ec4eb3c8e382dd025fd)
-- [Ring: Installing your Contact Sensor (2nd Gen)](https://ring.com/support/articles/y44jn/Installing-Your-Contact-Sensor-Gen2)
-- [Ring: What to know if your Ring Alarm goes offline](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline)
+- [Ring - Understanding wifi recommendations for Ring devices](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)
+- [Ring - Test Your Wifi Connections](https://ring.com/support/articles/92bd2/Test-Your-Wifi-Connections)
+- [Ring - Checking Your Ring Device Wifi Signal Strength](https://ring.com/au/en/support/articles/2ki93/Checking-Your-Ring-Device-Wifi-Signal-Strength)
+- [Google Nest - bandwidth and data use](https://support.google.com/googlehome/answer/9245832)
+- [Google Store - Nest Cam Outdoor (wired, 2nd gen) specs](https://store.google.com/product/nest_cam_outdoor_wired_2nd_gen_specs)
+- [Consumer Reports - best floodlight security cameras](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/)
+- [Consumer Reports - best video doorbells](https://www.consumerreports.org/home-garden/home-security-cameras/best-video-doorbells-of-the-year-a1115426074)
+- [Consumer Reports - best home security cameras without a subscription](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880)
+- [CISA - secure new internet-connected devices](https://www.cisa.gov/news-events/alerts/2019/12/31/secure-new-internet-connected-devices)
+- [Apple - iCloud+ HomeKit Secure Video storage](https://support.apple.com/en-us/108047)
+- [Eufy - About S380 HomeBase Storage](https://service.eufy.com/article-description/About-S380-HomeBase-Storage)
