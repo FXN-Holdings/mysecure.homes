@@ -12,7 +12,7 @@ const shareLinks: Record<string, string> = {
 };
 const socials = siteConfig.socials.map(({ label, href, icon }) => ({
   icon,
-  href: href || shareLinks[label],
+  href: href || shareLinks[label] || "",
   name:
     label === "RSS"
       ? "RSS feed"
