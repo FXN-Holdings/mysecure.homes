@@ -314,42 +314,58 @@ const tocFiltered = toc.filter(
 
               <div class="article-body" set:html={rest} />
 
-              <div class="mt-10">
-                <ShareButton variant="button" />
-              </div>
-
               {
                 (previousPost || nextPost) && (
                   <nav
-                    class="mt-14 grid gap-x-8 gap-y-6 fg-rule-top pt-5 sm:grid-cols-2"
+                    class="article-prevnext mt-14"
                     aria-label="Previous and next articles"
                   >
-                    <div>
-                      {previousPost && (
-                        <a
-                          href={`/articles/${postSlug(previousPost)}/`}
-                          class="story-tile group block"
-                        >
-                          <span class="eyebrow text-muted-foreground">Previous</span>
-                          <span class="story-headline mt-2.5 block font-display text-[15px] leading-snug font-semibold text-balance">
-                            {previousPost.data.title}
-                          </span>
-                        </a>
-                      )}
-                    </div>
-                    <div class="sm:border-l sm:border-border sm:pl-8">
-                      {nextPost && (
-                        <a
-                          href={`/articles/${postSlug(nextPost)}/`}
-                          class="story-tile group block"
-                        >
-                          <span class="eyebrow text-muted-foreground">Next</span>
-                          <span class="story-headline mt-2.5 block font-display text-[15px] leading-snug font-semibold text-balance">
-                            {nextPost.data.title}
-                          </span>
-                        </a>
-                      )}
-                    </div>
+                    {previousPost && (
+                      <a
+                        href={`/articles/${postSlug(previousPost)}/`}
+                        class="article-prevnext-item group"
+                        rel="prev"
+                      >
+                        <div class="article-prevnext-thumb">
+                          <Image
+                            src={previousPost.data.cover.src}
+                            alt={previousPost.data.cover.alt}
+                            widths={[160, 320]}
+                            sizes="80px"
+                            loading="lazy"
+                            decoding="async"
+                            class="size-full object-cover transition duration-300 group-hover:scale-105"
+                          />
+                        </div>
+                        <div class="article-prevnext-text">
+                          <span class="article-prevnext-label">← Previous</span>
+                          <span class="article-prevnext-title">{previousPost.data.title}</span>
+                        </div>
+                      </a>
+                    )}
+                    {nextPost && (
+                      <a
+                        href={`/articles/${postSlug(nextPost)}/`}
+                        class="article-prevnext-item article-prevnext-item--next group"
+                        rel="next"
+                      >
+                        <div class="article-prevnext-text article-prevnext-text--next">
+                          <span class="article-prevnext-label">Next →</span>
+                          <span class="article-prevnext-title">{nextPost.data.title}</span>
+                        </div>
+                        <div class="article-prevnext-thumb">
+                          <Image
+                            src={nextPost.data.cover.src}
+                            alt={nextPost.data.cover.alt}
+                            widths={[160, 320]}
+                            sizes="80px"
+                            loading="lazy"
+                            decoding="async"
+                            class="size-full object-cover transition duration-300 group-hover:scale-105"
+                          />
+                        </div>
+                      </a>
+                    )}
                   </nav>
                 )
               }
@@ -363,164 +379,14 @@ const tocFiltered = toc.filter(
             <aside class="article-sidebar-col">
               <div class="lg:sticky lg:top-7 space-y-8">
 
-                {/* Field Guide Info Panel */}
-                <div class="fg-panel">
-                  <div class="fg-panel-header">
-                    <svg
-                      class="fg-panel-icon"
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      aria-hidden="true"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M4 2h8l4 4v12a1 1 0 01-1 1H5a1 1 0 01-1-1V3a1 1 0 011-1z"
-                      />
-                      <path d="M12 2v4h4M7 10h6M7 13h4" />
-                    </svg>
-                    <span>Field Guide</span>
-                  </div>
-                  <dl class="fg-panel-stats">
-                    <div class="fg-panel-stat">
-                      <dt>Read time</dt>
-                      <dd>{readMinutes} min</dd>
-                    </div>
-                    <div class="fg-panel-stat">
-                      <dt>Topic</dt>
-                      <dd>
-                        <a href={categoryHref}>{data.category}</a>
-                      </dd>
-                    </div>
-                    <div class="fg-panel-stat">
-                      <dt>Author</dt>
-                      <dd>
-                        <a href={authorHref(data.author.name)}>{data.author.name}</a>
-                      </dd>
-                    </div>
-                    <div class="fg-panel-stat">
-                      <dt>Published</dt>
-                      <dd>
-                        <time datetime={data.date.toISOString()}>
-                          {formatDate(data.date, "long")}
-                        </time>
-                      </dd>
-                    </div>
-                  </dl>
-
-                  {/* In this guide — section index */}
-                  {
-                    tocFiltered.length > 1 && (
-                      <div class="fg-panel-toc">
-                        <p class="fg-panel-toc-heading">In this guide</p>
-                        <ol class="fg-panel-toc-list">
-                          {tocFiltered.map((entry) => (
-                            <li>
-                              <a
-                                href={`#${entry.id}`}
-                                set:html={entry.html.replace(
-                                  /^\s*FAQs?\s*$/i,
-                                  "Frequently Asked Questions",
-                                )}
-                              />
-                            </li>
-                          ))}
-                        </ol>
-                      </div>
-                    )
-                  }
-                </div>
-
-                {/* Latest guides */}
-                {
-                  latestGuides.length > 0 && (
-                    <nav aria-labelledby="latest-guides-heading">
-                      <div class="mb-4 flex items-center gap-2">
-                        <span aria-hidden="true" class="text-sm leading-none text-[var(--primary)]">
-                          ✦
-                        </span>
-                        <h2
-                          id="latest-guides-heading"
-                          class="text-[1.1rem] leading-tight font-bold text-foreground"
-                        >
-                          Latest guides
-                        </h2>
-                      </div>
-                      <div class="flex flex-col gap-3">
-                        {latestGuides.map((guide) => (
-                          <div class="relative flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition hover:shadow-md">
-                            <div class="min-w-0 flex-1">
-                              <a
-                                href={`/articles/${postSlug(guide)}/`}
-                                class="line-clamp-2 text-[14px] leading-snug font-bold text-foreground after:absolute after:inset-0 hover:text-primary"
-                              >
-                                {guide.data.title}
-                              </a>
-                              <p class="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
-                                <time datetime={guide.data.date.toISOString()}>
-                                  {formatDate(guide.data.date, "long")}
-                                </time>
-                                <span aria-hidden="true">·</span>
-                                <span>{getReadMinutes(guide)} min read</span>
-                              </p>
-                            </div>
-                            <Image
-                              src={guide.data.cover.src}
-                              alt={guide.data.cover.alt}
-                              widths={[108, 216]}
-                              sizes="108px"
-                              loading="lazy"
-                              decoding="async"
-                              class="h-[72px] w-[90px] shrink-0 rounded-lg object-cover"
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    </nav>
-                  )
-                }
-
-                {/* Topics */}
-                {
-                  topics.length > 0 && (
-                    <nav aria-labelledby="topics-heading-side">
-                      <div class="mb-4 flex items-center gap-2">
-                        <span aria-hidden="true" class="text-sm leading-none text-[var(--primary)]">
-                          ✦
-                        </span>
-                        <h2
-                          id="topics-heading-side"
-                          class="text-[1.1rem] leading-tight font-bold text-foreground"
-                        >
-                          Topics
-                        </h2>
-                      </div>
-                      <ul class="flex flex-wrap gap-2">
-                        {topics.map((topic) => (
-                          <li>
-                            <a
-                              href={`/article-category/${categorySlug(topic)}/`}
-                              class="inline-flex rounded-lg border border-border px-3.5 py-1.5 text-[14px] text-foreground transition hover:border-primary hover:text-primary"
-                            >
-                              {topic}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </nav>
-                  )
-                }
-
-                {/* Featured posts */}
+                {/* Featured posts — sticky top widget */}
                 {
                   featuredPosts.length > 0 && (
                     <nav aria-label="Featured posts">
                       <div class="mb-4 flex items-center gap-2">
-                        <span aria-hidden="true" class="text-sm leading-none text-[var(--primary)]">
-                          ✦
-                        </span>
+                        <svg class="sidebar-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="10,2 12.9,7.6 19,8.5 14.5,12.9 15.6,19 10,16 4.4,19 5.5,12.9 1,8.5 7.1,7.6"/>
+                        </svg>
                         <h2 class="text-[1.1rem] leading-tight font-bold text-foreground">
                           Featured Posts
                         </h2>
@@ -577,6 +443,87 @@ const tocFiltered = toc.filter(
                           />
                         ))}
                       </div>
+                    </nav>
+                  )
+                }
+
+                {/* Latest guides */}
+                {
+                  latestGuides.length > 0 && (
+                    <nav aria-labelledby="latest-guides-heading">
+                      <div class="mb-4 flex items-center gap-2">
+                        <svg class="sidebar-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M4 2h8l4 4v12a1 1 0 01-1 1H5a1 1 0 01-1-1V3a1 1 0 011-1z"/>
+                          <path d="M12 2v4h4M7 10h6M7 13h4"/>
+                        </svg>
+                        <h2
+                          id="latest-guides-heading"
+                          class="text-[1.1rem] leading-tight font-bold text-foreground"
+                        >
+                          Latest guides
+                        </h2>
+                      </div>
+                      <div class="flex flex-col gap-3">
+                        {latestGuides.map((guide) => (
+                          <div class="relative flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition hover:shadow-md">
+                            <div class="min-w-0 flex-1">
+                              <a
+                                href={`/articles/${postSlug(guide)}/`}
+                                class="line-clamp-2 text-[14px] leading-snug font-bold text-foreground after:absolute after:inset-0 hover:text-primary"
+                              >
+                                {guide.data.title}
+                              </a>
+                              <p class="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+                                <time datetime={guide.data.date.toISOString()}>
+                                  {formatDate(guide.data.date, "long")}
+                                </time>
+                                <span aria-hidden="true">·</span>
+                                <span>{getReadMinutes(guide)} min read</span>
+                              </p>
+                            </div>
+                            <Image
+                              src={guide.data.cover.src}
+                              alt={guide.data.cover.alt}
+                              widths={[108, 216]}
+                              sizes="108px"
+                              loading="lazy"
+                              decoding="async"
+                              class="h-[72px] w-[90px] shrink-0 rounded-lg object-cover"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </nav>
+                  )
+                }
+
+                {/* Topics */}
+                {
+                  topics.length > 0 && (
+                    <nav aria-labelledby="topics-heading-side">
+                      <div class="mb-4 flex items-center gap-2">
+                        <svg class="sidebar-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 5h14M3 10h10M3 15h7"/>
+                        </svg>
+                        <h2
+                          id="topics-heading-side"
+                          class="text-[1.1rem] leading-tight font-bold text-foreground"
+                        >
+                          Topics
+                        </h2>
+                      </div>
+                      <ul class="flex flex-wrap gap-2">
+                        {topics.map((topic) => (
+                          <li>
+                            <a
+                              href={`/article-category/${categorySlug(topic)}/`}
+                              class="inline-flex rounded-lg border border-border px-3.5 py-1.5 text-[14px] text-foreground transition hover:border-primary hover:text-primary"
+                            >
+                              {topic}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
                     </nav>
                   )
                 }
@@ -875,10 +822,6 @@ const tocFiltered = toc.filter(
 
   .fg-bc-current {
     color: var(--foreground);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 28ch;
   }
 
   .article-fg-category {
@@ -921,7 +864,7 @@ const tocFiltered = toc.filter(
     font-size: 1.0625rem;
     line-height: 1.65;
     color: var(--muted-foreground);
-    max-width: 54ch;
+    max-width: 100%;
   }
 
   .article-fg-meta {
@@ -1567,7 +1510,7 @@ const tocFiltered = toc.filter(
 
   .article-body :global(.product-box-footer) {
     padding: 1rem 1.5rem;
-    background: #fafaf8;
+    background: var(--surface);
   }
 
   .article-body :global(.product-box-cta) {
@@ -1575,8 +1518,8 @@ const tocFiltered = toc.filter(
     align-items: center;
     gap: 0.35rem;
     padding: 0.6rem 1.25rem;
-    background: var(--foreground);
-    color: #fff;
+    background: var(--primary);
+    color: var(--primary-foreground, #fff);
     border-radius: 8px;
     font-size: 0.875rem;
     font-weight: 600;
@@ -1585,8 +1528,8 @@ const tocFiltered = toc.filter(
   }
 
   .article-body :global(.product-box-cta:hover) {
-    background: var(--primary);
-    color: #fff;
+    background: color-mix(in srgb, var(--primary) 85%, var(--foreground));
+    color: var(--primary-foreground, #fff);
     text-decoration: none;
   }
 
@@ -1670,15 +1613,14 @@ const tocFiltered = toc.filter(
 
   .article-body :global(:is(ul, ol)) {
     margin: 1.5rem 0;
-    padding-left: 0;
-    font-size: 1rem;
+    padding-left: 2rem;
+    font-size: 1.1rem;
     line-height: 1.7;
   }
 
   .article-body :global(li) {
     margin: 0.55rem 0;
-    padding-left: 0.35rem;
-    font-size: 1rem;
+    font-size: 1.1rem;
     color: color-mix(in srgb, var(--foreground) 92%, transparent);
   }
 
@@ -1721,10 +1663,10 @@ const tocFiltered = toc.filter(
   /* ── Further reading card ── */
   :global(.further-reading-wrap) {
     margin: 2.5rem 0;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1.25rem 1.5rem;
-    background: var(--surface);
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
   }
 
   :global(.further-reading-wrap .fr-heading) {
@@ -1878,5 +1820,91 @@ const tocFiltered = toc.filter(
   .article-fg-body ::-webkit-scrollbar-thumb {
     background: rgba(26, 39, 68, 0.2);
     border-radius: 4px;
+  }
+
+  /* ── Sidebar section icons ── */
+  .sidebar-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    color: var(--primary);
+    transition: transform 300ms ease;
+  }
+
+  /* ── Prev / Next article navigation ── */
+  .article-prevnext {
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 40rem) {
+    .article-prevnext {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .article-prevnext-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    background: var(--surface);
+    transition: border-color 180ms, background 180ms;
+  }
+
+  .article-prevnext-item:hover {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+  }
+
+  .article-prevnext-item--next {
+    justify-content: flex-end;
+  }
+
+  .article-prevnext-thumb {
+    width: 3.5rem;
+    height: 3.5rem;
+    flex-shrink: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--border);
+  }
+
+  .article-prevnext-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .article-prevnext-text--next {
+    text-align: right;
+  }
+
+  .article-prevnext-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary);
+    display: block;
+  }
+
+  .article-prevnext-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--foreground);
+    display: block;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
 </style>
