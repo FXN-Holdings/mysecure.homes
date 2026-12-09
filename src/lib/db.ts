@@ -5,6 +5,13 @@
  */
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import catalog from "../../data/catalog.json";
+// Local background-removed images (scripts/bulk-remove-product-bg.mjs), keyed by product slug.
+// Kept out of catalog.json since that file is overwritten on every AtroPIM sync.
+import imageOverrides from "../../data/product-image-overrides.json";
+
+const overriddenImageUrl = (
+  (imageOverrides as { products?: Record<string, { path: string }> }).products ?? {}
+);
 
 // Columns the pages use. Every table exists even when the export has no rows for it.
 const tables = {
@@ -41,8 +48,12 @@ for (const [table, columns] of Object.entries(tables)) {
   const insert = sqlite.prepare(
     `INSERT INTO ${table} VALUES (${columns.map(() => "?").join(", ")})`,
   );
-  for (const row of (catalog as unknown as Record<string, Record<string, SQLInputValue>[]>)[table])
+  for (let row of (catalog as unknown as Record<string, Record<string, SQLInputValue>[]>)[table]) {
+    if (table === "products" && typeof row.slug === "string" && overriddenImageUrl[row.slug]) {
+      row = { ...row, image_url: overriddenImageUrl[row.slug].path };
+    }
     insert.run(...columns.map((c) => row[c] ?? null));
+  }
 }
 sqlite.exec(`
   CREATE INDEX idx_products_brand ON products(brand_id);

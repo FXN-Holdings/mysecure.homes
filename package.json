@@ -33,7 +33,8 @@
     "astro": "astro",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "start": "node dist/server/entry.mjs"
+    "start": "node dist/server/entry.mjs",
+    "images:remove-bg": "node --env-file=.env.local scripts/bulk-remove-product-bg.mjs"
   },
   "overrides": {
     "yaml": "^2.8.3"
