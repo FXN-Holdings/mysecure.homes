@@ -61,10 +61,17 @@ export const articleNavigation = categories.map((category) => ({
   href: `/article-category/${categorySlugs[category]}/`,
 }));
 
+const productFooterLabelOverrides: Record<string, string> = {
+  "Smart Plugs and Outlets": "Plugs & Outlets",
+  "Home Security Systems": "Security Systems",
+  "Smart Locks and Entry": "Smart Locks",
+  "Smart Home Technology": "Home Technology",
+};
+
 export const productNavigation = productCategories
   .filter((cat) => cat.parentSlug === null)
   .map((cat) => ({
-    label: cat.title,
+    label: productFooterLabelOverrides[cat.title] ?? cat.title,
     href: `/categories/${cat.slug}/`,
   }));
 
