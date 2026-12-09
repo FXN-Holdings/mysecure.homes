@@ -242,7 +242,9 @@ const structuredData = [
                   Contents
                 </h2>
                 <ul>
-                  {toc.map((entry) => (
+                  {toc
+                    .filter((entry) => !/^\s*(sources?|useful\s+resources?)\s*$/i.test(entry.html.replace(/<[^>]+>/g, '')))
+                    .map((entry) => (
                     <li class="border-b-0">
                       <a
                         href={`#${entry.id}`}
