@@ -6,7 +6,6 @@ import { getCollection } from "astro:content";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import ProductTile from "@/components/ProductTile.astro";
 import Pagination from "@/components/Pagination.astro";
 import { siteConfig } from "@/config/site";
 import { visiblePosts } from "@/lib/posts";
@@ -23,6 +22,7 @@ interface ProductRow {
   brand_name: string | null;
   brand_slug: string | null;
   min_price: number | null;
+  retailers: number;
 }
 
 interface CategoryRow { name: string; slug: string; count: number }
@@ -43,13 +43,13 @@ const sort          = url.searchParams.get("sort") ?? "title";
 const page         = Math.min(1000, Math.max(1, parseInt(url.searchParams.get("page") ?? "1", 10) || 1));
 const offset       = (page - 1) * PAGE_SIZE;
 
-const sortMap: Record<string, string> = {
-  "title":      "p.title ASC",
-  "price-asc":  "min_price ASC NULLS LAST",
-  "price-desc": "min_price DESC NULLS LAST",
-  "newest":     "p.id DESC",
-};
-const orderBy = sortMap[Object.hasOwn(sortMap, sort) ? sort : "title"];
+const sortOptions = [
+  { value: "title",      label: "Name A–Z",           order: "p.title ASC" },
+  { value: "price-asc",  label: "Price: low to high", order: "min_price ASC NULLS LAST" },
+  { value: "price-desc", label: "Price: high to low", order: "min_price DESC NULLS LAST" },
+  { value: "newest",     label: "Newest first",       order: "p.id DESC" },
+];
+const currentSort = sortOptions.find((o) => o.value === sort) ?? sortOptions[0];
 
 if (db) {
   // Build dynamic WHERE
@@ -87,21 +87,21 @@ if (db) {
       `SELECT p.id, p.slug, p.title, p.image_url,
               c.name AS category_name, c.slug AS category_slug,
               b.name AS brand_name, b.slug AS brand_slug,
-              MIN(o.price) AS min_price
+              MIN(o.price) AS min_price, COUNT(DISTINCT o.retailer) AS retailers
        FROM products p
        LEFT JOIN product_categories c ON c.id = p.category_id
        LEFT JOIN brands b ON b.id = p.brand_id
        LEFT JOIN offers o ON o.product_id = p.id AND o.in_stock = 1
        ${where}
        GROUP BY p.id
-       ORDER BY ${orderBy}
+       ORDER BY ${currentSort.order}
        LIMIT ? OFFSET ?`,
     )
     .bind(...args, PAGE_SIZE, offset)
     .all<ProductRow>();
   products = productRows.results ?? [];
 
-  // Sidebar: main categories only, each counting its subcategories' products too
+  // Main categories only, each counting its subcategories' products too
   const catRows = await db
     .prepare(
       `SELECT c.name, c.slug, COUNT(p.id) AS count
@@ -121,7 +121,7 @@ if (db) {
     .filter((c) => c.count > 0)
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
-  // Sidebar: brands with product counts
+  // Brands with product counts
   const brandRows = await db
     .prepare(
       `SELECT b.id, b.name, b.slug, COUNT(p.id) AS count
@@ -136,37 +136,56 @@ if (db) {
 
 const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
-// Helper: build a URL preserving other params but changing one
-const filterHref = (key: string, value: string) => {
-  const p = new URLSearchParams(url.searchParams);
-  if (value) p.set(key, value);
-  else p.delete(key);
-  p.delete("page"); // reset to page 1 on filter change
-  const qs = p.toString();
-  return `/all-products${qs ? `?${qs}` : ""}`;
+// Every link that changes the list lands back on the toolbar, not the top of the page.
+const listHref = (params: URLSearchParams) => {
+  const qs = params.toString();
+  return `/all-products${qs ? `?${qs}` : ""}#products`;
 };
+const withParams = (edit: (p: URLSearchParams) => void) => {
+  const p = new URLSearchParams(url.searchParams);
+  p.delete("page"); // a new filter or sort starts again at page 1
+  edit(p);
+  return listHref(p);
+};
+const sortHref = (value: string) => withParams((p) => (value === "title" ? p.delete("sort") : p.set("sort", value)));
+const removeHref = (key: string, value: string) =>
+  withParams((p) => {
+    const kept = p.getAll(key).filter((v) => v !== value);
+    p.delete(key);
+    kept.forEach((v) => p.append(key, v));
+  });
+// A category tile shows that category alone, or clears it when it is the only one selected.
+const tileHref = (slug: string) =>
+  withParams((p) => {
+    const only = categorySlugs.length === 1 && categorySlugs[0] === slug;
+    p.delete("category");
+    if (!only) p.set("category", slug);
+  });
 const pageHref = (n: number) => {
   const p = new URLSearchParams(url.searchParams);
   if (n > 1) p.set("page", String(n));
   else p.delete("page");
-  const qs = p.toString();
-  return `/all-products${qs ? `?${qs}` : ""}`;
+  return listHref(p);
 };
 
 const allPosts = visiblePosts(await getCollection("posts"));
 
-// The hub (category guide, most-compared list, brands, FAQ) only renders on the plain listing. Filtered,
+// The hub (most-compared list, category guide, brands, FAQ) only renders on the plain listing. Filtered,
 // sorted and paged variants all canonicalise to /all-products/, so repeating it there would add nothing.
 const isHub = page === 1 && sort === "title" && !categorySlugs.length && !brandSlugs.length;
+const hasFilters = categorySlugs.length > 0 || brandSlugs.length > 0;
 
 const usd = (n: number) => `$${n % 1 === 0 ? n.toFixed(0) : n.toFixed(2)}`;
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const listSentence = (items: string[]) =>
   items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+const priceRangeLabel = (r: { lo: number; hi: number } | null) =>
+  r ? (r.lo === r.hi ? usd(r.lo) : `${usd(r.lo)} – ${usd(r.hi)}`) : null;
 
 interface CatalogRow {
   slug: string;
   title: string;
+  image_url: string | null;
   noindex: number | null;
   category_slug: string | null;
   brand_name: string | null;
@@ -177,7 +196,8 @@ interface CatalogRow {
 
 const { results: catalogRows } = await db
   .prepare(
-    `SELECT p.slug, p.title, p.noindex, c.slug AS category_slug, b.name AS brand_name, b.slug AS brand_slug,
+    `SELECT p.slug, p.title, p.image_url, p.noindex, c.slug AS category_slug,
+            b.name AS brand_name, b.slug AS brand_slug,
             MIN(o.price) AS min_price, COUNT(DISTINCT o.retailer) AS retailers
      FROM products p
      LEFT JOIN product_categories c ON c.id = p.category_id
@@ -203,6 +223,22 @@ const brandTotal = brands.length;
 const comparedCount = catalogRows.filter((r) => Number(r.retailers) >= 2).length;
 const pricedCount = catalogRows.filter((r) => r.min_price != null).length;
 const retailerNames = retailerRows.map((r) => r.retailer);
+
+// One accent per top-level category, from the site palette. The tile, the card dot and the filter chip
+// all carry the same hue, so a category reads the same everywhere on the page.
+const categoryAccents: Record<string, string> = {
+  "security-systems": "startup",
+  "outdoor-cameras": "market",
+  "indoor-cameras": "ai",
+  "smart-locks-and-entry": "violet-glow",
+  "smart-home": "ev",
+  "smart-home-automation": "science",
+  "smart-plugs-4": "hot",
+};
+const accentOf = (rootSlug: string | null | undefined) =>
+  `var(--${(rootSlug && categoryAccents[rootSlug]) || "primary"})`;
+const rootOf = new Map<string, string>();
+for (const cat of categories) for (const s of descendantSlugs(cat.slug)) rootOf.set(s, cat.slug);
 
 // Each top-level product category's own summary, written for this page; the legacy category copy in
 // productCategories is marketing text from the old store and reads as filler here.
@@ -254,14 +290,20 @@ const categoryGuide = categories.map((cat) => {
     }))
     .filter((child) => child.count > 0)
     .sort((a, b) => b.count - a.count);
+  // The tile's photo: the product in this category offered at the most stores.
+  const cover = rows
+    .filter((r) => r.image_url && !r.noindex)
+    .sort((a, b) => Number(b.retailers) - Number(a.retailers) || a.title.localeCompare(b.title))[0];
   const guide = categoryGuides[cat.slug];
   return {
     ...cat,
+    accent: accentOf(cat.slug),
     blurb: categoryBlurbs[cat.slug],
     brandCount: brandCounts.size,
     priceRange: prices.length ? { lo: Math.min(...prices), hi: Math.max(...prices) } : null,
     topBrands: [...brandCounts.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 3),
     children,
+    cover: cover ? { src: cover.image_url!, alt: cover.title } : null,
     guide: guide && guideCounts.get(guide.label) ? { ...guide, count: guideCounts.get(guide.label)! } : null,
   };
 });
@@ -270,8 +312,21 @@ const mostCompared = catalogRows
   .filter((r) => !r.noindex && Number(r.retailers) >= 2)
   .sort((a, b) => Number(b.retailers) - Number(a.retailers) || a.title.localeCompare(b.title))
   .slice(0, 10);
+const maxStores = Math.max(1, ...mostCompared.map((r) => Number(r.retailers)));
 
 const topBrands = brands.slice(0, 16);
+
+// The filters currently applied, as removable chips.
+const categoryName = new Map(categories.map((c) => [c.slug, c.name]));
+const brandName = new Map(brands.map((b) => [b.slug, b.name]));
+const activeFilters = [
+  ...categorySlugs.map((slug) => ({
+    label: categoryName.get(slug) ?? slug,
+    href: removeHref("category", slug),
+    accent: accentOf(slug),
+  })),
+  ...brandSlugs.map((slug) => ({ label: brandName.get(slug) ?? slug, href: removeHref("brand", slug), accent: null })),
+];
 
 const faqs = [
   {
@@ -288,7 +343,7 @@ const faqs = [
   },
   {
     q: "How do I narrow down the list?",
-    a: "Tick one or more categories or brands in the filters and press Apply filters; the list then shows only matching products, and you can sort by name, price or newest. The filters work without JavaScript, and each category also has its own page with subcategories and buying advice.",
+    a: "Pick a category tile to see that part of the catalog, or open Category and Brand above the list to tick several at once and press Show results. Sort by name, price or newest. The filters work without JavaScript, and each category also has its own page with subcategories and buying advice.",
   },
   {
     q: "I'm not sure which product I need. Where should I start?",
@@ -354,264 +409,357 @@ const structuredData: Record<string, unknown>[] = [
   <main id="content" class="min-h-screen">
 
     <!-- Page header -->
-    <section class="mx-auto max-w-site px-5 pt-10 sm:px-6 lg:px-10">
-      <nav class="eyebrow text-muted-foreground" aria-label="Breadcrumb">
-        <a href="/" class="hover:text-foreground">Home</a>
-        {" / "}
-        <span aria-current="page">All Products</span>
+    <section class="mx-auto max-w-site px-5 pt-7 sm:px-6 lg:px-10">
+      <nav aria-label="Breadcrumb" class="text-[13px] text-muted-foreground">
+        <ol class="flex items-center gap-1.5">
+          <li><a href="/" class="hover:text-foreground">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-foreground">All Products</li>
+        </ol>
       </nav>
-      <div class="opener rule-top mt-4 border-b border-border pt-4 pb-8">
-        <h1 class="font-display text-[2.5rem] leading-[0.95] font-bold tracking-tight">
-          All Products
-        </h1>
+      <div class="mt-5 grid grid-cols-1 gap-x-16 gap-y-4 pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-end">
+        <h1 class="text-[2.625rem] leading-[0.95] font-bold tracking-[-0.035em] sm:text-[3.5rem]">All Products</h1>
         {isHub ? (
-          <div class="mt-5 grid max-w-3xl gap-4 text-pretty text-lg leading-relaxed text-muted-foreground">
-            <p>
-              {siteConfig.name} tracks {productTotal} smart home security and automation products from{" "}
-              {brandTotal} brands: video doorbells, indoor and outdoor cameras, smart locks, alarm systems,
-              sensors, plugs and lighting. For {comparedCount} of them we compare current offers from two or
-              more retailers, so you can see the lowest price before you click through.
-            </p>
-            <p>
-              Use the filters to narrow by category or brand. Below the listings you'll find what each
-              category covers, the products compared at the most stores, and how our price comparison works.
-            </p>
+          <div class="max-w-[38rem] text-pretty text-[1.0625rem] leading-relaxed text-muted-foreground">
+            {productTotal} smart home security and automation products from {brandTotal} brands. For{" "}
+            {comparedCount} of them we compare current offers from two or more retailers, so you can see the
+            lowest price before you click through. Start with a category, or filter the full list by brand.
           </div>
         ) : (
-          <div class="mt-3 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            {totalCount > 0 ? `${totalCount} products` : "Browse"}{categorySlugs.length || brandSlugs.length ? " matching your filters" : ""}, or start from a <a href="/categories/" class="text-primary hover:underline">category</a>.
+          <div class="max-w-[38rem] text-pretty text-[1.0625rem] leading-relaxed text-muted-foreground">
+            {totalCount > 0 ? plural(totalCount, "product") : "No products"}
+            {hasFilters ? " match your filters" : ""}. Each one links to a page comparing its current prices
+            across stores.
           </div>
         )}
       </div>
     </section>
 
-    <!-- Layout: sidebar + grid -->
-    <div class="mx-auto max-w-site px-5 pt-8 pb-20 sm:px-6 lg:grid lg:grid-cols-[240px_1fr] lg:gap-10 lg:px-10">
-
-      <!-- ── Sidebar ── -->
-      <aside class="mb-8 lg:mb-0" aria-label="Product filters">
-
-        <!-- Category and brand: multi-select checkbox dropdowns in one form; works with JS off -->
-        <form method="get" action="/all-products">
-          <input type="hidden" name="sort" value={sort} />
-
-          {categories.length > 0 && (
-            <details class="group mb-6" open>
-              <summary class="eyebrow mb-1 flex cursor-pointer list-none items-center justify-between text-muted-foreground marker:content-none [&::-webkit-details-marker]:hidden">
-                <span>Category{categorySlugs.length > 0 ? ` (${categorySlugs.length})` : ""}</span>
-                <svg
-                  class="h-3 w-3 flex-shrink-0 opacity-60 transition-transform duration-150 group-open:rotate-180"
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </summary>
-              <ul class="mt-2 space-y-0.5 text-sm">
-                {categories.map((cat) => (
-                  <li>
-                    <label class="flex cursor-pointer items-center justify-between gap-2 rounded px-2 py-1.5 transition-colors hover:bg-muted">
-                      <span class="flex min-w-0 items-center gap-2">
-                        <input
-                          type="checkbox"
-                          name="category"
-                          value={cat.slug}
-                          checked={categorySlugs.includes(cat.slug)}
-                          class="h-4 w-4 shrink-0 rounded border-border-strong text-primary accent-primary"
-                        />
-                        <span class="truncate">{cat.name}</span>
-                      </span>
-                      <span class="flex-none font-mono text-xs tabular-nums text-muted-foreground">{cat.count}</span>
-                    </label>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-
-          {brands.length > 0 && (
-            <details class="group mb-6" open={brandSlugs.length > 0}>
-              <summary class="eyebrow mb-1 flex cursor-pointer list-none items-center justify-between text-muted-foreground marker:content-none [&::-webkit-details-marker]:hidden">
-                <span>Brand{brandSlugs.length > 0 ? ` (${brandSlugs.length})` : ""}</span>
-                <svg
-                  class="h-3 w-3 flex-shrink-0 opacity-60 transition-transform duration-150 group-open:rotate-180"
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </summary>
-              <ul class="mt-2 max-h-64 space-y-0.5 overflow-y-auto pr-1 text-sm">
-                {brands.map((brand) => (
-                  <li>
-                    <label class="flex cursor-pointer items-center justify-between gap-2 rounded px-2 py-1.5 transition-colors hover:bg-muted">
-                      <span class="flex min-w-0 items-center gap-2">
-                        <input
-                          type="checkbox"
-                          name="brand"
-                          value={brand.slug}
-                          checked={brandSlugs.includes(brand.slug)}
-                          class="h-4 w-4 shrink-0 rounded border-border-strong text-primary accent-primary"
-                        />
-                        <span class="truncate">{brand.name}</span>
-                      </span>
-                      <span class="flex-none font-mono text-xs tabular-nums text-muted-foreground">{brand.count}</span>
-                    </label>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-
-          <button type="submit" class="button-primary flex w-full items-center justify-center px-4 py-2 text-sm font-semibold">
-            Apply filters
-          </button>
-        </form>
-
-        <!-- Clear filters -->
-        {(categorySlugs.length > 0 || brandSlugs.length > 0 || sort !== "title") && (
-          <a href="/all-products" class="mt-3 inline-block text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground">
-            Clear all filters
-          </a>
-        )}
-
-        <!-- Sort -->
-        <div class="mt-8">
-          <h2 class="eyebrow mb-3 text-muted-foreground">Sort by</h2>
-          <ul class="space-y-0.5 text-sm">
-            {[
-              { value: "title",      label: "Name A–Z" },
-              { value: "price-asc",  label: "Price: low to high" },
-              { value: "price-desc", label: "Price: high to low" },
-              { value: "newest",     label: "Newest first" },
-            ].map(opt => (
-              <li>
+    <!-- Category mosaic: the main way into the catalog -->
+    {categoryGuide.length > 0 && (
+      <nav class="mx-auto max-w-site px-5 sm:px-6 lg:px-10" aria-label="Shop by category">
+        <ul class="mosaic">
+          {categoryGuide.map((cat, i) => {
+            const active = categorySlugs.includes(cat.slug);
+            return (
+              <li class:list={["tile-cell", i === 0 && "is-lead"]}>
                 <a
-                  href={filterHref("sort", opt.value)}
-                  class:list={[
-                    "block border-l-2 py-1.5 pl-3 transition-colors",
-                    sort === opt.value
-                      ? "border-primary font-semibold text-primary"
-                      : "border-transparent text-foreground/70 hover:border-border-strong hover:text-foreground",
-                  ]}
-                  aria-current={sort === opt.value ? "page" : undefined}
+                  href={tileHref(cat.slug)}
+                  class="tile"
+                  style={`--accent: ${cat.accent}`}
+                  aria-current={active ? "true" : undefined}
                 >
-                  {opt.label}
+                  <span class="tile-name">{cat.name}</span>
+                  <span class="tile-meta">
+                    <span class="tile-count">{plural(cat.count, "product")}</span>
+                    {cat.priceRange && <span class="tile-range">{priceRangeLabel(cat.priceRange)}</span>}
+                    {i === 0 && cat.children.length > 0 && (
+                      <span class="tile-children">{cat.children.slice(0, 4).map((c) => c.title).join(" · ")}</span>
+                    )}
+                  </span>
+                  {cat.cover && (
+                    <span class="tile-well" aria-hidden="true">
+                      <img src={cat.cover.src} alt="" loading={i < 3 ? "eager" : "lazy"} decoding="async" width="400" height="400" />
+                    </span>
+                  )}
+                  {active && (
+                    <span class="tile-check" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7" /></svg>
+                    </span>
+                  )}
                 </a>
               </li>
-            ))}
-          </ul>
-        </div>
-      </aside>
+            );
+          })}
+        </ul>
+      </nav>
+    )}
 
-      <!-- ── Product grid ── -->
-      <div>
+    <!-- Toolbar + product grid -->
+    <section id="products" class="products-anchor mt-10" aria-labelledby="products-heading">
+      <h2 id="products-heading" class="sr-only">Products</h2>
+      <div class="toolbar sticky z-20 border-y border-border bg-background">
+        <div class="relative mx-auto flex max-w-site flex-wrap items-center gap-2 px-5 py-3 sm:px-6 lg:px-10">
+          <form method="get" action="/all-products#products" class="contents" data-filter-form>
+            {sort !== "title" && <input type="hidden" name="sort" value={sort} />}
+
+            {categories.length > 0 && (
+              <details class="tb-menu sm:relative" data-menu>
+                <summary class="tb-pill" data-active={categorySlugs.length > 0 ? "" : undefined}>
+                  Category
+                  {categorySlugs.length > 0 && <span class="tb-badge">{categorySlugs.length}</span>}
+                  <svg class="tb-chevron" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </summary>
+                <div class="tb-panel sm:w-80">
+                  <fieldset>
+                    <legend class="sr-only">Categories</legend>
+                    <ul class="tb-list">
+                      {categories.map((cat) => (
+                        <li>
+                          <label class="tb-option">
+                            <input type="checkbox" name="category" value={cat.slug} checked={categorySlugs.includes(cat.slug)} />
+                            <span class="tb-dot" style={`--accent: ${accentOf(cat.slug)}`} aria-hidden="true"></span>
+                            <span class="min-w-0 flex-1 truncate">{cat.name}</span>
+                            <span class="tb-num">{cat.count}</span>
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                  </fieldset>
+                  <div class="tb-actions">
+                    <button type="submit" class="button-primary px-4 py-2 text-sm font-semibold">Show results</button>
+                  </div>
+                </div>
+              </details>
+            )}
+
+            {brands.length > 0 && (
+              <details class="tb-menu sm:relative" data-menu>
+                <summary class="tb-pill" data-active={brandSlugs.length > 0 ? "" : undefined}>
+                  Brand
+                  {brandSlugs.length > 0 && <span class="tb-badge">{brandSlugs.length}</span>}
+                  <svg class="tb-chevron" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </summary>
+                <div class="tb-panel sm:w-80">
+                  <label class="tb-search" hidden data-brand-search-wrap>
+                    <span class="sr-only">Find a brand</span>
+                    <input type="search" placeholder="Find a brand" autocomplete="off" data-brand-search />
+                  </label>
+                  <fieldset>
+                    <legend class="sr-only">Brands</legend>
+                    <ul class="tb-list" data-brand-list>
+                      {brands.map((brand) => (
+                        <li data-name={brand.name.toLowerCase()}>
+                          <label class="tb-option">
+                            <input type="checkbox" name="brand" value={brand.slug} checked={brandSlugs.includes(brand.slug)} />
+                            <span class="min-w-0 flex-1 truncate">{brand.name}</span>
+                            <span class="tb-num">{brand.count}</span>
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                    <div class="px-2 py-3 text-sm text-muted-foreground" hidden data-brand-empty>No brand matches that name.</div>
+                  </fieldset>
+                  <div class="tb-actions">
+                    <button type="submit" class="button-primary px-4 py-2 text-sm font-semibold">Show results</button>
+                  </div>
+                </div>
+              </details>
+            )}
+          </form>
+
+          <details class="tb-menu sm:relative" data-menu>
+            <summary class="tb-pill">
+              <span><span class="text-muted-foreground">Sort:</span> {currentSort.label}</span>
+              <svg class="tb-chevron" viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </summary>
+            <div class="tb-panel sm:w-60">
+              <ul class="tb-list">
+                {sortOptions.map((opt) => (
+                  <li>
+                    <a href={sortHref(opt.value)} class="tb-option" aria-current={opt.value === currentSort.value ? "true" : undefined}>
+                      <span class="min-w-0 flex-1">{opt.label}</span>
+                      {opt.value === currentSort.value && (
+                        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
+                      )}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+
+          <div class="ml-auto text-sm text-muted-foreground tabular-nums" aria-live="polite">
+            {totalCount > 0 ? <>{offset + 1}–{Math.min(offset + products.length, totalCount)} of {totalCount}</> : "0 results"}
+          </div>
+        </div>
+
+        {activeFilters.length > 0 && (
+          <div class="mx-auto flex max-w-site flex-wrap items-center gap-2 px-5 pb-3 sm:px-6 lg:px-10">
+            {activeFilters.map((f) => (
+              <a href={f.href} class="chip" aria-label={`Remove filter: ${f.label}`}>
+                {f.accent && <span class="tb-dot" style={`--accent: ${f.accent}`} aria-hidden="true"></span>}
+                {f.label}
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+              </a>
+            ))}
+            <a href={listHref(new URLSearchParams(sort !== "title" ? { sort } : {}))} class="ml-1 text-sm font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground">
+              Clear all
+            </a>
+          </div>
+        )}
+      </div>
+
+      <div class="mx-auto max-w-site px-5 pt-8 pb-20 sm:px-6 lg:px-10">
         {products.length === 0 ? (
-          <div class="py-16 text-center">
-            <div class="text-lg font-semibold">No products found</div>
-            <div class="mt-2 text-muted-foreground text-sm">Try a different category or brand.</div>
-            <a href="/all-products" class="mt-4 inline-block text-sm text-primary hover:underline">Clear filters</a>
+          <div class="mx-auto max-w-md py-16 text-center">
+            <div class="text-xl font-semibold tracking-[-0.01em]">No products match these filters</div>
+            <div class="mt-2 text-pretty text-muted-foreground">
+              {categorySlugs.length && brandSlugs.length
+                ? "None of the selected brands make products in the selected categories. Remove a brand or a category to widen the list."
+                : "Try removing a filter, or pick a different category above."}
+            </div>
+            <a href="/all-products#products" class="button-primary mt-6 inline-flex px-4 py-2 text-sm font-semibold">Show all products</a>
           </div>
         ) : (
           <>
-            <!-- Results bar -->
-            <div class="mb-5 flex items-center justify-between gap-4">
-              <div class="text-sm text-muted-foreground">
-                Showing {offset + 1}–{Math.min(offset + products.length, totalCount)} of {totalCount}
-              </div>
-              {totalPages > 1 && (
-                <div class="text-sm text-muted-foreground">Page {page} of {totalPages}</div>
-              )}
-            </div>
-
-            <!-- Grid -->
-            <ul class="grid-cards col-rules-2-4 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-              {products.map((product, i) => (
-                <li>
-                  <ProductTile
-                    slug={product.slug}
-                    title={product.title}
-                    image_url={product.image_url}
-                    category_name={product.category_name}
-                    brand_name={product.brand_name}
-                    min_price={product.min_price}
-                    eager={i < 4}
-                  />
-                </li>
-              ))}
+            <ul class="grid-cards grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+              {products.map((product, i) => {
+                const root = product.category_slug ? rootOf.get(product.category_slug) : null;
+                const stores = Number(product.retailers);
+                return (
+                  <li>
+                    <a href={`/products/${product.slug}/`} class="pcard">
+                      <span class="pcard-frame">
+                        {product.image_url ? (
+                          <img
+                            src={product.image_url}
+                            alt=""
+                            width="600"
+                            height="600"
+                            loading={i < 5 ? "eager" : "lazy"}
+                            decoding="async"
+                          />
+                        ) : (
+                          <span class="text-xs text-muted-foreground">No photo</span>
+                        )}
+                      </span>
+                      {product.category_name && (
+                        <span class="pcard-cat">
+                          <span class="tb-dot" style={`--accent: ${accentOf(root)}`} aria-hidden="true"></span>
+                          <span class="truncate">{product.category_name}</span>
+                        </span>
+                      )}
+                      <span class="pcard-title">{product.title}</span>
+                      {product.brand_name && <span class="pcard-brand">{product.brand_name}</span>}
+                      <span class="pcard-price">
+                        {product.min_price != null ? (
+                          <>
+                            <span class="font-semibold text-foreground">From {usd(product.min_price)}</span>
+                            {stores >= 2 && <span class="text-muted-foreground">{stores} stores</span>}
+                          </>
+                        ) : (
+                          <span class="text-muted-foreground">No current offers</span>
+                        )}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
 
-            <!-- Pagination -->
-            <div class="mt-14 border-t border-border pt-8">
-              <Pagination page={page} totalPages={totalPages} hrefFor={pageHref} />
-            </div>
+            {totalPages > 1 && (
+              <div class="mt-14 border-t border-border pt-8">
+                <Pagination page={page} totalPages={totalPages} hrefFor={pageHref} />
+              </div>
+            )}
           </>
         )}
       </div>
-    </div>
+    </section>
 
-    {isHub && categoryGuide.length > 0 && (
-      <section class="bg-surface py-16 md:py-20" aria-labelledby="category-guide-heading">
-        <div class="mx-auto max-w-site px-5 sm:px-6 lg:px-10">
-          <div class="max-w-2xl">
-            <h2 id="category-guide-heading" class="hub-title">Shop by category</h2>
-            <div class="mt-3 text-muted-foreground md:text-[1.0625rem]">
-              What each part of the catalog covers, its price range today, and the brands with the most
-              products in it.
+    {isHub && mostCompared.length > 0 && (
+      <section class="mx-auto max-w-site px-5 sm:px-6 lg:px-10" aria-labelledby="compared-heading">
+        <div class="grid grid-cols-1 gap-x-16 gap-y-6 border-t border-border pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <div>
+            <h2 id="compared-heading" class="hub-title">Compared at the most stores</h2>
+            <div class="mt-3 max-w-[24rem] text-pretty leading-relaxed text-muted-foreground">
+              The products with offers from the most retailers right now, where comparing before you buy pays
+              off most.
             </div>
           </div>
-          <div class="mt-10 grid gap-x-12 gap-y-12 lg:grid-cols-2">
+          <table class="compare-table w-full text-left">
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                <th scope="col" class="w-[28%]">Stores</th>
+                <th scope="col" class="w-[18%] text-right">Lowest price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {mostCompared.map((product) => (
+                <tr>
+                  <td>
+                    <a href={`/products/${product.slug}/`} class="compare-link">{product.title}</a>
+                    {product.brand_name && <div class="mt-0.5 text-[13px] text-muted-foreground">{product.brand_name}</div>}
+                  </td>
+                  <td>
+                    <div class="flex items-center gap-3">
+                      <span class="w-5 tabular-nums">{product.retailers}</span>
+                      <span class="store-bar" aria-hidden="true">
+                        <span style={`width: ${(Number(product.retailers) / maxStores) * 100}%`}></span>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="text-right tabular-nums font-semibold">
+                    {product.min_price != null ? usd(product.min_price) : "—"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    {isHub && categoryGuide.length > 0 && (
+      <section class="mx-auto max-w-site px-5 pt-20 sm:px-6 lg:px-10" aria-labelledby="category-guide-heading">
+        <div class="grid grid-cols-1 gap-x-16 gap-y-6 border-t border-border pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <div>
+            <h2 id="category-guide-heading" class="hub-title">What each category covers</h2>
+            <div class="mt-3 max-w-[24rem] text-pretty leading-relaxed text-muted-foreground">
+              Its subcategories, today's price range, the brands with the most products in it, and the guides
+              that discuss it.
+            </div>
+          </div>
+          <div class="divide-y divide-border border-b border-border">
             {categoryGuide.map((cat) => (
-              <article class="border-t border-border pt-6" aria-labelledby={`cat-${cat.slug}`}>
-                <h3 id={`cat-${cat.slug}`} class="font-display text-xl font-semibold tracking-[-0.02em]">
-                  <a href={`/categories/${cat.slug}/`} class="hover:text-primary">{cat.name}</a>
-                </h3>
-                <div class="mt-1 font-mono text-xs tabular-nums text-muted-foreground">
-                  {plural(cat.count, "product")} / {plural(cat.brandCount, "brand")}
-                  {cat.priceRange && (
-                    <> / {cat.priceRange.lo === cat.priceRange.hi ? usd(cat.priceRange.lo) : `${usd(cat.priceRange.lo)} to ${usd(cat.priceRange.hi)}`}</>
-                  )}
-                </div>
-                {cat.blurb && (
-                  <div class="mt-3 text-[0.9375rem] leading-relaxed text-pretty text-muted-foreground">{cat.blurb}</div>
-                )}
-                {cat.children.length > 0 && (
-                  <ul class="mt-4 flex flex-wrap gap-2" aria-label={`${cat.name} subcategories`}>
-                    {cat.children.map((child) => (
-                      <li>
-                        <a
-                          href={`/categories/${child.slug}/`}
-                          class="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
-                        >
-                          {child.title}
-                          <span class="font-mono text-xs tabular-nums text-muted-foreground">{child.count}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {cat.topBrands.length > 0 && (
-                  <div class="mt-4 text-sm text-muted-foreground">
-                    Most products from{" "}
-                    {cat.topBrands.map((brand, i) => (
-                      <>
-                        {i > 0 && (i === cat.topBrands.length - 1 ? " and " : ", ")}
-                        <a href={`/brands/${brand.slug}/`} class="story-link text-foreground">{brand.name}</a>
-                      </>
-                    ))}
-                    .
+              <article class="guide-row" aria-labelledby={`cat-${cat.slug}`}>
+                <div>
+                  <h3 id={`cat-${cat.slug}`} class="flex items-center gap-2.5 text-lg font-semibold tracking-[-0.015em]">
+                    <span class="tb-dot is-lg" style={`--accent: ${cat.accent}`} aria-hidden="true"></span>
+                    <a href={`/categories/${cat.slug}/`} class="hover:text-primary">{cat.name}</a>
+                  </h3>
+                  <div class="mt-1.5 pl-5 text-[13px] tabular-nums text-muted-foreground">
+                    {plural(cat.count, "product")} · {plural(cat.brandCount, "brand")}
+                    {cat.priceRange && <> · {priceRangeLabel(cat.priceRange)}</>}
                   </div>
-                )}
-                <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                  <a href={`/categories/${cat.slug}/`} class="hub-more">Browse {plural(cat.count, "product")}</a>
-                  {cat.guide && (
-                    <a href={`/article-category/${cat.guide.slug}/`} class="hub-more">
-                      Read {plural(cat.guide.count, "guide")}
-                    </a>
+                </div>
+                <div>
+                  {cat.blurb && <div class="text-pretty leading-relaxed text-muted-foreground">{cat.blurb}</div>}
+                  {cat.children.length > 0 && (
+                    <ul class="mt-4 flex flex-wrap gap-2" aria-label={`${cat.name} subcategories`}>
+                      {cat.children.map((child) => (
+                        <li>
+                          <a href={`/categories/${child.slug}/`} class="chip">
+                            {child.title}
+                            <span class="tabular-nums text-muted-foreground">{child.count}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
                   )}
-                </p>
+                  {cat.topBrands.length > 0 && (
+                    <div class="mt-4 text-sm text-muted-foreground">
+                      Most products from{" "}
+                      {cat.topBrands.map((brand, i) => (
+                        <>
+                          {i > 0 && (i === cat.topBrands.length - 1 ? " and " : ", ")}
+                          <a href={`/brands/${brand.slug}/`} class="story-link text-foreground">{brand.name}</a>
+                        </>
+                      ))}
+                      .
+                    </div>
+                  )}
+                  <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                    <a href={`/categories/${cat.slug}/`} class="hub-more">Browse {plural(cat.count, "product")}</a>
+                    {cat.guide && (
+                      <a href={`/article-category/${cat.guide.slug}/`} class="hub-more">
+                        Read {plural(cat.guide.count, "guide")}
+                      </a>
+                    )}
+                  </div>
+                </div>
               </article>
             ))}
           </div>
@@ -619,70 +767,48 @@ const structuredData: Record<string, unknown>[] = [
       </section>
     )}
 
-    {isHub && mostCompared.length > 0 && (
-      <section class="mx-auto max-w-site px-5 pt-16 sm:px-6 lg:px-10" aria-labelledby="compared-heading">
-        <div class="max-w-2xl">
-          <h2 id="compared-heading" class="hub-title">Compared at the most stores</h2>
-          <div class="mt-3 text-muted-foreground md:text-[1.0625rem]">
-            The products with offers from the largest number of retailers right now, so the price spread is
-            widest and comparing pays off most.
-          </div>
-        </div>
-        <ol class="mt-9 grid gap-x-12 border-t border-border lg:grid-cols-2">
-          {mostCompared.map((product) => (
-            <li class="border-b border-border">
-              <a href={`/products/${product.slug}/`} class="group flex items-baseline justify-between gap-4 py-4">
-                <span class="min-w-0">
-                  <span class="hub-link block font-display text-[15px] leading-snug font-medium tracking-[-0.015em]">
-                    {product.title}
-                  </span>
-                  {product.brand_name && (
-                    <span class="mt-1 block text-sm text-muted-foreground">{product.brand_name}</span>
-                  )}
-                </span>
-                <span class="flex-none text-right font-mono text-xs tabular-nums text-muted-foreground">
-                  <span class="block text-foreground">{product.retailers} stores</span>
-                  {product.min_price != null && <span class="block">from {usd(product.min_price)}</span>}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </section>
-    )}
-
     {isHub && topBrands.length > 0 && (
-      <section class="mx-auto max-w-site px-5 pt-16 sm:px-6 lg:px-10" aria-labelledby="brands-heading">
-        <div class="max-w-2xl">
-          <h2 id="brands-heading" class="hub-title">Brands with the most products</h2>
-          <div class="mt-3 text-muted-foreground md:text-[1.0625rem]">
-            Each brand page lists every product we track from that maker, its price range and where to buy.
+      <section class="mx-auto max-w-site px-5 pt-20 sm:px-6 lg:px-10" aria-labelledby="brands-heading">
+        <div class="grid grid-cols-1 gap-x-16 gap-y-6 border-t border-border pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <div>
+            <h2 id="brands-heading" class="hub-title">Brands with the most products</h2>
+            <div class="mt-3 max-w-[24rem] text-pretty leading-relaxed text-muted-foreground">
+              Each brand page lists every product we track from that maker, its price range and where to buy.
+            </div>
+          </div>
+          <div>
+            <ul class="flex flex-wrap gap-2">
+              {topBrands.map((brand) => (
+                <li>
+                  <a href={`/brands/${brand.slug}/`} class="chip is-lg">
+                    {brand.name}
+                    <span class="tabular-nums text-muted-foreground">{brand.count}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-6">
+              <a href="/brands/" class="hub-more">All {brandTotal} brands</a>
+            </div>
           </div>
         </div>
-        <ul class="mt-7 flex flex-wrap gap-2">
-          {topBrands.map((brand) => (
-            <li>
-              <a
-                href={`/brands/${brand.slug}/`}
-                class="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-1.5 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
-              >
-                {brand.name}
-                <span class="font-mono text-xs tabular-nums text-muted-foreground">{brand.count}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p class="mt-6">
-          <a href="/brands/" class="hub-more">All {brandTotal} brands</a>
-        </p>
       </section>
     )}
 
     {isHub && (
-      <section class="mx-auto max-w-site px-5 pt-16 pb-20 sm:px-6 lg:px-10" aria-labelledby="faq-heading">
-        <div class="max-w-3xl border-t border-border pt-10">
-          <h2 id="faq-heading" class="hub-title">Common questions</h2>
-          <div class="mt-6 divide-y divide-border border-y border-border">
+      <section class="mx-auto max-w-site px-5 pt-20 pb-20 sm:px-6 lg:px-10" aria-labelledby="faq-heading">
+        <div class="grid grid-cols-1 gap-x-16 gap-y-8 border-t border-border pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.75fr)]">
+          <div class="faq-intro lg:self-start">
+            <h2 id="faq-heading" class="hub-title">FAQs</h2>
+            <div class="mt-3 max-w-[24rem] text-pretty leading-relaxed text-muted-foreground">
+              How prices are compared and kept current, why they differ between stores, and how to narrow the list.
+            </div>
+            <div class="mt-6 text-sm text-muted-foreground">
+              Still have a question?{" "}
+              <a href="/contact/" class="story-link font-semibold text-foreground">Contact us</a>
+            </div>
+          </div>
+          <div class="faq-list divide-y divide-border border-b border-border">
             {faqs.map((item) => (
               <details class="group py-4">
                 <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold marker:content-none">
@@ -702,7 +828,7 @@ const structuredData: Record<string, unknown>[] = [
                     <path d="M12 5v14M5 12h14" />
                   </svg>
                 </summary>
-                <p class="mt-3 text-pretty leading-relaxed text-muted-foreground">{item.a}</p>
+                <div class="mt-3 text-pretty leading-relaxed text-muted-foreground">{item.a}</div>
                 {item.link && (
                   <div class="mt-3 text-sm">
                     <a href={item.link.href} class="story-link text-foreground">{item.link.label}</a>
@@ -718,17 +844,382 @@ const structuredData: Record<string, unknown>[] = [
   <SiteFooter />
 </BaseLayout>
 
+<script>
+  // Progressive enhancement for the toolbar menus: one open at a time, close on outside click or Escape,
+  // and a name search in the long brand list. Without JavaScript the menus still open and the form submits.
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>("[data-menu]")];
+  menus.forEach((menu) =>
+    menu.addEventListener("toggle", () => {
+      if (menu.open) menus.forEach((other) => other !== menu && (other.open = false));
+    }),
+  );
+  document.addEventListener("click", (event) => {
+    menus.forEach((menu) => menu.open && !menu.contains(event.target as Node) && (menu.open = false));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const open = menus.find((menu) => menu.open);
+    if (!open) return;
+    open.open = false;
+    open.querySelector("summary")?.focus();
+  });
+
+  const search = document.querySelector<HTMLInputElement>("[data-brand-search]");
+  const wrap = document.querySelector<HTMLElement>("[data-brand-search-wrap]");
+  const items = [...document.querySelectorAll<HTMLElement>("[data-brand-list] > li")];
+  const empty = document.querySelector<HTMLElement>("[data-brand-empty]");
+  if (search && wrap) {
+    wrap.hidden = false;
+    search.addEventListener("input", () => {
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach((li) => {
+        const match = !q || (li.dataset.name ?? "").includes(q);
+        li.hidden = !match;
+        if (match) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    });
+  }
+</script>
+
 <style>
+  /* ── Category mosaic ── */
+  .mosaic {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+  .tile-cell { min-width: 0; }
+  .tile-cell.is-lead { grid-column: span 2; }
+  @media (min-width: 768px) {
+    .mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+    .tile-cell.is-lead { grid-column: span 3; }
+  }
+  @media (min-width: 1024px) {
+    .mosaic { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: 10.5rem; }
+    .tile-cell.is-lead { grid-column: span 2; grid-row: span 2; }
+  }
+
+  .tile {
+    --tint: 14%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: 100%;
+    min-height: 8.75rem;
+    overflow: hidden;
+    border-radius: 14px;
+    padding: 0.875rem 1rem;
+    background: color-mix(in oklch, var(--accent) var(--tint), var(--background));
+    transition: background-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+  }
+  .tile:hover { --tint: 20%; }
+  .tile[aria-current="true"] {
+    --tint: 22%;
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+  .is-lead .tile { min-height: 11rem; padding: 1.125rem 1.25rem; }
+  @media (min-width: 1024px) {
+    .tile { min-height: 0; padding: 1rem 1.125rem; }
+    .is-lead .tile { padding: 1.5rem 1.625rem; }
+  }
+
+  .tile-name {
+    position: relative;
+    z-index: 1;
+    max-width: 14ch;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .is-lead .tile-name { max-width: 12ch; font-size: 1.5rem; letter-spacing: -0.025em; line-height: 1.05; }
+  @media (min-width: 1024px) {
+    .tile-name { font-size: 1rem; }
+    .is-lead .tile-name { font-size: 2.125rem; }
+  }
+
+  .tile-meta {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    max-width: 62%;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+  }
+  .tile-count {
+    font-weight: 600;
+    color: color-mix(in oklch, var(--accent) 80%, var(--foreground));
+  }
+  .tile-range { color: var(--muted-foreground); white-space: nowrap; }
+  .tile-children {
+    display: none;
+    margin-top: 0.5rem;
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+  }
+  .is-lead .tile-meta { max-width: 55%; font-size: 0.875rem; }
+  @media (min-width: 1024px) {
+    .is-lead .tile-meta { font-size: 0.9375rem; }
+    .is-lead .tile-children { display: block; }
+  }
+
+  /* Product photos are shot on white: multiply drops the white into the tint in light mode. */
+  .tile-well {
+    position: absolute;
+    right: 0.625rem;
+    bottom: 0.625rem;
+    width: 3.5rem;
+    aspect-ratio: 1;
+  }
+  .is-lead .tile-well { width: 8.5rem; right: 1rem; bottom: 1rem; }
+  @media (min-width: 1024px) {
+    .tile-well { width: 5.75rem; }
+    .is-lead .tile-well { width: 15rem; right: 1.5rem; bottom: 1.5rem; }
+  }
+  .tile-well img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform 0.45s var(--ease-out);
+  }
+  .tile:hover .tile-well img { transform: scale(1.06); }
+  @media (max-width: 767px) {
+    /* Narrow tiles: the photo moves up beside the name so the price range has the full width. */
+    .tile-cell:not(.is-lead) .tile-well { top: 0.625rem; bottom: auto; }
+    .tile-cell:not(.is-lead) .tile-name { max-width: calc(100% - 3.75rem); }
+    .tile-cell:not(.is-lead) .tile-meta { max-width: none; }
+  }
+
+  .tile-check {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--background);
+  }
+
+  :global(:root[data-theme="dark"]) .tile-well,
+  :global(:root[data-theme="dark"]) .pcard-frame { background: oklch(0.97 0 0); }
+  :global(:root[data-theme="dark"]) .tile-well { border-radius: 10px; padding: 0.375rem; }
+  :global(:root[data-theme="dark"]) .tile-well img { mix-blend-mode: normal; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .tile-well,
+    :global(:root:not([data-theme="light"])) .pcard-frame { background: oklch(0.97 0 0); }
+    :global(:root:not([data-theme="light"])) .tile-well { border-radius: 10px; padding: 0.375rem; }
+    :global(:root:not([data-theme="light"])) .tile-well img { mix-blend-mode: normal; }
+  }
+
+  /* ── Toolbar ── */
+  .products-anchor { scroll-margin-top: var(--header-height); }
+  .toolbar { top: var(--header-height); }
+
+  .tb-menu > summary { list-style: none; }
+  .tb-menu > summary::-webkit-details-marker { display: none; }
+  .tb-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0 0.875rem 0 1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .tb-pill:hover { border-color: var(--foreground); }
+  .tb-pill[data-active] { border-color: var(--foreground); }
+  .tb-menu[open] > .tb-pill { border-color: var(--foreground); background: var(--muted); }
+  .tb-chevron { opacity: 0.6; transition: transform 0.18s var(--ease-out); }
+  .tb-menu[open] .tb-chevron { transform: rotate(180deg); }
+  .tb-badge {
+    display: grid;
+    place-items: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: var(--foreground);
+    color: var(--background);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tb-panel {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 1.25rem;
+    right: 1.25rem;
+    z-index: 30;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: var(--elev-lg);
+  }
+  @media (min-width: 640px) {
+    .tb-panel { left: 0; right: auto; }
+    .tb-menu:last-of-type > .tb-panel { left: auto; right: 0; }
+  }
+  .tb-list {
+    max-height: min(18rem, 50vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  .tb-option {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.375rem;
+    padding: 0.375rem 0.625rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background-color 0.12s;
+  }
+  .tb-option:hover { background: var(--muted); }
+  .tb-option[aria-current="true"] { font-weight: 600; color: var(--primary); }
+  .tb-option input {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    accent-color: var(--primary);
+  }
+  .tb-num {
+    flex: none;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  .tb-search { display: block; padding: 0.25rem 0.25rem 0.5rem; }
+  .tb-search[hidden] { display: none; }
+  .tb-search input {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--background);
+    font-size: 0.875rem;
+  }
+  .tb-search input:focus-visible { outline-offset: 0; }
+  .tb-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.375rem;
+    padding: 0.625rem 0.25rem 0.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .tb-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: none;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+  .tb-dot.is-lg { width: 0.625rem; height: 0.625rem; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .chip:hover { border-color: var(--primary); color: var(--primary); }
+  .chip.is-lg { min-height: 2.25rem; padding: 0 0.95rem; font-size: 0.875rem; }
+
+  /* ── Product card ── */
+  .pcard { display: flex; flex-direction: column; height: 100%; }
+  .pcard-frame {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+  }
+  .pcard-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 1.125rem;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .pcard:hover .pcard-frame img,
+  .pcard:focus-visible .pcard-frame img { transform: scale(1.045); }
+  .pcard-cat {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.875rem;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+  .pcard-title {
+    display: -webkit-box;
+    margin-top: 0.375rem;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    min-height: 2.7em;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+    text-wrap: pretty;
+    transition: color 0.2s var(--ease-out);
+  }
+  .pcard:hover .pcard-title,
+  .pcard:focus-visible .pcard-title { color: var(--primary); }
+  .pcard-brand { margin-top: 0.25rem; font-size: 0.8125rem; color: var(--muted-foreground); }
+  .pcard-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.625rem;
+    margin-top: auto;
+    padding-top: 0.625rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── Hub sections ── */
   .hub-title {
-    font-family: var(--font-display);
     letter-spacing: -0.02em;
     font-size: clamp(1.375rem, 2.4vw, 1.875rem);
     font-weight: 600;
     line-height: 1.15;
   }
-  .hub-link { transition: color 0.2s; }
-  .group:hover .hub-link,
-  .group:focus-visible .hub-link { color: var(--primary); }
   .hub-more {
     display: inline-flex;
     align-items: center;
@@ -749,4 +1240,56 @@ const structuredData: Record<string, unknown>[] = [
     transition: transform 0.2s var(--ease-out);
   }
   .hub-more:hover::after { transform: translateX(0.2rem); }
+
+  .compare-table { border-collapse: collapse; font-size: 0.9375rem; }
+  .compare-table th {
+    padding: 0 0 0.75rem;
+    border-bottom: 1px solid var(--border-strong);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+  .compare-table td {
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .compare-table td + td,
+  .compare-table th + th { padding-left: 1rem; }
+  .compare-link { font-weight: 500; line-height: 1.35; transition: color 0.2s; }
+  .compare-link:hover { color: var(--primary); }
+  .store-bar {
+    position: relative;
+    flex: 1;
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--muted);
+    overflow: hidden;
+  }
+  .store-bar > span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: inherit;
+    background: var(--primary);
+  }
+
+  .guide-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem 2.5rem;
+    padding: 1.75rem 0;
+  }
+  .guide-row:first-child { padding-top: 0; }
+  @media (min-width: 768px) {
+    .guide-row { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); }
+  }
+
+  /* The first question sits level with the heading instead of a rule's height below it. */
+  .faq-list > details:first-child { padding-top: 0; }
+  @media (min-width: 1024px) {
+    .faq-intro {
+      position: sticky;
+      top: calc(var(--header-height) + 2rem);
+    }
+  }
 </style>

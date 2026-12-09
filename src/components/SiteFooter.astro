@@ -35,7 +35,8 @@ const lastInFooter = <T extends { label: string }>(items: T[]) => [
   >
     <div>
       <p class="footer-description max-w-md text-sm leading-6 font-medium!"><a href="/" class="story-link">Mysecure.homes</a> {siteConfig.footerDescription}</p>
-      <div class="mt-5 -ml-2 flex flex-wrap gap-5 text-primary lg:gap-2.5 xl:gap-5">
+      <a href="mailto:contact@mysecure.homes" class="story-link mt-5 inline-block text-[1.3rem] leading-tight font-bold">contact@mysecure.homes</a>
+      <div class="mt-4 -ml-2 flex flex-wrap gap-5 text-primary lg:gap-2.5 xl:gap-5">
         {
           socials.map((item) => (
             <a
@@ -87,15 +88,15 @@ const lastInFooter = <T extends { label: string }>(items: T[]) => [
       </div>
 
       <div>
-        <h2 class="eyebrow text-muted-foreground">Useful Links</h2>
+        <h2 class="eyebrow text-muted-foreground">Company</h2>
         <ul class="mt-4 space-y-2 text-sm">
           <li><a href="/" class="story-link">Home</a></li>
-          <li><a href="/about/" class="story-link">About</a></li>
+          <li><a href="/about/" class="story-link">About Us</a></li>
           <li><a href="/articles/" class="story-link">Topics</a></li>
           <li><a href="/brands/" class="story-link">Brands</a></li>
           <li><a href="/all-products/" class="story-link">Products</a></li>
           <li><a href="/sitemap-index.xml" class="story-link">Sitemap</a></li>
-          <li><a href="/contact/" class="story-link">Contact</a></li>
+          <li><a href="/contact/" class="story-link">Contact Us</a></li>
         </ul>
       </div>
     </div>
