@@ -173,7 +173,7 @@ const structuredData = [
         <div class="mx-auto max-w-4xl space-y-5">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" class="text-sm text-muted-foreground">
-            <ol class="flex flex-wrap items-center gap-2">
+            <ol class="flex flex-wrap items-center gap-1.5">
               <li>
                 <a
                   href="/"
@@ -181,13 +181,17 @@ const structuredData = [
                   >Home</a
                 >
               </li>
-              <li aria-hidden="true">/</li>
+              <li aria-hidden="true" class="select-none">\</li>
               <li>
                 <a
                   href={categoryHref}
                   class="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
                   >{data.category}</a
                 >
+              </li>
+              <li aria-hidden="true" class="select-none">\</li>
+              <li class="line-clamp-1 max-w-[40ch] font-medium text-foreground">
+                {data.title}
               </li>
             </ol>
           </nav>
@@ -272,6 +276,18 @@ const structuredData = [
       {/* ── Article body + right sidebar ── */}
       <div class="mx-auto mt-12 max-w-site flex flex-col px-5 sm:px-6 lg:flex-row lg:px-10">
         <div class="article-main w-full min-w-0 lg:w-3/5 xl:w-2/3 xl:pe-20">
+          {/* Affiliate disclosure */}
+          <aside
+            class="affiliate-disclosure mb-7 rounded-xl border border-border bg-muted/40 px-5 py-4 text-sm leading-relaxed text-muted-foreground"
+            aria-label="Affiliate disclosure"
+          >
+            <strong class="font-semibold text-foreground">Heads up:</strong>{" "}
+            when you buy through links on this page we may earn a commission, at no extra cost to you.
+            It never changes which products we recommend or what we say about them.{" "}
+            <a href="/affiliate-disclosure/" class="underline hover:text-foreground"
+              >Read our full disclosure</a
+            >.
+          </aside>
           <div class="article-body article-intro" set:html={intro} />
           {
             toc.length > 1 && (
@@ -350,9 +366,7 @@ const structuredData = [
           </div>
         </div>
 
-        <aside
-          class="article-sidebar mt-12 w-full self-start lg:mt-0 lg:w-2/5 lg:ps-10 xl:w-1/3 xl:ps-0"
-        >
+        <aside class="article-sidebar mt-12 w-full lg:mt-0 lg:w-2/5 lg:ps-10 xl:w-1/3 xl:ps-0">
           <div class="space-y-10">
             {/* ── Latest guides ── */}
             {
@@ -787,31 +801,32 @@ const structuredData = [
     line-height: inherit;
   }
 
-  /* Product boxes (lib/product-boxes.ts). */
+  /* ── Product boxes (lib/product-boxes.ts) ── */
   .article-body :global(.product-box) {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
     margin: 2.5rem 0;
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1.25rem 1.5rem;
+    border-radius: 12px;
+    overflow: hidden;
     background: var(--surface);
-    transition:
-      box-shadow 200ms var(--ease-out),
-      border-color 200ms var(--ease-out);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
   }
 
-  .article-body :global(.product-box:hover) {
-    border-color: var(--primary);
+  /* Header: image + rank + brand + title */
+  .article-body :global(.product-box-header) {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
   }
 
   .article-body :global(.product-box-media) {
     flex: none;
-    width: 7.5rem;
-    aspect-ratio: 1;
+    width: 7rem;
+    height: 7rem;
     border-radius: 8px;
-    background: color-mix(in srgb, var(--primary) 7%, var(--surface));
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--primary) 4%, var(--surface));
     overflow: hidden;
   }
 
@@ -820,7 +835,26 @@ const structuredData = [
     height: 100%;
     margin: 0;
     object-fit: contain;
-    padding: 0.65rem;
+    padding: 0.5rem;
+  }
+
+  .article-body :global(.product-box-header-text) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .article-body :global(.product-box-rank) {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 0.4rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 20px;
+    background: #4f46e5;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 
   .article-body :global(.product-box p) {
@@ -828,7 +862,8 @@ const structuredData = [
   }
 
   .article-body :global(.product-box-brand) {
-    color: var(--primary);
+    margin-top: 0.3rem;
+    color: #4f46e5;
     font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -836,7 +871,7 @@ const structuredData = [
   }
 
   .article-body :global(.product-box-title) {
-    margin-top: 0.25rem;
+    margin-top: 0.3rem;
     font-size: 1.05rem;
     font-weight: 700;
     line-height: 1.3;
@@ -851,35 +886,80 @@ const structuredData = [
   }
 
   .article-body :global(.product-box-title a:hover) {
-    color: var(--primary);
+    color: #4f46e5;
     text-decoration: none;
   }
 
+  /* Body: pros / cons columns */
+  .article-body :global(.product-box-body) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    gap: 1.25rem;
+  }
+
+  .article-body :global(.product-box-cons) {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--border);
+  }
+
+  .article-body :global(.product-box-col-heading) {
+    margin: 0 0 0.6rem !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+  }
+
+  .article-body :global(.product-box-col-heading--pros) {
+    color: #4f46e5;
+  }
+
+  .article-body :global(.product-box-col-heading--cons) {
+    color: #e11d48;
+  }
+
   .article-body :global(.product-box-points) {
-    margin: 0.5rem 0 0;
-    padding-left: 1rem;
-    color: var(--muted-foreground);
-    font-size: 0.875rem;
-    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .article-body :global(.product-box-points li) {
-    margin: 0.1rem 0;
-    font-size: inherit;
+    position: relative;
+    margin: 0.35rem 0;
+    padding-left: 1.35rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--foreground) 85%, transparent);
   }
 
-  .article-body :global(.product-box-points li::marker) {
-    color: var(--primary);
+  .article-body :global(.product-box-points li::before) {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #4f46e5;
+    font-weight: 700;
+  }
+
+  .article-body :global(.product-box-cons-points li::before) {
+    content: "–";
+    color: #e11d48;
+    font-weight: 700;
+  }
+
+  /* Footer: CTA button */
+  .article-body :global(.product-box-footer) {
+    padding: 1rem 1.5rem;
   }
 
   .article-body :global(.product-box-cta) {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    margin-top: 0.9rem;
-    padding: 0.5rem 1.1rem;
-    background: var(--brand);
-    color: var(--primary-foreground);
+    padding: 0.6rem 1.25rem;
+    background: #4f46e5;
+    color: #fff;
     border-radius: 8px;
     font-size: 0.875rem;
     font-weight: 600;
@@ -888,19 +968,30 @@ const structuredData = [
   }
 
   .article-body :global(.product-box-cta:hover) {
-    background: var(--brand-hover);
-    color: var(--primary-foreground);
+    background: #4338ca;
+    color: #fff;
     text-decoration: none;
   }
 
-  @media (max-width: 30rem) {
-    .article-body :global(.product-box) {
-      gap: 1rem;
-      align-items: flex-start;
+  @media (max-width: 40rem) {
+    .article-body :global(.product-box-body) {
+      grid-template-columns: 1fr;
+    }
+
+    .article-body :global(.product-box-cons) {
+      padding-left: 0;
+      border-left: none;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    .article-body :global(.product-box-header) {
+      gap: 0.75rem;
     }
 
     .article-body :global(.product-box-media) {
       width: 5rem;
+      height: 5rem;
     }
   }
 
