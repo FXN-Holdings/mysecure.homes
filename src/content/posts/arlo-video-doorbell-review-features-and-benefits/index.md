@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Arlo Video Doorbell Review: Features and Benefits"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/arlo-video-doorbell-review-features-and-benefits"

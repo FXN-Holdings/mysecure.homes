@@ -5,6 +5,8 @@ import "@/styles/global.css";
 
 interface Props {
   title?: string;
+  /** Use the title as given (the indexed title kept from the old site), without the site-name suffix. */
+  exactTitle?: boolean;
   description?: string;
   image?: string;
   type?: "website" | "article";
@@ -17,6 +19,7 @@ interface Props {
 
 const {
   title = siteConfig.title,
+  exactTitle = false,
   description = siteConfig.description,
   image = siteConfig.socialImage,
   type = "website",
@@ -27,9 +30,18 @@ const {
   structuredData,
 } = Astro.props;
 
+// Search engines show about 160 characters; cut a longer description at a word boundary.
+const metaDescription =
+  description.length <= 160
+    ? description
+    : description.slice(0, 159).replace(/[\s,;:.\-–—]+\S*$/, "") + "…";
 const canonical = seoCanonical ?? new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
 const absoluteImage = new URL(image, siteConfig.siteUrl).toString();
-const pageTitle = title === siteConfig.title ? title : `${title} | ${siteConfig.name}`;
+// The site name is added only when the page title does not carry it already and the result stays within
+// the 60 characters search engines show.
+const suffixed = `${title} | ${siteConfig.name}`;
+const pageTitle =
+  exactTitle || title.includes(siteConfig.name) || suffixed.length > 60 ? title : suffixed;
 const defaultStructuredData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -62,7 +74,7 @@ const BuyButton = Object.values(
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
     <link

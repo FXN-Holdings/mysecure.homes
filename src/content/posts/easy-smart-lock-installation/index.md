@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Quick DIY Smart Lock Installation Guide"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/easy-smart-lock-installation"

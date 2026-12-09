@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Video Doorbell Comparison: Find Your Perfect Match"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/video-doorbell-comparison-find-your-perfect-match"

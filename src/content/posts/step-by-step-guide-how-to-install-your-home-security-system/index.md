@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Step-by-Step Guide: How to Install Your Home Security System"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/step-by-step-guide-how-to-install-your-home-security-system"

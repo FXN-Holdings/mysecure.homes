@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Top Outdoor Smart Surveillance Cameras 2024"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/2024-smart-outdoor-cameras"

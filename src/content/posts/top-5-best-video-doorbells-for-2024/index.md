@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Top 5 Best Video Doorbells for 2024"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/top-5-best-video-doorbells-for-2024"

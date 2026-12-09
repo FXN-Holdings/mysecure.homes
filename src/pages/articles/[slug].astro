@@ -1,5 +1,5 @@
 ﻿---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import { getCollection } from "astro:content";
 import Icon from "@/components/Icon.astro";
 import NewsletterSignup from "@/components/NewsletterSignup.astro";
@@ -62,7 +62,8 @@ const slug = postSlug(post);
 const readMinutes = getReadMinutes(post);
 const categoryHref = `/article-category/${categorySlug(data.category)}/`;
 const articleUrl = data.seo?.canonical ?? new URL(`/articles/${slug}/`, siteConfig.siteUrl).toString();
-const imageUrl = data.cover.src.src;
+// Share and schema image: a 1200px JPEG (the size social networks use), not the full-size original.
+const imageUrl = (await getImage({ src: data.cover.src, width: 1200, format: "jpg" })).src;
 const absoluteImageUrl = new URL(imageUrl, siteConfig.siteUrl).toString();
 
 const authorUrl = new URL(authorHref(data.author.name), siteConfig.siteUrl).toString();
@@ -121,6 +122,7 @@ const structuredData = [
 
 <BaseLayout
   title={data.seo?.title ?? data.title}
+  exactTitle={Boolean(data.seo?.title)}
   description={data.seo?.description ?? data.excerpt}
   image={absoluteImageUrl}
   type="article"

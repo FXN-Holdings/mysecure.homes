@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Easy DIY Outdoor Camera Installation in 8 Steps"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/outdoor-camera-diy-installation"

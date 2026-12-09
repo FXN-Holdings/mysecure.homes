@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Boost Security with Solar Lights!"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/solar-security-boost-lights"

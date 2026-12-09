@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Jumpstart Your Home Automation Journey!"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/get-started-with-home-automation"

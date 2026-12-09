@@ -9,7 +9,7 @@ import { authorHref, getAuthors, visiblePosts } from "@/lib/posts";
 const allPosts = visiblePosts(await getCollection("posts"));
 const authors = getAuthors(allPosts);
 const title = "Authors";
-const description = `Meet the writers and editors publishing analysis on ${siteConfig.name}.`;
+const description = `Meet the editors behind ${siteConfig.name}, who research and write our guides and reviews on security cameras, video doorbells, smart locks and home automation.`;
 ---
 
 <BaseLayout title={title} description={description}>

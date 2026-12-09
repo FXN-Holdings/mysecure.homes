@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "10 Best Outdoor Smart Motion Sensors 2024 Reviewed"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/top-10-outdoor-motion-sensors"

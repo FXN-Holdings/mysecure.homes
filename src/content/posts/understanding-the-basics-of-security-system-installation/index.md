@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Understanding the Basics of Security System Installation"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/understanding-the-basics-of-security-system-installation"

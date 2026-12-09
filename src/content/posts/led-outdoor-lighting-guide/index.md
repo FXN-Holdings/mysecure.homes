@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Light Up Your Outdoors: The Ultimate LED Guide"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/led-outdoor-lighting-guide"

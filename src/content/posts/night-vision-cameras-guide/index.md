@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Unveiling Night Vision IP Cameras: The Ultimate Guide"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/night-vision-cameras-guide"

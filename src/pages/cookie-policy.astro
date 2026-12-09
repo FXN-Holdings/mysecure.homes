@@ -9,7 +9,7 @@ import { visiblePosts } from "@/lib/posts";
 const allPosts = visiblePosts(await getCollection("posts"));
 ---
 
-<BaseLayout title="Cookie Policy" description={`Cookie policy for ${siteConfig.name}.`}>
+<BaseLayout title="Cookie Policy" description={`How ${siteConfig.name} uses cookies: which keep the site working, which measure visits, how store referrals are tracked, and how to change your settings.`}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
     <section class="mx-auto max-w-4xl px-6 pt-12 lg:px-10">

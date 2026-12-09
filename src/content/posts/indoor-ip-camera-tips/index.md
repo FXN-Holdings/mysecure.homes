@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Essential Tips for Indoor IP Cameras"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/indoor-ip-camera-tips"

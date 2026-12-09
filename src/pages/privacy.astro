@@ -9,7 +9,7 @@ import { visiblePosts } from "@/lib/posts";
 const allPosts = visiblePosts(await getCollection("posts"));
 ---
 
-<BaseLayout title="Privacy Policy" description={`Privacy policy for ${siteConfig.name}.`}>
+<BaseLayout title="Privacy Policy" description={`How ${siteConfig.name} collects, uses and protects your information when you read our guides, join the newsletter, contact us or click through to a store.`}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
     <section class="mx-auto max-w-4xl px-6 pt-12 lg:px-10">

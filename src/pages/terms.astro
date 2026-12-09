@@ -9,7 +9,7 @@ import { visiblePosts } from "@/lib/posts";
 const allPosts = visiblePosts(await getCollection("posts"));
 ---
 
-<BaseLayout title="Terms & Conditions" description={`Terms and conditions for ${siteConfig.name}.`}>
+<BaseLayout title="Terms & Conditions" description={`The terms for using ${siteConfig.name}: how our guides, reviews and price comparisons may be used, how affiliate links work, and the limits of product data.`}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
     <section class="mx-auto max-w-4xl px-6 pt-12 lg:px-10">

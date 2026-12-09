@@ -21,7 +21,7 @@ interface Props {
 const { page } = Astro.props;
 const allPosts = visiblePosts(await getCollection("posts"));
 const title = page.currentPage === 1 ? "All News" : `All News - Page ${page.currentPage}`;
-const description = `Browse the latest ${siteConfig.name} stories across technology, AI, startups, markets, EVs, and science.`;
+const description = `Browse every ${siteConfig.name} guide and review: security cameras, video doorbells, smart locks, alarms, sensors and home automation, explained in plain English.`;
 const withTrailingSlash = (url: string | undefined) =>
   url && !url.endsWith("/") ? `${url}/` : url;
 const prevUrl = withTrailingSlash(page.url.prev);
@@ -48,7 +48,8 @@ const [lead, ...rest] = page.data;
       </div>
     </section>
 
-    <section class="mx-auto max-w-site px-6 pt-10 lg:px-10">
+    <section class="mx-auto max-w-site px-6 pt-10 lg:px-10" aria-labelledby="stories-heading">
+      <h2 id="stories-heading" class="sr-only">Stories</h2>
       {lead && (
         <div class="reveal border-b border-border pb-10">
           <PostCard post={lead} variant="lead" eager={page.currentPage === 1} />

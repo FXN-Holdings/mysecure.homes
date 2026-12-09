@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Step-by-Step Guide to Installing Your Video Doorbell"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/step-by-step-guide-to-installing-your-video-doorbell"

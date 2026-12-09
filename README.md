@@ -41,6 +41,7 @@ Preview: <https://dev.mysecure.homes> (hidden from search engines). The main dom
 - Product data: `node /opt/projects/pim.fxnstudio.com/sync/bin/export-mysecure.mjs --write`, then commit and deploy. Never edit `data/catalog.json` by hand.
 - Merged and hidden product pages (9 Dec 2026): duplicates of one product get a 301 to the page kept, and products nobody could confirm are `noindex` and left out of the sitemap. Both lists live in `/opt/projects/pim.fxnstudio.com/sync/config/mysecure-pages.json`; remove a line there and re-export to undo it.
 - `src/lib/db.ts` loads that file into an in-memory SQLite database with the same calls as D1, so page queries work unchanged.
+- Article covers are at most 1600px wide (JPG for photos): Astro serves the original as the `<img src>` fallback, so a larger cover is sent whole. Titles get " | MySecure.Homes" only when they fit in 60 characters; titles kept from the old site (`seo.title`, category SEO titles, the home page) are used as they are.
 - Redirects for old addresses are in `astro.config.mjs`. The Pages project, D1 database and R2 bucket still exist, unused.
 
 ---

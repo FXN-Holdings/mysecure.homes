@@ -196,7 +196,7 @@ if (!product) {
   return Astro.redirect("/all-products/", 302);
 }
 
-const title = `${product.title} — ${siteConfig.name}`;
+const title = product.title;
 const description =
   product.description ??
   `Buy ${product.title} at the best price. Compare offers and find the best deal.`;
@@ -319,7 +319,8 @@ const productSchema = {
 };
 ---
 
-<BaseLayout title={title} description={description} structuredData={productSchema} noindex={product.noindex === 1}>
+{/* Google requires offers, review or aggregateRating on a Product: without a price, the page keeps the site schema. */}
+<BaseLayout title={title} description={description} structuredData={productSchema.offers ? productSchema : undefined} noindex={product.noindex === 1}>
   <SiteHeader posts={allPosts} />
 
   <main id="content" class="min-h-screen">
@@ -357,6 +358,8 @@ const productSchema = {
             <img
               src={product.image_url}
               alt={product.title}
+              width="1200"
+              height="1200"
               class="h-full w-full object-contain"
               loading="eager"
               fetchpriority="high"
@@ -807,6 +810,8 @@ const productSchema = {
                             <img
                               src={item.image_url}
                               alt={item.title}
+                              width="1200"
+                              height="1200"
                               class="h-full w-full object-contain p-1.5"
                               loading="lazy"
                               decoding="async"

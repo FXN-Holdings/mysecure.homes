@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.png
+  src: ./cover.jpg
   alt: "Bulletproof Your Home with this Security Checklist"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/secure-your-home-checklist"

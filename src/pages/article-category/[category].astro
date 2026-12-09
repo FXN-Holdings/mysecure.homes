@@ -66,7 +66,7 @@ const structuredData = {
 };
 ---
 
-<BaseLayout title={title} description={description} structuredData={structuredData}>
+<BaseLayout title={title} exactTitle={Boolean(categorySeo[cat]?.title)} description={description} structuredData={structuredData}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
     <section class="mx-auto max-w-site px-6 pt-12 lg:px-10">
