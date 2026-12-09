@@ -170,40 +170,12 @@ const allPosts = visiblePosts(await getCollection("posts"));
       <!-- ── Sidebar ── -->
       <aside class="mb-8 lg:mb-0" aria-label="Product filters">
 
-        <!-- Sort -->
-        <div class="mb-8">
-          <h2 class="eyebrow mb-3 text-muted-foreground">Sort by</h2>
-          <ul class="space-y-0.5 text-sm">
-            {[
-              { value: "title",      label: "Name A–Z" },
-              { value: "price-asc",  label: "Price: low to high" },
-              { value: "price-desc", label: "Price: high to low" },
-              { value: "newest",     label: "Newest first" },
-            ].map(opt => (
-              <li>
-                <a
-                  href={filterHref("sort", opt.value)}
-                  class:list={[
-                    "block border-l-2 py-1.5 pl-3 transition-colors",
-                    sort === opt.value
-                      ? "border-primary font-semibold text-primary"
-                      : "border-transparent text-foreground/70 hover:border-border-strong hover:text-foreground",
-                  ]}
-                  aria-current={sort === opt.value ? "page" : undefined}
-                >
-                  {opt.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
         <!-- Category and brand: multi-select checkbox dropdowns in one form; works with JS off -->
         <form method="get" action="/all-products">
           <input type="hidden" name="sort" value={sort} />
 
           {categories.length > 0 && (
-            <details class="group mb-6" open={categorySlugs.length > 0}>
+            <details class="group mb-6" open>
               <summary class="eyebrow mb-1 flex cursor-pointer list-none items-center justify-between text-muted-foreground marker:content-none [&::-webkit-details-marker]:hidden">
                 <span>Category{categorySlugs.length > 0 ? ` (${categorySlugs.length})` : ""}</span>
                 <svg
@@ -215,7 +187,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
                   <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </summary>
-              <ul class="mt-2 max-h-64 space-y-0.5 overflow-y-auto pr-1 text-sm">
+              <ul class="mt-2 space-y-0.5 text-sm">
                 {categories.map((cat) => (
                   <li>
                     <label class="flex cursor-pointer items-center justify-between gap-2 rounded px-2 py-1.5 transition-colors hover:bg-muted">
@@ -283,6 +255,34 @@ const allPosts = visiblePosts(await getCollection("posts"));
             Clear all filters
           </a>
         )}
+
+        <!-- Sort -->
+        <div class="mt-8">
+          <h2 class="eyebrow mb-3 text-muted-foreground">Sort by</h2>
+          <ul class="space-y-0.5 text-sm">
+            {[
+              { value: "title",      label: "Name A–Z" },
+              { value: "price-asc",  label: "Price: low to high" },
+              { value: "price-desc", label: "Price: high to low" },
+              { value: "newest",     label: "Newest first" },
+            ].map(opt => (
+              <li>
+                <a
+                  href={filterHref("sort", opt.value)}
+                  class:list={[
+                    "block border-l-2 py-1.5 pl-3 transition-colors",
+                    sort === opt.value
+                      ? "border-primary font-semibold text-primary"
+                      : "border-transparent text-foreground/70 hover:border-border-strong hover:text-foreground",
+                  ]}
+                  aria-current={sort === opt.value ? "page" : undefined}
+                >
+                  {opt.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </aside>
 
       <!-- ── Product grid ── -->
