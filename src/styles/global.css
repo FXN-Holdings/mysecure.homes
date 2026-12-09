@@ -564,6 +564,15 @@ a:hover .category-chip:not(.category-chip-on-image) {
   background: var(--muted);
 }
 
+/* Every picture has the same corners. */
+.story-frame,
+.article-body img,
+.mobile-menu-trending-card img,
+.site-search-result img,
+.search-page-result img {
+  border-radius: 8px;
+}
+
 .story-frame img {
   transition: transform 620ms var(--ease-out);
 }

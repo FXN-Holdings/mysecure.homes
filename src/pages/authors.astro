@@ -33,7 +33,7 @@ const description = `Meet the writers and editors publishing analysis on ${siteC
           authors.map((author, index) => (
             <a href={authorHref(author.name)} class="story-tile group block rule-top pt-4">
               <span class="flex items-center gap-4">
-                <span class="grid h-14 w-14 shrink-0 place-items-center overflow-hidden bg-primary font-display text-xl font-bold text-primary-foreground">
+                <span class="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-[8px] bg-primary font-display text-xl font-bold text-primary-foreground">
                   {author.avatarUrl ? (
                     <img
                       src={author.avatarUrl}
