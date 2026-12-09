@@ -117,24 +117,30 @@ On power, Ring's range shows the trade-off. A battery camera like the Spotlight 
 
 On storage, cloud plans have limits. Ring holds 24/7 recordings for [up to 14 days](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption). Apple's Home app shows the last 10 days. Cloud footage also depends on the service staying alive, as [Dropcam owners found](https://www.engadget.com/nest-secure-and-dropcam-products-will-stop-working-in-april-2024-172925431.html) when their cameras stopped working after April 8, 2024.
 
-## FAQ
+## Frequently Asked Questions
 
-**Can I still buy Nest Aware?**
+### Can I still buy Nest Aware?
+
 Google says Nest Aware is [still available through third-party partners](https://support.google.com/googlehome/answer/16581343?hl=en), even though its own plan is now Google Home Premium.
 
-**What extra features do Google's plans add?**
+### What extra features do Google's plans add?
+
 Nest Aware includes familiar face detection. It can also detect the sounds of smoke alarms, carbon monoxide alarms and breaking glass.
 
-**Does HomeKit Secure Video use up my iCloud storage?**
+### Does HomeKit Secure Video use up my iCloud storage?
+
 No. Apple says [none of the video counts toward your iCloud storage](https://support.apple.com/guide/icloud/icloud-homekit-secure-video-mme054c72692/icloud).
 
-**Do I need my neighbours' consent to record them in the UK?**
+### Do I need my neighbours' consent to record them in the UK?
+
 The ICO says [consent will rarely be required](https://ico.org.uk/for-the-public/home-cctv-systems/) for home CCTV.
 
-**What if someone asks for a copy of footage they appear in?**
+### What if someone asks for a copy of footage they appear in?
+
 In most cases, a UK CCTV owner should respond within one calendar month to requests such as a copy or deletion.
 
-**Could the UK rules change?**
+### Could the UK rules change?
+
 The ICO says its home CCTV guidance is under review because of the Data (Use and Access) Act and may change. Check the page before relying on it.
 
 ## Useful resources
