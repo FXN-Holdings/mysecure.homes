@@ -7,6 +7,7 @@ import rehypeSlug from "rehype-slug";
 import { readFileSync } from "node:fs";
 import { siteConfig } from "./src/config/site.ts";
 import { productCategories } from "./src/config/productCategories.ts";
+import { priceHistoryPlugin } from "./src/lib/price-history-build.mjs";
 
 import node from "@astrojs/node";
 
@@ -36,7 +37,7 @@ export default defineConfig({
   },
 
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), priceHistoryPlugin()],
     server: {
       allowedHosts: ["dev.fxnstudio.com"],
     },
