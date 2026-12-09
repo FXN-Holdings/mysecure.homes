@@ -236,17 +236,17 @@ const structuredData = [
             toc.length > 1 && (
               <nav
                 aria-labelledby="toc-heading"
-                class="my-8 rounded-[8px] border border-border bg-muted px-5 py-5 sm:px-6"
+                class="my-8 rounded-[8px] bg-[#f1f1f1] px-5 py-5 sm:px-6"
               >
                 <h2 id="toc-heading" class="mb-4 font-display text-2xl font-bold tracking-tight text-foreground">
                   Contents
                 </h2>
                 <ul>
                   {toc.map((entry) => (
-                    <li class="border-b border-border last:border-b-0">
+                    <li class="border-b-0">
                       <a
                         href={`#${entry.id}`}
-                        class="block py-2.5 text-sm font-medium leading-snug text-primary hover:underline"
+                        class="block py-2 text-base font-medium leading-snug text-primary hover:underline"
                         set:html={entry.html.replace(/^\s*FAQs?\s*$/i, 'Frequently Asked Questions')}
                       />
                     </li>
