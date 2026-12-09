@@ -77,7 +77,7 @@ const trackId = `related-track-${Math.random().toString(36).slice(2, 8)}`;
         data-slider-track
         role="list"
         aria-label={heading}
-        class="related-slider grid-cards mt-6 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2"
+        class="related-slider grid-cards mt-6 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 [&_.font-mono]:font-sans! [&_.story-headline]:text-[14px]! [&_.story-headline]:font-medium!"
       >
         {products.map((item) => (
           <li class="related-slider-item shrink-0 snap-start">
