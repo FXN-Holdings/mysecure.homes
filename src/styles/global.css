@@ -358,6 +358,17 @@ p {
   font-size: 1rem;
 }
 
+/* Ensure form/interactive elements inherit Urbanist from body instead of
+   the browser's default system font. */
+input,
+button,
+select,
+optgroup,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
 img,
 svg,
 video {
