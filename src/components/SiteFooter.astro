@@ -232,3 +232,9 @@ const lastInFooter = <T extends { label: string }>(items: T[]) => [
     <a href="#top" class="transition-colors hover:text-primary">Back to top ↑</a>
   </div>
 </footer>
+
+<style>
+  footer :global(p) {
+    font-size: unset;
+  }
+</style>
