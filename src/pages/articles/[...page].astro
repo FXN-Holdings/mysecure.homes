@@ -1,5 +1,6 @@
 ﻿---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import PostCard from "@/components/PostCard.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
@@ -7,7 +8,19 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Pagination from "@/components/Pagination.astro";
 import { siteConfig } from "@/config/site";
 import { categorySlugs } from "@/config/categories";
-import { categories, visiblePosts, type Post } from "@/lib/posts";
+import {
+  categories,
+  categoryAccent,
+  categoryDescriptions,
+  formatDate,
+  postHref,
+  postSlug,
+  visiblePosts,
+  type Category,
+  type Post,
+} from "@/lib/posts";
+import { descendantSlugs } from "@/lib/categories";
+import { db } from "@/lib/db";
 import type { GetStaticPaths, Page } from "astro";
 
 export const getStaticPaths = (async ({ paginate }) => {
@@ -20,16 +33,17 @@ interface Props {
 }
 
 const { page } = Astro.props;
+const isFirst = page.currentPage === 1;
 const allPosts = visiblePosts(await getCollection("posts"));
-const title = page.currentPage === 1 ? "All News" : `All News - Page ${page.currentPage}`;
-const description = `Browse every ${siteConfig.name} guide and review: security cameras, video doorbells, smart locks, alarms, sensors and home automation, explained in plain English.`;
+const title = isFirst ? "All Topics" : `All Topics - Page ${page.currentPage}`;
 const withTrailingSlash = (url: string | undefined) =>
   url && !url.endsWith("/") ? `${url}/` : url;
 const prevUrl = withTrailingSlash(page.url.prev);
 const nextUrl = withTrailingSlash(page.url.next);
 const hrefFor = (n: number) => (n <= 1 ? "/articles/" : `/articles/${n}/`);
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-const [lead, ...rest] = page.data;
+const latestDate = allPosts[0]?.data.date;
 
 // Real per-category counts across the whole archive, not just this page, so the rail reads as a
 // table of contents for every guide on the site rather than a snapshot of one page of 12.
@@ -41,25 +55,251 @@ const categoryCounts = categories
   }))
   .filter((entry) => entry.count > 0)
   .sort((a, b) => b.count - a.count);
+
+const description = isFirst
+  ? `All ${allPosts.length} ${siteConfig.name} guides by topic: video doorbells, cameras, smart locks, alarms and automation, with buying, install and privacy advice.`
+  : `Page ${page.currentPage} of every ${siteConfig.name} guide and review, newest first: cameras, doorbells, smart locks, alarms and home automation.`;
+
+// Each article topic's closest root in the product catalog, so a reader can go from a guide to current
+// prices. Topics with no honest product equivalent map to null and show no price link.
+const topicProductCategory: Partial<Record<Category, string>> = {
+  "Indoor Security": "indoor-cameras",
+  "Home Security Systems": "security-systems",
+  "Outdoor Security": "outdoor-cameras",
+  "Doorbell Cameras": "smart-doorbells-9",
+  "Smart Home Technology": "smart-home",
+  "Home Automation": "smart-home-automation",
+  "Smart Locks & Entry": "smart-locks-and-entry",
+};
+
+const { results: productCountRows } = await db
+  .prepare(
+    `SELECT pc.slug AS slug, COUNT(*) AS count
+     FROM products p JOIN product_categories pc ON pc.id = p.category_id
+     GROUP BY pc.slug`,
+  )
+  .all<{ slug: string; count: number }>();
+const productCountBySlug = new Map(productCountRows.map((row) => [row.slug, Number(row.count)]));
+const productCountUnder = (rootSlug: string) =>
+  descendantSlugs(rootSlug).reduce((sum, slug) => sum + (productCountBySlug.get(slug) ?? 0), 0);
+
+const topics = categoryCounts.map(({ category, slug, count }) => {
+  const posts = allPosts.filter((post) => post.data.category === category);
+  const productSlug = topicProductCategory[category];
+  const productCount = productSlug ? productCountUnder(productSlug) : 0;
+  return {
+    category,
+    slug,
+    href: `/article-category/${slug}/`,
+    count,
+    description: categoryDescriptions[category],
+    cover: posts[0]?.data.cover,
+    latest: posts.slice(0, 3),
+    shop: productSlug && productCount > 0 ? { href: `/categories/${productSlug}/`, count: productCount } : null,
+  };
+});
+
+const postsBySlug = new Map(allPosts.map((post) => [postSlug(post), post]));
+const pick = (slugs: string[]) =>
+  slugs.map((slug) => postsBySlug.get(slug)).filter((post): post is Post => Boolean(post));
+
+const stages = [
+  {
+    name: "Plan",
+    summary:
+      "Work out what needs covering before you spend anything: which doors and rooms matter, what a system costs to run, and whether monitoring is worth paying for.",
+    posts: pick([
+      "must-have-smart-security-devices",
+      "secure-your-home-checklist",
+      "home-security-camera-placement",
+      "value-home-security-benefits",
+    ]),
+  },
+  {
+    name: "Choose",
+    summary:
+      "Narrow down the hardware. These comparisons cover power and wiring, storage and subscriptions, and how lock and camera types differ in everyday use.",
+    posts: pick([
+      "video-doorbell-comparison-find-your-perfect-match",
+      "wired-vs-battery-video-doorbells",
+      "smart-lock-options-unlocked",
+      "indoor-pan-and-tilt-vs-fixed",
+    ]),
+  },
+  {
+    name: "Install",
+    summary:
+      "Most smart security gear is built to be fitted yourself. These step-by-step guides cover tools, mounting, wiring and testing for the most common installs.",
+    posts: pick([
+      "step-by-step-guide-to-installing-your-video-doorbell",
+      "outdoor-camera-diy-installation",
+      "easy-smart-lock-installation",
+      "step-by-step-guide-how-to-install-your-home-security-system",
+    ]),
+  },
+  {
+    name: "Live with it",
+    summary:
+      "Once it's running, the work is tuning: cutting false alerts, protecting privacy inside the home, and keeping recordings somewhere you control.",
+    posts: pick([
+      "fix-motion-alerts-now",
+      "indoor-camera-privacy-tips",
+      "best-local-storage-for-ip-cameras",
+      "smart-security-benefits",
+    ]),
+  },
+].filter((stage) => stage.posts.length > 0);
+
+const guideLink = (slug: string) => {
+  const post = postsBySlug.get(slug);
+  return post ? { label: post.data.title, href: postHref(post) } : null;
+};
+
+const faqs = [
+  {
+    q: "Where should I start if I'm new to smart home security?",
+    a: "Start with the Plan guides above. They cover which device to buy first (for many homes a video doorbell covers the front door on its own), what a system costs to run each month, and a room-by-room checklist, before you compare specific products.",
+    links: ["must-have-smart-security-devices", "secure-your-home-checklist"],
+  },
+  {
+    q: "Do video doorbells and security cameras need a subscription?",
+    a: "Usually not to work, but often to keep recorded clips. Many brands sell optional cloud plans that store video history and add features, while some devices record locally to a microSD card or base station at no monthly cost. Our guides compare what the main plans cost and which models store clips locally.",
+    links: ["top-5-best-video-doorbells-for-2024", "best-local-storage-for-ip-cameras"],
+  },
+  {
+    q: "Should I choose a wired or battery-powered video doorbell?",
+    a: "A wired doorbell runs off your existing doorbell wiring and transformer, so it never needs recharging and can usually ring your indoor chime. A battery model fits anywhere without wiring, but needs recharging and can lose capacity in cold weather. The comparison guide covers transformer specs, battery life and chime compatibility.",
+    links: ["wired-vs-battery-video-doorbells"],
+  },
+  {
+    q: "Can I install a smart security system myself?",
+    a: "In most cases, yes. Video doorbells, smart locks, wireless cameras and DIY alarm kits are designed for self-installation with basic tools. Our installation guides go step by step, from mounting and wiring to testing.",
+    links: ["outdoor-camera-diy-installation", "easy-smart-lock-installation"],
+  },
+  {
+    q: "Is professional monitoring worth paying for?",
+    a: "It depends on how you would respond to an alert. Self-monitoring through the app comes with most systems; professional monitoring adds a monthly fee in exchange for someone dispatching help when an alarm triggers. Our cost guide compares what SimpliSafe and Ring charge and what stops working without a plan.",
+    links: ["value-home-security-benefits"],
+  },
+  {
+    q: "How do the guides connect to product prices?",
+    a: `Each topic on this page links to the matching category in the ${siteConfig.name} product catalog, where current prices for the same product are compared across retailers such as Amazon, Walmart and eBay. If you buy through one of those links we may earn a commission, at no extra cost to you.`,
+    links: [],
+    extra: { label: "How we earn money", href: "/affiliate-disclosure/" },
+  },
+].map((faq) => ({
+  ...faq,
+  resolved: [
+    ...faq.links.map(guideLink).filter((link): link is { label: string; href: string } => Boolean(link)),
+    ...("extra" in faq && faq.extra ? [faq.extra] : []),
+  ],
+}));
+
+const pageUrl = new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
+const structuredData: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: title,
+    description,
+    url: pageUrl,
+    isPartOf: { "@type": "WebSite", name: siteConfig.name, url: siteConfig.siteUrl },
+    ...(latestDate ? { dateModified: latestDate.toISOString() } : {}),
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: page.data.length,
+      itemListElement: page.data.map((post, index) => ({
+        "@type": "ListItem",
+        position: page.start + index + 1,
+        url: new URL(postHref(post), siteConfig.siteUrl).toString(),
+        name: post.data.title,
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "All Topics",
+        item: new URL("/articles/", siteConfig.siteUrl).toString(),
+      },
+      ...(isFirst
+        ? []
+        : [{ "@type": "ListItem", position: 3, name: `Page ${page.currentPage}`, item: pageUrl }]),
+    ],
+  },
+  ...(isFirst
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.q,
+            acceptedAnswer: { "@type": "Answer", text: faq.a },
+          })),
+        },
+      ]
+    : []),
+];
 ---
 
-<BaseLayout title={title} description={description} prevUrl={prevUrl} nextUrl={nextUrl}>
+<BaseLayout
+  title={title}
+  description={description}
+  prevUrl={prevUrl}
+  nextUrl={nextUrl}
+  structuredData={structuredData}
+>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
     <section class="mx-auto max-w-site px-6 pt-10 lg:px-10">
       <nav class="eyebrow text-muted-foreground" aria-label="Breadcrumb">
         <a href="/" class="hover:text-foreground">Home</a>
         {" / "}
-        <span aria-current="page">Archive</span>
+        {
+          isFirst ? (
+            <span aria-current="page">All Topics</span>
+          ) : (
+            <>
+              <a href="/articles/" class="hover:text-foreground">All Topics</a>
+              {" / "}
+              <span aria-current="page">Page {page.currentPage}</span>
+            </>
+          )
+        }
       </nav>
-      <div class="opener rule-top mt-4 border-b border-border pt-4 pb-7">
+      <div class="opener rule-top mt-4 border-b border-border pt-4 pb-8">
         <h1 class="font-display text-[2.5rem] leading-[0.95] font-bold tracking-tight">
-          All News
+          {isFirst ? "All Topics" : `All Topics, page ${page.currentPage}`}
         </h1>
-        <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          Every {siteConfig.name} guide and review in one feed — {page.total} stories on cameras, doorbells,
-          locks, sensors and alarms, newest first.
-        </p>
+        {
+          isFirst ? (
+            <div class="mt-5 grid max-w-3xl gap-4 text-pretty text-lg leading-relaxed text-muted-foreground">
+              <p>
+                {siteConfig.name} publishes plain-English guides to the gear that protects a home: video
+                doorbells, indoor and outdoor cameras, smart locks, alarm systems, sensors and the automation
+                that ties them together. This page gathers all {allPosts.length} of them, across{" "}
+                {plural(topics.length, "topic")}
+                {latestDate && <>, with the newest published {formatDate(latestDate)}</>}.
+              </p>
+              <p>
+                Not sure where to begin? Pick the stage you're at, from planning to living with a system,
+                and start with the guides chosen for it. Or go straight to a topic, where each guide links
+                through to current prices across retailers in our catalog.
+              </p>
+            </div>
+          ) : (
+            <div class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+              Guides {page.start + 1} to {page.end + 1} of {page.total}, newest first. For guides grouped
+              by buying stage and topic, start from <a href="/articles/" class="story-link text-foreground">the first page</a>.
+            </div>
+          )
+        }
       </div>
     </section>
 
@@ -70,7 +310,7 @@ const categoryCounts = categories
           aria-labelledby="archive-topics-heading"
         >
           <h2 id="archive-topics-heading" class="sr-only">
-            Browse by topic
+            Jump to a topic
           </h2>
           <ul class="flex flex-wrap gap-2">
             {categoryCounts.map(({ category, slug, count }) => (
@@ -89,26 +329,127 @@ const categoryCounts = categories
       )
     }
 
-    <section class="mx-auto max-w-site px-6 pt-10 lg:px-10" aria-labelledby="stories-heading">
-      <h2 id="stories-heading" class="sr-only">Stories</h2>
-      {
-        lead && (
-          <div class="reveal border-b border-border pb-10">
-            <PostCard
-              post={lead}
-              variant={page.currentPage === 1 ? "hero" : "lead"}
-              eager={page.currentPage === 1}
-            />
+    {
+      isFirst && stages.length > 0 && (
+        <section class="mx-auto max-w-site px-6 pt-16 lg:px-10" aria-labelledby="stages-heading">
+          <div class="max-w-2xl">
+            <h2 id="stages-heading" class="nh-title">Start with where you are</h2>
+            <div class="mt-3 text-muted-foreground md:text-[1.0625rem]">
+              Four short reading lists, in the order most people need them.
+            </div>
           </div>
-        )
-      }
+          <ol class="mt-9 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {stages.map((stage) => (
+              <li class="border-t-2 border-foreground pt-5">
+                <h3 class="font-display text-xl font-semibold tracking-[-0.02em]">{stage.name}</h3>
+                <div class="mt-2 text-[0.9375rem] leading-relaxed text-pretty text-muted-foreground">
+                  {stage.summary}
+                </div>
+                <ul class="mt-5 divide-y divide-border border-t border-border">
+                  {stage.posts.map((post) => (
+                    <li>
+                      <a href={postHref(post)} class="group block py-3 font-display text-[15px] leading-snug font-medium tracking-[-0.015em]">
+                        <span class="nh-link">{post.data.title}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
 
-      <div class="grid-cards col-rules-3 grid gap-x-8 gap-y-10 pt-10 md:grid-cols-3">
+    {
+      isFirst && topics.length > 0 && (
+        <section class="mt-16 bg-surface py-16 md:mt-20" aria-labelledby="topics-heading">
+          <div class="mx-auto max-w-site px-6 lg:px-10">
+            <div class="max-w-2xl">
+              <h2 id="topics-heading" class="nh-title">Browse by topic</h2>
+              <div class="mt-3 text-muted-foreground md:text-[1.0625rem]">
+                What each topic covers, its latest guides, and where to compare prices on the products it
+                discusses.
+              </div>
+            </div>
+            <div class="mt-10 grid gap-x-12 gap-y-12 lg:grid-cols-2">
+              {topics.map((topic) => (
+                <article class="border-t border-border pt-6" aria-labelledby={`topic-${topic.slug}`}>
+                  <div class="flex items-start gap-4">
+                    {topic.cover && (
+                      <span class="nh-thumb h-16 w-16 flex-none">
+                        <Image
+                          src={topic.cover.src}
+                          alt=""
+                          width={64}
+                          height={64}
+                          class="h-full w-full object-cover"
+                          loading="lazy"
+                        />
+                      </span>
+                    )}
+                    <div class="min-w-0">
+                      <h3
+                        id={`topic-${topic.slug}`}
+                        class="flex flex-wrap items-baseline gap-x-3 font-display text-xl font-semibold tracking-[-0.02em]"
+                      >
+                        <a href={topic.href} class:list={["hover:underline", categoryAccent[topic.category]]}>
+                          {topic.category}
+                        </a>
+                        <span class="font-mono text-xs font-normal tabular-nums text-muted-foreground">
+                          {plural(topic.count, "guide")}
+                        </span>
+                      </h3>
+                      <div class="mt-1 text-[0.9375rem] leading-relaxed text-pretty text-muted-foreground">
+                        {topic.description}
+                      </div>
+                    </div>
+                  </div>
+                  <ul class="mt-5 divide-y divide-border border-y border-border">
+                    {topic.latest.map((post) => (
+                      <li>
+                        <a href={postHref(post)} class="group flex items-baseline justify-between gap-4 py-3">
+                          <span class="font-display text-[15px] leading-snug font-medium tracking-[-0.015em]">
+                            <span class="nh-link">{post.data.title}</span>
+                          </span>
+                          <span class="flex-none font-mono text-[11px] text-muted-foreground">
+                            {formatDate(post.data.date)}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                    <a href={topic.href} class="nh-more">
+                      All {plural(topic.count, "guide")}
+                    </a>
+                    {topic.shop && (
+                      <a href={topic.shop.href} class="nh-more">
+                        Compare prices on {plural(topic.shop.count, "product")}
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="mx-auto max-w-site px-6 pt-16 lg:px-10" aria-labelledby="stories-heading">
+      <div class="mb-9 max-w-2xl">
+        <h2 id="stories-heading" class="nh-title">Every guide, newest first</h2>
         {
-          rest.map((post, index) => (
-            <PostCard post={post} eager={page.currentPage === 1 && index < 5} />
-          ))
+          isFirst && (
+            <div class="mt-3 text-muted-foreground md:text-[1.0625rem]">
+              The full archive, {page.size} to a page.
+            </div>
+          )
         }
+      </div>
+      <div class="grid-cards col-rules-3 grid gap-x-8 gap-y-10 md:grid-cols-3">
+        {page.data.map((post, index) => <PostCard post={post} eager={!isFirst && index < 3} />)}
       </div>
 
       <div
@@ -117,17 +458,97 @@ const categoryCounts = categories
         <span>
           Page {page.currentPage} of {page.lastPage}
         </span>
-        <span>{page.total} stories total</span>
+        <span>{plural(page.total, "guide")} total</span>
       </div>
       <div class="mt-4">
         <Pagination
           page={page.currentPage}
           totalPages={page.lastPage}
           hrefFor={hrefFor}
-          label="All news pagination"
+          label="All topics pagination"
         />
       </div>
     </section>
+
+    {
+      isFirst && (
+        <section class="mx-auto max-w-site px-6 pt-16 pb-20 lg:px-10" aria-labelledby="faq-heading">
+          <div class="max-w-3xl border-t border-border pt-10">
+            <h2 id="faq-heading" class="nh-title">Common questions</h2>
+            <div class="mt-6 divide-y divide-border border-y border-border">
+              {faqs.map((item) => (
+                <details class="group py-4">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold marker:content-none">
+                    {item.q}
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      aria-hidden="true"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="shrink-0 transition-transform group-open:rotate-45"
+                    >
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </summary>
+                  <p class="mt-3 text-pretty leading-relaxed text-muted-foreground">{item.a}</p>
+                  {item.resolved.length > 0 && (
+                    <ul class="mt-3 space-y-1.5 text-sm">
+                      {item.resolved.map((link) => (
+                        <li>
+                          <a href={link.href} class="story-link text-foreground">
+                            {link.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
   </main>
   <SiteFooter />
 </BaseLayout>
+
+<style>
+  /* Same treatment as the homepage's section headings and links (scoped there, so mirrored here). */
+  .nh-title {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .nh-link { transition: color 0.2s; }
+  .group:hover .nh-link,
+  .group:focus-visible .nh-link { color: var(--primary); }
+  .nh-thumb { overflow: hidden; background: var(--muted); border-radius: 8px; }
+  .nh-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: color 0.2s var(--ease-out);
+  }
+  .nh-more:hover { color: var(--primary); }
+  .nh-more::after {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    background: currentColor;
+    -webkit-mask: url(/icons/arrow-right.svg) 50% / contain no-repeat;
+    mask: url(/icons/arrow-right.svg) 50% / contain no-repeat;
+    transition: transform 0.2s var(--ease-out);
+  }
+  .nh-more:hover::after { transform: translateX(0.2rem); }
+</style>

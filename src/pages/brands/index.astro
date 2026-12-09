@@ -9,6 +9,7 @@ import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { siteConfig } from "@/config/site";
 import { visiblePosts } from "@/lib/posts";
+import { productCategories } from "@/config/productCategories";
 
 interface BrandRow {
   id: number;
@@ -68,10 +69,157 @@ const structuredData = {
 
 const allPosts = visiblePosts(await getCollection("posts"));
 const title = `Shop by Brand | ${siteConfig.name}`;
-const description = `Every brand ${siteConfig.name} tracks prices for, from ${popular[0]?.name ?? "major names"} to smaller makers, ${brands.length} brands and ${totalProducts} products in all.`;
+const listSentence = (items: string[]) =>
+  items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+
+// Each product category's top-level ancestor, so a brand's spread reads as "Cameras, Locks" rather
+// than a list of leaf categories.
+const parentOf = new Map(productCategories.map((c) => [c.slug, c.parentSlug]));
+const rootOf = (slug: string): string => {
+  let current = slug;
+  for (let guard = 0; guard < 10; guard++) {
+    const parent = parentOf.get(current);
+    if (!parent) return current;
+    current = parent;
+  }
+  return current;
+};
+const rootTitle = new Map(productCategories.filter((c) => !c.parentSlug).map((c) => [c.slug, c.title]));
+
+const { results: productRows } = await db
+  .prepare(
+    `SELECT b.slug AS brand_slug, c.slug AS category_slug, GROUP_CONCAT(DISTINCT o.retailer) AS retailers
+     FROM products p
+     JOIN brands b ON b.id = p.brand_id
+     LEFT JOIN product_categories c ON c.id = p.category_id
+     LEFT JOIN offers o ON o.product_id = p.id AND o.in_stock = 1
+     GROUP BY p.id`,
+  )
+  .all<{ brand_slug: string; category_slug: string | null; retailers: string | null }>();
+
+const stats = new Map<string, { roots: Map<string, number>; retailers: Set<string> }>();
+for (const row of productRows) {
+  const entry = stats.get(row.brand_slug) ?? { roots: new Map(), retailers: new Set() };
+  if (row.category_slug) {
+    const root = rootOf(row.category_slug);
+    entry.roots.set(root, (entry.roots.get(root) ?? 0) + 1);
+  }
+  for (const retailer of row.retailers?.split(",") ?? []) entry.retailers.add(retailer);
+  stats.set(row.brand_slug, entry);
+}
+const brandRoots = (slug: string) =>
+  [...(stats.get(slug)?.roots ?? new Map<string, number>()).entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([root]) => rootTitle.get(root))
+    .filter((name): name is string => Boolean(name));
+const storeCount = (slug: string) => stats.get(slug)?.retailers.size ?? 0;
+
+const singleProductCount = brands.filter((b) => b.count === 1).length;
+const wideReachCount = brands.filter((b) => storeCount(b.slug) >= 3).length;
+
+const leadersByCategory = [...rootTitle.entries()]
+  .map(([rootSlug, name]) => {
+    const leaders = brands
+      .map((brand) => ({ ...brand, inCategory: stats.get(brand.slug)?.roots.get(rootSlug) ?? 0 }))
+      .filter((brand) => brand.inCategory > 0)
+      .sort((a, b) => b.inCategory - a.inCategory || a.name.localeCompare(b.name));
+    return { slug: rootSlug, name, total: leaders.length, leaders: leaders.slice(0, 5) };
+  })
+  .filter((cat) => cat.total > 0)
+  .sort((a, b) => b.total - a.total);
+
+const widestReach = [...brands]
+  .filter((brand) => storeCount(brand.slug) >= 3)
+  .sort((a, b) => storeCount(b.slug) - storeCount(a.slug) || b.count - a.count || a.name.localeCompare(b.name))
+  .slice(0, 10);
+
+// Retailers in the catalog that are a brand's own shop ("Arlo", "eufy Official Store"). Amazon is left
+// out: it is listed as a marketplace for every brand, not as Amazon-the-brand's own store.
+const { results: retailerRows } = await db
+  .prepare(`SELECT DISTINCT retailer FROM offers`)
+  .all<{ retailer: string }>();
+const directBrands = [
+  ...new Set(
+    retailerRows.flatMap(({ retailer }) =>
+      brands
+        .filter((b) => b.name !== "Amazon" && retailer.toLowerCase().startsWith(b.name.toLowerCase()))
+        .sort((a, b) => b.name.length - a.name.length)
+        .slice(0, 1)
+        .map((b) => b.name),
+    ),
+  ),
+].sort((a, b) => a.localeCompare(b));
+
+const faqs = [
+  {
+    q: "Which brands appear on this page?",
+    a: `A brand appears here once ${siteConfig.name} tracks at least one of its products. Right now that is ${brands.length} brands across ${totalProducts} branded products, and the list grows as the catalog does.`,
+  },
+  {
+    q: "Why do some brands have only one or two products?",
+    a: `${singleProductCount} of the ${brands.length} brands currently have a single tracked product. Many are specialist makers with a small range, and the catalog focuses on security and smart home gear, so brands that also make other things appear with only those products. Each brand page shows exactly what we track.`,
+  },
+  {
+    q: "Which brands are sold at the most stores?",
+    a: widestReach.length
+      ? `${listSentence(widestReach.slice(0, 3).map((b) => `${b.name} (${storeCount(b.slug)} stores)`))} have the widest reach right now. In all, ${wideReachCount} brands are sold at three or more retailers, which makes it easier to find a lower price.`
+      : "Each brand page lists the stores that currently sell its products.",
+  },
+  ...(directBrands.length
+    ? [
+        {
+          q: "Can I buy directly from the brand?",
+          a: `For some brands we list the brand's own store alongside other retailers: ${listSentence(directBrands)}. For the rest, product pages link to the retailers that stock them.`,
+        },
+      ]
+    : []),
+  {
+    q: "How do I compare two brands?",
+    a: "Open each brand page to see its product count, price range and the stores that sell it. To see their products side by side, filter All Products by several brands at once.",
+    link: { label: "Filter all products by brand", href: "/all-products/" },
+  },
+  {
+    q: `Does ${siteConfig.name} earn money from these links?`,
+    a: "Yes. When you buy through a store link we may earn a commission from the retailer, at no extra cost to you. It does not change the price you pay or which offers we show.",
+    link: { label: "Read our affiliate disclosure", href: "/affiliate-disclosure/" },
+  },
+];
+
+const pageUrl = new URL("/brands/", siteConfig.siteUrl).toString();
+const schema: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Shop by Brand",
+    url: pageUrl,
+    isPartOf: { "@type": "WebSite", name: siteConfig.name, url: siteConfig.siteUrl },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: brands.length,
+      itemListElement: brands.map((brand, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: new URL(`/brands/${brand.slug}/`, siteConfig.siteUrl).toString(),
+        name: brand.name,
+      })),
+    },
+  },
+  structuredData,
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  },
+];
+
+const description = `${brands.length} smart home security brands, from ${listSentence(popular.slice(0, 3).map((b) => b.name))} to specialist makers, with ${totalProducts} products and prices compared across retailers.`;
 ---
 
-<BaseLayout title={title} exactTitle description={description} structuredData={structuredData}>
+<BaseLayout title={title} exactTitle description={description} structuredData={schema}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
     <section class="mx-auto max-w-site px-5 pt-10 sm:px-6 lg:px-10">
@@ -80,14 +228,22 @@ const description = `Every brand ${siteConfig.name} tracks prices for, from ${po
         {" / "}
         <span aria-current="page">Brands</span>
       </nav>
-      <div class="opener rule-top mt-4 border-b border-border pt-4 pb-7">
+      <div class="opener rule-top mt-4 border-b border-border pt-4 pb-8">
         <h1 class="font-display text-[2.5rem] leading-[0.95] font-bold tracking-tight">
           Shop by Brand
         </h1>
-        <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          {brands.length} brands and {totalProducts} products, with current prices compared across every
-          retailer {siteConfig.name} tracks.
-        </p>
+        <div class="mt-5 grid max-w-3xl gap-4 text-pretty text-lg leading-relaxed text-muted-foreground">
+          <p>
+            {brands.length} brands make the {totalProducts} branded products {siteConfig.name} tracks, from
+            the ones we stock most, such as {listSentence(popular.slice(0, 3).map((b) => b.name))}, to
+            specialists with a single device. {wideReachCount} of them are sold at three or more retailers,
+            so for most brands you can compare prices before you buy.
+          </p>
+          <p>
+            Search the A to Z list or jump to a letter, see which brands lead each category, or open a brand
+            page for its full product list, price range and the stores that sell it.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -97,19 +253,28 @@ const description = `Every brand ${siteConfig.name} tracks prices for, from ${po
           class="mx-auto max-w-site px-5 pt-9 sm:px-6 lg:px-10"
           aria-labelledby="top-brands-heading"
         >
-          <h2 id="top-brands-heading" class="font-display text-xl font-extrabold tracking-tight">
-            Most stocked brands
-          </h2>
-          <ul class="col-rules-3 mt-5 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3">
-            {popular.slice(0, 6).map((brand) => (
-              <li>
-                <a href={`/brands/${brand.slug}/`} class="story-tile group block">
-                  <span class="story-headline block truncate font-display text-base font-bold">
-                    {brand.name}
+          <h2 id="top-brands-heading" class="hub-title">Most stocked brands</h2>
+          <div class="mt-3 max-w-2xl text-muted-foreground md:text-[1.0625rem]">
+            The brands with the most products in the catalog, and the categories they cover.
+          </div>
+          <ul class="mt-7 grid grid-cols-1 gap-x-8 border-t border-border sm:grid-cols-2 lg:grid-cols-3">
+            {popular.slice(0, 9).map((brand) => (
+              <li class="border-b border-border">
+                <a href={`/brands/${brand.slug}/`} class="group block py-4">
+                  <span class="flex items-baseline justify-between gap-3">
+                    <span class="hub-link truncate font-display text-lg font-semibold tracking-[-0.02em]">
+                      {brand.name}
+                    </span>
+                    <span class="flex-none font-mono text-xs tabular-nums text-muted-foreground">
+                      {plural(brand.count, "product")}
+                    </span>
                   </span>
-                  <span class="mt-1.5 flex items-center gap-1.5 font-mono text-xs tabular-nums text-muted-foreground">
-                    {plural(brand.count, "product")}
-                    {brand.min_price != null && <> · from {usd(brand.min_price)}</>}
+                  <span class="mt-1 block truncate text-sm text-muted-foreground">
+                    {brandRoots(brand.slug).slice(0, 3).join(", ")}
+                  </span>
+                  <span class="mt-1 block font-mono text-xs tabular-nums text-muted-foreground">
+                    {brand.min_price != null && <>from {usd(brand.min_price)} / </>}
+                    {plural(storeCount(brand.slug), "store")}
                   </span>
                 </a>
               </li>
@@ -120,13 +285,11 @@ const description = `Every brand ${siteConfig.name} tracks prices for, from ${po
     }
 
     <section
-      class="mx-auto max-w-site px-5 pt-10 pb-20 sm:px-6 lg:px-10"
+      class="mx-auto max-w-site px-5 pt-14 pb-16 sm:px-6 lg:px-10"
       aria-labelledby="az-heading"
     >
       <div class="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
-        <h2 id="az-heading" class="font-display text-xl font-extrabold tracking-tight">
-          All brands, A to Z
-        </h2>
+        <h2 id="az-heading" class="hub-title">All brands, A to Z</h2>
 
         <div class="w-full sm:w-auto">
           <label for="brand-filter" class="sr-only">Find a brand</label>
@@ -144,8 +307,8 @@ const description = `Every brand ${siteConfig.name} tracks prices for, from ${po
           </div>
         </div>
       </div>
-      <p class="mt-3 text-sm text-muted-foreground" aria-live="polite" data-brand-filter-summary>
-      </p>
+      <div class="mt-3 text-sm text-muted-foreground" aria-live="polite" data-brand-filter-summary>
+      </div>
 
       <!-- Below lg: a jump row above the list, like the index of a printed directory. -->
       <nav
@@ -218,11 +381,119 @@ const description = `Every brand ${siteConfig.name} tracks prices for, from ${po
         </div>
       </div>
 
-      <p class="mt-10 text-sm text-muted-foreground" data-brand-filter-empty hidden>
+      <div class="mt-10 text-sm text-muted-foreground" data-brand-filter-empty hidden>
         No brand matches that search. <a href="/all-products/" class="text-primary hover:underline"
           >Browse all products</a
         > instead.
-      </p>
+      </div>
+    </section>
+
+    {leadersByCategory.length > 0 && (
+      <section class="bg-surface py-16 md:py-20" aria-labelledby="leaders-heading">
+        <div class="mx-auto max-w-site px-5 sm:px-6 lg:px-10">
+          <div class="max-w-2xl">
+            <h2 id="leaders-heading" class="hub-title">Leading brands by category</h2>
+            <div class="mt-3 text-muted-foreground md:text-[1.0625rem]">
+              The brands with the most products in each part of the catalog, a quick way to see who makes
+              what before you compare models.
+            </div>
+          </div>
+          <div class="mt-10 grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+            {leadersByCategory.map((cat) => (
+              <div class="border-t border-border pt-5">
+                <h3 class="font-display text-lg font-semibold tracking-[-0.02em]">
+                  <a href={`/categories/${cat.slug}/`} class="hover:text-primary">{cat.name}</a>
+                </h3>
+                <div class="mt-0.5 font-mono text-xs tabular-nums text-muted-foreground">
+                  {plural(cat.total, "brand")}
+                </div>
+                <ol class="mt-3 divide-y divide-border border-y border-border">
+                  {cat.leaders.map((brand) => (
+                    <li>
+                      <a href={`/brands/${brand.slug}/`} class="group flex items-baseline justify-between gap-3 py-2.5 text-sm">
+                        <span class="hub-link truncate font-medium">{brand.name}</span>
+                        <span class="flex-none font-mono text-xs tabular-nums text-muted-foreground">
+                          {plural(brand.inCategory, "product")}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+                <p class="mt-3">
+                  <a href={`/categories/${cat.slug}/`} class="hub-more">Browse {cat.name}</a>
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {widestReach.length > 0 && (
+      <section class="mx-auto max-w-site px-5 pt-16 sm:px-6 lg:px-10" aria-labelledby="reach-heading">
+        <div class="max-w-2xl">
+          <h2 id="reach-heading" class="hub-title">Sold at the most stores</h2>
+          <div class="mt-3 text-muted-foreground md:text-[1.0625rem]">
+            Brands whose products are stocked by the most retailers right now. The wider a brand's reach,
+            the more prices there are to compare.
+          </div>
+        </div>
+        <ol class="mt-9 grid grid-cols-1 gap-x-12 border-t border-border lg:grid-cols-2">
+          {widestReach.map((brand) => (
+            <li class="border-b border-border">
+              <a href={`/brands/${brand.slug}/`} class="group flex items-baseline justify-between gap-4 py-4">
+                <span class="min-w-0">
+                  <span class="hub-link block font-display text-[15px] leading-snug font-medium tracking-[-0.015em]">
+                    {brand.name}
+                  </span>
+                  <span class="mt-1 block truncate text-sm text-muted-foreground">
+                    {brandRoots(brand.slug).slice(0, 3).join(", ")}
+                  </span>
+                </span>
+                <span class="flex-none text-right font-mono text-xs tabular-nums text-muted-foreground">
+                  <span class="block text-foreground">{storeCount(brand.slug)} stores</span>
+                  <span class="block">{plural(brand.count, "product")}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <section class="mx-auto max-w-site px-5 pt-16 pb-20 sm:px-6 lg:px-10" aria-labelledby="faq-heading">
+      <div class="max-w-3xl border-t border-border pt-10">
+        <h2 id="faq-heading" class="hub-title">Common questions</h2>
+        <div class="mt-6 divide-y divide-border border-y border-border">
+          {faqs.map((item) => (
+            <details class="group py-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold marker:content-none">
+                {item.q}
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="shrink-0 transition-transform group-open:rotate-45"
+                >
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+              </summary>
+              <p class="mt-3 text-pretty leading-relaxed text-muted-foreground">{item.a}</p>
+              {"link" in item && item.link && (
+                <div class="mt-3 text-sm">
+                  <a href={item.link.href} class="story-link text-foreground">{item.link.label}</a>
+                </div>
+              )}
+            </details>
+          ))}
+        </div>
+      </div>
     </section>
   </main>
   <SiteFooter />
@@ -261,6 +532,37 @@ const description = `Every brand ${siteConfig.name} tracks prices for, from ${po
 </BaseLayout>
 
 <style>
+  .hub-title {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .hub-link { transition: color 0.2s; }
+  .group:hover .hub-link,
+  .group:focus-visible .hub-link { color: var(--primary); }
+  .hub-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: color 0.2s var(--ease-out);
+  }
+  .hub-more:hover { color: var(--primary); }
+  .hub-more::after {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    background: currentColor;
+    -webkit-mask: url(/icons/arrow-right.svg) 50% / contain no-repeat;
+    mask: url(/icons/arrow-right.svg) 50% / contain no-repeat;
+    transition: transform 0.2s var(--ease-out);
+  }
+  .hub-more:hover::after { transform: translateX(0.2rem); }
+
   /* Parks just under the sticky header, same offset as the article rail, and never outgrows the
      viewport below it. Letters past that height scroll within the rail itself, on the same thin,
      palette-coloured scrollbar the article rail already uses. */

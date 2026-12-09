@@ -10,7 +10,7 @@ import ProductTile from "@/components/ProductTile.astro";
 import Pagination from "@/components/Pagination.astro";
 import { siteConfig } from "@/config/site";
 import { visiblePosts } from "@/lib/posts";
-import { productCategories } from "@/config/productCategories";
+import { getChildCategories, productCategories } from "@/config/productCategories";
 import { descendantSlugs } from "@/lib/categories";
 
 interface ProductRow {
@@ -154,25 +154,234 @@ const pageHref = (n: number) => {
 };
 
 const allPosts = visiblePosts(await getCollection("posts"));
+
+// The hub (category guide, most-compared list, brands, FAQ) only renders on the plain listing. Filtered,
+// sorted and paged variants all canonicalise to /all-products/, so repeating it there would add nothing.
+const isHub = page === 1 && sort === "title" && !categorySlugs.length && !brandSlugs.length;
+
+const usd = (n: number) => `$${n % 1 === 0 ? n.toFixed(0) : n.toFixed(2)}`;
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const listSentence = (items: string[]) =>
+  items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+
+interface CatalogRow {
+  slug: string;
+  title: string;
+  noindex: number | null;
+  category_slug: string | null;
+  brand_name: string | null;
+  brand_slug: string | null;
+  min_price: number | null;
+  retailers: number;
+}
+
+const { results: catalogRows } = await db
+  .prepare(
+    `SELECT p.slug, p.title, p.noindex, c.slug AS category_slug, b.name AS brand_name, b.slug AS brand_slug,
+            MIN(o.price) AS min_price, COUNT(DISTINCT o.retailer) AS retailers
+     FROM products p
+     LEFT JOIN product_categories c ON c.id = p.category_id
+     LEFT JOIN brands b ON b.id = p.brand_id
+     LEFT JOIN offers o ON o.product_id = p.id AND o.in_stock = 1
+     GROUP BY p.id`,
+  )
+  .all<CatalogRow>();
+const { results: retailerRows } = await db
+  .prepare(`SELECT retailer, COUNT(*) AS n FROM offers WHERE in_stock = 1 GROUP BY retailer ORDER BY n DESC`)
+  .all<{ retailer: string; n: number }>();
+const lastChecked = (
+  await db.prepare(`SELECT MAX(checked_at) AS d FROM direct_links`).first<{ d: string | null }>()
+)?.d;
+const lastCheckedLabel = lastChecked
+  ? new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(
+      new Date(`${lastChecked}T00:00:00Z`),
+    )
+  : null;
+
+const productTotal = catalogRows.length;
+const brandTotal = brands.length;
+const comparedCount = catalogRows.filter((r) => Number(r.retailers) >= 2).length;
+const pricedCount = catalogRows.filter((r) => r.min_price != null).length;
+const retailerNames = retailerRows.map((r) => r.retailer);
+
+// Each top-level product category's own summary, written for this page; the legacy category copy in
+// productCategories is marketing text from the old store and reads as filler here.
+const categoryBlurbs: Record<string, string> = {
+  "security-systems":
+    "The core of a system: video doorbells, alarm kits, door and window sensors, motion sensors, cameras, and smoke and carbon monoxide detectors.",
+  "smart-home":
+    "Smart displays, speakers and hubs that act as the control point for the rest of the home, plus connected appliances such as air conditioners and humidifiers.",
+  "smart-home-automation":
+    "Lighting, thermostats and hubs that run on schedules and routines, so the house can look occupied and react to sensors and voice commands.",
+  "smart-plugs-4":
+    "Plugs and in-wall outlets that put ordinary lamps and appliances on a schedule or behind a voice command, with no rewiring.",
+  "indoor-cameras":
+    "Plug-in cameras and indoor alarm systems for keeping an eye on rooms, pets and entrances while you are away.",
+  "outdoor-cameras":
+    "Weatherproof cameras and motion-activated security lighting for driveways, yards and the edges of the property.",
+  "smart-locks-and-entry":
+    "Keypad and fingerprint locks that replace or back up a key, with access codes you can share and revoke.",
+};
+
+// The article topic that covers each top-level category, for a reader who wants advice before buying.
+const categoryGuides: Record<string, { label: string; slug: string }> = {
+  "security-systems": { label: "Home Security Systems", slug: "home-security-systems" },
+  "smart-home": { label: "Smart Home Technology", slug: "smart-home-technology" },
+  "smart-home-automation": { label: "Home Automation", slug: "home-automation" },
+  "indoor-cameras": { label: "Indoor Security", slug: "indoor-security" },
+  "outdoor-cameras": { label: "Outdoor Security", slug: "outdoor-security" },
+  "smart-locks-and-entry": { label: "Smart Locks & Entry", slug: "smart-locks-entry" },
+};
+const guideCounts = new Map<string, number>();
+for (const post of allPosts) guideCounts.set(post.data.category, (guideCounts.get(post.data.category) ?? 0) + 1);
+
+const categoryGuide = categories.map((cat) => {
+  const slugs = new Set(descendantSlugs(cat.slug));
+  const rows = catalogRows.filter((r) => r.category_slug && slugs.has(r.category_slug));
+  const prices = rows.map((r) => r.min_price).filter((p): p is number => p != null);
+  const brandCounts = new Map<string, { name: string; slug: string; count: number }>();
+  for (const r of rows) {
+    if (!r.brand_slug || !r.brand_name) continue;
+    const entry = brandCounts.get(r.brand_slug) ?? { name: r.brand_name, slug: r.brand_slug, count: 0 };
+    entry.count++;
+    brandCounts.set(r.brand_slug, entry);
+  }
+  const children = getChildCategories(cat.slug)
+    .map((child) => ({
+      title: child.title,
+      slug: child.slug,
+      count: rows.filter((r) => r.category_slug && descendantSlugs(child.slug).includes(r.category_slug)).length,
+    }))
+    .filter((child) => child.count > 0)
+    .sort((a, b) => b.count - a.count);
+  const guide = categoryGuides[cat.slug];
+  return {
+    ...cat,
+    blurb: categoryBlurbs[cat.slug],
+    brandCount: brandCounts.size,
+    priceRange: prices.length ? { lo: Math.min(...prices), hi: Math.max(...prices) } : null,
+    topBrands: [...brandCounts.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 3),
+    children,
+    guide: guide && guideCounts.get(guide.label) ? { ...guide, count: guideCounts.get(guide.label)! } : null,
+  };
+});
+
+const mostCompared = catalogRows
+  .filter((r) => !r.noindex && Number(r.retailers) >= 2)
+  .sort((a, b) => Number(b.retailers) - Number(a.retailers) || a.title.localeCompare(b.title))
+  .slice(0, 10);
+
+const topBrands = brands.slice(0, 16);
+
+const faqs = [
+  {
+    q: "How does the price comparison work?",
+    a: `${siteConfig.name} tracks ${productTotal} products and lists current offers from ${plural(retailerNames.length, "retailer")} for ${pricedCount} of them. Most offers come from ${listSentence(retailerNames.slice(0, 3))}, with others from stores such as ${listSentence(retailerNames.slice(3, 7))}. Each product page shows its offers side by side, with a direct link to each store.`,
+  },
+  {
+    q: "How current are the prices?",
+    a: `${lastCheckedLabel ? `Store links were last checked on ${lastCheckedLabel}. ` : ""}Prices and stock can change at any time, so always confirm the final price and delivery cost on the retailer's site before you buy.`,
+  },
+  {
+    q: "Why does the same product cost different amounts at different stores?",
+    a: "Each retailer sets its own price and runs its own sales. Marketplaces such as Amazon and eBay also list the same item from several independent sellers, and shipping, condition (new or refurbished) and bundled accessories can all change what you pay.",
+  },
+  {
+    q: "How do I narrow down the list?",
+    a: "Tick one or more categories or brands in the filters and press Apply filters; the list then shows only matching products, and you can sort by name, price or newest. The filters work without JavaScript, and each category also has its own page with subcategories and buying advice.",
+  },
+  {
+    q: "I'm not sure which product I need. Where should I start?",
+    a: `Start with the guides. The All Topics page groups ${allPosts.length} articles by buying stage, from planning what to cover to installing and tuning a system, and each category below links to the guides that discuss it.`,
+    link: { label: "Browse all guides", href: "/articles/" },
+  },
+  {
+    q: `Does ${siteConfig.name} earn money from these links?`,
+    a: "Yes. When you buy through a store link we may earn a commission from the retailer, at no extra cost to you. It does not change the price you pay or which offers we show.",
+    link: { label: "Read our affiliate disclosure", href: "/affiliate-disclosure/" },
+  },
+];
+
+const pageUrl = new URL("/all-products/", siteConfig.siteUrl).toString();
+const structuredData: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "All Products",
+    url: pageUrl,
+    isPartOf: { "@type": "WebSite", name: siteConfig.name, url: siteConfig.siteUrl },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: products.length,
+      itemListElement: products.map((product, index) => ({
+        "@type": "ListItem",
+        position: offset + index + 1,
+        url: new URL(`/products/${product.slug}/`, siteConfig.siteUrl).toString(),
+        name: product.title,
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
+      { "@type": "ListItem", position: 2, name: "All Products", item: pageUrl },
+    ],
+  },
+  ...(isHub
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.q,
+            acceptedAnswer: { "@type": "Answer", text: faq.a },
+          })),
+        },
+      ]
+    : []),
+];
 ---
 
 <BaseLayout
   title="All Products | MySecure.Homes"
-  description={`Every smart home security product ${siteConfig.name} tracks, in one place: cameras, doorbells, smart locks, sensors and alarms, with prices compared across stores.`}
+  description={`Compare prices on ${productTotal} smart security products from ${brandTotal} brands at ${listSentence([...retailerNames.slice(0, 3), "more"])}: cameras, doorbells, locks, sensors and alarms.`}
+  structuredData={structuredData}
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
 
     <!-- Page header -->
     <section class="mx-auto max-w-site px-5 pt-10 sm:px-6 lg:px-10">
-      <div class="opener rule-top border-b border-border pt-4 pb-7">
-        <p class="eyebrow text-primary">Shop</p>
-        <h1 class="mt-2 font-display text-[2.5rem] leading-[0.95] font-bold tracking-tight">
+      <nav class="eyebrow text-muted-foreground" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-foreground">Home</a>
+        {" / "}
+        <span aria-current="page">All Products</span>
+      </nav>
+      <div class="opener rule-top mt-4 border-b border-border pt-4 pb-8">
+        <h1 class="font-display text-[2.5rem] leading-[0.95] font-bold tracking-tight">
           All Products
         </h1>
-        <p class="mt-3 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          {totalCount > 0 ? `${totalCount} products` : "Browse"}{categorySlugs.length || brandSlugs.length ? " matching your filters" : ""} — or start from a <a href="/categories/" class="text-primary hover:underline">category</a>.
-        </p>
+        {isHub ? (
+          <div class="mt-5 grid max-w-3xl gap-4 text-pretty text-lg leading-relaxed text-muted-foreground">
+            <p>
+              {siteConfig.name} tracks {productTotal} smart home security and automation products from{" "}
+              {brandTotal} brands: video doorbells, indoor and outdoor cameras, smart locks, alarm systems,
+              sensors, plugs and lighting. For {comparedCount} of them we compare current offers from two or
+              more retailers, so you can see the lowest price before you click through.
+            </p>
+            <p>
+              Use the filters to narrow by category or brand. Below the listings you'll find what each
+              category covers, the products compared at the most stores, and how our price comparison works.
+            </p>
+          </div>
+        ) : (
+          <div class="mt-3 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+            {totalCount > 0 ? `${totalCount} products` : "Browse"}{categorySlugs.length || brandSlugs.length ? " matching your filters" : ""}, or start from a <a href="/categories/" class="text-primary hover:underline">category</a>.
+          </div>
+        )}
       </div>
     </section>
 
@@ -301,19 +510,19 @@ const allPosts = visiblePosts(await getCollection("posts"));
       <div>
         {products.length === 0 ? (
           <div class="py-16 text-center">
-            <p class="text-lg font-semibold">No products found</p>
-            <p class="mt-2 text-muted-foreground text-sm">Try a different category or brand.</p>
+            <div class="text-lg font-semibold">No products found</div>
+            <div class="mt-2 text-muted-foreground text-sm">Try a different category or brand.</div>
             <a href="/all-products" class="mt-4 inline-block text-sm text-primary hover:underline">Clear filters</a>
           </div>
         ) : (
           <>
             <!-- Results bar -->
             <div class="mb-5 flex items-center justify-between gap-4">
-              <p class="text-sm text-muted-foreground">
+              <div class="text-sm text-muted-foreground">
                 Showing {offset + 1}–{Math.min(offset + products.length, totalCount)} of {totalCount}
-              </p>
+              </div>
               {totalPages > 1 && (
-                <p class="text-sm text-muted-foreground">Page {page} of {totalPages}</p>
+                <div class="text-sm text-muted-foreground">Page {page} of {totalPages}</div>
               )}
             </div>
 
@@ -342,6 +551,202 @@ const allPosts = visiblePosts(await getCollection("posts"));
         )}
       </div>
     </div>
+
+    {isHub && categoryGuide.length > 0 && (
+      <section class="bg-surface py-16 md:py-20" aria-labelledby="category-guide-heading">
+        <div class="mx-auto max-w-site px-5 sm:px-6 lg:px-10">
+          <div class="max-w-2xl">
+            <h2 id="category-guide-heading" class="hub-title">Shop by category</h2>
+            <div class="mt-3 text-muted-foreground md:text-[1.0625rem]">
+              What each part of the catalog covers, its price range today, and the brands with the most
+              products in it.
+            </div>
+          </div>
+          <div class="mt-10 grid gap-x-12 gap-y-12 lg:grid-cols-2">
+            {categoryGuide.map((cat) => (
+              <article class="border-t border-border pt-6" aria-labelledby={`cat-${cat.slug}`}>
+                <h3 id={`cat-${cat.slug}`} class="font-display text-xl font-semibold tracking-[-0.02em]">
+                  <a href={`/categories/${cat.slug}/`} class="hover:text-primary">{cat.name}</a>
+                </h3>
+                <div class="mt-1 font-mono text-xs tabular-nums text-muted-foreground">
+                  {plural(cat.count, "product")} / {plural(cat.brandCount, "brand")}
+                  {cat.priceRange && (
+                    <> / {cat.priceRange.lo === cat.priceRange.hi ? usd(cat.priceRange.lo) : `${usd(cat.priceRange.lo)} to ${usd(cat.priceRange.hi)}`}</>
+                  )}
+                </div>
+                {cat.blurb && (
+                  <div class="mt-3 text-[0.9375rem] leading-relaxed text-pretty text-muted-foreground">{cat.blurb}</div>
+                )}
+                {cat.children.length > 0 && (
+                  <ul class="mt-4 flex flex-wrap gap-2" aria-label={`${cat.name} subcategories`}>
+                    {cat.children.map((child) => (
+                      <li>
+                        <a
+                          href={`/categories/${child.slug}/`}
+                          class="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
+                        >
+                          {child.title}
+                          <span class="font-mono text-xs tabular-nums text-muted-foreground">{child.count}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {cat.topBrands.length > 0 && (
+                  <div class="mt-4 text-sm text-muted-foreground">
+                    Most products from{" "}
+                    {cat.topBrands.map((brand, i) => (
+                      <>
+                        {i > 0 && (i === cat.topBrands.length - 1 ? " and " : ", ")}
+                        <a href={`/brands/${brand.slug}/`} class="story-link text-foreground">{brand.name}</a>
+                      </>
+                    ))}
+                    .
+                  </div>
+                )}
+                <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                  <a href={`/categories/${cat.slug}/`} class="hub-more">Browse {plural(cat.count, "product")}</a>
+                  {cat.guide && (
+                    <a href={`/article-category/${cat.guide.slug}/`} class="hub-more">
+                      Read {plural(cat.guide.count, "guide")}
+                    </a>
+                  )}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {isHub && mostCompared.length > 0 && (
+      <section class="mx-auto max-w-site px-5 pt-16 sm:px-6 lg:px-10" aria-labelledby="compared-heading">
+        <div class="max-w-2xl">
+          <h2 id="compared-heading" class="hub-title">Compared at the most stores</h2>
+          <div class="mt-3 text-muted-foreground md:text-[1.0625rem]">
+            The products with offers from the largest number of retailers right now, so the price spread is
+            widest and comparing pays off most.
+          </div>
+        </div>
+        <ol class="mt-9 grid gap-x-12 border-t border-border lg:grid-cols-2">
+          {mostCompared.map((product) => (
+            <li class="border-b border-border">
+              <a href={`/products/${product.slug}/`} class="group flex items-baseline justify-between gap-4 py-4">
+                <span class="min-w-0">
+                  <span class="hub-link block font-display text-[15px] leading-snug font-medium tracking-[-0.015em]">
+                    {product.title}
+                  </span>
+                  {product.brand_name && (
+                    <span class="mt-1 block text-sm text-muted-foreground">{product.brand_name}</span>
+                  )}
+                </span>
+                <span class="flex-none text-right font-mono text-xs tabular-nums text-muted-foreground">
+                  <span class="block text-foreground">{product.retailers} stores</span>
+                  {product.min_price != null && <span class="block">from {usd(product.min_price)}</span>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {isHub && topBrands.length > 0 && (
+      <section class="mx-auto max-w-site px-5 pt-16 sm:px-6 lg:px-10" aria-labelledby="brands-heading">
+        <div class="max-w-2xl">
+          <h2 id="brands-heading" class="hub-title">Brands with the most products</h2>
+          <div class="mt-3 text-muted-foreground md:text-[1.0625rem]">
+            Each brand page lists every product we track from that maker, its price range and where to buy.
+          </div>
+        </div>
+        <ul class="mt-7 flex flex-wrap gap-2">
+          {topBrands.map((brand) => (
+            <li>
+              <a
+                href={`/brands/${brand.slug}/`}
+                class="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-1.5 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
+              >
+                {brand.name}
+                <span class="font-mono text-xs tabular-nums text-muted-foreground">{brand.count}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6">
+          <a href="/brands/" class="hub-more">All {brandTotal} brands</a>
+        </p>
+      </section>
+    )}
+
+    {isHub && (
+      <section class="mx-auto max-w-site px-5 pt-16 pb-20 sm:px-6 lg:px-10" aria-labelledby="faq-heading">
+        <div class="max-w-3xl border-t border-border pt-10">
+          <h2 id="faq-heading" class="hub-title">Common questions</h2>
+          <div class="mt-6 divide-y divide-border border-y border-border">
+            {faqs.map((item) => (
+              <details class="group py-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold marker:content-none">
+                  {item.q}
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="shrink-0 transition-transform group-open:rotate-45"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </summary>
+                <p class="mt-3 text-pretty leading-relaxed text-muted-foreground">{item.a}</p>
+                {item.link && (
+                  <div class="mt-3 text-sm">
+                    <a href={item.link.href} class="story-link text-foreground">{item.link.label}</a>
+                  </div>
+                )}
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
   </main>
   <SiteFooter />
 </BaseLayout>
+
+<style>
+  .hub-title {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .hub-link { transition: color 0.2s; }
+  .group:hover .hub-link,
+  .group:focus-visible .hub-link { color: var(--primary); }
+  .hub-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: color 0.2s var(--ease-out);
+  }
+  .hub-more:hover { color: var(--primary); }
+  .hub-more::after {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    background: currentColor;
+    -webkit-mask: url(/icons/arrow-right.svg) 50% / contain no-repeat;
+    mask: url(/icons/arrow-right.svg) 50% / contain no-repeat;
+    transition: transform 0.2s var(--ease-out);
+  }
+  .hub-more:hover::after { transform: translateX(0.2rem); }
+</style>
