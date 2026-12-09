@@ -717,6 +717,39 @@ a:hover .category-chip:not(.category-chip-on-image) {
   box-shadow: var(--elev-md);
 }
 
+/* Once the header has left the top of the page, the small utility bar (tagline, Archive,
+   Newsletter, RSS, theme toggle) collapses away so only site-header-main (logo, nav, search)
+   stays visible in the stuck header. */
+.site-topbar-utility {
+  overflow: hidden;
+  max-height: 3rem;
+  opacity: 1;
+  transition:
+    max-height 220ms var(--ease-out),
+    opacity 160ms var(--ease-out),
+    border-color 220ms var(--ease-out);
+}
+
+.site-topbar.is-detached .site-topbar-utility {
+  max-height: 0;
+  opacity: 0;
+  border-color: transparent;
+}
+
+/* Keyboard focus inside the collapsed utility bar (Archive, Newsletter, RSS, theme toggle)
+   reopens it, so a focused link is never left invisible. */
+.site-topbar:focus-within .site-topbar-utility {
+  max-height: 3rem;
+  opacity: 1;
+  border-color: unset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-topbar-utility {
+    transition: none;
+  }
+}
+
 .site-topbar:focus-within,
 html.has-open-menu .site-topbar,
 html.has-open-search .site-topbar {
