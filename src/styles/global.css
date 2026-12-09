@@ -1268,10 +1268,27 @@ html.can-reveal :is(.reveal, .grid-cards > *).is-visible {
   }
 }
 
-/* The wordmark is dark artwork on a transparent ground, so on a dark page it
-   sits on a light plate to stay readable. */
-:root[data-theme="dark"] .site-logo {
-  border-radius: 8px;
-  background: #ffffff;
-  padding: 0.25rem 0.5rem;
+/* The logo ships in two colorways: dark ink for light pages, white ink for
+   dark pages. Both render and the theme decides which one shows, mirroring
+   the token fallback so the swap also holds without JavaScript. */
+.logo-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .logo-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .logo-dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-light {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .logo-dark {
+    display: block;
+  }
 }

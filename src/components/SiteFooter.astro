@@ -44,7 +44,15 @@ const lastInFooter = <T extends { label: string }>(items: T[]) => [
           alt={siteConfig.name}
           width="290"
           height="100"
-          class="h-10 w-auto"
+          class="logo-light h-10 w-auto"
+          loading="lazy"
+        />
+        <img
+          src="/logo-dark.png"
+          alt={siteConfig.name}
+          width="290"
+          height="100"
+          class="logo-dark h-10 w-auto"
           loading="lazy"
         />
       </a>
