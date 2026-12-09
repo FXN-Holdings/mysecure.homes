@@ -7,6 +7,8 @@ export const siteConfig = {
   title: "MySecure.Homes — Smart Home Security Guides & Reviews",
   description:
     "Expert guides and reviews for smart home security systems, cameras, smart locks, doorbells, and sensors.",
+  footerDescription:
+    "MySecure.Homes helps you choose the right smart security for your home. Read plain-English guides to cameras, video doorbells, smart locks, sensors and alarms, then compare products and prices from stores like Amazon, Walmart and eBay in one place.",
   siteUrl: "https://mysecure.homes",
   authorName: "Kritin Curtis",
   email: "editorial@mysecure.homes",

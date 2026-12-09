@@ -9,20 +9,10 @@ const safeSocials = siteConfig.socials.map((item) => ({
 
 <footer class="newsroom-footer mt-28 bg-surface">
   <div
-    class="mx-auto grid max-w-site gap-10 px-5 py-14 sm:px-6 md:grid-cols-[minmax(0,1fr)_repeat(3,minmax(13rem,auto))] lg:px-10"
+    class="mx-auto grid max-w-site gap-10 px-5 py-14 sm:px-6 md:grid-cols-3 lg:grid-cols-[minmax(0,1fr)_repeat(3,minmax(13rem,auto))] lg:px-10"
   >
-    <div>
-      <a href="/" class="inline-flex" aria-label={`${siteConfig.name} home`}>
-        <img
-          src="/logo.png"
-          alt={siteConfig.name}
-          width="290"
-          height="100"
-          loading="lazy"
-          class="h-14 w-auto"
-        />
-      </a>
-      <p class="mt-5 max-w-sm text-sm leading-6 text-muted-foreground">{siteConfig.description}</p>
+    <div class="md:col-span-3 lg:col-span-1">
+      <p class="max-w-sm md:max-w-2xl lg:max-w-sm text-sm leading-6 text-muted-foreground">{siteConfig.footerDescription}</p>
       <div class="mt-6 flex flex-wrap gap-2 text-muted-foreground">
         {
           safeSocials.map((item) => (
@@ -86,7 +76,7 @@ const safeSocials = siteConfig.socials.map((item) => ({
   </div>
 
   <div class="border-t border-border">
-    <p class="mx-auto max-w-site px-5 py-6 text-sm leading-6 text-muted-foreground sm:px-6 lg:px-10">
+    <p class="mx-auto max-w-site px-5 py-6 text-[14px]! leading-6 text-muted-foreground sm:px-6 lg:px-10">
       <span class="font-semibold text-foreground">Affiliate disclosure:</span> When you click links
       to various merchants on this site and make a purchase, this can result in this site earning a
       commission. Affiliate programs and affiliations include, but are not limited to, the eBay
