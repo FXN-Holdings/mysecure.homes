@@ -41,13 +41,11 @@ interface Props {
 }
 
 const { post, allPosts } = Astro.props;
-// `::product:<slug>::` lines placed by the article engine become product boxes (lib/product-boxes.ts).
 const {
   intro,
   rest: rawRest,
   toc,
 } = splitForToc(await renderProductBoxes(post.rendered?.html ?? ""));
-// Normalise FAQ headings to "Frequently Asked Questions" site-wide.
 const rest = rawRest.replace(
   /(<h[2-6][^>]*>)\s*FAQs?\s*(<\/h[2-6]>)/gi,
   "$1Frequently Asked Questions$2",
@@ -87,8 +85,6 @@ const data = post.data;
 const slug = postSlug(post);
 const readMinutes = getReadMinutes(post);
 const categoryHref = `/article-category/${categorySlug(data.category)}/`;
-// Canonical URLs end in "/", like the sitemap and internal links. Canonicals imported from the old
-// site lack the slash, so a canonical on this site is normalised to the slash form.
 const ownUrl = new URL(`/articles/${slug}/`, siteConfig.siteUrl).toString();
 const articleUrl = (() => {
   const c = data.seo?.canonical;
@@ -98,10 +94,8 @@ const articleUrl = (() => {
     u.pathname += "/";
   return u.toString();
 })();
-// Share and schema image: a 1200px JPEG (the size social networks use), not the full-size original.
 const imageUrl = (await getImage({ src: data.cover.src, width: 1200, format: "jpg" })).src;
 const absoluteImageUrl = new URL(imageUrl, siteConfig.siteUrl).toString();
-
 const authorUrl = new URL(authorHref(data.author.name), siteConfig.siteUrl).toString();
 const structuredData = [
   {
@@ -133,27 +127,22 @@ const structuredData = [
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: siteConfig.siteUrl,
-      },
+      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
       {
         "@type": "ListItem",
         position: 2,
         name: data.category,
         item: new URL(categoryHref, siteConfig.siteUrl).toString(),
       },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: data.title,
-        item: articleUrl,
-      },
+      { "@type": "ListItem", position: 3, name: data.title, item: articleUrl },
     ],
   },
 ];
+
+const tocFiltered = toc.filter(
+  (entry) =>
+    !/^\s*(sources?|useful\s+resources?)\s*$/i.test(entry.html.replace(/<[^>]+>/g, "")),
+);
 ---
 
 <BaseLayout
@@ -165,340 +154,436 @@ const structuredData = [
   structuredData={structuredData}
   seoCanonical={articleUrl}
 >
-  <SiteHeader posts={allPosts} />
-
-  {/* ── Breadcrumb — full site width, directly under header ── */}
-  <div class="mx-auto max-w-site px-5 pt-5 sm:px-6 lg:px-10">
-    <nav
-      aria-label="Breadcrumb"
-      class="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground"
-    >
-      <a href="/" class="hover:text-foreground hover:underline">Home</a>
-      <span aria-hidden="true">\</span>
-      <a href={categoryHref} class="hover:text-foreground hover:underline">{data.category}</a>
-      <span aria-hidden="true">\</span>
-      <span class="text-foreground">{data.title}</span>
-    </nav>
+  {/* Reading progress bar */}
+  <div class="fg-progress-track" aria-hidden="true">
+    <div class="fg-progress-bar" id="fg-progress-bar"></div>
   </div>
+
+  <SiteHeader posts={allPosts} />
 
   <main id="content" class="min-h-screen">
     <article>
-      {/* ── Post header: badges, title, dek, meta, cover image ── */}
-      <header class="mx-auto mt-8 max-w-site px-5 sm:px-6 lg:mt-10 lg:px-10">
-        <div class="mx-auto max-w-4xl space-y-5">
-          {/* Category badges */}
-          <div class="flex flex-wrap items-center gap-2">
-            <a
-              href={categoryHref}
-              class:list={["category-chip text-[13px]", categoryAccent[data.category]]}
-            >
-              {data.category}
-            </a>
-          </div>
+      {/* ── Deep navy field guide header ── */}
+      <header class="article-fg-header">
+        {/* Breadcrumb inside the navy zone */}
+        <div class="mx-auto max-w-site px-5 pt-5 sm:px-6 lg:px-10">
+          <nav aria-label="Breadcrumb" class="article-fg-breadcrumb">
+            <a href="/">Home</a>
+            <span class="fg-sep" aria-hidden="true">\</span>
+            <a href={categoryHref}>{data.category}</a>
+            <span class="fg-sep" aria-hidden="true">\</span>
+            <span class="fg-bc-current">{data.title}</span>
+          </nav>
+        </div>
 
-          {/* Title */}
-          <h1
-            class="max-w-4xl text-[2rem] leading-[1.22] font-bold tracking-tight text-pretty lg:text-[2.75rem] lg:leading-[1.205]"
-          >
-            {data.title}
-          </h1>
-
-          {/* Dek / excerpt */}
-          <p class="text-base leading-[1.7] text-muted-foreground">
-            {data.excerpt}
-          </p>
-
-          {/* Divider */}
-          <hr class="w-full border-t border-black/10 dark:border-white/10" />
-
-          {/* Author + meta + share */}
-          <div class="flex min-w-0 flex-wrap items-center gap-5">
-            <div class="article-meta-author relative flex min-w-0 max-w-full items-center text-sm">
-              <span class="article-author-avatar" aria-hidden="true">
-                {data.author.name.charAt(0).toUpperCase()}
-              </span>
-              <div class="ms-3 min-w-0">
-                <p class="block font-semibold text-foreground">{data.author.name}</p>
-                <div
-                  class="mt-1.5 flex flex-wrap items-center gap-x-2 text-[14px] leading-[21px] text-muted-foreground"
-                >
-                  <span class="whitespace-nowrap">
-                    <time datetime={data.date.toISOString()}
-                      >Published {formatDate(data.date, "long")}</time
-                    >
-                  </span>
-                  <span aria-hidden="true">•</span>
-                  <span class="whitespace-nowrap">{readMinutes} min read</span>
-                </div>
-              </div>
+        {/* Title zone */}
+        <div class="mx-auto max-w-site px-5 pt-7 pb-10 sm:px-6 lg:px-10">
+          <div class="mx-auto max-w-[52rem]">
+            {/* Category chip — navigational, signal red accent */}
+            <div class="mb-5">
               <a
-                href={authorHref(data.author.name)}
-                class="absolute inset-0"
-                aria-label={`Author: ${data.author.name}`}></a>
+                href={categoryHref}
+                class:list={["article-fg-category", categoryAccent[data.category]]}
+              >
+                {categoryEmoji[data.category] && (
+                  <span aria-hidden="true">{categoryEmoji[data.category]}{" "}</span>
+                )}
+                {data.category}
+              </a>
             </div>
-            <div class="ms-auto">
-              <ShareButton />
+
+            {/* Title — Instrument Serif */}
+            <h1 class="article-fg-title">{data.title}</h1>
+
+            {/* Dek */}
+            <p class="article-fg-dek">{data.excerpt}</p>
+
+            {/* Meta row */}
+            <div class="article-fg-meta">
+              <div class="article-fg-meta-left relative flex min-w-0 items-center">
+                <span class="article-fg-avatar" aria-hidden="true">
+                  {data.author.name.charAt(0).toUpperCase()}
+                </span>
+                <div class="ms-3 min-w-0">
+                  <p class="article-fg-author-name">{data.author.name}</p>
+                  <div class="article-fg-meta-line">
+                    <time datetime={data.date.toISOString()}>
+                      {formatDate(data.date, "long")}
+                    </time>
+                    <span aria-hidden="true">·</span>
+                    <span>{readMinutes} min read</span>
+                  </div>
+                </div>
+                <a
+                  href={authorHref(data.author.name)}
+                  class="absolute inset-0"
+                  aria-label={`Author: ${data.author.name}`}></a>
+              </div>
+              <div class="ms-auto">
+                <ShareButton />
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Cover image — full container width */}
-        <figure class="relative mt-8 sm:mt-12">
+        {/* Cover image — full width, no radius, transitions to cream */}
+        <figure class="relative mt-0 overflow-hidden">
           <Image
             src={data.cover.src}
             alt={data.cover.alt}
             widths={[640, 960, 1200, 1600, 2000]}
-            sizes="(min-width: 1280px) 1248px, calc(100vw - 2rem)"
+            sizes="(min-width: 1328px) 1328px, 100vw"
             loading="eager"
             decoding="async"
-            class="aspect-video w-full rounded-2xl object-cover object-center md:aspect-auto md:h-[500px]"
+            class="article-fg-cover-img"
           />
-          <figcaption class="mt-2 text-xs text-muted-foreground">
-            Image: <a
-              href={data.cover.creditUrl}
-              rel="noreferrer"
-              class="story-link hover:text-primary">{data.cover.creditName}</a
-            >
+          <figcaption class="article-fg-cover-credit">
+            Photo: <a href={data.cover.creditUrl} rel="noreferrer">{data.cover.creditName}</a>
           </figcaption>
         </figure>
       </header>
 
-      {/* ── Article body + right sidebar ── */}
-      <div class="mx-auto mt-12 max-w-site flex flex-col px-5 sm:px-6 lg:flex-row lg:px-10">
-        <div class="article-main w-full min-w-0 lg:w-3/5 xl:w-2/3 xl:pe-20">
-          {/* Affiliate disclosure */}
-          <aside
-            class="affiliate-disclosure mb-7 rounded-xl border border-border bg-muted/40 px-5 py-4 text-sm leading-relaxed text-muted-foreground"
-            aria-label="Affiliate disclosure"
-          >
-            <strong class="font-semibold text-foreground">Heads up:</strong>{" "}
-            when you buy through links on this page we may earn a commission, at no extra cost to you.
-            It never changes which products we recommend or what we say about them.{" "}
-            <a href="/affiliate-disclosure/" class="underline hover:text-foreground"
-              >Read our full disclosure</a
-            >.
-          </aside>
-          <div class="article-body article-intro" set:html={intro} />
-          {
-            toc.length > 1 && (
-              <nav
-                aria-labelledby="toc-heading"
-                class="toc-box not-prose mb-8 rounded-[12px] px-7 pt-6 pb-[22px]"
-              >
-                <p
-                  id="toc-heading"
-                  class="mb-3.5 text-[1.35rem] leading-tight font-bold tracking-[-0.6px] text-foreground"
+      {/* ── Cream paper body ── */}
+      <div class="article-fg-body">
+        <div class="mx-auto max-w-site px-5 py-10 sm:px-6 lg:py-14 lg:px-10">
+          <div class="article-fg-layout">
+
+            {/* ── Main reading column ── */}
+            <div class="article-main-col">
+
+              {/* Affiliate disclosure */}
+              <aside class="fg-disclosure" aria-label="Affiliate disclosure">
+                <svg
+                  class="fg-disclosure-icon"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
                 >
-                  Contents
+                  <circle cx="10" cy="10" r="8.5" />
+                  <path d="M10 9v5M10 7h.01" />
+                </svg>
+                <p>
+                  <strong>Heads up:</strong>{" "}
+                  when you buy through links on this page we may earn a commission, at no extra cost
+                  to you. It never changes which products we recommend or what we say about them.{" "}
+                  <a href="/affiliate-disclosure/">Read our full disclosure</a>.
                 </p>
-                <ul class="space-y-2.5">
-                  {toc
-                    .filter(
-                      (entry) =>
-                        !/^\s*(sources?|useful\s+resources?)\s*$/i.test(
-                          entry.html.replace(/<[^>]+>/g, ""),
-                        ),
-                    )
-                    .map((entry) => (
-                      <li class="text-[16px] leading-[1.5625] text-foreground">
-                        <a
-                          href={`#${entry.id}`}
-                          class="toc-link font-semibold underline decoration-1 underline-offset-[5px] hover:text-muted-foreground"
-                          set:html={entry.html.replace(
-                            /^\s*FAQs?\s*$/i,
-                            "Frequently Asked Questions",
-                          )}
-                        />
-                      </li>
-                    ))}
-                </ul>
-              </nav>
-            )
-          }
-          <div class="article-body" set:html={rest} />
+              </aside>
 
-          <div class="mt-10">
-            <ShareButton variant="button" />
-          </div>
+              <div class="article-body article-intro" set:html={intro} />
 
-          {
-            (previousPost || nextPost) && (
-              <nav
-                class="mt-14 grid gap-x-8 gap-y-6 rule-top pt-5 sm:grid-cols-2"
-                aria-label="Previous and next articles"
-              >
-                <div>
-                  {previousPost && (
-                    <a href={`/articles/${postSlug(previousPost)}/`} class="story-tile group block">
-                      <span class="eyebrow text-muted-foreground">Previous</span>
-                      <span class="story-headline mt-2.5 block font-display text-[15px] leading-snug font-semibold text-balance">
-                        {previousPost.data.title}
-                      </span>
-                    </a>
-                  )}
-                </div>
-                <div class="sm:border-l sm:border-border sm:pl-8">
-                  {nextPost && (
-                    <a href={`/articles/${postSlug(nextPost)}/`} class="story-tile group block">
-                      <span class="eyebrow text-muted-foreground">Next</span>
-                      <span class="story-headline mt-2.5 block font-display text-[15px] leading-snug font-semibold text-balance">
-                        {nextPost.data.title}
-                      </span>
-                    </a>
-                  )}
-                </div>
-              </nav>
-            )
-          }
-
-          <div class="mt-14">
-            <NewsletterSignup variant="compact" />
-          </div>
-        </div>
-
-        <aside class="article-sidebar mt-12 w-full lg:mt-0 lg:w-2/5 lg:ps-10 xl:w-1/3 xl:ps-0">
-          <div class="space-y-10">
-            {/* ── Latest guides ── */}
-            {
-              latestGuides.length > 0 && (
-                <nav aria-labelledby="latest-guides-heading">
-                  <div class="mb-4 flex items-center gap-2 text-foreground">
-                    <span aria-hidden="true" class="text-sm leading-none">
-                      ✦
-                    </span>
-                    <h2 id="latest-guides-heading" class="text-[1.2rem] leading-tight font-bold">
-                      Latest guides
-                    </h2>
-                  </div>
-                  <div class="flex flex-col gap-3">
-                    {latestGuides.map((guide) => (
-                      <div class="relative flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition hover:shadow-md">
-                        <div class="min-w-0 flex-1">
+              {/* Field guide TOC — dotted rule */}
+              {
+                tocFiltered.length > 1 && (
+                  <nav class="article-fg-toc not-prose" aria-labelledby="fg-toc-heading">
+                    <p id="fg-toc-heading" class="fg-toc-label">
+                      <svg
+                        class="fg-toc-label-icon"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        aria-hidden="true"
+                        stroke="currentColor"
+                        stroke-width="1.75"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M2 4h12M2 8h8M2 12h10" />
+                      </svg>
+                      In this article
+                    </p>
+                    <ol class="fg-toc-list">
+                      {tocFiltered.map((entry) => (
+                        <li>
                           <a
-                            href={`/articles/${postSlug(guide)}/`}
-                            class="line-clamp-2 text-[15px] leading-snug font-bold text-foreground after:absolute after:inset-0 hover:text-primary"
-                          >
-                            {guide.data.title}
-                          </a>
-                          <p class="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
-                            <time datetime={guide.data.date.toISOString()}>
-                              {formatDate(guide.data.date, "long")}
-                            </time>
-                            <span aria-hidden="true">•</span>
-                            <span>{getReadMinutes(guide)} min read</span>
-                          </p>
-                        </div>
-                        <Image
-                          src={guide.data.cover.src}
-                          alt={guide.data.cover.alt}
-                          widths={[108, 216]}
-                          sizes="108px"
-                          loading="lazy"
-                          decoding="async"
-                          class="h-[83px] w-[108px] shrink-0 rounded-xl object-cover"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </nav>
-              )
-            }
-
-            {/* ── Topics chips ── */}
-            {
-              topics.length > 0 && (
-                <nav aria-labelledby="topics-heading-side">
-                  <div class="mb-4 flex items-center gap-2 text-foreground">
-                    <span aria-hidden="true" class="text-sm leading-none">
-                      ✦
-                    </span>
-                    <h2 id="topics-heading-side" class="text-[1.2rem] leading-tight font-bold">
-                      Topics
-                    </h2>
-                  </div>
-                  <ul class="flex flex-wrap gap-2">
-                    {topics.map((topic) => (
-                      <li>
-                        <a
-                          href={`/article-category/${categorySlug(topic)}/`}
-                          class="inline-flex rounded-lg border border-border px-4 py-2 text-[15px] text-foreground transition hover:border-foreground"
-                        >
-                          {topic}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )
-            }
-
-            {/* ── Featured posts carousel ── */}
-            {
-              featuredPosts.length > 0 && (
-                <nav aria-label="Featured posts" class="lg:sticky lg:top-7">
-                  <div class="mb-4 flex items-center gap-2 text-foreground">
-                    <span aria-hidden="true" class="text-sm leading-none">
-                      ✦
-                    </span>
-                    <h2 class="text-[1.2rem] leading-tight font-bold">Featured Posts</h2>
-                  </div>
-                  <div class="relative overflow-hidden rounded-2xl">
-                    <ul
-                      id="featured-posts-track"
-                      data-slider-track
-                      role="list"
-                      class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none]"
-                    >
-                      {featuredPosts.map((featured) => (
-                        <li class="min-w-0 shrink-0 grow-0 basis-full">
-                          <a
-                            href={`/articles/${postSlug(featured)}/`}
-                            class="group relative block h-[250px] overflow-hidden"
-                          >
-                            <Image
-                              src={featured.data.cover.src}
-                              alt={featured.data.cover.alt}
-                              widths={[360, 480, 640]}
-                              sizes="(min-width: 1024px) 384px, calc(100vw - 3rem)"
-                              loading="lazy"
-                              decoding="async"
-                              class="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105"
-                            />
-                            <span
-                              class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
-                              aria-hidden="true"
-                            />
-                            <span class="absolute inset-x-0 bottom-0 p-5">
-                              <span class="block text-lg leading-snug font-bold text-balance text-white">
-                                {featured.data.title}
-                              </span>
-                              <span class="mt-2 block text-xs text-white/80">
-                                {featured.data.author.name} on{" "}
-                                {formatDate(featured.data.date, "long")}
-                              </span>
-                            </span>
-                          </a>
+                            href={`#${entry.id}`}
+                            set:html={entry.html.replace(
+                              /^\s*FAQs?\s*$/i,
+                              "Frequently Asked Questions",
+                            )}
+                          />
                         </li>
                       ))}
-                    </ul>
-                  </div>
-                  <div class="mt-3 flex justify-center gap-2" id="featured-posts-dots">
-                    {featuredPosts.map((_, i) => (
-                      <button
-                        type="button"
-                        class:list={[
-                          "featured-dot size-2.5 rounded-full transition",
-                          i === 0 ? "bg-foreground" : "bg-border",
-                        ]}
-                        aria-label={`Go to slide ${i + 1}`}
+                    </ol>
+                  </nav>
+                )
+              }
+
+              <div class="article-body" set:html={rest} />
+
+              <div class="mt-10">
+                <ShareButton variant="button" />
+              </div>
+
+              {
+                (previousPost || nextPost) && (
+                  <nav
+                    class="mt-14 grid gap-x-8 gap-y-6 fg-rule-top pt-5 sm:grid-cols-2"
+                    aria-label="Previous and next articles"
+                  >
+                    <div>
+                      {previousPost && (
+                        <a
+                          href={`/articles/${postSlug(previousPost)}/`}
+                          class="story-tile group block"
+                        >
+                          <span class="eyebrow text-muted-foreground">Previous</span>
+                          <span class="story-headline mt-2.5 block font-display text-[15px] leading-snug font-semibold text-balance">
+                            {previousPost.data.title}
+                          </span>
+                        </a>
+                      )}
+                    </div>
+                    <div class="sm:border-l sm:border-border sm:pl-8">
+                      {nextPost && (
+                        <a
+                          href={`/articles/${postSlug(nextPost)}/`}
+                          class="story-tile group block"
+                        >
+                          <span class="eyebrow text-muted-foreground">Next</span>
+                          <span class="story-headline mt-2.5 block font-display text-[15px] leading-snug font-semibold text-balance">
+                            {nextPost.data.title}
+                          </span>
+                        </a>
+                      )}
+                    </div>
+                  </nav>
+                )
+              }
+
+              <div class="mt-14">
+                <NewsletterSignup variant="compact" />
+              </div>
+            </div>
+
+            {/* ── Sidebar ── */}
+            <aside class="article-sidebar-col">
+              <div class="lg:sticky lg:top-7 space-y-8">
+
+                {/* Field Guide Info Panel */}
+                <div class="fg-panel">
+                  <div class="fg-panel-header">
+                    <svg
+                      class="fg-panel-icon"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      aria-hidden="true"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M4 2h8l4 4v12a1 1 0 01-1 1H5a1 1 0 01-1-1V3a1 1 0 011-1z"
                       />
-                    ))}
+                      <path d="M12 2v4h4M7 10h6M7 13h4" />
+                    </svg>
+                    <span>Field Guide</span>
                   </div>
-                </nav>
-              )
-            }
+                  <dl class="fg-panel-stats">
+                    <div class="fg-panel-stat">
+                      <dt>Read time</dt>
+                      <dd>{readMinutes} min</dd>
+                    </div>
+                    <div class="fg-panel-stat">
+                      <dt>Topic</dt>
+                      <dd>
+                        <a href={categoryHref}>{data.category}</a>
+                      </dd>
+                    </div>
+                    <div class="fg-panel-stat">
+                      <dt>Author</dt>
+                      <dd>
+                        <a href={authorHref(data.author.name)}>{data.author.name}</a>
+                      </dd>
+                    </div>
+                    <div class="fg-panel-stat">
+                      <dt>Published</dt>
+                      <dd>
+                        <time datetime={data.date.toISOString()}>
+                          {formatDate(data.date, "long")}
+                        </time>
+                      </dd>
+                    </div>
+                  </dl>
+
+                  {/* In this guide — section index */}
+                  {
+                    tocFiltered.length > 1 && (
+                      <div class="fg-panel-toc">
+                        <p class="fg-panel-toc-heading">In this guide</p>
+                        <ol class="fg-panel-toc-list">
+                          {tocFiltered.map((entry) => (
+                            <li>
+                              <a
+                                href={`#${entry.id}`}
+                                set:html={entry.html.replace(
+                                  /^\s*FAQs?\s*$/i,
+                                  "Frequently Asked Questions",
+                                )}
+                              />
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    )
+                  }
+                </div>
+
+                {/* Latest guides */}
+                {
+                  latestGuides.length > 0 && (
+                    <nav aria-labelledby="latest-guides-heading">
+                      <div class="mb-4 flex items-center gap-2">
+                        <span aria-hidden="true" class="text-sm leading-none text-[#e84c3d]">
+                          ✦
+                        </span>
+                        <h2
+                          id="latest-guides-heading"
+                          class="text-[1.1rem] leading-tight font-bold text-foreground"
+                        >
+                          Latest guides
+                        </h2>
+                      </div>
+                      <div class="flex flex-col gap-3">
+                        {latestGuides.map((guide) => (
+                          <div class="relative flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition hover:shadow-md">
+                            <div class="min-w-0 flex-1">
+                              <a
+                                href={`/articles/${postSlug(guide)}/`}
+                                class="line-clamp-2 text-[14px] leading-snug font-bold text-foreground after:absolute after:inset-0 hover:text-primary"
+                              >
+                                {guide.data.title}
+                              </a>
+                              <p class="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+                                <time datetime={guide.data.date.toISOString()}>
+                                  {formatDate(guide.data.date, "long")}
+                                </time>
+                                <span aria-hidden="true">·</span>
+                                <span>{getReadMinutes(guide)} min read</span>
+                              </p>
+                            </div>
+                            <Image
+                              src={guide.data.cover.src}
+                              alt={guide.data.cover.alt}
+                              widths={[108, 216]}
+                              sizes="108px"
+                              loading="lazy"
+                              decoding="async"
+                              class="h-[72px] w-[90px] shrink-0 rounded-lg object-cover"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </nav>
+                  )
+                }
+
+                {/* Topics */}
+                {
+                  topics.length > 0 && (
+                    <nav aria-labelledby="topics-heading-side">
+                      <div class="mb-4 flex items-center gap-2">
+                        <span aria-hidden="true" class="text-sm leading-none text-[#e84c3d]">
+                          ✦
+                        </span>
+                        <h2
+                          id="topics-heading-side"
+                          class="text-[1.1rem] leading-tight font-bold text-foreground"
+                        >
+                          Topics
+                        </h2>
+                      </div>
+                      <ul class="flex flex-wrap gap-2">
+                        {topics.map((topic) => (
+                          <li>
+                            <a
+                              href={`/article-category/${categorySlug(topic)}/`}
+                              class="inline-flex rounded-lg border border-border px-3.5 py-1.5 text-[14px] text-foreground transition hover:border-primary hover:text-primary"
+                            >
+                              {topic}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </nav>
+                  )
+                }
+
+                {/* Featured posts */}
+                {
+                  featuredPosts.length > 0 && (
+                    <nav aria-label="Featured posts">
+                      <div class="mb-4 flex items-center gap-2">
+                        <span aria-hidden="true" class="text-sm leading-none text-[#e84c3d]">
+                          ✦
+                        </span>
+                        <h2 class="text-[1.1rem] leading-tight font-bold text-foreground">
+                          Featured Posts
+                        </h2>
+                      </div>
+                      <div class="relative overflow-hidden rounded-xl">
+                        <ul
+                          id="featured-posts-track"
+                          data-slider-track
+                          role="list"
+                          class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none]"
+                        >
+                          {featuredPosts.map((featured) => (
+                            <li class="min-w-0 shrink-0 grow-0 basis-full">
+                              <a
+                                href={`/articles/${postSlug(featured)}/`}
+                                class="group relative block h-[220px] overflow-hidden"
+                              >
+                                <Image
+                                  src={featured.data.cover.src}
+                                  alt={featured.data.cover.alt}
+                                  widths={[360, 480, 640]}
+                                  sizes="(min-width: 1024px) 352px, calc(100vw - 3rem)"
+                                  loading="lazy"
+                                  decoding="async"
+                                  class="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105"
+                                />
+                                <span
+                                  class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+                                  aria-hidden="true"
+                                />
+                                <span class="absolute inset-x-0 bottom-0 p-4">
+                                  <span class="block text-[15px] leading-snug font-bold text-balance text-white">
+                                    {featured.data.title}
+                                  </span>
+                                  <span class="mt-1.5 block text-xs text-white/75">
+                                    {featured.data.author.name} ·{" "}
+                                    {formatDate(featured.data.date, "long")}
+                                  </span>
+                                </span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div class="mt-3 flex justify-center gap-2" id="featured-posts-dots">
+                        {featuredPosts.map((_, i) => (
+                          <button
+                            type="button"
+                            class:list={[
+                              "featured-dot size-2 rounded-full transition",
+                              i === 0 ? "bg-[#1a2744]" : "bg-border",
+                            ]}
+                            aria-label={`Go to slide ${i + 1}`}
+                          />
+                        ))}
+                      </div>
+                    </nav>
+                  )
+                }
+              </div>
+            </aside>
           </div>
-        </aside>
+        </div>
       </div>
     </article>
 
@@ -532,19 +617,33 @@ const structuredData = [
 <script>
   import "@/lib/auto-slider";
 
-  // Sync featured-posts dot indicators with the slider scroll position.
   document.addEventListener("DOMContentLoaded", () => {
+    // Reading progress bar
+    const bar = document.getElementById("fg-progress-bar");
+    const article = document.querySelector("article");
+    if (bar && article) {
+      const update = () => {
+        const rect = article.getBoundingClientRect();
+        const total = rect.height - window.innerHeight;
+        const progress = total > 0 ? Math.min(100, ((-rect.top) / total) * 100) : 0;
+        bar.style.width = Math.max(0, progress) + "%";
+      };
+      window.addEventListener("scroll", update, { passive: true });
+      update();
+    }
+
+    // Featured posts dot indicators
     const track = document.getElementById("featured-posts-track");
     const dots = document.querySelectorAll<HTMLElement>("#featured-posts-dots .featured-dot");
     if (!track || !dots.length) return;
-    const update = () => {
+    const updateDots = () => {
       const idx = Math.round(track.scrollLeft / track.clientWidth);
       dots.forEach((d, i) => {
-        d.classList.toggle("bg-foreground", i === idx);
+        d.classList.toggle("bg-[#1a2744]", i === idx);
         d.classList.toggle("bg-border", i !== idx);
       });
     };
-    track.addEventListener("scroll", update, { passive: true });
+    track.addEventListener("scroll", updateDots, { passive: true });
     dots.forEach((dot, i) => {
       dot.addEventListener("click", () => {
         track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
@@ -563,7 +662,6 @@ const structuredData = [
     const faqH2 = h2s.find((h) => /faq|frequently\s+asked/i.test(h.textContent ?? ""));
     if (!faqH2) return;
 
-    // Find all h3+answer pairs between this h2 and the next h2
     const items: { question: string; answerHtml: string; id: string }[] = [];
     let el: Element | null = faqH2.nextElementSibling;
     while (el && el.tagName !== "H2") {
@@ -587,7 +685,6 @@ const structuredData = [
     }
     if (items.length === 0) return;
 
-    // Build the accordion section
     const section = document.createElement("div");
     section.className = "article-faq-section";
     section.id = faqH2.id || "frequently-asked-questions";
@@ -611,7 +708,6 @@ const structuredData = [
       section.appendChild(details);
     });
 
-    // Remove the original h2 and all content up to next h2
     const toRemove: Element[] = [faqH2];
     let rem: Element | null = faqH2.nextElementSibling;
     while (rem && rem.tagName !== "H2") {
@@ -629,14 +725,12 @@ const structuredData = [
     const body = document.querySelector(".article-body:not(.article-intro)");
     if (!body) return;
 
-    // Find headings by text content
     const headings = Array.from(body.querySelectorAll("h2, h3"));
     const usefulHeading = headings.find((h) => /useful\s+resources/i.test(h.textContent ?? ""));
     const sourcesHeading = headings.find((h) => /^sources?$/i.test((h.textContent ?? "").trim()));
 
     if (!usefulHeading) return;
 
-    // Collect links from a section (heading → next same-level heading or end)
     function collectLinks(heading: Element) {
       const links: { href: string; text: string; desc: string }[] = [];
       let el = heading.nextElementSibling;
@@ -645,7 +739,6 @@ const structuredData = [
         el.querySelectorAll("a[href]").forEach((a) => {
           const href = a.getAttribute("href") ?? "";
           const text = a.textContent?.trim() ?? "";
-          // description: text node after the link in its parent li
           const li = a.closest("li");
           let desc = "";
           if (li) {
@@ -664,7 +757,6 @@ const structuredData = [
 
     const usefulLinks = collectLinks(usefulHeading);
 
-    // Collect sources links and merge (skip duplicates by href)
     if (sourcesHeading) {
       const sourceLinks = collectLinks(sourcesHeading);
       const existing = new Set(usefulLinks.map((l) => l.href));
@@ -673,7 +765,6 @@ const structuredData = [
       });
     }
 
-    // Build the card
     const VISIBLE = 3;
     const card = document.createElement("div");
     card.className = "further-reading-wrap";
@@ -715,7 +806,6 @@ const structuredData = [
       card.appendChild(toggle);
     }
 
-    // Remove old useful resources section content (keep heading's section clean)
     function removeSection(h: Element) {
       let el = h.nextElementSibling;
       const tag = h.tagName;
@@ -727,14 +817,897 @@ const structuredData = [
       h.remove();
     }
 
-    // Insert card before the useful heading, then remove the original sections
     usefulHeading.parentNode?.insertBefore(card, usefulHeading);
     removeSection(usefulHeading);
     if (sourcesHeading) removeSection(sourcesHeading);
   });
 </script>
 
+<style is:global>
+  /* ── Self-hosted fonts: Instrument Serif + Nunito Sans ── */
+  @font-face {
+    font-family: "Instrument Serif";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/instrument-serif/instrument-serif-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+      U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+      U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: "Instrument Serif";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/instrument-serif/instrument-serif-400-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+      U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+      U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+
+  @font-face {
+    font-family: "Instrument Serif";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/instrument-serif/instrument-serif-400-italic-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+      U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+      U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: "Instrument Serif";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/instrument-serif/instrument-serif-400-italic-latin-ext.woff2")
+      format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+      U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+      U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+
+  @font-face {
+    font-family: "Nunito Sans";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/fonts/nunito-sans/nunito-sans-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+      U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+      U+FEFF, U+FFFD;
+  }
+
+  @font-face {
+    font-family: "Nunito Sans";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/fonts/nunito-sans/nunito-sans-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+      U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+      U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+</style>
+
 <style>
+  /* ── Reading progress ── */
+  .fg-progress-track {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    height: 2px;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .fg-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #e84c3d;
+    transition: width 80ms linear;
+  }
+
+  /* ── Article field guide header ── */
+  .article-fg-header {
+    background: #1a2744;
+    color: #f8f5ee;
+  }
+
+  .article-fg-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.4rem;
+    font-size: 0.8125rem;
+    color: rgba(248, 245, 238, 0.45);
+  }
+
+  .article-fg-breadcrumb a {
+    color: rgba(248, 245, 238, 0.6);
+    text-decoration: none;
+    transition: color 150ms;
+  }
+
+  .article-fg-breadcrumb a:hover {
+    color: #f8f5ee;
+  }
+
+  .fg-sep {
+    color: rgba(248, 245, 238, 0.25);
+  }
+
+  .fg-bc-current {
+    color: rgba(248, 245, 238, 0.65);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 28ch;
+  }
+
+  .article-fg-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid rgba(232, 76, 61, 0.45);
+    border-radius: 100px;
+    background: rgba(232, 76, 61, 0.1);
+    color: #e84c3d;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      background 160ms,
+      border-color 160ms;
+  }
+
+  .article-fg-category:hover {
+    background: rgba(232, 76, 61, 0.18);
+    border-color: rgba(232, 76, 61, 0.65);
+    color: #e84c3d;
+  }
+
+  .article-fg-title {
+    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+    font-size: clamp(1.875rem, 4.5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #f8f5ee;
+    text-wrap: balance;
+    margin: 1.25rem 0 0;
+  }
+
+  .article-fg-dek {
+    margin: 1.1rem 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: rgba(248, 245, 238, 0.68);
+    max-width: 54ch;
+  }
+
+  .article-fg-meta {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(248, 245, 238, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .article-fg-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .article-fg-avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e84c3d;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .article-fg-author-name {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #f8f5ee;
+  }
+
+  .article-fg-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    color: rgba(248, 245, 238, 0.55);
+  }
+
+  .article-fg-cover-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+  }
+
+  @media (min-width: 768px) {
+    .article-fg-cover-img {
+      aspect-ratio: 16 / 6;
+    }
+  }
+
+  .article-fg-cover-credit {
+    position: absolute;
+    bottom: 0.5rem;
+    right: 0.75rem;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .article-fg-cover-credit a {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+  }
+
+  .article-fg-cover-credit a:hover {
+    color: #fff;
+  }
+
+  /* ── Cream paper body ── */
+  .article-fg-body {
+    --fg-bg: #f8f5ee;
+    --fg-text: #2a3550;
+    --fg-text-muted: #5a6a8a;
+    --fg-heading: #1a2744;
+    --fg-link: #1a4079;
+    --fg-border: rgba(26, 39, 68, 0.12);
+    background: var(--fg-bg);
+  }
+
+  :root[data-theme="dark"] .article-fg-body {
+    --fg-bg: #0e1a2b;
+    --fg-text: #c8d4e8;
+    --fg-text-muted: #7a8fa8;
+    --fg-heading: #d8e4f8;
+    --fg-link: #93aed8;
+    --fg-border: rgba(140, 160, 200, 0.14);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .article-fg-body {
+      --fg-bg: #0e1a2b;
+      --fg-text: #c8d4e8;
+      --fg-text-muted: #7a8fa8;
+      --fg-heading: #d8e4f8;
+      --fg-link: #93aed8;
+      --fg-border: rgba(140, 160, 200, 0.14);
+    }
+  }
+
+  .article-fg-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  @media (min-width: 1024px) {
+    .article-fg-layout {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 3.5rem;
+    }
+  }
+
+  .article-main-col {
+    min-width: 0;
+    flex: 1 1 0%;
+  }
+
+  @media (min-width: 1024px) {
+    .article-main-col {
+      flex: 2 1 0%;
+    }
+  }
+
+  .article-sidebar-col {
+    width: 100%;
+    flex: none;
+  }
+
+  @media (min-width: 1024px) {
+    .article-sidebar-col {
+      width: 19rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .article-sidebar-col {
+      width: 21rem;
+    }
+  }
+
+  /* ── Affiliate disclosure (cream context) ── */
+  .fg-disclosure {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--fg-border);
+    border-radius: 10px;
+    background: rgba(26, 39, 68, 0.04);
+  }
+
+  .fg-disclosure-icon {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.1rem;
+    color: var(--fg-text-muted);
+  }
+
+  .fg-disclosure p {
+    margin: 0;
+    font-size: 0.875rem !important;
+    line-height: 1.6;
+    color: var(--fg-text-muted);
+  }
+
+  .fg-disclosure strong {
+    font-weight: 600;
+    color: var(--fg-heading);
+  }
+
+  .fg-disclosure a {
+    color: var(--fg-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+
+  .fg-disclosure a:hover {
+    color: #e84c3d;
+  }
+
+  /* ── Article body text — cream context ── */
+  .article-fg-body .article-body :global(p) {
+    font-family: "Nunito Sans", var(--font-sans);
+    color: var(--fg-text);
+    line-height: 1.8;
+  }
+
+  .article-fg-body .article-body :global(li) {
+    font-family: "Nunito Sans", var(--font-sans);
+    color: var(--fg-text);
+  }
+
+  .article-fg-body .article-body :global(h2) {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: 1.625rem;
+    letter-spacing: -0.02em;
+    color: var(--fg-heading);
+  }
+
+  .article-fg-body .article-body :global(h3) {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+    color: var(--fg-heading);
+  }
+
+  .article-fg-body .article-body :global(h4),
+  .article-fg-body .article-body :global(h5),
+  .article-fg-body .article-body :global(h6) {
+    color: var(--fg-heading);
+  }
+
+  .article-fg-body .article-body :global(blockquote) {
+    border-inline-start-color: #e84c3d;
+    color: var(--fg-heading);
+  }
+
+  .article-fg-body .article-body :global(a) {
+    color: var(--fg-link);
+  }
+
+  .article-fg-body .article-body :global(a:hover) {
+    color: #e84c3d;
+  }
+
+  .article-fg-body .article-body :global(li::marker) {
+    color: #e84c3d;
+  }
+
+  .article-fg-body .article-body :global(hr) {
+    border-top-color: var(--fg-border);
+  }
+
+  /* ── Field guide TOC (dotted-rule list) ── */
+  .article-fg-toc {
+    margin: 2rem 0 2.5rem;
+    border-top: 2px solid #1a2744;
+    border-bottom: 1px solid var(--fg-border);
+    padding: 1.25rem 0;
+    counter-reset: fg-toc;
+  }
+
+  :root[data-theme="dark"] .article-fg-toc {
+    border-top-color: #93aed8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .article-fg-toc {
+      border-top-color: #93aed8;
+    }
+  }
+
+  .fg-toc-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e84c3d;
+  }
+
+  .fg-toc-label-icon {
+    width: 0.9rem;
+    height: 0.9rem;
+    flex-shrink: 0;
+    color: #e84c3d;
+  }
+
+  .fg-toc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: fg-toc;
+  }
+
+  .fg-toc-list li {
+    counter-increment: fg-toc;
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px dotted var(--fg-border);
+    font-size: 0.9375rem !important;
+    color: var(--fg-text);
+  }
+
+  .fg-toc-list li:last-child {
+    border-bottom: none;
+  }
+
+  .fg-toc-list li::before {
+    content: counter(fg-toc, decimal-leading-zero);
+    flex-shrink: 0;
+    min-width: 1.75rem;
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 0.875rem;
+    color: #e84c3d;
+    line-height: 1.4;
+  }
+
+  .fg-toc-list li a {
+    color: var(--fg-heading) !important;
+    text-decoration: none !important;
+    font-weight: 500;
+    line-height: 1.45;
+    transition: color 150ms;
+  }
+
+  .fg-toc-list li a:hover {
+    color: #e84c3d !important;
+  }
+
+  /* ── Field guide info panel (sidebar) ── */
+  .fg-panel {
+    overflow: hidden;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(26, 39, 68, 0.08), 0 4px 16px rgba(26, 39, 68, 0.06);
+  }
+
+  :root[data-theme="dark"] .fg-panel {
+    background: #1a2744;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .fg-panel {
+      background: #1a2744;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .fg-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.25rem;
+    background: #1a2744;
+    color: #f8f5ee;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .fg-panel-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    color: #c9b458;
+  }
+
+  .fg-panel-stats {
+    padding: 1rem 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+    border-bottom: 1px solid rgba(26, 39, 68, 0.1);
+  }
+
+  :root[data-theme="dark"] .fg-panel-stats,
+  :root[data-theme="dark"] .fg-panel-toc {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .fg-panel-stats,
+    :root:not([data-theme="light"]) .fg-panel-toc {
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  .fg-panel-stat dt {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #e84c3d;
+    margin-bottom: 0.2rem;
+  }
+
+  .fg-panel-stat dd {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1a2744;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  :root[data-theme="dark"] .fg-panel-stat dd {
+    color: #d8e4f8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .fg-panel-stat dd {
+      color: #d8e4f8;
+    }
+  }
+
+  .fg-panel-stat dd a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .fg-panel-stat dd a:hover {
+    color: #e84c3d;
+    text-decoration: underline;
+  }
+
+  .fg-panel-toc {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid rgba(26, 39, 68, 0.1);
+  }
+
+  .fg-panel-toc-heading {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #e84c3d;
+    margin: 0 0 0.75rem;
+  }
+
+  .fg-panel-toc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: fgp-toc;
+  }
+
+  .fg-panel-toc-list li {
+    counter-increment: fgp-toc;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px dotted rgba(26, 39, 68, 0.12);
+    font-size: 0.8125rem !important;
+  }
+
+  :root[data-theme="dark"] .fg-panel-toc-list li {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .fg-panel-toc-list li {
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  .fg-panel-toc-list li:last-child {
+    border-bottom: none;
+  }
+
+  .fg-panel-toc-list li::before {
+    content: counter(fgp-toc);
+    flex-shrink: 0;
+    min-width: 1.1rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #e84c3d;
+  }
+
+  .fg-panel-toc-list li a {
+    color: #1a2744;
+    text-decoration: none;
+    line-height: 1.4;
+    transition: color 150ms;
+  }
+
+  :root[data-theme="dark"] .fg-panel-toc-list li a {
+    color: #c8d4e8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .fg-panel-toc-list li a {
+      color: #c8d4e8;
+    }
+  }
+
+  .fg-panel-toc-list li a:hover {
+    color: #e84c3d;
+  }
+
+  .fg-rule-top {
+    border-top: 1px solid var(--fg-border);
+  }
+
+  /* ── Product boxes — field guide palette ── */
+  .article-body :global(.product-box) {
+    margin: 2.5rem 0;
+    border: 1px solid var(--fg-border, var(--border));
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(26, 39, 68, 0.07);
+  }
+
+  :root[data-theme="dark"] .article-body :global(.product-box),
+  .article-body :global(.product-box) {
+    background: #ffffff;
+  }
+
+  .article-body :global(.product-box-header) {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(26, 39, 68, 0.1);
+  }
+
+  .article-body :global(.product-box-media) {
+    flex: none;
+    width: 7rem;
+    height: 7rem;
+    border-radius: 8px;
+    border: 1px solid rgba(26, 39, 68, 0.08);
+    background: #f4f6fa;
+    overflow: hidden;
+  }
+
+  .article-body :global(.product-box-media img) {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: contain;
+    padding: 0.5rem;
+  }
+
+  .article-body :global(.product-box-header-text) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .article-body :global(.product-box-rank) {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 0.4rem;
+    padding: 0.15rem 0.65rem;
+    border-radius: 20px;
+    background: #1a2744;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* TOP PICK gets signal red */
+  .article-body :global([data-rank="1"] .product-box-rank) {
+    background: #e84c3d;
+  }
+
+  .article-body :global(.product-box p) {
+    margin: 0;
+  }
+
+  .article-body :global(.product-box-brand) {
+    margin-top: 0.3rem;
+    color: #2d6a4f;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .article-body :global(.product-box-title) {
+    margin-top: 0.3rem;
+    font-size: 1.025rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1a2744;
+  }
+
+  .article-body :global(.product-box-title a) {
+    color: #1a2744;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: normal;
+    text-decoration: none;
+  }
+
+  .article-body :global(.product-box-title a:hover) {
+    color: #e84c3d;
+    text-decoration: none;
+  }
+
+  .article-body :global(.product-box-body) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(26, 39, 68, 0.1);
+    gap: 1.25rem;
+  }
+
+  .article-body :global(.product-box-cons) {
+    padding-left: 1.25rem;
+    border-left: 1px solid rgba(26, 39, 68, 0.1);
+  }
+
+  .article-body :global(.product-box-col-heading) {
+    margin: 0 0 0.6rem !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    line-height: 1.4 !important;
+  }
+
+  .article-body :global(.product-box-col-heading--pros) {
+    color: #2d6a4f;
+  }
+
+  .article-body :global(.product-box-col-heading--cons) {
+    color: #92400e;
+  }
+
+  .article-body :global(.product-box-points) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .article-body :global(.product-box-points li) {
+    position: relative;
+    margin: 0.35rem 0;
+    padding-left: 1.35rem;
+    font-size: 0.875rem !important;
+    line-height: 1.5;
+    color: #2a3550;
+  }
+
+  .article-body :global(.product-box-points li::before) {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #2d6a4f;
+    font-weight: 700;
+  }
+
+  .article-body :global(.product-box-cons-points li::before) {
+    content: "–";
+    color: #92400e;
+    font-weight: 700;
+  }
+
+  .article-body :global(.product-box-footer) {
+    padding: 1rem 1.5rem;
+    background: #fafaf8;
+  }
+
+  .article-body :global(.product-box-cta) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.6rem 1.25rem;
+    background: #1a2744;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 200ms;
+  }
+
+  .article-body :global(.product-box-cta:hover) {
+    background: #e84c3d;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  @media (max-width: 40rem) {
+    .article-body :global(.product-box-body) {
+      grid-template-columns: 1fr;
+    }
+
+    .article-body :global(.product-box-cons) {
+      padding-left: 0;
+      border-left: none;
+      border-top: 1px solid rgba(26, 39, 68, 0.1);
+      padding-top: 1rem;
+    }
+
+    .article-body :global(.product-box-header) {
+      gap: 0.75rem;
+    }
+
+    .article-body :global(.product-box-media) {
+      width: 5rem;
+      height: 5rem;
+    }
+  }
+
+  /* ── Article prose (kept from original, colors updated) ── */
   .article-body :global(p) {
     margin: 0 0 0.875rem;
     color: color-mix(in srgb, var(--foreground) 85%, var(--muted-foreground));
@@ -743,7 +1716,6 @@ const structuredData = [
     text-wrap: pretty;
   }
 
-  /* The child combinator has to sit outside `:global()`, or the compiled selector is invalid. */
   .article-intro > :global(p:first-child) {
     margin-top: 0;
   }
@@ -789,200 +1761,6 @@ const structuredData = [
     margin: 0;
     font-size: inherit;
     line-height: inherit;
-  }
-
-  /* ── Product boxes (lib/product-boxes.ts) ── */
-  .article-body :global(.product-box) {
-    margin: 2.5rem 0;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--surface);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-  }
-
-  /* Header: image + rank + brand + title */
-  .article-body :global(.product-box-header) {
-    display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-    padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .article-body :global(.product-box-media) {
-    flex: none;
-    width: 7rem;
-    height: 7rem;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: color-mix(in srgb, var(--primary) 4%, var(--surface));
-    overflow: hidden;
-  }
-
-  .article-body :global(.product-box-media img) {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    object-fit: contain;
-    padding: 0.5rem;
-  }
-
-  .article-body :global(.product-box-header-text) {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .article-body :global(.product-box-rank) {
-    display: inline-flex;
-    align-items: center;
-    margin-bottom: 0.4rem;
-    padding: 0.1rem 0.6rem;
-    border-radius: 20px;
-    background: #4f46e5;
-    color: #fff;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .article-body :global(.product-box p) {
-    margin: 0;
-  }
-
-  .article-body :global(.product-box-brand) {
-    margin-top: 0.3rem;
-    color: #4f46e5;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .article-body :global(.product-box-title) {
-    margin-top: 0.3rem;
-    font-size: 1.05rem;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-
-  .article-body :global(.product-box-title a) {
-    color: var(--foreground);
-    font-size: inherit;
-    font-weight: inherit;
-    letter-spacing: normal;
-    text-decoration: none;
-  }
-
-  .article-body :global(.product-box-title a:hover) {
-    color: #4f46e5;
-    text-decoration: none;
-  }
-
-  /* Body: pros / cons columns */
-  .article-body :global(.product-box-body) {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid var(--border);
-    gap: 1.25rem;
-  }
-
-  .article-body :global(.product-box-cons) {
-    padding-left: 1.25rem;
-    border-left: 1px solid var(--border);
-  }
-
-  .article-body :global(.product-box-col-heading) {
-    margin: 0 0 0.6rem !important;
-    font-size: 0.9rem !important;
-    font-weight: 700 !important;
-    line-height: 1.4 !important;
-  }
-
-  .article-body :global(.product-box-col-heading--pros) {
-    color: #4f46e5;
-  }
-
-  .article-body :global(.product-box-col-heading--cons) {
-    color: #e11d48;
-  }
-
-  .article-body :global(.product-box-points) {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .article-body :global(.product-box-points li) {
-    position: relative;
-    margin: 0.35rem 0;
-    padding-left: 1.35rem;
-    font-size: 0.875rem;
-    line-height: 1.5;
-    color: color-mix(in srgb, var(--foreground) 85%, transparent);
-  }
-
-  .article-body :global(.product-box-points li::before) {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    color: #4f46e5;
-    font-weight: 700;
-  }
-
-  .article-body :global(.product-box-cons-points li::before) {
-    content: "–";
-    color: #e11d48;
-    font-weight: 700;
-  }
-
-  /* Footer: CTA button */
-  .article-body :global(.product-box-footer) {
-    padding: 1rem 1.5rem;
-  }
-
-  .article-body :global(.product-box-cta) {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.6rem 1.25rem;
-    background: #4f46e5;
-    color: #fff;
-    border-radius: 8px;
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 200ms;
-  }
-
-  .article-body :global(.product-box-cta:hover) {
-    background: #4338ca;
-    color: #fff;
-    text-decoration: none;
-  }
-
-  @media (max-width: 40rem) {
-    .article-body :global(.product-box-body) {
-      grid-template-columns: 1fr;
-    }
-
-    .article-body :global(.product-box-cons) {
-      padding-left: 0;
-      border-left: none;
-      border-top: 1px solid var(--border);
-      padding-top: 1rem;
-    }
-
-    .article-body :global(.product-box-header) {
-      gap: 0.75rem;
-    }
-
-    .article-body :global(.product-box-media) {
-      width: 5rem;
-      height: 5rem;
-    }
   }
 
   .article-body :global(:is(ul, ol)) {
@@ -1035,6 +1813,7 @@ const structuredData = [
     font-weight: inherit;
   }
 
+  /* ── Further reading card ── */
   :global(.further-reading-wrap) {
     margin: 2.5rem 0;
     border: 1px solid var(--border);
@@ -1065,7 +1844,7 @@ const structuredData = [
 
   :global(.further-reading-wrap li) {
     padding: 0.1rem 0;
-    font-size: 0.9rem;
+    font-size: 0.9rem !important;
     line-height: 1.5;
     color: var(--foreground);
   }
@@ -1098,11 +1877,9 @@ const structuredData = [
     text-decoration: underline;
   }
 
-  /* Article inline FAQ accordion */
+  /* ── FAQ accordion ── */
   :global(.article-faq-section) {
     margin: 3.25rem 0 1.25rem;
-    border-top: 0;
-    padding-top: 0;
   }
 
   :global(.article-faq-section .faq-heading) {
@@ -1145,7 +1922,7 @@ const structuredData = [
     flex-shrink: 0;
     width: 20px;
     height: 20px;
-    color: var(--primary);
+    color: #e84c3d;
     transition: transform 200ms ease;
   }
 
@@ -1168,143 +1945,7 @@ const structuredData = [
     color: inherit;
   }
 
-  /* Browse by category panel */
-  .topics-panel {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--background);
-  }
-
-  .topics-panel-header {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.85rem 1rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    color: var(--foreground);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .topics-panel-star {
-    font-size: 0.75rem;
-    line-height: 1;
-    color: var(--foreground);
-  }
-
-  .topics-list {
-    margin: 0;
-    padding: 0.35rem;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .topics-item {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.5rem 0.6rem;
-    border-radius: 8px;
-    text-decoration: none;
-    color: var(--foreground);
-    transition: background 140ms ease;
-  }
-
-  .topics-item:hover {
-    background: var(--surface);
-    text-decoration: none;
-    color: var(--foreground);
-  }
-
-  .topics-item-all {
-    background: var(--brand);
-    color: #fff;
-    font-weight: 700;
-    font-size: 0.875rem;
-  }
-
-  .topics-item-all:hover {
-    background: var(--brand-hover);
-    color: #fff;
-  }
-
-  .topics-item-active {
-    background: var(--brand);
-    color: #fff;
-    font-weight: 700;
-  }
-
-  .topics-item-active:hover {
-    background: var(--brand-hover);
-    color: #fff;
-  }
-
-  .topics-item-emoji {
-    font-size: 1rem;
-    line-height: 1;
-    flex-shrink: 0;
-  }
-
-  .topics-item-name {
-    flex: 1;
-    min-width: 0;
-    font-size: 0.875rem;
-    font-weight: 500;
-    line-height: 1.3;
-    color: inherit;
-  }
-
-  .topics-count {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 1.75rem;
-    padding: 0.1rem 0.4rem;
-    border-radius: 100px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    background: color-mix(in srgb, var(--muted-foreground) 14%, transparent);
-    color: var(--muted-foreground);
-  }
-
-  .topics-item-all .topics-count,
-  .topics-item-active .topics-count {
-    background: rgb(255 255 255 / 18%);
-    color: #fff;
-  }
-
-  /* ── Table of contents ── */
-  /* Light: soft indigo-50 (#eef2ff); Dark: deep navy (#1c2540) — matches reference. */
-  .toc-box {
-    background-color: #eef2ff;
-  }
-
-  :root[data-theme="dark"] .toc-box {
-    background-color: #1c2540;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .toc-box {
-      background-color: #1c2540;
-    }
-  }
-
-  /* TOC links: foreground ink, 1-px underline offset-5 (matches reference). */
-  .toc-link {
-    color: var(--foreground);
-    text-decoration-color: var(--foreground);
-  }
-
-  .toc-link:hover {
-    color: var(--muted-foreground);
-    text-decoration-color: var(--muted-foreground);
-  }
-
-  /* ── Author avatar (initial fallback) ── */
+  /* ── Author avatar ── */
   .article-author-avatar {
     display: inline-grid;
     place-items: center;
@@ -1317,5 +1958,20 @@ const structuredData = [
     font-size: 1.125rem;
     font-weight: 700;
     line-height: 1;
+  }
+
+  /* ── Browser surfaces ── */
+  .article-fg-body ::selection {
+    background: #1a2744;
+    color: #f8f5ee;
+  }
+
+  .article-fg-body ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .article-fg-body ::-webkit-scrollbar-thumb {
+    background: rgba(26, 39, 68, 0.2);
+    border-radius: 4px;
   }
 </style>

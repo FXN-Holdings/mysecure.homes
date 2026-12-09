@@ -73,13 +73,13 @@ function box(p: BoxProduct, rank: number): string {
     prosHtml || consHtml ? `<div class="product-box-body">${prosHtml}${consHtml}</div>` : "";
 
   return [
-    `<aside class="product-box" aria-label="${esc(`Product: ${p.title}`)}">`,
+    `<aside class="product-box" data-rank="${rank}" aria-label="${esc(`Product: ${p.title}`)}">`,
     `<div class="product-box-header">`,
     p.image_url
       ? `<a class="product-box-media" href="${href}" tabindex="-1" aria-hidden="true"><img src="${esc(p.image_url)}" alt="" width="1200" height="1200" loading="lazy" decoding="async" /></a>`
       : "",
     `<div class="product-box-header-text">`,
-    `<span class="product-box-rank">#${rank}</span>`,
+    `<span class="product-box-rank">${rank === 1 ? "TOP PICK" : `#${rank}`}</span>`,
     p.brand_name ? `<p class="product-box-brand">${esc(p.brand_name)}</p>` : "",
     `<p class="product-box-title"><a href="${href}">${esc(p.title)}</a></p>`,
     `</div>`,
