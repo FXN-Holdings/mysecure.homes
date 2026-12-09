@@ -256,7 +256,7 @@
     Urbanist, "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     Arial, sans-serif;
   --font-sans:
-    Inter, "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Arial,
+    Urbanist, "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Arial,
     sans-serif;
   --font-mono: var(--font-sans);
 
