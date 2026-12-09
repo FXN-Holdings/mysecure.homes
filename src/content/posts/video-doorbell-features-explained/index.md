@@ -1,10 +1,10 @@
 ---
 title: "Video Doorbell Features: What to Check Before You Buy"
 seo:
-  title: "Video Doorbell Features: What to Check Before Buying"
-  description: "Check power, storage, motion and privacy zones before buying a video doorbell. Transformer ratings, subscription rules, cold-weather batteries and UK law."
+  title: "Video Doorbell Features: What to Check Before You Buy"
+  description: "Check storage plans, wiring, battery life in the cold, mounting height, motion and privacy zones, and talk delay before you buy a video doorbell."
   canonical: "https://mysecure.homes/articles/video-doorbell-features-explained"
-excerpt: "Power, storage and zone control matter more than headline specs. Here's what to check on a video doorbell before you buy, from transformer ratings to cold-weather batteries and UK privacy rules."
+excerpt: "Storage plans, transformer ratings, cold-weather battery limits, upload speed, mounting height and zone controls matter more than headline resolution. Here's what to check, using the makers' own guidance."
 category: "Doorbell Cameras"
 date: 2026-08-03
 author:
@@ -20,129 +20,139 @@ trending: false
 draft: false
 ---
 
-Start with power, storage and zone control. Check whether your doorbell wiring and transformer suit a wired model, and whether clips save without a paid plan. Then look at motion and privacy zones. Resolution and field of view come next. Some doorbells offer 2K video and a 157-degree view, but sharper video needs a faster internet connection.
+Check five things before you buy a video doorbell: how clips are stored and whether that needs a subscription, whether your wiring and transformer fit, how the battery copes with cold, how fast your upload connection is, and how much control you get over motion and privacy zones. Picture specs matter, but they come after these.
 
 **Quick decision guide**
 
-- **You don't want a monthly fee:** look for on-device storage. The Philips 7000 Series [stores clips on the doorbell and has no subscription](https://www.techradar.com/reviews/philips-7000-series-video-doorbell).
-- **You have doorbell wiring:** check the transformer rating first. Some Ring models need [8 to 24VAC](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell), and some wired models need 16 to 24VAC.
-- **Your winters go below freezing:** be careful with battery models. Google says its battery devices [won't charge between -4°F and 32°F](https://support.google.com/googlehome/answer/11830989?hl=en).
-- **Your door faces a street or a shared hallway:** plan your privacy zones and camera angle before you mount it. In the UK, [data protection law applies](https://ico.org.uk/for-the-public/home-cctv-systems/) once you record beyond your own property.
+- **You don't want a monthly fee:** look for on-device storage. [TechRadar](https://www.techradar.com/reviews/philips-7000-series-video-doorbell) says the Philips 7000 Series saves clips locally on 8GB of built-in storage.
+- **You have doorbell wiring:** compare your transformer's rating with the model's requirement before anything else. Some Ring wired models need [16 to 24VAC](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell).
+- **Your winters go below freezing:** be wary of battery models. [Google says](https://support.google.com/googlehome/answer/11830989?hl=en) its battery doorbell won't charge below 0°C.
+- **You mainly want to talk to couriers:** look for delay figures in reviews before you buy.
 
-For a side-by-side on power types, see our [wired vs battery video doorbells](/articles/wired-vs-battery-video-doorbells) guide.
-
-## What resolution, field of view and night vision should you look for?
-
-Check whether the camera covers the doorstep as well as faces. TechRadar describes the Philips 7000 Series as having a [dual camera with a 157-degree field of view and 2K video](https://www.techradar.com/reviews/philips-7000-series-video-doorbell). One lens covers face level and the other covers foot level, so parcels on the mat stay in shot.
-
-::product:eufy-wired-video-doorbell-with-dual-cam::
-
-Higher resolution costs bandwidth. Google says 2K video on its Nest Cam Outdoor (wired, 2nd gen) [needs an internet connection of at least 3.3 Mbps](https://support.google.com/googlehome/answer/9259110?hl=en). That's a security camera rather than a doorbell, but the point carries over. If your upload speed at the front door is weak, 2K won't help much.
-
-Night vision range is easiest to compare from spec sheets. For reference, Google lists the same Nest Cam Outdoor at [up to 20 ft (6.1 m) of night illumination](https://support.google.com/googlehome/answer/9259110?hl=en), and its 2K indoor model at up to 15 ft. Compare the figure against the distance from your door to the pavement.
-
-One trade-off to check in reviews is delay. TechRadar found the Philips 7000 had [about a 10-second delay and audio that sometimes cut out](https://www.techradar.com/reviews/philips-7000-series-video-doorbell). That matters if you mainly want to talk to couriers.
+For a side-by-side on power types, see our [wired vs battery video doorbells guide](/articles/wired-vs-battery-video-doorbells).
 
 ## Do you need a subscription to save recordings, and how long are clips kept?
 
-With Ring, yes. You need [an active subscription or trial](https://ring.com/support/articles/1nce1/Understanding-and-Adjusting-Your-Video-Storage-Time) to store videos and change how long they're kept. In the US, Ring's default is [30 days for 4K devices and 60 days for 1080p and 2K devices](https://ring.com/support/articles/1nce1/Understanding-and-Adjusting-Your-Video-Storage-Time). You can set it shorter or longer, up to 180 days.
+With Ring, yes. [Ring says](https://ring.com/support/articles/1nce1/Understanding-and-Adjusting-Your-Video-Storage-Time) you need to subscribe to a plan to keep videos in the cloud once the trial ends. No plan means no cloud history to scroll back through.
 
-Know when clips disappear. Ring videos are [permanently lost](https://ring.com/support/articles/1nce1/Understanding-and-Adjusting-Your-Video-Storage-Time) if you delete them, if the subscription lapses, or when the storage period runs out. If you might need footage later, download it before you cancel.
+How long clips stay depends on the camera and the country. In the US, Ring's default is 30 days for 4K devices and 60 days for 1080p and 2K devices. You can set a shorter or longer period, up to 180 days. Ring's [UK help page](https://support.help.ring.com/hc/en-gb/articles/360047871752-Adjusting-your-video-storage-time) says new devices with a subscription or trial default to 30 days. To keep anything past 180 days, you have to download it to your PC or phone.
 
-Some doorbells skip the plan entirely. The Philips 7000 Series [has onboard storage, so no subscription is needed or offered](https://www.techradar.com/reviews/philips-7000-series-video-doorbell). TechRadar compares it with the similarly priced Ring Video Doorbell Pro 2, which needs a subscription to save video. The Philips lists at $229.99, so you pay more upfront and nothing monthly.
+Lost clips stay lost. [Ring warns](https://ring.com/support/articles/1nce1/Understanding-and-Adjusting-Your-Video-Storage-Time) that videos are permanently gone if you delete them, if your subscription lapses or when the storage period runs out. Download anything you might need before you cancel.
 
-::product:tp-link-tapo-2k-video-doorbell-with-night-vision::
+Some doorbells skip the plan entirely. Philips doesn't offer a subscription for cloud storage, according to [TechRadar](https://www.techradar.com/reviews/philips-7000-series-video-doorbell), so the 7000 Series keeps clips on the doorbell itself. The same review compares it with the similarly priced Ring Video Doorbell Pro 2, which is wired-only and needs a subscription to save video. Our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) covers the trade-offs of keeping footage at home.
 
-Our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) covers the trade-offs of keeping footage at home.
+::product:eufy-c31-2k-fhd-video-doorbell-camera::
 
-## Can you install a wired doorbell on your existing doorbell wiring?
+## Can you use your existing doorbell wiring and transformer?
 
-Often, if your transformer fits the doorbell's specs. Ring battery doorbells and the Video Doorbell Elite need an existing transformer rated [8 to 24VAC, 50/60 Hz, 5VA to 40VA](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell). Requirements differ by model, and some wired Ring models need 16 to 24VAC.
+Often, if the transformer matches. Ring's Wired Doorbell Plus, Pro, 2K Plus and 4K Pro need an existing transformer rated [16 to 24VAC, 50/60 Hz, 10VA to 40VA](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell). That's a higher minimum than Ring lists for its battery doorbells. An older, weaker transformer may not be enough.
 
-::product:ring-battery-doorbell-plus-2k-latest-model::
+::product:ring-wired-doorbell-plus-with-2k-video::
 
-Don't guess. Ring warns that [incompatible power sources can damage the device and cause electric shock](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell). Depending on where you live, you may legally need a qualified electrician for the job.
+Don't guess. Ring warns that incompatible power sources can damage the device and cause electric shock. The law may also decide who does the job. Ring says permits plus professional installation might be required, so check your local laws and building codes first.
 
-Wiring a battery doorbell works differently from a fully wired one. A Nest Doorbell (battery) on doorbell wires [still runs off its battery](https://support.google.com/googlehome/answer/11830989?hl=en). The wires only trickle charge it.
+A simple order of work:
 
-Our [step-by-step video doorbell installation guide](/articles/step-by-step-guide-to-installing-your-video-doorbell) walks through the physical fitting.
+1. Find the exact power requirement for the model you want.
+2. Compare it with the voltage and VA rating of your transformer.
+3. Check whether your area needs a permit or a qualified electrician.
 
-## How high should you mount a video doorbell, and where should you point it?
+Our [step-by-step video doorbell installation guide](/articles/step-by-step-guide-to-installing-your-video-doorbell) walks through the physical fitting once those checks pass.
 
-Ring recommends [48 inches (1.22 m) above the ground](https://ring.com/support/articles/88ix9/How-to-Properly-Position-Ring-Video-Doorbell-4) for the best motion detection. Mount it much higher or lower and you may get patchy detection or unwanted motion events.
+## Battery or wired: how does cold weather change the choice?
 
-Steps or a sloping path change the picture. If your home has angled siding, stairs, a change in height or a path leading up to the door, Ring says you [might need a Wedge Kit](https://ring.com/support/articles/88ix9/How-to-Properly-Position-Ring-Video-Doorbell-4) to tilt the doorbell vertically.
+Cold is the big limit on batteries. [Google says](https://support.google.com/googlehome/answer/11830989?hl=en) that between -20°C (-4°F) and 0°C (32°F), a Nest battery doorbell keeps running but won't charge. It may also drain faster than usual. Close to -20°C, battery life may be less than half of what it is in warm weather.
 
-Before drilling, stand at the door and look at what's in view. Ring lists [swaying trees, flags, bright lights and buildings](https://ring.com/support/articles/88ix9/How-to-Properly-Position-Ring-Video-Doorbell-4) as things that cause false alerts or block the view. Ring also says it's your responsibility to set the device up within local laws. That may mean angling it away from a neighbour's property.
+Wires don't fully solve this. A Nest Doorbell (battery) connected to doorbell wiring still runs off its battery. The wires only trickle-charge it. If the battery drains completely, the doorbell shuts down and you have to bring it inside to charge.
 
-## How do motion zones and privacy zones work?
+That makes a battery doorbell a poor fit for homes with long freezing spells. It's the same story for a battery model hooked up to wires. Weigh this against the transformer checks above before you pick a power type.
 
-They do different jobs. Motion zones control detection, while privacy zones only hide parts of the picture.
+::product:blink-wired-doorbell-2k-with-continuous-power::
 
-**Motion zones** decide where the doorbell looks for movement. Ring allows [up to three motion zones per device](https://ring.com/support/articles/85pqb/Using-Camera-Motion-Zones). Its standard detection range is 30 feet. Larger objects farther away, such as cars, can still set off an alert.
+## What resolution, field of view and night vision should you look for?
 
-**Privacy zones** black out parts of the image. Ring allows [up to two Privacy Zones per device](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app?redirect=true), hidden in both live and recorded video. They don't stop detection. Ring says [motion can still be detected behind a Privacy Zone](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app?redirect=true) and trigger a recording. If the camera shifts, the zone no longer covers the right area, so recheck it after any knock or remount.
+Check coverage before pixels. [TechRadar](https://www.techradar.com/reviews/philips-7000-series-video-doorbell) describes the Philips 7000 Series as a dual-camera doorbell with a 157-degree field of view. One camera covers face level and the other covers the feet. That puts the whole doorstep in view, including the mat.
 
-To cut false alerts from trees, sunlight, reflections or shadows, Ring suggests three steps:
+The same reviewer found that 2K resolution with HDR and night vision made it easy to identify who was at the door at any time of day. Use that as a reference point. On any spec sheet, look for the field of view in degrees and whether HDR and night vision are listed.
 
-1. Redraw your motion zones to leave out the problem area.
-2. Trim nearby branches.
-3. Move the camera.
+::product:tp-link-video-doorbell-with-1800-ultra-wide-view::
+
+## Does your internet speed matter?
+
+Yes, and upload speed matters most. Cameras and doorbells use upload bandwidth to stream to the cloud, and [Google advises](https://support.google.com/googlehome/answer/9245832?hl=en) checking your plan has enough for every camera you own. When bandwidth runs short, Nest cameras automatically lower resolution and increase compression. A 2K sensor won't deliver 2K pictures over a weak link.
+
+The view itself changes data use. Google says busy scenes with people moving, cars passing or leaves rustling use more data than a still, quiet one. A door facing a busy street will lean harder on your connection.
+
+Signal at the door matters as much as the plan. [Ring advises](https://ring.com/support/articles/88ix9/Positioning-doorbells-and-security-cameras) testing Wi-Fi signal strength at the mounting spot before installing. Do it before you drill.
+
+## Where and how high should you mount a video doorbell?
+
+[Ring recommends](https://ring.com/support/articles/88ix9/Positioning-doorbells-and-security-cameras) 48 inches (1.22 m) above the ground for the best motion detection. Mount it much higher or lower and you may get patchy detection or unwanted motion events.
+
+Steps and slopes change the angle you need. If your home has angled siding, stairs, a change in height or a path leading to the door, Ring says you might need a wedge kit. It tilts the doorbell's vertical angle so the camera points where visitors actually stand.
+
+## How do you cut false motion alerts from cars, trees and the street?
+
+Start with motion zones. [Ring says](https://ring.com/support/articles/85pqb/Using-Camera-Motion-Zones) they focus detection on the areas that matter and reduce unwanted alerts, such as cars driving by. You can add up to three per device.
+
+Zones have limits. Ring's standard detection range is 30 feet. Larger objects farther away, such as vehicles, can still cause an alert. A zone that stops short of the road may not silence every passing car.
+
+For alerts from moving trees, sunlight, reflections or shadows, Ring suggests three fixes:
+
+- Adjust your motion zones to leave out the problem area.
+- Trim nearby branches.
+- Reposition the camera.
 
 Our guide to [fixing motion alerts](/articles/fix-motion-alerts-now) has more on tuning sensitivity.
 
-## Does cold weather affect a battery video doorbell?
+## How do privacy zones differ from motion zones, and what about your neighbours?
 
-Yes, a lot. Google says that between -4°F (-20°C) and 32°F (0°C), its battery devices [keep running but won't charge](https://support.google.com/googlehome/answer/11830989?hl=en). Close to -4°F, battery life may be less than half of what it is in warm weather.
+Privacy zones hide parts of the picture. [Ring describes](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app) them as areas the camera won't show or record, and allows up to two per device.
 
-Wiring doesn't fully solve this. Because a wired Nest Doorbell (battery) runs off its battery, it can still [drain completely and shut down](https://support.google.com/googlehome/answer/11830989?hl=en) in freezing weather. You then have to bring it inside to charge.
+They don't stop detection. Ring says motion can still be detected behind a privacy zone, which results in recordings. To stop detection in an area, adjust the motion settings instead. For a neighbour's window, that usually means a privacy zone to hide it and a motion zone that leaves it out.
 
-## How secure and private is your doorbell footage?
+Zones are tied to the camera's position. If the camera moves, the privacy zone no longer blocks the area you meant. Recheck it after any knock, wedge change or remount.
 
-That depends on the brand and the settings you choose. Ring offers optional end-to-end encryption. With it on, [only your enrolled phones can view videos](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption), and Ring itself can't access them. The cost is convenience. Encrypted videos [can't be viewed through Alexa, Fire TV or ring.com](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption). If you lose your recovery passphrase and backups, Ring can't help you recover them.
+The legal side sits with you. [Ring says](https://ring.com/support/articles/88ix9/Positioning-doorbells-and-security-cameras) it's your responsibility to set up its recording devices in line with local laws. That may mean pointing the doorbell away from neighbouring properties. If the view takes in a neighbour's door or a public path, check your local rules before you fix the angle.
 
-Cheap no-name doorbells can be far worse. Consumer Reports found that budget doorbells made by Eken [exposed the home IP address and WiFi network name without encryption](https://www.consumerreports.org/home-garden/home-security-cameras/video-doorbells-sold-by-major-retailers-have-security-flaws-a2579288796/). Anyone with physical access could take one over with no tools or hacking skills. A CR test engineer, Steve Blair, pulled images from one remotely from 2,923 miles away.
+## Is there a delay when you answer the door?
 
-These doorbells were sold under [at least 10 more brand names](https://www.consumerreports.org/home-garden/home-security-cameras/video-doorbells-sold-by-major-retailers-have-security-flaws-a2579288796/), all run through Eken's Aiwit app. Check which app a doorbell uses before you buy, not just the name on the box. In November 2024, the FCC proposed a $734,872 fine against Eken following CR's reporting.
+There can be. [TechRadar's reviewer](https://www.techradar.com/reviews/philips-7000-series-video-doorbell) found about a ten-second delay on the Philips 7000 between what they saw and heard and what was actually happening. The review calls this somewhat necessary for recording but frustrating when talking to whoever's at the door.
 
-## Is it legal to record your neighbours or the street?
-
-Rules vary by country. In the UK, the data protection regulator (ICO) says owners should, where possible, [point cameras only at their own property](https://ico.org.uk/for-the-public/home-cctv-systems/). Once a doorbell captures someone else's property, a public area or a shared space, data protection law applies.
-
-If you record beyond your boundary in the UK, you must [let people know](https://ico.org.uk/for-the-public/home-cctv-systems/), for example with a sign. The ICO says this guidance is under review because of the Data (Use and Access) Act, so check it again before you set up.
+Wi-Fi makes it worse. With connection problems, the reviewer found the audio cut in and out, so visitors struggled to understand them. If quick chats with couriers are your main use, that doorbell is a poor match. Look for delay comments in reviews of any model you shortlist, and test the signal at your door first.
 
 ## FAQ
 
-**Will a new Ring wired doorbell work with my indoor chime?**
-Not always. Ring says the [Wired Doorbell 4K Pro and Wired Doorbell 2K Plus aren't compatible with existing chimes](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell), unless the 4K Pro is powered by PoE.
+**Will a new Ring wired doorbell work with my existing indoor chime?**
+Not every model. [Ring says](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell) the Wired Doorbell 4K Pro and Wired Doorbell 2K Plus aren't compatible with existing chimes. The exception is the 4K Pro when it's powered by PoE.
 
-**Can my family still see clips if I turn on Ring's end-to-end encryption?**
-Not through Shared Users. Ring says turning on encryption [removes features including Shared Users and Smart Alerts](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption).
+**Why can't I find motion zones on my battery Ring doorbell?**
+On battery-powered Ring devices, you [might need to turn on Advanced Motion Detection](https://ring.com/support/articles/85pqb/Using-Camera-Motion-Zones) before motion zones are available.
 
-**Do I need permission from people my doorbell records in the UK?**
-Rarely. The ICO says [consent will rarely be required for home CCTV](https://ico.org.uk/for-the-public/home-cctv-systems/). You must still be able to show that your interests outweigh the intrusion on their privacy.
+**Does 24/7 recording keep clips as long as motion clips?**
+Not always. [Ring says](https://ring.com/support/articles/1nce1/Understanding-and-Adjusting-Your-Video-Storage-Time) some features, such as 24/7 Recording, may have shorter video storage times.
 
-**A neighbour asked for a copy of footage of them. How long do I have?**
-In most cases the ICO says the owner should [respond within one calendar month](https://ico.org.uk/for-the-public/home-cctv-systems/). That applies to requests for a copy of the footage and to requests to delete it.
+**Does resetting a Ring doorbell change how long videos are kept?**
+It can. Ring's [UK help page](https://support.help.ring.com/hc/en-gb/articles/360047871752-Adjusting-your-video-storage-time) says storage time reverts to 30 days if a device is reset or replaced. Check the setting again after a reset.
+
+**Can I run a video doorbell from a mobile hotspot?**
+[Google recommends against](https://support.google.com/googlehome/answer/9245832?hl=en) streaming camera video over a mobile hotspot.
 
 ## Useful resources
 
-- [Ring: positioning your doorbell](https://ring.com/support/articles/88ix9/How-to-Properly-Position-Ring-Video-Doorbell-4) - mounting height, wedge kits and what to keep out of view
-- [Ring: hardwiring guidelines](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell) - transformer ratings by model and chime compatibility
-- [Google: Nest battery in cold weather](https://support.google.com/googlehome/answer/11830989?hl=en) - charging limits and battery life in freezing temperatures
-- [Consumer Reports: video doorbell security flaws](https://www.consumerreports.org/home-garden/home-security-cameras/video-doorbells-sold-by-major-retailers-have-security-flaws-a2579288796/) - the Eken findings and affected brand names
-- [ICO: home CCTV systems](https://ico.org.uk/for-the-public/home-cctv-systems/) - UK rules on recording beyond your property
+- [Ring: Guidelines for hardwiring your Ring Video Doorbell](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell) - transformer ratings, chime compatibility and the electrical safety warnings.
+- [Ring: Positioning doorbells and security cameras](https://ring.com/support/articles/88ix9/Positioning-doorbells-and-security-cameras) - mounting height, wedge kits and the Wi-Fi signal check.
+- [Google: Nest battery doorbell in cold weather](https://support.google.com/googlehome/answer/11830989?hl=en) - how freezing temperatures affect charging and battery life.
+- [Google: Camera bandwidth and data use](https://support.google.com/googlehome/answer/9245832?hl=en) - upload speed, automatic resolution changes and what drives data use.
 
 ## Sources
 
-- [Ring: How to properly position Ring Video Doorbell 4](https://ring.com/support/articles/88ix9/How-to-Properly-Position-Ring-Video-Doorbell-4)
 - [Ring: Guidelines for hardwiring your Ring Video Doorbell](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell)
-- [Google Nest Cam specifications](https://support.google.com/googlehome/answer/9259110?hl=en)
-- [Google: Nest battery and temperature](https://support.google.com/googlehome/answer/11830989?hl=en)
-- [Ring: Understanding and adjusting your video storage time](https://ring.com/support/articles/1nce1/Understanding-and-Adjusting-Your-Video-Storage-Time)
+- [Ring: Understanding and adjusting your video storage time (US)](https://ring.com/support/articles/1nce1/Understanding-and-Adjusting-Your-Video-Storage-Time)
+- [Ring: Adjusting your video storage time (UK)](https://support.help.ring.com/hc/en-gb/articles/360047871752-Adjusting-your-video-storage-time)
 - [Ring: Using camera motion zones](https://ring.com/support/articles/85pqb/Using-Camera-Motion-Zones)
-- [Ring: Using privacy features in the Ring app](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app?redirect=true)
-- [Ring: Using video end-to-end encryption](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption)
-- [Consumer Reports: Video doorbells sold by major retailers have security flaws](https://www.consumerreports.org/home-garden/home-security-cameras/video-doorbells-sold-by-major-retailers-have-security-flaws-a2579288796/)
-- [ICO: Home CCTV systems](https://ico.org.uk/for-the-public/home-cctv-systems/)
-- [TechRadar: Philips 7000 Series video doorbell review](https://www.techradar.com/reviews/philips-7000-series-video-doorbell)
+- [Ring: Using privacy features in the Ring app](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app)
+- [Ring: Positioning doorbells and security cameras](https://ring.com/support/articles/88ix9/Positioning-doorbells-and-security-cameras)
+- [Google: Nest battery doorbell in cold weather](https://support.google.com/googlehome/answer/11830989?hl=en)
+- [Google: Camera bandwidth and data use](https://support.google.com/googlehome/answer/9245832?hl=en)
+- [TechRadar: Philips 7000 Series Video Doorbell](https://www.techradar.com/reviews/philips-7000-series-video-doorbell)
