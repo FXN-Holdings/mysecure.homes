@@ -1,10 +1,10 @@
 ---
-title: "Unlocking the Power of Ring Home Security Systems"
+title: "Ring Home Security Setup: Base Station, Sensors and Wi-Fi"
 seo:
-  title: "Maximize Safety with Ring Home Security Systems"
-  description: "Discover how to unlock the full potential of Ring Home Security Systems with our comprehensive guide. Keep your home safe and secure with ease."
+  title: "Ring Alarm Setup: Base Station, Sensors and Wi-Fi"
+  description: "Set up Ring Alarm step by step: pair the Base Station, add sensors, check wifi signal strength and work out the internet speed your Ring devices need."
   canonical: "https://mysecure.homes/articles/ring-security-system-power"
-excerpt: "Maximizing the Potential of Ring Home Security Systems"
+excerpt: "How to pair the Ring Alarm Base Station, add sensors, check wifi signal strength and work out how much internet speed your Ring devices need, using Ring's own support pages."
 category: "Home Security Systems"
 date: 2024-06-21
 author:
@@ -12,7 +12,7 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: ./cover.jpg
+  src: "./cover.jpg"
   alt: "Unlocking the Power of Ring Home Security Systems"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/ring-security-system-power"
@@ -20,34 +20,117 @@ trending: false
 draft: false
 ---
 
-<p>Ring Home Security Systems offer a wide range of benefits that can help you keep your home safe and secure. One of the biggest advantages of using a Ring system is the peace of mind it provides. With Ring cameras and doorbells, you can check in on your home from anywhere, ensuring that everything is safe and secure, even when you're not there.</p>
+You set up Ring Alarm in the Ring app. Turn on Bluetooth, press the pairing button on the back of the Base Station, then follow the prompts. If you bought an Alarm Kit, its sensors get added for you. One account holds up to 10 locations, with one Base Station each. Every Ring device needs at least 1 Mbps of internet speed.
 
-<p>In addition to offering remote access to your home, Ring Home Security Systems also come equipped with motion sensors and live video feeds that can help deter potential intruders. The system can send you instant alerts to your phone if any suspicious activity is detected, allowing you to act quickly and notify the authorities if necessary.</p>
+Those details come from Ring's [Base Station setup guide](https://support.ring.com/hc/en-us/articles/115005174443-Getting-Started-Setting-Up-and-Registering-Your-Base-Station-in-the-Ring-App) and its [wifi recommendations page](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices). Everything below sticks to what Ring's own support pages say.
 
-<p>Another benefit of Ring Home Security Systems is their ease of use and installation. The system can be easily set up by homeowners without the need for professional installation, saving you time and money. Additionally, Ring systems are compatible with a wide range of devices, allowing you to integrate your security system with other smart home technology for added convenience and control.</p>
+### Quick fit check
 
-<p>Overall, investing in a Ring Home Security System is a smart choice for homeowners looking to enhance the safety and security of their property. With features like remote access, motion detection, and easy installation, Ring systems offer a comprehensive solution for protecting your home and giving you peace of mind.</p><h2>How to Set Up Your Ring System</h2>
+Ring Alarm may suit you if:
 
-<p>Setting up your Ring Home Security system is quick and easy, allowing you to start monitoring your home in no time. To begin, unbox your Ring devices and plug them in to ensure they have a full battery charge. Next, download the Ring app on your smartphone and create an account if you don't already have one.</p>
+- You're fine placing the hardware yourself. The Base Station can [sit on a flat surface or go on a wall](https://support.ring.com/hc/en-us/articles/115005174443-Getting-Started-Setting-Up-and-Registering-Your-Base-Station-in-the-Ring-App).
+- You look after a few properties. One account covers up to 10 locations.
 
-<p>Once you've signed in to the app, follow the on-screen instructions to add your Ring devices to your account. This typically involves scanning the QR code on the device or entering a unique code provided in the packaging. Once your devices are connected, you can customize your settings and preferences to tailor the system to your needs.</p>
+It's the wrong choice if:
 
-<p>Position your Ring devices strategically around your home to maximize coverage. Doorbell cameras should be placed at eye level near your front door, while motion sensors and security cameras should be positioned to capture any potential entry points. Once everything is set up, test your system to ensure all devices are functioning properly and that you're receiving notifications as expected. With your Ring Home Security system up and running, you can enjoy peace of mind knowing your home is protected.</p><h2>Troubleshooting Common Ring System Issues</h2>
+- Your connection can't give each device at least [1 Mbps](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices). Below that, the device won't work.
+- You want two Base Stations in one home. Ring allows only one per location.
+- You want cellular backup but don't want to pay for a plan. Backup [requires a compatible Ring subscription](https://support.ring.com/hc/en-us/articles/115005174443-Getting-Started-Setting-Up-and-Registering-Your-Base-Station-in-the-Ring-App).
 
-<p>If you're experiencing issues with your Ring Home Security system, don't panic! Many common problems can be easily resolved with a few simple troubleshooting steps. Here are some common Ring system issues and how to fix them:</p>
+## How do you set up the Ring Alarm Base Station?
 
-<p>1. <strong>Weak Wi-Fi signal:</strong> If your Ring device is experiencing connectivity issues, it may be due to a weak Wi-Fi signal. To improve the signal strength, try moving your router closer to the device or installing a Wi-Fi extender. You can also check for any nearby devices that may be causing interference and move them away from your Ring device.</p>
+Decide where it goes first. Ring says you can [place it on a flat surface or mount it on a wall](https://support.ring.com/hc/en-us/articles/115005174443-Getting-Started-Setting-Up-and-Registering-Your-Base-Station-in-the-Ring-App). Screws and anchors aren't included, though. If you want it on the wall, buy fixings that match your wall type before you start.
 
-<p>2. <strong>Device not detecting motion:</strong> If your Ring device is not detecting motion as it should, first check the motion settings in the Ring app to make sure they are configured correctly. You can also try adjusting the positioning of the device to ensure it has a clear view of the area you want to monitor.</p>
+::product:ring-alarm-8-piece-kit-home-security-system::
 
-<p>3. <strong>Video quality issues:</strong> If you're experiencing poor video quality on your Ring device, it may be due to a slow internet connection. Try restarting your router or moving your device closer to the router to improve the connection. You can also check for any obstructions that may be blocking the camera's view.</p>
+Next, pair it with your phone:
 
-<p>Remember, if you encounter any issues with your Ring Home Security system that you can't resolve on your own, don't hesitate to contact Ring's customer support for further assistance. By following these troubleshooting tips, you can unlock the full power of your Ring Home Security system and enjoy peace of mind knowing your home is protected.</p><h2>Maximizing Ring System Features for Home Safety</h2>
+1. Open the Ring app and choose to set up a device.
+2. Turn on Bluetooth on your phone.
+3. Press the pairing button on the back of the Base Station.
+4. Follow the on-screen steps to connect it to your home network.
 
-<p>Ring Home Security systems offer a wide range of features that can help maximize home safety and security. One key feature is the ability to monitor your home from anywhere using the Ring app on your smartphone or tablet. This allows you to keep an eye on your property whether you're at work, on vacation, or just relaxing at home.</p>
+The app usually asks you to scan the device's QR code. Sometimes the camera won't read it. In that case, Ring says to [tap "Set up a Ring Alarm Base Station or Z-wave Sensor"](https://ring.com/support/articles/2vv98/Set-Up-Manage-Alarm-Devices-Ring-App) and carry on from there. You don't have to keep fighting the scanner.
 
-<p>Another useful feature of Ring Home Security systems is the motion detection capability. With this feature, you can receive alerts on your phone whenever motion is detected near your home. This can help you stay aware of any potential intruders or suspicious activity, allowing you to take action quickly to protect your property.</p>
+For the wider picture of self-installing an alarm, our guide to [installing your own security system](/articles/do-it-yourself-installing-your-security-system) covers planning and testing.
 
-<p>Additionally, Ring Home Security systems come with two-way audio, allowing you to communicate with visitors or potential intruders from wherever you are. This can be useful for greeting guests, deterring potential burglars, or even scaring away unwanted visitors. The ability to communicate through the Ring app adds an extra layer of security to your home.</p>
+## How do you add sensors, and how many Base Stations can one account have?
 
-<p>Overall, by utilizing the various features of Ring Home Security systems, you can enhance the safety and security of your home. With features such as remote monitoring, motion detection, and two-way audio, you can have peace of mind knowing that your property is being protected. Ring Home Security systems are a powerful tool for keeping your home safe and secure.</p>
+Kits do most of the work for you. Ring says that if you bought an Alarm Kit, the [Base Station will automatically find and add your devices](https://support.ring.com/hc/en-us/articles/115005174443-Getting-Started-Setting-Up-and-Registering-Your-Base-Station-in-the-Ring-App). After that, rename each one and assign it to a room.
+
+::product:ring-alarm-14-piece-kit::
+
+Take the renaming step seriously. "Contact Sensor 3" tells you nothing when an alert pops up at night. "Back door" or "Kids' room window" tells you exactly where to look.
+
+Each location supports one Base Station. A single Ring account can hold [up to 10 locations](https://support.ring.com/hc/en-us/articles/115005174443-Getting-Started-Setting-Up-and-Registering-Your-Base-Station-in-the-Ring-App). That works for a home plus a holiday flat, or a small set of rentals. You can't put two Base Stations in one location to cover a large house, though. Plan your sensor layout around the single hub.
+
+Comparing Ring with other kits before you buy? See our roundup of [DIY home security kits](/articles/diy-home-security-kits).
+
+## What does a Ring subscription add to an alarm?
+
+Ring's setup guide links one feature directly to a paid plan. Alarm Cellular Backup needs a [compatible Ring subscription](https://support.ring.com/hc/en-us/articles/115005174443-Getting-Started-Setting-Up-and-Registering-Your-Base-Station-in-the-Ring-App). It also runs on a third-party carrier, not on Ring's own network.
+
+So count a subscription as a running cost if backup matters to you. Check the current plan details in the Ring app before you sign up, because plans and prices change. To see how other systems handle monitoring and backup, look at our list of [smart home alarms](/articles/best-smart-home-alarms).
+
+## How much internet speed do Ring devices need?
+
+Ring devices adjust video quality to match your connection. Still, each device [needs at least 1 Mbps to work](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices). Ring's speed table also lists higher figures for 2K and 4K video than for 1080p. Higher resolution means more upload speed.
+
+::product:ring-battery-doorbell-with-2k-video-and-zoom::
+
+With several devices, the needs add up. Work out each device's speed and add them together. Ring's own example combines a doorbell and a camera and arrives at [at least 5.5 Mbps](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices) to run both.
+
+That matters for anyone on a slow connection. A plan that handles one doorbell well can struggle once you add two outdoor cameras. Run a speed test before you buy extra cameras, not after.
+
+## How do you check Wi-Fi signal strength (RSSI) in the Ring app?
+
+Ring measures connection quality with the [received signal strength indicator, or RSSI](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices). To find it for any device:
+
+1. Open the Ring app and select the device.
+2. Go to Device Settings.
+3. Tap Device Health.
+4. Look at Signal Strength.
+
+Check this at the exact spot where the device is mounted. A reading taken with the camera on your kitchen table won't match the reading at the end of the drive.
+
+If a device keeps dropping off, Ring suggests [connecting it to a 2.4GHz network instead of 5GHz](https://ring.com/gb/en/support/articles/2ki93/Checking-Your-Ring-Device-Wifi-Signal-Strength).
+
+## Why is my Ring camera missing motion or sending too many alerts?
+
+Rule out connection problems first. Ring says an offline device [can't show live video, send alerts or record events](https://ring.com/gb/en/support/articles/2ki93/Checking-Your-Ring-Device-Wifi-Signal-Strength). A "missed" visitor is sometimes just a camera that lost its wifi for a few minutes. Open Device Health and check the signal before you change any motion settings.
+
+If the signal looks fine, our guide to [fixing motion alerts](/articles/fix-motion-alerts-now) walks through sensitivity and motion zones. Our [camera placement guide](/articles/home-security-camera-placement) covers mounting height and angles that cut down false triggers from roads and trees.
+
+A Ring camera records and alerts. It can't stop anyone from coming to your door. Treat it as a way to see what happened, and keep it online so it can.
+
+## FAQ
+
+### Do I need a permit for Ring Alarm?
+
+Possibly. Ring notes that, depending on where you live, you [might need to sign up for a permit](https://support.ring.com/hc/en-us/articles/115005174443-Getting-Started-Setting-Up-and-Registering-Your-Base-Station-in-the-Ring-App) for your Ring Alarm.
+
+### What does the orange triangle icon in the Ring app mean?
+
+That's the tampered icon: a triangle inside an orange circle. It means the device's [cover is off or it's mounted incorrectly](https://ring.com/support/articles/2vv98/Set-Up-Manage-Alarm-Devices-Ring-App).
+
+### What happens if I unregister my Base Station and set it up again?
+
+You'll have more work to do than you might expect. Ring says every Alarm sensor must be [factory reset before it can reconnect](https://ring.com/gb/en/support/articles/2ki93/Checking-Your-Ring-Device-Wifi-Signal-Strength) to the Base Station. Allow time to go round the house and reset each one.
+
+### When should I contact my internet provider?
+
+Run a speed test next to your router. If you're getting [less than 60% of the speed you pay for](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices), Ring suggests calling your provider.
+
+## Useful resources
+
+- [Ring: Setting up and registering your Base Station](https://support.ring.com/hc/en-us/articles/115005174443-Getting-Started-Setting-Up-and-Registering-Your-Base-Station-in-the-Ring-App) - pairing steps, account limits, permit and cellular backup notes
+- [Ring: Set up and manage Alarm devices](https://ring.com/support/articles/2vv98/Set-Up-Manage-Alarm-Devices-Ring-App) - adding sensors, the QR code workaround and status icons
+- [Ring: Understanding wifi recommendations](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices) - RSSI, the speed table by resolution and how to add up several devices
+- [Ring: Checking your device's wifi signal strength](https://ring.com/gb/en/support/articles/2ki93/Checking-Your-Ring-Device-Wifi-Signal-Strength) - what happens offline and steps for devices that keep disconnecting
+
+## Sources
+
+- [Ring: Getting Started - Setting Up and Registering Your Base Station in the Ring App](https://support.ring.com/hc/en-us/articles/115005174443-Getting-Started-Setting-Up-and-Registering-Your-Base-Station-in-the-Ring-App)
+- [Ring: Set Up and Manage Alarm Devices in the Ring App](https://ring.com/support/articles/2vv98/Set-Up-Manage-Alarm-Devices-Ring-App)
+- [Ring: Understanding wifi recommendations for Ring devices](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)
+- [Ring: Checking Your Ring Device Wifi Signal Strength](https://ring.com/gb/en/support/articles/2ki93/Checking-Your-Ring-Device-Wifi-Signal-Strength)
