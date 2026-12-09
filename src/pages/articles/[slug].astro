@@ -1688,7 +1688,7 @@ const tocFiltered = toc.filter(
 
   :global(.further-reading-wrap .fr-heading) {
     margin: 0 0 0.3rem;
-    font-size: 1.5rem;
+    font-size: 1.5rem !important;
     font-weight: 700;
     letter-spacing: -0.025em;
     color: var(--foreground);
@@ -1704,6 +1704,11 @@ const tocFiltered = toc.filter(
     margin: 0;
     padding-left: 0;
     list-style-type: none;
+  }
+
+  /* Override the scoped article-body padding-left: 2rem for this section only */
+  .article-body :global(.further-reading-wrap :is(ul, ol)) {
+    padding-left: 0;
   }
 
   :global(.further-reading-wrap li) {
