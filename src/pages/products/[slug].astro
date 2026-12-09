@@ -1,17 +1,26 @@
 ---
 export const prerender = false;
 
-import { env } from "cloudflare:workers";
+import { db, productRedirects } from "@/lib/db";
 import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import { siteConfig } from "@/config/site";
+import { getProductCategory, productCategories } from "@/config/productCategories";
+import { storeLogos } from "@/config/storeLogos";
 import { barcodePath } from "@/lib/barcode";
 import { visiblePosts } from "@/lib/posts";
+import { keySpecs } from "@/lib/product-highlights";
+import priceHistory from "virtual:price-history";
+import PriceHistory from "@/components/PriceHistory.astro";
+import RelatedProductsSlider from "@/components/RelatedProductsSlider.astro";
 
 const { slug } = Astro.params;
-const db = (env as Env).DB ?? null;
+
+// A merged duplicate: send visitors and search engines to the page kept for the same product.
+const movedTo = slug ? productRedirects.get(slug) : undefined;
+if (movedTo) return Astro.redirect(`/products/${movedTo}/`, 301);
 
 interface Product {
   id: number;
@@ -21,6 +30,8 @@ interface Product {
   content: string | null;
   highlights: string | null;
   specs: string | null;
+  faqs: string | null;
+  noindex: number | null;
   image_url: string | null;
   mpn: string | null;
   upc: string | null;
@@ -43,6 +54,7 @@ interface DirectLink {
   retailer: string;
   url: string;
   price: number | null;
+  checked_at: string;
 }
 
 /** One row of the store list. `direct` links open the product itself, the rest open a store search. */
@@ -52,7 +64,15 @@ interface Store {
   price: number | null;
   was: number | null;
   direct: boolean;
+  /** When `price` was last updated: an ISO time, or only a date when the time is unknown. */
+  updated: string | null;
 }
+
+// The catalog has no time for these prices, so they are kept here (from AtroPIM).
+// Amazon: when its prices were saved; the price check never updates them.
+const AMAZON_PRICES_SAVED = "2026-12-03T08:59:00Z";
+// Walmart and eBay: the research run whose links only carry its date.
+const RUN_TIMES: Record<string, string> = { "2026-12-08": "2026-12-08T16:07:59Z" };
 
 interface RelatedProduct {
   slug: string;
@@ -64,11 +84,12 @@ interface RelatedProduct {
 let product: Product | null = null;
 let stores: Store[] = [];
 let related: RelatedProduct[] = [];
+let popular: RelatedProduct[] = [];
 
 if (db && slug) {
   const row = await db
     .prepare(
-      `SELECT p.id, p.slug, p.title, p.description, p.content, p.highlights, p.specs,
+      `SELECT p.id, p.slug, p.title, p.description, p.content, p.highlights, p.specs, p.faqs, p.noindex,
               p.image_url, p.mpn, p.upc, p.ean, p.asin,
               b.name AS brand_name, b.slug AS brand_slug,
               c.name AS category_name, c.slug AS category_slug
@@ -95,7 +116,7 @@ if (db && slug) {
     // fall back to the store search.
     const linkRows = await db
       .prepare(
-        `SELECT retailer, url, price FROM direct_links
+        `SELECT retailer, url, price, checked_at FROM direct_links
          WHERE product_id = ? AND (price IS NULL OR checked_at >= date('now', '-30 days'))`,
       )
       .bind(row.id)
@@ -114,6 +135,12 @@ if (db && slug) {
         price: link?.price ?? amazon?.price ?? null,
         was: amazon?.original_price ?? null,
         direct: Boolean(link),
+        updated:
+          link?.price != null
+            ? (RUN_TIMES[link.checked_at] ?? link.checked_at)
+            : amazon?.price != null
+              ? AMAZON_PRICES_SAVED
+              : null,
       };
     });
     stores.sort(
@@ -123,23 +150,45 @@ if (db && slug) {
         a.retailer.localeCompare(b.retailer),
     );
 
-    // Related products from same category
+    // Related products: the same category first, then its parent, children and
+    // siblings, so small categories also fill more than one row of the slider.
     if (row.category_slug) {
+      const own = row.category_slug;
+      const parent = getProductCategory(own)?.parentSlug;
+      const family = productCategories
+        .filter((c) => c.parentSlug === own || (parent && [c.slug, c.parentSlug].includes(parent)))
+        .map((c) => c.slug);
       const relatedRows = await db
         .prepare(
           `SELECT p2.slug, p2.title, p2.image_url, MIN(o.price) AS min_price
            FROM products p2
            LEFT JOIN product_categories c ON c.id = p2.category_id
            LEFT JOIN offers o ON o.product_id = p2.id AND o.in_stock = 1
-           WHERE c.slug = ? AND p2.slug != ?
+           WHERE c.slug IN (${["?", ...family.map(() => "?")].join(", ")}) AND p2.slug != ?
            GROUP BY p2.id
-           ORDER BY RANDOM()
-           LIMIT 4`,
+           ORDER BY c.slug = ? DESC, RANDOM()
+           LIMIT 12`,
         )
-        .bind(row.category_slug, slug)
+        .bind(own, ...family, slug, own)
         .all<RelatedProduct>();
       related = relatedRows.results ?? [];
     }
+
+    // Popular products: most offers in stock across the whole catalog is the
+    // best signal we have for popularity (no view/sales data is tracked).
+    const popularRows = await db
+      .prepare(
+        `SELECT p2.slug, p2.title, p2.image_url, MIN(o.price) AS min_price, COUNT(o.product_id) AS offer_count
+         FROM products p2
+         LEFT JOIN offers o ON o.product_id = p2.id AND o.in_stock = 1
+         WHERE p2.slug != ?
+         GROUP BY p2.id
+         ORDER BY offer_count DESC, p2.id ASC
+         LIMIT 5`,
+      )
+      .bind(slug)
+      .all<RelatedProduct>();
+    popular = popularRows.results ?? [];
   }
 }
 
@@ -148,9 +197,36 @@ if (!product) {
 }
 
 const title = `${product.title} — ${siteConfig.name}`;
-const description = product.description ?? `Buy ${product.title} at the best price. Compare offers and find the best deal.`;
+const description =
+  product.description ??
+  `Buy ${product.title} at the best price. Compare offers and find the best deal.`;
 const usd = (n: number) => `$${n.toFixed(2)}`;
 const main = stores[0];
+const priceUpdated = main?.updated
+  ? new Date(main.updated).toLocaleString("en-US", {
+      dateStyle: "medium",
+      ...(main.updated.includes("T") && { timeStyle: "short" }),
+      timeZone: "UTC",
+    }) + (main.updated.includes("T") ? " UTC" : "")
+  : null;
+
+// The price box lists the three cheapest stores, the block under Additional info the rest.
+const imageOf = (retailer: string) => {
+  const logo = storeLogos[retailer];
+  if (!logo) return null;
+  const { symbol, ...image } = logo;
+  return { image, symbol };
+};
+/** The price box has no room for logo and name, so it only uses logos that say the name. */
+const topLogo = (retailer: string) => {
+  const found = imageOf(retailer);
+  return found && !found.symbol ? found.image : null;
+};
+const TOP_STORES = 3;
+const topStores = stores.slice(0, TOP_STORES);
+const moreStores = stores.slice(TOP_STORES);
+// The oldest of their price checks, so the date is true for every price in the block.
+const moreStoresChecked = moreStores.flatMap((s) => s.updated ?? []).sort()[0];
 const savingsPct =
   main?.price && main.was && main.was > main.price
     ? Math.round((1 - main.price / main.was) * 100)
@@ -158,6 +234,32 @@ const savingsPct =
 
 const highlights: string[] = product.highlights ? JSON.parse(product.highlights) : [];
 const specs: [string, string][] = product.specs ? JSON.parse(product.specs) : [];
+const faqs: [string, string][] = product.faqs ? JSON.parse(product.faqs) : [];
+
+// Breadcrumb category trail: the static config (same source as /categories/[slug]) carries the
+// parent/child nesting the DB's single flat category_id does not, so a child category shows both
+// levels, matching the source site's "Home \ Parent \ Child \ Product" pattern.
+const productCategory = product.category_slug ? getProductCategory(product.category_slug) : undefined;
+const parentCategory = productCategory?.parentSlug
+  ? getProductCategory(productCategory.parentSlug)
+  : undefined;
+const breadcrumbCategories = productCategory
+  ? [
+      ...(parentCategory ? [{ title: parentCategory.title, href: `/categories/${parentCategory.slug}/` }] : []),
+      { title: productCategory.title, href: `/categories/${productCategory.slug}/` },
+    ]
+  : product.category_name && product.category_slug
+    ? [{ title: product.category_name, href: `/products/category/${product.category_slug}/` }]
+    : [];
+// Highlights tiles: two rows of four at most. The block is left out when there is only one.
+const category = breadcrumbCategories.at(-1);
+const tiles = [
+  ...keySpecs(specs, 6).map(([label, value]) => ({ label, value, href: "#specifications" })),
+  ...(product.brand_name
+    ? [{ label: "Brand", value: product.brand_name, href: `/brands/${product.brand_slug}/` }]
+    : []),
+  ...(category ? [{ label: "Category", value: category.title, href: category.href }] : []),
+];
 const references = (
   [
     ["Brand", product.brand_name],
@@ -171,284 +273,573 @@ const references = (
 const code = product.ean || product.upc;
 const barcode = barcodePath(code, 36);
 
+const pricePoints = priceHistory[product.slug] ?? [];
+
 const tabs = [
   { id: "description", label: "Description" },
   { id: "specifications", label: "Specifications" },
+  ...(faqs.length > 0 ? [{ id: "faq", label: "FAQ" }] : []),
   { id: "additional-info", label: "Additional info" },
+  ...(moreStores.length > 0 ? [{ id: "more-stores", label: "More stores" }] : []),
+  ...(pricePoints.length > 0 ? [{ id: "price-history", label: "Price history" }] : []),
 ];
 
 const allPosts = visiblePosts(await getCollection("posts"));
+
+const productSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: product.title,
+  description: product.description ?? undefined,
+  image: product.image_url ?? undefined,
+  brand: product.brand_name ? { "@type": "Brand", name: product.brand_name } : undefined,
+  mpn: product.mpn ?? undefined,
+  gtin13: product.ean ?? undefined,
+  gtin12: product.upc ?? undefined,
+  offers: (() => {
+    const priced = stores.filter((s) => s.price != null);
+    if (priced.length === 0) return undefined;
+    const prices = priced.map((s) => s.price!);
+    return {
+      "@type": "AggregateOffer",
+      priceCurrency: "USD",
+      lowPrice: Math.min(...prices),
+      highPrice: Math.max(...prices),
+      offerCount: priced.length,
+      offers: priced.map((s) => ({
+        "@type": "Offer",
+        url: s.url,
+        priceCurrency: "USD",
+        price: s.price,
+        availability: "https://schema.org/InStock",
+        seller: { "@type": "Organization", name: s.retailer },
+      })),
+    };
+  })(),
+};
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} structuredData={productSchema} noindex={product.noindex === 1}>
   <SiteHeader posts={allPosts} />
 
   <main id="content" class="min-h-screen">
-
     <!-- Breadcrumb -->
     <div class="mx-auto max-w-site px-5 pt-6 sm:px-6 lg:px-10">
-      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
+      <nav
+        aria-label="Breadcrumb"
+        class="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground"
+      >
         <a href="/" class="hover:text-foreground hover:underline">Home</a>
-        <span aria-hidden="true">/</span>
-        <a href="/all-products/" class="hover:text-foreground hover:underline">Products</a>
-        {product.category_name && (
-          <>
-            <span aria-hidden="true">/</span>
-            <a
-              href={`/products/category/${product.category_slug}/`}
-              class="hover:text-foreground hover:underline"
-            >
-              {product.category_name}
-            </a>
-          </>
-        )}
-        <span aria-hidden="true">/</span>
-        <span class="text-foreground truncate max-w-[200px]">{product.title}</span>
+        {
+          breadcrumbCategories.map((crumb) => (
+            <>
+              <span aria-hidden="true">\</span>
+              <a href={crumb.href} class="hover:text-foreground hover:underline">
+                {crumb.title}
+              </a>
+            </>
+          ))
+        }
+        <span aria-hidden="true">\</span>
+        <span class="text-foreground">{product.title}</span>
       </nav>
     </div>
 
-    <!-- Photo, short description and stores -->
-    <div class="mx-auto grid max-w-site gap-8 px-5 py-8 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14 lg:px-10">
-      <div class="flex aspect-[4/3] items-center justify-center rounded-2xl bg-white p-6 lg:aspect-square lg:max-h-[38rem] lg:w-full lg:p-10">
-        {product.image_url ? (
-          <img
-            src={product.image_url}
-            alt={product.title}
-            class="h-full w-full object-contain"
-            loading="eager"
-            fetchpriority="high"
-          />
-        ) : (
-          <p class="text-sm text-neutral-600">No photo yet</p>
-        )}
+    <!-- Photo, short description and stores: image | details | buy box -->
+    <div
+      class="mx-auto grid max-w-site gap-8 px-5 py-8 sm:px-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-10 lg:px-10"
+    >
+      <div
+        class="flex aspect-[4/3] items-center justify-center rounded-[8px] bg-white p-6 lg:aspect-square lg:max-h-[38rem] lg:w-full lg:p-10"
+      >
+        {
+          product.image_url ? (
+            <img
+              src={product.image_url}
+              alt={product.title}
+              class="h-full w-full object-contain"
+              loading="eager"
+              fetchpriority="high"
+            />
+          ) : (
+            <p class="text-sm text-neutral-600">No photo yet</p>
+          )
+        }
       </div>
 
-      <div class="lg:py-4">
-        {product.brand_name && (
-          <a href={`/brands/${product.brand_slug}/`} class="font-semibold text-primary! hover:underline">
-            {product.brand_name}
-          </a>
-        )}
-        <h1 class="mt-1 text-balance font-display text-3xl font-extrabold leading-tight tracking-tight md:text-4xl">
+      <div data-product-details class="lg:py-4">
+        {
+          product.brand_name && (
+            <a
+              href={`/brands/${product.brand_slug}/`}
+              class="font-semibold text-primary! hover:underline"
+            >
+              {product.brand_name}
+            </a>
+          )
+        }
+        <h1 class="mt-1 text-balance font-display text-2xl! font-bold leading-tight tracking-tight">
           {product.title}
         </h1>
-        {product.description && (
-          <p class="mt-4 max-w-[65ch] text-pretty leading-relaxed text-muted-foreground">
-            {product.description}
-          </p>
-        )}
+        {
+          highlights.length > 0 && (
+            <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground marker:text-primary">
+              {highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
 
-        {main ? (
-          <div class="mt-8">
-            {main.price != null && (
-              <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span class="text-4xl font-extrabold tabular-nums tracking-tight">{usd(main.price)}</span>
-                {savingsPct && (
-                  <>
-                    <s class="text-lg tabular-nums text-muted-foreground">{usd(main.was!)}</s>
-                    <span class="font-semibold text-lime">Save {savingsPct}%</span>
-                  </>
-                )}
+      <div class="rounded-2xl border border-border bg-surface p-6 shadow-sm lg:self-start">
+        {
+          main ? (
+            <div>
+              {main.price != null && (
+                <p class="text-xs font-bold uppercase tracking-wide text-primary">Lowest price</p>
+              )}
+              {main.price != null && (
+                <div class="mt-1 flex flex-wrap items-start justify-between gap-3">
+                  <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span class="text-4xl font-extrabold tabular-nums tracking-tight">
+                      {usd(main.price)}
+                    </span>
+                    {savingsPct && (
+                      <s class="text-lg tabular-nums text-muted-foreground">{usd(main.was!)}</s>
+                    )}
+                  </p>
+                  {savingsPct && (
+                    <span class="rounded-full bg-lime/15 px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-lime">
+                      Save {savingsPct}%
+                    </span>
+                  )}
+                </div>
+              )}
+              <p class="mt-1 text-xs! text-muted-foreground">
+                at {main.retailer}
+                {stores.length > 1 && ` · ${stores.length} retailers compared`}
               </p>
-            )}
-            <a
-              href={main.url}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              class="mt-4 flex w-full items-center justify-center rounded-xl bg-primary px-6 py-3.5 font-semibold text-primary-foreground! transition-opacity hover:opacity-90"
-            >
-              {main.price != null ? `Buy at ${main.retailer}` : main.direct ? `Check price at ${main.retailer}` : `Search ${main.retailer}`}
-            </a>
-            {stores.length > 1 && (
+
+              <p class="mt-3 text-xs! leading-relaxed text-muted-foreground">
+                We may earn a commission from links on{" "}
+                <a href="/terms/" class="text-primary hover:underline">
+                  this page
+                </a>
+                , at no extra cost to you.
+              </p>
+
               <ul class="mt-4 divide-y divide-border border-y border-border">
-                {stores.slice(1).map((store) => (
+                {topStores.map((store) => (
                   <li>
                     <a
                       href={store.url}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      class="group flex items-center justify-between gap-4 py-3"
+                      class="group flex items-center justify-between gap-3 py-3"
                     >
-                      <span class="font-medium">{store.retailer}</span>
-                      <span class="font-semibold tabular-nums text-primary group-hover:underline">
-                        {store.price != null ? usd(store.price) : store.direct ? "Check price" : `Search ${store.retailer}`}
+                      {topLogo(store.retailer) ? (
+                        <span class="flex h-9 w-24 shrink-0 items-center justify-center rounded-md bg-white px-2 py-1.5 ring-1 ring-border">
+                          <img
+                            {...topLogo(store.retailer)}
+                            alt={store.retailer}
+                            class="h-full w-full object-contain"
+                          />
+                        </span>
+                      ) : (
+                        <span class="truncate font-medium">{store.retailer}</span>
+                      )}
+                      <span class="flex min-w-0 items-center gap-2">
+                        <span class="text-right leading-tight font-semibold tabular-nums">
+                          {store.price != null
+                            ? usd(store.price)
+                            : store.direct
+                              ? "Check price"
+                              : "Search"}
+                        </span>
+                        <span class="shrink-0 rounded-full border border-primary/30 px-3 py-1 text-xs font-semibold text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                          View
+                        </span>
                       </span>
                     </a>
                   </li>
                 ))}
               </ul>
-            )}
-            <p class="mt-4 text-xs leading-relaxed text-muted-foreground">
-              Prices can change at the store. We may earn a commission when you buy through these links.
-            </p>
-          </div>
-        ) : (
-          <p class="mt-8 text-muted-foreground">
-            No store has this product right now.{" "}
-            <a href="/all-products/" class="text-primary! hover:underline">Browse other products</a>
-          </p>
-        )}
-      </div>
-    </div>
+              {moreStores.length > 0 && (
+                <a
+                  href="#more-stores"
+                  class="mt-3 inline-block text-sm font-semibold text-primary! hover:underline"
+                >
+                  See {moreStores.length} more {moreStores.length === 1 ? "store" : "stores"}
+                </a>
+              )}
 
-    <!-- Tabs. Without JavaScript the three sections simply follow each other. -->
-    <div class="mx-auto max-w-site px-5 pb-16 sm:px-6 lg:px-10" data-tabs>
-      <div role="tablist" aria-label="Product details" class="flex gap-6 overflow-x-auto border-b border-border-strong sm:gap-10" hidden>
-        {tabs.map((tab, i) => (
-          <button
-            type="button"
-            role="tab"
-            id={`tab-${tab.id}`}
-            aria-controls={tab.id}
-            aria-selected={i === 0 ? "true" : "false"}
-            tabindex={i === 0 ? 0 : -1}
-            class="-mb-px shrink-0 cursor-pointer border-b-3 border-transparent py-4 font-semibold text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary aria-selected:border-primary aria-selected:text-foreground sm:text-lg"
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+              <a
+                href={main.url}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                class="button-primary mt-5 flex w-full items-center justify-center gap-2 px-6 py-3.5 font-semibold"
+              >
+                {main.price != null
+                  ? `Buy at ${main.retailer}`
+                  : main.direct
+                    ? `Check price at ${main.retailer}`
+                    : `Search ${main.retailer}`}
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
 
-      <section id="description" aria-labelledby="tab-description" class="pt-8" data-panel>
-        <h2 class="mb-4 font-display text-2xl font-bold tracking-tight" data-panel-title>Description</h2>
-        <div class="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
-          <div
-            class="max-w-[70ch] space-y-4 text-pretty leading-relaxed [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-5"
-            set:html={product.content ?? product.description ?? ""}
-          />
-          {highlights.length > 0 && (
-            <div>
-              <h3 class="text-lg font-bold">Highlights</h3>
-              <ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-primary">
-                {highlights.map((item) => <li>{item}</li>)}
-              </ul>
+              {priceUpdated && (
+                <p class="mt-4 text-xs! leading-relaxed text-muted-foreground">
+                  Last price update was: <time datetime={main.updated}>{priceUpdated}</time>
+                </p>
+              )}
             </div>
-          )}
-        </div>
-      </section>
-
-      <section id="specifications" aria-labelledby="tab-specifications" class="pt-8" data-panel>
-        <h2 class="mb-4 font-display text-2xl font-bold tracking-tight" data-panel-title>Specifications</h2>
-        {specs.length > 0 ? (
-          <dl class="gap-14 lg:columns-2">
-            {specs.map(([name, value]) => (
-              <div class="grid break-inside-avoid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 border-b border-border py-3">
-                <dt class="text-muted-foreground">{name}</dt>
-                <dd class="break-words font-medium">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : (
-          <p class="max-w-[65ch] leading-relaxed text-muted-foreground">
-            We have no confirmed specifications for this product yet. The store page lists the maker's own.
-          </p>
-        )}
-      </section>
-
-      <section id="additional-info" aria-labelledby="tab-additional-info" class="pt-8" data-panel>
-        <h2 class="mb-4 font-display text-2xl font-bold tracking-tight" data-panel-title>Additional info</h2>
-        <p class="max-w-[65ch] leading-relaxed text-muted-foreground">
-          Use these numbers to check that a store is selling this exact product.
-        </p>
-        <!-- Styled after the label on the back of a device. -->
-        <div class="mt-6 grid max-w-3xl gap-8 rounded-md border-2 border-neutral-900 bg-white p-6 text-neutral-900 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-          <dl class="space-y-2">
-            {references.map(([name, value]) => (
-              <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-3">
-                <dt class="text-neutral-600">{name}</dt>
-                <dd class="break-words font-semibold tabular-nums">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          {barcode && (
-            <figure class="w-56 max-w-full text-center">
-              <svg viewBox="-9 0 113 36" role="img" aria-label={`Barcode ${code}`} shape-rendering="crispEdges">
-                <path d={barcode} fill="#000" />
-              </svg>
-              <figcaption class="mt-1 text-sm tabular-nums tracking-widest">{code}</figcaption>
-            </figure>
-          )}
-        </div>
-      </section>
+          ) : (
+            <p class="mt-8 text-muted-foreground">
+              No store has this product right now.{" "}
+              <a href="/all-products/" class="text-primary! hover:underline">
+                Browse other products
+              </a>
+            </p>
+          )
+        }
+      </div>
     </div>
 
-    <script>
-      const root = document.querySelector<HTMLElement>("[data-tabs]");
-      if (root) {
-        const list = root.querySelector<HTMLElement>("[role=tablist]")!;
-        const tabs = [...list.querySelectorAll<HTMLButtonElement>("[role=tab]")];
-        const panels = [...root.querySelectorAll<HTMLElement>("[data-panel]")];
-        const select = (i: number) => {
-          tabs.forEach((tab, n) => {
-            tab.setAttribute("aria-selected", String(n === i));
-            tab.tabIndex = n === i ? 0 : -1;
-            panels[n].hidden = n !== i;
-          });
-        };
-        list.hidden = false;
-        panels.forEach((panel) => {
-          panel.setAttribute("role", "tabpanel");
-          panel.querySelector<HTMLElement>("[data-panel-title]")!.hidden = true;
-        });
-        tabs.forEach((tab, i) => {
-          tab.addEventListener("click", () => {
-            select(i);
-            history.replaceState(null, "", `#${panels[i].id}`);
-          });
-          tab.addEventListener("keydown", (event) => {
-            const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: -1 }[event.key];
-            if (next === undefined) return;
-            event.preventDefault();
-            const target = tabs.at(next % tabs.length)!;
-            target.focus();
-            target.click();
-          });
-        });
-        const open = () => select(Math.max(0, panels.findIndex((p) => `#${p.id}` === location.hash)));
-        open();
-        addEventListener("hashchange", open);
-      }
-    </script>
+    <!-- Details. Plain stacked sections with a sticky index, so the page reads
+         and navigates the same with or without JavaScript. -->
+    <div class="mx-auto max-w-site px-5 pb-20 sm:px-6 lg:px-10">
+      <nav
+        aria-label="Product details"
+        class="sticky top-[var(--header-height)] z-10 -mx-5 mb-10 flex gap-6 overflow-x-auto border-b border-border bg-background px-5 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:hidden"
+      >
+        {
+          tabs.map((tab) => (
+            <a
+              href={`#${tab.id}`}
+              class="story-link shrink-0 py-3 text-sm font-semibold whitespace-nowrap text-muted-foreground"
+            >
+              {tab.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <!-- The right column is as wide as the price box above: its 0.95 of 3.15fr, after two 2.5rem gaps. -->
+      <div
+        class="lg:grid lg:grid-cols-[minmax(0,1fr)_calc((100%-5rem)*0.95/3.15)] lg:gap-x-10"
+      >
+        <!-- Highlights has its own row, so Popular products starts level with Description. -->
+        {
+          tiles.length > 1 && (
+            <section
+              aria-labelledby="heading-highlights"
+              class="mb-14 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-start-1"
+            >
+              <h2
+                id="heading-highlights"
+                class="mb-4 font-display text-2xl font-bold tracking-tight"
+              >
+                Highlights
+              </h2>
+              <ul role="list" class="grid grid-cols-2 gap-3 xl:grid-cols-4">
+                {tiles.map((tile) => (
+                  <li>
+                    <a
+                      href={tile.href}
+                      class="group flex h-full items-center justify-between gap-2 rounded-lg bg-muted px-4 py-3"
+                    >
+                      <span class="min-w-0">
+                        <span class="block text-xs text-muted-foreground">{tile.label}</span>
+                        <span class="mt-0.5 block text-sm leading-snug font-bold break-words group-hover:underline">
+                          {tile.value}
+                        </span>
+                      </span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="16"
+                        height="16"
+                        aria-hidden="true"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="shrink-0 text-muted-foreground"
+                      >
+                        <path d="M9 18l6-6-6-6" />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        <div class="space-y-14 lg:col-start-1">
+          <section
+            id="description"
+            aria-labelledby="heading-description"
+            class="scroll-mt-[calc(var(--header-height)+1.5rem)]"
+          >
+            <h2
+              id="heading-description"
+              class="mb-4 font-display text-2xl font-bold tracking-tight"
+            >
+              Description
+            </h2>
+            <div
+              class="space-y-4 text-pretty leading-relaxed [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-5"
+              set:html={product.content ?? product.description ?? ""}
+            />
+          </section>
+
+          <section
+            id="specifications"
+            aria-labelledby="heading-specifications"
+            class="scroll-mt-[calc(var(--header-height)+1.5rem)] border-t border-border pt-10"
+          >
+            <h2
+              id="heading-specifications"
+              class="mb-4 font-display text-2xl font-bold tracking-tight"
+            >
+              Specifications
+            </h2>
+            {
+              specs.length > 0 ? (
+                <dl class="gap-14 lg:columns-2">
+                  {specs.map(([name, value]) => (
+                    <div class="grid break-inside-avoid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 border-b border-border py-3">
+                      <dt class="text-muted-foreground">{name}</dt>
+                      <dd class="break-words font-medium">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <p class="max-w-[65ch] leading-relaxed text-muted-foreground">
+                  We have no confirmed specifications for this product yet. The store page lists the
+                  maker's own.
+                </p>
+              )
+            }
+          </section>
+
+          {
+            faqs.length > 0 && (
+              <section
+                id="faq"
+                aria-labelledby="heading-faq"
+                class="scroll-mt-[calc(var(--header-height)+1.5rem)] border-t border-border pt-10"
+              >
+                <h2 id="heading-faq" class="mb-4 font-display text-2xl font-bold tracking-tight">
+                  FAQ
+                </h2>
+                <div class="divide-y divide-border border-y border-border">
+                  {faqs.map(([question, answer]) => (
+                    <details class="group py-4">
+                      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold marker:content-none">
+                        {question}
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="18"
+                          height="18"
+                          aria-hidden="true"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="shrink-0 transition-transform group-open:rotate-45"
+                        >
+                          <path d="M12 5v14M5 12h14" />
+                        </svg>
+                      </summary>
+                      <p class="mt-3 text-pretty leading-relaxed text-muted-foreground">{answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+
+          <section
+            id="additional-info"
+            aria-labelledby="heading-additional-info"
+            class="scroll-mt-[calc(var(--header-height)+1.5rem)] border-t border-border pt-10"
+          >
+            <h2
+              id="heading-additional-info"
+              class="mb-4 font-display text-2xl font-bold tracking-tight"
+            >
+              Additional info
+            </h2>
+            <p class="max-w-[65ch] leading-relaxed text-muted-foreground">
+              Use these numbers to check that a store is selling this exact product.
+            </p>
+            <!-- Styled after the label on the back of a device. -->
+            <div
+              class="mt-6 grid max-w-3xl gap-8 border-2 border-neutral-900 bg-white p-6 text-neutral-900 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+            >
+              <dl class="space-y-2">
+                {
+                  references.map(([name, value]) => (
+                    <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-3">
+                      <dt class="text-neutral-600">{name}</dt>
+                      <dd class="break-words font-semibold tabular-nums">{value}</dd>
+                    </div>
+                  ))
+                }
+              </dl>
+              {
+                barcode && (
+                  <figure class="w-56 max-w-full text-center">
+                    <svg
+                      viewBox="-9 0 113 36"
+                      role="img"
+                      aria-label={`Barcode ${code}`}
+                      shape-rendering="crispEdges"
+                    >
+                      <path d={barcode} fill="#000" />
+                    </svg>
+                    <figcaption class="mt-1 text-sm tabular-nums tracking-widest">
+                      {code}
+                    </figcaption>
+                  </figure>
+                )
+              }
+            </div>
+          </section>
+
+          {
+            moreStores.length > 0 && (
+              <section
+                id="more-stores"
+                aria-labelledby="heading-more-stores"
+                class="scroll-mt-[calc(var(--header-height)+1.5rem)] overflow-hidden rounded-lg border border-border bg-surface"
+              >
+                <div class="border-b border-border bg-muted px-4 py-4 sm:px-5">
+                  <h2
+                    id="heading-more-stores"
+                    class="font-display text-lg leading-snug font-bold tracking-tight"
+                  >
+                    More places to buy {product.title}
+                  </h2>
+                  <p class="mt-1 text-xs! text-muted-foreground">
+                    {moreStoresChecked &&
+                      `Prices checked ${new Date(moreStoresChecked).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}. `}
+                    Confirm the price on the store's site.
+                  </p>
+                </div>
+                <ul role="list" class="divide-y divide-border">
+                  {moreStores.map((store, i) => (
+                    <li>
+                      <a
+                        href={store.url}
+                        target="_blank"
+                        rel="noopener noreferrer sponsored"
+                        class="group flex items-center gap-3 px-4 py-3.5 sm:px-5"
+                      >
+                        {imageOf(store.retailer) ? (
+                          <span class="flex h-10 w-20 shrink-0 items-center justify-center rounded-md bg-white px-2 py-1.5 ring-1 ring-border sm:w-24">
+                            <img
+                              {...imageOf(store.retailer)!.image}
+                              alt=""
+                              loading="lazy"
+                              class="h-full w-full object-contain"
+                            />
+                          </span>
+                        ) : (
+                          <span class="flex h-10 w-20 shrink-0 items-center justify-center rounded-md bg-muted text-xs font-bold text-muted-foreground sm:w-24">
+                            {TOP_STORES + i + 1}
+                          </span>
+                        )}
+                        <span class="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                          <span class="leading-snug font-semibold break-words">{store.retailer}</span>
+                          {store.price != null ? (
+                            <span class="shrink-0 font-bold tabular-nums">
+                              {usd(store.price)}{" "}
+                              <span class="text-xs font-normal text-muted-foreground">USD</span>
+                            </span>
+                          ) : (
+                            <span class="shrink-0 text-xs text-muted-foreground">
+                              Check store price
+                            </span>
+                          )}
+                        </span>
+                        <span class="button-primary shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap sm:px-4">
+                          View deal <span aria-hidden="true">→</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+
+          {pricePoints.length > 0 && <PriceHistory points={pricePoints} />}
+        </div>
+
+        {
+          popular.length > 0 && (
+            <aside aria-label="Popular products" class="hidden lg:col-start-2 lg:block">
+              <div class="sticky top-[calc(var(--header-height)+1.5rem)]">
+                <p class="eyebrow mb-3 text-muted-foreground">Popular products</p>
+                <ul class="space-y-4 text-sm">
+                  {popular.map((item) => (
+                    <li>
+                      <a href={`/products/${item.slug}/`} class="group flex items-center gap-3">
+                        <span class="flex size-20 shrink-0 items-center justify-center rounded-lg bg-white">
+                          {item.image_url ? (
+                            <img
+                              src={item.image_url}
+                              alt={item.title}
+                              class="h-full w-full object-contain p-1.5"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          ) : (
+                            <span class="text-[0.6rem] text-muted-foreground">No photo</span>
+                          )}
+                        </span>
+                        <span class="min-w-0">
+                          <span class="line-clamp-2 font-medium text-foreground/90 group-hover:underline">
+                            {item.title}
+                          </span>
+                          {item.min_price != null && (
+                            <span class="mt-0.5 block font-sans text-xs font-semibold text-primary">
+                              From {usd(item.min_price)}
+                            </span>
+                          )}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </aside>
+          )
+        }
+      </div>
+    </div>
 
     <!-- Related products -->
-    {related.length > 0 && (
-      <div class="mx-auto max-w-site px-5 pb-20 sm:px-6 lg:px-10">
-        <div class="border-t border-border pt-10">
-          <h2 class="font-display text-2xl font-bold tracking-tight">More in {product.category_name}</h2>
-          <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {related.map((item) => (
-              <li>
-                <a
-                  href={`/products/${item.slug}/`}
-                  class="group flex flex-col rounded-xl border border-border bg-surface p-4 transition-shadow hover:shadow-md"
-                >
-                  <div class="mb-3 flex h-36 items-center justify-center overflow-hidden rounded-lg bg-muted">
-                    {item.image_url ? (
-                      <img
-                        src={item.image_url}
-                        alt={item.title}
-                        class="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <span class="text-3xl opacity-20" aria-hidden="true">📦</span>
-                    )}
-                  </div>
-                  <p class="font-semibold leading-snug group-hover:text-primary transition-colors line-clamp-2 flex-1 text-sm">
-                    {item.title}
-                  </p>
-                  {item.min_price != null && (
-                    <p class="mt-2 text-sm font-semibold text-primary">
-                      From ${item.min_price.toFixed(2)}
-                    </p>
-                  )}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    )}
+    <div class="mx-auto max-w-site px-5 pb-20 sm:px-6 lg:px-10">
+      <RelatedProductsSlider heading="Related Products" products={related} />
+    </div>
   </main>
 
   <SiteFooter />

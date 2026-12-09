@@ -7,6 +7,8 @@ export const siteConfig = {
   title: "MySecure.Homes — Smart Home Security Guides & Reviews",
   description:
     "Expert guides and reviews for smart home security systems, cameras, smart locks, doorbells, and sensors.",
+  footerDescription:
+    "MySecure.Homes helps you choose the right smart security for your home. Read plain-English guides to cameras, video doorbells, smart locks, sensors and alarms, then compare products and prices from stores like Amazon, Walmart and eBay in one place.",
   siteUrl: "https://mysecure.homes",
   authorName: "Kritin Curtis",
   email: "editorial@mysecure.homes",
@@ -24,7 +26,11 @@ export const siteConfig = {
     buttonLabel: "Subscribe",
     note: "Free. No spam. Unsubscribe any time.",
   },
+  // Put the profile link in `href`. While it is empty, the footer icon shares the site instead.
   socials: [
+    { label: "Facebook", href: "", icon: "/icons/facebook.svg" },
+    { label: "X", href: "", icon: "/icons/x.svg" },
+    { label: "WhatsApp", href: "", icon: "/icons/whatsapp.svg" },
     { label: "RSS", href: "/rss.xml", icon: "/icons/rss.svg" },
   ],
 };

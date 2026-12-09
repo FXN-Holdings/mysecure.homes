@@ -1,7 +1,7 @@
 ---
 export const prerender = false;
 
-import { env } from "cloudflare:workers";
+import { db } from "@/lib/db";
 import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
@@ -10,7 +10,6 @@ import { siteConfig } from "@/config/site";
 import { visiblePosts } from "@/lib/posts";
 
 const { slug } = Astro.params;
-const db = (env as Env).DB ?? null;
 
 interface CategoryDetail {
   id: number;
@@ -35,7 +34,7 @@ const PAGE_SIZE = 20;
 const url = new URL(Astro.request.url);
 const brandSlug  = url.searchParams.get("brand") ?? "";
 const sort       = url.searchParams.get("sort") ?? "title";
-const page       = Math.max(1, parseInt(url.searchParams.get("page") ?? "1", 10));
+const page       = Math.min(1000, Math.max(1, parseInt(url.searchParams.get("page") ?? "1", 10) || 1));
 const offset     = (page - 1) * PAGE_SIZE;
 
 const sortMap: Record<string, string> = {
@@ -44,7 +43,7 @@ const sortMap: Record<string, string> = {
   "price-desc": "min_price DESC NULLS LAST",
   "newest":     "p.id DESC",
 };
-const orderBy = sortMap[sort] ?? sortMap["title"];
+const orderBy = sortMap[Object.hasOwn(sortMap, sort) ? sort : "title"];
 
 let category: CategoryDetail | null = null;
 let products: ProductRow[] = [];

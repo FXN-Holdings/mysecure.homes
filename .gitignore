@@ -11,6 +11,10 @@ node_modules
 .astro
 dist
 dist-ssr
+dist-new
+dist-prev
+dist-failed
+seo-report
 .output
 .vinxi
 .tanstack/**

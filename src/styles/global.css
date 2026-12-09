@@ -1,7 +1,7 @@
 ﻿@import "tailwindcss";
 @source "../**/*.{astro,ts,md}";
 
-/* Inter (display + text), IBM Plex Mono (eyebrows and meta).
+/* Inter (all text; font-mono, for eyebrows and meta, is Inter too).
    All self-hosted, so the theme makes no external font request. Licences sit
    beside the files in public/fonts/. */
 @font-face {
@@ -120,52 +120,6 @@
     U+A720-A7FF;
 }
 
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/ibm-plex-mono/IBMPlexMono-400-latin.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/ibm-plex-mono/IBMPlexMono-400-latin-ext.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/ibm-plex-mono/IBMPlexMono-600-latin.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/ibm-plex-mono/IBMPlexMono-600-latin-ext.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-background-wash: var(--background-wash);
@@ -233,7 +187,7 @@
   --font-sans:
     Inter, "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Arial,
     sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-mono: var(--font-sans);
 
   /* Height of the sticky header. Sticky sidebars and scroll offsets read this,
      so resizing the header keeps everything aligned with it. */
@@ -445,11 +399,11 @@ a:hover .category-chip:not(.category-chip-on-image) {
    soft grey rather than the text colour, so it separates without competing
    with the headline sitting on it. */
 .rule-top {
-  border-top: 2px solid var(--rule);
+  border-top: 0;
 }
 
 .newsroom-footer {
-  border-top: 2px solid var(--rule);
+  border-top: 0;
 }
 
 /* Hairlines between grid columns, the way a newspaper sets them. The rule is
@@ -562,6 +516,15 @@ a:hover .category-chip:not(.category-chip-on-image) {
 .story-frame {
   overflow: hidden;
   background: var(--muted);
+}
+
+/* Every picture has the same corners. */
+.story-frame,
+.article-body img,
+.mobile-menu-trending-card img,
+.site-search-result img,
+.search-page-result img {
+  border-radius: 8px;
 }
 
 .story-frame img {
@@ -715,6 +678,39 @@ a:hover .category-chip:not(.category-chip-on-image) {
 
 .site-topbar.is-detached {
   box-shadow: var(--elev-md);
+}
+
+/* Once the header has left the top of the page, the small utility bar (tagline, Archive,
+   Newsletter, RSS, theme toggle) collapses away so only site-header-main (logo, nav, search)
+   stays visible in the stuck header. */
+.site-topbar-utility {
+  overflow: hidden;
+  max-height: 3rem;
+  opacity: 1;
+  transition:
+    max-height 220ms var(--ease-out),
+    opacity 160ms var(--ease-out),
+    border-color 220ms var(--ease-out);
+}
+
+.site-topbar.is-detached .site-topbar-utility {
+  max-height: 0;
+  opacity: 0;
+  border-color: transparent;
+}
+
+/* Keyboard focus inside the collapsed utility bar (Archive, Newsletter, RSS, theme toggle)
+   reopens it, so a focused link is never left invisible. */
+.site-topbar:focus-within .site-topbar-utility {
+  max-height: 3rem;
+  opacity: 1;
+  border-color: unset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-topbar-utility {
+    transition: none;
+  }
 }
 
 .site-topbar:focus-within,

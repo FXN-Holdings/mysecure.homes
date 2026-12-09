@@ -1,97 +1,129 @@
 ﻿---
 import { featuredArticleNavigation, productNavigation, siteConfig } from "@/config/site";
 
-const safeSocials = siteConfig.socials.map((item) => ({
-  ...item,
-  href: item.label === "RSS" ? item.href : "https://example.com",
+// A network without a profile link in site.ts gets a button that shares the site.
+const link = encodeURIComponent(siteConfig.siteUrl);
+const text = encodeURIComponent(`${siteConfig.name} — ${siteConfig.tagline}`);
+const shareLinks: Record<string, string> = {
+  Facebook: `https://www.facebook.com/sharer/sharer.php?u=${link}`,
+  X: `https://x.com/intent/tweet?text=${text}&url=${link}`,
+  WhatsApp: `https://api.whatsapp.com/send?text=${text}%20${link}`,
+};
+const socials = siteConfig.socials.map(({ label, href, icon }) => ({
+  icon,
+  href: href || shareLinks[label],
+  name:
+    label === "RSS"
+      ? "RSS feed"
+      : href
+        ? `${siteConfig.name} on ${label}`
+        : `Share ${siteConfig.name} on ${label}`,
 }));
+
+/** Smart Home Technology goes to the bottom of its column; the header keeps its own order. */
+const isLast = (item: { label: string }) => item.label === "Smart Home Technology";
+const lastInFooter = <T extends { label: string }>(items: T[]) => [
+  ...items.filter((item) => !isLast(item)),
+  ...items.filter(isLast),
+];
 ---
 
 <footer class="newsroom-footer mt-28 bg-surface">
   <div
-    class="mx-auto grid max-w-site gap-10 px-5 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-10"
+    class="mx-auto grid max-w-site gap-10 px-5 py-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_44rem] lg:px-10"
   >
     <div>
-      <a href="/" class="inline-flex" aria-label={`${siteConfig.name} home`}>
-        <img
-          src="/logo.png"
-          alt={siteConfig.name}
-          width="290"
-          height="100"
-          loading="lazy"
-          class="h-14 w-auto"
-        />
-      </a>
-      <p class="mt-5 max-w-sm text-sm leading-6 text-muted-foreground">{siteConfig.description}</p>
-      <div class="mt-6 flex flex-wrap gap-2 text-muted-foreground">
+      <p class="max-w-md text-sm leading-6 font-medium! text-muted-foreground">{siteConfig.footerDescription}</p>
+      <div class="mt-5 -ml-2 flex flex-wrap gap-5 text-primary lg:gap-2.5 xl:gap-5">
         {
-          safeSocials.map((item) => (
+          socials.map((item) => (
             <a
               href={item.href}
-              class="icon-button h-10 w-10"
-              aria-label={item.label === "RSS" ? "RSS feed" : `${siteConfig.name} on ${item.label}`}
-              rel={item.href.startsWith("http") ? "noreferrer" : undefined}
+              class="inline-grid h-10 w-10 place-items-center transition-colors hover:text-foreground"
+              aria-label={item.name}
+              title={item.name}
+              target={item.href.startsWith("http") ? "_blank" : undefined}
+              rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
             >
-              <span class="icon h-4 w-4" style={`--icon: url('${item.icon}')`} aria-hidden="true" />
+              <span class="icon h-6 w-6" style={`--icon: url('${item.icon}')`} aria-hidden="true" />
             </a>
           ))
         }
       </div>
     </div>
 
-    <div>
-      <h2 class="eyebrow text-muted-foreground">About</h2>
-      <ul class="mt-4 space-y-2 text-sm">
-        <li><a href="/about/" class="story-link">About</a></li>
-        <li><a href="/contact/" class="story-link">Contact</a></li>
-        <li><a href="/contact/" class="story-link">Advertise</a></li>
-        <li><a href="/#newsletter" class="story-link">Newsletter</a></li>
-        <li><a href="/privacy/" class="story-link">Privacy</a></li>
-        <li><a href="/articles/" class="story-link">All Articles</a></li>
-        <li><a href="/authors/" class="story-link">Authors</a></li>
-        <li><a href="/rss.xml" class="story-link">RSS</a></li>
-        <li><a href="/sitemap-index.xml" class="story-link">Sitemap</a></li>
-      </ul>
-    </div>
+    <!-- The last column is only as wide as its links, so it ends at the right edge; the space left
+         over is shared equally between the columns. -->
+    <div class="grid gap-10 md:grid-cols-[13rem_minmax(13rem,auto)_auto] md:justify-between">
+      <div>
+        <h2 class="eyebrow text-muted-foreground">Topics</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          {
+            lastInFooter(featuredArticleNavigation).map((item) => (
+              <li>
+                <a href={item.href} class="story-link">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
 
-    <div>
-      <h2 class="eyebrow text-muted-foreground">Products</h2>
-      <ul class="mt-4 space-y-2 text-sm">
-        {
-          productNavigation.map((item) => (
-            <li>
-              <a href={item.href} class="story-link">
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-        <li><a href="/all-products/" class="story-link">All Products</a></li>
-      </ul>
-    </div>
+      <div>
+        <h2 class="eyebrow text-muted-foreground">Products</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          {
+            lastInFooter(productNavigation).map((item) => (
+              <li>
+                <a href={item.href} class="story-link">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
 
-    <div>
-      <h2 class="eyebrow text-muted-foreground">Topics</h2>
-      <ul class="mt-4 space-y-2 text-sm">
-        {
-          featuredArticleNavigation.map((item) => (
-            <li>
-              <a href={item.href} class="story-link">
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <div>
+        <h2 class="eyebrow text-muted-foreground">About</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a href="/" class="story-link">Home</a></li>
+          <li><a href="/about/" class="story-link">Our Story</a></li>
+          <li><a href="/contact/" class="story-link">Advertise</a></li>
+          <li><a href="/articles/" class="story-link">All Articles</a></li>
+          <li><a href="/all-products/" class="story-link">All Products</a></li>
+          <li><a href="/sitemap-index.xml" class="story-link">Site Map</a></li>
+          <li><a href="/contact/" class="story-link">Contact</a></li>
+        </ul>
+      </div>
     </div>
+  </div>
+
+  <div class="border-t border-border">
+    <p class="mx-auto max-w-site px-5 py-6 text-[13px]! leading-6 text-muted-foreground sm:px-6 lg:px-10">
+      <span class="font-semibold text-foreground">Affiliate disclosure:</span> When you click links
+      to various merchants on this site and make a purchase, this can result in this site earning a
+      commission. Affiliate programs and affiliations include, but are not limited to, the eBay
+      Partner Network, Walmart, Etsy, AliExpress and Amazon. As an Amazon Associate I earn from
+      qualifying purchases. Product prices and availability are accurate as of the date/time
+      indicated and are subject to change. Any price and availability information displayed on
+      Amazon at the time of purchase will apply to the purchase of this product. CERTAIN CONTENT
+      THAT APPEARS ON THIS SITE COMES FROM AMAZON. THIS CONTENT IS PROVIDED 'AS IS' AND IS SUBJECT
+      TO CHANGE OR REMOVAL AT ANY TIME.
+    </p>
   </div>
 
   <div class="border-t border-border">
     <div
       class="mx-auto flex max-w-site flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-muted-foreground sm:flex-row sm:px-6 lg:px-10"
     >
-      <p>Copyright 2026 {siteConfig.name}.</p>
-      <p>Built with Astro for fast editorial publishing.</p>
+      <p class="text-[14px]!">Copyright © 2026 mysecure.homes. All rights reserved.</p>
+      <div class="flex w-full flex-wrap items-center justify-end gap-4 text-right sm:w-auto">
+        <a href="/privacy/" class="story-link">Privacy Policy</a>
+        <a href="/terms/" class="story-link">Terms & Conditions</a>
+        <a href="/cookie-policy/" class="story-link">Cookie Policy</a>
+      </div>
     </div>
   </div>
 </footer>
