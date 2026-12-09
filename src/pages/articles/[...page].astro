@@ -6,7 +6,8 @@ import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Pagination from "@/components/Pagination.astro";
 import { siteConfig } from "@/config/site";
-import { visiblePosts, type Post } from "@/lib/posts";
+import { categorySlugs } from "@/config/categories";
+import { categories, visiblePosts, type Post } from "@/lib/posts";
 import type { GetStaticPaths, Page } from "astro";
 
 export const getStaticPaths = (async ({ paginate }) => {
@@ -29,32 +30,78 @@ const nextUrl = withTrailingSlash(page.url.next);
 const hrefFor = (n: number) => (n <= 1 ? "/articles/" : `/articles/${n}/`);
 
 const [lead, ...rest] = page.data;
+
+// Real per-category counts across the whole archive, not just this page, so the rail reads as a
+// table of contents for every guide on the site rather than a snapshot of one page of 12.
+const categoryCounts = categories
+  .map((category) => ({
+    category,
+    slug: categorySlugs[category],
+    count: allPosts.filter((post) => post.data.category === category).length,
+  }))
+  .filter((entry) => entry.count > 0)
+  .sort((a, b) => b.count - a.count);
 ---
 
 <BaseLayout title={title} description={description} prevUrl={prevUrl} nextUrl={nextUrl}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-site px-6 pt-12 lg:px-10">
-      <div class="opener rule-top border-b border-border pt-4 pb-7">
-        <div>
-          <p class="eyebrow text-primary">Archive</p>
-          <h1 class="mt-2 font-display text-5xl leading-[0.95] font-extrabold md:text-6xl">
-            All News
-          </h1>
-          <p class="mt-4 max-w-2xl text-muted-foreground">
-            Page {page.currentPage} of {page.lastPage}, with {page.total} total stories.
-          </p>
-        </div>
+    <section class="mx-auto max-w-site px-6 pt-10 lg:px-10">
+      <nav class="eyebrow text-muted-foreground" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-foreground">Home</a>
+        {" / "}
+        <span aria-current="page">Archive</span>
+      </nav>
+      <div class="opener rule-top mt-4 border-b border-border pt-4 pb-7">
+        <h1 class="font-display text-5xl leading-[0.95] font-extrabold tracking-tight md:text-6xl">
+          All News
+        </h1>
+        <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+          Every {siteConfig.name} guide and review in one feed — {page.total} stories on cameras, doorbells,
+          locks, sensors and alarms, newest first.
+        </p>
       </div>
     </section>
 
+    {
+      categoryCounts.length > 0 && (
+        <section
+          class="mx-auto max-w-site px-6 pt-7 lg:px-10"
+          aria-labelledby="archive-topics-heading"
+        >
+          <h2 id="archive-topics-heading" class="sr-only">
+            Browse by topic
+          </h2>
+          <ul class="flex flex-wrap gap-2">
+            {categoryCounts.map(({ category, slug, count }) => (
+              <li>
+                <a
+                  href={`/article-category/${slug}/`}
+                  class="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-1.5 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
+                >
+                  {category}
+                  <span class="font-mono text-xs tabular-nums text-muted-foreground">{count}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
     <section class="mx-auto max-w-site px-6 pt-10 lg:px-10" aria-labelledby="stories-heading">
       <h2 id="stories-heading" class="sr-only">Stories</h2>
-      {lead && (
-        <div class="reveal border-b border-border pb-10">
-          <PostCard post={lead} variant="lead" eager={page.currentPage === 1} />
-        </div>
-      )}
+      {
+        lead && (
+          <div class="reveal border-b border-border pb-10">
+            <PostCard
+              post={lead}
+              variant={page.currentPage === 1 ? "hero" : "lead"}
+              eager={page.currentPage === 1}
+            />
+          </div>
+        )
+      }
 
       <div class="grid-cards col-rules-3 grid gap-x-8 gap-y-10 pt-10 md:grid-cols-3">
         {
@@ -64,11 +111,21 @@ const [lead, ...rest] = page.data;
         }
       </div>
 
-      <p class="mt-10 font-mono text-[11px] text-muted-foreground">
-        Page {page.currentPage} of {page.lastPage}
-      </p>
-      <div class="mt-4 border-t border-border pt-8">
-        <Pagination page={page.currentPage} totalPages={page.lastPage} hrefFor={hrefFor} label="All news pagination" />
+      <div
+        class="mt-10 flex items-center justify-between gap-4 border-t border-border pt-6 font-mono text-[11px] text-muted-foreground"
+      >
+        <span>
+          Page {page.currentPage} of {page.lastPage}
+        </span>
+        <span>{page.total} stories total</span>
+      </div>
+      <div class="mt-4">
+        <Pagination
+          page={page.currentPage}
+          totalPages={page.lastPage}
+          hrefFor={hrefFor}
+          label="All news pagination"
+        />
       </div>
     </section>
   </main>
