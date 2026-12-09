@@ -292,7 +292,7 @@ const pricePoints = priceHistory[product.slug] ?? [];
 const tabs = [
   { id: "description", label: "Description" },
   { id: "specifications", label: "Specifications" },
-  ...(faqs.length > 0 ? [{ id: "faq", label: "FAQs" }] : []),
+  ...(faqs.length > 0 ? [{ id: "faq", label: "Frequently Asked Questions" }] : []),
   { id: "additional-info", label: "Additional info" },
   ...(moreStores.length > 0 ? [{ id: "more-stores", label: "More stores" }] : []),
   ...(pricePoints.length > 0 ? [{ id: "price-history", label: "Price history" }] : []),
@@ -661,7 +661,7 @@ const productSchema = {
                 class="scroll-mt-[calc(var(--header-height)+1.5rem)] border-t border-border pt-10"
               >
                 <h2 id="heading-faq" class="mb-5 font-display text-2xl font-bold tracking-tight">
-                  FAQs
+                  Frequently Asked Questions
                 </h2>
                 <div class="divide-y divide-border border-b border-border">
                   {faqs.map(([question, answer]) => (
