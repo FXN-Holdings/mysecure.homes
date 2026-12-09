@@ -2,9 +2,9 @@
 title: "How to Install an Outdoor Security Camera Yourself in 8 Steps"
 seo:
   title: "Install an Outdoor Security Camera Yourself: 8 Steps"
-  description: "Learn the 8 steps to install an outdoor security camera yourself, including tools by model, Wi-Fi checks, mounting height, and hardwiring rules."
+  description: "Pair the app first, test Wi-Fi at the spot, mount at head height angled down, and check permit rules before any hardwired outdoor camera install."
   canonical: "https://mysecure.homes/articles/outdoor-camera-diy-installation"
-excerpt: "A step-by-step look at installing an outdoor security camera yourself: tools by power type, Wi-Fi checks, mounting height, and when hardwiring needs an electrician."
+excerpt: "Pair the camera with its app first, test Wi-Fi at the exact spot, then mount at head height angled down. Here's what each step involves, from drill bits to hardwiring rules and UK privacy law."
 category: "Outdoor Security"
 date: 2024-06-21
 author:
@@ -20,128 +20,153 @@ trending: false
 draft: false
 ---
 
-Installing an outdoor security camera yourself usually means pairing it with its app first, then checking Wi-Fi signal at the mounting spot. For a Nest Cam (battery), [Google recommends mounting 6 to 6.5 ft high, tilted slightly down](https://support.google.com/googlehome/answer/9208999?hl=en).
+[Add the camera to its app](https://support.google.com/googlehome/answer/10919314?hl=en) before you mount it, then check the Wi-Fi signal at the exact spot. Mount it [at head level or a little higher, angled slightly down](https://support.google.com/googlenest/answer/9208999?hl=en), out of direct sun and backlight. Battery models need a screwdriver and usually a drill. [Hardwired ones may need an electrician and a permit](https://ring.com/support/articles/03vq7/doorbell-security-camera-faq).
+
+## Which install type suits you?
+
+- **Battery, Ring Outdoor Cam Plus:** [Ring lists](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery) a Phillips-head screwdriver and an optional drill with a 1/4 in (6 mm) masonry bit. There's no cable to run.
+- **Battery, Nest Cam (battery):** [Google's tool list](https://support.google.com/googlehome/answer/10919314?hl=en) includes three drill bit sizes. Plan on using a drill.
+- **Hardwired:** depending on your area, [permits plus professional installation may be required by law](https://ring.com/support/articles/03vq7/doorbell-security-camera-faq). If there's no earth wire, [Ring says do not install](https://ring.com/support/articles/169gq/safety-compliance-hardwired-kit-for-cameras) its hardwired kit. Check local rules before you buy one.
+
+::product:blink-outdoor-4-wireless-smart-security-cameras-3-pack::
 
 ## The 8 steps at a glance
 
-1. Gather your tools and check what's in the box.
-2. Download the app and pair the camera before you mount anything.
-3. Check the Wi-Fi signal strength at the exact spot.
-4. Pick the height and angle.
-5. Rule out glare, glass, and direct sun.
-6. Drill and fit the mounting plate.
-7. For a hardwired model, shut off breaker power and confirm permit rules.
-8. Secure the camera: password, updates, remote access.
+1. Gather the tools your model lists.
+2. Add the camera to its app.
+3. Check Wi-Fi strength and band at the spot.
+4. Choose height and angle.
+5. Rule out backlight, direct sun and window glass.
+6. Mark, drill and fit the mounting plate.
+7. For hardwired models, check local rules and wiring first.
+8. Check the camera's security credentials and how easy it is to reach.
 
-## Which power option suits your install?
+If you're setting up a full system rather than one camera, our [DIY security system guide](/articles/do-it-yourself-installing-your-security-system) covers the wider install.
 
-- **Battery, Ring Outdoor Cam Plus**: the only tools you typically need are a Phillips-head screwdriver and, optionally, a drill with a 1/4 in masonry bit for [stucco, brick, or concrete](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery). No cable to run. Good for a straightforward weekend job.
-- **Battery, Nest Cam (battery)**: needs more kit than the Ring model — a [Phillips screwdriver, a power drill, three different drill bits, and sometimes a ladder](https://support.google.com/googlehome/answer/10919314?hl=en). Still no cable to an outlet, but it's not a quick screwdriver-only install.
-- **Plug-in** (Ring Outdoor Cam Plus Plug-In): Ring has you [pair the camera with the app before choosing a mounting location](https://ring.com/support/articles/cag92/installing-outdoor-cam-plus-plug-in), same as the battery model. You'll need an outlet reasonably close by.
-- **Hardwired**: depending on local laws, this [may need both a permit and a licensed electrician](https://support.ring.com/hc/articles/12276448415252). It's the wrong pick for a weekend DIY job unless you've checked local rules first — see our [Ring power options](/articles/ring-security-system-power) guide before you decide.
+## What tools and drill bits do I need to mount an outdoor camera?
 
-::product:wireless-outdoor-security-camera-with-color-night-vision::
+Check your own model's list first. The two below differ quite a bit.
 
-## What tools, drill bits, and mounting hardware do you actually need?
+For the Ring Outdoor Cam Plus (battery), [Ring lists](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery) a Phillips-head screwdriver and, as an optional extra, a drill with a 1/4 in (6 mm) masonry bit. The drill matters on hard walls. On stucco, brick or concrete, Ring says to use that bit to drill holes for the included wall anchors.
 
-It depends on the model, so check your own camera's list before you start.
+Google's [Nest Cam (battery) instructions](https://support.google.com/googlehome/answer/10919314?hl=en) list three bits:
 
-For a Ring Outdoor Cam Plus (battery), the full list is short: a [Phillips-head screwdriver and, optionally, a drill with a 1/4 in (6 mm) masonry bit](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery). That bit is only needed if you're drilling into stucco, brick, or concrete — the [wall anchors you'll use with it come in the box](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery).
+- 3/32 in (2 mm) for pilot holes
+- 1/4 in (6.5 mm) for wall anchors
+- 1/2 in (13 mm) if the power cable has to pass through a wall
 
-A Nest Cam (battery) asks for more: a [Phillips screwdriver, a power drill, a 3/32 in (2 mm) bit for pilot holes, a 1/4 in (6.5 mm) bit for wall anchors, and a 1/2 in (13 mm) bit if you're passing a power cable through a wall](https://support.google.com/googlehome/answer/10919314?hl=en). Inside the Nest Cam (battery) box, you'll find the [camera, a magnetic mounting plate, a secure loop cable, a wall plate with anchors and screws, a charging cable, and a power adapter](https://support.google.com/googlehome/answer/10919314?hl=en).
+Ring calls its 1/4 in bit 6 mm. Google calls its 1/4 in bit 6.5 mm. Use the size your own camera's guide gives.
 
-If this is your first outdoor install, our [DIY home security kits](/articles/diy-home-security-kits) guide covers what else tends to come bundled with starter systems.
+## Should I set up the camera in the app before or after mounting it?
 
-## Should you pair the camera with its app before or after mounting it?
+Before. Google is direct about it: add the Nest Cam (battery) to the Google Home app [before you install it](https://support.google.com/googlehome/answer/10919314?hl=en).
 
-Before. Google's instructions are direct on this point: [add the Nest Cam (battery) to the Google Home app before you install it](https://support.google.com/googlehome/answer/10919314?hl=en).
+Ring's battery camera steps run in the same order. You download the Ring app and scan the QR code on the device. Only then do you [choose a location](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery).
 
-Ring's own steps follow the same order. For the battery model, you [download the Ring app and scan the QR code on the device before you choose a location](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery). The plug-in model works the same way: [app download and QR pairing come before picking the mounting spot](https://ring.com/support/articles/cag92/installing-outdoor-cam-plus-plug-in). Pairing first lets you test the camera at the spot before you drill a single hole.
+Pairing first has a practical upside. With the camera already in the app, you can hold it at the planned spot and read the signal before drilling a single hole.
 
-## How do you check Wi-Fi signal strength, and does 2.4GHz vs 5GHz matter?
+## How do I check Wi-Fi strength at the spot, and do I need 2.4 GHz or 5 GHz?
 
-In the Ring app, [open Devices, tap the camera, go to Device Settings, then Device Health, and check Signal Strength](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-ring-devices).
+Ring measures connection quality with the [received signal strength indicator (RSSI)](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices). You'll find it under Signal Strength in the Device Health tile in the app. Ring rates 0 to -60 as great. A reading of -70 to -80 is poor, with possible delays and interruptions in service.
 
-Distance from the router matters, but so do obstructions. [Brick, stucco, or metal walls, large appliances like fridges and ovens, electronics, and mirrors can all weaken the signal](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-ring-devices) between your router and the install spot.
+Speed counts as well. Ring suggests running a speed test in two places: next to your router and where the camera will go. Ring devices adjust video quality to your internet speed but need at least 1 Mbps to work. Ring's table lists 10 Mbps per device for 2K video and 15 Mbps per device for 4K. Two 4K cameras would need 2 x 15 = 30 Mbps.
 
-On frequency: [every Ring device works on 2.4GHz, while only some models also support 5GHz](https://ring.com/support/articles/03vq7/Ring-Video-Doorbell-and-Security-Camera-Frequently-Asked-Questions). Check your specific camera's spec sheet rather than assuming.
+If the outdoor reading is weak, look at what sits in between. Wi-Fi gets weaker the farther you are from the router. Walls made of brick, stucco or metal weaken it further.
 
-A mobile hotspot isn't an option here. [Ring cameras are built for a home Wi-Fi network — they won't run on a phone hotspot, and they don't support Bluetooth](https://ring.com/support/articles/03vq7/Ring-Video-Doorbell-and-Security-Camera-Frequently-Asked-Questions). If a hotspot is your only internet source, this is the wrong camera type for your home.
+On bands, [all Ring devices work on 2.4 GHz Wi-Fi](https://ring.com/support/articles/03vq7/doorbell-security-camera-faq), and only some also support 5 GHz. If your camera's spec sheet doesn't list 5 GHz, join your 2.4 GHz network.
 
-## How high and at what angle should you mount it?
+::product:wyze-cam-v4-2-5k-indoor-outdoor-security-camera::
 
-For a Nest Cam (battery), [6 to 6.5 ft high gives optimal motion detection](https://support.google.com/googlehome/answer/9208999?hl=en); going higher calls for an extra mount accessory.
+## How high and at what angle should I mount an outdoor camera?
 
-On angle, [head level or a little higher, tilted slightly downward, gives a better view of faces — even under a hat](https://support.google.com/googlehome/answer/9208999?hl=en). For usable detail, [keep an average-height adult within about 20 ft of the camera](https://support.google.com/googlehome/answer/9208999?hl=en).
+Google's advice is [head level or a little higher](https://support.google.com/googlenest/answer/9208999?hl=en), angled slightly downward. That angle lets the camera see faces, even under a hat. For the Nest Cam (battery) specifically, Google recommends 6 to 6.5 ft (1.8 to 2 m) high for the best detection. That figure applies to that model only.
 
-Height is also a safety question, not just a detection one. [Mounting above 6.5 ft raises the risk if the camera falls, so take precautions and mount it securely](https://support.google.com/googlehome/answer/9208999?hl=en). At that height, [Google recommends the secure loop cable, which connects the camera to its magnetic mount and helps stop it falling if knocked loose](https://support.google.com/googlehome/answer/10919314?hl=en).
+::product:tapo-c500-outdoor-pan-tilt-security-camera::
 
-For more on getting coverage right at each spot around the house, see our [home security camera placement](/articles/home-security-camera-placement) guide.
+Distance affects detail. Closer is better. Google's example: an adult of average height should be no more than 20 ft from the camera.
 
-## Where should you avoid pointing or placing the camera?
+Glare is one reason to go up a little. If you get a lot of it, Google suggests placing the camera slightly higher and angling it down. Height brings its own requirement, though. Above 6.5 ft (2 m), Google says to use the [secure loop accessory](https://support.google.com/googlehome/answer/10919314?hl=en) on a Nest Cam.
 
-Three things degrade footage, according to Google's setup guidance:
+For coverage ideas around the house, see our [home security camera placement guide](/articles/home-security-camera-placement). If alerts misfire once it's up, our guide to [fixing motion alerts](/articles/fix-motion-alerts-now) is the next stop.
 
-- **Backlighting.** [A light source shining toward the camera makes people and objects appear dark or blacked out](https://support.google.com/googlehome/answer/9208999?hl=en).
-- **Through glass.** [Pointing a camera out a window tends to perform worse, because the glass can create reflections in its view](https://support.google.com/googlehome/answer/9208999?hl=en) — a dedicated outdoor camera avoids this problem entirely.
-- **Direct sun.** [Mounting in a shaded spot, such as under an eave, or adding a small shade above the camera keeps the sun out of the lens and helps prevent overheating](https://support.google.com/googlehome/answer/9208999?hl=en).
+## Where should I avoid placing the camera?
+
+Google's [placement guidance](https://support.google.com/googlenest/answer/9208999?hl=en) names three problems:
+
+- **Backlighting.** A light source shining toward the camera makes people look dark. Turn the camera so bright light isn't in front of it.
+- **Direct sun.** Mount it in a shaded spot such as under an eave, or fit a small shade above it. This keeps sun out of the lens and helps prevent overheating in extreme temperatures.
+- **Window glass.** A camera pointed out of a window might perform more poorly. The glass can create reflections in its view.
+
+## How do I mark, drill and fit the mounting plate?
+
+Hold the mounting plate against the wall and [use it as a guide to mark the screw holes](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery). Drill at the marks with the bit your guide lists. Fit anchors where the guide calls for them, then screw the plate on.
 
 ::product:eufy-solocam-s340-dual-lens-solar-security-camera::
 
-## Does a hardwired install need a permit or a licensed electrician?
+A cable hole through the wall needs more care. Check that its placement [won't interfere with your home's wiring or plumbing](https://support.google.com/googlehome/answer/10919314?hl=en). If you're not sure, Google says to contact an electrician or plumber.
 
-Possibly both. [Installation by a qualified electrician may be required in your area, and permits plus professional installation may be required by law](https://support.ring.com/hc/articles/12276448415252) — check your local rules before you start.
+## Can I install a hardwired camera myself, or do I need an electrician or a permit?
 
-Even if you're confident with tools, Ring's own warning is specific: [if you can't easily identify the wires coming out of your junction box, or you're uncomfortable connecting them, consult a licensed electrician](https://support.ring.com/hc/articles/12276448415252).
+It depends on where you live. Ring says [installation by a qualified electrician may be required in your area](https://ring.com/support/articles/03vq7/doorbell-security-camera-faq). Permits plus professional installation may also be required by law. Read your local laws and building codes before any electrical work.
 
-There's also a code requirement on the hardware side. [An outdoor hardwired kit must be installed on a 4-inch round, UL-listed weatherproof electrical box](https://support.ring.com/hc/articles/12276448415252). That's not a cosmetic detail — it's how the box stays sealed against weather.
+Ring's hardwired kit safety notes include a hard stop. If no earth (ground) wire is present, [do not install](https://ring.com/support/articles/169gq/safety-compliance-hardwired-kit-for-cameras). Contact a qualified electrician instead.
 
-## How do you secure the camera after installation?
+The outdoor hardware has its own rule. Ring's 4K Pro hardwire kit must go on a [4 in round UL-listed weatherproof electrical box](https://ring.com/support/articles/5et54/installing-hardwired-kit-for-outdoor-cam-4k-pro-spotlight-cam-4k-pro) when installed outdoors.
 
-A short list, drawn from an advisory on securing internet-connected cameras:
+So a hardwired camera is the wrong DIY pick if your mounting point has no earth wire. The same goes if your area requires a licensed installer.
 
-- [Change the default password to a strong, unique one](https://www.cisa.gov/news-events/alerts/2020/03/05/ncsc-releases-advisory-securing-internet-connected-cameras).
-- [Keep the camera's software up to date](https://www.cisa.gov/news-events/alerts/2020/03/05/ncsc-releases-advisory-securing-internet-connected-cameras).
-- [Disable remote access if you don't actually use it](https://www.cisa.gov/news-events/alerts/2020/03/05/ncsc-releases-advisory-securing-internet-connected-cameras) — it's one less way in for an attacker.
+## How do I stop my camera from being hacked once it's installed?
 
-None of these steps claim to stop a break-in. They reduce how exposed the camera's feed is once it's online.
+One check belongs before you buy. Secured by Design, the UK's police-backed scheme, recommends products with [SBD Secure Connected Device accreditation](https://www.securedbydesign.com/guidance/crime-prevention-advice/vehicle-crime/cctv-security-advice). It describes this as the only way for companies to obtain police recognition for the security of their IoT products in the UK. If you already own a camera, look for that mark when you replace it.
 
-## Is it legal to have your camera capture a neighbor's property or a public footpath?
+Physical tampering is the other route. In high-crime areas, Secured by Design says cameras may need vandal-resistant housings. They should also be positioned so they aren't easily accessible.
 
-The responsibility sits with you, not the manufacturer. [You're responsible for making sure the way you use your camera complies with the law, including privacy or data protection rules](https://support.google.com/googlehome/answer/9208999?hl=en) — that covers what the camera records of neighbors' land or a shared footpath, not just footage of your own property.
+## Is it legal to point my camera at the street or a neighbour's property?
 
-If you're reworking your whole setup rather than adding one camera, our [do-it-yourself security system guide](/articles/do-it-yourself-installing-your-security-system) walks through the wider install.
+In the UK, the [ICO](https://ico.org.uk/for-the-public/home-cctv-systems/) says that where possible you should position cameras to capture only your own property. If the camera captures someone else's property, a public area or a communal space, data protection law applies. The ICO notes this guidance is under review.
+
+Once you record beyond your boundary, you must let people know you're using CCTV, for example with a sign. Secured by Design adds that images of the street scene [shouldn't be captured](https://www.securedbydesign.com/guidance/crime-prevention-advice/vehicle-crime/cctv-security-advice) unless you comply with the ICO's requirements.
+
+These are UK rules. Outside the UK, check your own local law before aiming a camera past your boundary.
 
 ## FAQ
 
-**What if my camera's 5GHz network doesn't show up during setup?**
-[Switch to your 2.4GHz network instead — some Ring devices only support 2.4GHz](https://support.ring.com/hc/en-us/articles/216537343-App-Connectivity), so a missing 5GHz option during pairing isn't necessarily a fault.
+### Can I reuse the mounting plate from my old Ring camera?
 
-**Do I need a ladder to install an outdoor camera?**
-For a Nest Cam (battery), [a ladder is on the recommended tools list](https://support.google.com/googlehome/answer/10919314?hl=en) alongside the screwdriver and drill bits, since the mounting height sits above head level for most people.
+Not with Outdoor Cam Plus. It has a larger mounting plate than previous Outdoor Cams or Stick Up Cams, and [Ring says](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery) plates from other cameras can't be used.
 
-**Do I need consent to use face-recognition features on my camera?**
-[Depending on where you live, you might need consent from people the camera identifies before using a familiar-face feature](https://support.google.com/googlehome/answer/9208999?hl=en) — check local law rather than assuming it's covered by general home-security use.
+### Can I connect a hardwired camera to my garage door opener circuit?
 
-**What should I do before wiring a hardwired camera?**
-[Shut off power at the breaker before starting any work on the wiring](https://support.ring.com/hc/articles/12276448415252). Don't skip this step even for a quick-looking connection.
+Ring says no for its hardwired kit. Don't install it on circuits feeding motor loads such as kitchen appliances, HVAC equipment, a washer or dryer, or garage door openers. Ring also says [not to install when it's raining](https://ring.com/support/articles/169gq/safety-compliance-hardwired-kit-for-cameras).
+
+### What cable does Ring's 4K Pro hardwire kit need?
+
+A [minimum of 14AWG 3-core cable](https://ring.com/support/articles/5et54/installing-hardwired-kit-for-outdoor-cam-4k-pro-spotlight-cam-4k-pro).
+
+### Do I need consent to use face recognition on my camera?
+
+Possibly. Google says that depending on where you live, you [might need consent](https://support.google.com/googlenest/answer/9208999?hl=en) to have your camera help identify people visiting your home.
+
+### How quickly must I answer if someone asks for footage of themselves?
+
+In the UK, the [ICO says](https://ico.org.uk/for-the-public/home-cctv-systems/) the CCTV owner should respond within one calendar month in most instances.
 
 ## Useful resources
 
-- [Ring: Installing Outdoor Cam Plus (Battery)](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery) - tool list, QR pairing order, and masonry drilling steps.
-- [Ring: Wi-Fi recommendations for Ring devices](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-ring-devices) - how to check signal strength and what weakens it.
-- [Google: Nest Cam (battery) install guide](https://support.google.com/googlehome/answer/10919314?hl=en) - box contents, drill bits, ladder, and the secure loop accessory.
-- [Google: Nest Cam placement guidance](https://support.google.com/googlehome/answer/9208999?hl=en) - height, angle, glare, glass, shade, and legal responsibility.
-- [CISA: Securing Internet-Connected Cameras advisory](https://www.cisa.gov/news-events/alerts/2020/03/05/ncsc-releases-advisory-securing-internet-connected-cameras) - basic steps for passwords, software updates, and remote access settings.
+- [Google Nest: camera placement tips](https://support.google.com/googlenest/answer/9208999?hl=en) - height, angle, backlighting, glare and window advice
+- [Ring: Understanding wifi recommendations](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices) - the RSSI ratings table and upload speeds by video resolution
+- [Google: Install Nest Cam (battery)](https://support.google.com/googlehome/answer/10919314?hl=en) - the full tools list and mounting steps
+- [ICO: Home CCTV systems](https://ico.org.uk/for-the-public/home-cctv-systems/) - UK rules on recording beyond your boundary and footage requests
+- [Secured by Design: CCTV security advice](https://www.securedbydesign.com/guidance/crime-prevention-advice/vehicle-crime/cctv-security-advice) - police-backed guidance on device accreditation and camera siting
 
 ## Sources
 
-- [Ring: Installing Outdoor Cam Plus (Battery)](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery)
-- [Ring: Installing Outdoor Cam Plus (Plug-In)](https://ring.com/support/articles/cag92/installing-outdoor-cam-plus-plug-in)
-- [Ring: Hardwired Kit installation support article](https://support.ring.com/hc/articles/12276448415252)
-- [Ring: Wi-Fi recommendations for Ring devices](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-ring-devices)
-- [Ring: Video Doorbell and Security Camera FAQ](https://ring.com/support/articles/03vq7/Ring-Video-Doorbell-and-Security-Camera-Frequently-Asked-Questions)
-- [Ring: App Connectivity support article](https://support.ring.com/hc/en-us/articles/216537343-App-Connectivity)
-- [Google: Nest Cam placement guidance](https://support.google.com/googlehome/answer/9208999?hl=en)
-- [Google: Nest Cam (battery) install guide](https://support.google.com/googlehome/answer/10919314?hl=en)
-- [CISA: Securing Internet-Connected Cameras advisory](https://www.cisa.gov/news-events/alerts/2020/03/05/ncsc-releases-advisory-securing-internet-connected-cameras)
+- [Ring: Installing Outdoor Cam Plus (battery)](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery)
+- [Google: Install Nest Cam (battery)](https://support.google.com/googlehome/answer/10919314?hl=en)
+- [Google Nest: Camera placement tips](https://support.google.com/googlenest/answer/9208999?hl=en)
+- [Ring: Understanding wifi recommendations for Ring devices](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices)
+- [Ring: Doorbell and security camera FAQ](https://ring.com/support/articles/03vq7/doorbell-security-camera-faq)
+- [Ring: Safety and compliance, hardwired kit for cameras](https://ring.com/support/articles/169gq/safety-compliance-hardwired-kit-for-cameras)
+- [Ring: Installing the hardwired kit for Outdoor Cam 4K Pro and Spotlight Cam 4K Pro](https://ring.com/support/articles/5et54/installing-hardwired-kit-for-outdoor-cam-4k-pro-spotlight-cam-4k-pro)
+- [Secured by Design: CCTV security advice](https://www.securedbydesign.com/guidance/crime-prevention-advice/vehicle-crime/cctv-security-advice)
+- [ICO: Home CCTV systems](https://ico.org.uk/for-the-public/home-cctv-systems/)
