@@ -13,7 +13,7 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Top 5 Best Video Doorbells for 2024"
+  alt: "A finger pressing the button of a slim video doorbell beside a front door, with a parcel waiting on the step behind"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/top-5-best-video-doorbells-for-2024"
 trending: false
