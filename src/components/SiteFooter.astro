@@ -71,14 +71,14 @@ const lastInFooter = <T extends { label: string }>(items: T[]) => [
             <li>
               <a
                 href={item.href}
-                class="inline-flex size-9 items-center justify-center rounded-lg border border-border-strong text-muted-foreground transition hover:border-primary hover:text-primary"
+                class="footer-social-icon inline-flex size-10 items-center justify-center rounded-lg text-primary transition hover:opacity-80"
                 aria-label={item.name}
                 title={item.name}
                 target={item.href.startsWith("http") ? "_blank" : undefined}
                 rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
               >
                 <span
-                  class="icon size-4"
+                  class="icon size-5"
                   style={`--icon: url('${item.icon}')`}
                   aria-hidden="true"
                 />
