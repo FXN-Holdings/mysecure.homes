@@ -21,11 +21,16 @@ const socials = siteConfig.socials.map(({ label, href, icon }) => ({
         : `Share ${siteConfig.name} on ${label}`,
 }));
 
-/** Smart Home Technology goes to the bottom of its column; the header keeps its own order. */
-const isLast = (item: { label: string }) => item.label === "Smart Home Technology";
-const lastInFooter = <T extends { label: string }>(items: T[]) => [
-  ...items.filter((item) => !isLast(item)),
-  ...items.filter(isLast),
+/** Col 2 (Topics): Home Automation last */
+const col2Items = [
+  ...featuredArticleNavigation.filter((i) => i.label !== "Home Automation"),
+  ...featuredArticleNavigation.filter((i) => i.label === "Home Automation"),
+];
+
+/** Col 3 (Products): Home Automation first */
+const col3Items = [
+  ...productNavigation.filter((i) => i.label === "Home Automation"),
+  ...productNavigation.filter((i) => i.label !== "Home Automation"),
 ];
 ---
 
@@ -96,7 +101,7 @@ const lastInFooter = <T extends { label: string }>(items: T[]) => [
         </h2>
         <ul class="mt-5 space-y-3.5">
           {
-            lastInFooter(featuredArticleNavigation).map((item) => (
+            col2Items.map((item) => (
               <li>
                 <a
                   href={item.href}
@@ -116,7 +121,7 @@ const lastInFooter = <T extends { label: string }>(items: T[]) => [
         </h2>
         <ul class="mt-5 space-y-3.5">
           {
-            lastInFooter(productNavigation).map((item) => (
+            col3Items.map((item) => (
               <li>
                 <a
                   href={item.href}
