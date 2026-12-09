@@ -412,7 +412,7 @@ const tocFiltered = toc.filter(
                               >
                                 {guide.data.title}
                               </a>
-                              <p class="mt-2 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+                              <p class="mt-2 flex flex-wrap items-center gap-x-2 text-[12px] text-muted-foreground">
                                 <time datetime={guide.data.date.toISOString()}>
                                   {formatDate(guide.data.date, "long")}
                                 </time>
@@ -857,12 +857,12 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-title {
-    font-size: clamp(1.875rem, 4.5vw, 3rem);
+    font-size: 2.5rem;
     font-weight: 700;
     line-height: 1.18;
     letter-spacing: -0.02em;
     color: var(--foreground);
-    text-wrap: balance;
+    text-wrap: auto;
     margin: 1.25rem 0 0;
   }
 
