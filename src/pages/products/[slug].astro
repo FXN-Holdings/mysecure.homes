@@ -581,56 +581,57 @@ const productSchema = {
 
       <!-- The right column is as wide as the price box above: its 0.95 of 3.15fr, after two 2.5rem gaps. -->
       <div
-        class="lg:grid lg:grid-cols-[minmax(0,1fr)_calc((100%-5rem)*0.95/3.15)] lg:gap-10"
+        class="lg:grid lg:grid-cols-[minmax(0,1fr)_calc((100%-5rem)*0.95/3.15)] lg:gap-x-10"
       >
-        <div class="space-y-14">
-          {
-            tiles.length > 1 && (
-              <section
-                aria-labelledby="heading-highlights"
-                class="rounded-2xl border border-border bg-surface p-5 sm:p-6"
+        <!-- Highlights has its own row, so Popular products starts level with Description. -->
+        {
+          tiles.length > 1 && (
+            <section
+              aria-labelledby="heading-highlights"
+              class="mb-14 rounded-2xl border border-border bg-surface p-5 sm:p-6 lg:col-start-1"
+            >
+              <h2
+                id="heading-highlights"
+                class="mb-4 font-display text-2xl font-bold tracking-tight"
               >
-                <h2
-                  id="heading-highlights"
-                  class="mb-4 font-display text-2xl font-bold tracking-tight"
-                >
-                  Highlights
-                </h2>
-                <ul role="list" class="grid grid-cols-2 gap-3 xl:grid-cols-4">
-                  {tiles.map((tile) => (
-                    <li>
-                      <a
-                        href={tile.href}
-                        class="group flex h-full items-center justify-between gap-2 rounded-lg bg-muted px-4 py-3"
-                      >
-                        <span class="min-w-0">
-                          <span class="block text-xs text-muted-foreground">{tile.label}</span>
-                          <span class="mt-0.5 block text-sm leading-snug font-bold break-words group-hover:underline">
-                            {tile.value}
-                          </span>
+                Highlights
+              </h2>
+              <ul role="list" class="grid grid-cols-2 gap-3 xl:grid-cols-4">
+                {tiles.map((tile) => (
+                  <li>
+                    <a
+                      href={tile.href}
+                      class="group flex h-full items-center justify-between gap-2 rounded-lg bg-muted px-4 py-3"
+                    >
+                      <span class="min-w-0">
+                        <span class="block text-xs text-muted-foreground">{tile.label}</span>
+                        <span class="mt-0.5 block text-sm leading-snug font-bold break-words group-hover:underline">
+                          {tile.value}
                         </span>
-                        <svg
-                          viewBox="0 0 24 24"
-                          width="16"
-                          height="16"
-                          aria-hidden="true"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          class="shrink-0 text-muted-foreground"
-                        >
-                          <path d="M9 18l6-6-6-6" />
-                        </svg>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )
-          }
+                      </span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="16"
+                        height="16"
+                        aria-hidden="true"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="shrink-0 text-muted-foreground"
+                      >
+                        <path d="M9 18l6-6-6-6" />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
 
+        <div class="space-y-14 lg:col-start-1">
           <section
             id="description"
             aria-labelledby="heading-description"
@@ -767,7 +768,7 @@ const productSchema = {
 
         {
           popular.length > 0 && (
-            <aside aria-label="Popular products" class="hidden lg:block">
+            <aside aria-label="Popular products" class="hidden lg:col-start-2 lg:block">
               <div class="sticky top-[calc(var(--header-height)+1.5rem)]">
                 <p class="eyebrow mb-3 text-muted-foreground">Popular products</p>
                 <ul class="space-y-4 border-l border-border text-sm">
