@@ -384,7 +384,7 @@ const tocFiltered = toc.filter(
 
             {/* ── Sidebar ── */}
             <aside class="article-sidebar-col">
-              <div class="lg:sticky lg:top-7 space-y-8 lg:max-h-[calc(100vh-3.5rem)] lg:overflow-y-auto lg:[scrollbar-width:thin]">
+              <div class="lg:sticky lg:top-7 space-y-8">
 
                 {/* Latest guides */}
                 {
@@ -1127,7 +1127,7 @@ const tocFiltered = toc.filter(
   }
 
   .fg-disclosure strong {
-    font-weight: 600;
+    font-weight: 500;
     color: var(--fg-heading);
   }
 
@@ -1153,7 +1153,8 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-body .article-body :global(h2) {
-    font-weight: 700;
+    font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
     font-size: 1.625rem;
     letter-spacing: -0.02em;
     color: var(--fg-heading);
@@ -1829,7 +1830,7 @@ const tocFiltered = toc.filter(
   }
 
   .article-body :global(strong) {
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .article-body :global(:is(h2, h3, h4, h5, h6) strong) {
