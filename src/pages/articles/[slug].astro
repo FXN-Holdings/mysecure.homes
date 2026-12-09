@@ -231,22 +231,28 @@ const structuredData = [
             toc.length > 1 && (
               <nav
                 aria-labelledby="toc-heading"
-                class="my-8 rounded-[8px] border border-border bg-surface p-5 sm:p-6"
+                class="my-8 overflow-hidden rounded-[8px] border border-border bg-surface"
               >
-                <h2 id="toc-heading" class="mb-4 font-display text-2xl font-bold tracking-tight">
-                  Contents
-                </h2>
-                <ul class="space-y-0">
-                  {toc.map((entry) => (
-                    <li class="border-b border-border py-2.5 leading-snug last:border-b-0">
+                <div class="border-b border-border bg-primary/[0.05] px-5 py-4">
+                  <h2 id="toc-heading" class="font-display text-lg font-bold tracking-tight">
+                    Contents
+                  </h2>
+                </div>
+                <ol class="divide-y divide-border">
+                  {toc.map((entry, i) => (
+                    <li>
                       <a
                         href={`#${entry.id}`}
-                        class="text-primary! font-medium hover:underline"
-                        set:html={entry.html}
-                      />
+                        class="group flex items-baseline gap-3 px-5 py-3 transition-colors hover:bg-primary/[0.04]"
+                      >
+                        <span class="w-5 shrink-0 text-right text-xs tabular-nums text-muted-foreground">
+                          {i + 1}
+                        </span>
+                        <span class="text-sm font-medium text-primary leading-snug group-hover:underline" set:html={entry.html} />
+                      </a>
                     </li>
                   ))}
-                </ul>
+                </ol>
               </nav>
             )
           }
@@ -621,8 +627,6 @@ const structuredData = [
 
   .article-body :global(h2) {
     margin: 3.25rem 0 1.25rem;
-    border-top: 1px solid var(--border);
-    padding-top: 1.5rem;
     scroll-margin-top: calc(var(--header-height) + 1.5rem);
     font-size: 1.5rem;
   }
