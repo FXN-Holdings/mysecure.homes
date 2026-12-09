@@ -13,7 +13,7 @@ author:
 tags: []
 cover:
   src: "./cover.jpeg"
-  alt: "Pick the Right Smart Home Security Gear Fast"
+  alt: "A video doorbell, indoor security camera, outdoor camera, door sensor and Wi-Fi router lined up on a wooden table by a window"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-home-security-gear"
 trending: false
