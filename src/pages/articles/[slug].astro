@@ -384,7 +384,7 @@ const tocFiltered = toc.filter(
 
             {/* ── Sidebar ── */}
             <aside class="article-sidebar-col">
-              <div class="lg:sticky lg:top-7 space-y-8">
+              <div class="space-y-8">
 
                 {/* Latest guides */}
                 {
@@ -470,7 +470,7 @@ const tocFiltered = toc.filter(
                 {/* Featured posts */}
                 {
                   featuredPosts.length > 0 && (
-                    <nav aria-label="Featured posts">
+                    <nav aria-label="Featured posts" class="lg:sticky lg:top-7">
                       <div class="mb-4 flex items-center gap-2">
                         <svg class="sidebar-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                           <polygon points="10,2 12.9,7.6 19,8.5 14.5,12.9 15.6,19 10,16 4.4,19 5.5,12.9 1,8.5 7.1,7.6"/>
