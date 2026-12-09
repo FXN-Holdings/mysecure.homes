@@ -106,21 +106,26 @@ Start with one device you'll actually use, then add to it. Ring offers a [Solo p
 
 To keep options open across brands, favour devices with Matter certification. Then each new camera or garage door controller has a better chance of joining what you already own. Check each new device's support end date too, so you don't build around something that loses updates soon. If you're new to linking devices, our guide to [getting started with home automation](/articles/get-started-with-home-automation) walks through the basics.
 
-## FAQ
+## Frequently Asked Questions
 
-**Do Ring accessories start a free trial?**
+### Do Ring accessories start a free trial?
+
 No. The automatic 30-day trial applies to compatible Ring devices, and [accessories are excluded](https://ring.com/support/articles/lw54x/Understanding-Ring-Protect-subscriptions).
 
-**Who do I tell if I find a security flaw in my camera?**
+### Who do I tell if I find a security flaw in my camera?
+
 Under the PSTI act, manufacturers must [provide a point of contact for reporting security issues](https://www.ncsc.gov.uk/blog-post/smart-devices-law). Look on the maker's website or in the product documentation.
 
-**Is two-step verification the same as MFA?**
+### Is two-step verification the same as MFA?
+
 For this purpose, yes. The NCSC notes that [2SV is sometimes called multi-factor authentication or MFA](https://www.ncsc.gov.uk/blog-post/smart-devices-law).
 
-**Does UK device security law cover baby monitors used as cameras?**
+### Does UK device security law cover baby monitors used as cameras?
+
 Yes. The NCSC lists [baby monitors alongside smart doorbells and security cameras](https://www.ncsc.gov.uk/blog-post/smart-devices-law) as covered devices.
 
-**Can a Matter camera record continuously, or only on motion?**
+### Can a Matter camera record continuously, or only on motion?
+
 The spec allows [both continuous and event-based recording](https://csa-iot.org/newsroom/matter-1-5-introduces-cameras-closures-and-enhanced-energy-management-capabilities/). Which modes a given camera offers is up to its maker.
 
 ## Useful resources
