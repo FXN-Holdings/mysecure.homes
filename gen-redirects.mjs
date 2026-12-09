@@ -13,12 +13,12 @@ const staticRules = [];
 const splatRules = [];
 
 // ── Static pages not built by the Astro site ──────────────────────────────
-// /about, /contact, /search, /categories and /all-products are real pages now -- listing them here
-// would 301 them away before Cloudflare Pages ever serves the page, since _redirects is checked first.
+// /about, /contact, /search, /categories, /all-products and /brands are real pages now -- listing
+// them here would 301 them away before Cloudflare Pages ever serves the page, since _redirects is
+// checked first.
 const unmappedPages = {
   "/newsletter":     "/",
   "/special-offers": "/",
-  "/brands":         "/articles/",
   "/site-map":       "/articles/",
 };
 

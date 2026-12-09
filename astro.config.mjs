@@ -74,7 +74,6 @@ export default defineConfig({
   redirects: {
     "/newsletter": "/",
     "/special-offers": "/",
-    "/brands": "/articles/",
     "/site-map": "/articles/",
   },
 });

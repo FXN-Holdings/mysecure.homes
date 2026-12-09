@@ -2,8 +2,14 @@
 export const prerender = false;
 
 import { db } from "@/lib/db";
+import { getCollection } from "astro:content";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProductTile from "@/components/ProductTile.astro";
+import Pagination from "@/components/Pagination.astro";
 import { siteConfig } from "@/config/site";
+import { visiblePosts } from "@/lib/posts";
 
 const { slug } = Astro.params;
 
@@ -11,7 +17,6 @@ interface Brand {
   id: number;
   slug: string;
   name: string;
-  logo_url: string | null;
 }
 
 interface ProductRow {
@@ -19,75 +24,348 @@ interface ProductRow {
   slug: string;
   title: string;
   image_url: string | null;
+  category_name: string | null;
+  category_slug: string | null;
   min_price: number | null;
 }
 
+interface CategoryRow {
+  name: string;
+  slug: string;
+  count: number;
+}
+
+interface RelatedBrand {
+  name: string;
+  slug: string;
+  shared: number;
+}
+
 let brand: Brand | null = null;
-let products: ProductRow[] = [];
 
 if (db && slug) {
-  const row = await db
-    .prepare(`SELECT id, slug, name, logo_url FROM brands WHERE slug = ?`)
-    .bind(slug)
-    .first<Brand>();
-
-  if (row) {
-    brand = row;
-    const productRows = await db
-      .prepare(
-        `SELECT p.id, p.slug, p.title, p.image_url,
-                MIN(o.price) AS min_price
-         FROM products p
-         LEFT JOIN offers o ON o.product_id = p.id AND o.in_stock = 1
-         WHERE p.brand_id = ?
-         GROUP BY p.id
-         ORDER BY p.title ASC`,
-      )
-      .bind(row.id)
-      .all<ProductRow>();
-    products = productRows.results ?? [];
-  }
+  brand = await db.prepare(`SELECT id, slug, name FROM brands WHERE slug = ?`).bind(slug).first<Brand>();
 }
 
 if (!brand) {
-  return Astro.redirect("/", 302);
+  return Astro.redirect("/brands/", 302);
 }
 
-const title = `${brand.name} Products`;
-const description = `Compare ${brand.name} smart home security products on ${siteConfig.name}, with current prices from Amazon, Walmart and eBay, specifications and buying guides.`;
+const PAGE_SIZE = 20;
+const url = new URL(Astro.request.url);
+const page = Math.min(1000, Math.max(1, parseInt(url.searchParams.get("page") ?? "1", 10) || 1));
+const offset = (page - 1) * PAGE_SIZE;
+
+let products: ProductRow[] = [];
+let totalCount = 0;
+let categories: CategoryRow[] = [];
+let related: RelatedBrand[] = [];
+let priceLo: number | null = null;
+let priceHi: number | null = null;
+let retailers: string[] = [];
+
+if (db) {
+  const countRow = await db
+    .prepare(`SELECT COUNT(*) AS n FROM products WHERE brand_id = ?`)
+    .bind(brand.id)
+    .first<{ n: number }>();
+  totalCount = countRow?.n ?? 0;
+
+  const productRows = await db
+    .prepare(
+      `SELECT p.id, p.slug, p.title, p.image_url,
+              c.name AS category_name, c.slug AS category_slug,
+              MIN(o.price) AS min_price
+       FROM products p
+       LEFT JOIN product_categories c ON c.id = p.category_id
+       LEFT JOIN offers o ON o.product_id = p.id AND o.in_stock = 1
+       WHERE p.brand_id = ?
+       GROUP BY p.id
+       ORDER BY p.title ASC
+       LIMIT ? OFFSET ?`,
+    )
+    .bind(brand.id, PAGE_SIZE, offset)
+    .all<ProductRow>();
+  products = productRows.results ?? [];
+
+  const categoryRows = await db
+    .prepare(
+      `SELECT c.name, c.slug, COUNT(p.id) AS count
+       FROM product_categories c
+       JOIN products p ON p.category_id = c.id
+       WHERE p.brand_id = ?
+       GROUP BY c.id
+       ORDER BY count DESC, c.name ASC`,
+    )
+    .bind(brand.id)
+    .all<CategoryRow>();
+  categories = categoryRows.results ?? [];
+
+  // Union offers with direct_links: about a fifth of brands (Samsung, Honeywell, ANNKE...) have no
+  // offers row at all, only a direct retailer link, and would otherwise read as having zero retailers.
+  const priceRow = await db
+    .prepare(
+      `SELECT MIN(price) AS lo, MAX(price) AS hi, GROUP_CONCAT(DISTINCT retailer) AS retailers
+       FROM (
+         SELECT o.retailer AS retailer, o.price AS price
+         FROM offers o JOIN products p ON p.id = o.product_id
+         WHERE p.brand_id = ? AND o.in_stock = 1
+         UNION ALL
+         SELECT d.retailer AS retailer, d.price AS price
+         FROM direct_links d JOIN products p ON p.id = d.product_id
+         WHERE p.brand_id = ?
+       )`,
+    )
+    .bind(brand.id, brand.id)
+    .first<{ lo: number | null; hi: number | null; retailers: string | null }>();
+  priceLo = priceRow?.lo ?? null;
+  priceHi = priceRow?.hi ?? null;
+  retailers = priceRow?.retailers ? priceRow.retailers.split(",") : [];
+
+  const relatedRows = await db
+    .prepare(
+      `SELECT b2.name, b2.slug, COUNT(DISTINCT p1.category_id) AS shared
+       FROM products p1
+       JOIN products p2 ON p2.category_id = p1.category_id AND p2.brand_id != p1.brand_id
+       JOIN brands b2 ON b2.id = p2.brand_id
+       WHERE p1.brand_id = ?
+       GROUP BY b2.id
+       ORDER BY shared DESC, b2.name COLLATE NOCASE ASC
+       LIMIT 8`,
+    )
+    .bind(brand.id)
+    .all<RelatedBrand>();
+  related = relatedRows.results ?? [];
+}
+
+const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+const pageHref = (n: number) => {
+  const p = new URLSearchParams(url.searchParams);
+  if (n > 1) p.set("page", String(n));
+  else p.delete("page");
+  const qs = p.toString();
+  return `/brands/${brand!.slug}${qs ? `?${qs}` : ""}`;
+};
+
+const usd = (n: number) => `$${n % 1 === 0 ? n.toFixed(0) : n.toFixed(2)}`;
+
+// "Amazon, Walmart and eBay" / "Amazon, Walmart, eBay and 3 more" -- keeps a long retailer
+// list readable instead of spilling a comma-separated run-on across the dek and FAQ copy.
+const joinWithAnd = (items: string[], max = 4): string => {
+  if (items.length === 0) return "";
+  if (items.length === 1) return items[0];
+  if (items.length <= max) return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+  return `${items.slice(0, max).join(", ")} and ${items.length - max} more`;
+};
+
+const categoryNames = categories.map((c) => c.name);
+const retailerSentence = joinWithAnd(retailers);
+const categorySentence = joinWithAnd(categoryNames);
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+const dek =
+  totalCount === 1
+    ? `${brand.name}'s one tracked product, with price and specs compared across ${retailerSentence || "the stores we check"}.`
+    : `${plural(totalCount, "product")} tracked${categories.length > 1 ? ` across ${plural(categories.length, "category").replace("category", "categories")}` : ""}, with prices compared across ${retailerSentence || "the stores we check"}.`;
+
+const title = `${brand.name} Products: Prices & Buying Guide`;
+const description =
+  priceLo != null
+    ? `Compare ${plural(totalCount, "tracked " + brand.name + " product")} from ${usd(priceLo)} to ${usd(priceHi!)} across ${retailerSentence}.${categories.length ? ` Covers ${categorySentence}.` : ""}`
+    : `Every ${brand.name} product ${siteConfig.name} tracks, with specs and current prices compared.`;
+
+const brandUrl = new URL(`/brands/${brand.slug}/`, siteConfig.siteUrl).toString();
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
+    { "@type": "ListItem", position: 2, name: "Brands", item: new URL("/brands/", siteConfig.siteUrl).toString() },
+    { "@type": "ListItem", position: 3, name: brand.name, item: brandUrl },
+  ],
+};
+
+// Computed from the catalog, not written per brand -- true for all 134 brands including the
+// ~60% that carry a single tracked product, so none of them render as a bare product grid.
+const faqs = [
+  {
+    q: `How many ${brand.name} products does ${siteConfig.name} track?`,
+    a: `${plural(totalCount, "product")}${categories.length ? `, across ${categorySentence}` : ""}.`,
+  },
+  ...(priceLo != null
+    ? [
+        {
+          q: `What does ${brand.name} cost?`,
+          a:
+            priceLo === priceHi
+              ? `The tracked ${brand.name} product we carry is ${usd(priceLo)}.`
+              : `Tracked ${brand.name} prices currently range from ${usd(priceLo)} to ${usd(priceHi!)}, depending on the model and retailer.`,
+        },
+      ]
+    : []),
+  ...(retailers.length
+    ? [
+        {
+          q: `Where can I buy ${brand.name} products?`,
+          a: `We compare ${brand.name} prices at ${retailerSentence}. Open a product below to see current offers and direct links.`,
+        },
+      ]
+    : []),
+  ...(categories.length > 1
+    ? [
+        {
+          q: `What kind of products does ${brand.name} make?`,
+          a: `Among what we track, ${brand.name} covers ${categorySentence}.`,
+        },
+      ]
+    : []),
+];
+
+const allPosts = visiblePosts(await getCollection("posts"));
 ---
 
-<BaseLayout title={title} description={description}>
-  <main class="mx-auto max-w-5xl px-4 py-10">
-    <h1 class="mb-8 text-3xl font-bold">{brand.name}</h1>
+<BaseLayout title={title} description={description} structuredData={structuredData}>
+  <SiteHeader posts={allPosts} />
+  <main id="content" class="min-h-screen">
+    <section class="mx-auto max-w-site px-5 pt-10 sm:px-6 lg:px-10">
+      <nav class="eyebrow text-muted-foreground" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-foreground">Home</a>
+        {" / "}
+        <a href="/brands/" class="hover:text-foreground">Brands</a>
+        {" / "}
+        <span aria-current="page">{brand.name}</span>
+      </nav>
+      <div class="opener rule-top mt-4 border-b border-border pt-4 pb-7">
+        <p class="eyebrow text-primary">Brand</p>
+        <h1 class="mt-2 font-display text-5xl leading-[0.95] font-extrabold tracking-tight md:text-6xl">
+          {brand.name}
+        </h1>
+        <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">{dek}</p>
+      </div>
+    </section>
 
-    {products.length === 0 ? (
-      <p class="text-gray-500">No products listed yet.</p>
-    ) : (
-      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {products.map((product) => (
-          <li class="rounded-lg border p-4 hover:shadow-md transition-shadow">
-            <a href={`/products/${product.slug}/`} class="block">
-              {product.image_url && (
-                <img
-                  src={product.image_url}
-                  alt={product.title}
-                  width="1200"
-                  height="1200"
-                  class="mb-3 h-40 w-full rounded-[8px] object-contain"
-                  loading="lazy"
+    <!-- Stat strip: real, computed per-brand numbers rather than a repeated boilerplate paragraph -->
+    <section class="mx-auto max-w-site px-5 pt-8 sm:px-6 lg:px-10">
+      <dl class="col-rules-2-4 grid grid-cols-2 gap-x-8 gap-y-6 border-b border-border pb-8 lg:grid-cols-4">
+        <div>
+          <dt class="eyebrow text-muted-foreground">Products tracked</dt>
+          <dd class="mt-1.5 font-display text-3xl font-extrabold tabular-nums">{totalCount}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow text-muted-foreground">Categories</dt>
+          <dd class="mt-1.5 font-display text-3xl font-extrabold tabular-nums">{categories.length}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow text-muted-foreground">Price range</dt>
+          <dd class="mt-1.5 font-display text-3xl font-extrabold tabular-nums">
+            {priceLo != null ? (priceLo === priceHi ? usd(priceLo) : `${usd(priceLo)}–${usd(priceHi!)}`) : "—"}
+          </dd>
+        </div>
+        <div>
+          <dt class="eyebrow text-muted-foreground">Retailers compared</dt>
+          <dd class="mt-1.5 font-display text-3xl font-extrabold tabular-nums">{retailers.length}</dd>
+        </div>
+      </dl>
+    </section>
+
+    {categories.length > 0 && (
+      <section class="mx-auto max-w-site px-5 pt-8 sm:px-6 lg:px-10">
+        <h2 class="eyebrow text-muted-foreground">Shop {brand.name} by category</h2>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {categories.map((cat) => (
+            <li>
+              <a
+                href={`/categories/${cat.slug}/?brand=${brand!.slug}`}
+                class="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-1.5 text-sm font-medium hover:border-primary hover:text-primary"
+              >
+                {cat.name}
+                <span class="font-mono text-xs tabular-nums text-muted-foreground">{cat.count}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <!-- Product grid -->
+    <section class="mx-auto max-w-site px-5 pt-10 pb-4 sm:px-6 lg:px-10">
+      {products.length === 0 ? (
+        <div class="py-16 text-center">
+          <p class="text-lg font-semibold">No products listed yet</p>
+          <p class="mt-2 text-sm text-muted-foreground">
+            <a href="/brands/" class="text-primary hover:underline">Browse all brands</a> instead.
+          </p>
+        </div>
+      ) : (
+        <>
+          <div class="mb-5 flex items-center justify-between gap-4">
+            <p class="text-sm text-muted-foreground">
+              Showing {offset + 1}–{Math.min(offset + products.length, totalCount)} of {totalCount}
+            </p>
+            {totalPages > 1 && <p class="text-sm text-muted-foreground">Page {page} of {totalPages}</p>}
+          </div>
+
+          <ul class="grid-cards col-rules-2-4 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {products.map((product, i) => (
+              <li>
+                <ProductTile
+                  slug={product.slug}
+                  title={product.title}
+                  image_url={product.image_url}
+                  category_name={product.category_name}
+                  brand_name={brand!.name}
+                  min_price={product.min_price}
+                  eager={i < 4}
                 />
-              )}
-              <p class="font-semibold leading-tight">{product.title}</p>
-              {product.min_price != null && (
-                <p class="mt-1 text-sm text-blue-600 font-medium">
-                  From ${product.min_price.toFixed(2)}
-                </p>
-              )}
-            </a>
-          </li>
-        ))}
-      </ul>
+              </li>
+            ))}
+          </ul>
+
+          <div class="mt-14 border-t border-border pt-8">
+            <Pagination page={page} totalPages={totalPages} hrefFor={pageHref} label={`${brand.name} products pagination`} />
+          </div>
+        </>
+      )}
+    </section>
+
+    {faqs.length > 0 && (
+      <section class="mx-auto max-w-site px-5 pt-10 pb-4 sm:px-6 lg:px-10">
+        <div class="max-w-3xl border-t border-border pt-10">
+          <h2 class="font-display text-2xl font-extrabold tracking-tight">Common questions about {brand.name}</h2>
+          <dl class="mt-6 space-y-6">
+            {faqs.map((item) => (
+              <div class="rule-top border-b border-border pb-5">
+                <dt class="font-semibold">{item.q}</dt>
+                <dd class="mt-1.5 text-muted-foreground">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    )}
+
+    {related.length > 0 && (
+      <section class="mx-auto max-w-site px-5 pt-10 pb-20 sm:px-6 lg:px-10">
+        <div class="border-t border-border pt-10">
+          <h2 class="eyebrow text-muted-foreground">Other brands in the same categories</h2>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {related.map((rb) => (
+              <li>
+                <a
+                  href={`/brands/${rb.slug}/`}
+                  class="inline-block rounded-full border border-border px-4 py-1.5 text-sm font-medium hover:border-primary hover:text-primary"
+                >
+                  {rb.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="/brands/" class="mt-6 inline-block text-sm text-primary hover:underline">
+            Browse all brands
+          </a>
+        </div>
+      </section>
     )}
   </main>
+  <SiteFooter />
 </BaseLayout>
