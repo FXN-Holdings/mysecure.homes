@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import Icon from "@/components/Icon.astro";
 import NewsletterSignup from "@/components/NewsletterSignup.astro";
 import PostCard from "@/components/PostCard.astro";
+import ReadingTime from "@/components/ReadingTime.astro";
 import ShareButton from "@/components/ShareButton.astro";
 import ShareRail from "@/components/ShareRail.astro";
 import ShareSheet from "@/components/ShareSheet.astro";
@@ -207,6 +208,7 @@ const structuredData = [
       >
         <aside class="article-rail hidden self-start lg:sticky lg:block">
           <div class="article-rail-scroll">
+            <ReadingTime minutes={readMinutes} />
             <ShareRail title={data.title} url={articleUrl} />
           </div>
         </aside>

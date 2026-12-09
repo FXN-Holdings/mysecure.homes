@@ -1,0 +1,106 @@
+---
+/**
+ * Reading time left, as a ring and a minutes:seconds clock at the top of the left article rail.
+ * Both follow the reader's place in the `.article-body` text, down and back up. Without JavaScript
+ * it shows the full reading time.
+ */
+interface Props {
+  minutes: number;
+}
+
+const { minutes } = Astro.props;
+---
+
+<div class="reading-time" data-reading-time={minutes}>
+  <span class="sr-only">{minutes} min read</span>
+  <div class="reading-time-ring" aria-hidden="true">
+    <svg viewBox="0 0 44 44" fill="none" stroke-width="3">
+      <circle cx="22" cy="22" r="20" stroke="var(--border)"></circle>
+      <circle
+        data-reading-ring
+        cx="22"
+        cy="22"
+        r="20"
+        pathLength="1"
+        stroke="var(--primary)"
+        stroke-dasharray="1"
+        stroke-dashoffset="1"></circle>
+    </svg>
+    <span data-reading-clock>{minutes}:00</span>
+  </div>
+  <span class="reading-time-label" aria-hidden="true">min left</span>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-reading-time]");
+  const ring = root?.querySelector<SVGCircleElement>("[data-reading-ring]");
+  const clock = root?.querySelector<HTMLElement>("[data-reading-clock]");
+  const text = document.querySelectorAll<HTMLElement>(".article-body");
+
+  if (root && ring && clock && text.length) {
+    const totalSeconds = Number(root.dataset.readingTime) * 60;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Where the text starts on screen when reading begins: just below the sticky header.
+    const START = 140;
+    let shown = 0;
+    let frame = 0;
+
+    // 0 when the text reaches the header, 1 when its end comes into view.
+    const progress = () => {
+      const top = text[0].getBoundingClientRect().top - START;
+      const bottom = text[text.length - 1].getBoundingClientRect().bottom - window.innerHeight;
+      return Math.min(1, Math.max(0, -top / Math.max(1, bottom - top)));
+    };
+
+    const draw = () => {
+      const target = progress();
+      const gap = target - shown;
+      // Glide to the new place instead of jumping there.
+      shown = reducedMotion.matches || Math.abs(gap) < 0.001 ? target : shown + gap * 0.14;
+      const left = Math.round(totalSeconds * (1 - shown));
+      ring.style.strokeDashoffset = String(1 - shown);
+      clock.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+      frame = shown === target ? 0 : requestAnimationFrame(draw);
+    };
+    const update = () => {
+      frame ||= requestAnimationFrame(draw);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+  }
+</script>
+
+<style>
+  .reading-time {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .reading-time-ring {
+    position: relative;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reading-time-ring svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+  }
+
+  .reading-time-label {
+    color: var(--muted-foreground);
+    font-size: 0.625rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+</style>
