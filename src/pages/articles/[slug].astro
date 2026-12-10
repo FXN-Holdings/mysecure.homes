@@ -384,7 +384,7 @@ const tocFiltered = toc.filter(
 
             {/* ── Sidebar ── */}
             <aside class="article-sidebar-col">
-              <div class="space-y-8">
+              <div class="article-sidebar-inner space-y-8">
 
                 {/* Latest guides */}
                 {
@@ -470,7 +470,7 @@ const tocFiltered = toc.filter(
                 {/* Featured posts */}
                 {
                   featuredPosts.length > 0 && (
-                    <nav aria-label="Featured posts" class="lg:sticky lg:top-7">
+                    <nav aria-label="Featured posts" class="article-featured-sticky">
                       <div class="mb-4 flex items-center gap-2">
                         <svg class="sidebar-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                           <polygon points="10,2 12.9,7.6 19,8.5 14.5,12.9 15.6,19 10,16 4.4,19 5.5,12.9 1,8.5 7.1,7.6"/>
@@ -1060,6 +1060,37 @@ const tocFiltered = toc.filter(
   @media (min-width: 1280px) {
     .article-sidebar-col {
       width: 21rem;
+    }
+  }
+
+  /* Featured posts stay in view while the article scrolls. The sidebar is
+     stretched to the reading column's height so the sticky block has room to
+     travel. It sits just under the site header, and moves up to the top of
+     the viewport while the header is hidden (scrolling down), then back down
+     as the header slides in again (scrolling up), in step with its 260ms slide. */
+  @media (min-width: 1024px) {
+    .article-sidebar-col {
+      align-self: stretch;
+    }
+
+    .article-sidebar-inner {
+      height: 100%;
+    }
+
+    .article-featured-sticky {
+      position: sticky;
+      top: calc(var(--header-height) + 1.5rem);
+      transition: top 260ms var(--ease-out);
+    }
+
+    :global(html:has(.site-topbar.is-hidden)) .article-featured-sticky {
+      top: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+    .article-featured-sticky {
+      transition: none;
     }
   }
 
