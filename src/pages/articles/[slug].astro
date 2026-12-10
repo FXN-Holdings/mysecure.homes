@@ -439,7 +439,7 @@ const tocFiltered = toc.filter(
                 {/* Topics */}
                 {
                   topics.length > 0 && (
-                    <nav aria-labelledby="topics-heading-side">
+                    <nav aria-labelledby="topics-heading-side" class="py-6">
                       <div class="mb-4 flex items-center gap-2">
                         <svg class="sidebar-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                           <path d="M3 5h14M3 10h10M3 15h7"/>
@@ -823,7 +823,7 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-header .article-fg-title {
-    font-weight: 600;
+    font-weight: 800;
   }
 
   /* ── Reading progress ── */
@@ -904,8 +904,8 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-title {
-    font-size: var(--text-h1);
-    font-weight: 700;
+    font-size: 3rem;
+    font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.02em;
     color: var(--foreground);
