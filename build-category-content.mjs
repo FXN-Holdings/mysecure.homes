@@ -18,6 +18,12 @@
 //                         artifacts the export carries (`data-sourcepos`, `<!-- x-tinymce/html -->`)
 //                         stripped -- they are WYSIWYG-editor bookkeeping, not content.
 //   parentSlug         <- resolved from CSV parent_id -> slug, for breadcrumbs. null for the 7 roots.
+// RETIRED 10 Dec 2026: category pages now come from Directus through data/catalog.json (category_pages), and
+// src/config/productCategories.ts reads them from there. Running this would overwrite that file with stale export text.
+if (!process.argv.includes("--i-know-this-is-retired")) {
+  console.error("build-category-content.mjs is retired: edit category pages in Directus (collection categories).");
+  process.exit(4);
+}
 import { writeFileSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
