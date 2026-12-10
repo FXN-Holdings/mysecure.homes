@@ -1335,3 +1335,11 @@ html.can-reveal :is(.reveal, .grid-cards > *).is-visible {
     display: block;
   }
 }
+
+/* Content section headings: h2s with an id and no styling classes
+   (article and legal page sections). Component headings keep their own styles. */
+h2[id]:not([class]) {
+  font-weight: 700;
+  letter-spacing: -0.7px;
+  font-size: 1.5rem;
+}

@@ -13,7 +13,7 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  headline: "Could the hacked-camera plot happen to you?"
+  heading: true
   alt: "A Tapo indoor camera and an eufy solar camera on a teal background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/must-watch-security-films"

@@ -178,6 +178,13 @@ const body = (await Astro.slots.render("default")).replace(
     scroll-margin-top: calc(var(--header-height, 4rem) + 1.5rem);
   }
 
+  /* Matches the site-wide h2[id]:not([class]) rule. */
+  .legal-body :global(h2[id]:not([class])) {
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    font-size: 1.5rem;
+  }
+
   .legal-body :global(h3) {
     margin: 1.75rem 0 0.6rem;
     color: var(--foreground);

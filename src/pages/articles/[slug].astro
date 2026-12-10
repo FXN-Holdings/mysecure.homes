@@ -94,7 +94,7 @@ const articleUrl = (() => {
     u.pathname += "/";
   return u.toString();
 })();
-const coverIsHeading = Boolean(data.cover.headline);
+const coverIsHeading = data.cover.heading;
 const imageUrl = (await getImage({ src: data.cover.src, width: 1200, format: "jpg" })).src;
 const absoluteImageUrl = new URL(imageUrl, siteConfig.siteUrl).toString();
 const authorUrl = new URL(authorHref(data.author.name), siteConfig.siteUrl).toString();
@@ -177,11 +177,9 @@ const tocFiltered = toc.filter(
           </nav>
         </div>
 
-        {/* Title zone. Hidden when the cover carries its own headline: the cover
-            becomes the heading section and the title stays for screen readers. */}
-        {coverIsHeading ? (
-          <h1 class="sr-only">{data.title}</h1>
-        ) : (
+        {/* Title zone. Skipped when the cover is the heading section: the
+            category, title and excerpt then render with the cover below. */}
+        {coverIsHeading ? null : (
         <div class="mx-auto max-w-site px-5 pt-7 pb-10 sm:px-6 lg:px-10">
           <div class="mx-auto max-w-[52rem]">
             {/* Category chip — navigational, signal red accent */}
@@ -233,7 +231,7 @@ const tocFiltered = toc.filter(
         )}
 
         {/* Cover image — rounded, contained, figcaption below */}
-        <div class="mx-auto max-w-site px-5 sm:px-6 lg:px-10">
+        <div class:list={["mx-auto max-w-site px-5 sm:px-6 lg:px-10", coverIsHeading && "article-fg-cover-hero"]}>
           <figure class:list={["article-fg-cover-figure", coverIsHeading && "is-heading"]}>
             <Image
               src={data.cover.src}
@@ -244,11 +242,6 @@ const tocFiltered = toc.filter(
               decoding="async"
               class="article-fg-cover-img"
             />
-            {data.cover.headline && (
-              <p class="article-fg-cover-headline">
-                <span>{data.cover.headline}</span>
-              </p>
-            )}
             {data.cover.creditName && (
               <figcaption class="article-fg-cover-credit">
                 {data.cover.creditUrl
@@ -258,6 +251,13 @@ const tocFiltered = toc.filter(
               </figcaption>
             )}
           </figure>
+          {coverIsHeading && (
+            <div class="article-fg-cover-copy">
+              <a href={categoryHref} class="article-fg-cover-category"><span>{data.category}</span></a>
+              <h1 class="article-fg-cover-title"><span>{data.title}</span></h1>
+              <p class="article-fg-cover-dek"><span>{data.excerpt}</span></p>
+            </div>
+          )}
         </div>
       </header>
 
@@ -1010,29 +1010,107 @@ const tocFiltered = toc.filter(
     }
   }
 
-  /* Headline set over the cover's left column: each line sits on its own
-     ink block, inverting with the theme so it reads in light and dark mode. */
-  .article-fg-cover-headline {
-    position: absolute;
-    top: 50%;
-    left: 6%;
-    width: 50%;
+  /* Cover as heading section. Phones: category, title and excerpt stack
+     under the image. 768px and up: they sit over the image's left column,
+     each line on an ink block that inverts with the theme. */
+  .article-fg-cover-copy {
+    margin-top: 1.5rem;
+  }
+
+  .article-fg-cover-category {
+    display: inline-block;
+    margin-bottom: 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+    text-decoration: none;
+  }
+
+  .article-fg-cover-title {
     margin: 0;
-    transform: translateY(-50%);
     font-family: var(--font-display);
-    font-size: clamp(1.05rem, 3.4vw, 3rem);
+    font-size: 2rem;
     font-weight: 800;
-    line-height: 1.38;
-    letter-spacing: -0.025em;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
     text-wrap: balance;
   }
 
-  .article-fg-cover-headline span {
-    padding: 0.04em 0.28em;
-    background: var(--foreground);
-    color: var(--background);
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
+  .article-fg-cover-dek {
+    margin: 1rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+
+  @media (min-width: 768px) {
+    .article-fg-cover-hero {
+      position: relative;
+    }
+
+    /* Spans the image's 650px band (figure margin-top 1.25rem) so the copy
+       centres on the image, not on image plus credit line. */
+    .article-fg-cover-copy {
+      position: absolute;
+      top: 1.25rem;
+      left: calc(var(--cover-pad, 1.5rem) + 4.5%);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      width: 50%;
+      height: 650px;
+      margin: 0;
+    }
+
+    .article-fg-cover-category span,
+    .article-fg-cover-title span,
+    .article-fg-cover-dek span {
+      background: var(--foreground);
+      color: var(--background);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .article-fg-cover-category span {
+      padding: 0.35em 0.6em;
+    }
+
+    .article-fg-cover-category:hover span {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .article-fg-cover-title {
+      font-size: clamp(2rem, 3.1vw, 2.75rem);
+      line-height: 1.42;
+      letter-spacing: -0.025em;
+    }
+
+    .article-fg-cover-title span {
+      padding: 0.04em 0.28em;
+    }
+
+    .article-fg-cover-dek {
+      margin-top: 1.1rem;
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.95;
+      max-width: 34rem;
+    }
+
+    .article-fg-cover-dek span {
+      padding: 0.2em 0.45em;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .article-fg-cover-copy {
+      --cover-pad: 2.5rem;
+    }
   }
 
   .article-fg-cover-credit {
@@ -1192,6 +1270,13 @@ const tocFiltered = toc.filter(
     font-size: var(--text-h2);
     letter-spacing: -0.02em;
     color: var(--fg-heading);
+  }
+
+  /* Matches the site-wide h2[id]:not([class]) rule; needs this specificity to win here. */
+  .article-fg-body .article-body :global(h2[id]:not([class])) {
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    font-size: 1.5rem;
   }
 
   .article-fg-body .article-body :global(h3) {
