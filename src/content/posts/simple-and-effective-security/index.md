@@ -13,7 +13,8 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Smart Home Security Made Simple and Effective"
+  heading: true
+  alt: "An eufy video doorbell and a Sengled smart bulb on a purple background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/simple-and-effective-security"
 trending: false

@@ -13,7 +13,8 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "A solar-powered security camera mounted on a wood-clad wall, with green shrubs and rooftop solar panels behind it"
+  heading: true
+  alt: "An eufy solar security camera and a Philips Hue motion sensor on a green background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/green-smart-home-security"
 trending: false
