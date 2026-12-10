@@ -13,7 +13,7 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "A dark living room lit by a TV showing static, with a small security camera and a bowl of popcorn on the table"
+  alt: "Teal background with the words \"Could it happen to you?\" beside a Tapo indoor camera and an eufy solar camera"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/must-watch-security-films"
 trending: false
