@@ -13,7 +13,8 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "A suitcase with a smart padlock on its zipper on a hotel bed, next to a mini security camera and a phone"
+  heading: true
+  alt: "A Ring Alarm keypad, base station and contact sensor on a magenta background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/travel-security-solutions-simplified"
 trending: false

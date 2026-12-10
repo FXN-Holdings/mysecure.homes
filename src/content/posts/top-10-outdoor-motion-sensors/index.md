@@ -13,7 +13,8 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "10 Best Outdoor Smart Motion Sensors 2024 Reviewed"
+  heading: true
+  alt: "An eufy solar camera, a Wyze Cam v4 and a Philips Hue motion sensor on a violet background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/top-10-outdoor-motion-sensors"
 trending: false

@@ -14,7 +14,7 @@ tags: []
 cover:
   src: "./cover.jpg"
   heading: true
-  alt: "An eufy video doorbell and a Sengled smart bulb on a purple background"
+  alt: "An eufy video doorbell and a pair of Govee colour smart bulbs on a purple background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/simple-and-effective-security"
 trending: false
