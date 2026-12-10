@@ -13,7 +13,8 @@ author:
 tags: []
 cover:
   src: ./cover.jpg
-  alt: "Unlocking Smart Home Security Benefits for Everyone"
+  heading: true
+  alt: "An aosu video doorbell, a Tapo pan-tilt outdoor camera and a Schlage keypad lock on a blue-violet background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-home-security-benefits"
 trending: false

@@ -13,7 +13,8 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Indoor Security Camera Privacy Tips You Need Now"
+  heading: true
+  alt: "A Blink Mini and a Ring Indoor Cam on a coral background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/indoor-camera-privacy-tips"
 trending: false

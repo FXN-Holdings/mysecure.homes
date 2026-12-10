@@ -13,7 +13,8 @@ author:
 tags: []
 cover:
   src: ./cover.jpg
-  alt: "Smart Home Security Systems Through the Years"
+  heading: true
+  alt: "A Kasa pan-tilt indoor camera, a Veise fingerprint keypad lock and two Ring contact sensors on a green background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/evolving-smart-home-security"
 trending: false
