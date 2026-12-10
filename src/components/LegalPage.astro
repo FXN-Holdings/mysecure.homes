@@ -55,7 +55,7 @@ const body = (await Astro.slots.render("default")).replace(
   <main id="content" class="min-h-screen pb-20">
     <section class="mx-auto max-w-site px-5 pt-12 sm:px-6 lg:px-10">
       <p class="eyebrow text-primary">{eyebrow}</p>
-      <h1 class="mt-3 font-display text-[2.5rem] leading-tight font-bold">{title}</h1>
+      <h1 class="mt-3 font-display text-h1 font-bold">{title}</h1>
       <p class="mt-6 max-w-3xl text-pretty text-xl text-muted-foreground">{intro}</p>
       <p class="mt-4 text-sm text-muted-foreground">Effective {legal.effectiveDate}</p>
     </section>
@@ -172,7 +172,7 @@ const body = (await Astro.slots.render("default")).replace(
   .legal-body :global(h2) {
     margin: 2.75rem 0 0.9rem;
     color: var(--foreground);
-    font-size: 1.6rem;
+    font-size: var(--text-h2);
     font-weight: 700;
     line-height: 1.2;
     scroll-margin-top: calc(var(--header-height, 4rem) + 1.5rem);
@@ -181,7 +181,7 @@ const body = (await Astro.slots.render("default")).replace(
   .legal-body :global(h3) {
     margin: 1.75rem 0 0.6rem;
     color: var(--foreground);
-    font-size: 1.15rem;
+    font-size: var(--text-h3);
     font-weight: 700;
   }
 

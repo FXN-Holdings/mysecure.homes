@@ -192,7 +192,7 @@ const tocFiltered = toc.filter(
               </a>
             </div>
 
-            {/* Title — Instrument Serif */}
+            {/* Title */}
             <h1 class="article-fg-title">{data.title}</h1>
 
             {/* Dek */}
@@ -818,44 +818,8 @@ const tocFiltered = toc.filter(
 
 
 <style>
-  /* ── Outfit font ── */
-  @font-face {
-    font-family: 'Outfit';
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: swap;
-    src: url('/fonts/outfit/outfit-latin-ext.woff2') format('woff2');
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-  }
-  @font-face {
-    font-family: 'Outfit';
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: swap;
-    src: url('/fonts/outfit/outfit-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-
-  /* ── Apply Outfit as page font ── */
-  .article-fg-header,
-  .article-fg-body {
-    font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
-  }
-
-  .article-fg-body p,
-  .article-fg-body ul li,
-  .article-fg-body ol li {
-    font-weight: 300;
-  }
-
-  .article-fg-body :global(p),
-  .article-fg-body :global(ul li),
-  .article-fg-body :global(ol li) {
-    font-weight: 300;
-  }
-
   .article-fg-body :global(:is(h2, h3, h4, h5, h6)) {
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .article-fg-header .article-fg-title {
@@ -940,10 +904,9 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-title {
-    font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
-    font-size: 2.5rem;
+    font-size: var(--text-h1);
     font-weight: 700;
-    line-height: 1.18;
+    line-height: 1.15;
     letter-spacing: -0.02em;
     color: var(--foreground);
     text-wrap: auto;
@@ -1154,16 +1117,15 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-body .article-body :global(h2) {
-    font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
-    font-weight: 500;
-    font-size: 1.5rem;
+    font-weight: 600;
+    font-size: var(--text-h2);
     letter-spacing: -0.02em;
     color: var(--fg-heading);
   }
 
   .article-fg-body .article-body :global(h3) {
     font-weight: 700;
-    font-size: 1.25rem;
+    font-size: var(--text-h3);
     letter-spacing: -0.015em;
     color: var(--fg-heading);
   }
@@ -1681,13 +1643,13 @@ const tocFiltered = toc.filter(
     margin: 2.25rem 0 0.75rem;
     line-height: 1.333;
     scroll-margin-top: calc(var(--header-height) + 1.5rem);
-    font-size: 1.5rem;
+    font-size: var(--text-h2);
   }
 
   .article-body :global(h3) {
     margin: 1.25rem 0 0.5rem;
     scroll-margin-top: calc(var(--header-height) + 1.5rem);
-    font-size: 1.125rem;
+    font-size: var(--text-h3);
   }
 
   .article-body :global(:is(h4, h5, h6)) {
@@ -1849,7 +1811,7 @@ const tocFiltered = toc.filter(
 
   :global(.further-reading-wrap .fr-heading) {
     margin: 0 0 0.3rem;
-    font-size: 1.5rem !important;
+    font-size: var(--text-h2) !important;
     font-weight: 700;
     letter-spacing: -0.025em;
     color: var(--foreground);
@@ -1914,7 +1876,7 @@ const tocFiltered = toc.filter(
 
   :global(.article-faq-section .faq-heading) {
     margin: 0 0 1.25rem;
-    font-size: 1.5rem;
+    font-size: var(--text-h2);
     font-weight: 700;
     letter-spacing: -0.025em;
     line-height: 1.25;

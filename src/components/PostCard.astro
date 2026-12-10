@@ -35,7 +35,7 @@ const imageLoading = eager ? "eager" : "lazy";
         <div class="image-scrim" aria-hidden="true" />
         <div class="absolute inset-x-0 bottom-0 max-w-4xl p-5 md:p-8 lg:p-10">
           <CategoryTag category={data.category} size="md" tone="onImage" />
-          <h2 class="mt-4 font-display text-[1.75rem] leading-tight font-bold text-balance text-white md:text-[2.5rem]">
+          <h2 class="mt-4 font-display text-h1 font-bold text-balance text-white">
             {data.title}
           </h2>
           <p class="mt-3 max-w-2xl text-pretty text-white/85 md:text-lg">{data.excerpt}</p>
@@ -68,7 +68,7 @@ const imageLoading = eager ? "eager" : "lazy";
       </div>
       <div class="pt-5">
         <CategoryTag category={data.category} />
-        <h3 class="story-headline mt-3 font-display text-2xl leading-tight font-bold text-balance md:text-[1.75rem]">
+        <h3 class="story-headline mt-3 font-display text-h2 font-bold text-balance">
           {data.title}
         </h3>
         <p class="mt-3 max-w-xl text-pretty text-muted-foreground">{data.excerpt}</p>

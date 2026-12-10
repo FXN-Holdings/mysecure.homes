@@ -82,7 +82,7 @@ const catCls = (cat: string): string =>
 
   .nh-title {
     letter-spacing: -0.025em;
-    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-size: var(--text-h1);
     font-weight: 600;
     line-height: 1.05;
   }
@@ -201,7 +201,7 @@ const catCls = (cat: string): string =>
                 class="h-full w-full object-cover" loading="eager" fetchpriority="high" />
               <span class="nh-pill absolute top-4 left-4">{hero.data.category}</span>
             </div>
-            <h2 class="mt-6 font-display text-[clamp(2rem,4.4vw,3.35rem)] leading-tight font-bold tracking-tight">
+            <h2 class="mt-6 font-display text-h1 font-bold tracking-tight">
               <span class="nh-link">{hero.data.title}</span>
             </h2>
             <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{hero.data.excerpt}</p>
@@ -313,7 +313,7 @@ const catCls = (cat: string): string =>
                   class="h-full w-full object-cover" loading="lazy" />
               </div>
               <p class="nh-meta mt-5"><span class="font-semibold nh-global">Home Security Systems</span><span class="nh-sep">{formatDate(homeSecPosts[0].data.date)}</span></p>
-              <h3 class="mt-2 font-display text-[clamp(1.6rem,2.6vw,2.15rem)] leading-tight font-bold tracking-tight">
+              <h3 class="mt-2 font-display text-h2 font-bold tracking-tight">
                 <span class="nh-link">{homeSecPosts[0].data.title}</span>
               </h3>
               <p class="mt-3 max-w-xl leading-relaxed text-muted-foreground">{homeSecPosts[0].data.excerpt}</p>
@@ -364,7 +364,7 @@ const catCls = (cat: string): string =>
                 <div class="nh-scrim" aria-hidden="true"></div>
                 <div class="absolute inset-x-0 bottom-0 p-5">
                   <span class="nh-pill">Smart Home Technology</span>
-                  <h3 class="mt-3 font-display text-[1.35rem] leading-snug font-bold tracking-tight text-white">{post.data.title}</h3>
+                  <h3 class="mt-3 font-display text-xl leading-snug font-bold tracking-tight text-white">{post.data.title}</h3>
                   <p class="mt-2 text-sm text-white/75">{formatDate(post.data.date)}</p>
                 </div>
               </div>
@@ -473,7 +473,7 @@ const catCls = (cat: string): string =>
       <section id="newsletter" class="nh-newsletter" aria-labelledby="nl-heading">
         <div class="nh-shell grid items-center gap-x-16 gap-y-8 py-16 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
           <div>
-            <h2 id="nl-heading" class="font-display leading-tight font-bold tracking-tight text-[clamp(2rem,4vw,3rem)]">
+            <h2 id="nl-heading" class="font-display text-h1 font-bold tracking-tight">
               {siteConfig.newsletter.title}
             </h2>
             <p class="mt-3 max-w-xl leading-relaxed opacity-80 md:text-lg">{siteConfig.newsletter.description}</p>
@@ -511,7 +511,7 @@ const catCls = (cat: string): string =>
                   class="h-full w-full object-cover" loading="lazy" />
               </div>
               <p class="nh-meta mt-5"><span class="font-semibold nh-science">Indoor Security</span><span class="nh-sep">{formatDate(indoorPosts[0].data.date)}</span></p>
-              <h3 class="mt-2 font-display text-[clamp(1.6rem,2.6vw,2.15rem)] leading-tight font-bold tracking-tight">
+              <h3 class="mt-2 font-display text-h2 font-bold tracking-tight">
                 <span class="nh-link">{indoorPosts[0].data.title}</span>
               </h3>
               <p class="mt-3 max-w-xl leading-relaxed text-muted-foreground">{indoorPosts[0].data.excerpt}</p>
