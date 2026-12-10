@@ -238,6 +238,11 @@ const tocFiltered = toc.filter(
               decoding="async"
               class="article-fg-cover-img"
             />
+            {data.cover.headline && (
+              <p class="article-fg-cover-headline">
+                <span>{data.cover.headline}</span>
+              </p>
+            )}
             {data.cover.creditName && (
               <figcaption class="article-fg-cover-credit">
                 {data.cover.creditUrl
@@ -993,6 +998,31 @@ const tocFiltered = toc.filter(
       aspect-ratio: auto;
       height: 650px;
     }
+  }
+
+  /* Headline set over the cover's left column: each line sits on its own
+     ink block, inverting with the theme so it reads in light and dark mode. */
+  .article-fg-cover-headline {
+    position: absolute;
+    top: 50%;
+    left: 6%;
+    width: 50%;
+    margin: 0;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 3.4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.38;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .article-fg-cover-headline span {
+    padding: 0.04em 0.28em;
+    background: var(--foreground);
+    color: var(--background);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
 
   .article-fg-cover-credit {

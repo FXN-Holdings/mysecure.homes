@@ -21,6 +21,8 @@ const posts = defineCollection({
         alt: z.string(),
         creditName: z.string(),
         creditUrl: z.url(),
+        // Optional headline shown as live text over the cover's left side.
+        headline: z.string().optional(),
       }),
       seo: z
         .object({
