@@ -95,6 +95,9 @@ const articleUrl = (() => {
   return u.toString();
 })();
 const coverIsHeading = data.cover.heading;
+// Size steps for the cover heading, so long titles and excerpts take less of the image.
+const coverTitleSize = data.title.length > 72 ? "xl" : data.title.length > 55 ? "lg" : "md";
+const coverDekSize = data.excerpt.length > 180 ? "long" : "short";
 const imageUrl = (await getImage({ src: data.cover.src, width: 1200, format: "jpg" })).src;
 const absoluteImageUrl = new URL(imageUrl, siteConfig.siteUrl).toString();
 const authorUrl = new URL(authorHref(data.author.name), siteConfig.siteUrl).toString();
@@ -252,7 +255,7 @@ const tocFiltered = toc.filter(
             )}
           </figure>
           {coverIsHeading && (
-            <div class="article-fg-cover-copy">
+            <div class="article-fg-cover-copy" data-title-size={coverTitleSize} data-dek-size={coverDekSize}>
               <a href={categoryHref} class="article-fg-cover-category"><span>{data.category}</span></a>
               <h1 class="article-fg-cover-title"><span>{data.title}</span></h1>
               <p class="article-fg-cover-dek"><span>{data.excerpt}</span></p>
@@ -1048,6 +1051,14 @@ const tocFiltered = toc.filter(
     text-wrap: balance;
   }
 
+  .article-fg-cover-copy[data-title-size="lg"] .article-fg-cover-title {
+    font-size: 1.75rem;
+  }
+
+  .article-fg-cover-copy[data-title-size="xl"] .article-fg-cover-title {
+    font-size: 1.6rem;
+  }
+
   .article-fg-cover-dek {
     margin: 1rem 0 0;
     font-size: 1.05rem;
@@ -1121,6 +1132,24 @@ const tocFiltered = toc.filter(
 
     .article-fg-cover-dek span {
       padding: 0.2em 0.45em;
+    }
+
+    /* Longer titles step down so they keep clear of the products. */
+    .article-fg-cover-copy[data-title-size="lg"],
+    .article-fg-cover-copy[data-title-size="xl"] {
+      width: 42%;
+    }
+
+    .article-fg-cover-copy[data-title-size="lg"] .article-fg-cover-title {
+      font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+    }
+
+    .article-fg-cover-copy[data-title-size="xl"] .article-fg-cover-title {
+      font-size: clamp(1.6rem, 2.2vw, 1.95rem);
+    }
+
+    .article-fg-cover-copy[data-dek-size="long"] .article-fg-cover-dek {
+      font-size: 0.95rem;
     }
   }
 
