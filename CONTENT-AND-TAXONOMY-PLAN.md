@@ -272,6 +272,11 @@ Put these in `scripts/` and run them in the deploy, so the SEO contract can't si
 
 ## 6. Current categories: what's wrong, and what to add
 
+> **Applied 10 Dec 2026:** the six categories that were never on the live menu and had no products now 301 to their
+> parent (smart-bulbs-2, smart-light-switches-3, smart-light-strips-5 -> smart-lighting-1; smart-air-conditioners-15,
+> smart-humidifiers-17, smart-dehumidifiers-18 -> smart-appliances1718384391-7618), via `categoryRedirects` in
+> src/config/productCategories.ts. The §6.3 typo is fixed (title only; slug unchanged). The rest of §6 is still open.
+
 The tree is 7 roots and 25 children. It has six real defects.
 
 ### 6.1 Titles and slugs disagree (7 cases)

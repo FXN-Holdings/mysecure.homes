@@ -7,7 +7,7 @@ import rehypeSlug from "rehype-slug";
 import { readFileSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { siteConfig } from "./src/config/site.ts";
-import { productCategories } from "./src/config/productCategories.ts";
+import { productCategories, categoryRedirects } from "./src/config/productCategories.ts";
 import { priceHistoryPlugin } from "./src/lib/price-history-build.mjs";
 
 import node from "@astrojs/node";
@@ -72,6 +72,10 @@ export default defineConfig({
   // deploy.sh builds into dist-new and swaps it in.
   outDir: process.env.OUT_DIR || "./dist",
   redirects: {
+    // Categories folded into their parent (10 Dec 2026, CONTENT-AND-TAXONOMY-PLAN.md §6): permanent.
+    ...Object.fromEntries(
+      Object.entries(categoryRedirects).map(([from, to]) => [`/categories/${from}`, { status: 301, destination: `/categories/${to}/` }]),
+    ),
     "/newsletter": "/",
     "/special-offers": "/",
     "/site-map": "/articles/",

@@ -2,9 +2,9 @@
 // re-run the script and commit the result. Slugs, titles and SEO are verbatim from the export: these are
 // indexed URLs (see url-inventory.tsv) and nothing Google indexed may change.
 //
-// Taxonomy issues (duplicate categories, a typo, title/slug mismatches) are tracked in
-// CONTENT-AND-TAXONOMY-PLAN.md §6 and deliberately NOT applied here yet -- that is a 301-worthy slug
-// change, not a content fix.
+// Taxonomy issues are tracked in CONTENT-AND-TAXONOMY-PLAN.md §6. Applied by hand on 10 Dec 2026 (re-running the
+// script would also undo the later SEO text fixes): six categories without products now 301 to their parent
+// (categoryRedirects), and the "Outoor" typo in the security-lighting title is fixed. Slugs and SEO are unchanged.
 export interface ProductCategory {
   slug: string;
   parentSlug: string | null;
@@ -14,6 +14,17 @@ export interface ProductCategory {
   contentBottom: string;
   seo: { title: string; description: string };
 }
+
+/** Old category slugs -> the category they now 301 to (wired into astro.config.mjs). Decided 10 Dec 2026, see
+ * CONTENT-AND-TAXONOMY-PLAN.md §6: never on the live menu, no products; climate and light strips are off-topic (§6.4). */
+export const categoryRedirects: Record<string, string> = {
+  "smart-bulbs-2": "smart-lighting-1",
+  "smart-light-switches-3": "smart-lighting-1",
+  "smart-light-strips-5": "smart-lighting-1",
+  "smart-air-conditioners-15": "smart-appliances1718384391-7618",
+  "smart-humidifiers-17": "smart-appliances1718384391-7618",
+  "smart-dehumidifiers-18": "smart-appliances1718384391-7618",
+};
 
 export const productCategories: ProductCategory[] = [
   {
@@ -32,37 +43,6 @@ export const productCategories: ProductCategory[] = [
     },
   },
   {
-    slug: "smart-bulbs-2",
-    parentSlug: "smart-lighting-1",
-    title: "Smart Light Bulbs",
-    subtitle:
-      "Illuminate Your Home with Cutting-Edge Smart Bulbs for a Smarter, More Energy-Efficient Lifestyle",
-    contentTop:
-      "<p>Making your home smarter and more convenient has never been easier with smart bulbs! These energy-efficient bulbs are not only cost-effective, but they can also be controlled through your smartphone, voice assistants, or even motion sensors. With a variety of options to choose from, including color-changing and dimmable bulbs, you can create the perfect ambience for any occasion. Upgrade your home today with these innovative and easy-to-install Smart Bulbs for a brighter and more sustainable future.</p>",
-    contentBottom:
-      "<p>Smart bulbs are a revolutionary addition to homes. They are designed to be remotely accessed and controlled via mobile devices or voice assistants like Amazon Alexa and Google Home. These bulbs offer convenience by allowing users to turn lights on or off, dim them, or change their color with minimal effort. They can also be automated to fit the user's lifestyle, making it easy to adjust the lighting to their preferred levels at any given time.</p>\n\n<p>In addition to convenience, smart bulbs are also energy-efficient, reducing energy consumption while still providing optimum brightness in a room. Traditional light bulbs emit heat, which reduces their lifespan and can increase a home's temperature. Smart bulbs are designed with built-in temperature monitors that adjust the bulbs' brightness to reduce heat emissions, thus prolonging the bulbs' lifespan. With smart bulbs, users can also monitor usage, track energy expenditure and cut costs in their monthly energy bill. Smart bulbs are a valuable and practical solution for anyone who wants a modern-day lighting experience that provides comfort, convenience, and efficiency in their home.</p>",
-    seo: {
-      title: "Upgrade Your Home Lighting with Smart Bulbs",
-      description:
-        "Enhance the ambiance of your home with our Smart Bulbs Store Category. Control your lighting from your phone or voice assistant, and save energy. Shop now!",
-    },
-  },
-  {
-    slug: "smart-light-switches-3",
-    parentSlug: "smart-lighting-1",
-    title: "Smart Light Switches",
-    subtitle: "Upgrade Your Home Lighting with Smart Light Switches",
-    contentTop:
-      "<p>Upgrade your home with the latest technology by opting for smart light switches. With the ability to control your lights remotely from your phone or voice-controlled devices, smart light switches offer convenience and energy efficiency. Choose from a variety of styles and features to enhance the ambiance and functionality of your home lighting.</p>",
-    contentBottom:
-      "<p>If you're looking for a convenient way to automate your home, smart light switches are a great place to start. These switches allow you to control your lights with your voice or smartphone, and many also offer additional features, such as dimming and scheduling. Whether you're looking to save energy, increase security, or simply make your life more convenient, smart light switches are a must-have for any modern home.</p>\n\n<p>At our ecommerce store, we carry a wide range of smart light switches to meet your needs. From basic models that let you control your lights from your phone to advanced switches with built-in voice assistants and sensors, we have everything you need to make your home smarter. Our products are top-quality and come from trusted brands in the home automation industry, so you can trust that they'll work seamlessly with the rest of your smart home setup. Browse our selection today and start enjoying the benefits of a smarter home!</p>",
-    seo: {
-      title: "Upgrade Your Home with Smart Light Switches",
-      description:
-        "Upgrade your home with Smart Light Switches. Get convenient control over your home lighting, energy efficiency, and mood-setting. Shop now.",
-    },
-  },
-  {
     slug: "smart-plugs-4",
     parentSlug: null,
     title: "Smart Plugs and Outlets",
@@ -75,21 +55,6 @@ export const productCategories: ProductCategory[] = [
       title: "Shop Smart Plugs and Outlets for Home Automation",
       description:
         "Upgrade your home with the latest smart plugs and outlets! Control devices remotely, save energy, and enhance convenience with our selection.",
-    },
-  },
-  {
-    slug: "smart-light-strips-5",
-    parentSlug: "smart-lighting-1",
-    title: "Smart Light Strips",
-    subtitle: "Illuminate Your Home with the Latest Smart Light Strips Technology",
-    contentTop:
-      "<p>Transforming your home has never been easier with Smart Light Strips. These innovative devices allow you to control the mood and atmosphere of your living spaces at the touch of a button. With an array of customizable colors and settings, you can set the perfect ambiance for any occasion, from movie nights to romantic dinners. Discover the endless possibilities of Smart Light Strips today and bring your home to life.</p>",
-    contentBottom:
-      "<p>Smart light strips are an amazing addition to any home automation system. With the ability to control them via phone or voice assistant, these light strips add a touch of class to any room. This vibrant and energy-efficient lighting solution is perfect for setting the perfect mood for any occasion, from a romantic dinner to a lively party. You can also set your smart light strips to mimic natural lighting, which has been proven to have a positive effect on a person's mood and mental state.</p>\n\n<p>Installation is a breeze with these smart light strips. Affix them to any surface with the provided adhesive tape or mounting brackets, then connect them to your home Wi-Fi network. You can then use the accompanying mobile app to control your smart light strips from anywhere. They also feature a variety of colors, brightness levels, and patterns you can choose from at any time. With easy installation and unparalleled convenience, these smart light strips are an essential element of any smart home setup.</p>",
-    seo: {
-      title: "Brilliantly Illuminate Your Home with Smart Strips",
-      description:
-        "Transform your space with our collection of Smart Light Strips. Easily controlled via your smart device, these LED strips offer customizable ambiance.",
     },
   },
   {
@@ -165,51 +130,6 @@ export const productCategories: ProductCategory[] = [
       title: "Smart Temperature Control for Modern Homes",
       description:
         "Upgrade your home heating system with a Smart Thermostat from our selection. Save energy and money with convenient control options from your smartphone.",
-    },
-  },
-  {
-    slug: "smart-air-conditioners-15",
-    parentSlug: "smart-appliances1718384391-7618",
-    title: "Smart Air Conditioners",
-    subtitle: "Efficient Cooling for Your Smart Home with Smart Air Conditioners",
-    contentTop:
-      "<p>Upgrade your home's cooling system with our selection of smart air conditioners. Say goodbye to traditional manual controls and hello to effortless temperature management from your mobile device. With features like voice control, energy-saving settings, and scheduling capabilities, our smart air conditioners give you ultimate control and convenience.</p>",
-    contentBottom:
-      "<p>Smart air conditioners are game changers in the world of home automation products. With Wi-Fi connectivity, you can control the temperature of your home from anywhere using your smartphone or voice assistants like Amazon's Alexa and Google Assistant. These air conditioners can also learn your patterns and adjust the temperature accordingly, making them more energy efficient and cost-effective in the long run.</p>\n\n<p>Another benefit of smart air conditioners is their compatibility with other home automation systems. For example, you can integrate them with your smart thermostat and have a cohesive management system for all the temperature control in your home. These air conditioners also provide useful information, such as energy usage, and allow for scheduling to ensure that your home is always comfortable, even when you're not there. Upgrade to a smart air conditioner today and enjoy improved energy efficiency, cost savings, and convenience.</p>",
-    seo: {
-      title: "Efficient Cooling with Smart AC Solutions | Home Automation",
-      description:
-        "Experience the ultimate climate control with our Smart Air Conditioners. Monitor and adjust temperature from your phone, and enjoy energy efficiency like never before.",
-    },
-  },
-  {
-    slug: "smart-humidifiers-17",
-    parentSlug: "smart-appliances1718384391-7618",
-    title: "Smart Humidifiers",
-    subtitle: "Revolutionize Your Home Environment with Smart Humidifiers",
-    contentTop:
-      "<p>Transform your home into a comfortable oasis with smart humidifiers. Experience optimal indoor air quality and improved breathing with advanced humidification technology. With features like adjustable mist settings, automatic shut-off, and remote control operation, these smart humidifiers offer convenience and efficiency for your daily life.</p>",
-    contentBottom:
-      "<p>Smart humidifiers are the perfect addition to your smart home setup. These humidifiers can be controlled using your voice or smart device, and can even be scheduled to turn on and off at specific times. They also come with advanced features such as humidity sensors, filter replacements reminders, and automatic shutdown when the water tank is empty. With smart humidifiers, you can create a healthy and comfortable environment in your home without lifting a finger.</p>\n\n<p>If you're looking for a smart humidifier, we have a wide selection to choose from. Our products range from ultrasonic humidifiers to evaporative ones, and from small portable units to large room humidifiers. Some of our most popular products include the smart humidifiers from Dyson, Honeywell, and TaoTronics. These products are not only effective at maintaining the right level of humidity in your home, but they're also stylish and seamlessly integrate with your smart home ecosystem. Browse our selection of smart humidifiers today and enjoy free shipping on select products!</p>",
-    seo: {
-      title: "Intelligent Hydration: Smart Humidifiers for Home Automation",
-      description:
-        "Discover the best selection of smart humidifiers for your home automation needs. Improve air quality and enjoy customizable settings for optimal comfort.",
-    },
-  },
-  {
-    slug: "smart-dehumidifiers-18",
-    parentSlug: "smart-appliances1718384391-7618",
-    title: "Smart Dehumidifiers",
-    subtitle: "The Ultimate Solution for a Dry and Comfortable Home Environment",
-    contentTop:
-      "<p>Experience advanced moisture control in your home with our Smart Dehumidifiers. Utilizing cutting-edge technology and automation, these dehumidifiers intelligently adjust their settings to maintain optimal humidity levels. Enjoy improved air quality, reduced mold growth, and a more comfortable living space with our selection of Smart Dehumidifiers.</p>",
-    contentBottom:
-      "<p>Smart dehumidifiers are a great addition to any home automation system. They use advanced technology to efficiently regulate the humidity levels in your home, ensuring that you and your loved ones remain healthy and comfortable. These dehumidifiers come with a host of features such as mobile app control, voice control, automatic shut-off, and more. With a smart dehumidifier, you can remotely monitor and adjust humidity levels in your home, keep track of energy usage, and receive alerts when the water tank needs to be emptied. </p>\n\n<p>Investing in a smart dehumidifier is a smart choice for those who want to make their home more energy-efficient and comfortable. It helps to reduce your energy bills by only running when necessary and can even help prevent the growth of mold and mildew. Additionally, these dehumidifiers come in a range of sizes and styles, so you can choose one that perfectly fits your needs and complements your home decor. Whether you're looking to upgrade your existing dehumidifier or buy a new one, a smart dehumidifier is certainly an option worth considering!</p>",
-    seo: {
-      title: "Control Humidity with Smart Dehumidifiers: Shop Now!",
-      description:
-        "Keep your home's humidity under control with our range of smart dehumidifiers! Browse our selection of top-quality products and enjoy a healthier living environment.",
     },
   },
   {
@@ -397,7 +317,7 @@ export const productCategories: ProductCategory[] = [
   {
     slug: "security-lighting",
     parentSlug: "outdoor-cameras",
-    title: "Outoor Security Lighting  ",
+    title: "Outdoor Security Lighting",
     subtitle:
       "Illuminate your outdoor space with our range of advanced security lighting solutions",
     contentTop:
