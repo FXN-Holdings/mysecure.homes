@@ -15,7 +15,7 @@ cover:
   src: ./cover.jpg
   heading: true
   social: "./social.jpg"
-  alt: "A Kasa pan-tilt indoor camera, a Veise fingerprint keypad lock and two Ring contact sensors on a green background"
+  alt: "A Kasa pan-tilt indoor camera, a Veise fingerprint keypad lock and two Ring contact sensors on a peach background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/evolving-smart-home-security"
 trending: false

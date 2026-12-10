@@ -15,7 +15,7 @@ cover:
   src: "./cover.jpg"
   heading: true
   social: "./social.jpg"
-  alt: "An eufy solar security camera, a Tapo pan-tilt outdoor camera and a Wyze Cam v4 on a blue background"
+  alt: "An eufy solar security camera, a Tapo pan-tilt outdoor camera and a Wyze Cam v4 on an apricot background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/trusted-smart-home-cameras"
 trending: false

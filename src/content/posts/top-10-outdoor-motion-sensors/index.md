@@ -15,7 +15,7 @@ cover:
   src: "./cover.jpg"
   heading: true
   social: "./social.jpg"
-  alt: "An eufy solar camera, a Wyze Cam v4 and a Philips Hue motion sensor on a violet background"
+  alt: "An eufy solar camera, a Wyze Cam v4 and a Philips Hue motion sensor on a green background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/top-10-outdoor-motion-sensors"
 trending: false
