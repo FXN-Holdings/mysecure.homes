@@ -1,18 +1,25 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
 import NewsletterSignup from "@/components/NewsletterSignup.astro";
-import PostCard from "@/components/PostCard.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { siteConfig } from "@/config/site";
+import { getProductCategory } from "@/config/productCategories";
+import { topicHubs } from "@/config/topicHubs";
+import { descendantSlugs } from "@/lib/categories";
+import { db } from "@/lib/db";
 import {
   categories,
   categoryDescriptions,
   categoryFromSlug,
   categorySeo,
   categorySlug,
+  formatDate,
   getByCategory,
+  getReadMinutes,
+  postSlug,
   visiblePosts,
   type Category,
   type Post,
@@ -32,19 +39,90 @@ interface Props {
 }
 
 const { category, allPosts } = Astro.props;
-const categoryFromUrl = categoryFromSlug(Astro.params.category ?? "");
-const cat = categoryFromUrl ?? category;
-const posts = getByCategory(allPosts, cat);
-const [lead, ...rest] = posts;
-const sideRail = visiblePosts(allPosts)
-  .filter((post) => post.data.category !== cat)
-  .slice(0, 5);
-const countLabel = `${posts.length} ${posts.length === 1 ? "story" : "stories"}, newest first`;
-const title = categorySeo[cat]?.title ?? `${cat} stories`;
+const cat = categoryFromSlug(Astro.params.category ?? "") ?? category;
+const hub = topicHubs[cat];
+const ownPosts = getByCategory(allPosts, cat);
+const isEmpty = ownPosts.length === 0;
+
+// An empty topic shows the guides that already cover its subject, filed under other topics.
+const postsBySlug = new Map(allPosts.map((post) => [postSlug(post), post]));
+const closestPosts = (hub.closest?.guides ?? [])
+  .map((slug) => postsBySlug.get(slug))
+  .filter((post): post is Post => Boolean(post));
+const posts = isEmpty ? closestPosts : ownPosts;
+
+// The intro is editor-written HTML; every guide it links to must exist.
+for (const paragraph of hub.intro ?? []) {
+  for (const [, slug] of paragraph.matchAll(/href="\/articles\/([^/"]+)\/"/g)) {
+    if (!postsBySlug.has(slug)) {
+      throw new Error(
+        `topicHubs["${cat}"].intro links to /articles/${slug}/, which is not a published guide`,
+      );
+    }
+  }
+}
+
+// The questions each guide answers: its section headings, minus the standard closing sections.
+const closingSections = new Set(["sources", "useful resources", "frequently asked questions"]);
+const guides = await Promise.all(
+  posts.map(async (post) => {
+    const { headings } = await render(post);
+    return {
+      post,
+      href: `/articles/${postSlug(post)}/`,
+      minutes: getReadMinutes(post),
+      questions: headings
+        .filter((h) => h.depth === 2 && !closingSections.has(h.text.trim().toLowerCase()))
+        .map((h) => ({ text: h.text, href: `/articles/${postSlug(post)}/#${h.slug}` })),
+    };
+  }),
+);
+const questionCount = guides.reduce((sum, g) => sum + g.questions.length, 0);
+const totalMinutes = guides.reduce((sum, g) => sum + g.minutes, 0);
+const updated = ownPosts[0]?.data.date;
+// The first guide that has questions starts with them open, as a sample of what the finder holds.
+const openIndex = isEmpty ? -1 : guides.findIndex((g) => g.questions.length > 0);
+
+// Price-comparison categories in the product catalog, with how many products each holds.
+const { results: productCountRows } = await db
+  .prepare(
+    `SELECT pc.slug AS slug, COUNT(*) AS count
+     FROM products p JOIN product_categories pc ON pc.id = p.category_id
+     GROUP BY pc.slug`,
+  )
+  .all<{ slug: string; count: number }>();
+const productCountBySlug = new Map(productCountRows.map((row) => [row.slug, Number(row.count)]));
+const shop = hub.shop
+  .map((slug) => {
+    const page = getProductCategory(slug);
+    const count = descendantSlugs(slug).reduce(
+      (sum, s) => sum + (productCountBySlug.get(s) ?? 0),
+      0,
+    );
+    return page && count > 0 ? { href: `/categories/${slug}/`, title: page.title, count } : null;
+  })
+  .filter((entry) => entry !== null);
+
+// Every topic that has guides, for moving sideways between hubs.
+const topics = categories
+  .map((c) => ({
+    category: c,
+    href: `/article-category/${categorySlug(c)}/`,
+    count: allPosts.filter((post) => post.data.category === c).length,
+  }))
+  .filter((t) => t.count > 0 || t.category === cat);
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const readingTime = (minutes: number) =>
+  minutes < 60
+    ? `${minutes} minutes`
+    : `${Math.floor(minutes / 60)} h ${minutes % 60 ? `${minutes % 60} min` : ""}`.trim();
+
+const title = categorySeo[cat]?.title ?? `${cat} guides`;
 const description =
   categorySeo[cat]?.description ??
   categoryDescriptions[cat] ??
-  `Latest ${cat} reporting, analysis, and briefings on ${siteConfig.name}.`;
+  `${cat} guides on ${siteConfig.name}.`;
 const categoryUrl = new URL(
   `/article-category/${categorySlug(cat)}/`,
   siteConfig.siteUrl,
@@ -53,20 +131,17 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: siteConfig.siteUrl,
-    },
+    { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
     {
       "@type": "ListItem",
       position: 2,
-      name: cat,
-      item: categoryUrl,
+      name: "All Topics",
+      item: new URL("/articles/", siteConfig.siteUrl).toString(),
     },
+    { "@type": "ListItem", position: 3, name: cat, item: categoryUrl },
   ],
 };
+const closestTopic = hub.closest?.topic;
 ---
 
 <BaseLayout
@@ -74,54 +149,266 @@ const structuredData = {
   exactTitle={Boolean(categorySeo[cat]?.title)}
   description={description}
   structuredData={structuredData}
+  noindex={isEmpty ? "follow" : false}
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-site px-6 pt-12 lg:px-10">
-      <div class="opener rule-top border-b border-border pt-4 pb-7">
-        <div>
-          <p class="eyebrow text-primary">Category</p>
-          <h1 class="mt-2 font-display text-h1 font-bold">
-            {cat}
-          </h1>
-          <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+    <section class="mx-auto max-w-site px-6 pt-10 lg:px-10">
+      <nav class="eyebrow text-muted-foreground" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-foreground">Home</a>
+        {" / "}
+        <a href="/articles/" class="hover:text-foreground">All Topics</a>
+        {" / "}
+        <span aria-current="page" class="text-foreground">{cat}</span>
+      </nav>
+
+      <div
+        class="hub-head mt-6 grid gap-10 border-b border-border pb-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16"
+      >
+        <div class="min-w-0">
+          <h1 class="font-display text-h1 font-bold tracking-tight text-balance">{cat}</h1>
+          <p class="mt-4 max-w-[60ch] text-pretty text-lg leading-relaxed text-muted-foreground">
             {categoryDescriptions[cat]}
           </p>
-          <p class="eyebrow mt-4 text-muted-foreground">{countLabel}</p>
+          <p class="hub-facts mt-5 text-[0.9375rem] text-muted-foreground">
+            {
+              isEmpty ? (
+                <>
+                  No guides are filed under this topic yet.
+                  {closestTopic && <> The closest are below, from {closestTopic}.</>}
+                </>
+              ) : (
+                <>
+                  <span class="text-foreground">{plural(guides.length, "guide")}</span> answering{" "}
+                  <span class="text-foreground">{plural(questionCount, "question")}</span>, about{" "}
+                  {readingTime(totalMinutes)} of reading.
+                  {updated && (
+                    <>
+                      {" "}
+                      Updated{" "}
+                      <time datetime={updated.toISOString()}>{formatDate(updated, "long")}</time>.
+                    </>
+                  )}
+                </>
+              )
+            }
+          </p>
         </div>
+
+        {
+          shop.length > 0 && (
+            <aside aria-labelledby="hub-shop-heading" class="hub-shop self-start">
+              <h2 id="hub-shop-heading" class="text-[0.9375rem] font-semibold text-foreground">
+                Compare prices
+              </h2>
+              <p class="mt-1 text-[0.875rem] leading-snug text-muted-foreground">
+                Current prices from Amazon, Walmart, eBay and more.
+              </p>
+              <ul class="mt-3">
+                {shop.map((entry) => (
+                  <li>
+                    <a href={entry.href} class="hub-shop-link group">
+                      <span class="font-medium text-foreground group-hover:text-primary">
+                        {entry.title}
+                      </span>
+                      <span class="hub-shop-count">{plural(entry.count, "product")}</span>
+                      <span
+                        class="icon size-4 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary"
+                        style="--icon: url('/icons/arrow-right.svg')"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )
+        }
       </div>
     </section>
 
-    <section class="mx-auto max-w-site px-6 pt-10 lg:px-10">
-      <div class="grid gap-x-8 gap-y-12 lg:grid-cols-[1fr_340px]">
-        <div class="opener space-y-10">
-          {lead && <PostCard post={lead} variant="hero" eager />}
-          <div class="grid-cards col-rules-2 grid gap-x-8 gap-y-10 md:grid-cols-2">
-            {rest.map((post) => <PostCard post={post} />)}
-            {
-              rest.length === 0 && (
-                <p class="text-muted-foreground">More stories are coming soon.</p>
-              )
-            }
-          </div>
-        </div>
-        <aside class="lg:border-l lg:border-border lg:pl-8" aria-labelledby="across-site-heading">
-          <div class="article-rail sticky">
-            <div class="rule-top mb-1 flex items-baseline justify-between gap-4 pt-3">
-              <h2 id="across-site-heading" class="font-display text-xl font-bold">
-                Across the site
-              </h2>
-              <span class="eyebrow text-primary animate-pulse-dot">Live</span>
+    <nav class="mx-auto max-w-site px-6 pt-6 lg:px-10" aria-label="Topics">
+      <ul class="hub-topics">
+        {
+          topics.map((t) => (
+            <li>
+              <a
+                href={t.href}
+                class="hub-topic"
+                aria-current={t.category === cat ? "page" : undefined}
+              >
+                {t.category}
+                {t.count > 0 && <span class="hub-topic-count">{t.count}</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    {
+      hub.intro && !isEmpty && (
+        <section
+          class="mx-auto max-w-site px-6 pt-14 lg:px-10"
+          aria-labelledby="hub-overview-heading"
+        >
+          <div class="grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16">
+            <h2 id="hub-overview-heading" class="font-display text-h3 font-bold">
+              Overview
+            </h2>
+            <div class="hub-intro max-w-[68ch]">
+              {hub.intro.map((paragraph) => (
+                <p set:html={paragraph} />
+              ))}
             </div>
-            {
-              sideRail.map((post, index) => (
-                <PostCard post={post} variant="horizontal" eager={index < 5} />
-              ))
-            }
           </div>
-        </aside>
-      </div>
-    </section>
+        </section>
+      )
+    }
+
+    {
+      guides.length > 0 && (
+        <section
+          class="mx-auto max-w-site px-6 pt-14 lg:px-10"
+          aria-labelledby="hub-guides-heading"
+          data-question-finder
+        >
+          <div class="grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16">
+            <div>
+              <h2 id="hub-guides-heading" class="font-display text-h3 font-bold">
+                {isEmpty ? "Guides that cover it" : "Guides"}
+              </h2>
+              {questionCount > 0 && (
+                <p class="mt-2 text-[0.875rem] leading-snug text-muted-foreground">
+                  Open a guide's questions to jump straight to the answer.
+                </p>
+              )}
+            </div>
+
+            <div class="min-w-0">
+              {questionCount > 0 && (
+                <div class="hub-finder" data-finder-controls hidden>
+                  <label for="hub-finder-input" class="text-[0.9375rem] font-semibold">
+                    Find a question
+                  </label>
+                  <div class="hub-finder-field">
+                    <svg
+                      class="size-4 shrink-0 text-muted-foreground"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="m20 20-3.5-3.5" />
+                    </svg>
+                    <input
+                      id="hub-finder-input"
+                      type="search"
+                      autocomplete="off"
+                      spellcheck="false"
+                      placeholder="e.g. battery, privacy, wiring"
+                      aria-describedby="hub-finder-status"
+                      data-finder-input
+                    />
+                  </div>
+                  <p
+                    id="hub-finder-status"
+                    class="hub-finder-status"
+                    aria-live="polite"
+                    data-finder-status
+                  >
+                    {plural(questionCount, "question")} across {plural(guides.length, "guide")}.
+                  </p>
+                </div>
+              )}
+
+              <ol class="hub-guides" role="list">
+                {guides.map((guide, index) => (
+                  <li class="hub-guide" data-guide>
+                    <a href={guide.href} class="hub-guide-thumb" tabindex="-1" aria-hidden="true">
+                      <Image
+                        src={guide.post.data.cover.src}
+                        alt=""
+                        widths={[192, 288, 384]}
+                        sizes="(min-width: 768px) 12rem, 4.5rem"
+                        loading={index < 2 ? "eager" : "lazy"}
+                        decoding="async"
+                        class="size-full object-cover"
+                      />
+                    </a>
+                    <h3 class="hub-guide-title font-display text-xl leading-snug font-bold text-balance">
+                      <a href={guide.href} class="story-link">
+                        {guide.post.data.title}
+                      </a>
+                    </h3>
+                    <div class="hub-guide-body min-w-0">
+                      <p class="text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
+                        {guide.post.data.excerpt}
+                      </p>
+                      <p class="mt-2 text-[0.8125rem] text-muted-foreground">
+                        {isEmpty && <>{guide.post.data.category} · </>}
+                        <time datetime={guide.post.data.date.toISOString()}>
+                          {formatDate(guide.post.data.date, "long")}
+                        </time>
+                        {" · "}
+                        {guide.minutes} min read
+                      </p>
+                      {guide.questions.length > 0 && (
+                        <details class="hub-qa" open={index === openIndex} data-guide-details>
+                          <summary>
+                            <span data-qa-label>
+                              {plural(guide.questions.length, "question")} this guide answers
+                            </span>
+                            <span class="hub-qa-chevron" aria-hidden="true" />
+                          </summary>
+                          <ul class="hub-qa-list">
+                            {guide.questions.map((q) => (
+                              <li data-question>
+                                <a href={q.href}>{q.text}</a>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <div class="hub-finder-empty" data-finder-empty hidden>
+                <p>
+                  No question here matches “<span data-finder-term />
+                  ”. Try a shorter word, or{" "}
+                  <button
+                    type="button"
+                    class="story-link font-semibold text-primary"
+                    data-finder-clear
+                  >
+                    clear the search
+                  </button>
+                  .
+                </p>
+              </div>
+
+              {isEmpty && closestTopic && (
+                <p class="mt-8 text-[0.9375rem]">
+                  <a
+                    href={`/article-category/${categorySlug(closestTopic)}/`}
+                    class="story-link font-semibold text-primary"
+                  >
+                    All {closestTopic} guides →
+                  </a>
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+      )
+    }
 
     <section class="mx-auto max-w-site px-6 pt-24 lg:px-10">
       <NewsletterSignup />
@@ -129,3 +416,395 @@ const structuredData = {
   </main>
   <SiteFooter />
 </BaseLayout>
+
+<script>
+  // Topic rail: on narrow screens it scrolls sideways, so bring the current topic into view.
+  const rail = document.querySelector<HTMLElement>(".hub-topics");
+  const current = rail?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (rail && current && rail.scrollWidth > rail.clientWidth) {
+    rail.scrollLeft = current.offsetLeft - (rail.clientWidth - current.offsetWidth) / 2;
+  }
+
+  // Question finder: narrows every guide's questions to those matching the search, opening the guides
+  // that have a match and hiding those that don't. Without JavaScript the full list stays visible.
+  const root = document.querySelector<HTMLElement>("[data-question-finder]");
+  const controls = root?.querySelector<HTMLElement>("[data-finder-controls]");
+  const input = root?.querySelector<HTMLInputElement>("[data-finder-input]");
+  const status = root?.querySelector<HTMLElement>("[data-finder-status]");
+  const empty = root?.querySelector<HTMLElement>("[data-finder-empty]");
+
+  if (root && controls && input && status && empty) {
+    controls.hidden = false;
+    const guides = [...root.querySelectorAll<HTMLElement>("[data-guide]")];
+    const defaultStatus = status.textContent ?? "";
+    const initiallyOpen = new Map(
+      guides.map((g) => [
+        g,
+        g.querySelector<HTMLDetailsElement>("[data-guide-details]")?.open ?? false,
+      ]),
+    );
+    const normalise = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
+
+    const apply = () => {
+      const terms = normalise(input.value).split(/\s+/).filter(Boolean);
+      let matches = 0;
+      let guideMatches = 0;
+      for (const guide of guides) {
+        const details = guide.querySelector<HTMLDetailsElement>("[data-guide-details]");
+        const questions = [...guide.querySelectorAll<HTMLElement>("[data-question]")];
+        const label = guide.querySelector<HTMLElement>("[data-qa-label]");
+        if (label) label.dataset.full ??= label.textContent ?? "";
+        if (terms.length === 0) {
+          if (label) label.textContent = label.dataset.full ?? "";
+          guide.hidden = false;
+          questions.forEach((q) => (q.hidden = false));
+          if (details) details.open = initiallyOpen.get(guide) ?? false;
+          continue;
+        }
+        let hits = 0;
+        for (const q of questions) {
+          const text = normalise(q.textContent ?? "");
+          const hit = terms.every((t) => text.includes(t));
+          q.hidden = !hit;
+          if (hit) hits++;
+        }
+        guide.hidden = hits === 0;
+        if (label) label.textContent = `${hits} of ${questions.length} questions match`;
+        if (details) details.open = hits > 0;
+        matches += hits;
+        if (hits > 0) guideMatches++;
+      }
+      const searching = terms.length > 0;
+      empty.hidden = !searching || matches > 0;
+      const term = empty.querySelector("[data-finder-term]");
+      if (term) term.textContent = input.value.trim();
+      status.textContent = !searching
+        ? defaultStatus
+        : matches === 0
+          ? "No matching questions."
+          : `${matches} matching question${matches === 1 ? "" : "s"} in ${guideMatches} guide${guideMatches === 1 ? "" : "s"}.`;
+    };
+
+    input.addEventListener("input", apply);
+    empty.querySelector("[data-finder-clear]")?.addEventListener("click", () => {
+      input.value = "";
+      apply();
+      input.focus();
+    });
+  }
+</script>
+
+<style>
+  .hub-facts {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Compare prices: a quiet list, framed by one hairline above rather than a box. */
+  .hub-shop {
+    border-top: 2px solid var(--foreground);
+    padding-top: 0.875rem;
+  }
+
+  .hub-shop-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9375rem;
+  }
+
+  .hub-shop-count {
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Topic switcher: one scrollable row on small screens, wrapping on wide ones. */
+  .hub-topics {
+    position: relative;
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0 0 0.25rem;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hub-topics::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .hub-topics {
+      flex-wrap: wrap;
+      overflow: visible;
+    }
+  }
+
+  .hub-topic {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    transition:
+      border-color 160ms var(--ease-out),
+      color 160ms var(--ease-out),
+      background-color 160ms var(--ease-out);
+  }
+
+  .hub-topic:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .hub-topic[aria-current="page"] {
+    border-color: var(--foreground);
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  .hub-topic-count {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hub-topic[aria-current="page"] .hub-topic-count {
+    color: color-mix(in srgb, var(--background) 70%, transparent);
+  }
+
+  /* Overview prose. */
+  .hub-intro :global(p) {
+    margin: 0 0 1.1em;
+    line-height: 1.75;
+    color: var(--foreground);
+  }
+
+  .hub-intro :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .hub-intro :global(a) {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, var(--primary) 40%, transparent);
+    transition: text-decoration-color 160ms;
+  }
+
+  .hub-intro :global(a:hover) {
+    text-decoration-color: currentColor;
+  }
+
+  /* Question finder. */
+  .hub-finder {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hub-finder[hidden],
+  .hub-finder-empty[hidden],
+  .hub-guide[hidden],
+  .hub-qa-list li[hidden] {
+    display: none;
+  }
+
+  .hub-finder-field {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    max-width: 32rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    transition: border-color 160ms var(--ease-out);
+  }
+
+  .hub-finder-field:focus-within {
+    border-color: var(--primary);
+    outline: 2px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    outline-offset: 1px;
+  }
+
+  .hub-finder-field input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--foreground);
+    font-size: 1rem;
+    outline: none;
+  }
+
+  .hub-finder-field input::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  .hub-finder-status {
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hub-finder-empty {
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted-foreground);
+  }
+
+  /* Guide rows. */
+  .hub-guides {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Phones: a small thumbnail beside the title, then the summary and questions at full width.
+     Wider: the picture holds the left column and everything else stacks beside it. */
+  .hub-guide {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.75rem 1rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hub-guide-title {
+    align-self: center;
+  }
+
+  .hub-guide-body {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 768px) {
+    .hub-guide {
+      grid-template-columns: 12rem minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      gap: 0.5rem 2rem;
+    }
+
+    .hub-guide-thumb {
+      grid-row: 1 / span 2;
+    }
+
+    .hub-guide-title {
+      align-self: start;
+    }
+
+    .hub-guide-body {
+      grid-column: 2;
+    }
+  }
+
+  .hub-guide-thumb {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--muted);
+  }
+
+  @media (min-width: 768px) {
+    .hub-guide-thumb {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  .hub-guide-thumb :global(img) {
+    transition: transform 400ms var(--ease-out);
+  }
+
+  .hub-guide:hover .hub-guide-thumb :global(img) {
+    transform: scale(1.04);
+  }
+
+  /* A guide's questions, behind a native disclosure. */
+  .hub-qa {
+    margin-top: 1rem;
+  }
+
+  .hub-qa summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 6px;
+    color: var(--primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .hub-qa summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .hub-qa-chevron {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .hub-qa[open] .hub-qa-chevron {
+    transform: translateY(1px) rotate(-135deg);
+  }
+
+  .hub-qa-list {
+    display: grid;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    column-gap: 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    .hub-qa-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .hub-qa-list a {
+    display: block;
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--border);
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    transition: color 160ms;
+  }
+
+  .hub-qa-list a:hover {
+    color: var(--primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hub-topic,
+    .hub-guide-thumb :global(img),
+    .hub-qa-chevron,
+    .hub-finder-field {
+      transition: none;
+    }
+
+    .hub-guide:hover .hub-guide-thumb :global(img) {
+      transform: none;
+    }
+  }
+</style>

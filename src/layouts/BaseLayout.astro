@@ -10,7 +10,8 @@ interface Props {
   description?: string;
   image?: string;
   type?: "website" | "article";
-  noindex?: boolean;
+  /** true: noindex, nofollow. "follow": noindex but let crawlers follow the page's links. */
+  noindex?: boolean | "follow";
   prevUrl?: string;
   nextUrl?: string;
   seoCanonical?: string;
@@ -92,7 +93,14 @@ const BuyButton = Object.values(
       title={`${siteConfig.name} RSS`}
       href={new URL("/rss.xml", siteConfig.siteUrl).toString()}
     />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {
+      noindex && (
+        <meta
+          name="robots"
+          content={noindex === "follow" ? "noindex, follow" : "noindex, nofollow"}
+        />
+      )
+    }
     <meta property="og:locale" content={siteConfig.locale} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={siteConfig.name} />

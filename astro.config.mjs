@@ -7,6 +7,7 @@ import rehypeSlug from "rehype-slug";
 import { readFileSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { siteConfig } from "./src/config/site.ts";
+import { categorySlugs } from "./src/config/categories.ts";
 import { productCategories, categoryRedirects } from "./src/config/productCategories.ts";
 import { priceHistoryPlugin } from "./src/lib/price-history-build.mjs";
 
@@ -28,6 +29,28 @@ for (const dir of readdirSync(new URL("./src/content/posts/", import.meta.url)))
   }
 }
 
+// Article topics with no published guide are noindex (src/pages/article-category/[category].astro), so they
+// stay out of the sitemap too. Read from each article's front matter: category, and draft.
+const postsDir = new URL("./src/content/posts/", import.meta.url);
+const publishedCategories = new Set();
+for (const dir of readdirSync(postsDir)) {
+  for (const file of ["index.md", "index.mdx"]) {
+    let text;
+    try {
+      text = readFileSync(new URL(`${dir}/${file}`, postsDir), "utf8");
+    } catch {
+      continue;
+    }
+    const front = /^---\n([\s\S]*?)\n---/.exec(text)?.[1] ?? "";
+    if (/^draft:\s*true\s*$/m.test(front)) continue;
+    const category = /^category:\s*"?([^"\n]+?)"?\s*$/m.exec(front)?.[1];
+    if (category) publishedCategories.add(category);
+  }
+}
+const emptyTopicPaths = Object.entries(categorySlugs)
+  .filter(([category]) => !publishedCategories.has(category))
+  .map(([, slug]) => `/article-category/${slug}/`);
+
 /** @type {{ products: { slug: string, noindex?: number }[], brands: { slug: string }[] }} */
 const catalog = JSON.parse(readFileSync(new URL("./data/catalog.json", import.meta.url), "utf8"));
 
@@ -42,8 +65,11 @@ export default defineConfig({
         ...catalog.brands.map((b) => `/brands/${b.slug}/`),
         ...productCategories.map((c) => `/categories/${c.slug}/`),
       ].map((path) => siteConfig.siteUrl + path),
-      // Leave out pages that are noindex: the draft home page and the search page.
-      filter: (page) => !page.endsWith("/new-home/") && !page.endsWith("/search/"),
+      // Leave out pages that are noindex: the draft home page, the search page and empty article topics.
+      filter: (page) =>
+        !page.endsWith("/new-home/") &&
+        !page.endsWith("/search/") &&
+        !emptyTopicPaths.some((path) => page.endsWith(path)),
       serialize(item) {
         const m = /\/articles\/([^/]+)\/$/.exec(new URL(item.url).pathname);
         const lastmod = m && articleLastmod.get(m[1]);
