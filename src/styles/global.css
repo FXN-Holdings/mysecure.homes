@@ -63,6 +63,10 @@
   --color-brand-hover: var(--brand-hover);
   --color-primary-soft: var(--primary-soft);
   --color-accent: var(--accent);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-heading: var(--heading);
+  --color-ink: var(--ink);
   --color-footer: var(--footer);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
@@ -111,32 +115,49 @@
 :root {
   color-scheme: light;
 
-  /* Neutral scale. */
-  --background: #ffffff;
-  --background-wash: #f9fafb;
-  --surface: #ffffff;
-  --card: #ffffff;
-  --foreground: #111827;
-  --muted: #f3f4f6;
-  --muted-foreground: #4b5563;
-  --border: #e5e7eb;
-  --border-strong: #d1d5db;
-  --rule: #e5e7eb;
-  --footer: #f9fafb;
+  /* MySecure palette, built from the logo: the shield's blue (hue 257) carries
+     every action and link, and the lettering's orange-red (hue 33) is kept for
+     one job, money: savings badges and the top pick. Neutrals are tinted
+     toward the shield blue so grey never reads as a different brand. All text
+     pairs meet WCAG AA in both schemes. */
+  --background: oklch(0.995 0.002 257);
+  --background-wash: oklch(0.977 0.006 257);
+  --surface: oklch(1 0 0);
+  --card: oklch(1 0 0);
+  --foreground: oklch(0.235 0.035 257);
+  --heading: var(--foreground);
+  --muted: oklch(0.955 0.011 257);
+  --muted-foreground: oklch(0.475 0.026 257);
+  --border: oklch(0.91 0.014 257);
+  --border-strong: oklch(0.85 0.018 257);
+  --rule: oklch(0.91 0.014 257);
+  --footer: oklch(0.965 0.009 257);
 
   /* Brand. `--brand` is the solid fill behind white text and is the same in both
      schemes; `--primary` is the ink used for links and labels, which lightens
      on a dark page so it stays readable. */
-  --brand: #5955d1;
-  --brand-hover: #514dcc;
-  --primary: #5955d1;
-  --primary-foreground: #ffffff;
-  --primary-soft: #f1f0ff;
-  --accent: #ff9b1a;
+  --brand: oklch(0.5 0.14 257);
+  --brand-hover: oklch(0.44 0.13 257);
+  --primary: oklch(0.5 0.14 257);
+  --primary-foreground: oklch(1 0 0);
+  --primary-soft: oklch(0.955 0.024 257);
 
-  --elev-sm: 0 1px 2px rgb(0 0 0 / 5%);
-  --elev-md: 0 6px 20px rgb(35 33 89 / 10%);
-  --elev-lg: 0 10px 30px rgb(35 33 89 / 16%);
+  /* Signal: the logo's orange-red. `--signal` is a fill behind white text,
+     `--signal-ink` is the same colour as text on the page. */
+  --signal: oklch(0.565 0.2 33);
+  --signal-ink: oklch(0.535 0.19 33);
+  --accent: var(--signal);
+
+  /* Status inks: pros and checks, cons and caveats. */
+  --success-ink: oklch(0.5 0.12 150);
+  --warning-ink: oklch(0.5 0.12 60);
+
+  /* Fixed ink for chips and overlays that sit on photographs. */
+  --ink: oklch(0.235 0.035 257);
+
+  --elev-sm: 0 1px 2px oklch(0.235 0.035 257 / 6%);
+  --elev-md: 0 6px 20px oklch(0.3 0.06 257 / 10%);
+  --elev-lg: 0 10px 30px oklch(0.3 0.06 257 / 16%);
 
   --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-sans);
@@ -157,43 +178,51 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #111827;
-  --background-wash: #1b2232;
-  --surface: #111827;
-  --card: #222324;
-  --foreground: #e5e7eb;
-  --muted: #1f2937;
-  --muted-foreground: #9ca3af;
-  --border: #313131;
-  --border-strong: #4b5563;
-  --rule: #374151;
-  --footer: #0a0a0a;
-  --primary: #9895ff;
-  --primary-soft: rgb(123 119 228 / 14%);
-  --elev-sm: 0 1px 2px rgb(0 0 0 / 40%);
-  --elev-md: 0 6px 20px rgb(0 0 0 / 45%);
-  --elev-lg: 0 10px 30px rgb(0 0 0 / 60%);
+  --background: oklch(0.195 0.024 257);
+  --background-wash: oklch(0.22 0.026 257);
+  --surface: oklch(0.195 0.024 257);
+  --card: oklch(0.235 0.028 257);
+  --foreground: oklch(0.93 0.012 257);
+  --heading: oklch(0.985 0.006 257);
+  --muted: oklch(0.265 0.03 257);
+  --muted-foreground: oklch(0.75 0.024 257);
+  --border: oklch(0.32 0.03 257);
+  --border-strong: oklch(0.4 0.032 257);
+  --rule: oklch(0.32 0.03 257);
+  --footer: oklch(0.17 0.022 257);
+  --primary: oklch(0.765 0.11 257);
+  --primary-soft: oklch(0.765 0.11 257 / 14%);
+  --signal-ink: oklch(0.73 0.15 38);
+  --success-ink: oklch(0.78 0.14 150);
+  --warning-ink: oklch(0.8 0.12 75);
+  --elev-sm: 0 1px 2px oklch(0.1 0.02 257 / 40%);
+  --elev-md: 0 6px 20px oklch(0.1 0.02 257 / 45%);
+  --elev-lg: 0 10px 30px oklch(0.1 0.02 257 / 60%);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --background: #111827;
-    --background-wash: #1b2232;
-    --surface: #111827;
-    --card: #222324;
-    --foreground: #e5e7eb;
-    --muted: #1f2937;
-    --muted-foreground: #9ca3af;
-    --border: #313131;
-    --border-strong: #4b5563;
-    --rule: #374151;
-    --footer: #0a0a0a;
-    --primary: #9895ff;
-    --primary-soft: rgb(123 119 228 / 14%);
-    --elev-sm: 0 1px 2px rgb(0 0 0 / 40%);
-    --elev-md: 0 6px 20px rgb(0 0 0 / 45%);
-    --elev-lg: 0 10px 30px rgb(0 0 0 / 60%);
+    --background: oklch(0.195 0.024 257);
+    --background-wash: oklch(0.22 0.026 257);
+    --surface: oklch(0.195 0.024 257);
+    --card: oklch(0.235 0.028 257);
+    --foreground: oklch(0.93 0.012 257);
+    --heading: oklch(0.985 0.006 257);
+    --muted: oklch(0.265 0.03 257);
+    --muted-foreground: oklch(0.75 0.024 257);
+    --border: oklch(0.32 0.03 257);
+    --border-strong: oklch(0.4 0.032 257);
+    --rule: oklch(0.32 0.03 257);
+    --footer: oklch(0.17 0.022 257);
+    --primary: oklch(0.765 0.11 257);
+    --primary-soft: oklch(0.765 0.11 257 / 14%);
+    --signal-ink: oklch(0.73 0.15 38);
+    --success-ink: oklch(0.78 0.14 150);
+    --warning-ink: oklch(0.8 0.12 75);
+    --elev-sm: 0 1px 2px oklch(0.1 0.02 257 / 40%);
+    --elev-md: 0 6px 20px oklch(0.1 0.02 257 / 45%);
+    --elev-lg: 0 10px 30px oklch(0.1 0.02 257 / 60%);
   }
 }
 
@@ -286,7 +315,7 @@ video {
   }
 
   :root[data-theme="dark"] :is(h1, h2, h3, h4, h5, h6) {
-    color: #ffffff;
+    color: var(--heading);
   }
 }
 
@@ -366,8 +395,8 @@ video {
 }
 
 .category-chip-on-image {
-  background: #111827;
-  color: #fff;
+  background: var(--ink);
+  color: oklch(1 0 0);
 }
 
 a:hover .category-chip:not(.category-chip-on-image) {
@@ -822,7 +851,7 @@ html.has-open-search .site-topbar {
   position: absolute;
   inset: 0;
   border: 0;
-  background: rgb(0 0 0 / 50%);
+  background: oklch(0.18 0.03 257 / 55%);
   cursor: default;
   backdrop-filter: blur(2px);
 }
@@ -1083,7 +1112,7 @@ html.has-open-menu .mobile-menu-label-close {
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: rgb(0 0 0 / 50%);
+  background: oklch(0.18 0.03 257 / 55%);
 }
 
 .mobile-menu-backdrop[hidden] {

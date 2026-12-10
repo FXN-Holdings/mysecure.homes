@@ -944,8 +944,8 @@ const tocFiltered = toc.filter(
     height: 2.5rem;
     flex-shrink: 0;
     border-radius: 50%;
-    background: var(--primary);
-    color: #fff;
+    background: var(--brand);
+    color: var(--primary-foreground);
     font-size: 1rem;
     font-weight: 700;
     line-height: 1;
@@ -1198,12 +1198,12 @@ const tocFiltered = toc.filter(
   }
 
   :root[data-theme="dark"] .article-fg-toc {
-    border-top-color: #93aed8;
+    border-top-color: var(--primary);
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .article-fg-toc {
-      border-top-color: #93aed8;
+      border-top-color: var(--primary);
     }
   }
 
@@ -1273,19 +1273,19 @@ const tocFiltered = toc.filter(
   .fg-panel {
     overflow: hidden;
     border-radius: 12px;
-    background: #ffffff;
-    box-shadow: 0 1px 3px rgba(26, 39, 68, 0.08), 0 4px 16px rgba(26, 39, 68, 0.06);
+    background: var(--card);
+    box-shadow: 0 1px 3px oklch(0.3 0.06 257 / 8%), 0 4px 16px oklch(0.3 0.06 257 / 6%);
   }
 
   :root[data-theme="dark"] .fg-panel {
-    background: var(--foreground);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border);
+    box-shadow: var(--elev-sm);
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .fg-panel {
-      background: var(--foreground);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      box-shadow: var(--elev-sm);
     }
   }
 
@@ -1314,18 +1314,18 @@ const tocFiltered = toc.filter(
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.85rem;
-    border-bottom: 1px solid rgba(26, 39, 68, 0.1);
+    border-bottom: 1px solid var(--border);
   }
 
   :root[data-theme="dark"] .fg-panel-stats,
   :root[data-theme="dark"] .fg-panel-toc {
-    border-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--border);
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .fg-panel-stats,
     :root:not([data-theme="light"]) .fg-panel-toc {
-      border-color: rgba(255, 255, 255, 0.1);
+      border-color: var(--border);
     }
   }
 
@@ -1347,12 +1347,12 @@ const tocFiltered = toc.filter(
   }
 
   :root[data-theme="dark"] .fg-panel-stat dd {
-    color: #d8e4f8;
+    color: var(--foreground);
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .fg-panel-stat dd {
-      color: #d8e4f8;
+      color: var(--foreground);
     }
   }
 
@@ -1368,7 +1368,7 @@ const tocFiltered = toc.filter(
 
   .fg-panel-toc {
     padding: 1rem 1.25rem;
-    border-top: 1px solid rgba(26, 39, 68, 0.1);
+    border-top: 1px solid var(--border);
   }
 
   .fg-panel-toc-heading {
@@ -1393,17 +1393,17 @@ const tocFiltered = toc.filter(
     align-items: baseline;
     gap: 0.5rem;
     padding: 0.3rem 0;
-    border-bottom: 1px dotted rgba(26, 39, 68, 0.12);
+    border-bottom: 1px dotted var(--border);
     font-size: 0.8125rem !important;
   }
 
   :root[data-theme="dark"] .fg-panel-toc-list li {
-    border-bottom-color: rgba(255, 255, 255, 0.1);
+    border-bottom-color: var(--border);
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .fg-panel-toc-list li {
-      border-bottom-color: rgba(255, 255, 255, 0.1);
+      border-bottom-color: var(--border);
     }
   }
 
@@ -1428,12 +1428,12 @@ const tocFiltered = toc.filter(
   }
 
   :root[data-theme="dark"] .fg-panel-toc-list li a {
-    color: #c8d4e8;
+    color: var(--foreground);
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .fg-panel-toc-list li a {
-      color: #c8d4e8;
+      color: var(--foreground);
     }
   }
 
@@ -1451,13 +1451,8 @@ const tocFiltered = toc.filter(
     border: 1px solid var(--fg-border, var(--border));
     border-radius: 12px;
     overflow: hidden;
-    background: #ffffff;
-    box-shadow: 0 1px 4px rgba(26, 39, 68, 0.07);
-  }
-
-  :root[data-theme="dark"] .article-body :global(.product-box),
-  .article-body :global(.product-box) {
-    background: #ffffff;
+    background: var(--card);
+    box-shadow: var(--elev-sm);
   }
 
   .article-body :global(.product-box-header) {
@@ -1465,7 +1460,7 @@ const tocFiltered = toc.filter(
     gap: 1rem;
     align-items: flex-start;
     padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid rgba(26, 39, 68, 0.1);
+    border-bottom: 1px solid var(--border);
   }
 
   .article-body :global(.product-box-media) {
@@ -1473,8 +1468,8 @@ const tocFiltered = toc.filter(
     width: 7rem;
     height: 7rem;
     border-radius: 8px;
-    border: 1px solid rgba(26, 39, 68, 0.08);
-    background: #f4f6fa;
+    border: 1px solid var(--border);
+    background: oklch(1 0 0);
     overflow: hidden;
   }
 
@@ -1498,16 +1493,17 @@ const tocFiltered = toc.filter(
     padding: 0.15rem 0.65rem;
     border-radius: 20px;
     background: var(--foreground);
-    color: #fff;
+    color: var(--background);
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 
-  /* TOP PICK gets signal red */
+  /* TOP PICK gets the signal orange-red from the logo */
   .article-body :global([data-rank="1"] .product-box-rank) {
-    background: var(--primary);
+    background: var(--signal);
+    color: oklch(1 0 0);
   }
 
   .article-body :global(.product-box p) {
@@ -1548,13 +1544,13 @@ const tocFiltered = toc.filter(
     display: grid;
     grid-template-columns: 1fr 1fr;
     padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid rgba(26, 39, 68, 0.1);
+    border-bottom: 1px solid var(--border);
     gap: 1.25rem;
   }
 
   .article-body :global(.product-box-cons) {
     padding-left: 1.25rem;
-    border-left: 1px solid rgba(26, 39, 68, 0.1);
+    border-left: 1px solid var(--border);
   }
 
   .article-body :global(.product-box-col-heading) {
@@ -1571,7 +1567,7 @@ const tocFiltered = toc.filter(
   }
 
   .article-body :global(.product-box-col-heading--cons) {
-    color: #92400e;
+    color: var(--warning-ink);
   }
 
   .article-body :global(.product-box-points) {
@@ -1599,7 +1595,7 @@ const tocFiltered = toc.filter(
 
   .article-body :global(.product-box-cons-points li::before) {
     content: "–";
-    color: #92400e;
+    color: var(--warning-ink);
     font-weight: 700;
   }
 
@@ -1608,13 +1604,13 @@ const tocFiltered = toc.filter(
     background: var(--surface);
   }
 
-  .article-body :global(.product-box-cta) {
+  .article-fg-body .article-body :global(a.product-box-cta) {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
     padding: 0.6rem 1.25rem;
-    background: var(--primary);
-    color: var(--primary-foreground, #fff);
+    background: var(--brand);
+    color: var(--primary-foreground);
     border-radius: 8px;
     font-size: 0.875rem;
     font-weight: 600;
@@ -1622,9 +1618,9 @@ const tocFiltered = toc.filter(
     transition: background-color 200ms;
   }
 
-  .article-body :global(.product-box-cta:hover) {
-    background: color-mix(in srgb, var(--primary) 85%, var(--foreground));
-    color: var(--primary-foreground, #fff);
+  .article-fg-body .article-body :global(a.product-box-cta:hover) {
+    background: var(--brand-hover);
+    color: var(--primary-foreground);
     text-decoration: none;
   }
 
@@ -1636,7 +1632,7 @@ const tocFiltered = toc.filter(
     .article-body :global(.product-box-cons) {
       padding-left: 0;
       border-left: none;
-      border-top: 1px solid rgba(26, 39, 68, 0.1);
+      border-top: 1px solid var(--border);
       padding-top: 1rem;
     }
 
@@ -1760,7 +1756,7 @@ const tocFiltered = toc.filter(
     left: 0.2rem;
     top: 0.05em;
     font-size: 0.95em;
-    color: #4ade80;
+    color: var(--success-ink);
     font-weight: 700;
   }
 
@@ -1977,7 +1973,7 @@ const tocFiltered = toc.filter(
     flex-shrink: 0;
     border-radius: 50%;
     background-color: var(--brand);
-    color: #fff;
+    color: var(--primary-foreground);
     font-size: 1.125rem;
     font-weight: 700;
     line-height: 1;
@@ -1994,7 +1990,7 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-body ::-webkit-scrollbar-thumb {
-    background: rgba(26, 39, 68, 0.2);
+    background: var(--border-strong);
     border-radius: 4px;
   }
 

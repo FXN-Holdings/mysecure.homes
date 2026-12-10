@@ -110,9 +110,9 @@ const catCls = (cat: string): string =>
     background: linear-gradient(
       to bottom,
       transparent 0%,
-      rgb(17 24 39 / 15%) 35%,
-      rgb(17 24 39 / 65%) 68%,
-      rgb(17 24 39 / 88%) 100%
+      oklch(0.2 0.035 257 / 15%) 35%,
+      oklch(0.2 0.035 257 / 65%) 68%,
+      oklch(0.2 0.035 257 / 88%) 100%
     );
   }
 
@@ -174,7 +174,7 @@ const catCls = (cat: string): string =>
     background: var(--background); color: var(--foreground);
     transition: background-color .2s;
   }
-  .nh-nl-btn:hover { background: #f1f0ff; }
+  .nh-nl-btn:hover { background: var(--muted); }
 
   :is(.nh-global, .nh-ai, .nh-market, .nh-ev, .nh-science, .nh-startup) { color: var(--primary); }
 
