@@ -94,6 +94,7 @@ const articleUrl = (() => {
     u.pathname += "/";
   return u.toString();
 })();
+const coverIsHeading = Boolean(data.cover.headline);
 const imageUrl = (await getImage({ src: data.cover.src, width: 1200, format: "jpg" })).src;
 const absoluteImageUrl = new URL(imageUrl, siteConfig.siteUrl).toString();
 const authorUrl = new URL(authorHref(data.author.name), siteConfig.siteUrl).toString();
@@ -176,7 +177,11 @@ const tocFiltered = toc.filter(
           </nav>
         </div>
 
-        {/* Title zone */}
+        {/* Title zone. Hidden when the cover carries its own headline: the cover
+            becomes the heading section and the title stays for screen readers. */}
+        {coverIsHeading ? (
+          <h1 class="sr-only">{data.title}</h1>
+        ) : (
         <div class="mx-auto max-w-site px-5 pt-7 pb-10 sm:px-6 lg:px-10">
           <div class="mx-auto max-w-[52rem]">
             {/* Category chip — navigational, signal red accent */}
@@ -225,10 +230,11 @@ const tocFiltered = toc.filter(
             </div>
           </div>
         </div>
+        )}
 
         {/* Cover image — rounded, contained, figcaption below */}
         <div class="mx-auto max-w-site px-5 sm:px-6 lg:px-10">
-          <figure class="article-fg-cover-figure">
+          <figure class:list={["article-fg-cover-figure", coverIsHeading && "is-heading"]}>
             <Image
               src={data.cover.src}
               alt={data.cover.alt}
@@ -982,6 +988,10 @@ const tocFiltered = toc.filter(
     .article-fg-cover-figure {
       margin-top: 3rem;
     }
+  }
+
+  .article-fg-cover-figure.is-heading {
+    margin-top: 1.25rem;
   }
 
   .article-fg-cover-img {
