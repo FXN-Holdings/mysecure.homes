@@ -14,6 +14,7 @@ tags: []
 cover:
   src: "./cover.jpg"
   heading: true
+  social: "./social.jpg"
   alt: "A Tapo indoor camera and an eufy solar camera on a teal background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/must-watch-security-films"

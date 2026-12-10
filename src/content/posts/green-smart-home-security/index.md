@@ -14,6 +14,7 @@ tags: []
 cover:
   src: "./cover.jpg"
   heading: true
+  social: "./social.jpg"
   alt: "An eufy solar security camera and a Philips Hue motion sensor on a green background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/green-smart-home-security"

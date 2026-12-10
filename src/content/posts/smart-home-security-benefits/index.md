@@ -14,6 +14,7 @@ tags: []
 cover:
   src: ./cover.jpg
   heading: true
+  social: "./social.jpg"
   alt: "An aosu video doorbell, a Tapo pan-tilt outdoor camera and a Schlage keypad lock on a blue-violet background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-home-security-benefits"

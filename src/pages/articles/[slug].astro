@@ -100,6 +100,10 @@ const coverTitleSize = data.title.length > 72 ? "xl" : data.title.length > 55 ? 
 const coverDekSize = data.excerpt.length > 180 ? "long" : "short";
 const imageUrl = (await getImage({ src: data.cover.src, width: 1200, format: "jpg" })).src;
 const absoluteImageUrl = new URL(imageUrl, siteConfig.siteUrl).toString();
+// Social previews use the share card, which carries the title, when the post has one.
+const socialImageUrl = data.cover.social
+  ? new URL((await getImage({ src: data.cover.social, width: 1200, height: 630, format: "jpg" })).src, siteConfig.siteUrl).toString()
+  : absoluteImageUrl;
 const authorUrl = new URL(authorHref(data.author.name), siteConfig.siteUrl).toString();
 const structuredData = [
   {
@@ -153,7 +157,7 @@ const tocFiltered = toc.filter(
   title={data.seo?.title ?? data.title}
   exactTitle={Boolean(data.seo?.title)}
   description={data.seo?.description ?? data.excerpt}
-  image={absoluteImageUrl}
+  image={socialImageUrl}
   type="article"
   structuredData={structuredData}
   seoCanonical={articleUrl}

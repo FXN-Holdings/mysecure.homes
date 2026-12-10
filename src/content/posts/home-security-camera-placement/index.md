@@ -14,6 +14,7 @@ tags: []
 cover:
   src: "./cover.jpg"
   heading: true
+  social: "./social.jpg"
   alt: "A Ring video doorbell, a Tapo indoor camera and an eufy solar outdoor camera on an amber background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/home-security-camera-placement"

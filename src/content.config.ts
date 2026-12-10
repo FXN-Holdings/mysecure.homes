@@ -24,6 +24,9 @@ const posts = defineCollection({
         // Use the cover as the page heading: category, title and excerpt sit
         // over the image's left column on wider screens, under it on phones.
         heading: z.boolean().default(false),
+        // Optional 1200x630 share card (cover plus category and title) used
+        // for og:image and twitter:image. Without it the cover is shared.
+        social: image().optional(),
       }),
       seo: z
         .object({
