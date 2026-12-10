@@ -997,6 +997,12 @@ const tocFiltered = toc.filter(
     margin-top: 1.25rem;
   }
 
+  /* Products sit on the right of heading covers; keep them in frame when a
+     narrower screen crops the sides. */
+  .article-fg-cover-figure.is-heading .article-fg-cover-img {
+    object-position: right center;
+  }
+
   .article-fg-cover-img {
     display: block;
     width: 100%;
@@ -1013,8 +1019,8 @@ const tocFiltered = toc.filter(
     }
   }
 
-  /* Cover as heading section. Phones: category, title and excerpt stack
-     under the image. 768px and up: they sit over the image's left column,
+  /* Cover as heading section. Phones and tablets: category, title and
+     excerpt stack under the image. 1024px and up: they sit over the image's left column,
      each line on an ink block that inverts with the theme. */
   .article-fg-cover-copy {
     margin-top: 1.5rem;
@@ -1049,7 +1055,15 @@ const tocFiltered = toc.filter(
     color: var(--muted-foreground);
   }
 
-  @media (min-width: 768px) {
+  /* Tablets: show the whole heading cover, since the text sits below it. */
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    .article-fg-cover-figure.is-heading .article-fg-cover-img {
+      aspect-ratio: 16 / 9;
+      height: auto;
+    }
+  }
+
+  @media (min-width: 1024px) {
     .article-fg-cover-hero {
       position: relative;
     }
