@@ -1,12 +1,12 @@
 /**
  * The product tables (schema.sql), loaded into memory from data/catalog.json when the server starts.
- * That file is written from AtroPIM by pim.fxnstudio.com sync/bin/export-mysecure.mjs. Do not edit it by hand.
+ * That file is written from Directus by pim.fxnstudio.com sync/bin/export-mysecure.mjs --from-directus (since 10 Dec 2026). Do not edit it by hand.
  * `db` has the same prepare().bind().first()/all() calls as Cloudflare D1, so the pages' queries did not change.
  */
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import catalog from "../../data/catalog.json";
 // Local background-removed images (scripts/bulk-remove-product-bg.mjs), keyed by product slug.
-// Kept out of catalog.json since that file is overwritten on every AtroPIM sync.
+// Kept out of catalog.json since that file is overwritten on every catalog export.
 import imageOverrides from "../../data/product-image-overrides.json";
 
 const overriddenImageUrl = (
