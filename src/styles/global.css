@@ -1343,3 +1343,10 @@ h2[id]:not([class]) {
   letter-spacing: -0.7px;
   font-size: 1.5rem;
 }
+
+/* Heading covers keep their products on the right of the 16:9 image and
+   leave the left for the article title, so cards and thumbnails that crop
+   them anchor right instead of centring on empty gradient. */
+img[data-cover-heading] {
+  object-position: right center;
+}

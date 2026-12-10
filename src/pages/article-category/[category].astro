@@ -331,7 +331,7 @@ const closestTopic = hub.closest?.topic;
                   <li class="hub-guide" data-guide>
                     <a href={guide.href} class="hub-guide-thumb" tabindex="-1" aria-hidden="true">
                       <Image
-                        src={guide.post.data.cover.src}
+                        src={guide.post.data.cover.src} data-cover-heading={guide.post.data.cover.heading ? "" : undefined} position={guide.post.data.cover.heading ? "right" : undefined}
                         alt=""
                         widths={[192, 288, 384]}
                         sizes="(min-width: 768px) 12rem, 4.5rem"

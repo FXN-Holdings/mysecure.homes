@@ -237,7 +237,7 @@ const tocFiltered = toc.filter(
         <div class:list={["mx-auto max-w-site px-5 sm:px-6 lg:px-10", coverIsHeading && "article-fg-cover-hero"]}>
           <figure class:list={["article-fg-cover-figure", coverIsHeading && "is-heading"]}>
             <Image
-              src={data.cover.src}
+              src={data.cover.src} data-cover-heading={data.cover.heading ? "" : undefined} position={data.cover.heading ? "right" : undefined}
               alt={data.cover.alt}
               widths={[640, 960, 1200, 1600, 2000]}
               sizes="(min-width: 1328px) 1240px, calc(100vw - 2.5rem)"
@@ -349,7 +349,7 @@ const tocFiltered = toc.filter(
                       >
                         <div class="article-prevnext-thumb">
                           <Image
-                            src={previousPost.data.cover.src}
+                            src={previousPost.data.cover.src} data-cover-heading={previousPost.data.cover.heading ? "" : undefined} position={previousPost.data.cover.heading ? "right" : undefined}
                             alt={previousPost.data.cover.alt}
                             widths={[160, 320]}
                             sizes="80px"
@@ -376,7 +376,7 @@ const tocFiltered = toc.filter(
                         </div>
                         <div class="article-prevnext-thumb">
                           <Image
-                            src={nextPost.data.cover.src}
+                            src={nextPost.data.cover.src} data-cover-heading={nextPost.data.cover.heading ? "" : undefined} position={nextPost.data.cover.heading ? "right" : undefined}
                             alt={nextPost.data.cover.alt}
                             widths={[160, 320]}
                             sizes="80px"
@@ -435,7 +435,7 @@ const tocFiltered = toc.filter(
                               </p>
                             </div>
                             <Image
-                              src={guide.data.cover.src}
+                              src={guide.data.cover.src} data-cover-heading={guide.data.cover.heading ? "" : undefined} position={guide.data.cover.heading ? "right" : undefined}
                               alt={guide.data.cover.alt}
                               widths={[108, 216]}
                               sizes="108px"
@@ -508,7 +508,7 @@ const tocFiltered = toc.filter(
                               <article class="fp-card">
                                 <div class="fp-media">
                                   <Image
-                                    src={featured.data.cover.src}
+                                    src={featured.data.cover.src} data-cover-heading={featured.data.cover.heading ? "" : undefined} position={featured.data.cover.heading ? "right" : undefined}
                                     alt=""
                                     widths={[360, 480, 640]}
                                     sizes="(min-width: 1024px) 336px, calc(100vw - 3rem)"
@@ -1075,11 +1075,19 @@ const tocFiltered = toc.filter(
   }
 
   @media (min-width: 1024px) {
+    /* Heading covers are shorter than plain covers: the crop trims empty
+       gradient above and below the products (they sit within 16-76% of
+       the 16:9 source), so the products fill more of the frame. */
     .article-fg-cover-hero {
+      --cover-h: 520px;
       position: relative;
     }
 
-    /* Spans the image's 650px band (figure margin-top 1.25rem) so the copy
+    .article-fg-cover-figure.is-heading .article-fg-cover-img {
+      height: var(--cover-h);
+    }
+
+    /* Spans the image band (figure margin-top 1.25rem) so the copy
        centres on the image, not on image plus credit line. */
     .article-fg-cover-copy {
       position: absolute;
@@ -1090,7 +1098,7 @@ const tocFiltered = toc.filter(
       align-items: flex-start;
       justify-content: center;
       width: 50%;
-      height: 650px;
+      height: var(--cover-h);
       margin: 0;
     }
 

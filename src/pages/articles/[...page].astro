@@ -400,7 +400,7 @@ const structuredData: Record<string, unknown>[] = [
                     {topic.cover && (
                       <span class="nh-thumb h-16 w-16 flex-none">
                         <Image
-                          src={topic.cover.src}
+                          src={topic.cover.src} data-cover-heading={topic.cover.heading ? "" : undefined} position={topic.cover.heading ? "right" : undefined}
                           alt=""
                           width={64}
                           height={64}

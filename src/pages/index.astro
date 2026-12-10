@@ -220,7 +220,7 @@ const catCls = (cat: string): string =>
         <div>
           <a href={postHref(hero)} class="group block">
             <div class="nh-media relative aspect-[4/3] sm:aspect-[16/10]">
-              <Image src={hero.data.cover.src} alt={hero.data.cover.alt}
+              <Image src={hero.data.cover.src} data-cover-heading={hero.data.cover.heading ? "" : undefined} position={hero.data.cover.heading ? "right" : undefined} alt={hero.data.cover.alt}
                 widths={[640, 960, 1280]} sizes="(max-width: 1024px) 100vw, 60vw"
                 class="h-full w-full object-cover" loading="eager" fetchpriority="high" />
               <span class="nh-pill absolute top-4 left-4">{hero.data.category}</span>
@@ -256,7 +256,7 @@ const catCls = (cat: string): string =>
                     </h3>
                   </div>
                   <div class="nh-thumb aspect-[4/3]">
-                    <Image src={post.data.cover.src} alt={post.data.cover.alt}
+                    <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
                       width={120} height={90} class="h-full w-full object-cover" loading="lazy" />
                   </div>
                 </a>
@@ -271,7 +271,7 @@ const catCls = (cat: string): string =>
         {fourCards.map((post) => (
           <a href={postHref(post)} class="group flex h-full flex-col">
             <div class="nh-media aspect-[3/2]">
-              <Image src={post.data.cover.src} alt={post.data.cover.alt}
+              <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
                 width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
             </div>
             <p class="nh-meta mt-4">
@@ -332,7 +332,7 @@ const catCls = (cat: string): string =>
           <div>
             <a href={postHref(homeSecPosts[0])} class="group block">
               <div class="nh-media aspect-[16/10]">
-                <Image src={homeSecPosts[0].data.cover.src} alt={homeSecPosts[0].data.cover.alt}
+                <Image src={homeSecPosts[0].data.cover.src} data-cover-heading={homeSecPosts[0].data.cover.heading ? "" : undefined} position={homeSecPosts[0].data.cover.heading ? "right" : undefined} alt={homeSecPosts[0].data.cover.alt}
                   widths={[640, 960]} sizes="(max-width: 1024px) 100vw, 50vw"
                   class="h-full w-full object-cover" loading="lazy" />
               </div>
@@ -355,7 +355,7 @@ const catCls = (cat: string): string =>
                     </h3>
                   </div>
                   <div class="nh-thumb aspect-[4/3]">
-                    <Image src={post.data.cover.src} alt={post.data.cover.alt}
+                    <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
                       width={120} height={90} class="h-full w-full object-cover" loading="lazy" />
                   </div>
                 </a>
@@ -382,7 +382,7 @@ const catCls = (cat: string): string =>
           {smartHomePosts.slice(0, 4).map((post) => (
             <a href={postHref(post)} class="group block">
               <div class="nh-media relative aspect-[4/5]">
-                <Image src={post.data.cover.src} alt={post.data.cover.alt}
+                <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
                   width={360} height={450}
                   class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
                 <div class="nh-scrim" aria-hidden="true"></div>
@@ -414,7 +414,7 @@ const catCls = (cat: string): string =>
             <li>
               <a href={desk.href} class="group flex items-center gap-4">
                 <span class="nh-thumb h-16 w-16 flex-none">
-                  <Image src={desk.lead.data.cover.src} alt="" width={64} height={64}
+                  <Image src={desk.lead.data.cover.src} data-cover-heading={desk.lead.data.cover.heading ? "" : undefined} position={desk.lead.data.cover.heading ? "right" : undefined} alt="" width={64} height={64}
                     class="h-full w-full object-cover" loading="lazy" />
                 </span>
                 <span class="min-w-0">
@@ -449,7 +449,7 @@ const catCls = (cat: string): string =>
           {doorbellPosts.slice(0, 6).map((post) => (
             <a href={postHref(post)} class="group flex h-full flex-col">
               <div class="nh-media aspect-[3/2]">
-                <Image src={post.data.cover.src} alt={post.data.cover.alt}
+                <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
                   width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
               </div>
               <p class="nh-meta mt-4"><span class="font-semibold nh-market">Doorbell Cameras</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
@@ -478,7 +478,7 @@ const catCls = (cat: string): string =>
           {outdoorPosts.slice(0, 4).map((post) => (
             <a href={postHref(post)} class="group flex h-full flex-col">
               <div class="nh-media aspect-[3/2]">
-                <Image src={post.data.cover.src} alt={post.data.cover.alt}
+                <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
                   width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
               </div>
               <p class="nh-meta mt-4"><span class="font-semibold nh-ev">Outdoor Security</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
@@ -542,7 +542,7 @@ const catCls = (cat: string): string =>
           <div>
             <a href={postHref(indoorPosts[0])} class="group block">
               <div class="nh-media aspect-[16/10]">
-                <Image src={indoorPosts[0].data.cover.src} alt={indoorPosts[0].data.cover.alt}
+                <Image src={indoorPosts[0].data.cover.src} data-cover-heading={indoorPosts[0].data.cover.heading ? "" : undefined} position={indoorPosts[0].data.cover.heading ? "right" : undefined} alt={indoorPosts[0].data.cover.alt}
                   widths={[640, 960]} sizes="(max-width: 1024px) 100vw, 50vw"
                   class="h-full w-full object-cover" loading="lazy" />
               </div>
@@ -565,7 +565,7 @@ const catCls = (cat: string): string =>
                     </h3>
                   </div>
                   <div class="nh-thumb aspect-[4/3]">
-                    <Image src={post.data.cover.src} alt={post.data.cover.alt}
+                    <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
                       width={120} height={90} class="h-full w-full object-cover" loading="lazy" />
                   </div>
                 </a>
@@ -592,7 +592,7 @@ const catCls = (cat: string): string =>
           {locksPosts.slice(0, 3).map((post) => (
             <a href={postHref(post)} class="group flex h-full flex-col">
               <div class="nh-media aspect-[3/2]">
-                <Image src={post.data.cover.src} alt={post.data.cover.alt}
+                <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
                   width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
               </div>
               <p class="nh-meta mt-4"><span class="font-semibold nh-startup">Smart Locks &amp; Entry</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
@@ -626,7 +626,7 @@ const catCls = (cat: string): string =>
         {newsroom.map((post) => (
           <a href={postHref(post)} class="group flex h-full flex-col">
             <div class="nh-media aspect-[3/2]">
-              <Image src={post.data.cover.src} alt={post.data.cover.alt}
+              <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
                 width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
             </div>
             <p class="nh-meta mt-4">

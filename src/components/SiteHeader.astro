@@ -455,7 +455,7 @@ const securityLinks = [
           trending.map((post, index) => (
             <a href={postHref(post)} class="story-tile mobile-menu-trending-card group shrink-0">
               <Image
-                src={post.data.cover.src}
+                src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined}
                 alt={post.data.cover.alt}
                 widths={[240, 320, 480, 640]}
                 sizes="(max-width: 1023px) 72vw, 320px"
