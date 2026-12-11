@@ -55,7 +55,7 @@ const coverCard = (post: (typeof sorted)[number]) => ({
   teaser: post.data.cover.heading ? getGuideHeadings(post, 1)[0] : undefined,
   minutes: getReadMinutes(post),
 });
-const fourCards = sorted.slice(6, 10).map(coverCard);
+const fourCards = sorted.slice(6, 10);
 
 // Doorbell Cameras and Outdoor Security cards: a magazine-cover lockup (lead-in, light + bold
 // headline, sub-line) on the empty left of the heading cover, the products on the right as the
@@ -109,7 +109,7 @@ const deskIndex = deskDefs.map(d => ({
 const usedIds = new Set([
   hero?.id,
   ...latest.map(p => p.id),
-  ...fourCards.map(c => c.post.id),
+  ...fourCards.map(p => p.id),
   ...homeSecPosts.slice(0, 5).map(p => p.id),
   ...smartHomePosts.slice(0, 4).map(p => p.id),
   ...doorbellPosts.slice(0, 6).map(p => p.id),
@@ -371,22 +371,32 @@ const catCls = (cat: string): string =>
 
       <!-- 4-card grid -->
       <div class="mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-        {fourCards.map(({ post, frame, teaser, minutes }) => (
+        {fourCards.map(lockupCard).map(({ post, frame, teaser, minutes, lockup, lockupWidth, tone }) => (
           <a href={postHref(post)} class="group flex h-full flex-col">
             <div class="nh-media relative aspect-[3/2]">
-              {frame ? (
+              {lockup ? (
+                <>
+                  <Image src={post.data.cover.src} data-cover-heading="" position="right" alt={post.data.cover.alt}
+                    width={800} height={533} class="h-full w-full object-cover" loading="lazy" />
+                  <div class="nh-lockup" data-tone={tone} style={`--lockup-w:${lockupWidth}%`} aria-hidden="true">
+                    <p class="nh-lockup-lead">{lockup.lead}</p>
+                    <p class="nh-lockup-head"><span>{lockup.light}</span> <strong>{lockup.bold}</strong></p>
+                    <p class="nh-lockup-sub">{lockup.sub}</p>
+                  </div>
+                </>
+              ) : frame ? (
                 <Image src={post.data.cover.src} alt={post.data.cover.alt} style={frame}
                   widths={[480, 800]} sizes="(min-width: 1024px) 19rem, (min-width: 640px) 50vw, 100vw" class="nh-framed" loading="lazy" />
               ) : (
                 <Image src={post.data.cover.src} alt={post.data.cover.alt}
                   width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
               )}
-              <span class="nh-pill absolute top-3 left-3">{post.data.category}</span>
-              {teaser && <p class="nh-teaser" aria-hidden="true"><span>{teaser}</span></p>}
+              {!lockup && <span class="nh-pill absolute top-3 left-3">{post.data.category}</span>}
+              {!lockup && teaser && <p class="nh-teaser" aria-hidden="true"><span>{teaser}</span></p>}
             </div>
             <p class="nh-meta mt-4">
-              <span>{formatDate(post.data.date)}</span>
-              <span class="nh-sep">{minutes} min read</span>
+              <span class:list={["font-semibold", catCls(post.data.category)]}>{post.data.category}</span>
+              <span class="nh-sep">{formatDate(post.data.date)}</span>
             </p>
             <h3 class="mt-1.5 font-display text-lg leading-snug font-bold tracking-tight line-clamp-2">
               <span class="nh-link">{post.data.title}</span>
