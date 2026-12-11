@@ -7,6 +7,7 @@ import {
   type Category,
 } from "@/config/categories";
 import { authorProfiles } from "@/config/authors";
+import coverFocus from "@/data/cover-focus.json";
 
 export type Post = CollectionEntry<"posts">;
 export { categories, categoryDescriptions, categorySeo, type Category };
@@ -134,6 +135,56 @@ export const getReadMinutes = (post: Post) => {
   const words = text.match(/[\p{L}\p{N}]+(?:['’.-][\p{L}\p{N}]+)*/gu)?.length ?? 0;
 
   return Math.max(1, Math.ceil(words / readingWordsPerMinute));
+};
+
+/**
+ * The article's own section headings, for a short "In this guide" list. Reads h2s from raw HTML
+ * posts and "## " lines from Markdown ones, and leaves out the closing reference sections.
+ */
+export const getGuideHeadings = (post: Post, max = 4): string[] => {
+  const body = post.body ?? "";
+  const found = [
+    ...[...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => m[1]),
+    ...[...body.matchAll(/^##\s+(.+)$/gm)].map((m) => m[1]),
+  ];
+  return found
+    .map((h) =>
+      h
+        .replace(/<[^>]+>/g, "")
+        .replace(/\[([^\]]*)]\([^)]*\)/g, "$1")
+        .replace(/[*_`]/g, "")
+        .replace(/&nbsp;/g, " ")
+        .replace(/&amp;/g, "&")
+        .replace(/&#39;|&rsquo;/g, "’")
+        .replace(/\s+/g, " ")
+        .replace(/^[-–]\s+/, "")
+        .trim(),
+    )
+    .filter((h) => h && !/^(frequently asked|faqs?\b|useful resources|sources|further reading|related|references|conclusion|final thoughts)/i.test(h))
+    .slice(0, max);
+};
+
+/**
+ * Inline style that frames a heading cover's products in a small crop (thumbnails, cards): the
+ * products fill about `fill` of the frame and sit in its centre, instead of the right-anchored
+ * crop that leaves them small beside empty gradient. The product box per cover comes from
+ * scripts/cover-focus.mjs. Returns undefined for covers without one; those keep object-fit.
+ */
+export const coverFrameStyle = (post: Post, frameAspect: number, fill = 0.7): string | undefined => {
+  const box = (coverFocus as Record<string, { x0: number; x1: number; y0: number; y1: number; ratio: number }>)[
+    postSlug(post)
+  ];
+  if (!post.data.cover.heading || !box) return undefined;
+  const { x0, x1, y0, y1, ratio } = box;
+  // Everything in fractions of the cover: widths of its width, heights of its height.
+  const maxW = Math.min(1, frameAspect / ratio);
+  const visW = Math.min(maxW, Math.max((x1 - x0) / fill, ((y1 - y0) / ratio) * (frameAspect / fill)));
+  const visH = (visW / frameAspect) * ratio;
+  const clamp = (v: number, hi: number) => Math.min(Math.max(v, 0), hi);
+  const left = clamp((x0 + x1) / 2 - visW / 2, 1 - visW);
+  const top = clamp((y0 + y1) / 2 - visH / 2, 1 - visH);
+  const pct = (n: number) => `${Math.round(n * 10000) / 100}%`;
+  return `--frame-w:${pct(1 / visW)};--frame-x:${pct(-left / visW)};--frame-y:${pct(-top / visH)}`;
 };
 
 export const byNewest = (a: Post, b: Post) => b.data.date.getTime() - a.data.date.getTime();

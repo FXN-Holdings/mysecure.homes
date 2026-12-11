@@ -1,0 +1,457 @@
+{
+ "2024-smart-outdoor-cameras": {
+  "x0": 0.578,
+  "x1": 0.96,
+  "y0": 0.342,
+  "y1": 0.724,
+  "ratio": 1.778
+ },
+ "apartment-doorbell-camera-options": {
+  "x0": 0.685,
+  "x1": 0.96,
+  "y0": 0.196,
+  "y1": 0.724,
+  "ratio": 1.778
+ },
+ "arlo-video-doorbell-review-features-and-benefits": {
+  "x0": 0.668,
+  "x1": 0.793,
+  "y0": 0.151,
+  "y1": 0.716,
+  "ratio": 1.778
+ },
+ "best-biometric-door-locks": {
+  "x0": 0.608,
+  "x1": 0.96,
+  "y0": 0.382,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "best-local-storage-for-ip-cameras": {
+  "x0": 0.615,
+  "x1": 0.96,
+  "y0": 0.244,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "best-smart-home-alarms": {
+  "x0": 0.613,
+  "x1": 0.963,
+  "y0": 0.458,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "biometric-door-locks-guide": {
+  "x0": 0.688,
+  "x1": 0.958,
+  "y0": 0.249,
+  "y1": 0.724,
+  "ratio": 1.778
+ },
+ "boost-security-today": {
+  "x0": 0.578,
+  "x1": 0.953,
+  "y0": 0.333,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "diy-home-security-kits": {
+  "x0": 0.605,
+  "x1": 0.963,
+  "y0": 0.409,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "do-it-yourself-installing-your-security-system": {
+  "x0": 0.605,
+  "x1": 0.96,
+  "y0": 0.302,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "easy-smart-lock-installation": {
+  "x0": 0.66,
+  "x1": 0.963,
+  "y0": 0.249,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "evolving-smart-home-security": {
+  "x0": 0.518,
+  "x1": 0.96,
+  "y0": 0.316,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "fingerprint-lock-technology-unveiled": {
+  "x0": 0.58,
+  "x1": 0.96,
+  "y0": 0.351,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "fix-motion-alerts-now": {
+  "x0": 0.653,
+  "x1": 0.96,
+  "y0": 0.231,
+  "y1": 0.738,
+  "ratio": 1.778
+ },
+ "get-started-with-home-automation": {
+  "x0": 0.56,
+  "x1": 0.96,
+  "y0": 0.396,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "green-smart-home-security": {
+  "x0": 0.548,
+  "x1": 0.915,
+  "y0": 0.16,
+  "y1": 0.724,
+  "ratio": 1.778
+ },
+ "home-security-camera-placement": {
+  "x0": 0.523,
+  "x1": 0.958,
+  "y0": 0.329,
+  "y1": 0.773,
+  "ratio": 1.778
+ },
+ "indoor-camera-privacy-tips": {
+  "x0": 0.603,
+  "x1": 0.96,
+  "y0": 0.236,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "indoor-ip-camera-tips": {
+  "x0": 0.578,
+  "x1": 0.96,
+  "y0": 0.378,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "indoor-pan-and-tilt-vs-fixed": {
+  "x0": 0.613,
+  "x1": 0.958,
+  "y0": 0.316,
+  "y1": 0.724,
+  "ratio": 1.778
+ },
+ "led-outdoor-lighting-guide": {
+  "x0": 0.605,
+  "x1": 0.96,
+  "y0": 0.249,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "must-have-smart-security-devices": {
+  "x0": 0.623,
+  "x1": 0.96,
+  "y0": 0.351,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "must-have-wireless-security-cameras": {
+  "x0": 0.578,
+  "x1": 0.96,
+  "y0": 0.436,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "must-watch-security-films": {
+  "x0": 0.57,
+  "x1": 0.983,
+  "y0": 0.302,
+  "y1": 0.707,
+  "ratio": 1.778
+ },
+ "nest-video-doorbell-review-a-comprehensive-look": {
+  "x0": 0.68,
+  "x1": 0.783,
+  "y0": 0.151,
+  "y1": 0.72,
+  "ratio": 1.778
+ },
+ "night-vision-cameras-guide": {
+  "x0": 0.578,
+  "x1": 0.963,
+  "y0": 0.289,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "outdoor-camera-diy-installation": {
+  "x0": 0.605,
+  "x1": 0.958,
+  "y0": 0.373,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "outdoor-motion-detector-mastery": {
+  "x0": 0.608,
+  "x1": 0.958,
+  "y0": 0.329,
+  "y1": 0.724,
+  "ratio": 1.778
+ },
+ "ring-security-system-power": {
+  "x0": 0.575,
+  "x1": 0.963,
+  "y0": 0.333,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "secure-your-home-checklist": {
+  "x0": 0.575,
+  "x1": 0.96,
+  "y0": 0.329,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "security-benefits": {
+  "x0": 0.605,
+  "x1": 0.96,
+  "y0": 0.4,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "security-camera-offline-fix": {
+  "x0": 0.58,
+  "x1": 0.963,
+  "y0": 0.347,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "security-cameras-evolution": {
+  "x0": 0.56,
+  "x1": 0.963,
+  "y0": 0.382,
+  "y1": 0.724,
+  "ratio": 1.778
+ },
+ "security-documentaries": {
+  "x0": 0.558,
+  "x1": 0.96,
+  "y0": 0.4,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "security-integration-tips": {
+  "x0": 0.613,
+  "x1": 0.963,
+  "y0": 0.249,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "simple-and-effective-security": {
+  "x0": 0.638,
+  "x1": 0.96,
+  "y0": 0.204,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "simple-smart-security-diy": {
+  "x0": 0.608,
+  "x1": 0.963,
+  "y0": 0.276,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "smart-home-gadgets-guide": {
+  "x0": 0.578,
+  "x1": 0.963,
+  "y0": 0.356,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "smart-home-security": {
+  "x0": 0.575,
+  "x1": 0.96,
+  "y0": 0.369,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "smart-home-security-64": {
+  "x0": 0.598,
+  "x1": 0.96,
+  "y0": 0.476,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "smart-home-security-benefits": {
+  "x0": 0.575,
+  "x1": 0.958,
+  "y0": 0.387,
+  "y1": 0.724,
+  "ratio": 1.778
+ },
+ "smart-home-security-devices": {
+  "x0": 0.623,
+  "x1": 0.958,
+  "y0": 0.307,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "smart-home-security-gear": {
+  "x0": 0.583,
+  "x1": 0.96,
+  "y0": 0.249,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "smart-home-security-mastery": {
+  "x0": 0.605,
+  "x1": 0.96,
+  "y0": 0.311,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "smart-home-security-tips": {
+  "x0": 0.62,
+  "x1": 0.96,
+  "y0": 0.427,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "smart-lock-options-unlocked": {
+  "x0": 0.66,
+  "x1": 0.955,
+  "y0": 0.249,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "smart-locks-fingerprint-vs-facial": {
+  "x0": 0.688,
+  "x1": 0.96,
+  "y0": 0.249,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "smart-security-benefits": {
+  "x0": 0.588,
+  "x1": 0.96,
+  "y0": 0.396,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "smart-security-tips": {
+  "x0": 0.65,
+  "x1": 0.96,
+  "y0": 0.284,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "step-by-step-guide-how-to-install-your-home-security-system": {
+  "x0": 0.575,
+  "x1": 0.96,
+  "y0": 0.387,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "step-by-step-guide-to-installing-your-video-doorbell": {
+  "x0": 0.738,
+  "x1": 0.96,
+  "y0": 0.338,
+  "y1": 0.72,
+  "ratio": 1.778
+ },
+ "top-10-outdoor-motion-sensors": {
+  "x0": 0.56,
+  "x1": 0.96,
+  "y0": 0.364,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "top-5-best-video-doorbells-for-2024": {
+  "x0": 0.653,
+  "x1": 0.958,
+  "y0": 0.24,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "travel-security-solutions-simplified": {
+  "x0": 0.51,
+  "x1": 0.963,
+  "y0": 0.276,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "trusted-smart-home-cameras": {
+  "x0": 0.5,
+  "x1": 0.96,
+  "y0": 0.382,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "understanding-the-basics-of-security-system-installation": {
+  "x0": 0.608,
+  "x1": 0.96,
+  "y0": 0.249,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "upgrade-your-security": {
+  "x0": 0.573,
+  "x1": 0.963,
+  "y0": 0.364,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "value-home-security-benefits": {
+  "x0": 0.575,
+  "x1": 0.96,
+  "y0": 0.249,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "video-doorbell-comparison-find-your-perfect-match": {
+  "x0": 0.663,
+  "x1": 0.96,
+  "y0": 0.24,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "video-doorbell-features-explained": {
+  "x0": 0.593,
+  "x1": 0.96,
+  "y0": 0.329,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "wifi-smart-bulb-mechanics": {
+  "x0": 0.608,
+  "x1": 0.96,
+  "y0": 0.458,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "wifi-vs-wired-automation": {
+  "x0": 0.568,
+  "x1": 0.958,
+  "y0": 0.333,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "wired-vs-battery-video-doorbells": {
+  "x0": 0.658,
+  "x1": 0.96,
+  "y0": 0.24,
+  "y1": 0.729,
+  "ratio": 1.778
+ },
+ "wireless-camera-selection-tips": {
+  "x0": 0.615,
+  "x1": 0.96,
+  "y0": 0.262,
+  "y1": 0.733,
+  "ratio": 1.778
+ },
+ "wireless-home-security-guide": {
+  "x0": 0.605,
+  "x1": 0.96,
+  "y0": 0.311,
+  "y1": 0.733,
+  "ratio": 1.778
+ }
+}

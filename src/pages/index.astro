@@ -6,7 +6,8 @@ import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { siteConfig } from "@/config/site";
 import { getCollection } from "astro:content";
-import { visiblePosts, postHref, formatDate } from "@/lib/posts";
+import { visiblePosts, postHref, postSlug, formatDate, getGuideHeadings, getReadMinutes, coverFrameStyle } from "@/lib/posts";
+import coverFocus from "@/data/cover-focus.json";
 import { categorySlugs, categoryDescriptions, type Category } from "@/config/categories";
 
 import { db } from "@/lib/db";
@@ -44,6 +45,16 @@ try {
 // Top section
 const hero = sorted[0];
 const latest = sorted.slice(1, 6);
+
+// Heading covers leave their left half to the title. On the home page the title sits under the
+// image, so that space lists the article's own sections instead. The list stops short of where
+// the products start (the hero crops the 16:9 cover to 16:10 from the right).
+const heroGuide = hero?.data.cover.heading ? getGuideHeadings(hero, 4) : [];
+const heroMinutes = hero ? getReadMinutes(hero) : 0;
+const heroFocus = hero ? (coverFocus as Record<string, { x0: number }>)[postSlug(hero)] : undefined;
+const heroGuideWidth = heroFocus
+  ? Math.min(46, Math.max(36, ((heroFocus.x0 - 0.111) / 0.889) * 100 - 9))
+  : 42;
 const fourCards = sorted.slice(6, 10);
 
 // Category filters
@@ -199,6 +210,54 @@ const catCls = (cat: string): string =>
 
   .nh-link { transition: color .2s }
   .group:hover .nh-link { color: var(--primary) }
+  /* "In this guide" on a heading-cover hero: the article's sections in the cover's own type
+     treatment (foreground boxes behind each line), over the empty left of the gradient. */
+  .nh-guide { display: none; }
+  @media (min-width: 640px) {
+    .nh-guide {
+      position: absolute;
+      top: 50%;
+      left: 5.5%;
+      display: block;
+      width: var(--guide-w, 42%);
+      transform: translateY(-46%);
+    }
+  }
+  .nh-guide-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .nh-guide-label span { display: inline-block; padding: 0.5em 0.65em; }
+  .nh-guide ul { display: grid; gap: 0.55rem; margin-top: 0.9rem; }
+  .nh-guide li {
+    font-family: var(--font-display);
+    font-size: clamp(0.875rem, 0.55rem + 0.6vw, 1.0625rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+  .nh-guide li span { padding: 0.12em 0.45em; }
+  .nh-guide-label span,
+  .nh-guide li span {
+    background: var(--foreground);
+    color: var(--background);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Heading-cover thumbnails zoomed onto their products (see coverFrameStyle). */
+  .nh-framed {
+    position: absolute;
+    top: var(--frame-y);
+    left: var(--frame-x);
+    width: var(--frame-w);
+    max-width: none;
+    height: auto;
+  }
 </style>
 
 {/* Title and description as indexed on the live site. */}
@@ -224,6 +283,14 @@ const catCls = (cat: string): string =>
                 widths={[640, 960, 1280]} sizes="(max-width: 1024px) 100vw, 60vw"
                 class="h-full w-full object-cover" loading="eager" fetchpriority="high" />
               <span class="nh-pill absolute top-4 left-4">{hero.data.category}</span>
+              {heroGuide.length >= 2 && (
+                <div class="nh-guide" style={`--guide-w:${heroGuideWidth.toFixed(1)}%`} aria-hidden="true">
+                  <p class="nh-guide-label"><span>In this guide · {heroMinutes} min read</span></p>
+                  <ul>
+                    {heroGuide.map((h) => <li><span>{h}</span></li>)}
+                  </ul>
+                </div>
+              )}
             </div>
             <h2 class="mt-6 font-display text-h1 font-bold tracking-tight">
               <span class="nh-link">{hero.data.title}</span>
@@ -255,9 +322,14 @@ const catCls = (cat: string): string =>
                       <span class="nh-link">{post.data.title}</span>
                     </h3>
                   </div>
-                  <div class="nh-thumb aspect-[4/3]">
-                    <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
-                      width={120} height={90} class="h-full w-full object-cover" loading="lazy" />
+                  <div class="nh-thumb relative aspect-[4/3]">
+                    {coverFrameStyle(post, 4 / 3) ? (
+                      <Image src={post.data.cover.src} alt={post.data.cover.alt} style={coverFrameStyle(post, 4 / 3)}
+                        widths={[320, 560]} sizes="(min-width: 640px) 15rem, 12rem" class="nh-framed" loading="lazy" />
+                    ) : (
+                      <Image src={post.data.cover.src} alt={post.data.cover.alt}
+                        width={120} height={90} class="h-full w-full object-cover" loading="lazy" />
+                    )}
                   </div>
                 </a>
               </li>
