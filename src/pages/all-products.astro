@@ -1729,13 +1729,15 @@ const structuredData: Record<string, unknown>[] = [
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: var(--surface);
+    /* Lavender plate in both themes; the white-ground store photos multiply into it. */
+    background: #f1f0ff;
   }
   .pcard-frame img {
     width: 100%;
     height: 100%;
     object-fit: contain;
     padding: 1.125rem;
+    mix-blend-mode: multiply;
     transition: transform 0.5s var(--ease-out);
   }
   .pcard:hover .pcard-frame img,
