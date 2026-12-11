@@ -14,7 +14,9 @@ import {
   categories,
   categoryDescriptions,
   categoryFromSlug,
+  categoryIconPath,
   categorySeo,
+  categoryTone,
   categorySlug,
   formatDate,
   getByCategory,
@@ -235,9 +237,13 @@ const closestTopic = hub.closest?.topic;
               <a
                 href={t.href}
                 class="hub-topic"
+                style={`--th: ${categoryTone[t.category].hue}; --tc: ${categoryTone[t.category].chroma};`}
                 aria-current={t.category === cat ? "page" : undefined}
               >
-                {t.category}
+                <svg class="hub-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d={categoryIconPath(t.category)} />
+                </svg>
+                <span>{t.category}</span>
                 {t.count > 0 && <span class="hub-topic-count">{t.count}</span>}
               </a>
             </li>
@@ -544,41 +550,100 @@ const closestTopic = hub.closest?.topic;
     }
   }
 
+  /* Topic chips match the sidebar Topics pills on single posts: a pale tint
+     of each category's colour family (--th hue, --tc chroma), a slightly
+     deeper border, a coloured icon and small uppercase text. The current
+     topic is filled with its own deep tone. */
   .hub-topic {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.35rem;
+    min-height: 1.75rem;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid oklch(0.9 calc(var(--tc) * 0.45) var(--th));
+    border-radius: 0;
+    background: oklch(0.965 calc(var(--tc) * 0.22) var(--th));
+    color: oklch(0.4 0.02 var(--th));
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-decoration: none;
     white-space: nowrap;
-    padding: 0.4rem 0.85rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    color: var(--foreground);
-    font-size: 0.875rem;
     transition:
-      border-color 160ms var(--ease-out),
-      color 160ms var(--ease-out),
-      background-color 160ms var(--ease-out);
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
   }
 
   .hub-topic:hover {
-    border-color: var(--primary);
-    color: var(--primary);
+    border-color: oklch(0.82 calc(var(--tc) * 0.65) var(--th));
+    background: oklch(0.94 calc(var(--tc) * 0.35) var(--th));
   }
 
-  .hub-topic[aria-current="page"] {
-    border-color: var(--foreground);
-    background: var(--foreground);
-    color: var(--background);
+  .hub-topic:focus-visible {
+    outline: 2px solid oklch(0.55 var(--tc) var(--th));
+    outline-offset: 2px;
+  }
+
+  .hub-topic-icon {
+    flex: none;
+    width: 13px;
+    height: 13px;
+    color: oklch(0.6 var(--tc) var(--th));
   }
 
   .hub-topic-count {
-    color: var(--muted-foreground);
-    font-size: 0.75rem;
+    color: oklch(0.5 calc(var(--tc) * 0.5) var(--th));
     font-variant-numeric: tabular-nums;
   }
 
+  .hub-topic[aria-current="page"] {
+    border-color: oklch(0.42 var(--tc) var(--th));
+    background: oklch(0.42 var(--tc) var(--th));
+    color: #fff;
+  }
+
+  .hub-topic[aria-current="page"] .hub-topic-icon,
   .hub-topic[aria-current="page"] .hub-topic-count {
-    color: color-mix(in srgb, var(--background) 70%, transparent);
+    color: oklch(1 0 0 / 0.8);
+  }
+
+  :global(:root[data-theme="dark"]) .hub-topic:not([aria-current="page"]) {
+    border-color: oklch(0.37 calc(var(--tc) * 0.45) var(--th));
+    background: oklch(0.27 calc(var(--tc) * 0.3) var(--th));
+    color: oklch(0.9 0.015 var(--th));
+  }
+
+  :global(:root[data-theme="dark"]) .hub-topic:not([aria-current="page"]):hover {
+    border-color: oklch(0.47 calc(var(--tc) * 0.6) var(--th));
+    background: oklch(0.31 calc(var(--tc) * 0.4) var(--th));
+  }
+
+  :global(:root[data-theme="dark"]) .hub-topic:not([aria-current="page"]) .hub-topic-icon {
+    color: oklch(0.76 var(--tc) var(--th));
+  }
+
+  :global(:root[data-theme="dark"]) .hub-topic:not([aria-current="page"]) .hub-topic-count {
+    color: oklch(0.7 calc(var(--tc) * 0.5) var(--th));
+  }
+
+  :global(:root[data-theme="dark"]) .hub-topic[aria-current="page"] {
+    border-color: oklch(0.72 var(--tc) var(--th));
+    background: oklch(0.72 var(--tc) var(--th));
+    color: oklch(0.18 0.02 var(--th));
+  }
+
+  :global(:root[data-theme="dark"]) .hub-topic[aria-current="page"] .hub-topic-icon,
+  :global(:root[data-theme="dark"]) .hub-topic[aria-current="page"] .hub-topic-count {
+    color: oklch(0.18 0.02 var(--th) / 0.75);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hub-topic {
+      transition: none;
+    }
   }
 
   /* Overview prose. */

@@ -63,6 +63,43 @@ export const categoryTone: Record<Category, { hue: number; chroma: number }> = {
   "DIY Home Security Tips": { hue: 250, chroma: 0.04 },
 };
 
+/** Small stroke icons (24px grid) for the topic pills and category chips. */
+const categoryIconPaths = {
+  shield: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
+  house: "M3 10.5 12 3l9 7.5M5 9v11h14V9M10 20v-6h4v6",
+  sun: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+  bell: "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0",
+  lock: "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4",
+  zap: "M13 2 3 14h9l-1 8 10-12h-9l1-8z",
+  chip: "M7 7h10v10H7zM10 10h4v4h-4zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3",
+  wrench: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z",
+  camera: "M3 7h12v10H3zM15 10l6-3v10l-6-3",
+  bulb: "M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z",
+  motion: "M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4",
+};
+
+const categoryIcon: Record<Category, keyof typeof categoryIconPaths> = {
+  "Home Security Systems": "shield",
+  "Alarm Systems": "bell",
+  "Security System Installation": "wrench",
+  "Indoor Security": "house",
+  "IP Cameras": "camera",
+  "Outdoor Security": "sun",
+  "Security Lighting": "bulb",
+  "Smart Motion Sensors": "motion",
+  "Smart Surveillance Cameras": "camera",
+  "Doorbell Cameras": "bell",
+  "Smart Locks & Entry": "lock",
+  "Smart Locks": "lock",
+  "Biometric Locks": "lock",
+  "Home Automation": "zap",
+  "Smart Home Technology": "chip",
+  "DIY Home Security Tips": "wrench",
+};
+
+/** SVG path data for a category's icon. */
+export const categoryIconPath = (category: Category) => categoryIconPaths[categoryIcon[category]];
+
 export const categorySlug = (category: Category) => categorySlugs[category];
 
 export const categoryFromSlug = (slug: string): Category | undefined =>
