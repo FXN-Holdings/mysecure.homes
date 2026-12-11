@@ -1,7 +1,6 @@
 ---
 import { Image, getImage } from "astro:assets";
 import { getCollection } from "astro:content";
-import NewsletterSignup from "@/components/NewsletterSignup.astro";
 import PostCard from "@/components/PostCard.astro";
 import ShareButton from "@/components/ShareButton.astro";
 import ShareSheet from "@/components/ShareSheet.astro";
@@ -395,9 +394,6 @@ const tocFiltered = toc.filter(
                 )
               }
 
-              <div class="mt-14">
-                <NewsletterSignup variant="compact" />
-              </div>
             </div>
 
             {/* ── Sidebar ── */}
@@ -893,7 +889,7 @@ const tocFiltered = toc.filter(
     gap: 0.35rem;
     padding: 0.3rem 0.9rem;
     border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
-    border-radius: 100px;
+    border-radius: 8px;
     background: color-mix(in srgb, var(--primary) 10%, transparent);
     color: var(--primary);
     font-size: 0.75rem;
@@ -1238,7 +1234,7 @@ const tocFiltered = toc.filter(
     position: relative;
     overflow: hidden;
     border: 0;
-    border-radius: 8px;
+    border-radius: 0;
     background: var(--card);
   }
 
@@ -1324,7 +1320,7 @@ const tocFiltered = toc.filter(
   .fp-link:focus-visible::after {
     outline: 2px solid var(--ring, var(--primary));
     outline-offset: -3px;
-    border-radius: 8px;
+    border-radius: 0;
   }
 
   .fp-arrow {
@@ -1336,7 +1332,7 @@ const tocFiltered = toc.filter(
     width: 2.25rem;
     height: 2.25rem;
     border: 0;
-    border-radius: 50%;
+    border-radius: 0;
     background: oklch(0.2 0.02 257 / 0.7);
     color: #fff;
     cursor: pointer;
@@ -1422,7 +1418,7 @@ const tocFiltered = toc.filter(
     margin-bottom: 2rem;
     padding: 1rem 1.25rem;
     border: 1px solid var(--fg-border);
-    border-radius: 10px;
+    border-radius: 8px;
     background: var(--muted);
   }
 
@@ -1599,7 +1595,7 @@ const tocFiltered = toc.filter(
   /* ── Field guide info panel (sidebar) ── */
   .fg-panel {
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: 8px;
     background: var(--card);
     box-shadow: 0 1px 3px oklch(0.3 0.06 257 / 8%), 0 4px 16px oklch(0.3 0.06 257 / 6%);
   }
@@ -1776,9 +1772,10 @@ const tocFiltered = toc.filter(
   .article-body :global(.product-box) {
     margin: 2.5rem 0;
     border: 1px solid var(--fg-border, var(--border));
-    border-radius: 12px;
+    border-radius: 8px;
     overflow: hidden;
-    background: var(--card);
+    /* Flat theme wash, the colour the site uses for its newsletter block. */
+    background: var(--background-wash);
     box-shadow: var(--elev-sm);
   }
 
@@ -1818,7 +1815,7 @@ const tocFiltered = toc.filter(
     align-items: center;
     margin-bottom: 0.4rem;
     padding: 0.15rem 0.65rem;
-    border-radius: 20px;
+    border-radius: 8px;
     background: var(--foreground);
     color: var(--background);
     font-size: 0.65rem;
@@ -1928,7 +1925,7 @@ const tocFiltered = toc.filter(
 
   .article-body :global(.product-box-footer) {
     padding: 1rem 1.5rem;
-    background: var(--surface);
+    background: transparent;
   }
 
   .article-fg-body .article-body :global(a.product-box-cta) {
@@ -2351,7 +2348,7 @@ const tocFiltered = toc.filter(
     gap: 0.75rem;
     padding: 0.875rem 1rem;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 8px;
     text-decoration: none;
     background: var(--surface);
     transition: border-color 180ms, background 180ms;
@@ -2370,7 +2367,7 @@ const tocFiltered = toc.filter(
     width: 3.5rem;
     height: 3.5rem;
     flex-shrink: 0;
-    border-radius: 6px;
+    border-radius: 8px;
     overflow: hidden;
     background: var(--border);
   }
