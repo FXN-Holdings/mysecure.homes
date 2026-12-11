@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import { Image } from "astro:assets";
-import NewsletterSignup from "@/components/NewsletterSignup.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -21,6 +21,7 @@ import {
   formatDate,
   getByCategory,
   getReadMinutes,
+  cardLockup,
   postSlug,
   visiblePosts,
   type Category,
@@ -73,6 +74,7 @@ const guides = await Promise.all(
       post,
       href: `/articles/${postSlug(post)}/`,
       minutes: getReadMinutes(post),
+      lockup: cardLockup(post),
       questions: headings
         .filter((h) => h.depth === 2 && !closingSections.has(h.text.trim().toLowerCase()))
         .map((h) => ({ text: h.text, href: `/articles/${postSlug(post)}/#${h.slug}` })),
@@ -155,15 +157,8 @@ const closestTopic = hub.closest?.topic;
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-site px-6 pt-10 lg:px-10">
-      <nav class="eyebrow text-muted-foreground" aria-label="Breadcrumb">
-        <a href="/" class="hover:text-foreground">Home</a>
-        {" / "}
-        <a href="/articles/" class="hover:text-foreground">All Topics</a>
-        {" / "}
-        <span aria-current="page" class="text-foreground">{cat}</span>
-      </nav>
-
+    <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "All Topics", href: "/articles/" }, { title: cat }]} />
+    <section class="mx-auto max-w-site px-6 lg:px-10">
       <div
         class="hub-head mt-6 grid gap-10 border-b border-border pb-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16"
       >
@@ -229,7 +224,7 @@ const closestTopic = hub.closest?.topic;
       </div>
     </section>
 
-    <nav class="mx-auto max-w-site px-6 pt-6 lg:px-10" aria-label="Topics">
+    <nav class="mx-auto max-w-site px-6 pt-8 lg:px-10" aria-label="Topics">
       <ul class="hub-topics">
         {
           topics.map((t) => (
@@ -240,11 +235,15 @@ const closestTopic = hub.closest?.topic;
                 style={`--th: ${categoryTone[t.category].hue}; --tc: ${categoryTone[t.category].chroma};`}
                 aria-current={t.category === cat ? "page" : undefined}
               >
-                <svg class="hub-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d={categoryIconPath(t.category)} />
-                </svg>
-                <span>{t.category}</span>
-                {t.count > 0 && <span class="hub-topic-count">{t.count}</span>}
+                <span class="hub-topic-mark" aria-hidden="true">
+                  <svg class="hub-topic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d={categoryIconPath(t.category)} />
+                  </svg>
+                </span>
+                <span class="hub-topic-text">
+                  <span class="hub-topic-name">{t.category}</span>
+                  <span class="hub-topic-count">{t.count > 0 ? plural(t.count, "guide") : "No guides yet"}</span>
+                </span>
               </a>
             </li>
           ))
@@ -339,12 +338,19 @@ const closestTopic = hub.closest?.topic;
                       <Image
                         src={guide.post.data.cover.src} data-cover-heading={guide.post.data.cover.heading ? "" : undefined} position={guide.post.data.cover.heading ? "right" : undefined}
                         alt=""
-                        widths={[192, 288, 384]}
-                        sizes="(min-width: 768px) 12rem, 4.5rem"
+                        widths={[288, 576]}
+                        sizes="(min-width: 768px) 18rem, 4.5rem"
                         loading={index < 2 ? "eager" : "lazy"}
                         decoding="async"
                         class="size-full object-cover"
                       />
+                      {guide.lockup.lockup && (
+                        <div class="nh-lockup" data-tone={guide.lockup.tone} style={`--lockup-w:${guide.lockup.lockupWidth}%`}>
+                          <p class="nh-lockup-lead">{guide.lockup.lockup.lead}</p>
+                          <p class="nh-lockup-head"><span>{guide.lockup.lockup.light}</span> <strong>{guide.lockup.lockup.bold}</strong></p>
+                          <p class="nh-lockup-sub">{guide.lockup.lockup.sub}</p>
+                        </div>
+                      )}
                     </a>
                     <h3 class="hub-guide-title font-display text-xl leading-snug font-bold text-balance">
                       <a href={guide.href} class="story-link">
@@ -416,9 +422,6 @@ const closestTopic = hub.closest?.topic;
       )
     }
 
-    <section class="mx-auto max-w-site px-6 pt-24 lg:px-10">
-      <NewsletterSignup />
-    </section>
   </main>
   <SiteFooter />
 </BaseLayout>
@@ -528,14 +531,38 @@ const closestTopic = hub.closest?.topic;
   }
 
   /* Topic switcher: one scrollable row on small screens, wrapping on wide ones. */
+  /* Topic index: square tiles on a hairline grid. Each carries its category's icon on a tint
+     of that category's colour (--th hue, --tc chroma), the name and a guide count; the current
+     topic is filled with its own deep tone. Phones swipe one row (the script below centres the
+     current topic); from 640px the tiles wrap into a grid. */
+  /* The heading block holds one height on every topic page from tablet width up, sized to the
+     longest description plus the Compare prices list. */
+  @media (min-width: 768px) {
+    .hub-head {
+      min-height: 30.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hub-head {
+      min-height: 21.5rem;
+    }
+  }
+
   .hub-topics {
     position: relative;
-    display: flex;
-    gap: 0.5rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    gap: 1px;
     margin: 0;
-    padding: 0 0 0.25rem;
+    padding: 0;
     list-style: none;
+    border: 1px solid var(--border);
+    background: var(--border);
     overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
 
@@ -543,99 +570,142 @@ const closestTopic = hub.closest?.topic;
     display: none;
   }
 
-  @media (min-width: 1024px) {
+  .hub-topics > li {
+    display: flex;
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 640px) {
+    .hub-topics > li {
+      margin: -1px 0 0 -1px;
+      border: 1px solid var(--border);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .hub-topic-name {
+      white-space: nowrap;
+    }
+  }
+
+  /* From 640px each tile draws its own hairlines, so a short last row leaves no filled gap. */
+  @media (min-width: 640px) {
     .hub-topics {
-      flex-wrap: wrap;
+      gap: 0;
+      padding: 1px 0 0 1px;
+      border: 0;
+      background: none;
+      grid-auto-flow: row;
+      grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
       overflow: visible;
     }
   }
 
-  /* Topic chips match the sidebar Topics pills on single posts: a pale tint
-     of each category's colour family (--th hue, --tc chroma), a slightly
-     deeper border, a coloured icon and small uppercase text. The current
-     topic is filled with its own deep tone. */
+  @media (min-width: 1024px) {
+    .hub-topics {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
   .hub-topic {
-    display: inline-flex;
+    display: flex;
+    flex: 1;
     align-items: center;
-    gap: 0.35rem;
-    min-height: 1.75rem;
-    padding: 0.25rem 0.55rem;
-    border: 1px solid oklch(0.9 calc(var(--tc) * 0.45) var(--th));
-    border-radius: 0;
-    background: oklch(0.965 calc(var(--tc) * 0.22) var(--th));
-    color: oklch(0.4 0.02 var(--th));
-    font-size: 0.6875rem;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    gap: 0.75rem;
+    min-height: 4rem;
+    padding: 0.75rem 1rem;
+    background: var(--background);
+    color: var(--foreground);
     text-decoration: none;
-    white-space: nowrap;
     transition:
       background-color 150ms,
-      border-color 150ms,
       color 150ms;
   }
 
   .hub-topic:hover {
-    border-color: oklch(0.82 calc(var(--tc) * 0.65) var(--th));
-    background: oklch(0.94 calc(var(--tc) * 0.35) var(--th));
+    background: oklch(0.97 calc(var(--tc) * 0.2) var(--th));
   }
 
   .hub-topic:focus-visible {
+    position: relative;
+    z-index: 1;
     outline: 2px solid oklch(0.55 var(--tc) var(--th));
-    outline-offset: 2px;
+    outline-offset: -2px;
+  }
+
+  .hub-topic-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: oklch(0.94 calc(var(--tc) * 0.4) var(--th));
+    color: oklch(0.5 var(--tc) var(--th));
+    transition: background-color 150ms;
+  }
+
+  .hub-topic:hover .hub-topic-mark {
+    background: oklch(0.9 calc(var(--tc) * 0.55) var(--th));
   }
 
   .hub-topic-icon {
-    flex: none;
-    width: 13px;
-    height: 13px;
-    color: oklch(0.6 var(--tc) var(--th));
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .hub-topic-text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .hub-topic-name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25;
   }
 
   .hub-topic-count {
-    color: oklch(0.5 calc(var(--tc) * 0.5) var(--th));
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
     font-variant-numeric: tabular-nums;
+    line-height: 1.3;
   }
 
   .hub-topic[aria-current="page"] {
-    border-color: oklch(0.42 var(--tc) var(--th));
     background: oklch(0.42 var(--tc) var(--th));
-    color: #fff;
+    color: oklch(1 0 0);
   }
 
-  .hub-topic[aria-current="page"] .hub-topic-icon,
+  .hub-topic[aria-current="page"] .hub-topic-mark {
+    background: oklch(1 0 0 / 0.14);
+    color: oklch(1 0 0);
+  }
+
   .hub-topic[aria-current="page"] .hub-topic-count {
-    color: oklch(1 0 0 / 0.8);
-  }
-
-  :global(:root[data-theme="dark"]) .hub-topic:not([aria-current="page"]) {
-    border-color: oklch(0.37 calc(var(--tc) * 0.45) var(--th));
-    background: oklch(0.27 calc(var(--tc) * 0.3) var(--th));
-    color: oklch(0.9 0.015 var(--th));
+    color: oklch(1 0 0 / 0.78);
   }
 
   :global(:root[data-theme="dark"]) .hub-topic:not([aria-current="page"]):hover {
-    border-color: oklch(0.47 calc(var(--tc) * 0.6) var(--th));
-    background: oklch(0.31 calc(var(--tc) * 0.4) var(--th));
+    background: oklch(0.25 calc(var(--tc) * 0.3) var(--th));
   }
 
-  :global(:root[data-theme="dark"]) .hub-topic:not([aria-current="page"]) .hub-topic-icon {
-    color: oklch(0.76 var(--tc) var(--th));
-  }
-
-  :global(:root[data-theme="dark"]) .hub-topic:not([aria-current="page"]) .hub-topic-count {
-    color: oklch(0.7 calc(var(--tc) * 0.5) var(--th));
+  :global(:root[data-theme="dark"]) .hub-topic:not([aria-current="page"]) .hub-topic-mark {
+    background: oklch(0.3 calc(var(--tc) * 0.45) var(--th));
+    color: oklch(0.8 var(--tc) var(--th));
   }
 
   :global(:root[data-theme="dark"]) .hub-topic[aria-current="page"] {
-    border-color: oklch(0.72 var(--tc) var(--th));
     background: oklch(0.72 var(--tc) var(--th));
     color: oklch(0.18 0.02 var(--th));
   }
 
-  :global(:root[data-theme="dark"]) .hub-topic[aria-current="page"] .hub-topic-icon,
+  :global(:root[data-theme="dark"]) .hub-topic[aria-current="page"] .hub-topic-mark {
+    background: oklch(0.18 0.02 var(--th) / 0.12);
+    color: oklch(0.18 0.02 var(--th));
+  }
+
   :global(:root[data-theme="dark"]) .hub-topic[aria-current="page"] .hub-topic-count {
     color: oklch(0.18 0.02 var(--th) / 0.75);
   }
@@ -758,7 +828,7 @@ const closestTopic = hub.closest?.topic;
 
   @media (min-width: 768px) {
     .hub-guide {
-      grid-template-columns: 12rem minmax(0, 1fr);
+      grid-template-columns: 18rem minmax(0, 1fr);
       grid-template-rows: auto 1fr;
       gap: 0.5rem 2rem;
     }
@@ -777,16 +847,18 @@ const closestTopic = hub.closest?.topic;
   }
 
   .hub-guide-thumb {
+    position: relative;
     display: block;
     aspect-ratio: 1;
     overflow: hidden;
-    border-radius: 8px;
     background: var(--muted);
+    container-type: inline-size;
+    isolation: isolate;
   }
 
   @media (min-width: 768px) {
     .hub-guide-thumb {
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 3 / 2;
     }
   }
 

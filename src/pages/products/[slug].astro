@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 export const prerender = false;
 
 import { db, getCatalog, productRedirects } from "@/lib/db";
@@ -348,27 +349,7 @@ const productSchema = {
   <SiteHeader posts={allPosts} />
 
   <main id="content" class="min-h-screen">
-    <!-- Breadcrumb -->
-    <div class="mx-auto max-w-site px-5 pt-6 sm:px-6 lg:px-10">
-      <nav
-        aria-label="Breadcrumb"
-        class="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground"
-      >
-        <a href="/" class="hover:text-foreground hover:underline">Home</a>
-        {
-          breadcrumbCategories.map((crumb) => (
-            <>
-              <span aria-hidden="true">\</span>
-              <a href={crumb.href} class="hover:text-foreground hover:underline">
-                {crumb.title}
-              </a>
-            </>
-          ))
-        }
-        <span aria-hidden="true">\</span>
-        <span class="text-foreground">{product.title}</span>
-      </nav>
-    </div>
+    <Breadcrumbs items={[{ title: "Home", href: "/" }, ...breadcrumbCategories, { title: product.title }]} />
 
     <!-- Photo, short description and stores: image | details | buy box -->
     <div

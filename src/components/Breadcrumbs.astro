@@ -1,0 +1,35 @@
+---
+// The site breadcrumb, as the product pages set it: muted links split by backslashes, the
+// current page last in the foreground colour. Structured data (BreadcrumbList) stays with
+// each page; this is only the visible trail.
+interface Crumb {
+  title: string;
+  href?: string;
+}
+interface Props {
+  items: Crumb[];
+  class?: string;
+}
+const { items, class: className = "" } = Astro.props;
+---
+
+<div class:list={["mx-auto max-w-site px-5 pt-6 sm:px-6 lg:px-10", className]}>
+  <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+    {
+      items.map((crumb, i) => (
+        <>
+          {i > 0 && <span aria-hidden="true">\</span>}
+          {crumb.href && i < items.length - 1 ? (
+            <a href={crumb.href} class="hover:text-foreground hover:underline">
+              {crumb.title}
+            </a>
+          ) : (
+            <span class="text-foreground" aria-current="page">
+              {crumb.title}
+            </span>
+          )}
+        </>
+      ))
+    }
+  </nav>
+</div>

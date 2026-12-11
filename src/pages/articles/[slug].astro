@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { Image, getImage } from "astro:assets";
 import { getCollection } from "astro:content";
 import PostCard from "@/components/PostCard.astro";
@@ -186,16 +187,7 @@ const tocFiltered = toc.filter(
     <article>
       {/* ── Deep navy field guide header ── */}
       <header class="article-fg-header">
-        {/* Breadcrumb inside the navy zone */}
-        <div class="mx-auto max-w-site px-5 pt-5 sm:px-6 lg:px-10">
-          <nav aria-label="Breadcrumb" class="article-fg-breadcrumb">
-            <a href="/">Home</a>
-            <span class="fg-sep" aria-hidden="true">\</span>
-            <a href={categoryHref}>{data.category}</a>
-            <span class="fg-sep" aria-hidden="true">\</span>
-            <span class="fg-bc-current">{data.title}</span>
-          </nav>
-        </div>
+        <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: data.category, href: categoryHref }, { title: data.title }]} />
 
         {/* Title zone. Skipped when the cover is the heading section: the
             category, title and excerpt then render with the cover below. */}
@@ -857,33 +849,6 @@ const tocFiltered = toc.filter(
   /* ── Article field guide header ── */
   .article-fg-header {
     background: var(--background);
-    color: var(--foreground);
-  }
-
-  .article-fg-breadcrumb {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 0.4rem;
-    font-size: 0.8125rem;
-    color: var(--muted-foreground);
-  }
-
-  .article-fg-breadcrumb a {
-    color: var(--muted-foreground);
-    text-decoration: none;
-    transition: color 150ms;
-  }
-
-  .article-fg-breadcrumb a:hover {
-    color: var(--foreground);
-  }
-
-  .fg-sep {
-    color: var(--border);
-  }
-
-  .fg-bc-current {
     color: var(--foreground);
   }
 

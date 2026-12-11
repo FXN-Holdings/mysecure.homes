@@ -6,10 +6,8 @@ import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { siteConfig } from "@/config/site";
 import { getCollection } from "astro:content";
-import { visiblePosts, postHref, formatDate, coverFrameStyle, getGuideHeadings, getReadMinutes } from "@/lib/posts";
+import { visiblePosts, postHref, formatDate, coverFrameStyle, getGuideHeadings, getReadMinutes, cardLockup } from "@/lib/posts";
 import CoverGuide from "@/components/CoverGuide.astro";
-import coverFocus from "@/data/cover-focus.json";
-import cardLockups from "@/data/card-lockups.json";
 import { categorySlugs, categoryDescriptions, type Category } from "@/config/categories";
 
 import { db } from "@/lib/db";
@@ -57,19 +55,11 @@ const coverCard = (post: (typeof sorted)[number]) => ({
 });
 const fourCards = sorted.slice(6, 10);
 
-// Doorbell Cameras and Outdoor Security cards: a magazine-cover lockup (lead-in, light + bold
+// Lockup cards: a magazine-cover lockup (lead-in, light + bold
 // headline, sub-line) on the empty left of the heading cover, the products on the right as the
 // cover places them. Copy per post lives in src/data/card-lockups.json; the ink follows the
 // cover's tone (scripts/cover-focus.mjs). Posts without a lockup keep the coverCard treatment.
-type Lockup = { lead: string; light: string; bold: string; sub: string };
-const lockupCard = (post: (typeof sorted)[number]) => {
-  const slug = post.id.replace(/\/index$/, "");
-  const lockup = post.data.cover.heading ? (cardLockups as Record<string, Lockup>)[slug] : undefined;
-  const focus = (coverFocus as Record<string, { x0: number; tone: string }>)[slug];
-  // A 3:2 crop of the 16:9 cover anchored right shows x from 15.6% to 100%.
-  const width = focus ? Math.min(46, Math.max(32, ((focus.x0 - 0.156) / 0.844) * 100 - 12)) : 40;
-  return { ...coverCard(post), lockup, lockupWidth: width.toFixed(1), tone: focus?.tone ?? "dark" };
-};
+const lockupCard = (post: (typeof sorted)[number]) => ({ ...coverCard(post), ...cardLockup(post) });
 
 // Category sections, in page order: each takes its category's newest posts that no section
 // above it has shown, so a post appears once on the page (the Most read and Every topic lists
@@ -237,41 +227,6 @@ const catCls = (cat: string): string =>
     -webkit-box-decoration-break: clone;
   }
 
-  /* Magazine-cover lockup on a card image (see lockupCard): set straight on the gradient in
-     the ink that reads on it, sized to the card (.nh-media is an inline-size container). */
-  .nh-lockup {
-    position: absolute;
-    top: 50%;
-    left: 6%;
-    width: var(--lockup-w, 40%);
-    transform: translateY(-50%);
-    color: oklch(1 0 0);
-  }
-  .nh-lockup[data-tone="light"] { color: oklch(0.2 0.035 257); }
-  .nh-lockup-lead,
-  .nh-lockup-sub {
-    font-size: clamp(0.5625rem, 2.4cqi, 0.75rem);
-    font-weight: 600;
-    letter-spacing: 0.09em;
-    line-height: 1.3;
-    text-transform: uppercase;
-  }
-  .nh-lockup-head {
-    margin: 0.35em 0 0.45em;
-    font-family: var(--font-display);
-    font-size: clamp(1rem, 6.4cqi, 1.875rem);
-    letter-spacing: -0.015em;
-    line-height: 1;
-    text-transform: uppercase;
-    text-wrap: balance;
-  }
-  .nh-lockup-head span { display: block; font-weight: 300; }
-  .nh-lockup-head strong { display: block; font-weight: 800; }
-  .nh-lockup-sub { font-weight: 500; letter-spacing: 0.06em; white-space: nowrap; opacity: 0.9; }
-  /* Narrow cards keep the lead-in and headline only. */
-  @container (max-width: 260px) {
-    .nh-lockup-sub { display: none; }
-  }
 
   /* Heading-cover thumbnails zoomed onto their products (see coverFrameStyle). */
   .nh-framed {

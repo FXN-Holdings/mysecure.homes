@@ -8,6 +8,7 @@ import {
 } from "@/config/categories";
 import { authorProfiles } from "@/config/authors";
 import coverFocus from "@/data/cover-focus.json";
+import cardLockups from "@/data/card-lockups.json";
 
 export type Post = CollectionEntry<"posts">;
 export { categories, categoryDescriptions, categorySeo, type Category };
@@ -266,3 +267,16 @@ export const formatDate = (date: Date, style: "short" | "long" = "short") =>
     day: "numeric",
     year: "numeric",
   }).format(date);
+
+// Magazine-cover lockup for a heading cover shown as a right-anchored 3:2 crop: the copy from
+// src/data/card-lockups.json, a width that keeps it clear of the products, and the ink tone
+// (scripts/cover-focus.mjs). `lockup` is undefined for posts without a heading cover or copy.
+export type CardLockup = { lead: string; light: string; bold: string; sub: string };
+export function cardLockup(post: Post) {
+  const slug = post.id.replace(/\/index$/, "");
+  const lockup = post.data.cover.heading ? (cardLockups as Record<string, CardLockup>)[slug] : undefined;
+  const focus = (coverFocus as Record<string, { x0: number; tone: string }>)[slug];
+  // A 3:2 crop of the 16:9 cover anchored right shows x from 15.6% to 100%.
+  const width = focus ? Math.min(46, Math.max(32, ((focus.x0 - 0.156) / 0.844) * 100 - 12)) : 40;
+  return { lockup, lockupWidth: width.toFixed(1), tone: focus?.tone ?? "dark" };
+}
