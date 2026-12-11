@@ -15,7 +15,7 @@ cover:
   src: "./cover.jpg"
   heading: true
   social: "./social.jpg"
-  alt: "An eufy video doorbell and a pair of Govee colour smart bulbs on a purple background"
+  alt: "An eufy video doorbell and two GE Cync colour smart bulbs on a purple background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/simple-and-effective-security"
 trending: false

@@ -15,7 +15,7 @@ cover:
   src: "./cover.jpg"
   heading: true
   social: "./social.jpg"
-  alt: "A Ring Alarm keypad, base station and contact sensor on a magenta background"
+  alt: "An Apple AirTag on a keyring, a Ring Alarm keypad and a contact sensor on a magenta background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/travel-security-solutions-simplified"
 trending: false
