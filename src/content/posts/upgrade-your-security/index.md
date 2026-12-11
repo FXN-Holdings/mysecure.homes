@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: ./cover.jpg
-  alt: "Upgrade Your Smart Home Security Experience Today"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Wyze Cam v4, a Schlage keypad deadbolt and a Ring Alarm keypad on a coral-pink background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/upgrade-your-security"
 trending: false

@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Unveiling the Mechanics of Wifi Smart Bulbs"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Kasa KL110 smart bulb, an Amazon Basics colour smart bulb and two GE Cync colour bulbs on a magenta background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/wifi-smart-bulb-mechanics"
 trending: false

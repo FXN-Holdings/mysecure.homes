@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Top Smart Home Alarm Systems for Ultimate Safety"
+  heading: true
+  social: "./social.jpg"
+  alt: "An Amazon Echo Hub and a Ring Alarm keypad on a dusty rose background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/best-smart-home-alarms"
 trending: false

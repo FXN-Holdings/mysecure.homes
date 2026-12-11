@@ -12,8 +12,10 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: "./cover.jpeg"
-  alt: "Smart Home Security Cameras Through the Years"
+  src: "./cover.jpg"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Ring Indoor Cam and three Blink Outdoor 4 cameras with their Sync Module on a deep wine background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/security-cameras-evolution"
 trending: false
