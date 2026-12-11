@@ -71,14 +71,21 @@ const lockupCard = (post: (typeof sorted)[number]) => {
   return { ...coverCard(post), lockup, lockupWidth: width.toFixed(1), tone: focus?.tone ?? "dark" };
 };
 
-// Category filters
-const byCat = (cat: Category) => sorted.filter(p => p.data.category === cat);
-const homeSecPosts   = byCat("Home Security Systems");
-const smartHomePosts = byCat("Smart Home Technology");
-const doorbellPosts  = byCat("Doorbell Cameras");
-const outdoorPosts   = byCat("Outdoor Security");
-const indoorPosts    = byCat("Indoor Security");
-const locksPosts     = byCat("Smart Locks & Entry");
+// Category sections, in page order: each takes its category's newest posts that no section
+// above it has shown, so a post appears once on the page (the Most read and Every topic lists
+// excepted: they index each category's newest post). The newsroom gets what is left.
+const shown = new Set<string>([hero?.id, ...latest.map(p => p.id), ...fourCards.map(p => p.id)].filter(Boolean) as string[]);
+const take = (cat: Category, count: number) => {
+  const picked = sorted.filter(p => p.data.category === cat && !shown.has(p.id)).slice(0, count);
+  picked.forEach(p => shown.add(p.id));
+  return picked;
+};
+const homeSecPosts   = take("Home Security Systems", 5);
+const smartHomePosts = take("Smart Home Technology", 4);
+const doorbellPosts  = take("Doorbell Cameras", 6);
+const outdoorPosts   = take("Outdoor Security", 4);
+const indoorPosts    = take("Indoor Security", 5);
+const locksPosts     = take("Smart Locks & Entry", 3);
 
 // Most Read: one from each main category
 const mainCats: Category[] = [
@@ -106,18 +113,7 @@ const deskIndex = deskDefs.map(d => ({
 }));
 
 // More from newsroom — posts not yet shown
-const usedIds = new Set([
-  hero?.id,
-  ...latest.map(p => p.id),
-  ...fourCards.map(p => p.id),
-  ...homeSecPosts.slice(0, 5).map(p => p.id),
-  ...smartHomePosts.slice(0, 4).map(p => p.id),
-  ...doorbellPosts.slice(0, 6).map(p => p.id),
-  ...outdoorPosts.slice(0, 4).map(p => p.id),
-  ...indoorPosts.slice(0, 5).map(p => p.id),
-  ...locksPosts.slice(0, 3).map(p => p.id),
-]);
-const newsroom = sorted.filter(p => !usedIds.has(p.id)).slice(0, 8);
+const newsroom = sorted.filter(p => !shown.has(p.id)).slice(0, 8);
 
 // Tags
 const allTags = [...new Set(sorted.flatMap(p => p.data.tags))].slice(0, 16);
