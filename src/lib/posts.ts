@@ -39,6 +39,30 @@ export const categoryAccent: Record<Category, string> = {
   "Smart Surveillance Cameras": "text-primary",
 };
 
+/**
+ * Colour family per category, shared with the post covers: an OKLCH hue and
+ * chroma that tinted UI (topic pills) derives its lighter and darker tones
+ * from. Sub-categories borrow their parent topic's family.
+ */
+export const categoryTone: Record<Category, { hue: number; chroma: number }> = {
+  "Home Security Systems": { hue: 262, chroma: 0.13 },
+  "Alarm Systems": { hue: 262, chroma: 0.13 },
+  "Security System Installation": { hue: 262, chroma: 0.13 },
+  "Indoor Security": { hue: 38, chroma: 0.15 },
+  "IP Cameras": { hue: 38, chroma: 0.15 },
+  "Outdoor Security": { hue: 152, chroma: 0.13 },
+  "Security Lighting": { hue: 152, chroma: 0.13 },
+  "Smart Motion Sensors": { hue: 152, chroma: 0.13 },
+  "Smart Surveillance Cameras": { hue: 152, chroma: 0.13 },
+  "Doorbell Cameras": { hue: 72, chroma: 0.15 },
+  "Smart Locks & Entry": { hue: 200, chroma: 0.1 },
+  "Smart Locks": { hue: 200, chroma: 0.1 },
+  "Biometric Locks": { hue: 200, chroma: 0.1 },
+  "Home Automation": { hue: 300, chroma: 0.13 },
+  "Smart Home Technology": { hue: 345, chroma: 0.15 },
+  "DIY Home Security Tips": { hue: 250, chroma: 0.04 },
+};
+
 export const categorySlug = (category: Category) => categorySlugs[category];
 
 export const categoryFromSlug = (slug: string): Category | undefined =>
