@@ -5,7 +5,9 @@
  * them instead of showing the empty gradient the title sits on in the full banner.
  *
  * Heading covers are a smooth gradient with cut-out products, so the products are where the image
- * has edges. Box values are fractions of the cover's width and height.
+ * has edges. Box values are fractions of the cover's width and height. `tone` says whether the
+ * left of the cover, where text sits on article pages, is light or dark, so text placed straight
+ * on the gradient can take a colour that reads on it.
  *
  * Run after adding or changing a heading cover: node scripts/cover-focus.mjs
  */
@@ -50,13 +52,25 @@ for (const slug of fs.readdirSync(postsDir).sort()) {
       }
     }
   }
+  // Mean relative luminance of the text area (the left 45%, middle three fifths of the height).
+  // Above 0.2, dark ink has more contrast than white; below it, white does.
+  let sum = 0;
+  let n = 0;
+  for (let y = Math.floor(h * 0.2); y < h * 0.8; y++) {
+    for (let x = 0; x < w * 0.45; x++) {
+      const c = data[y * w + x] / 255;
+      sum += c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      n++;
+    }
+  }
+  const tone = sum / n > 0.2 ? "light" : "dark";
   const first = (a) => a.findIndex((n) => n >= MIN_HITS);
   const last = (a) => a.length - 1 - [...a].reverse().findIndex((n) => n >= MIN_HITS);
   const x0 = first(cols);
   const y0 = first(rows);
   if (x0 < 0 || y0 < 0) continue;
   const r = (n) => Math.round(n * 1000) / 1000;
-  focus[slug] = { x0: r(x0 / w), x1: r((last(cols) + 1) / w), y0: r(y0 / h), y1: r((last(rows) + 1) / h), ratio: r(w / h) };
+  focus[slug] = { x0: r(x0 / w), x1: r((last(cols) + 1) / w), y0: r(y0 / h), y1: r((last(rows) + 1) / h), ratio: r(w / h), tone };
 }
 
 fs.mkdirSync(path.dirname(out), { recursive: true });

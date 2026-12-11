@@ -25,6 +25,7 @@ import {
 } from "@/lib/posts";
 import { siteConfig } from "@/config/site";
 import { splitForToc } from "@/lib/article-toc";
+import coverFocus from "@/data/cover-focus.json";
 import { renderProductBoxes } from "@/lib/product-boxes";
 
 export async function getStaticPaths() {
@@ -103,6 +104,10 @@ const articleUrl = (() => {
   return u.toString();
 })();
 const coverIsHeading = data.cover.heading;
+// Light or dark gradient behind the cover copy (scripts/cover-focus.mjs): the excerpt sits on the
+// gradient without a box, so it takes the ink that reads on it.
+const coverTone =
+  (coverFocus as Record<string, { tone?: string }>)[post.id.replace(/\/index$/, "")]?.tone ?? "dark";
 // Size steps for the cover heading, so long titles and excerpts take less of the image.
 const coverTitleSize = data.title.length > 72 ? "xl" : data.title.length > 55 ? "lg" : "md";
 const coverDekSize = data.excerpt.length > 180 ? "long" : "short";
@@ -267,7 +272,7 @@ const tocFiltered = toc.filter(
             )}
           </figure>
           {coverIsHeading && (
-            <div class="article-fg-cover-copy" data-title-size={coverTitleSize} data-dek-size={coverDekSize}>
+            <div class="article-fg-cover-copy" data-title-size={coverTitleSize} data-dek-size={coverDekSize} data-cover-tone={coverTone}>
               <a href={categoryHref} class="article-fg-cover-category"><span>{data.category}</span></a>
               <h1 class="article-fg-cover-title"><span>{data.title}</span></h1>
               <p class="article-fg-cover-dek"><span>{data.excerpt}</span></p>
@@ -1125,8 +1130,16 @@ const tocFiltered = toc.filter(
       max-width: 34rem;
     }
 
+    /* The excerpt sits straight on the cover gradient, in the ink that reads on it; the cover
+       colours are the same in both themes, so the ink is too. */
     .article-fg-cover-dek span {
       padding: 0.2em 0.45em;
+      background: none;
+      color: oklch(1 0 0);
+    }
+
+    .article-fg-cover-copy[data-cover-tone="light"] .article-fg-cover-dek span {
+      color: oklch(0.2 0.035 257);
     }
 
     /* Longer titles step down so they keep clear of the products. */

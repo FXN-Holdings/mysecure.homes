@@ -1,0 +1,78 @@
+---
+/**
+ * "In this guide" over a heading cover's empty left side, for cards whose title sits below the
+ * image: the article's own section headings and reading time, in the cover's type treatment
+ * (foreground boxes behind each line). Renders nothing for plain covers or posts with fewer than
+ * two sections. Place inside a positioned 16:10 cover frame that is an inline-size container
+ * (container-type: inline-size): the type scales with the frame, and smaller frames list fewer
+ * sections. Hidden below 640px viewports, where the crop is too narrow. The list stops short of where the products start (the frame crops the 16:9
+ * cover to 16:10 from the right).
+ */
+import coverFocus from "@/data/cover-focus.json";
+import { getGuideHeadings, getReadMinutes, postSlug, type Post } from "@/lib/posts";
+
+interface Props {
+  post: Post;
+  max?: number;
+}
+
+const { post, max = 4 } = Astro.props;
+const items = post.data.cover.heading ? getGuideHeadings(post, max) : [];
+const minutes = getReadMinutes(post);
+const focus = (coverFocus as Record<string, { x0: number }>)[postSlug(post)];
+const width = focus ? Math.min(46, Math.max(36, ((focus.x0 - 0.111) / 0.889) * 100 - 9)) : 42;
+---
+
+{items.length >= 2 && (
+  <div class="cover-guide" style={`--guide-w:${width.toFixed(1)}%`} aria-hidden="true">
+    <p class="cover-guide-label"><span>In this guide · {minutes} min read</span></p>
+    <ul>
+      {items.map((h) => <li><span>{h}</span></li>)}
+    </ul>
+  </div>
+)}
+
+<style>
+  .cover-guide { display: none; }
+  @media (min-width: 640px) {
+    .cover-guide {
+      position: absolute;
+      top: 50%;
+      left: 5.5%;
+      display: block;
+      width: var(--guide-w, 42%);
+      transform: translateY(-46%);
+    }
+  }
+  .cover-guide-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .cover-guide-label span { display: inline-block; padding: 0.5em 0.65em; }
+  .cover-guide ul { display: grid; gap: 0.55rem; margin-top: 0.9rem; }
+  .cover-guide li {
+    font-family: var(--font-display);
+    font-size: clamp(0.8125rem, 2.2cqi, 1.0625rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+  .cover-guide li span { padding: 0.12em 0.45em; }
+  @container (max-width: 640px) {
+    .cover-guide li:nth-child(n + 4) { display: none; }
+  }
+  @container (max-width: 460px) {
+    .cover-guide li:nth-child(n + 3) { display: none; }
+  }
+  .cover-guide-label span,
+  .cover-guide li span {
+    background: var(--foreground);
+    color: var(--background);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+</style>

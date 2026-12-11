@@ -169,8 +169,14 @@ export const getGuideHeadings = (post: Post, max = 4): string[] => {
  * products fill about `fill` of the frame and sit in its centre, instead of the right-anchored
  * crop that leaves them small beside empty gradient. The product box per cover comes from
  * scripts/cover-focus.mjs. Returns undefined for covers without one; those keep object-fit.
+ * `centerY` places the products' centre higher (below 0.5) to leave room for text at the bottom.
  */
-export const coverFrameStyle = (post: Post, frameAspect: number, fill = 0.7): string | undefined => {
+export const coverFrameStyle = (
+  post: Post,
+  frameAspect: number,
+  fill = 0.7,
+  centerY = 0.5,
+): string | undefined => {
   const box = (coverFocus as Record<string, { x0: number; x1: number; y0: number; y1: number; ratio: number }>)[
     postSlug(post)
   ];
@@ -182,7 +188,7 @@ export const coverFrameStyle = (post: Post, frameAspect: number, fill = 0.7): st
   const visH = (visW / frameAspect) * ratio;
   const clamp = (v: number, hi: number) => Math.min(Math.max(v, 0), hi);
   const left = clamp((x0 + x1) / 2 - visW / 2, 1 - visW);
-  const top = clamp((y0 + y1) / 2 - visH / 2, 1 - visH);
+  const top = clamp((y0 + y1) / 2 - visH * centerY, 1 - visH);
   const pct = (n: number) => `${Math.round(n * 10000) / 100}%`;
   return `--frame-w:${pct(1 / visW)};--frame-x:${pct(-left / visW)};--frame-y:${pct(-top / visH)}`;
 };
