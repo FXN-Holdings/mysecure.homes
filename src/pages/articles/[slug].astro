@@ -53,8 +53,8 @@ const {
   toc,
 } = splitForToc(wrapTables(await renderProductBoxes(post.rendered?.html ?? "")));
 const rest = rawRest.replace(
-  /(<h[2-6][^>]*>)\s*FAQs?\s*(<\/h[2-6]>)/gi,
-  "$1Frequently Asked Questions$2",
+  /(<h[2-6][^>]*>)\s*(?:FAQs?|Frequently Asked Questions)\s*(<\/h[2-6]>)/gi,
+  "$1FAQs$2",
 );
 const related = getRelated(allPosts, post, 4);
 const latestGuides = visiblePosts(allPosts)
@@ -350,8 +350,8 @@ const tocFiltered = toc.filter(
                           <a
                             href={`#${entry.id}`}
                             set:html={entry.html.replace(
-                              /^\s*FAQs?\s*$/i,
-                              "Frequently Asked Questions",
+                              /^\s*(?:FAQs?|Frequently Asked Questions)\s*$/i,
+                              "FAQs",
                             )}
                           />
                         </li>
@@ -583,7 +583,7 @@ const tocFiltered = toc.filter(
       <div class="section-rule rule-top"></div>
       <div class="mt-4 mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div class="max-w-xl">
-          <h2 class="font-display text-2xl leading-tight font-bold">Keep reading</h2>
+          <h2 class="font-display text-[length:var(--text-h2)] leading-tight font-bold">Keep reading</h2>
           <p class="mt-2.5 text-pretty text-sm leading-6 text-muted-foreground">
             More from the same desk, and what ran alongside it.
           </p>
@@ -679,7 +679,7 @@ const tocFiltered = toc.filter(
 
     const heading = document.createElement("h2");
     heading.className = "faq-heading";
-    heading.textContent = "Frequently Asked Questions";
+    heading.textContent = "FAQs";
     section.appendChild(heading);
 
     const plusIcon = `<svg class="faq-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>`;
@@ -1687,7 +1687,7 @@ const tocFiltered = toc.filter(
   .article-fg-body .article-body :global(h2[id]:not([class])) {
     font-weight: 700;
     letter-spacing: -0.7px;
-    font-size: 1.5rem;
+    font-size: var(--text-h2);
   }
 
   .article-fg-body .article-body :global(h3) {
@@ -2622,5 +2622,11 @@ const tocFiltered = toc.filter(
   html:has(.article-fg-header) *::before,
   html:has(.article-fg-header) *::after {
     border-radius: 0 !important;
+  }
+
+  /* Smaller heading scale on single post pages: h2 20-22px, h3 17-19px. */
+  html:has(.article-fg-header) {
+    --text-h2: clamp(1.25rem, 1.15rem + 0.35vw, 1.375rem);
+    --text-h3: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   }
 </style>
