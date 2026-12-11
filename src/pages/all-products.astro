@@ -148,10 +148,24 @@ if (db) {
 
 const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
+// One address per list page: /all-products/ with the slash, no ?page=1, and no page past the end.
+{
+  const fixed = new URLSearchParams(url.searchParams);
+  const rawPage = fixed.get("page");
+  if (rawPage !== null && (page === 1 || (totalPages > 0 && page > totalPages))) {
+    if (page === 1 || totalPages <= 1) fixed.delete("page");
+    else fixed.set("page", String(totalPages));
+  }
+  const qs = fixed.toString();
+  if (url.pathname !== "/all-products/" || qs !== url.searchParams.toString()) {
+    return Astro.redirect(`/all-products/${qs ? `?${qs}` : ""}`, 301);
+  }
+}
+
 // Every link that changes the list lands back on the toolbar, not the top of the page.
 const listHref = (params: URLSearchParams) => {
   const qs = params.toString();
-  return `/all-products${qs ? `?${qs}` : ""}#products`;
+  return `/all-products/${qs ? `?${qs}` : ""}#products`;
 };
 const withParams = (edit: (p: URLSearchParams) => void) => {
   const p = new URLSearchParams(url.searchParams);
@@ -436,7 +450,18 @@ const faqs = [
   },
 ];
 
-const pageUrl = new URL("/all-products/", siteConfig.siteUrl).toString();
+// Plain list pages (no filter or sort) are each their own page: page 2 lists different products from
+// page 1, so it points its canonical at itself. Filtered and sorted views are versions of the same
+// list and point at /all-products/.
+const isPlainList = sort === "title" && !categorySlugs.length && !brandSlugs.length;
+const pageUrl = new URL(
+  isPlainList && page > 1 ? `/all-products/?page=${page}` : "/all-products/",
+  siteConfig.siteUrl,
+).toString();
+const plainPageHref = (n: number) => (n > 1 ? `/all-products/?page=${n}` : "/all-products/");
+const prevUrl = isPlainList && page > 1 ? plainPageHref(page - 1) : undefined;
+const nextUrl = isPlainList && page < totalPages ? plainPageHref(page + 1) : undefined;
+const pageLabel = page > 1 && totalPages > 1 ? `Page ${page} of ${totalPages}` : "";
 const structuredData: Record<string, unknown>[] = [
   {
     "@context": "https://schema.org",
@@ -460,7 +485,7 @@ const structuredData: Record<string, unknown>[] = [
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
-      { "@type": "ListItem", position: 2, name: "All Products", item: pageUrl },
+      { "@type": "ListItem", position: 2, name: "All Products", item: new URL("/all-products/", siteConfig.siteUrl).toString() },
     ],
   },
   ...(isHub
@@ -480,8 +505,11 @@ const structuredData: Record<string, unknown>[] = [
 ---
 
 <BaseLayout
-  title="All Products | MySecure.Homes"
-  description={`Compare prices on ${productTotal} smart security products from ${brandTotal} brands at ${listSentence([...retailerNames.slice(0, 3), "more"])}: cameras, doorbells, locks, sensors and alarms.`}
+  title={pageLabel ? `All Products, ${pageLabel} | MySecure.Homes` : "All Products | MySecure.Homes"}
+  seoCanonical={pageUrl}
+  prevUrl={prevUrl}
+  nextUrl={nextUrl}
+  description={`${pageLabel ? `${pageLabel}. ` : ""}Compare prices on ${productTotal} smart security products from ${brandTotal} brands at ${listSentence([...retailerNames.slice(0, 3), "more"])}: cameras, doorbells, locks, sensors and alarms.`}
   structuredData={structuredData}
 >
   <SiteHeader posts={allPosts} />
@@ -602,7 +630,7 @@ const structuredData: Record<string, unknown>[] = [
         <div
           class="relative mx-auto flex max-w-site flex-wrap items-center gap-2 px-5 py-3 sm:px-6 lg:px-10"
         >
-          <form method="get" action="/all-products#products" class="contents" data-filter-form>
+          <form method="get" action="/all-products/#products" class="contents" data-filter-form>
             {sort !== "title" && <input type="hidden" name="sort" value={sort} />}
 
             {
@@ -843,7 +871,7 @@ const structuredData: Record<string, unknown>[] = [
                   : "Try removing a filter, or pick a different category above."}
               </div>
               <a
-                href="/all-products#products"
+                href="/all-products/#products"
                 class="button-primary mt-6 inline-flex px-4 py-2 text-sm font-semibold"
               >
                 Show all products
