@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Smart Security Integration Tips for Your Home"
+  heading: true
+  social: "./social.jpg"
+  alt: "GE Cync colour bulbs and a Leviton Decora smart switch on a dusky slate background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/security-integration-tips"
 trending: false

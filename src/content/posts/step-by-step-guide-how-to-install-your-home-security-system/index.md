@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Step-by-Step Guide: How to Install Your Home Security System"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Ring Alarm keypad, a SwitchBot motion sensor and a Wyze Cam v4 on a steel grey background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/step-by-step-guide-how-to-install-your-home-security-system"
 trending: false

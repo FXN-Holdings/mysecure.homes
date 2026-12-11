@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Smart Home Security Benefits You Can’t Ignore"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Ring Alarm keypad and a Risinglink power outage alarm on a pale stone background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/security-benefits"
 trending: false

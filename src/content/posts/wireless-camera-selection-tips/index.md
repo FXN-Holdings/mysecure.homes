@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Top Tips for Selecting Wireless Indoor Cameras"
+  heading: true
+  social: "./social.jpg"
+  alt: "A eufy E30 indoor camera and a Ring Indoor Cam on a bright tangerine background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/wireless-camera-selection-tips"
 trending: false

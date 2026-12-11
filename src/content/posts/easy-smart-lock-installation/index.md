@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Quick DIY Smart Lock Installation Guide"
+  heading: true
+  social: "./social.jpg"
+  alt: "A eufy C220 smart lock and a Kucacci keypad lever lock on a deep rust background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/easy-smart-lock-installation"
 trending: false

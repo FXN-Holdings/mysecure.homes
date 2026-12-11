@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Essential Tips for Indoor IP Cameras"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Tapo C100 indoor camera, a eufy E30 indoor camera and a Ring Indoor Cam on a pale peach background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/indoor-ip-camera-tips"
 trending: false

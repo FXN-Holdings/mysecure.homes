@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Easy DIY Smart Security for Beginners"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Google Nest doorbell, a Ring Wired Doorbell Plus and a Wyze Cam v4 on a slate background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/simple-smart-security-diy"
 trending: false

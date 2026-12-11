@@ -12,8 +12,10 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: "./cover.webp"
-  alt: "Building Your Own DIY Home Security System Kits"
+  src: "./cover.jpg"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Ring Alarm keypad and SimpliSafe entry sensors on a dark slate background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/diy-home-security-kits"
 trending: false

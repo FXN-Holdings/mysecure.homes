@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Mastering Wireless Outdoor Motion Detectors: The Essential Guide"
+  heading: true
+  social: "./social.jpg"
+  alt: "A LEPOWER motion sensor light on a dusky green background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/outdoor-motion-detector-mastery"
 trending: false

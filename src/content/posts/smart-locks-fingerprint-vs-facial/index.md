@@ -12,8 +12,10 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: "./cover.webp"
-  alt: "Smart Locks Security Comparison: Fingerprint or Facial?"
+  src: "./cover.jpg"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Veise fingerprint lock and a Philips fingerprint lock on a pale aqua background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-locks-fingerprint-vs-facial"
 trending: false

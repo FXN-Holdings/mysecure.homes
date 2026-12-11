@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Pan-and-Tilt Indoor Cameras vs Fixed Indoor Cameras"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Tapo C101 indoor camera and a black Ring Indoor Cam on a dusky terracotta background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/indoor-pan-and-tilt-vs-fixed"
 trending: false

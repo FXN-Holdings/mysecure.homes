@@ -44,10 +44,6 @@ draft: false
 <li>Many options fit various budgets without sacrificing quality.</li>
 </ul>
 
-
-
-[product id="479"]
-
 <h2>Cons</h2>
 
 <ul>
@@ -61,10 +57,6 @@ draft: false
 
 <li>Compatibility issues with other smart home devices may arise.</li>
 </ul>
-
-
-
-[product id="529"]
 
 <h2>Best Smart Home Security Products to Consider</h2>
 

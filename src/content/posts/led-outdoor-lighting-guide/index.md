@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "A backyard at dusk lit by LED path lights, tree uplights, patio string lights and a wall light"
+  heading: true
+  social: "./social.jpg"
+  alt: "A LUTEC motion security light on a deep pine green background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/led-outdoor-lighting-guide"
 trending: false

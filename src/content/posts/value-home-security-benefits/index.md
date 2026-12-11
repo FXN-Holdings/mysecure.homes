@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Unlocking Top Benefits of Best Value Home Security"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Ring Alarm keypad and a SwitchBot motion sensor on a pale periwinkle background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/value-home-security-benefits"
 trending: false

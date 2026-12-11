@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Boost Your Smart Home Security Experience Today"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Wyze Cam v4 and a Kasa 2K outdoor camera on a slate background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/boost-security-today"
 trending: false

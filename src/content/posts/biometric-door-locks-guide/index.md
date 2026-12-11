@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "A finger pressing the glowing fingerprint sensor of a smart lock on a wooden front door"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Philips fingerprint lock and a Veise fingerprint lock on a deep teal background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/biometric-door-locks-guide"
 trending: false

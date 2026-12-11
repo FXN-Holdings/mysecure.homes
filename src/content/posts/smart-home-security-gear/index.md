@@ -12,8 +12,10 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: "./cover.jpeg"
-  alt: "A video doorbell, indoor security camera, outdoor camera, door sensor and Wi-Fi router lined up on a wooden table by a window"
+  src: "./cover.jpg"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Wyze Cam v4, a Ring Battery Doorbell Plus and a eufy C31 video doorbell on a bright aqua background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-home-security-gear"
 trending: false

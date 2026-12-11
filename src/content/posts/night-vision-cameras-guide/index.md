@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Unveiling Night Vision IP Cameras: The Ultimate Guide"
+  heading: true
+  social: "./social.jpg"
+  alt: "A wireless outdoor camera and a Wyze Cam v4 on a coral background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/night-vision-cameras-guide"
 trending: false

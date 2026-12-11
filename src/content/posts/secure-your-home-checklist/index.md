@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Bulletproof Your Home with this Security Checklist"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Ring Alarm keypad, a eufy 2K video doorbell and GE Cync colour bulbs on a deep navy-indigo background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/secure-your-home-checklist"
 trending: false

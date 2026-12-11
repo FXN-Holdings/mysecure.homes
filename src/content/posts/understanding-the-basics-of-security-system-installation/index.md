@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Understanding the Basics of Security System Installation"
+  heading: true
+  social: "./social.jpg"
+  alt: "Ecobee door and window sensors and a Ring Battery Doorbell Plus on a pale stone background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/understanding-the-basics-of-security-system-installation"
 trending: false

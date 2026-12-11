@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Do-it-Yourself: Installing Your Security System"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Ring Alarm keypad and a Wyze Cam v4 on a steel grey background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/do-it-yourself-installing-your-security-system"
 trending: false

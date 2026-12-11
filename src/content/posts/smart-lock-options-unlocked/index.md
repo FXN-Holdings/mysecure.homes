@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Unlocking Keyless Entry Smart Lock Options"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Kucacci keypad lever lock and a eufy C220 smart lock on a deep rust background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-lock-options-unlocked"
 trending: false

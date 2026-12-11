@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Ultimate Guide to Smart Home Gadgets"
+  heading: true
+  social: "./social.jpg"
+  alt: "An Aqara Hub M3, a Google Nest Learning Thermostat and a Ring Battery Doorbell Plus on a dark slate background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-home-gadgets-guide"
 trending: false

@@ -42,10 +42,6 @@ draft: false
 
 <p>Think about these upgrades as small steps towards a smarter and safer home. You’re investing in convenience and security that really pays off. The benefits will be obvious every time you check in on your home, knowing it's secure while you're away.</p>
 
-
-
-[product id="483"]
-
 <h2>Peace of Mind with Smart Tech</h2>
 
 <p>Imagine being able to check in on your home from anywhere, anytime. That’s one of the greatest smart home security benefits. With smart locks, cameras, and alarms, you get to keep an eye on things while you’re at work or enjoying a weekend away. It’s like having a personal security team watching your back.</p>
@@ -55,10 +51,6 @@ draft: false
 <p>Then there are smart locks that let you control access to your home. You can unlock your door remotely, so you don’t have to rush back just to let someone in. Want to give a friend access while you’re away? Just send them a temporary code. You’ll feel more secure knowing who’s coming and going.</p>
 
 <p>Another hit in smart home security benefits? <a href="/categories/smart-home-automation">Home automation</a>. You can set up your lights to turn on automatically in the evening, giving the appearance that someone’s home. If you’re on vacation, timers can mimic your daily routine. This clever trick can deter potential intruders and make your home feel lived in, even when it’s not.</p>
-
-
-
-[product id="530"]
 
 <h2>Protecting What Matters Most to You</h2>
 

@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "A dual-lens outdoor security camera mounted under the eaves of a house at dusk, with warm porch lights behind it"
+  heading: true
+  social: "./social.jpg"
+  alt: "A eufy SoloCam S340 and a Tapo C500 pan/tilt camera on a forest green background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/2024-smart-outdoor-cameras"
 trending: false

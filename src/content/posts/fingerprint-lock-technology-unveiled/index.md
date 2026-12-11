@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Unraveling Fingerprint Smart Lock Technology"
+  heading: true
+  social: "./social.jpg"
+  alt: "A eufy C220 smart lock, a Wyze Auto-Lock Bolt v2 and a Philips fingerprint lock on a bright tangerine background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/fingerprint-lock-technology-unveiled"
 trending: false

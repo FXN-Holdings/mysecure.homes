@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Top Wireless Home Security Cameras You Need Now"
+  heading: true
+  social: "./social.jpg"
+  alt: "A eufy SoloCam S340, a Wyze Cam v4 and a wireless outdoor camera on a leaf green background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/must-have-wireless-security-cameras"
 trending: false

@@ -44,10 +44,6 @@ draft: false
 <li>Affordable options available, so you don't break the bank on security.</li>
 </ul>
 
-
-
-[product id="483"]
-
 <h2>Cons</h2>
 
 <ul>
@@ -59,12 +55,8 @@ draft: false
 
 <li>Reliance on apps for control means updates and changes can occasionally lead to glitches.</li>
 
-<li>Battery life for wireless devices might not last as long as you'd hope, requiring maintenance."}</li>
+<li>Battery life for wireless devices might not last as long as you'd hope, requiring maintenance.</li>
 </ul>
-
-
-
-[product id="530"]
 
 <h2>Next Steps for Enhanced Security</h2>
 

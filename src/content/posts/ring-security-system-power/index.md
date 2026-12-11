@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Unlocking the Power of Ring Home Security Systems"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Ring Alarm keypad, a Ring Alarm base station and a Ring Battery Doorbell on an indigo background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/ring-security-system-power"
 trending: false

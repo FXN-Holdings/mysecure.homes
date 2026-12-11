@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Mastering Smart Home Security Systems: Your Complete Guide"
+  heading: true
+  social: "./social.jpg"
+  alt: "A SwitchBot motion sensor and a Ring Alarm base station on a bright blue background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-home-security-mastery"
 trending: false

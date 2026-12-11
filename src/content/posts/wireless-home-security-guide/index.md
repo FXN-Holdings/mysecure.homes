@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Ultimate Guide to Wireless Home Security Systems"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Ring Alarm keypad and a Tapo C100 indoor camera on a dusky indigo background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/wireless-home-security-guide"
 trending: false

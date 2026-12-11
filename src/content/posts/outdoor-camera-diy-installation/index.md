@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Easy DIY Outdoor Camera Installation in 8 Steps"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Tapo C500 pan/tilt camera and a eufy SoloCam S340 on a pale sage background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/outdoor-camera-diy-installation"
 trending: false

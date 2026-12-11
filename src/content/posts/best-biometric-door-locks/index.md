@@ -12,8 +12,10 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: "./cover.webp"
-  alt: "Choose the Best Biometric Door Lock Today"
+  src: "./cover.jpg"
+  heading: true
+  social: "./social.jpg"
+  alt: "A eufy C220 smart lock, a Wyze Palm Lock and a TEEHO fingerprint deadbolt on a teal background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/best-biometric-door-locks"
 trending: false

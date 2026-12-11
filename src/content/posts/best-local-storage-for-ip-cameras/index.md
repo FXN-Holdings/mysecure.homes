@@ -12,8 +12,10 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: "./cover.webp"
-  alt: "Finding the Best Local Storage for Indoor IP Cameras"
+  src: "./cover.jpg"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Tapo smart hub and a eufy E30 indoor camera on a coral background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/best-local-storage-for-ip-cameras"
 trending: false
