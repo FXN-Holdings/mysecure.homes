@@ -528,18 +528,6 @@ const tocFiltered = toc.filter(
                                       <span>{featured.data.title}</span>
                                     </a>
                                   </h3>
-                                  <p class="fp-meta">
-                                    <span>
-                                      by{" "}
-                                      <a href={authorHref(featured.data.author.name)} class="fp-author">
-                                        {featured.data.author.name}
-                                      </a>
-                                    </span>
-                                    <span class="fp-dot" aria-hidden="true"></span>
-                                    <time datetime={featured.data.date.toISOString()}>
-                                      {formatDate(featured.data.date, "short")}
-                                    </time>
-                                  </p>
                                 </div>
                               </article>
                             </li>
@@ -1207,7 +1195,7 @@ const tocFiltered = toc.filter(
     .article-fg-layout {
       flex-direction: row;
       align-items: flex-start;
-      gap: 3.5rem;
+      gap: 5rem;
     }
   }
 
@@ -1225,6 +1213,10 @@ const tocFiltered = toc.filter(
   .article-sidebar-col {
     width: 100%;
     flex: none;
+  }
+
+  .article-sidebar-inner h2 {
+    font-weight: 700;
   }
 
   @media (min-width: 1024px) {
@@ -1245,7 +1237,7 @@ const tocFiltered = toc.filter(
   .fp-slider {
     position: relative;
     overflow: hidden;
-    border: 1px solid var(--border);
+    border: 0;
     border-radius: 8px;
     background: var(--card);
   }
@@ -1297,7 +1289,7 @@ const tocFiltered = toc.filter(
     font-weight: 700;
     line-height: 1.5;
     letter-spacing: -0.015em;
-    text-wrap: balance;
+    text-wrap: wrap;
   }
 
   .fp-title span {
@@ -1333,38 +1325,6 @@ const tocFiltered = toc.filter(
     outline: 2px solid var(--ring, var(--primary));
     outline-offset: -3px;
     border-radius: 8px;
-  }
-
-  .fp-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem 0.6rem;
-    margin: 0.85rem 0 0;
-    font-size: 0.8125rem;
-    color: var(--muted-foreground);
-  }
-
-  .fp-author {
-    position: relative;
-    z-index: 2;
-    color: var(--foreground);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-color: color-mix(in srgb, var(--foreground) 40%, transparent);
-  }
-
-  .fp-author:hover {
-    color: var(--primary);
-  }
-
-  .fp-dot {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: currentColor;
   }
 
   .fp-arrow {
