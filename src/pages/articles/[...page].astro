@@ -1,7 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import LockupCard from "@/components/LockupCard.astro";
+import TopicTiles from "@/components/TopicTiles.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -109,6 +111,8 @@ const pick = (slugs: string[]) =>
 const stages = [
   {
     name: "Plan",
+    id: "plan",
+    hint: "what to cover and what it costs",
     summary:
       "Work out what needs covering before you spend anything: which doors and rooms matter, what a system costs to run, and whether monitoring is worth paying for.",
     posts: pick([
@@ -120,6 +124,8 @@ const stages = [
   },
   {
     name: "Choose",
+    id: "choose",
+    hint: "the hardware that fits your home",
     summary:
       "Narrow down the hardware. These comparisons cover power and wiring, storage and subscriptions, and how lock and camera types differ in everyday use.",
     posts: pick([
@@ -131,6 +137,8 @@ const stages = [
   },
   {
     name: "Install",
+    id: "install",
+    hint: "fit it yourself, step by step",
     summary:
       "Most smart security gear is built to be fitted yourself. These step-by-step guides cover tools, mounting, wiring and testing for the most common installs.",
     posts: pick([
@@ -142,6 +150,8 @@ const stages = [
   },
   {
     name: "Live with it",
+    id: "live",
+    hint: "fewer false alerts, more privacy",
     summary:
       "Once it's running, the work is tuning: cutting false alerts, protecting privacy inside the home, and keeping recordings somewhere you control.",
     posts: pick([
@@ -262,83 +272,79 @@ const structuredData: Record<string, unknown>[] = [
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-site px-6 pt-10 lg:px-10">
-      <nav class="eyebrow text-muted-foreground" aria-label="Breadcrumb">
-        <a href="/" class="hover:text-foreground">Home</a>
-        {" / "}
-        {
-          isFirst ? (
-            <span aria-current="page">All Topics</span>
-          ) : (
-            <>
-              <a href="/articles/" class="hover:text-foreground">
-                All Topics
-              </a>
-              {" / "}
-              <span aria-current="page">Page {page.currentPage}</span>
-            </>
-          )
-        }
-      </nav>
-      <div class="opener rule-top mt-4 border-b border-border pt-4 pb-8">
-        <h1 class="font-display text-h1 font-bold tracking-tight">
-          {isFirst ? "All Topics" : `All Topics, page ${page.currentPage}`}
-        </h1>
-        {
-          isFirst ? (
-            <div class="mt-5 grid max-w-3xl gap-4 text-pretty text-lg leading-relaxed text-muted-foreground">
-              <p>
-                {siteConfig.name} publishes plain-English guides to the gear that protects a home:
-                video doorbells, indoor and outdoor cameras, smart locks, alarm systems, sensors and
-                the automation that ties them together. This page gathers all {allPosts.length} of
-                them, across {plural(topics.length, "topic")}
-                {latestDate && <>, with the newest published {formatDate(latestDate)}</>}.
+    <!-- Page header: the pitch, the reading stages, and every topic (same hero as /all-products/) -->
+    <Breadcrumbs
+      items={
+        isFirst
+          ? [{ title: "Home", href: "/" }, { title: "All Topics" }]
+          : [{ title: "Home", href: "/" }, { title: "All Topics", href: "/articles/" }, { title: `Page ${page.currentPage}` }]
+      }
+    />
+    <section class="mx-auto max-w-site px-6 pt-6 pb-4 lg:px-10" aria-labelledby="articles-title">
+      <div class="ph-grid is-stretch">
+        <div class="ph-copy">
+          <h1 id="articles-title" class="ph-h1">
+            {isFirst ? "Smart home security guides." : `All guides, page ${page.currentPage}.`}
+            <span>{isFirst ? "Plan, choose, install." : "Newest first."}</span>
+          </h1>
+          {
+            isFirst ? (
+              <p class="ph-dek">
+                {allPosts.length} plain-English guides to video doorbells, indoor and outdoor cameras, smart
+                locks, alarm systems and the automation that ties them together. Each topic links through
+                to current prices across retailers in our catalog.
               </p>
-              <p>
-                Not sure where to begin? Pick the stage you're at, from planning to living with a
-                system, and start with the guides chosen for it. Or go straight to a topic, where
-                each guide links through to current prices across retailers in our catalog.
+            ) : (
+              <p class="ph-dek">
+                Guides {page.start + 1} to {page.end + 1} of {page.total}, newest first. For guides grouped
+                by buying stage and topic, start from{" "}
+                <a href="/articles/" class="story-link text-foreground">the first page</a>.
               </p>
-            </div>
-          ) : (
-            <div class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-              Guides {page.start + 1} to {page.end + 1} of {page.total}, newest first. For guides
-              grouped by buying stage and topic, start from{" "}
-              <a href="/articles/" class="story-link text-foreground">
-                the first page
-              </a>
-              .
-            </div>
+            )
+          }
+          {
+            latestDate && (
+              <p class="ph-checked">
+                <span class="ph-checked-dot" aria-hidden="true" />
+                Newest guide {formatDate(latestDate)} · {plural(allPosts.length, "guide")} across{" "}
+                {plural(topics.length, "topic")}
+              </p>
+            )
+          }
+          {
+            isFirst && stages.length > 0 && (
+              <ol class="ph-steps" style={`--ph-steps: ${stages.length}`} aria-label="Reading stages">
+                {stages.map((stage, i) => (
+                  <li>
+                    <span class="ph-step-no" aria-hidden="true">{i + 1}</span>
+                    <a href={`#stage-${stage.id}`} class="ph-step-link"><strong>{stage.name}</strong></a>
+                    <span>{stage.hint}</span>
+                  </li>
+                ))}
+              </ol>
+            )
+          }
+          <div class="ph-actions">
+            <a href="#every-guide" class="ph-btn is-primary">
+              {isFirst ? `Browse all ${allPosts.length} guides` : "Browse this page"}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
+            </a>
+            <a href="/all-products/" class="ph-btn">Compare product prices</a>
+          </div>
+        </div>
+
+        {
+          topics.length > 0 && (
+            <nav aria-label="Topics" class="ph-panel">
+              <TopicTiles
+                variant="panel"
+                topics={topics.map((t) => ({ ...t, latest: t.latest[0]?.data.title }))}
+              />
+            </nav>
           )
         }
       </div>
     </section>
-
-    {
-      categoryCounts.length > 0 && (
-        <section
-          class="mx-auto max-w-site px-6 pt-7 lg:px-10"
-          aria-labelledby="archive-topics-heading"
-        >
-          <h2 id="archive-topics-heading" class="sr-only">
-            Jump to a topic
-          </h2>
-          <ul class="flex flex-wrap gap-2">
-            {categoryCounts.map(({ category, slug, count }) => (
-              <li>
-                <a
-                  href={`/article-category/${slug}/`}
-                  class="inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-1.5 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
-                >
-                  {category}
-                  <span class="text-xs tabular-nums text-muted-foreground">{count}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
 
     {
       isFirst && stages.length > 0 && (
@@ -353,7 +359,7 @@ const structuredData: Record<string, unknown>[] = [
           </div>
           <ol class="mt-9 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {stages.map((stage) => (
-              <li class="border-t-2 border-foreground pt-5">
+              <li id={`stage-${stage.id}`} class="scroll-mt-28 border-t-2 border-foreground pt-5">
                 <h3 class="font-display text-xl font-bold tracking-tight">{stage.name}</h3>
                 <div class="mt-2 text-[0.9375rem] leading-relaxed text-pretty text-muted-foreground">
                   {stage.summary}
@@ -464,7 +470,7 @@ const structuredData: Record<string, unknown>[] = [
       )
     }
 
-    <section class="mx-auto max-w-site px-6 pt-16 lg:px-10" aria-labelledby="stories-heading">
+    <section id="every-guide" class="mx-auto max-w-site scroll-mt-20 px-6 pt-16 lg:px-10" aria-labelledby="stories-heading">
       <div class="mb-9 max-w-2xl">
         <h2 id="stories-heading" class="nh-title">Every guide, newest first</h2>
         {

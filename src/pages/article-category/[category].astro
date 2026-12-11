@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import { Image } from "astro:assets";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import TopicTiles from "@/components/TopicTiles.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -14,9 +15,7 @@ import {
   categories,
   categoryDescriptions,
   categoryFromSlug,
-  categoryIconPath,
   categorySeo,
-  categoryTone,
   categorySlug,
   formatDate,
   getByCategory,
@@ -225,30 +224,7 @@ const closestTopic = hub.closest?.topic;
     </section>
 
     <nav class="mx-auto max-w-site px-6 pt-8 lg:px-10" aria-label="Topics">
-      <ul class="hub-topics">
-        {
-          topics.map((t) => (
-            <li>
-              <a
-                href={t.href}
-                class="hub-topic"
-                style={`--th: ${categoryTone[t.category].hue}; --tc: ${categoryTone[t.category].chroma};`}
-                aria-current={t.category === cat ? "page" : undefined}
-              >
-                <span class="hub-topic-mark" aria-hidden="true">
-                  <svg class="hub-topic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d={categoryIconPath(t.category)} />
-                  </svg>
-                </span>
-                <span class="hub-topic-text">
-                  <span class="hub-topic-name">{t.category}</span>
-                  <span class="hub-topic-count">{t.count > 0 ? plural(t.count, "guide") : "No guides yet"}</span>
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <TopicTiles topics={topics} current={cat} />
     </nav>
 
     {
@@ -427,13 +403,6 @@ const closestTopic = hub.closest?.topic;
 </BaseLayout>
 
 <script>
-  // Topic rail: on narrow screens it scrolls sideways, so bring the current topic into view.
-  const rail = document.querySelector<HTMLElement>(".hub-topics");
-  const current = rail?.querySelector<HTMLElement>('[aria-current="page"]');
-  if (rail && current && rail.scrollWidth > rail.clientWidth) {
-    rail.scrollLeft = current.offsetLeft - (rail.clientWidth - current.offsetWidth) / 2;
-  }
-
   // Question finder: narrows every guide's questions to those matching the search, opening the guides
   // that have a match and hiding those that don't. Without JavaScript the full list stays visible.
   const root = document.querySelector<HTMLElement>("[data-question-finder]");
@@ -546,173 +515,6 @@ const closestTopic = hub.closest?.topic;
   @media (min-width: 1024px) {
     .hub-head {
       min-height: 21.5rem;
-    }
-  }
-
-  .hub-topics {
-    position: relative;
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: max-content;
-    gap: 1px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border: 1px solid var(--border);
-    background: var(--border);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .hub-topics::-webkit-scrollbar {
-    display: none;
-  }
-
-  .hub-topics > li {
-    display: flex;
-    scroll-snap-align: start;
-  }
-
-  @media (min-width: 640px) {
-    .hub-topics > li {
-      margin: -1px 0 0 -1px;
-      border: 1px solid var(--border);
-    }
-  }
-
-  @media (max-width: 639px) {
-    .hub-topic-name {
-      white-space: nowrap;
-    }
-  }
-
-  /* From 640px each tile draws its own hairlines, so a short last row leaves no filled gap. */
-  @media (min-width: 640px) {
-    .hub-topics {
-      gap: 0;
-      padding: 1px 0 0 1px;
-      border: 0;
-      background: none;
-      grid-auto-flow: row;
-      grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-      overflow: visible;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .hub-topics {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  .hub-topic {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    gap: 0.75rem;
-    min-height: 4rem;
-    padding: 0.75rem 1rem;
-    background: var(--background);
-    color: var(--foreground);
-    text-decoration: none;
-    transition:
-      background-color 150ms,
-      color 150ms;
-  }
-
-  .hub-topic:hover {
-    background: oklch(0.97 calc(var(--tc) * 0.2) var(--th));
-  }
-
-  .hub-topic:focus-visible {
-    position: relative;
-    z-index: 1;
-    outline: 2px solid oklch(0.55 var(--tc) var(--th));
-    outline-offset: -2px;
-  }
-
-  .hub-topic-mark {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    background: oklch(0.94 calc(var(--tc) * 0.4) var(--th));
-    color: oklch(0.5 var(--tc) var(--th));
-    transition: background-color 150ms;
-  }
-
-  .hub-topic:hover .hub-topic-mark {
-    background: oklch(0.9 calc(var(--tc) * 0.55) var(--th));
-  }
-
-  .hub-topic-icon {
-    width: 1.125rem;
-    height: 1.125rem;
-  }
-
-  .hub-topic-text {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 0.125rem;
-  }
-
-  .hub-topic-name {
-    font-size: 0.9375rem;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-
-  .hub-topic-count {
-    color: var(--muted-foreground);
-    font-size: 0.8125rem;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.3;
-  }
-
-  .hub-topic[aria-current="page"] {
-    background: oklch(0.42 var(--tc) var(--th));
-    color: oklch(1 0 0);
-  }
-
-  .hub-topic[aria-current="page"] .hub-topic-mark {
-    background: oklch(1 0 0 / 0.14);
-    color: oklch(1 0 0);
-  }
-
-  .hub-topic[aria-current="page"] .hub-topic-count {
-    color: oklch(1 0 0 / 0.78);
-  }
-
-  :global(:root[data-theme="dark"]) .hub-topic:not([aria-current="page"]):hover {
-    background: oklch(0.25 calc(var(--tc) * 0.3) var(--th));
-  }
-
-  :global(:root[data-theme="dark"]) .hub-topic:not([aria-current="page"]) .hub-topic-mark {
-    background: oklch(0.3 calc(var(--tc) * 0.45) var(--th));
-    color: oklch(0.8 var(--tc) var(--th));
-  }
-
-  :global(:root[data-theme="dark"]) .hub-topic[aria-current="page"] {
-    background: oklch(0.72 var(--tc) var(--th));
-    color: oklch(0.18 0.02 var(--th));
-  }
-
-  :global(:root[data-theme="dark"]) .hub-topic[aria-current="page"] .hub-topic-mark {
-    background: oklch(0.18 0.02 var(--th) / 0.12);
-    color: oklch(0.18 0.02 var(--th));
-  }
-
-  :global(:root[data-theme="dark"]) .hub-topic[aria-current="page"] .hub-topic-count {
-    color: oklch(0.18 0.02 var(--th) / 0.75);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hub-topic {
-      transition: none;
     }
   }
 

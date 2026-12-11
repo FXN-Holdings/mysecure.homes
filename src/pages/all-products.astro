@@ -517,20 +517,20 @@ const structuredData: Record<string, unknown>[] = [
     <!-- Page header: the pitch, how comparing works, and the four biggest departments -->
     <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "All products" }]} />
     <section class="ap-hero mx-auto max-w-site px-5 pt-6 pb-12 sm:px-6 lg:px-10" aria-labelledby="ap-title">
-      <div class="ap-hero-grid">
-        <div class="ap-hero-copy">
-          <h1 id="ap-title" class="ap-h1">
+      <div class="ph-grid">
+        <div class="ph-copy">
+          <h1 id="ap-title" class="ph-h1">
             Compare smart security products.
             <span>Find the best price.</span>
           </h1>
           {
             isHub ? (
-              <p class="ap-dek">
+              <p class="ph-dek">
                 Cameras, video doorbells, smart locks, sensors and alarms from {brandTotal} brands, with the prices we
                 found at {listSentence([...retailerNames.slice(0, 3), "more"])} and the guides that cover each one.
               </p>
             ) : (
-              <p class="ap-dek">
+              <p class="ph-dek">
                 {totalCount > 0 ? plural(totalCount, "product") : "No products"}
                 {hasFilters ? " match your filters" : ""}. Each one links to a page comparing its current prices
                 across stores.
@@ -539,35 +539,35 @@ const structuredData: Record<string, unknown>[] = [
           }
           {
             lastCheckedLabel && (
-              <p class="ap-checked">
-                <span class="ap-checked-dot" aria-hidden="true" />
+              <p class="ph-checked">
+                <span class="ph-checked-dot" aria-hidden="true" />
                 Prices checked {lastCheckedLabel} · {plural(retailerNames.length, "store")} compared
               </p>
             )
           }
-          <ol class="ap-steps">
+          <ol class="ph-steps">
             <li>
-              <span class="ap-step-no" aria-hidden="true">1</span>
+              <span class="ph-step-no" aria-hidden="true">1</span>
               <strong>Filter</strong>
               <span>by category, brand or price</span>
             </li>
             <li>
-              <span class="ap-step-no" aria-hidden="true">2</span>
+              <span class="ph-step-no" aria-hidden="true">2</span>
               <strong>Compare</strong>
               <span>the prices we found at each store</span>
             </li>
             <li>
-              <span class="ap-step-no" aria-hidden="true">3</span>
+              <span class="ph-step-no" aria-hidden="true">3</span>
               <strong>Buy</strong>
               <span>from the store, after checking its price</span>
             </li>
           </ol>
-          <div class="ap-actions">
-            <a href="#products" class="ap-btn is-primary">
+          <div class="ph-actions">
+            <a href="#products" class="ph-btn is-primary">
               Browse all {productTotal} products
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
             </a>
-            <a href="/articles/" class="ap-btn">Read the buying guides</a>
+            <a href="/articles/" class="ph-btn">Read the buying guides</a>
           </div>
         </div>
 
@@ -1256,162 +1256,6 @@ const structuredData: Record<string, unknown>[] = [
 </script>
 
 <style>
-  /* ── Page header ── */
-  .ap-hero-grid {
-    display: grid;
-    gap: 2.5rem;
-  }
-
-  @media (min-width: 1024px) {
-    .ap-hero-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      align-items: center;
-      gap: 4rem;
-    }
-  }
-
-  .ap-h1 {
-    font-family: var(--font-display);
-    font-size: 2.3rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    text-wrap: balance;
-  }
-
-  .ap-h1 span {
-    display: block;
-    color: var(--primary);
-  }
-
-  .ap-dek {
-    max-width: 36rem;
-    margin-top: 1.25rem;
-    color: var(--muted-foreground);
-    font-size: 1.0625rem;
-    line-height: 1.65;
-    text-wrap: pretty;
-  }
-
-  .ap-checked {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
-    padding: 0.35rem 0.75rem;
-    border: 1px solid var(--border);
-    color: var(--muted-foreground);
-    font-size: 0.8125rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .ap-checked-dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    background: oklch(0.62 0.16 150);
-    box-shadow: 0 0 0 3px oklch(0.62 0.16 150 / 0.18);
-  }
-
-  /* Three steps on one dashed line: square numbers, the line runs between them. */
-  .ap-steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    max-width: 34rem;
-    margin-top: 2rem;
-  }
-
-  .ap-steps li {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    font-size: 0.8125rem;
-    line-height: 1.4;
-  }
-
-  .ap-steps li:not(:last-child)::after {
-    position: absolute;
-    top: 0.875rem;
-    left: 2.25rem;
-    right: -0.75rem;
-    border-top: 1px dashed color-mix(in oklch, var(--primary) 55%, transparent);
-    content: "";
-  }
-
-  .ap-step-no {
-    display: grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    margin-bottom: 0.6rem;
-    background: var(--primary);
-    color: var(--primary-foreground, #fff);
-    font-size: 0.8125rem;
-    font-weight: 700;
-  }
-
-  :global(:root[data-theme="dark"]) .ap-step-no {
-    color: oklch(0.18 0.02 257);
-  }
-
-  .ap-steps li:first-child .ap-step-no {
-    background: var(--foreground);
-    color: var(--background);
-  }
-
-  .ap-steps strong {
-    color: var(--foreground);
-    font-size: 0.9375rem;
-    font-weight: 700;
-  }
-
-  .ap-steps span:not(.ap-step-no) {
-    color: var(--muted-foreground);
-  }
-
-  .ap-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2rem;
-  }
-
-  .ap-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.875rem;
-    padding: 0 1.25rem;
-    border: 1px solid var(--border);
-    background: var(--background);
-    color: var(--foreground);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    transition: background-color 150ms, border-color 150ms, color 150ms;
-  }
-
-  .ap-btn:hover {
-    border-color: var(--foreground);
-  }
-
-  .ap-btn.is-primary {
-    border-color: var(--foreground);
-    background: var(--foreground);
-    color: var(--background);
-  }
-
-  .ap-btn.is-primary:hover {
-    border-color: var(--primary);
-    background: var(--primary);
-    color: #fff;
-  }
-
-  .ap-btn svg {
-    width: 1rem;
-    height: 1rem;
-  }
-
   /* Department bento: a tall lead, two stacked, one wide. Light product plates in both themes
      so the white-ground store photos sit on them (multiply). */
   .ap-bento {

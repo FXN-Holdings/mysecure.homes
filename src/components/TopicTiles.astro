@@ -1,0 +1,269 @@
+---
+/**
+ * The topic grid: one tile per article topic, with its icon in the topic's tone and its guide count.
+ * "rail" (category pages) swipes sideways on phones and runs 4 across from 1024px; "panel" (the
+ * /articles/ hero) is a fixed two-column block. `current` marks the topic being viewed.
+ */
+import { categoryIconPath, categoryTone, type Category } from "@/lib/posts";
+
+interface Props {
+  /** `latest`: the topic's newest guide title, shown on the panel only. */
+  topics: { category: Category; href: string; count: number; latest?: string }[];
+  current?: Category;
+  variant?: "rail" | "panel";
+  label?: string;
+}
+
+const { topics, current, variant = "rail", label } = Astro.props;
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+---
+
+<ul class:list={["hub-topics", variant === "panel" && "is-panel"]} aria-label={label}>
+  {
+    topics.map((t) => (
+      <li>
+        <a
+          href={t.href}
+          class="hub-topic"
+          style={`--th: ${categoryTone[t.category].hue}; --tc: ${categoryTone[t.category].chroma};`}
+          aria-current={t.category === current ? "page" : undefined}
+        >
+          <span class="hub-topic-mark" aria-hidden="true">
+            <svg class="hub-topic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d={categoryIconPath(t.category)} />
+            </svg>
+          </span>
+          <span class="hub-topic-text">
+            <span class="hub-topic-name">{t.category}</span>
+            <span class="hub-topic-count">{t.count > 0 ? plural(t.count, "guide") : "No guides yet"}</span>
+            {variant === "panel" && t.latest && <span class="hub-topic-latest">Newest: {t.latest}</span>}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  // Rail: on narrow screens it scrolls sideways, so bring the current topic into view.
+  for (const rail of document.querySelectorAll<HTMLElement>(".hub-topics:not(.is-panel)")) {
+    const current = rail.querySelector<HTMLElement>('[aria-current="page"]');
+    if (current && rail.scrollWidth > rail.clientWidth) {
+      rail.scrollLeft = current.offsetLeft - (rail.clientWidth - current.offsetWidth) / 2;
+    }
+  }
+</script>
+
+<style>
+.hub-topics {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  background: var(--border);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.hub-topics::-webkit-scrollbar {
+  display: none;
+}
+
+.hub-topics > li {
+  display: flex;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .hub-topics > li {
+    margin: -1px 0 0 -1px;
+    border: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 639px) {
+  .hub-topic-name {
+    white-space: nowrap;
+  }
+}
+
+/* From 640px each tile draws its own hairlines, so a short last row leaves no filled gap. */
+@media (min-width: 640px) {
+  .hub-topics {
+    gap: 0;
+    padding: 1px 0 0 1px;
+    border: 0;
+    background: none;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    overflow: visible;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hub-topics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.hub-topic {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.75rem 1rem;
+  background: var(--background);
+  color: var(--foreground);
+  text-decoration: none;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+.hub-topic:hover {
+  background: oklch(0.97 calc(var(--tc) * 0.2) var(--th));
+}
+
+.hub-topic:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid oklch(0.55 var(--tc) var(--th));
+  outline-offset: -2px;
+}
+
+.hub-topic-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: oklch(0.94 calc(var(--tc) * 0.4) var(--th));
+  color: oklch(0.5 var(--tc) var(--th));
+  transition: background-color 150ms;
+}
+
+.hub-topic:hover .hub-topic-mark {
+  background: oklch(0.9 calc(var(--tc) * 0.55) var(--th));
+}
+
+.hub-topic-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.hub-topic-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.hub-topic-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.hub-topic-count {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.hub-topic[aria-current="page"] {
+  background: oklch(0.42 var(--tc) var(--th));
+  color: oklch(1 0 0);
+}
+
+.hub-topic[aria-current="page"] .hub-topic-mark {
+  background: oklch(1 0 0 / 0.14);
+  color: oklch(1 0 0);
+}
+
+.hub-topic[aria-current="page"] .hub-topic-count {
+  color: oklch(1 0 0 / 0.78);
+}
+
+:global(:root[data-theme="dark"]) .hub-topic:not([aria-current="page"]):hover {
+  background: oklch(0.25 calc(var(--tc) * 0.3) var(--th));
+}
+
+:global(:root[data-theme="dark"]) .hub-topic:not([aria-current="page"]) .hub-topic-mark {
+  background: oklch(0.3 calc(var(--tc) * 0.45) var(--th));
+  color: oklch(0.8 var(--tc) var(--th));
+}
+
+:global(:root[data-theme="dark"]) .hub-topic[aria-current="page"] {
+  background: oklch(0.72 var(--tc) var(--th));
+  color: oklch(0.18 0.02 var(--th));
+}
+
+:global(:root[data-theme="dark"]) .hub-topic[aria-current="page"] .hub-topic-mark {
+  background: oklch(0.18 0.02 var(--th) / 0.12);
+  color: oklch(0.18 0.02 var(--th));
+}
+
+:global(:root[data-theme="dark"]) .hub-topic[aria-current="page"] .hub-topic-count {
+  color: oklch(0.18 0.02 var(--th) / 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-topic {
+    transition: none;
+  }
+}
+
+/* Panel: two columns from 400px, one below, never a sideways rail. Tiles draw their own hairlines. */
+.hub-topics.is-panel {
+  gap: 0;
+  padding: 1px 0 0 1px;
+  border: 0;
+  background: none;
+  grid-auto-flow: row;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: visible;
+}
+.hub-topics.is-panel > li {
+  margin: -1px 0 0 -1px;
+  border: 1px solid var(--border);
+}
+.hub-topics.is-panel .hub-topic-name {
+  white-space: normal;
+}
+.hub-topics.is-panel .hub-topic {
+  min-height: 4.5rem;
+  align-items: flex-start;
+  padding: 1rem;
+}
+.hub-topic-latest {
+  display: -webkit-box;
+  margin-top: 0.35rem;
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+/* Beside the hero copy from 1024px, the panel fills the column's height. */
+@media (min-width: 1024px) {
+  .hub-topics.is-panel {
+    height: 100%;
+    grid-auto-rows: 1fr;
+  }
+}
+@media (min-width: 400px) {
+  .hub-topics.is-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+</style>

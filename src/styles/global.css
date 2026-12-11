@@ -1796,3 +1796,190 @@ img[data-cover-heading] {
 @container (max-width: 200px) {
   .nh-lockup { display: none; }
 }
+
+/* ── Page hero (all-products, articles): two-line h1, dek, status line, numbered steps, actions ── */
+.ph-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .ph-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: 4rem;
+  }
+}
+
+.ph-h1 {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.ph-h1 span {
+  display: block;
+  color: var(--primary);
+}
+
+.ph-dek {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.ph-checked {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ph-checked-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: oklch(0.62 0.16 150);
+  box-shadow: 0 0 0 3px oklch(0.62 0.16 150 / 0.18);
+}
+
+/* Three steps on one dashed line: square numbers, the line runs between them. */
+.ph-steps {
+  display: grid;
+  grid-template-columns: repeat(var(--ph-steps, 3), minmax(0, 1fr));
+  gap: 1rem;
+  max-width: calc(var(--ph-steps, 3) * 11.33rem);
+  margin-top: 2rem;
+}
+
+.ph-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.ph-steps li:not(:last-child)::after {
+  position: absolute;
+  top: 0.875rem;
+  left: 2.25rem;
+  right: -0.75rem;
+  border-top: 1px dashed color-mix(in oklch, var(--primary) 55%, transparent);
+  content: "";
+}
+
+.ph-step-no {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: 0.6rem;
+  background: var(--primary);
+  color: var(--primary-foreground, #fff);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] .ph-step-no {
+  color: oklch(0.18 0.02 257);
+}
+
+.ph-steps li:first-child .ph-step-no {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.ph-steps strong {
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.ph-steps span:not(.ph-step-no) {
+  color: var(--muted-foreground);
+}
+
+.ph-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.ph-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: background-color 150ms, border-color 150ms, color 150ms;
+}
+
+.ph-btn:hover {
+  border-color: var(--foreground);
+}
+
+.ph-btn.is-primary {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.ph-btn.is-primary:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.ph-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ph-step-link {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+  transition: color 150ms, text-decoration-color 150ms;
+}
+
+.ph-step-link:hover {
+  color: var(--primary);
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 1024px) {
+  .ph-grid.is-stretch {
+    align-items: stretch;
+  }
+}
+
+/* Four steps on a phone: two rows of two, the dashed line only between neighbours on a row. */
+@media (max-width: 559px) {
+  .ph-steps[style*="--ph-steps: 4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.5rem;
+  }
+
+  .ph-steps[style*="--ph-steps: 4"] li:nth-child(2n)::after {
+    display: none;
+  }
+}
