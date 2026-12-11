@@ -1,4 +1,4 @@
-interface BrandLogo {
+export interface BrandLogo {
   src: string;
   width: number;
   height: number;
@@ -21,6 +21,7 @@ export const brandLogos: Record<string, BrandLogo | undefined> = {
   dreo: logo("dreo.png", 433, 160),
   ecobee: logo("ecobee.svg", 122, 24),
   eufy: logo("eufy.svg", 143, 25),
+  "ghome-smart": logo("ghome-smart.png", 531, 174),
   govee: logo("govee.svg", 90, 24),
   "kasa-smart": logo("kasa-smart.png", 527, 160),
   levoit: logo("levoit.png", 218, 90),
@@ -31,4 +32,14 @@ export const brandLogos: Record<string, BrandLogo | undefined> = {
   tapo: logo("tapo.svg", 90, 36),
   wyze: logo("wyze.svg", 96, 21),
   "x-sense": logo("x-sense.svg", 852, 115),
+};
+
+/**
+ * Inline size for a logo, in rem. Height follows 1/sqrt(aspect) so wide wordmarks and square marks
+ * carry about the same visual weight; `base` is the height a square mark gets.
+ */
+export const logoSize = (logo: BrandLogo, base = 2.4, min = 1.1) => {
+  const ratio = logo.width / logo.height;
+  const h = Math.min(base, Math.max(min, base / Math.sqrt(ratio)));
+  return `height:${h.toFixed(2)}rem;width:${(h * ratio).toFixed(2)}rem`;
 };

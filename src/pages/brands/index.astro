@@ -10,6 +10,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { siteConfig } from "@/config/site";
 import { visiblePosts } from "@/lib/posts";
 import { productCategories } from "@/config/productCategories";
+import { brandLogos, logoSize } from "@/config/brandLogos";
 
 interface BrandRow {
   id: number;
@@ -274,7 +275,15 @@ const description = `${brands.length} smart home security brands, from ${listSen
           <ul class="mt-7 grid grid-cols-1 gap-x-8 border-t border-border sm:grid-cols-2 lg:grid-cols-3">
             {popular.slice(0, 9).map((brand) => (
               <li class="border-b border-border">
-                <a href={`/brands/${brand.slug}/`} class="group block py-4">
+                <a href={`/brands/${brand.slug}/`} class="group flex items-center gap-4 py-4">
+                  <span class="brand-plate" aria-hidden="true">
+                    {brandLogos[brand.slug] ? (
+                      <img src={brandLogos[brand.slug]!.src} alt="" width={brandLogos[brand.slug]!.width} height={brandLogos[brand.slug]!.height} style={logoSize(brandLogos[brand.slug]!, 2.35, 1.1)} loading="lazy" decoding="async" />
+                    ) : (
+                      <span class="brand-plate-name">{brand.name}</span>
+                    )}
+                  </span>
+                  <span class="block min-w-0 flex-1">
                   <span class="flex items-baseline justify-between gap-3">
                     <span class="hub-link truncate font-display text-lg font-semibold tracking-tight">
                       {brand.name}
@@ -289,6 +298,7 @@ const description = `${brands.length} smart home security brands, from ${listSen
                   <span class="mt-1 block text-xs tabular-nums text-muted-foreground">
                     {brand.min_price != null && <>from {usd(brand.min_price)} / </>}
                     {plural(storeCount(brand.slug), "store")}
+                  </span>
                   </span>
                 </a>
               </li>
@@ -592,6 +602,35 @@ const description = `${brands.length} smart home security brands, from ${listSen
   }
   .hub-link {
     transition: color 0.2s;
+  }
+
+  /* Brand wordmarks sit on white in both themes, as they do on the brands' own sites. */
+  .brand-plate {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 7rem;
+    height: 4.25rem;
+    padding: 0 0.6rem;
+    background: #fff;
+    overflow: hidden;
+    transition: opacity 150ms;
+  }
+  .brand-plate img {
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .group:hover .brand-plate {
+    opacity: 0.85;
+  }
+  .brand-plate-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-align: center;
+    color: oklch(0.2 0.02 257);
   }
   .group:hover .hub-link,
   .group:focus-visible .hub-link {
