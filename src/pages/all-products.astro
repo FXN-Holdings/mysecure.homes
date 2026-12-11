@@ -328,8 +328,8 @@ const categoryGuide = categories.map((cat) => {
   };
 });
 
-// Logo strip: the stores, marketplaces and brand stores we have a logo for, busiest first. A
-// logo links to the brand's page when the store is also a brand we track.
+// Logo strip: the brands we track that have a logo (a store logo whose name is also one of our
+// brands), busiest store first, each linking to its brand page.
 const brandBySlug = new Map(brands.map((b) => [b.slug, b]));
 const storeStrip = retailerRows
   .map((r) => ({ name: r.retailer, offers: Number(r.n), logo: storeLogos[r.retailer] }))
@@ -339,7 +339,12 @@ const storeStrip = retailerRows
     const slug = base.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const brand = brandBySlug.get(slug);
     return { ...r, label: base, href: brand ? `/brands/${brand.slug}/` : null };
-  });
+  })
+  .filter((r) => r.href);
+// A short list repeats so each sliding copy is wider than the screen.
+const stripLoop = storeStrip.length
+  ? Array.from({ length: Math.ceil(16 / storeStrip.length) }, () => storeStrip).flat()
+  : [];
 
 // Latest guides for the reading row under the catalog.
 const latestGuides = [...allPosts].sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 8);
@@ -537,7 +542,7 @@ const structuredData: Record<string, unknown>[] = [
           <div class="ap-logos">
             {[0, 1].map((copy) => (
               <ul class="ap-logos-track" aria-hidden={copy === 1 ? "true" : undefined}>
-                {storeStrip.map((store) => {
+                {stripLoop.map((store, i) => {
                   const inner = (
                     <>
                       <img src={store.logo.src} alt={store.label} width={store.logo.width} height={store.logo.height} class:list={[store.logo.width / store.logo.height < 1.6 && "is-square"]} loading="lazy" decoding="async" />
@@ -545,11 +550,7 @@ const structuredData: Record<string, unknown>[] = [
                   );
                   return (
                     <li title={`${store.name}: ${store.offers} offers in stock`}>
-                      {store.href ? (
-                        <a href={store.href} class="ap-logo" tabindex={copy === 1 ? -1 : undefined}>{inner}</a>
-                      ) : (
-                        <span class="ap-logo">{inner}</span>
-                      )}
+                      <a href={store.href!} class="ap-logo" tabindex={copy === 1 || i >= storeStrip.length ? -1 : undefined} aria-hidden={copy === 0 && i >= storeStrip.length ? "true" : undefined}>{inner}</a>
                     </li>
                   );
                 })}
@@ -1595,7 +1596,8 @@ const structuredData: Record<string, unknown>[] = [
       animation: none;
     }
 
-    .ap-logos-track[aria-hidden="true"] {
+    .ap-logos-track[aria-hidden="true"],
+    .ap-logos-track li:has(> [aria-hidden="true"]) {
       display: none;
     }
   }
