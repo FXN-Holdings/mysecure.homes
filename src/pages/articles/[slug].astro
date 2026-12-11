@@ -1353,6 +1353,17 @@ const tocFiltered = toc.filter(
     background: var(--card);
   }
 
+  /* In dark mode the slider has no card fill; it sits on the page background. */
+  :global(:root[data-theme="dark"]) .fp-slider {
+    background: transparent;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .fp-slider {
+      background: transparent;
+    }
+  }
+
   /* Card, media and body stay unpositioned so the title link's ::after can
      stretch over the whole slide and the badge anchors to the slide corner. */
   .fp-card {
