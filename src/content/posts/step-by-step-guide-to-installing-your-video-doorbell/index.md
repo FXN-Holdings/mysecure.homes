@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: ./cover.jpg
-  alt: "A person using a cordless drill to mount a video doorbell beside a front door, with a phone and tools on the step"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Tapo video doorbell and its plug-in chime on a pale amber gradient"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/step-by-step-guide-to-installing-your-video-doorbell"
 trending: false

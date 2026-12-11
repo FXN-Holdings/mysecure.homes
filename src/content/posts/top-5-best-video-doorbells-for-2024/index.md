@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "A finger pressing the button of a slim video doorbell beside a front door, with a parcel waiting on the step behind"
+  heading: true
+  social: "./social.jpg"
+  alt: "Ring, eufy and Arlo video doorbells side by side on a deep amber gradient"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/top-5-best-video-doorbells-for-2024"
 trending: false

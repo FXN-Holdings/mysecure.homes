@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Arlo Video Doorbell Review: Features and Benefits"
+  heading: true
+  social: "./social.jpg"
+  alt: "An Arlo video doorbell on a deep amber gradient"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/arlo-video-doorbell-review-features-and-benefits"
 trending: false

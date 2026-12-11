@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Video Doorbell Comparison: Find Your Perfect Match"
+  heading: true
+  social: "./social.jpg"
+  alt: "Nest, Arlo and Ring video doorbells side by side on a golden amber gradient"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/video-doorbell-comparison-find-your-perfect-match"
 trending: false

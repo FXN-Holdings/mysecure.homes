@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Nest Video Doorbell Review: A Comprehensive Look"
+  heading: true
+  social: "./social.jpg"
+  alt: "A white Google Nest Doorbell (battery) on an amber gradient"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/nest-video-doorbell-review-a-comprehensive-look"
 trending: false
