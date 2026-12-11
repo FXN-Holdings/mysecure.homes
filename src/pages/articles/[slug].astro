@@ -41,11 +41,17 @@ interface Props {
 }
 
 const { post, allPosts } = Astro.props;
+// Each table sits in a box that scrolls sideways on narrow screens. The box
+// is focusable and labelled so keyboard users can scroll it too.
+const wrapTables = (html: string) =>
+  html
+    .replace(/<table\b/g, '<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table')
+    .replace(/<\/table>/g, "</table></div>");
 const {
   intro,
   rest: rawRest,
   toc,
-} = splitForToc(await renderProductBoxes(post.rendered?.html ?? ""));
+} = splitForToc(wrapTables(await renderProductBoxes(post.rendered?.html ?? "")));
 const rest = rawRest.replace(
   /(<h[2-6][^>]*>)\s*FAQs?\s*(<\/h[2-6]>)/gi,
   "$1Frequently Asked Questions$2",
@@ -1530,8 +1536,18 @@ const tocFiltered = toc.filter(
     margin-bottom: 2rem;
     padding: 1rem 1.25rem;
     border: 1px solid var(--fg-border);
-    border-radius: 8px;
+    border-radius: 0;
+    background: #f7f8f9;
+  }
+
+  :root[data-theme="dark"] .fg-disclosure {
     background: var(--muted);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .fg-disclosure {
+      background: var(--muted);
+    }
   }
 
   .fg-disclosure-icon {
@@ -1563,6 +1579,91 @@ const tocFiltered = toc.filter(
 
   .fg-disclosure a:hover {
     color: var(--primary);
+  }
+
+  /* ── Article tables: ink header bar, compact 14px rows with a bold
+     first column as the row label, faint zebra stripes and a row tint on
+     hover. Dark mode swaps the ink bar for deep navy. ── */
+  .article-body :global(.table-wrap) {
+    --tbl-head-bg: var(--foreground);
+    --tbl-head-ink: var(--background);
+    --tbl-stripe: #f7f8f9;
+    --tbl-hover: oklch(0.962 0.018 272);
+    --tbl-rule: var(--border);
+    margin: 2rem 0;
+    overflow-x: auto;
+    border: 1px solid var(--tbl-rule);
+    border-top: 3px solid var(--tbl-head-bg);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  :global(:root[data-theme="dark"]) .article-body :global(.table-wrap) {
+    --tbl-head-bg: oklch(0.3 0.05 270);
+    --tbl-head-ink: oklch(0.968 0.007 248);
+    --tbl-stripe: oklch(1 0 0 / 0.03);
+    --tbl-hover: oklch(0.26 0.05 270 / 0.6);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .article-body :global(.table-wrap) {
+      --tbl-head-bg: oklch(0.3 0.05 270);
+      --tbl-head-ink: oklch(0.968 0.007 248);
+      --tbl-stripe: oklch(1 0 0 / 0.03);
+      --tbl-hover: oklch(0.26 0.05 270 / 0.6);
+    }
+  }
+
+  .article-body :global(.table-wrap:focus-visible) {
+    outline: 2px solid var(--ring, var(--primary));
+    outline-offset: 2px;
+  }
+
+  .article-body :global(.table-wrap table) {
+    width: 100%;
+    min-width: 32rem;
+    margin: 0;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .article-body :global(.table-wrap th) {
+    padding: 0.75rem 1rem;
+    background: var(--tbl-head-bg);
+    color: var(--tbl-head-ink);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    text-align: left;
+    vertical-align: bottom;
+  }
+
+  .article-body :global(.table-wrap td) {
+    padding: 0.7rem 1rem;
+    border-top: 1px solid var(--tbl-rule);
+    color: var(--fg-text);
+    font-size: 14px;
+    line-height: 1.55;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .article-body :global(.table-wrap td:first-child) {
+    color: var(--fg-heading);
+    font-weight: 600;
+  }
+
+  .article-body :global(.table-wrap tbody tr:nth-child(even) td) {
+    background: var(--tbl-stripe);
+  }
+
+  .article-body :global(.table-wrap tbody tr:hover td) {
+    background: var(--tbl-hover);
+  }
+
+  .article-body :global(.table-wrap td a) {
+    color: var(--fg-link);
   }
 
   /* ── Article body text ── */
