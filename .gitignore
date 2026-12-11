@@ -46,6 +46,9 @@ CLAUDE.md
 .claude/
 .impeccable/
 data/catalog.db
+# Published runtime copy of data/catalog.json (src/lib/db.ts), written by deploy.sh and the daily price job
+data/catalog.live.json
+data/catalog.live.json.*
 
 # Local design working files (cover/banner sources, product cutouts)
 /assets/

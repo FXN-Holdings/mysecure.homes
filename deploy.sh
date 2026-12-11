@@ -9,6 +9,8 @@
 # The build goes into dist-new while the site keeps serving from dist; only when it succeeds are they swapped
 # (the old build is kept in dist-prev) and the service restarted. If the restarted site does not answer 200, the old
 # build is put back. Refuses a dirty working tree unless --allow-dirty (the tree IS production).
+# Prices and offers no longer need a deploy: the server reloads data/catalog.live.json (scripts/publish-live-catalog.sh).
+# Deploy for code, the sitemap, redirects, category page text and price-history charts, which are built in.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -47,6 +49,8 @@ rm -f "$BUILD_LOG"
 rm -rf dist-prev
 [ -d dist ] && mv dist dist-prev
 mv dist-new dist
+# The running server reads data/catalog.live.json (src/lib/db.ts): publish the catalog this build was made from.
+scripts/publish-live-catalog.sh --keep-prev
 systemctl restart mysecure-homes.service
 
 for _ in $(seq 1 20); do
@@ -59,6 +63,7 @@ done
 echo "site did not return 200 after restart -- rolling back to the previous build" >&2
 if [ -d dist-prev ]; then
   rm -rf dist-failed; mv dist dist-failed; mv dist-prev dist
+  [ -f data/catalog.live.json.prev ] && mv -f data/catalog.live.json.prev data/catalog.live.json
   systemctl restart mysecure-homes.service
   echo "rolled back; the failed build is in dist-failed. Check: journalctl -u mysecure-homes -n 50 / /var/log/mysecure-homes.log" >&2
 fi

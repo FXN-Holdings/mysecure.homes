@@ -1,7 +1,7 @@
 ---
 export const prerender = false;
 
-import { db, productRedirects } from "@/lib/db";
+import { db, getCatalog, productRedirects } from "@/lib/db";
 import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
@@ -15,7 +15,6 @@ import { keySpecs } from "@/lib/product-highlights";
 import priceHistory from "virtual:price-history";
 import PriceHistory from "@/components/PriceHistory.astro";
 import RelatedProductsSlider from "@/components/RelatedProductsSlider.astro";
-import catalog from "../../../data/catalog.json";
 
 const { slug } = Astro.params;
 
@@ -211,7 +210,7 @@ const description =
 // own brands table, matched against the product's own title, never a brand invented here.
 const brandName =
   product.brand_name ??
-  catalog.brands.find((b) =>
+  getCatalog().brands.find((b) =>
     new RegExp(`^${b.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(product.title),
   )?.name;
 const usd = (n: number) => `$${n.toFixed(2)}`;
