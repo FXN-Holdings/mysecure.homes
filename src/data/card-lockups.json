@@ -14,5 +14,16 @@
   "outdoor-camera-diy-installation": {"lead": "Install it yourself", "light": "Outdoor", "bold": "Camera Setup", "sub": "In 8 steps"},
   "outdoor-motion-detector-mastery": {"lead": "Getting started with", "light": "Outdoor", "bold": "Motion Detectors", "sub": "Mounting · Range"},
   "top-10-outdoor-motion-sensors": {"lead": "Sensors vs cameras", "light": "Outdoor", "bold": "Motion Sensors", "sub": "PIR · AI detection"},
-  "travel-security-solutions-simplified": {"lead": "Before you go", "light": "Travel", "bold": "Security", "sub": "Phone · Luggage"}
+  "travel-security-solutions-simplified": {"lead": "Before you go", "light": "Travel", "bold": "Security", "sub": "Phone · Luggage"},
+  "best-biometric-door-locks": {"lead": "How to choose a", "light": "Biometric", "bold": "Door Lock", "sub": "Lab tests · Grades"},
+  "biometric-door-locks-guide": {"lead": "What it protects", "light": "Fingerprint", "bold": "Lock Safety", "sub": "Kick-ins · Data"},
+  "smart-home-security-gear": {"lead": "Which goes where", "light": "Doorbell or", "bold": "Floodlight?", "sub": "Or a small camera"},
+  "smart-locks-fingerprint-vs-facial": {"lead": "Which is more secure", "light": "Finger vs", "bold": "Face Locks", "sub": "Spoofing · Accuracy"},
+  "smart-home-security-tips": {"lead": "For first-time buyers", "light": "Smart Home", "bold": "Security Tips", "sub": "Placement · Router"},
+  "smart-security-benefits": {"lead": "Calmer, not louder", "light": "Security &", "bold": "Peace of Mind", "sub": "Fewer alerts"},
+  "smart-security-tips": {"lead": "For buyers", "light": "Top Security", "bold": "Tips", "sub": "Cameras · Locks · Alerts"},
+  "diy-home-security-kits": {"lead": "Build your own", "light": "DIY Alarm", "bold": "Kit", "sub": "Parts · Placement"},
+  "must-have-smart-security-devices": {"lead": "What to buy first", "light": "Smart", "bold": "Security Gear", "sub": "Running costs"},
+  "simple-smart-security-diy": {"lead": "Getting started with", "light": "DIY Smart", "bold": "Security", "sub": "Wi-Fi · Wiring · Setup"},
+  "easy-smart-lock-installation": {"lead": "Install it yourself", "light": "Smart Lock", "bold": "Fitting", "sub": "Tools · Testing"}
 }
