@@ -12,8 +12,10 @@ author:
   role: "Editor"
 tags: []
 cover:
-  src: "./cover.webp"
-  alt: "Understanding Video Doorbell Features for Your Home"
+  src: "./cover.jpg"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Blink Wired Doorbell 2K+, an eufy video doorbell and a Tapo 180-degree doorbell with chime on an orange background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/video-doorbell-features-explained"
 trending: false
