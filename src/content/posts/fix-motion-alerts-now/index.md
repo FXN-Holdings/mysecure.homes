@@ -15,7 +15,7 @@ cover:
   src: "./cover.jpg"
   heading: true
   social: "./social.jpg"
-  alt: "A Ring Battery Doorbell Plus and an eufy video doorbell on a golden yellow background"
+  alt: "A Ring Battery Doorbell Plus, a Google Nest Doorbell (battery) and an eufy video doorbell on a golden yellow background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/fix-motion-alerts-now"
 trending: false

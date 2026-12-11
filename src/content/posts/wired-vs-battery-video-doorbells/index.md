@@ -15,7 +15,7 @@ cover:
   src: "./cover.jpg"
   heading: true
   social: "./social.jpg"
-  alt: "An eufy wired doorbell, a Ring Battery Doorbell Plus and a Tapo doorbell with chime on an amber background"
+  alt: "An eufy wired doorbell, a Google Nest Doorbell (battery) and a Ring Battery Doorbell Plus on an amber background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/wired-vs-battery-video-doorbells"
 trending: false
