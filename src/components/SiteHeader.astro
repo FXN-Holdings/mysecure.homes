@@ -1,8 +1,19 @@
 ---
 import { Image } from "astro:assets";
 import Icon from "@/components/Icon.astro";
-import { articleNavigation, productNavigation, siteConfig } from "@/config/site";
-import { getTrending, postHref, type Post } from "@/lib/posts";
+import { siteConfig } from "@/config/site";
+import { getChildCategories, productCategories } from "@/config/productCategories";
+import {
+  byNewest,
+  categories,
+  categoryIconPath,
+  categorySlug,
+  categoryTone,
+  formatDate,
+  getTrending,
+  postHref,
+  type Post,
+} from "@/lib/posts";
 
 interface Props {
   posts: Post[];
@@ -12,16 +23,34 @@ const { posts } = Astro.props;
 const trending = getTrending(posts, 6);
 const currentPath = Astro.url.pathname;
 
-const topLinks = [
-  { label: "Doorbell Cameras", href: "/article-category/doorbell-cameras/" },
-  { label: "Home Automation", href: "/article-category/home-automation/" },
-  { label: "Smart Home Technology", href: "/article-category/smart-home-technology/" },
-];
-const securityLinks = [
-  { label: "Home Security Systems", href: "/article-category/home-security-systems/" },
-  { label: "Smart Locks & Entry", href: "/article-category/smart-locks-entry/" },
-  { label: "Indoor Security", href: "/article-category/indoor-security/" },
-];
+// Every menu builds itself: topics from the posts (with counts and their colour), product
+// departments and their sub-categories from the catalog, the newest guides by date.
+const topics = categories
+  .map((category) => ({
+    category,
+    href: `/article-category/${categorySlug(category)}/`,
+    count: posts.filter((p) => p.data.category === category).length,
+    tone: categoryTone[category],
+  }))
+  .filter((t) => t.count > 0)
+  .sort((a, b) => b.count - a.count);
+const newest = [...posts].sort(byNewest).slice(0, 3);
+const departments = productCategories
+  .filter((c) => c.parentSlug === null)
+  .map((c) => ({
+    title: c.title.replace(/ and /g, " & "),
+    href: `/categories/${c.slug}/`,
+    children: getChildCategories(c.slug).map((k) => ({
+      title: k.title.replace(/ and /g, " & "),
+      href: `/categories/${k.slug}/`,
+    })),
+  }));
+const inGuides = currentPath.startsWith("/article-category/") || currentPath.startsWith("/articles/");
+const inProducts = ["/all-products", "/categories/", "/products/"].some((p) => currentPath.startsWith(p));
+const directLinks = [
+  { label: "Brands", href: "/brands/" },
+  { label: "About", href: "/about/" },
+].map((l) => ({ ...l, current: currentPath.startsWith(l.href) }));
 ---
 
 <header class="site-topbar sticky top-0 z-40 border-b border-border bg-surface" data-site-topbar>
@@ -64,105 +93,93 @@ const securityLinks = [
       </a>
     </div>
 
-    <div class="flex flex-1 items-center justify-end gap-1">
-      <nav
-        class="primary-navigation me-3 hidden items-center xl:flex"
-        aria-label="Primary navigation"
-      >
-        {
-          topLinks.map((item) => (
-            <a
-              href={item.href}
-              class="nav-link"
-              aria-current={currentPath === item.href ? "page" : undefined}
-            >
-              {item.label}
-            </a>
-          ))
-        }
-
-        <div class="nav-group relative flex">
-          <button
-            type="button"
-            class:list={[
-              "nav-link",
-              securityLinks.some((item) => item.href === currentPath) && "is-current",
-            ]}
-            aria-haspopup="true"
-          >
-            Smart Security
-            <svg
-              class="h-3 w-3 shrink-0 opacity-60"
-              viewBox="0 0 12 12"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M2 4l4 4 4-4"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"></path>
-            </svg>
+    <div class="flex flex-1 items-center justify-end gap-1 self-stretch">
+      <nav class="primary-navigation me-3 hidden self-stretch xl:flex" aria-label="Primary navigation">
+        <div class="mega-group" data-mega>
+          <button type="button" class:list={["nav-link mega-trigger", inGuides && "is-current"]} aria-expanded="false" aria-controls="mega-guides">
+            Guides
+            <svg class="mega-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </button>
-          <ul class="nav-menu">
-            {
-              securityLinks.map((item) => (
-                <li>
-                  <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
+          <div id="mega-guides" class="mega" data-mega-panel>
+            <div class="mega-inner mx-auto max-w-site px-5 sm:px-6 lg:px-10">
+              <div class="mega-col">
+                <p class="mega-h">Topics</p>
+                <ul class="mega-topics">
+                  {topics.map((t) => (
+                    <li>
+                      <a href={t.href} class="mega-topic" style={`--th:${t.tone.hue};--tc:${t.tone.chroma}`} aria-current={currentPath === t.href ? "page" : undefined}>
+                        <span class="mega-topic-mark" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={categoryIconPath(t.category)} /></svg>
+                        </span>
+                        <span class="mega-topic-text">
+                          <span class="mega-topic-name">{t.category}</span>
+                          <span class="mega-topic-count">{t.count} {t.count === 1 ? "guide" : "guides"}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="mega-col mega-side">
+                <p class="mega-h">Newest guides</p>
+                <ul class="mega-posts">
+                  {newest.map((post) => (
+                    <li>
+                      <a href={postHref(post)} class="mega-post">
+                        <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt="" width={120} height={80} class="mega-post-img" loading="lazy" />
+                        <span>
+                          <span class="mega-post-title">{post.data.title}</span>
+                          <span class="mega-post-meta">{post.data.category} · {formatDate(post.data.date)}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a href="/articles/" class="mega-all">All {posts.length} guides</a>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="nav-group relative flex">
-          <button
-            type="button"
-            class:list={[
-              "nav-link",
-              (currentPath.startsWith("/all-products") || currentPath.startsWith("/categories/")) &&
-                "is-current",
-            ]}
-            aria-haspopup="true"
-          >
-            All Products
-            <svg
-              class="h-3 w-3 shrink-0 opacity-60"
-              viewBox="0 0 12 12"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M2 4l4 4 4-4"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"></path>
-            </svg>
+        <div class="mega-group" data-mega>
+          <button type="button" class:list={["nav-link mega-trigger", inProducts && "is-current"]} aria-expanded="false" aria-controls="mega-products">
+            Products
+            <svg class="mega-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </button>
-          <ul class="nav-menu">
-            <li>
-              <a
-                href="/all-products/"
-                aria-current={currentPath === "/all-products/" ? "page" : undefined}
-              >
-                All Products
-              </a>
-            </li>
-            {
-              productNavigation.map((item) => (
-                <li>
-                  <a href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
+          <div id="mega-products" class="mega" data-mega-panel>
+            <div class="mega-inner mx-auto max-w-site px-5 sm:px-6 lg:px-10">
+              <div class="mega-col">
+                <p class="mega-h">Compare prices by department</p>
+                <ul class="mega-depts">
+                  {departments.map((d) => (
+                    <li>
+                      <a href={d.href} class="mega-dept" aria-current={currentPath === d.href ? "page" : undefined}>{d.title}</a>
+                      {d.children.length > 0 && (
+                        <ul class="mega-kids">
+                          {d.children.map((k) => (
+                            <li><a href={k.href} aria-current={currentPath === k.href ? "page" : undefined}>{k.title}</a></li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="mega-col mega-side">
+                <p class="mega-h">Browse everything</p>
+                <ul class="mega-shortcuts">
+                  <li><a href="/all-products/"><strong>All products</strong><span>Filter the whole catalog by category, brand and price</span></a></li>
+                  <li><a href="/brands/"><strong>Brands</strong><span>Every maker we track, with price ranges</span></a></li>
+                  <li><a href="/categories/"><strong>Departments</strong><span>All product categories in one list</span></a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
+
+        {directLinks.map((l) => (
+          <a href={l.href} class="nav-link self-center" aria-current={l.current ? "page" : undefined}>{l.label}</a>
+        ))}
       </nav>
 
       <button
@@ -296,159 +313,57 @@ const securityLinks = [
       </button>
     </div>
 
-    <nav aria-label="Article categories">
-      <p class="eyebrow mb-3 text-muted-foreground">Topics</p>
-      <ul class="grid gap-1">
-        <li>
-          <a
-            href="/article-category/doorbell-cameras/"
-            class:list={[
-              "block border-b border-border py-2.5 text-base font-semibold leading-none",
-              currentPath === "/article-category/doorbell-cameras/"
-                ? "text-primary"
-                : "text-foreground",
-            ]}>Doorbell Cameras</a
-          >
-        </li>
-        <li>
-          <a
-            href="/article-category/home-automation/"
-            class:list={[
-              "block border-b border-border py-2.5 text-base font-semibold leading-none",
-              currentPath === "/article-category/home-automation/"
-                ? "text-primary"
-                : "text-foreground",
-            ]}>Home Automation</a
-          >
-        </li>
-        <li>
-          <a
-            href="/article-category/smart-home-technology/"
-            class:list={[
-              "block border-b border-border py-2.5 text-base font-semibold leading-none",
-              currentPath === "/article-category/smart-home-technology/"
-                ? "text-primary"
-                : "text-foreground",
-            ]}>Smart Home Technology</a
-          >
-        </li>
-        <!-- Smart Security group -->
-        <li>
-          <a
-            href="/article-category/home-security-systems/"
-            class:list={[
-              "block border-b border-border py-2.5 text-base font-semibold leading-none",
-              currentPath === "/article-category/home-security-systems/" ||
-              currentPath === "/article-category/smart-locks-entry/" ||
-              currentPath === "/article-category/indoor-security/"
-                ? "text-primary"
-                : "text-foreground",
-            ]}>Smart Security</a
-          >
-          <ul class="border-b border-border">
-            <li>
-              <a
-                href="/article-category/home-security-systems/"
-                class:list={[
-                  "block py-2 pl-4 text-sm",
-                  currentPath === "/article-category/home-security-systems/"
-                    ? "text-primary"
-                    : "text-muted-foreground",
-                  "hover:text-foreground",
-                ]}>Home Security Systems</a
-              >
-            </li>
-            <li>
-              <a
-                href="/article-category/smart-locks-entry/"
-                class:list={[
-                  "block py-2 pl-4 text-sm",
-                  currentPath === "/article-category/smart-locks-entry/"
-                    ? "text-primary"
-                    : "text-muted-foreground",
-                  "hover:text-foreground",
-                ]}>Smart Locks &amp; Entry</a
-              >
-            </li>
-            <li>
-              <a
-                href="/article-category/indoor-security/"
-                class:list={[
-                  "block py-2 pl-4 text-sm",
-                  currentPath === "/article-category/indoor-security/"
-                    ? "text-primary"
-                    : "text-muted-foreground",
-                  "hover:text-foreground",
-                ]}>Indoor Security</a
-              >
-            </li>
-          </ul>
-        </li>
-        {
-          articleNavigation
-            .filter(
-              (item) =>
-                ![
-                  "Doorbell Cameras",
-                  "Home Automation",
-                  "Smart Home Technology",
-                  "Home Security Systems",
-                  "Smart Locks & Entry",
-                  "Indoor Security",
-                ].includes(item.label),
-            )
-            .map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  class:list={[
-                    "block border-b border-border py-2.5 text-base font-semibold leading-none",
-                    currentPath === item.href ? "text-primary" : "text-foreground",
-                  ]}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))
-        }
+    <nav aria-label="Guide topics">
+      <p class="mm-h">Guides by topic</p>
+      <ul class="mm-topics">
+        {topics.map((t) => (
+          <li>
+            <a href={t.href} class="mm-topic" style={`--th:${t.tone.hue};--tc:${t.tone.chroma}`} aria-current={currentPath === t.href ? "page" : undefined}>
+              <span class="mega-topic-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={categoryIconPath(t.category)} /></svg>
+              </span>
+              <span class="mm-topic-name">{t.category}</span>
+              <span class="mm-count">{t.count}</span>
+            </a>
+          </li>
+        ))}
       </ul>
+      <a href="/articles/" class="mm-all">All {posts.length} guides</a>
     </nav>
 
-    <nav aria-label="Product categories">
-      <p class="eyebrow mb-3 text-muted-foreground">Products</p>
-      <ul class="grid gap-1">
-        {
-          productNavigation.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class:list={[
-                  "block border-b border-border py-2.5 text-base font-semibold leading-none",
-                  currentPath === item.href ? "text-primary" : "text-foreground",
-                ]}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-        <li>
-          <a
-            href="/all-products/"
-            class:list={[
-              "block border-b border-border py-2.5 text-base font-semibold leading-none",
-              currentPath === "/all-products/" ? "text-primary" : "text-muted-foreground",
-            ]}
-          >
-            All Products →
-          </a>
-        </li>
+    <nav aria-label="Product departments">
+      <p class="mm-h">Compare products</p>
+      <ul class="mm-depts">
+        {departments.map((d) => (
+          <li>
+            {d.children.length > 0 ? (
+              <details class="mm-dept" open={d.children.some((k) => k.href === currentPath) || currentPath === d.href}>
+                <summary>
+                  {d.title}
+                  <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </summary>
+                <ul>
+                  <li><a href={d.href} aria-current={currentPath === d.href ? "page" : undefined}>All {d.title}</a></li>
+                  {d.children.map((k) => (
+                    <li><a href={k.href} aria-current={currentPath === k.href ? "page" : undefined}>{k.title}</a></li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              <a href={d.href} class="mm-dept-link">{d.title}</a>
+            )}
+          </li>
+        ))}
       </ul>
+      <div class="mm-links">
+        <a href="/all-products/">All products</a>
+        {directLinks.map((l) => <a href={l.href} aria-current={l.current ? "page" : undefined}>{l.label}</a>)}
+      </div>
     </nav>
 
     <div class="min-w-0 pb-4">
       <div class="mb-4 border-b border-border pb-3">
-        <h2 class="eyebrow text-muted-foreground">Popular now</h2>
+        <h2 class="mm-h !mb-0">Popular now</h2>
       </div>
       <div class="mobile-menu-trending" data-drag-scroll>
         {
@@ -875,4 +790,50 @@ const securityLinks = [
       });
     });
   }
+</script>
+
+<script is:inline>
+  // Mega menus: hover opens them on a mouse, the button toggles them for touch and keyboard,
+  // Escape or a click elsewhere closes them.
+  (() => {
+    const groups = Array.from(document.querySelectorAll("[data-mega]"));
+    let timer;
+    const setOpen = (group, open) => {
+      group.classList.toggle("is-open", open);
+      group.querySelector(".mega-trigger")?.setAttribute("aria-expanded", String(open));
+    };
+    const closeAll = (except) => groups.forEach((g) => g !== except && setOpen(g, false));
+    groups.forEach((group) => {
+      const trigger = group.querySelector(".mega-trigger");
+      trigger?.addEventListener("click", () => {
+        const open = !group.classList.contains("is-open");
+        closeAll(group);
+        setOpen(group, open);
+      });
+      group.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse") return;
+        clearTimeout(timer);
+        closeAll(group);
+        setOpen(group, true);
+      });
+      group.addEventListener("pointerleave", (e) => {
+        if (e.pointerType !== "mouse") return;
+        timer = setTimeout(() => setOpen(group, false), 160);
+      });
+      group.addEventListener("focusout", (e) => {
+        if (!group.contains(e.relatedTarget)) setOpen(group, false);
+      });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const open = groups.find((g) => g.classList.contains("is-open"));
+      if (open) {
+        setOpen(open, false);
+        open.querySelector(".mega-trigger")?.focus();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!groups.some((g) => g.contains(e.target))) closeAll();
+    });
+  })();
 </script>

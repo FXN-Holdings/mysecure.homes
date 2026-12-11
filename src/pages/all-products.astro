@@ -7,6 +7,8 @@ import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Pagination from "@/components/Pagination.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import LockupCard from "@/components/LockupCard.astro";
 import { siteConfig } from "@/config/site";
 import { visiblePosts } from "@/lib/posts";
 import { getChildCategories, productCategories } from "@/config/productCategories";
@@ -319,12 +321,29 @@ const categoryGuide = categories.map((cat) => {
       .slice(0, 3),
     children,
     cover: cover ? { src: cover.image_url!, alt: cover.title } : null,
+    // Up to three photos for the heading tiles, most-compared first.
+    photos: rows
+      .filter((r) => r.image_url && !r.noindex)
+      .sort((a, b) => Number(b.retailers) - Number(a.retailers) || a.title.localeCompare(b.title))
+      .slice(0, 3)
+      .map((r) => r.image_url!),
     guide:
       guide && guideCounts.get(guide.label)
         ? { ...guide, count: guideCounts.get(guide.label)! }
         : null,
   };
 });
+
+// Popular brands: the brands with the most products, each shown with its most-compared photo.
+const brandPhoto = new Map<string, string>();
+for (const r of [...catalogRows].sort((a, b) => Number(b.retailers) - Number(a.retailers)))
+  if (r.brand_slug && r.image_url && !r.noindex && !brandPhoto.has(r.brand_slug)) brandPhoto.set(r.brand_slug, r.image_url);
+const popularBrands = brands
+  .slice(0, 12)
+  .map((b) => ({ ...b, photo: brandPhoto.get(b.slug) ?? null }));
+
+// Latest guides for the reading row under the catalog.
+const latestGuides = [...allPosts].sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 8);
 
 const mostCompared = catalogRows
   .filter((r) => !r.noindex && Number(r.retailers) >= 2)
@@ -429,37 +448,113 @@ const structuredData: Record<string, unknown>[] = [
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <!-- Page header -->
-    <section class="mx-auto max-w-site px-5 pt-7 sm:px-6 lg:px-10">
-      <nav aria-label="Breadcrumb" class="text-[13px] text-muted-foreground">
-        <ol class="flex items-center gap-1.5">
-          <li><a href="/" class="hover:text-foreground">Home</a></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" class="text-foreground">All Products</li>
-        </ol>
-      </nav>
-      <div
-        class="mt-5 grid grid-cols-1 gap-x-16 gap-y-4 pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-end"
-      >
-        <h1 class="text-h1 font-bold tracking-tight">All Products</h1>
+    <!-- Page header: the pitch, how comparing works, and the four biggest departments -->
+    <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "All products" }]} />
+    <section class="ap-hero mx-auto max-w-site px-5 pt-6 pb-12 sm:px-6 lg:px-10" aria-labelledby="ap-title">
+      <div class="ap-hero-grid">
+        <div class="ap-hero-copy">
+          <h1 id="ap-title" class="ap-h1">
+            Compare smart security products.
+            <span>Find the best price.</span>
+          </h1>
+          {
+            isHub ? (
+              <p class="ap-dek">
+                Cameras, video doorbells, smart locks, sensors and alarms from {brandTotal} brands, with the prices we
+                found at {listSentence([...retailerNames.slice(0, 3), "more"])} and the guides that cover each one.
+              </p>
+            ) : (
+              <p class="ap-dek">
+                {totalCount > 0 ? plural(totalCount, "product") : "No products"}
+                {hasFilters ? " match your filters" : ""}. Each one links to a page comparing its current prices
+                across stores.
+              </p>
+            )
+          }
+          {
+            lastCheckedLabel && (
+              <p class="ap-checked">
+                <span class="ap-checked-dot" aria-hidden="true" />
+                Prices checked {lastCheckedLabel} · {plural(retailerNames.length, "store")} compared
+              </p>
+            )
+          }
+          <ol class="ap-steps">
+            <li>
+              <span class="ap-step-no" aria-hidden="true">1</span>
+              <strong>Filter</strong>
+              <span>by category, brand or price</span>
+            </li>
+            <li>
+              <span class="ap-step-no" aria-hidden="true">2</span>
+              <strong>Compare</strong>
+              <span>the prices we found at each store</span>
+            </li>
+            <li>
+              <span class="ap-step-no" aria-hidden="true">3</span>
+              <strong>Buy</strong>
+              <span>from the store, after checking its price</span>
+            </li>
+          </ol>
+          <div class="ap-actions">
+            <a href="#products" class="ap-btn is-primary">
+              Browse all {productTotal} products
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
+            </a>
+            <a href="/articles/" class="ap-btn">Read the buying guides</a>
+          </div>
+        </div>
+
         {
-          isHub ? (
-            <div class="max-w-[38rem] text-pretty text-[1.0625rem] leading-relaxed text-muted-foreground">
-              {productTotal} smart home security and automation products from {brandTotal} brands.
-              For {comparedCount} of them we compare current offers from two or more retailers, so
-              you can see the lowest price before you click through. Start with a category, or
-              filter the full list by brand.
-            </div>
-          ) : (
-            <div class="max-w-[38rem] text-pretty text-[1.0625rem] leading-relaxed text-muted-foreground">
-              {totalCount > 0 ? plural(totalCount, "product") : "No products"}
-              {hasFilters ? " match your filters" : ""}. Each one links to a page comparing its
-              current prices across stores.
-            </div>
+          categoryGuide.length >= 4 && (
+            <ul class="ap-bento" aria-label="Biggest product departments">
+              {categoryGuide.slice(0, 4).map((cat, i) => (
+                <li class={`ap-tile ap-tile-${i + 1}`}>
+                  <a href={`/categories/${cat.slug}/`}>
+                    <span class="ap-tile-count">{plural(cat.count, "product")}</span>
+                    <span class="ap-tile-name">{cat.name.replace(/ and /g, " & ")}</span>
+                    <span class="ap-tile-cta">Compare prices</span>
+                    <span class="ap-tile-photos" aria-hidden="true">
+                      {cat.photos.slice(0, i === 0 ? 2 : i === 3 ? 3 : 1).map((src, j) => (
+                        <img src={src} alt="" loading="eager" decoding="async" width="300" height="300" style={`--j:${j}`} />
+                      ))}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           )
         }
       </div>
     </section>
+
+    {
+      isHub && popularBrands.length > 0 && (
+        <section class="mx-auto max-w-site px-5 pb-12 sm:px-6 lg:px-10" aria-labelledby="ap-brands-heading">
+          <div class="ap-row-head">
+            <h2 id="ap-brands-heading" class="hub-title">Popular brands</h2>
+            <a href="/brands/" class="hub-more">All {brandTotal} brands</a>
+          </div>
+          <ul class="ap-brands">
+            {popularBrands.map((brand) => (
+              <li>
+                <a href={`/brands/${brand.slug}/`} class="ap-brand">
+                  <span class="ap-brand-well" aria-hidden="true">
+                    {brand.photo ? (
+                      <img src={brand.photo} alt="" loading="lazy" decoding="async" width="160" height="160" />
+                    ) : (
+                      <span class="ap-brand-mono">{brand.name.slice(0, 1)}</span>
+                    )}
+                  </span>
+                  <span class="ap-brand-name">{brand.name}</span>
+                  <span class="ap-brand-count">{plural(brand.count, "product")}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     <!-- Category mosaic: the main way into the catalog -->
     {
@@ -1006,6 +1101,32 @@ const structuredData: Record<string, unknown>[] = [
     }
 
     {
+      isHub && latestGuides.length > 0 && (
+        <section class="mx-auto max-w-site px-5 pt-20 sm:px-6 lg:px-10" aria-labelledby="ap-latest-heading">
+          <div class="ap-row-head border-t border-border pt-12">
+            <h2 id="ap-latest-heading" class="hub-title">Latest buying guides</h2>
+            <div class="ap-row-tools">
+              <a href="/articles/" class="hub-more">All guides</a>
+              <button type="button" class="ap-scroll" data-scroll="-1" aria-label="Previous guides" aria-controls="ap-latest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+              </button>
+              <button type="button" class="ap-scroll" data-scroll="1" aria-label="Next guides" aria-controls="ap-latest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+              </button>
+            </div>
+          </div>
+          <ul class="ap-latest" id="ap-latest">
+            {latestGuides.map((post) => (
+              <li>
+                <LockupCard post={post} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
       isHub && topBrands.length > 0 && (
         <section
           class="mx-auto max-w-site px-5 pt-20 sm:px-6 lg:px-10"
@@ -1105,6 +1226,14 @@ const structuredData: Record<string, unknown>[] = [
 </BaseLayout>
 
 <script>
+  // Latest guides row: the arrow buttons page the row by its visible width.
+  const latestRow = document.getElementById("ap-latest");
+  document.querySelectorAll<HTMLButtonElement>(".ap-scroll").forEach((btn) =>
+    btn.addEventListener("click", () =>
+      latestRow?.scrollBy({ left: Number(btn.dataset.scroll) * latestRow.clientWidth * 0.9, behavior: "smooth" }),
+    ),
+  );
+
   // Progressive enhancement for the toolbar menus: one open at a time, close on outside click or Escape,
   // and a name search in the long brand list. Without JavaScript the menus still open and the form submits.
   const menus = [...document.querySelectorAll<HTMLDetailsElement>("[data-menu]")];
@@ -1146,6 +1275,450 @@ const structuredData: Record<string, unknown>[] = [
 </script>
 
 <style>
+  /* ── Page header ── */
+  .ap-hero-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .ap-hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      align-items: center;
+      gap: 4rem;
+    }
+  }
+
+  .ap-h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .ap-h1 span {
+    display: block;
+    color: var(--primary);
+  }
+
+  .ap-dek {
+    max-width: 36rem;
+    margin-top: 1.25rem;
+    color: var(--muted-foreground);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .ap-checked {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--border);
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ap-checked-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: oklch(0.62 0.16 150);
+    box-shadow: 0 0 0 3px oklch(0.62 0.16 150 / 0.18);
+  }
+
+  /* Three steps on one dashed line: square numbers, the line runs between them. */
+  .ap-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 34rem;
+    margin-top: 2rem;
+  }
+
+  .ap-steps li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .ap-steps li:not(:last-child)::after {
+    position: absolute;
+    top: 0.875rem;
+    left: 2.25rem;
+    right: -0.75rem;
+    border-top: 1px dashed color-mix(in oklch, var(--primary) 55%, transparent);
+    content: "";
+  }
+
+  .ap-step-no {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-bottom: 0.6rem;
+    background: var(--primary);
+    color: var(--primary-foreground, #fff);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  :global(:root[data-theme="dark"]) .ap-step-no {
+    color: oklch(0.18 0.02 257);
+  }
+
+  .ap-steps li:first-child .ap-step-no {
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  .ap-steps strong {
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .ap-steps span:not(.ap-step-no) {
+    color: var(--muted-foreground);
+  }
+
+  .ap-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .ap-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.875rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: background-color 150ms, border-color 150ms, color 150ms;
+  }
+
+  .ap-btn:hover {
+    border-color: var(--foreground);
+  }
+
+  .ap-btn.is-primary {
+    border-color: var(--foreground);
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  .ap-btn.is-primary:hover {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .ap-btn svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* Department bento: a tall lead, two stacked, one wide. Light product plates in both themes
+     so the white-ground store photos sit on them (multiply). */
+  .ap-bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "a b"
+      "a c"
+      "d d";
+    grid-template-rows: repeat(2, minmax(9.5rem, auto)) minmax(8.5rem, auto);
+    gap: 0.75rem;
+  }
+
+  .ap-tile-1 { grid-area: a; }
+  .ap-tile-2 { grid-area: b; }
+  .ap-tile-3 { grid-area: c; }
+  .ap-tile-4 { grid-area: d; }
+
+  .ap-tile a {
+    position: relative;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1rem 1.1rem;
+    background: linear-gradient(160deg, oklch(0.965 0.02 257), oklch(0.9 0.055 257));
+    color: oklch(0.235 0.035 257);
+    isolation: isolate;
+    transition: background-color 200ms;
+  }
+
+  .ap-tile-2 a,
+  .ap-tile-4 a {
+    background: linear-gradient(160deg, oklch(0.97 0.012 230), oklch(0.91 0.04 230));
+  }
+
+  .ap-tile-count {
+    position: relative;
+    z-index: 1;
+    color: oklch(0.42 0.04 257);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ap-tile-name {
+    position: relative;
+    z-index: 1;
+    max-width: 60%;
+    margin-top: 0.15rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .ap-tile-1 .ap-tile-name {
+    max-width: 100%;
+    font-size: 1.375rem;
+  }
+
+  .ap-tile-cta {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+    margin-top: 0.4rem;
+    color: oklch(0.5 0.14 257);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: oklch(0.5 0.14 257 / 0.35);
+    text-underline-offset: 0.25em;
+  }
+
+  .ap-tile a:hover .ap-tile-cta {
+    text-decoration-color: currentColor;
+  }
+
+  .ap-tile-photos {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.25rem;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .ap-tile-photos img {
+    width: 6.5rem;
+    height: 6.5rem;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .ap-tile-photos img + img {
+    margin-left: -1.75rem;
+  }
+
+  .ap-tile-1 .ap-tile-photos {
+    right: 0;
+    bottom: 0.75rem;
+    left: 0;
+    justify-content: center;
+  }
+
+  .ap-tile-1 .ap-tile-photos img {
+    width: 9.5rem;
+    height: 9.5rem;
+  }
+
+  .ap-tile a:hover .ap-tile-photos img {
+    transform: translateY(-4px) scale(1.03);
+  }
+
+  .ap-tile a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 479px) {
+    .ap-bento {
+      grid-template-areas:
+        "a a"
+        "b c"
+        "d d";
+      grid-template-rows: minmax(15rem, auto) minmax(10rem, auto) minmax(8.5rem, auto);
+    }
+
+    .ap-tile-2 .ap-tile-name,
+    .ap-tile-3 .ap-tile-name {
+      max-width: 100%;
+    }
+
+    .ap-tile-2 .ap-tile-photos img,
+    .ap-tile-3 .ap-tile-photos img {
+      width: 5rem;
+      height: 5rem;
+    }
+  }
+
+  /* ── Popular brands and latest guides rows ── */
+  .ap-row-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .ap-row-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ap-row-tools .hub-more {
+    margin-right: 0.75rem;
+  }
+
+  .ap-brands {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 8.5rem;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  @media (min-width: 1024px) {
+    .ap-brands {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      overflow: visible;
+    }
+  }
+
+  .ap-brands li {
+    scroll-snap-align: start;
+  }
+
+  .ap-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    height: 100%;
+    padding: 0.9rem 0.75rem 1rem;
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: border-color 150ms;
+  }
+
+  .ap-brand:hover {
+    border-color: var(--primary);
+  }
+
+  .ap-brand-well {
+    display: grid;
+    overflow: hidden;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-bottom: 0.6rem;
+    background: #fff;
+  }
+
+  .ap-brand-well img {
+    width: 4.5rem;
+    max-width: none;
+    height: 4.5rem;
+    object-fit: contain;
+    padding: 0.35rem;
+  }
+
+  .ap-brand-mono {
+    color: oklch(0.5 0.14 257);
+    font-size: 1.75rem;
+    font-weight: 800;
+  }
+
+  .ap-brand-name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .ap-brand:hover .ap-brand-name {
+    color: var(--primary);
+  }
+
+  .ap-brand-count {
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ap-scroll {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    transition: border-color 150ms;
+  }
+
+  .ap-scroll:hover {
+    border-color: var(--foreground);
+  }
+
+  .ap-scroll svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .ap-latest {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(80%, 18rem);
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .ap-latest::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .ap-latest {
+      grid-auto-columns: calc((100% - 3 * 1.5rem) / 4);
+    }
+  }
+
+  .ap-latest li {
+    scroll-snap-align: start;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ap-tile-photos img {
+      transition: none;
+    }
+  }
   /* ── Category mosaic ── */
   .mosaic {
     display: grid;

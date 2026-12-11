@@ -645,8 +645,9 @@ a:hover .category-chip:not(.category-chip-on-image) {
    Header
    ========================================================================== */
 
+/* Static, so the mega menu panels anchor to the full-width sticky header. */
 .site-header-main {
-  position: relative;
+  position: static;
 }
 
 .site-topbar {
@@ -815,6 +816,408 @@ html.has-open-search .site-topbar {
 .nav-menu a[aria-current="page"] {
   color: var(--primary);
   font-weight: 600;
+}
+
+/* Mega menus (SiteHeader): each trigger fills the header's height so the pointer reaches the
+   panel without leaving the group; the panel spans the header's full width below it. */
+.primary-navigation .mega-group {
+  display: flex;
+  align-items: center;
+}
+
+.mega-caret {
+  width: 0.75rem;
+  height: 0.75rem;
+  opacity: 0.6;
+  transition: transform 200ms var(--ease-out);
+}
+
+.mega-group.is-open .mega-caret {
+  transform: rotate(180deg);
+}
+
+.mega-group.is-open > .nav-link {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.mega {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  visibility: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 24px 40px -24px color-mix(in srgb, var(--foreground) 22%, transparent);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    visibility 0s 220ms;
+}
+
+.mega-group.is-open .mega {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.mega-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  gap: 3rem;
+  padding-top: 1.75rem;
+  padding-bottom: 2rem;
+}
+
+.mega-side {
+  padding-left: 2.5rem;
+  border-left: 1px solid var(--border);
+}
+
+.mega-h {
+  margin-bottom: 0.9rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.mega-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 1rem;
+}
+
+.mega-topic,
+.mm-topic {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  transition: background-color 150ms;
+}
+
+.mega-topic:hover,
+.mm-topic:hover {
+  background: oklch(0.96 calc(var(--tc) * 0.25) var(--th));
+}
+
+:root[data-theme="dark"] :is(.mega-topic, .mm-topic):hover {
+  background: oklch(0.27 calc(var(--tc) * 0.3) var(--th));
+}
+
+.mega-topic-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: oklch(0.94 calc(var(--tc) * 0.4) var(--th));
+  color: oklch(0.5 var(--tc) var(--th));
+}
+
+:root[data-theme="dark"] .mega-topic-mark {
+  background: oklch(0.3 calc(var(--tc) * 0.45) var(--th));
+  color: oklch(0.8 var(--tc) var(--th));
+}
+
+.mega-topic-mark svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.mega-topic-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.mega-topic-name {
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.mega-topic[aria-current="page"] .mega-topic-name,
+.mm-topic[aria-current="page"] .mm-topic-name {
+  color: var(--primary);
+}
+
+.mega-topic-count {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mega-posts {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.mega-post {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.mega-post-img {
+  width: 5.5rem;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--muted);
+}
+
+.primary-navigation .mega a {
+  white-space: normal;
+}
+
+.mega-post > span {
+  min-width: 0;
+}
+
+.mega-post-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: color 150ms;
+}
+
+.mega-post:hover .mega-post-title {
+  color: var(--primary);
+}
+
+.mega-post-meta {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.mega-all,
+.mm-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+  color: var(--primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.mega-all::after,
+.mm-all::after {
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  content: "";
+  -webkit-mask: url(/icons/arrow-right.svg) 50% / contain no-repeat;
+  mask: url(/icons/arrow-right.svg) 50% / contain no-repeat;
+  transition: transform 200ms var(--ease-out);
+}
+
+.mega-all:hover::after,
+.mm-all:hover::after {
+  transform: translateX(0.2rem);
+}
+
+.mega-depts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.mega-dept {
+  display: block;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  transition: color 150ms, border-color 150ms;
+}
+
+.mega-dept:hover,
+.mega-dept[aria-current="page"] {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.mega-kids {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+}
+
+.mega-kids a {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  transition: color 150ms;
+}
+
+.mega-kids a:hover,
+.mega-kids a[aria-current="page"] {
+  color: var(--foreground);
+}
+
+.mega-shortcuts {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.mega-shortcuts a {
+  display: block;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  transition: border-color 150ms;
+}
+
+.mega-shortcuts a:hover {
+  border-color: var(--primary);
+}
+
+.mega-shortcuts strong {
+  display: block;
+  color: var(--foreground);
+  font-size: 0.9375rem;
+}
+
+.mega-shortcuts span {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mega,
+  .mega-group.is-open .mega {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Mobile menu lists (SiteHeader). */
+.mm-h {
+  margin-bottom: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.mm-topics {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.mm-topic {
+  padding: 0.4rem 0.25rem;
+}
+
+.mm-topic-name {
+  flex: 1;
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.mm-count {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mm-all {
+  margin-top: 0.75rem;
+}
+
+.mm-depts {
+  border-top: 1px solid var(--border);
+}
+
+.mm-depts > li {
+  border-bottom: 1px solid var(--border);
+}
+
+.mm-dept summary,
+.mm-dept-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.875rem;
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.mm-dept summary::-webkit-details-marker {
+  display: none;
+}
+
+.mm-dept summary svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  color: var(--muted-foreground);
+  transition: transform 200ms var(--ease-out);
+}
+
+.mm-dept[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.mm-dept ul {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0 0 0.75rem 0.75rem;
+}
+
+.mm-dept ul a {
+  display: block;
+  padding: 0.35rem 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.mm-dept ul a[aria-current="page"] {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.mm-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.mm-links a {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.mm-links a[aria-current="page"] {
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .site-search-panel {
