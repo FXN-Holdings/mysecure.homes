@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Boost Your Life with Smart Home Security Integration"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Ring Alarm base station, a Blink Mini camera and a eufy solar security camera on an orchid gradient"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-home-security"
 trending: false

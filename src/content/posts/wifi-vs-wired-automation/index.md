@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Choosing Between Wifi and Wired Home Automation"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Leviton smart switch, a Zigbee hub and a Tapo indoor camera on a pale lavender gradient"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/wifi-vs-wired-automation"
 trending: false

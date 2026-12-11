@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Jumpstart Your Home Automation Journey!"
+  heading: true
+  social: "./social.jpg"
+  alt: "An ecobee smart thermostat, two colour smart bulbs and an Aqara Hub M3 on a lavender gradient"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/get-started-with-home-automation"
 trending: false
