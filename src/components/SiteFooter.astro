@@ -1,6 +1,73 @@
 ---
-import { featuredArticleNavigation, productNavigation, siteConfig } from "@/config/site";
+import { getCollection } from "astro:content";
+import { siteConfig } from "@/config/site";
 import { legal } from "@/config/legal";
+import { productCategories } from "@/config/productCategories";
+import {
+  byNewest,
+  categories,
+  categoryIconPath,
+  categorySlug,
+  categoryTone,
+  formatDate,
+  postHref,
+  visiblePosts,
+} from "@/lib/posts";
+
+// Every menu here builds itself from the site: topics from the posts, product departments
+// from the catalog, the newest guides from their dates, and the site and legal pages from
+// the files in src/pages. Adding a page, post or category updates the footer.
+
+const posts = visiblePosts(await getCollection("posts")).sort(byNewest);
+
+const topics = categories
+  .map((category) => ({
+    category,
+    href: `/article-category/${categorySlug(category)}/`,
+    count: posts.filter((p) => p.data.category === category).length,
+    tone: categoryTone[category],
+  }))
+  .filter((t) => t.count > 0)
+  .sort((a, b) => b.count - a.count);
+
+const departments = productCategories
+  .filter((c) => c.parentSlug === null)
+  .map((c) => ({
+    title: c.title.replace(/ and /g, " & "),
+    href: `/categories/${c.slug}/`,
+  }));
+
+const latest = posts.slice(0, 4);
+const updated = posts[0]?.data.date;
+
+// Top-level pages and section indexes, found from the route files.
+const routeFiles = Object.keys(import.meta.glob(["/src/pages/*.astro", "/src/pages/*/index.astro"]));
+const skip = new Set(["index", "404", "new-home"]);
+const labelFor: Record<string, string> = {
+  categories: "Product departments",
+  "all-products": "All products",
+  about: "About us",
+  contact: "Contact us",
+  terms: "Terms of use",
+};
+const isLegal = (slug: string) => /privacy|terms|cookie|disclaimer|disclosure/.test(slug);
+const pages = routeFiles
+  .map((file) => file.replace(/^\/src\/pages\//, "").replace(/(\/index)?\.astro$/, ""))
+  .filter((slug) => !skip.has(slug) && !slug.includes("["))
+  .map((slug) => {
+    const words = slug.replace(/-/g, " ");
+    return {
+      slug,
+      href: `/${slug}/`,
+      label: labelFor[slug] ?? (isLegal(slug) ? words.replace(/\b\w/g, (c) => c.toUpperCase()) : words[0].toUpperCase() + words.slice(1)),
+    };
+  });
+const sitePages = [
+  { slug: "articles", href: "/articles/", label: "All guides" },
+  ...pages.filter((p) => !isLegal(p.slug)),
+  { slug: "sitemap", href: "/sitemap-index.xml", label: "Sitemap" },
+].sort((a, b) => a.label.localeCompare(b.label));
+const legalPages = pages.filter((p) => isLegal(p.slug)).sort((a, b) => a.label.localeCompare(b.label));
 
 // A network without a profile link in site.ts gets a button that shares the site.
 const link = encodeURIComponent(siteConfig.siteUrl);
@@ -10,104 +77,47 @@ const shareLinks: Record<string, string> = {
   X: `https://x.com/intent/tweet?text=${text}&url=${link}`,
   WhatsApp: `https://api.whatsapp.com/send?text=${text}%20${link}`,
 };
-const socials = siteConfig.socials.map(({ label, href, icon }) => ({
-  icon,
-  href: href || shareLinks[label] || "",
-  name:
-    label === "RSS"
-      ? "RSS feed"
-      : href
-        ? `${siteConfig.name} on ${label}`
-        : `Share ${siteConfig.name} on ${label}`,
-}));
-
-/** Col 2 (Topics): Home Automation last */
-const col2Items = [
-  ...featuredArticleNavigation.filter((i) => i.label !== "Home Automation"),
-  ...featuredArticleNavigation.filter((i) => i.label === "Home Automation"),
-];
-
-/** Col 3 (Products): Home Automation first */
-const col3Items = [
-  ...productNavigation.filter((i) => i.label === "Home Automation"),
-  ...productNavigation.filter((i) => i.label !== "Home Automation"),
-];
+const socials = siteConfig.socials
+  .map(({ label, href, icon }) => ({
+    icon,
+    href: href || shareLinks[label] || "",
+    name: label === "RSS" ? "RSS feed" : href ? `${siteConfig.name} on ${label}` : `Share ${siteConfig.name} on ${label}`,
+  }))
+  .filter((s) => s.href);
+const external = (href: string) => href.startsWith("http");
 ---
 
-<footer class="relative mt-24 bg-footer">
-  <div
-    class="mx-auto grid max-w-site gap-12 px-5 py-16 sm:px-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,3fr)] lg:gap-16 lg:px-10 lg:py-20"
-  >
-    <div class="flex max-w-sm flex-col gap-5">
-      <a
-        href="/"
-        class="site-logo inline-flex shrink-0 items-center self-start"
-        aria-label={`${siteConfig.name} home`}
-      >
-        <img
-          src="/logo.png"
-          alt={siteConfig.name}
-          width="290"
-          height="100"
-          class="logo-light h-10 w-auto"
-          loading="lazy"
-        />
-        <img
-          src="/logo-dark.png"
-          alt={siteConfig.name}
-          width="290"
-          height="100"
-          class="logo-dark h-10 w-auto"
-          loading="lazy"
-        />
-      </a>
-      <p class="text-[1rem] leading-relaxed text-muted-foreground">
-        <a href="/" class="story-link">Mysecure.homes</a>
-        {" "}{siteConfig.footerDescription}
-      </p>
-      <a
-        href="mailto:contact@mysecure.homes"
-        class="text-[18px] font-bold break-all text-foreground transition-colors hover:text-primary"
-        >contact@mysecure.homes</a
-      >
-      <ul class="flex flex-wrap gap-2" aria-label={`${siteConfig.name} on social media and feeds`}>
+<footer class="sf">
+  <div class="sf-inner mx-auto max-w-site px-5 sm:px-6 lg:px-10">
+    <div class="sf-top">
+      <div class="sf-brand">
+        <a href="/" class="inline-flex self-start" aria-label={`${siteConfig.name} home`}>
+          <img src="/logo-dark.png" alt={siteConfig.name} width="290" height="100" class="h-10 w-auto" loading="lazy" />
+        </a>
+        <p class="sf-statement">{siteConfig.tagline}.</p>
+        <p class="sf-about">{siteConfig.name} {siteConfig.footerDescription}</p>
         {
-          socials.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class="footer-social-icon inline-flex size-10 items-center justify-center rounded-lg text-primary transition hover:opacity-80"
-                aria-label={item.name}
-                title={item.name}
-                target={item.href.startsWith("http") ? "_blank" : undefined}
-                rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              >
-                <span
-                  class="icon size-5"
-                  style={`--icon: url('${item.icon}')`}
-                  aria-hidden="true"
-                />
-              </a>
-            </li>
-          ))
+          updated && (
+            <p class="sf-status">
+              <span class="sf-status-dot" aria-hidden="true" />
+              Updated <time datetime={updated.toISOString()}>{formatDate(updated, "long")}</time> · {posts.length} guides
+              across {topics.length} topics
+            </p>
+          )
         }
-      </ul>
-    </div>
-
-    <nav aria-label="Footer" class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
-      <div class="text-[14px]">
-        <h2 class="font-logo text-[0.8125rem] font-bold tracking-wider text-foreground uppercase">
-          Topics
-        </h2>
-        <ul class="mt-5 space-y-3.5">
+        <a href="mailto:contact@mysecure.homes" class="sf-mail">contact@mysecure.homes</a>
+        <ul class="sf-socials" aria-label={`${siteConfig.name} on social media and feeds`}>
           {
-            col2Items.map((item) => (
+            socials.map((s) => (
               <li>
                 <a
-                  href={item.href}
-                  class="text-[14px] text-muted-foreground transition-colors hover:text-primary"
+                  href={s.href}
+                  aria-label={s.name}
+                  title={s.name}
+                  target={external(s.href) ? "_blank" : undefined}
+                  rel={external(s.href) ? "noopener noreferrer" : undefined}
                 >
-                  {item.label}
+                  <span class="icon size-[1.125rem]" style={`--icon: url('${s.icon}')`} aria-hidden="true" />
                 </a>
               </li>
             ))
@@ -115,131 +125,408 @@ const col3Items = [
         </ul>
       </div>
 
-      <div class="text-[14px]">
-        <h2 class="font-logo text-[0.8125rem] font-bold tracking-wider text-foreground uppercase">
-          Products
-        </h2>
-        <ul class="mt-5 space-y-3.5">
+      <nav class="sf-keypad-wrap" aria-labelledby="sf-topics">
+        <h2 id="sf-topics" class="sf-h">Browse guides by topic</h2>
+        <ul class="sf-keypad">
           {
-            col3Items.map((item) => (
+            topics.map((t) => (
               <li>
-                <a
-                  href={item.href}
-                  class="text-[14px] text-muted-foreground transition-colors hover:text-primary"
-                >
-                  {item.label}
+                <a href={t.href} class="sf-key" style={`--th:${t.tone.hue};--tc:${t.tone.chroma}`}>
+                  <svg class="sf-key-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d={categoryIconPath(t.category)} />
+                  </svg>
+                  <span class="sf-key-name">{t.category}</span>
+                  <span class="sf-key-count">{t.count} {t.count === 1 ? "guide" : "guides"}</span>
                 </a>
               </li>
             ))
           }
         </ul>
-      </div>
-
-      <div class="text-[14px]">
-        <h2 class="font-logo text-[0.8125rem] font-bold tracking-wider text-foreground uppercase">
-          The site
-        </h2>
-        <ul class="mt-5 space-y-3.5">
-          <li>
-            <a href="/about/" class="text-[14px] text-muted-foreground transition-colors hover:text-primary"
-              >About Us</a
-            >
-          </li>
-          <li>
-            <a href="/articles/" class="text-[14px] text-muted-foreground transition-colors hover:text-primary"
-              >All Topics</a
-            >
-          </li>
-          <li>
-            <a href="/brands/" class="text-[14px] text-muted-foreground transition-colors hover:text-primary"
-              >Brands</a
-            >
-          </li>
-          <li>
-            <a
-              href="/all-products/"
-              class="text-[14px] text-muted-foreground transition-colors hover:text-primary">View Products</a
-            >
-          </li>
-          <li>
-            <a
-              href="/sitemap-index.xml"
-              class="text-[14px] text-muted-foreground transition-colors hover:text-primary">Sitemap</a
-            >
-          </li>
-          <li>
-            <a href="/contact/" class="text-[14px] text-muted-foreground transition-colors hover:text-primary"
-              >Contact Us</a
-            >
-          </li>
-        </ul>
-      </div>
-
-      <div class="text-[14px]">
-        <h2 class="font-logo text-[0.8125rem] font-bold tracking-wider text-foreground uppercase">
-          Legal
-        </h2>
-        <ul class="mt-5 space-y-3.5">
-          <li>
-            <a href="/privacy/" class="text-[14px] text-muted-foreground transition-colors hover:text-primary"
-              >Privacy Policy</a
-            >
-          </li>
-          <li>
-            <a href="/terms/" class="text-[14px] text-muted-foreground transition-colors hover:text-primary"
-              >Terms of Use</a
-            >
-          </li>
-          <li>
-            <a
-              href="/cookie-policy/"
-              class="text-[14px] text-muted-foreground transition-colors hover:text-primary">Cookie Policy</a
-            >
-          </li>
-          <li>
-            <a
-              href="/affiliate-disclosure/"
-              class="text-[14px] text-muted-foreground transition-colors hover:text-primary"
-              >Affiliate Disclosure</a
-            >
-          </li>
-          <li>
-            <a
-              href="/disclaimer/"
-              class="text-[14px] text-muted-foreground transition-colors hover:text-primary">Disclaimer</a
-            >
-          </li>
-        </ul>
-      </div>
-    </nav>
-  </div>
-
-  <div class="mx-auto max-w-site px-5 sm:px-6 lg:px-10">
-    <div
-      class="rounded-lg border border-border bg-background px-5 py-4 text-xs leading-relaxed text-muted-foreground"
-    >
-      <strong class="font-semibold text-foreground">Independent and reader-supported.</strong> Some links
-      to retailers are affiliate links; they are labelled and never decide what we write. See our <a
-        href="/affiliate-disclosure/"
-        class="underline underline-offset-2 hover:text-primary">affiliate disclosure</a
-      >. Our guides are general information, not electrical or legal advice.
+      </nav>
     </div>
-  </div>
 
-  <div
-    class="mx-auto flex max-w-site flex-col gap-3 px-5 py-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10"
-  >
-    <p class="text-[14px]">
-      © 2026 {legal.businessName} (ABN {legal.abn}). {siteConfig.name} is operated by {
-        legal.businessName
-      }.
-    </p>
-    <a href="#top" class="transition-colors hover:text-primary">Back to top ↑</a>
+    <div class="sf-menus">
+      <nav aria-labelledby="sf-shop">
+        <h2 id="sf-shop" class="sf-h">Compare products</h2>
+        <ul class="sf-list">
+          {
+            departments.map((d) => (
+              <li>
+                <a href={d.href}>{d.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="sf-latest" class="sf-latest">
+        <h2 id="sf-latest" class="sf-h">Latest guides</h2>
+        <ul class="sf-list">
+          {
+            latest.map((p) => (
+              <li>
+                <a href={postHref(p)} class="sf-post">
+                  <span class="sf-post-title">{p.data.title}</span>
+                  <span class="sf-meta">
+                    {p.data.category} · <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="sf-site">
+        <h2 id="sf-site" class="sf-h">The site</h2>
+        <ul class="sf-list">
+          {sitePages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="sf-legal">
+        <h2 id="sf-legal" class="sf-h">Legal</h2>
+        <ul class="sf-list">
+          {legalPages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="sf-base">
+      <p class="sf-note">
+        <strong>Independent and reader-supported.</strong> Some links to retailers are affiliate links; they are
+        labelled and never decide what we write. Our guides are general information, not electrical or legal advice.
+      </p>
+      <div class="sf-legalline">
+        <p>© {new Date().getFullYear()} {legal.businessName} (ABN {legal.abn}). {siteConfig.name} is operated by {legal.businessName}.</p>
+        <a href="#top" class="sf-top-link">
+          Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+        </a>
+      </div>
+    </div>
   </div>
 </footer>
 
 <style>
-  footer :global(p) {
+  /* One deep navy panel in both themes, drawn from the site's 257 hue. */
+  .sf {
+    --sf-bg: oklch(0.215 0.045 257);
+    --sf-ink: oklch(0.965 0.008 257);
+    --sf-muted: oklch(0.78 0.03 257);
+    --sf-line: oklch(1 0 0 / 0.12);
+    --sf-hover: oklch(0.82 0.1 257);
+    margin-top: 6rem;
+    background: var(--sf-bg);
+    color: var(--sf-ink);
+  }
+
+  :global(:root[data-theme="dark"]) .sf {
+    --sf-bg: oklch(0.155 0.025 257);
+  }
+
+  .sf ::selection {
+    background: oklch(0.565 0.2 33);
+    color: oklch(1 0 0);
+  }
+
+  .sf :global(p) {
     font-size: unset;
+  }
+
+  .sf a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 150ms, background-color 150ms, border-color 150ms;
+  }
+
+  .sf a:focus-visible {
+    outline: 2px solid var(--sf-hover);
+    outline-offset: 2px;
+  }
+
+  .sf-inner {
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+  }
+
+  .sf-top {
+    display: grid;
+    gap: 3rem;
+    padding-bottom: 3.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .sf-top {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 4.5rem;
+    }
+  }
+
+  .sf-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    max-width: 30rem;
+  }
+
+  .sf .sf-statement {
+    margin-top: 0.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .sf .sf-about {
+    color: var(--sf-muted);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .sf .sf-status {
+    color: var(--sf-muted);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sf-status time {
+    color: var(--sf-ink);
+  }
+
+  /* The signal light of an armed panel: the logo's orange-red, breathing slowly. */
+  .sf-status-dot {
+    display: inline-block;
+    width: 0.5rem;
+    margin-right: 0.5rem;
+    vertical-align: 0.05em;
+    height: 0.5rem;
+    background: oklch(0.68 0.19 33);
+    animation: sf-pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes sf-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  .sf-mail {
+    align-self: flex-start;
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: underline !important;
+    text-decoration-color: var(--sf-line) !important;
+    text-underline-offset: 0.3em;
+  }
+
+  .sf-mail:hover {
+    color: var(--sf-hover);
+    text-decoration-color: currentColor !important;
+  }
+
+  .sf-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .sf-socials a {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--sf-line);
+    color: var(--sf-ink);
+  }
+
+  .sf-socials a:hover {
+    border-color: var(--sf-hover);
+    color: var(--sf-hover);
+  }
+
+  .sf-h {
+    margin-bottom: 1.25rem;
+    color: var(--sf-ink);
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  /* Topics as an alarm keypad: square keys on hairlines, each lit in its category's hue. */
+  .sf-keypad {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--sf-line);
+    background: var(--sf-line);
+  }
+
+  @media (min-width: 640px) {
+    .sf-keypad {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .sf-keypad li {
+    display: flex;
+  }
+
+  .sf-key {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-height: 7.5rem;
+    padding: 1rem;
+    background: var(--sf-bg);
+  }
+
+  .sf-key-icon {
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-bottom: auto;
+    color: oklch(0.8 var(--tc) var(--th));
+  }
+
+  .sf-key-name {
+    padding-top: 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .sf-key-count {
+    color: var(--sf-muted);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sf-key:hover {
+    background: oklch(0.3 calc(var(--tc) * 0.5) var(--th));
+  }
+
+  .sf-key:hover .sf-key-icon {
+    color: oklch(0.88 var(--tc) var(--th));
+  }
+
+  .sf-menus {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--sf-line);
+  }
+
+  .sf-latest {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 768px) {
+    .sf-menus {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 0.9fr) minmax(0, 0.9fr);
+      gap: 3rem;
+    }
+
+    .sf-latest {
+      grid-column: auto;
+    }
+  }
+
+  .sf-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    font-size: 0.9375rem;
+  }
+
+  .sf-list a {
+    color: var(--sf-muted);
+  }
+
+  .sf-list a:hover {
+    color: var(--sf-ink);
+  }
+
+  .sf-meta {
+    display: block;
+    margin-top: 0.1rem;
+    color: oklch(0.66 0.03 257);
+    font-size: 0.8125rem;
+  }
+
+  .sf-post-title {
+    color: var(--sf-ink);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .sf-post:hover .sf-post-title {
+    color: var(--sf-hover);
+  }
+
+  .sf-base {
+    display: grid;
+    gap: 1.25rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--sf-line);
+    color: var(--sf-muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .sf .sf-note {
+    max-width: 75ch;
+    font-size: 0.8125rem;
+  }
+
+  .sf-note strong {
+    color: var(--sf-ink);
+    font-weight: 600;
+  }
+
+  .sf-legalline p {
+    font-size: 0.8125rem;
+  }
+
+  .sf-legalline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .sf-legalline {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+  }
+
+  .sf-top-link {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--sf-ink) !important;
+    font-weight: 600;
+  }
+
+  .sf-top-link svg {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .sf-top-link:hover svg {
+    transform: translateY(-3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sf-status-dot {
+      animation: none;
+    }
   }
 </style>

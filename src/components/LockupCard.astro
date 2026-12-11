@@ -1,0 +1,146 @@
+---
+// A 3:2 story card as the home page's Smart Home Technology section sets it: a heading cover
+// carries its magazine lockup on the left (cardLockup), other heading covers are framed onto
+// their products with the article's first question below, and plain covers fill the frame.
+// Then date · read time and the title.
+import { Image } from "astro:assets";
+import {
+  cardLockup,
+  coverFrameStyle,
+  formatDate,
+  getGuideHeadings,
+  getReadMinutes,
+  postHref,
+  type Post,
+} from "@/lib/posts";
+
+interface Props {
+  post: Post;
+  eager?: boolean;
+}
+const { post, eager = false } = Astro.props;
+const { lockup, lockupWidth, tone } = cardLockup(post);
+const frame = coverFrameStyle(post, 3 / 2, 0.5, 0.46);
+const teaser = post.data.cover.heading ? getGuideHeadings(post, 1)[0] : undefined;
+const minutes = getReadMinutes(post);
+const loading = eager ? "eager" : "lazy";
+---
+
+<a href={postHref(post)} class="lc group flex h-full flex-col">
+  <div class="lc-media relative aspect-[3/2]">
+    {
+      lockup ? (
+        <>
+          <Image src={post.data.cover.src} data-cover-heading="" position="right" alt={post.data.cover.alt}
+            width={800} height={533} class="h-full w-full object-cover" loading={loading} />
+          <div class="nh-lockup" data-tone={tone} style={`--lockup-w:${lockupWidth}%`} aria-hidden="true">
+            <p class="nh-lockup-lead">{lockup.lead}</p>
+            <p class="nh-lockup-head"><span>{lockup.light}</span> <strong>{lockup.bold}</strong></p>
+            <p class="nh-lockup-sub">{lockup.sub}</p>
+          </div>
+        </>
+      ) : frame ? (
+        <Image src={post.data.cover.src} alt={post.data.cover.alt} style={frame}
+          widths={[480, 800]} sizes="(min-width: 1024px) 19rem, (min-width: 640px) 50vw, 100vw" class="lc-framed" loading={loading} />
+      ) : (
+        <Image src={post.data.cover.src} alt={post.data.cover.alt}
+          width={480} height={320} class="h-full w-full object-cover" loading={loading} />
+      )
+    }
+    {!lockup && <span class="lc-pill">{post.data.category}</span>}
+    {!lockup && teaser && <p class="lc-teaser" aria-hidden="true"><span>{teaser}</span></p>}
+  </div>
+  <p class="lc-meta mt-4">
+    <span>{formatDate(post.data.date)}</span>
+    <span class="lc-sep">{minutes} min read</span>
+  </p>
+  <h3 class="mt-1.5 font-display text-lg leading-snug font-bold tracking-tight line-clamp-2">
+    <span class="lc-link">{post.data.title}</span>
+  </h3>
+</a>
+
+<style>
+  .lc-media {
+    overflow: hidden;
+    background: var(--muted);
+    isolation: isolate;
+    container-type: inline-size;
+  }
+  .lc-media :global(img) {
+    transition: transform 0.7s var(--ease-out);
+  }
+  .lc:hover .lc-media :global(img) {
+    transform: scale(1.04);
+  }
+  .lc-framed {
+    position: absolute;
+    top: var(--frame-y);
+    left: var(--frame-x);
+    width: var(--frame-w);
+    max-width: none;
+    height: auto;
+  }
+  .lc-pill {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.125rem 0.5rem;
+    background: var(--foreground);
+    color: var(--background);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .lc-teaser {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.65;
+    text-wrap: balance;
+  }
+  .lc-teaser span {
+    padding: 0.14em 0.45em;
+    background: var(--foreground);
+    color: var(--background);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .lc-meta {
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  .lc-sep::before {
+    display: inline-block;
+    width: 3px;
+    height: 3px;
+    margin: 0 0.5rem 0.15em;
+    background: currentColor;
+    content: "";
+    opacity: 0.55;
+    vertical-align: middle;
+  }
+  .lc-link {
+    transition: color 0.2s;
+  }
+  .lc:hover .lc-link {
+    color: var(--primary);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lc-media :global(img) {
+      transition: none;
+    }
+    .lc:hover .lc-media :global(img) {
+      transform: none;
+    }
+  }
+</style>
