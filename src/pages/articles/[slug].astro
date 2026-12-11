@@ -62,9 +62,10 @@ const latestGuides = visiblePosts(allPosts)
   .sort(byNewest)
   .slice(0, 3);
 const topics = categories.filter((category) => getByCategory(allPosts, category).length > 0);
-// Only posts marked `trending: true` are featured; the block is hidden when none are.
+// Only posts marked `trending: true` are featured, including on their own page;
+// the block is hidden when none are.
 const featuredPosts = visiblePosts(allPosts)
-  .filter((item) => item.data.trending && item.id !== post.id)
+  .filter((item) => item.data.trending)
   .slice(0, 3);
 const currentIndex = allPosts.findIndex((item) => item.id === post.id);
 const previousPost = currentIndex > 0 ? allPosts[currentIndex - 1] : undefined;
