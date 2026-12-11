@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Smart Home Security for Mental Health Benefits"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Wyze camera, a Schlage keypad deadbolt and four colour smart bulbs on a pink-violet gradient"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-security-benefits"
 trending: false

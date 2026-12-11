@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Smart Home Security Tips for First-Time Buyers"
+  heading: true
+  social: "./social.jpg"
+  alt: "A eufy alarm kit, a SwitchBot motion sensor and a Leviton smart switch on a pale lilac gradient"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-home-security-tips"
 trending: false

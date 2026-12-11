@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: ./cover.jpg
-  alt: "Top Smart Home Security Tips for Buyers"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Ring indoor camera, a eufy video doorbell and a keypad smart deadbolt on a periwinkle gradient"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-security-tips"
 trending: false

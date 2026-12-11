@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Must-Watch Home Security Documentaries and Movies"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Ring Alarm keypad, a Tapo indoor camera and two colour smart bulbs on a deep violet gradient"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/security-documentaries"
 trending: false
