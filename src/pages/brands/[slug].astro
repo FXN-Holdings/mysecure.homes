@@ -10,6 +10,7 @@ import ProductTile from "@/components/ProductTile.astro";
 import Pagination from "@/components/Pagination.astro";
 import { siteConfig } from "@/config/site";
 import { storeLogos } from "@/config/storeLogos";
+import { brandLogos, logoSize } from "@/config/brandLogos";
 import { visiblePosts } from "@/lib/posts";
 
 const { slug } = Astro.params;
@@ -193,6 +194,8 @@ const description =
     : `Every ${brand.name} product ${siteConfig.name} tracks, with specs and current prices compared.`;
 
 const brandUrl = new URL(`/brands/${brand.slug}/`, siteConfig.siteUrl).toString();
+const brandLogo = brandLogos[brand.slug];
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -258,7 +261,22 @@ const allPosts = visiblePosts(await getCollection("posts"));
         {" / "}
         <span aria-current="page">{brand.name}</span>
       </nav>
-      <div class="opener rule-top mt-4 border-b border-border pt-4 pb-7">
+      <div class:list={["opener rule-top mt-4 border-b border-border pt-4 pb-7", brandLogo && "brand-opener"]}>
+        {
+          brandLogo && (
+            <div class="brand-mark">
+              <img
+                src={brandLogo.src}
+                alt={`${brand.name} logo`}
+                width={brandLogo.width}
+                height={brandLogo.height}
+                style={logoSize(brandLogo, 4.6, 1.9)}
+                decoding="async"
+                fetchpriority="high"
+              />
+            </div>
+          )
+        }
         <h1 class="font-display text-h1 font-bold tracking-tight">
           {brand.name}
         </h1>
@@ -464,3 +482,43 @@ const allPosts = visiblePosts(await getCollection("posts"));
   </main>
   <SiteFooter />
 </BaseLayout>
+
+<style>
+  /* The brand's own wordmark on white (as on its site), beside the heading from 640px and above it on
+     phones. Grid areas keep the h1, dek and stats line in their usual order. */
+  .brand-opener {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 12rem;
+    height: 6.5rem;
+    margin-bottom: 1.25rem;
+    padding: 0 1rem;
+    background: #fff;
+    overflow: hidden;
+  }
+  .brand-mark img {
+    max-width: 100%;
+    object-fit: contain;
+  }
+  @media (min-width: 640px) {
+    .brand-opener {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 2.5rem;
+    }
+    .brand-opener > :not(.brand-mark) {
+      grid-column: 1;
+    }
+    .brand-mark {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      align-self: start;
+      width: 15rem;
+      height: 8.5rem;
+      margin: 0.25rem 0 0;
+    }
+  }
+</style>
