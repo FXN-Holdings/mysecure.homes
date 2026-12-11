@@ -46,3 +46,6 @@ CLAUDE.md
 .claude/
 .impeccable/
 data/catalog.db
+
+# Local design working files (cover/banner sources, product cutouts)
+/assets/
