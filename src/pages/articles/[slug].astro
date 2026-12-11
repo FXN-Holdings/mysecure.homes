@@ -15,7 +15,6 @@ import {
   getByCategory,
   getReadMinutes,
   getRelated,
-  getTrending,
   authorHref,
   byNewest,
   postSlug,
@@ -63,8 +62,9 @@ const latestGuides = visiblePosts(allPosts)
   .sort(byNewest)
   .slice(0, 3);
 const topics = categories.filter((category) => getByCategory(allPosts, category).length > 0);
-const featuredPosts = getTrending(allPosts, 4)
-  .filter((item) => item.id !== post.id)
+// Only posts marked `trending: true` are featured; the block is hidden when none are.
+const featuredPosts = visiblePosts(allPosts)
+  .filter((item) => item.data.trending && item.id !== post.id)
   .slice(0, 3);
 const currentIndex = allPosts.findIndex((item) => item.id === post.id);
 const previousPost = currentIndex > 0 ? allPosts[currentIndex - 1] : undefined;
@@ -2300,6 +2300,29 @@ const tocFiltered = toc.filter(
   .article-body :global(img) {
     margin: 2.5rem 0;
     width: 100%;
+  }
+
+  /* Explanatory diagrams written as <figure class="article-diagram"> in the
+     markdown. The SVGs carry their own white card, so a hairline keeps the card
+     edge visible on the dark theme; the width cap stops tall charts from
+     filling the screen. */
+  .article-body :global(figure.article-diagram) {
+    margin: 2.5rem auto;
+    max-width: 28rem;
+  }
+
+  .article-body :global(figure.article-diagram img) {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 0;
+  }
+
+  .article-body :global(figure.article-diagram figcaption) {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+    text-align: center;
   }
 
   .article-body :global(hr) {

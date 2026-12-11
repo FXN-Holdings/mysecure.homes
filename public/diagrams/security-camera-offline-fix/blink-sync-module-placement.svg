@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 540" width="420" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Where to put a Blink Sync Module</title>
+  <desc id="d">Place the Sync Module 3 to 10 feet from your Wi-Fi router. Closer than 3 feet or farther than 10 feet is outside Blink's recommended range. Cameras can be up to about 100 feet from the Sync Module in a typical home. Avoid putting it on top of the router, inside a closed cabinet, behind a TV or in a basement.</desc>
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ecf1f8"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#c6ceda" stroke-width="3"/>
+    </pattern>
+    <style>
+      text { font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #131f2e; }
+      .h { font-size: 23px; font-weight: 700; }
+      .sub { font-size: 15px; fill: #535d6b; }
+      .zone { font-size: 14px; font-weight: 700; fill: #535d6b; }
+      .tick { font-size: 14px; font-weight: 600; fill: #535d6b; }
+      .note { font-size: 15px; }
+      .sec { font-size: 17px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="420" height="540" fill="#ffffff"/>
+  <text class="h" x="20" y="40">Where to put a Sync Module</text>
+  <text class="sub" x="20" y="66">Near the router, but not right next to it</text>
+
+  <!-- Router -->
+  <g transform="translate(20 116)">
+    <line x1="10" y1="0" x2="5" y2="-18" stroke="#131f2e" stroke-width="3" stroke-linecap="round"/>
+    <line x1="40" y1="0" x2="45" y2="-18" stroke="#131f2e" stroke-width="3" stroke-linecap="round"/>
+    <rect x="0" y="0" width="50" height="26" rx="6" fill="#131f2e"/>
+    <circle cx="13" cy="13" r="2.5" fill="#7fd18f"/>
+    <circle cx="25" cy="13" r="2.5" fill="#7fd18f"/>
+    <circle cx="37" cy="13" r="2.5" fill="#7fd18f"/>
+  </g>
+  <text class="tick" x="45" y="166" text-anchor="middle">Router</text>
+
+  <!-- Zones -->
+  <rect x="80" y="96" width="70" height="64" fill="url(#hatch)"/>
+  <rect x="150" y="96" width="170" height="64" fill="#e3f3e7" stroke="#21763c" stroke-width="2"/>
+  <rect x="320" y="96" width="84" height="64" fill="#f5f8fc"/>
+  <text class="zone" x="115" y="124" text-anchor="middle">Too</text>
+  <text class="zone" x="115" y="142" text-anchor="middle">close</text>
+  <g transform="translate(164 108)">
+    <rect x="0" y="0" width="40" height="40" rx="8" fill="#ffffff" stroke="#131f2e" stroke-width="2"/>
+    <rect x="10" y="10" width="20" height="4" rx="2" fill="#c6ceda"/>
+    <circle cx="20" cy="27" r="3.5" fill="#2762b1"/>
+  </g>
+  <text x="216" y="124" style="font-size:15px;font-weight:700;fill:#21763c">✓ Best spot</text>
+  <text x="216" y="144" style="font-size:13px;fill:#21763c">Sync Module</text>
+  <text class="zone" x="362" y="134" text-anchor="middle">Too far</text>
+
+  <!-- Ruler -->
+  <line x1="80" y1="174" x2="404" y2="174" stroke="#c6ceda" stroke-width="2"/>
+  <g stroke="#c6ceda" stroke-width="2">
+    <line x1="80" y1="168" x2="80" y2="180"/>
+    <line x1="150" y1="168" x2="150" y2="180"/>
+    <line x1="320" y1="168" x2="320" y2="180"/>
+  </g>
+  <text class="tick" x="80" y="198" text-anchor="middle">0</text>
+  <text class="tick" x="150" y="198" text-anchor="middle">3 ft (1 m)</text>
+  <text class="tick" x="320" y="198" text-anchor="middle">10 ft (3 m)</text>
+
+  <!-- Camera range -->
+  <rect x="16" y="222" width="388" height="70" rx="8" fill="#e6f1ff"/>
+  <g transform="translate(32 241)">
+    <rect x="0" y="0" width="40" height="32" rx="8" fill="#ffffff" stroke="#131f2e" stroke-width="2"/>
+    <circle cx="20" cy="16" r="8" fill="#131f2e"/>
+    <circle cx="20" cy="16" r="3" fill="#2762b1"/>
+  </g>
+  <text class="note" x="86" y="252" style="font-weight:700">Cameras: up to about 100 ft</text>
+  <text class="note" x="86" y="274" style="fill:#535d6b">(30 m) from the Sync Module</text>
+
+  <!-- Avoid -->
+  <text class="sec" x="20" y="330">Avoid</text>
+  <g>
+    <circle cx="32" cy="362" r="12" fill="#d1320f"/>
+    <path d="M27 357 L37 367 M37 357 L27 367" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <text class="note" x="54" y="367">On top of the router</text>
+    <circle cx="32" cy="400" r="12" fill="#d1320f"/>
+    <path d="M27 395 L37 405 M37 395 L27 405" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <text class="note" x="54" y="405">Inside a closed cabinet</text>
+    <circle cx="32" cy="438" r="12" fill="#d1320f"/>
+    <path d="M27 433 L37 443 M37 433 L27 443" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <text class="note" x="54" y="443">Behind a TV</text>
+    <circle cx="32" cy="476" r="12" fill="#d1320f"/>
+    <path d="M27 471 L37 481 M37 471 L27 481" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <text class="note" x="54" y="481">In a basement</text>
+  </g>
+
+  <text x="404" y="526" text-anchor="end" style="font-size:12px;fill:#535d6b">Source: Blink Wi-Fi troubleshooting guide</text>
+</svg>

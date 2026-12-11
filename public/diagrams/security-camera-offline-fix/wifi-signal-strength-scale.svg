@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 520" width="420" height="520" role="img" aria-labelledby="t d">
+  <title id="t">How strong is your camera's Wi-Fi signal?</title>
+  <desc id="d">Ring measures signal as RSSI, where closer to zero is better. 0 to minus 60 is great. Minus 60 to minus 70 is okay but could be improved. Minus 70 to minus 80 is poor, with possible delays and interruptions. Minus 80 or worse is very poor, with intermittent service or falling offline. Blink says to aim for 3 bars. Wyze says to move the camera closer if it shows fewer than 2 bars.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #131f2e; }
+      .h { font-size: 23px; font-weight: 700; }
+      .sub { font-size: 15px; fill: #535d6b; }
+      .lbl { font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .rng { font-size: 16px; font-weight: 700; }
+      .mean { font-size: 15px; fill: #535d6b; }
+      .brand { font-size: 17px; font-weight: 700; }
+      .note { font-size: 15px; }
+      .small { font-size: 12px; fill: #535d6b; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="420" height="520" fill="#ffffff"/>
+  <text class="h" x="20" y="40">How strong is the signal?</text>
+  <text class="sub" x="20" y="66">Ring shows RSSI in Device Health.</text>
+  <text class="sub" x="20" y="86">Closer to zero is better.</text>
+
+  <!-- RSSI rows: colour swatch with rating, then range and meaning -->
+  <rect x="20" y="106" width="120" height="56" rx="8" fill="#21763c"/>
+  <text class="lbl" x="80" y="140" text-anchor="middle">Great</text>
+  <text class="rng" x="156" y="130">0 to −60</text>
+  <text class="mean" x="156" y="151">Strong</text>
+
+  <rect x="20" y="170" width="120" height="56" rx="8" fill="#5f7010"/>
+  <text class="lbl" x="80" y="204" text-anchor="middle">Okay</text>
+  <text class="rng" x="156" y="194">−60 to −70</text>
+  <text class="mean" x="156" y="215">Could be improved</text>
+
+  <rect x="20" y="234" width="120" height="56" rx="8" fill="#934f00"/>
+  <text class="lbl" x="80" y="268" text-anchor="middle">Poor</text>
+  <text class="rng" x="156" y="258">−70 to −80</text>
+  <text class="mean" x="156" y="279">Delays and interruptions</text>
+
+  <rect x="20" y="298" width="120" height="56" rx="8" fill="#d1320f"/>
+  <text class="lbl" x="80" y="332" text-anchor="middle">Very poor</text>
+  <text class="rng" x="156" y="322">−80 or worse</text>
+  <text class="mean" x="156" y="343">Drops offline</text>
+
+  <line x1="20" y1="376" x2="400" y2="376" stroke="#dbe2eb" stroke-width="1.5"/>
+
+  <!-- Blink -->
+  <g transform="translate(20 398)">
+    <rect x="0" y="22" width="10" height="12" rx="2" fill="#21763c"/>
+    <rect x="14" y="12" width="10" height="22" rx="2" fill="#21763c"/>
+    <rect x="28" y="0" width="10" height="34" rx="2" fill="#21763c"/>
+  </g>
+  <text class="brand" x="76" y="412">Blink</text>
+  <text class="note" x="76" y="432">Aim for 3 bars. Fewer can cause dropouts.</text>
+
+  <!-- Wyze -->
+  <g transform="translate(20 452)">
+    <rect x="0" y="22" width="10" height="12" rx="2" fill="#934f00"/>
+    <rect x="14" y="12" width="10" height="22" rx="2" fill="#c6ceda"/>
+    <rect x="28" y="0" width="10" height="34" rx="2" fill="#c6ceda"/>
+  </g>
+  <text class="brand" x="76" y="466">Wyze</text>
+  <text class="note" x="76" y="486">Under 2 bars? Move it closer to the router.</text>
+
+  <text class="small" x="400" y="510" text-anchor="end">Sources: Ring, Blink and Wyze support</text>
+</svg>
