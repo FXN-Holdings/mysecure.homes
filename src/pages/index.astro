@@ -46,13 +46,14 @@ try {
 const hero = sorted[0];
 const latest = sorted.slice(1, 6);
 
-const fourCards = sorted.slice(6, 10).map((post) => ({
+// 3:2 card images: products in the upper part, the article's first question below them.
+const coverCard = (post: (typeof sorted)[number]) => ({
   post,
-  // Products sit in the upper part of the card image; the article's first question sits below them.
   frame: coverFrameStyle(post, 3 / 2, 0.5, 0.46),
   teaser: post.data.cover.heading ? getGuideHeadings(post, 1)[0] : undefined,
   minutes: getReadMinutes(post),
-}));
+});
+const fourCards = sorted.slice(6, 10).map(coverCard);
 
 // Category filters
 const byCat = (cat: Category) => sorted.filter(p => p.data.category === cat);
@@ -509,13 +510,23 @@ const catCls = (cat: string): string =>
           <a href={`/article-category/${categorySlugs["Doorbell Cameras"]}/`} class="nh-more mb-1">More articles</a>
         </div>
         <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {doorbellPosts.slice(0, 6).map((post) => (
+          {doorbellPosts.slice(0, 6).map(coverCard).map(({ post, frame, teaser, minutes }) => (
             <a href={postHref(post)} class="group flex h-full flex-col">
-              <div class="nh-media aspect-[3/2]">
-                <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
-                  width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
+              <div class="nh-media relative aspect-[3/2]">
+                {frame ? (
+                  <Image src={post.data.cover.src} alt={post.data.cover.alt} style={frame}
+                    widths={[480, 800]} sizes="(min-width: 1024px) 26rem, (min-width: 640px) 50vw, 100vw" class="nh-framed" loading="lazy" />
+                ) : (
+                  <Image src={post.data.cover.src} alt={post.data.cover.alt}
+                    width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
+                )}
+                <span class="nh-pill absolute top-3 left-3">{post.data.category}</span>
+                {teaser && <p class="nh-teaser" aria-hidden="true"><span>{teaser}</span></p>}
               </div>
-              <p class="nh-meta mt-4"><span class="font-semibold nh-market">Doorbell Cameras</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
+              <p class="nh-meta mt-4">
+                <span>{formatDate(post.data.date)}</span>
+                <span class="nh-sep">{minutes} min read</span>
+              </p>
               <h3 class="mt-1.5 font-display text-lg leading-snug font-bold tracking-tight">
                 <span class="nh-link">{post.data.title}</span>
               </h3>
@@ -538,13 +549,23 @@ const catCls = (cat: string): string =>
           <a href={`/article-category/${categorySlugs["Outdoor Security"]}/`} class="nh-more mb-1">More articles</a>
         </div>
         <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {outdoorPosts.slice(0, 4).map((post) => (
+          {outdoorPosts.slice(0, 4).map(coverCard).map(({ post, frame, teaser, minutes }) => (
             <a href={postHref(post)} class="group flex h-full flex-col">
-              <div class="nh-media aspect-[3/2]">
-                <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
-                  width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
+              <div class="nh-media relative aspect-[3/2]">
+                {frame ? (
+                  <Image src={post.data.cover.src} alt={post.data.cover.alt} style={frame}
+                    widths={[480, 800]} sizes="(min-width: 1024px) 19rem, (min-width: 640px) 50vw, 100vw" class="nh-framed" loading="lazy" />
+                ) : (
+                  <Image src={post.data.cover.src} alt={post.data.cover.alt}
+                    width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
+                )}
+                <span class="nh-pill absolute top-3 left-3">{post.data.category}</span>
+                {teaser && <p class="nh-teaser" aria-hidden="true"><span>{teaser}</span></p>}
               </div>
-              <p class="nh-meta mt-4"><span class="font-semibold nh-ev">Outdoor Security</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
+              <p class="nh-meta mt-4">
+                <span>{formatDate(post.data.date)}</span>
+                <span class="nh-sep">{minutes} min read</span>
+              </p>
               <h3 class="mt-1.5 font-display text-lg leading-snug font-bold tracking-tight line-clamp-2">
                 <span class="nh-link">{post.data.title}</span>
               </h3>
