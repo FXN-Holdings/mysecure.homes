@@ -160,16 +160,6 @@ const catCls = (cat: string): string =>
 
   .nh-thumb { overflow: hidden; background: var(--muted); border-radius: 8px; }
 
-  .nh-scrim {
-    position: absolute; inset: 0;
-    background: linear-gradient(
-      to bottom,
-      transparent 0%,
-      oklch(0.2 0.035 257 / 15%) 35%,
-      oklch(0.2 0.035 257 / 65%) 68%,
-      oklch(0.2 0.035 257 / 88%) 100%
-    );
-  }
 
   .nh-pill {
     display: inline-flex; align-items: center;
@@ -493,7 +483,7 @@ const catCls = (cat: string): string =>
     </section>
     )}
 
-    <!-- Smart Home Technology — portrait cards -->
+    <!-- Smart Home Technology -->
     {smartHomePosts.length > 0 && (
     <section class="pt-16 md:pt-24" aria-labelledby="smarthome-heading">
       <div class="nh-shell">
@@ -504,20 +494,37 @@ const catCls = (cat: string): string =>
           </div>
           <a href={`/article-category/${categorySlugs["Smart Home Technology"]}/`} class="nh-more mb-1">More articles</a>
         </div>
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {smartHomePosts.slice(0, 4).map((post) => (
-            <a href={postHref(post)} class="group block">
-              <div class="nh-media relative aspect-[4/5]">
-                <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
-                  width={360} height={450}
-                  class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-                <div class="nh-scrim" aria-hidden="true"></div>
-                <div class="absolute inset-x-0 bottom-0 p-5">
-                  <span class="nh-pill">Smart Home Technology</span>
-                  <h3 class="mt-3 font-display text-xl leading-snug font-bold tracking-tight text-white line-clamp-2">{post.data.title}</h3>
-                  <p class="mt-2 text-sm text-white/75">{formatDate(post.data.date)}</p>
-                </div>
+        <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {smartHomePosts.slice(0, 4).map(lockupCard).map(({ post, frame, teaser, minutes, lockup, lockupWidth, tone }) => (
+            <a href={postHref(post)} class="group flex h-full flex-col">
+              <div class="nh-media relative aspect-[3/2]">
+                {lockup ? (
+                  <>
+                    <Image src={post.data.cover.src} data-cover-heading="" position="right" alt={post.data.cover.alt}
+                      width={800} height={533} class="h-full w-full object-cover" loading="lazy" />
+                    <div class="nh-lockup" data-tone={tone} style={`--lockup-w:${lockupWidth}%`} aria-hidden="true">
+                      <p class="nh-lockup-lead">{lockup.lead}</p>
+                      <p class="nh-lockup-head"><span>{lockup.light}</span> <strong>{lockup.bold}</strong></p>
+                      <p class="nh-lockup-sub">{lockup.sub}</p>
+                    </div>
+                  </>
+                ) : frame ? (
+                  <Image src={post.data.cover.src} alt={post.data.cover.alt} style={frame}
+                    widths={[480, 800]} sizes="(min-width: 1024px) 19rem, (min-width: 640px) 50vw, 100vw" class="nh-framed" loading="lazy" />
+                ) : (
+                  <Image src={post.data.cover.src} alt={post.data.cover.alt}
+                    width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
+                )}
+                {!lockup && <span class="nh-pill absolute top-3 left-3">{post.data.category}</span>}
+                {!lockup && teaser && <p class="nh-teaser" aria-hidden="true"><span>{teaser}</span></p>}
               </div>
+              <p class="nh-meta mt-4">
+                <span>{formatDate(post.data.date)}</span>
+                <span class="nh-sep">{minutes} min read</span>
+              </p>
+              <h3 class="mt-1.5 font-display text-lg leading-snug font-bold tracking-tight line-clamp-2">
+                <span class="nh-link">{post.data.title}</span>
+              </h3>
             </a>
           ))}
         </div>
