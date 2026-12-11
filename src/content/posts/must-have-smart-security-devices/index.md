@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Top Smart Home Security Devices You Need Now"
+  heading: true
+  social: "./social.jpg"
+  alt: "A eufy 2K video doorbell, a Tapo C100 indoor camera and a Wyze Cam v4 on a soft pink background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/must-have-smart-security-devices"
 trending: false

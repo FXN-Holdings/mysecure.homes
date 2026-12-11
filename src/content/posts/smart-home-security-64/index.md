@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Essential Reasons to Invest in Smart Home Security Products"
+  heading: true
+  social: "./social.jpg"
+  alt: "A Ring Alarm keypad and a eufy 5-piece home alarm kit on a raspberry-pink background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-home-security-64"
 trending: false

@@ -13,7 +13,9 @@ author:
 tags: []
 cover:
   src: "./cover.jpg"
-  alt: "Secure Your Home with Smart Devices"
+  heading: true
+  social: "./social.jpg"
+  alt: "A eufy E340 video doorbell, a Tapo C100 indoor camera and a Schlage keypad deadbolt on a deep berry background"
   creditName: "mysecure.homes"
   creditUrl: "https://mysecure.homes/articles/smart-home-security-devices"
 trending: false
