@@ -256,7 +256,7 @@ const closestTopic = hub.closest?.topic;
             <h2 id="hub-overview-heading" class="font-display text-h3 font-bold">
               Overview
             </h2>
-            <div class="hub-intro max-w-[68ch]">
+            <div class="hub-intro">
               {hub.intro.map((paragraph) => (
                 <p set:html={paragraph} />
               ))}
