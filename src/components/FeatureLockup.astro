@@ -1,0 +1,127 @@
+---
+/**
+ * The magazine-cover lockup of the cards (.nh-lockup), set large for a section's lead story: a lead-in,
+ * a light line, a heavy line sized to fill the space beside the products, and a sub-line. Copy comes
+ * from src/data/card-lockups.json; a post without any gets its category and the start of its title.
+ * Place inside a positioned cover frame that is an inline-size container, with the image anchored right.
+ */
+import coverFocus from "@/data/cover-focus.json";
+import { cardLockup, postSlug, type Post } from "@/lib/posts";
+
+interface Props {
+  post: Post;
+  /** Frame shapes (width / height): from 640px, and below it when the frame changes there. */
+  aspect?: number;
+  narrowAspect?: number;
+}
+
+const { post, aspect = 16 / 10, narrowAspect = aspect } = Astro.props;
+const { lockup, tone } = cardLockup(post);
+const copy = lockup ?? {
+  lead: post.data.category,
+  light: "",
+  bold: post.data.title.split(/[:?]/)[0],
+  sub: "",
+};
+
+// Free width in % of the frame: from the 5.5% left margin to 4% short of the products. The frame shows
+// the cover's right-hand part, so the products start further left in it than in the cover.
+const focus = (coverFocus as Record<string, { x0: number; ratio: number }>)[postSlug(post)];
+const free = (frame: number) => {
+  if (!focus) return 42;
+  const hidden = Math.max(0, 1 - frame / focus.ratio);
+  return Math.min(58, Math.max(30, ((focus.x0 - hidden) / (1 - hidden)) * 100 - 9.5));
+};
+
+// Characters that have to fit on one line: a short phrase stays whole, a longer one wraps between words.
+const fit = (text: string) =>
+  text.length <= 10 ? text.length : Math.max(...text.split(/\s+/).map((word) => word.length));
+// Inter capitals run about 0.74em wide at weight 800 and 0.7em at 300.
+const boldEm = Math.max(fit(copy.bold), 6) * 0.74;
+const lightEm = Math.max(fit(copy.light), 6) * 0.7;
+---
+
+{
+  post.data.cover.heading && (
+    <div
+      class="feature-lockup"
+      data-tone={tone}
+      style={`--wide:${free(aspect).toFixed(1)};--narrow:${free(narrowAspect).toFixed(1)};--bold-em:${boldEm.toFixed(2)};--light-em:${lightEm.toFixed(2)}`}
+      aria-hidden="true"
+    >
+      <p class="feature-lead">{copy.lead}</p>
+      <p class="feature-head">
+        {copy.light && <span>{copy.light}</span>}
+        <strong>{copy.bold}</strong>
+      </p>
+      {copy.sub && <p class="feature-sub">{copy.sub}</p>}
+    </div>
+  )
+}
+
+<style>
+  .feature-lockup {
+    --free: var(--narrow);
+    position: absolute;
+    top: 50%;
+    left: 5.5%;
+    width: calc(var(--free) * 1%);
+    transform: translateY(-50%);
+    color: oklch(1 0 0);
+  }
+
+  .feature-lockup[data-tone="light"] {
+    color: oklch(0.2 0.035 257);
+  }
+
+  @media (min-width: 640px) {
+    .feature-lockup {
+      --free: var(--wide);
+    }
+  }
+
+  .feature-lead {
+    font-size: clamp(0.75rem, 2.5cqi, 1.125rem);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+  }
+
+  .feature-head {
+    margin: 0.5rem 0 0.75rem;
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  .feature-head span,
+  .feature-head strong {
+    display: block;
+  }
+
+  /* The light line never outgrows the heavy one, so the eye lands on the subject. */
+  .feature-head span {
+    font-size: min(calc(var(--free) * 1cqi / var(--light-em)), 6.25cqi);
+    font-weight: 300;
+    line-height: 1.02;
+  }
+
+  .feature-head strong {
+    font-size: min(calc(var(--free) * 1cqi / var(--bold-em)), 10cqi);
+    font-weight: 800;
+    line-height: 0.95;
+  }
+
+  .feature-sub {
+    font-size: clamp(0.6875rem, 2.1cqi, 1rem);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  /* Phone-sized frames: lead-in and headline only. */
+  @container (max-width: 340px) {
+    .feature-sub {
+      display: none;
+    }
+  }
+</style>

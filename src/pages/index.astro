@@ -7,7 +7,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { siteConfig } from "@/config/site";
 import { getCollection } from "astro:content";
 import { visiblePosts, postHref, formatDate, coverFrameStyle, getGuideHeadings, getReadMinutes, cardLockup } from "@/lib/posts";
-import CoverGuide from "@/components/CoverGuide.astro";
+import FeatureLockup from "@/components/FeatureLockup.astro";
 import { categorySlugs, categoryDescriptions, type Category } from "@/config/categories";
 
 import { db } from "@/lib/db";
@@ -261,17 +261,13 @@ const catCls = (cat: string): string =>
               <Image src={hero.data.cover.src} data-cover-heading={hero.data.cover.heading ? "" : undefined} position={hero.data.cover.heading ? "right" : undefined} alt={hero.data.cover.alt}
                 widths={[640, 960, 1280]} sizes="(max-width: 1024px) 100vw, 60vw"
                 class="h-full w-full object-cover" loading="eager" fetchpriority="high" />
-              <span class="nh-pill absolute top-4 left-4">{hero.data.category}</span>
-              <CoverGuide post={hero} />
+              <span class="nh-pill absolute top-[6%] left-[5.5%]">{hero.data.category}</span>
+              <FeatureLockup post={hero} narrowAspect={4 / 3} />
             </div>
             <h2 class="mt-6 font-display text-h1 font-bold tracking-tight">
               <span class="nh-link">{hero.data.title}</span>
             </h2>
             <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{hero.data.excerpt}</p>
-            <p class="mt-5 flex flex-wrap items-center gap-x-1 gap-y-1 text-sm">
-              <span class="font-medium">{hero.data.author.name}</span>
-              <span class="nh-sep text-muted-foreground">{formatDate(hero.data.date)}</span>
-            </p>
           </a>
         </div>
 
@@ -396,14 +392,12 @@ const catCls = (cat: string): string =>
                 <Image src={homeSecPosts[0].data.cover.src} data-cover-heading={homeSecPosts[0].data.cover.heading ? "" : undefined} position={homeSecPosts[0].data.cover.heading ? "right" : undefined} alt={homeSecPosts[0].data.cover.alt}
                   widths={[640, 960]} sizes="(max-width: 1024px) 100vw, 50vw"
                   class="h-full w-full object-cover" loading="lazy" />
-                <CoverGuide post={homeSecPosts[0]} />
+                <FeatureLockup post={homeSecPosts[0]} />
               </div>
-              <p class="nh-meta mt-5"><span class="font-semibold nh-global">Home Security Systems</span><span class="nh-sep">{formatDate(homeSecPosts[0].data.date)}</span></p>
-              <h3 class="mt-2 font-display text-2xl leading-snug font-bold tracking-tight">
+              <h3 class="mt-5 font-display text-h2 font-bold tracking-tight">
                 <span class="nh-link">{homeSecPosts[0].data.title}</span>
               </h3>
               <p class="mt-3 max-w-xl leading-relaxed text-muted-foreground">{homeSecPosts[0].data.excerpt}</p>
-              <p class="mt-4 text-sm text-muted-foreground font-medium">{homeSecPosts[0].data.author.name}</p>
             </a>
           </div>
           <ul class="grid content-start gap-6">
@@ -669,14 +663,12 @@ const catCls = (cat: string): string =>
                 <Image src={indoorPosts[0].data.cover.src} data-cover-heading={indoorPosts[0].data.cover.heading ? "" : undefined} position={indoorPosts[0].data.cover.heading ? "right" : undefined} alt={indoorPosts[0].data.cover.alt}
                   widths={[640, 960]} sizes="(max-width: 1024px) 100vw, 50vw"
                   class="h-full w-full object-cover" loading="lazy" />
-                <CoverGuide post={indoorPosts[0]} />
+                <FeatureLockup post={indoorPosts[0]} />
               </div>
-              <p class="nh-meta mt-5"><span class="font-semibold nh-science">Indoor Security</span><span class="nh-sep">{formatDate(indoorPosts[0].data.date)}</span></p>
-              <h3 class="mt-2 font-display text-h2 font-bold tracking-tight">
+              <h3 class="mt-5 font-display text-h2 font-bold tracking-tight">
                 <span class="nh-link">{indoorPosts[0].data.title}</span>
               </h3>
               <p class="mt-3 max-w-xl leading-relaxed text-muted-foreground">{indoorPosts[0].data.excerpt}</p>
-              <p class="mt-4 text-sm text-muted-foreground font-medium">{indoorPosts[0].data.author.name}</p>
             </a>
           </div>
           <ul class="grid content-start gap-6">
