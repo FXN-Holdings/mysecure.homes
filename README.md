@@ -146,6 +146,14 @@ passes.
 
 ---
 
+## Sovrn Commerce
+
+The shared layout loads the [Sovrn Commerce script](https://developer.sovrn.com/docs/javascript-api)
+with the public site key. Product offers keep their original URLs. The `norewrite`
+class protects Amazon, eBay, Walmart and non-sponsored links. Other retailers
+are eligible for conversion on click. Do not also wrap these URLs on the server.
+Run `node --test tests/affiliate.test.mjs` with Node 24 to check exclusions.
+
 ## Ads and analytics
 
 Both are configured in `src/config/ads.ts`, and both are inert until filled in. Neither loads in

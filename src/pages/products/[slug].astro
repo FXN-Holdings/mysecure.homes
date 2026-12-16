@@ -11,6 +11,7 @@ import SiteFooter from "@/components/SiteFooter.astro";
 import { siteConfig } from "@/config/site";
 import { getProductCategory, productCategories } from "@/config/productCategories";
 import { storeLogos } from "@/config/storeLogos";
+import { excludeFromSovrn } from "@/lib/affiliate";
 import { barcodePath } from "@/lib/barcode";
 import { visiblePosts } from "@/lib/posts";
 import { keySpecs } from "@/lib/product-highlights";
@@ -61,6 +62,7 @@ interface DirectLink {
 
 /** One row of the store list. `direct` links open the product itself, the rest open a store search. */
 interface Store {
+  norewrite: boolean;
   retailer: string;
   url: string;
   price: number | null;
@@ -131,9 +133,11 @@ if (db && slug) {
       const link = links.get(retailer);
       // The prices in `offers` are Amazon's, repeated for every store.
       const amazon = retailer === "Amazon" ? offer : undefined;
+      const url = link?.url ?? offer!.affiliate_url;
       return {
         retailer,
-        url: link?.url ?? offer!.affiliate_url,
+        url,
+        norewrite: excludeFromSovrn(retailer, url),
         price: link?.price ?? amazon?.price ?? null,
         was: amazon?.original_price ?? null,
         direct: Boolean(link),
@@ -351,7 +355,9 @@ const productSchema = {
   <SiteHeader posts={allPosts} />
 
   <main id="content" class="min-h-screen">
-    <Breadcrumbs items={[{ title: "Home", href: "/" }, ...breadcrumbCategories, { title: product.title }]} />
+    <Breadcrumbs
+      items={[{ title: "Home", href: "/" }, ...breadcrumbCategories, { title: product.title }]}
+    />
 
     <!-- Photo, short description and stores: image | details | buy box -->
     <div
@@ -441,7 +447,10 @@ const productSchema = {
                         href={store.url}
                         target="_blank"
                         rel="noopener noreferrer sponsored"
-                        class="group flex items-center justify-between gap-3 py-3"
+                        class:list={[
+                          "group flex items-center justify-between gap-3 py-3",
+                          { norewrite: store.norewrite },
+                        ]}
                       >
                         {topLogo(store.retailer) ? (
                           <span class="flex h-8 w-20 shrink-0 items-center justify-center rounded-lg bg-white px-2 py-1 ring-1 ring-border">
@@ -484,7 +493,10 @@ const productSchema = {
                   href={main.url}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  class="button-primary flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3.5 font-semibold"
+                  class:list={[
+                    "button-primary flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3.5 font-semibold",
+                    { norewrite: main.norewrite },
+                  ]}
                 >
                   {main.price != null
                     ? `Buy at ${main.retailer}`
@@ -763,7 +775,10 @@ const productSchema = {
                         href={store.url}
                         target="_blank"
                         rel="noopener noreferrer sponsored"
-                        class="group flex items-center gap-3 px-4 py-3.5 sm:px-5"
+                        class:list={[
+                          "group flex items-center gap-3 px-4 py-3.5 sm:px-5",
+                          { norewrite: store.norewrite },
+                        ]}
                       >
                         {imageOf(store.retailer) ? (
                           <span class="flex h-10 w-20 shrink-0 items-center justify-center rounded-lg bg-white px-2 py-1.5 ring-1 ring-border sm:w-24">
