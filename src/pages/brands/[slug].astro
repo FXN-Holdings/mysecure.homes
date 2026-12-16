@@ -9,6 +9,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import ProductTile from "@/components/ProductTile.astro";
 import Pagination from "@/components/Pagination.astro";
 import { siteConfig } from "@/config/site";
+import brandCopy from "@/data/brand-copy.json";
 import { storeLogos } from "@/config/storeLogos";
 import { brandLogos, logoSize } from "@/config/brandLogos";
 import { visiblePosts } from "@/lib/posts";
@@ -219,6 +220,8 @@ const description = [pageLabel && `${pageLabel}.`, summary, filler].filter(Boole
 
 const brandUrl = new URL(`/brands/${brand.slug}`, siteConfig.siteUrl).toString();
 const brandLogo = brandLogos[brand.slug];
+// Our own buying notes (src/data/brand-copy.json), on the first page only so page 2 does not repeat them.
+const notes = page === 1 ? ((brandCopy as Record<string, string[]>)[brand.slug] ?? []) : [];
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -447,6 +450,24 @@ const allPosts = visiblePosts(await getCollection("posts"));
         )
       }
     </section>
+
+    {
+      notes.length > 0 && (
+        <section
+          class="mx-auto max-w-site px-5 pt-10 pb-4 sm:px-6 lg:px-10"
+          aria-labelledby="brand-notes-heading"
+        >
+          <div class="max-w-3xl border-t border-border pt-10">
+            <h2 id="brand-notes-heading" class="font-display text-2xl font-bold tracking-tight">
+              What to know before you buy {brand.name}
+            </h2>
+            {notes.map((text) => (
+              <p class="mt-4 text-pretty leading-relaxed text-muted-foreground">{text}</p>
+            ))}
+          </div>
+        </section>
+      )
+    }
 
     {
       faqs.length > 0 && (

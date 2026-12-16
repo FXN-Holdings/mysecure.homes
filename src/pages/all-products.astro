@@ -1700,6 +1700,8 @@ const structuredData: Record<string, unknown>[] = [
   }
   .pcard-frame {
     display: grid;
+    /* A definite row: an auto row grows to the photo's own height and the frame then cuts it off. */
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
     aspect-ratio: 1;
     overflow: hidden;

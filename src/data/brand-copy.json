@@ -1,0 +1,498 @@
+{
+  "aeotec": [
+    "The Aeotec devices we track belong to the SmartThings family. The Smart Home Hub is the center of it: it links Zigbee, Z-Wave, Matter and Wi-Fi devices, joins your router by Ethernet or Wi-Fi, and is run from the SmartThings app. The motion sensor is an add-on that reports movement to that hub, or to another compatible Zigbee hub.",
+    "Buy the hub first if you are starting out, because the sensor does nothing without one. The sensor has a listed range of 15 feet and a 120-degree view, so plan on one per room or hallway."
+  ],
+  "alorair": [
+    "The ALORAIR models we track are crawl space dehumidifiers, not room units. The HD55 has no tank to empty: water leaves through a hose, so find a drain point near the machine before you order. Both are listed with automatic defrost for cold running, Wi-Fi app control for checking humidity from upstairs, and a 6-year limited warranty.",
+    "The large pint figures in the names are saturation ratings, measured in very wet air. The HDi65S, sold as a 120-pint unit, is rated at 55 pints a day in normal terms and listed for up to 1,300 square feet. The HD55 is sold as 113 pints and listed for up to 1,200 square feet. Compare the daily rating and the coverage, not the headline number, and measure the access hatch before ordering."
+  ],
+  "amazon-basics": [
+    "Amazon Basics smart devices are built around Alexa. The bulb is listed as working with Alexa only, with no Google Assistant, HomeKit or SmartThings support, so this is a brand for homes that already use an Echo. None of the devices we track needs a separate hub, and they join 2.4 GHz Wi-Fi.",
+    "The wall switch, dimmer and in-wall outlet all need a neutral wire, which some older wall boxes lack. Check the box before you buy, or ask an electrician. The bulb avoids wiring altogether."
+  ],
+  "annke": [
+    "The ANNKE kit we track is a wired camera system with eight bullet cameras, an 8-channel recorder and a 1 TB hard drive already fitted. Footage stays on that drive at home. The listing gives night vision of up to 100 feet, IP67-rated cameras, and detection that tells people and vehicles apart from other movement.",
+    "The main thing to plan for is cable. Each camera connects to the recorder with a 60-foot BNC cable, included in the box, so work out the route from every camera position back to the recorder first. In return you avoid charging batteries and depending on Wi-Fi at the edges of the property. The 3K Lite in the name describes the recorder. The cameras are listed as 1080p, so judge the picture by that figure. All eight channels are used by the supplied cameras, which leaves no spare inputs."
+  ],
+  "anyfree": [
+    "Anyfree's doorbell camera pairs a built-in battery with a solar panel, so it suits a front door that has no doorbell wiring and gets some sun. The listing does not say how long a charge lasts, which makes a shaded porch a risk. It records 2K video and lists a 50-foot spotlight for night views.",
+    "Clips save to a microSD card of up to 128 GB. The card is not in the box, so add one to the order. Unlike many battery doorbells, this one joins both 2.4 GHz and 5 GHz Wi-Fi. It is rated IP66 for outdoor use and mounts with screws or adhesive."
+  ],
+  "aosu": [
+    "Most aosu products we track are battery video doorbells, along with a four-camera solar kit. The brand leans on local storage: depending on the model, recordings go to built-in memory, a microSD card or an indoor aosuBase, and several are sold with no subscription required.",
+    "The doorbells look alike, so compare storage and power. The 5MP model has 8 GB built in and runs on battery or wired power. The 2K model with aosuBase Mini takes a microSD card of up to 256 GB, sold separately."
+  ],
+  "aqara": [
+    "Most Aqara sensors and plugs depend on an Aqara Hub, sold separately, so budget for one unless you already own it. The Zigbee door and window sensors do not support other brands' hubs. The Hub M3 also acts as a Matter bridge and Thread border router.",
+    "The Door and Window Sensor P2 is the exception. It uses Matter over Thread and needs a Thread border router instead of an Aqara-only setup."
+  ],
+  "arlo": [
+    "The Arlo products we track are video doorbells with a 180-degree view and two-way audio. The two 2K models run on a rechargeable battery or existing doorbell wiring, while the HD Essential version is battery powered and wire-free.",
+    "If you have doorbell wires, the 2K models save you from taking the unit down to charge. One of them includes an Arlo Chime 2, which matters in a house where a phone alert is easy to miss. Live streaming and basic alerts are listed as free, while extras such as 60-day video history need an Arlo Secure plan."
+  ],
+  "bedred": [
+    "BEDRED's dehumidifier is a thermoelectric model. It cools with a semiconductor instead of a compressor, which keeps the unit compact but removes far less water than a compressor machine. Think of it for a closet, bathroom or small bedroom, even though the brand lists coverage of up to 1,000 square feet.",
+    "It has a 95-ounce tank, shuts off when full, and offers a sleep mode and a seven-color light. One detail needs checking before you order: the listing gives 85 watts at 220 volts, while US outlets supply about 120 volts. Confirm with the seller that the version you receive suits your outlet."
+  ],
+  "bell-howell": [
+    "The Bell+Howell Bionic Spotlight is a solar light for spots with no wiring, such as a path, fence or garden bed. It comes with a stake and wall hardware, so you can move it until the placement is right. The motion sensor is listed as reacting at up to 25 feet.",
+    "At 250 lumens it is an accent or pathway light, far dimmer than the floodlights used to light a driveway. Choose it to mark a route or light a corner, and pick a hardwired floodlight if you need to cover a whole yard. Place the panel where it gets direct sun for much of the day."
+  ],
+  "black-decker": [
+    "The BLACK+DECKER units we track are portable air conditioners that also dehumidify and run as fans. Both have Wi-Fi app control, work with Alexa and Google Assistant, and use a Follow Me remote that reads the temperature where you are sitting instead of at the machine.",
+    "The choice is mainly size. The BPACT14WT is rated at 14,000 BTU on the ASHRAE scale for rooms up to 700 square feet, and the BPACT12WT at 12,000 BTU. A portable unit vents through a window kit, included with both, so check that your window suits it and allow space behind the machine for the hose."
+  ],
+  "bn-link": [
+    "BN-LINK's smart plug is the heavy duty kind, rated at 15 amps and 1,875 watts. That covers lamps, fans, coffee makers and similar appliances on a standard outlet. It works with Alexa, Google Assistant and the Smart Life app, so it can share one app with plugs and switches from many other brands.",
+    "It needs a 2.4 GHz network and no hub. Schedules, timers and family sharing are set in the app, and a button on the plug switches it by hand. Add up the wattage of whatever you plug in, and keep space heaters off smart plugs unless both makers say it is safe."
+  ],
+  "boifun": [
+    "The BOIFUN J1 is a battery doorbell camera for homes without doorbell wiring. It records 2K video with a 166-degree view, talks both ways, and lists infrared night vision to 33 feet. Recordings go to a microSD card of up to 128 GB, which you buy separately.",
+    "Two limits are worth knowing. The 5,200 mAh battery is built in and cannot be swapped, so the doorbell has to come off the wall to charge, leaving the door without a camera for that time. It also works on 2.4 GHz Wi-Fi only. Test the signal at the front door with your phone before you mount it, since a doorbell sits outside and often far from the router. A busy street will trigger more motion alerts and use up the battery sooner."
+  ],
+  "breezome": [
+    "BREEZOME's MG07JS is an ultrasonic cool-mist humidifier with a 6-liter tank, listed for rooms up to 500 square feet and up to 60 hours on one fill. The tank fills from the top and lifts off for rinsing. A built-in humidistat lets you set a target, so the machine stops adding moisture once the room reaches it.",
+    "Ultrasonic humidifiers put whatever is in the water into the air, and hard water can leave a fine white dust on furniture. Distilled water avoids that. Rinse the tank often, because standing water grows bacteria. Essential oils belong in the separate tray, never in the tank. Aim for a humidity of about 30 to 50 percent, since higher levels encourage mold and condensation on windows."
+  ],
+  "chamberlain": [
+    "Chamberlain's doorbell belongs to the myQ range, the same app many people use for a garage door opener. If you already have myQ, the front door and the garage sit in one place. It records 2K video through a 150-degree lens, with color night vision and motion alerts.",
+    "It runs on a rechargeable battery topped up by USB-C, or on the wiring of an existing chime. Choose wired power if you have it, since you will not need to remove the doorbell to charge it. The listing calls the body water resistant without giving an IP rating, so a sheltered spot is the safer choice."
+  ],
+  "comfort-zone": [
+    "The Comfort Zone CZ12758 is an 8,000 BTU window air conditioner for rooms up to 350 square feet. It runs from a standard 115-volt plug and can be set by Wi-Fi app, remote or touch panel. It cools and dries the air but has no heat, so it will not replace a heater in winter.",
+    "Measure the window before anything else. It fits openings 23 to 36 inches wide and 14.5 to 16 inches high. The listing gives 59 dB of noise, about the level of conversation, which light sleepers may notice in a bedroom. Eco and Sleep modes are there to reduce running time. Support the unit properly, especially above the ground floor."
+  ],
+  "cotinse": [
+    "COTINSE's kit is a simple driveway or doorway alert: a battery-powered motion sensor and a chime receiver that plugs into an outlet. There is no app and no Wi-Fi to set up. When someone passes the sensor, the receiver plays one of 58 ringtones at one of five volume levels.",
+    "The 500-foot figure is the distance between sensor and receiver in the open. The sensor itself detects movement at about 13 to 16.5 feet, so place it close to the path people take. One receiver works with up to 20 sensors, which lets you cover a back gate and a garage later. Walls will shorten the link."
+  ],
+  "cync": [
+    "Cync is a GE smart home range, run from the Cync app. The products we track join Wi-Fi without a hub and work with Alexa and Google, and both list Matter support, which makes them easier to mix with other brands.",
+    "The 16-foot light strip is for indoor use only and is not water resistant, so keep it away from sinks and patios. The plug is rated at 15 amps and slim enough to leave the second outlet free."
+  ],
+  "dalattin": [
+    "dalattin sells very long LED strips, and the one we track totals 400 feet in four 100-foot rolls. That is enough for several rooms or a large basement. The strips use Bluetooth, so control works only when your phone is nearby, with an infrared remote as a backup. There is no Wi-Fi and no voice assistant in the listing.",
+    "They change color, follow music through a built-in microphone and switch on a timer. Keep them indoors, since they are not water resistant. Clean and dry the surface before you stick them down, because adhesive fails on dust and textured paint. Each roll needs a power source, so sketch where the outlets are before you plan the run, and test every roll before you fix it in place."
+  ],
+  "daybetter": [
+    "DAYBETTER makes long LED strips for bedrooms and game rooms. The sets we track are 200 feet and 110 feet long, both controlled by a Bluetooth app or an infrared remote, with a timer and music sync. Bluetooth means the app works only within range, so you cannot switch them on from outside the house.",
+    "Neither strip is water resistant, so keep them indoors and away from kitchens and bathrooms. Measure the room first: the shorter set comes as a single 110-foot roll, which is easier to run from one outlet, while the longer one covers more walls."
+  ],
+  "dewenwils": [
+    "This DEWENWILS two-pack is a Matter smart plug. Matter is a shared standard, so the same plug works with Apple Home, Alexa, Google Home and SmartThings, and you can change platform later without replacing it. It is rated at 15 amps and 1,800 watts, with schedules and countdown timers.",
+    "You need two things in place. The first is a Matter controller, such as a compatible smart speaker or hub from one of those platforms. The second is 2.4 GHz Wi-Fi, because the plug does not use the 5 GHz band. If you have no controller yet, a plain Wi-Fi plug with its own app is simpler to start with. Two plugs suit a pair of lamps set to come on in the evening, which makes an empty house look lived in."
+  ],
+  "dreo": [
+    "DREO covers three kinds of air treatment in our catalog: dehumidifiers, humidifiers and portable air conditioners, all with app control. Match the size to the room. The dehumidifiers run from about 73 pints a day to 110, and the humidifiers from 3 to 11 liters.",
+    "Several share nearly the same name, so compare the capacity and tank size on each product page. The dehumidifiers can drain through a hose for continuous use."
+  ],
+  "ecobee": [
+    "ecobee is a thermostat brand first, with sensors that extend it. The 3 Lite and the Enhanced both include a kit for homes without a C-wire, and the Premium adds an air quality monitor, a speaker and one SmartSensor.",
+    "Check your heating system first: the thermostats are for 24-volt systems. The SmartSensors need a compatible ecobee thermostat, while the door and window sensors send alerts through the ecobee app."
+  ],
+  "eightree": [
+    "EIGHTREE makes Wi-Fi plugs that use the Smart Life app, so they can sit next to plugs from many other brands. All are rated at 15 amps for lamps and everyday appliances, and none needs a hub.",
+    "The packs look alike, with one useful difference. The ET05 four-pack supports dual-band Wi-Fi, while the others need a 2.4 GHz network. Choose by pack size and by what your router offers."
+  ],
+  "elegrp": [
+    "This ELEGRP set is ten smart light switches, which suits fitting out a whole house in one go. They are white rocker switches that work in single-pole or 3-way circuits, controlled by app, Alexa or Google Assistant. Replacing the switch instead of the bulbs means ordinary bulbs become part of the smart home, and the wall control still works for guests.",
+    "Every location needs a neutral wire. Open one or two wall boxes and check before you commit to ten. The switches use 2.4 GHz Wi-Fi with no hub, so make sure the router copes well with ten more devices. Turn off the breaker before any wiring, and hire an electrician if you are unsure."
+  ],
+  "elinksmart": [
+    "The eLinkSmart is a padlock for gym lockers, bags and cabinets. It opens by fingerprint, by phone app over Bluetooth, or from an Apple Watch, so there is no combination to forget. The app manages fingerprints, shares access and keeps a record of openings.",
+    "It weighs about 5 ounces, is rated IP67 against water and charges by USB-C. The brand lists six months of standby or about 2,000 openings per charge. There is no mention of a physical key in the listing, so keep an eye on the battery and charge it before a trip. Treat it as a lock for lockers and luggage, and use a heavier one for a shed or gate."
+  ],
+  "evanshow": [
+    "Evanshow's lock replaces the lever handle on an indoor wooden door. It opens five ways: fingerprint, code, card, mechanical key or the Tuya app. With room for 100 fingerprints and 50 passwords, it suits a home office, a rental room or a storeroom that several people share.",
+    "Check the door first. It should be 1.18 to 1.97 inches thick, and the lock works with left or right swing. Wi-Fi and voice control need a separate gateway that is not in the box. If the batteries die, a power bank on the USB port gives enough power to open it, but it does not recharge them. It is listed for indoor use, so do not fit it on an exterior door."
+  ],
+  "feit-electric": [
+    "The Feit Electric smart devices we track join 2.4 GHz Wi-Fi without a hub and work with Alexa and Google. Both the plug and the bulbs are set up in the Feit Electric app, so one app handles lamps and appliances.",
+    "The bulbs are a three-pack of standard A19 size with an E26 base. They change color, tune white from 2700K to 6500K and replace a 60-watt bulb using 9 watts. Use the plug for a lamp you only want to switch, and the bulbs when you want to dim or color it."
+  ],
+  "first-alert": [
+    "The First Alert products we track combine smoke and carbon monoxide detection in one unit, with a sensing method meant to cut false alarms from cooking. The main choice is power. The battery model goes anywhere with a screwdriver. The hardwired one connects to household wiring, keeps a 9-volt backup, and links with most First Alert and BRK alarms so that all of them sound together.",
+    "Replace like with like: if your home was built with hardwired alarms, keep them hardwired. Put alarms on every level and near bedrooms, test them monthly, and replace any unit that has reached the end date printed on it."
+  ],
+  "frigidaire": [
+    "The Frigidaire dehumidifiers we track come in two sizes. The 50-pint model has a 2.7-gallon tank and three fan speeds. The 22-pint model has a 1.7-gallon tank and is listed for rooms up to 1,500 square feet. Both connect to the Frigidaire app and can drain continuously.",
+    "Choose the larger one for a damp basement and the smaller one for a bedroom or laundry. If you can place it near a floor drain, use the continuous drain option so you never empty a tank. Wash or replace the filter when the machine asks, since a clogged filter slows drying."
+  ],
+  "fugetek": [
+    "The Fugetek FT-200 fills a gap that normal smart plugs leave. It switches USB-powered devices, such as desk lamps, small fans, diffusers and mini humidifiers, so you can put them on a timer or control them by voice. It supports Matter and is listed for Siri, Alexa, Google Assistant, SmartThings and Aqara.",
+    "Its limit is power. The maximum output is 10 watts, so check the label on your device and do not use it to fast-charge a phone or tablet. It connects over 2.4 GHz Wi-Fi. Also check that your device starts on its own when power returns, because one with a soft-touch button may stay off."
+  ],
+  "gaoducash": [
+    "Gaoducash makes contact sensors that join Wi-Fi directly, so there is no hub to buy. A phone alert arrives through the Tuya Smart or Smart Life app when a door or window opens, with no fee. They are sold singly or in a four-pack.",
+    "Both run on AAA batteries, included, and the single sensor warns you in the app when they run low. Wi-Fi sensors use more power than Zigbee ones, so expect to change batteries more often on a busy door. They need a 2.4 GHz network. These send alerts and do not sound a loud siren, so add one if you want noise in the house."
+  ],
+  "ge": [
+    "GE covers two very different products here: Cync smart bulbs and a smart window air conditioner. The bulbs come as a four-pack of color A19 lamps, set up in the Cync app with no hub, and list Matter support for Alexa, Google Assistant, SmartThings and Apple Home.",
+    "The air conditioner is an 8,000 BTU unit for rooms up to 350 square feet. It uses a different app, SmartHQ, so the two do not share controls. Measure the window first, as it fits double-hung windows 24.5 to 36 inches wide."
+  ],
+  "geeni": [
+    "The Geeni SPOT is a two-pack of Wi-Fi plugs for lamps and small appliances. They run from the Geeni app, with schedules and timers, and answer to Alexa and Google Assistant. No hub is needed, only a 2.4 GHz network, which makes this an easy first smart home purchase.",
+    "Each plug is rated at 15 amps and 125 volts. A useful first job is a pair of living room lamps on an evening schedule, so the house looks occupied while you are out. Check that anything you plug in comes back on by itself when power returns. Devices with electronic buttons often stay off until pressed. The listing does not mention energy monitoring or Apple Home."
+  ],
+  "gianteye": [
+    "Gianteye's kit is for places where running power is difficult, such as a barn, a long driveway or a side gate. The cameras are solar powered with a built-in backup battery, connect by Wi-Fi and record 2K video. Each one pans and tilts from the phone app, so a single camera can look over a wide area.",
+    "They include a light, two-way audio and human detection. The night vision figure of 328 feet is the maker's own, so expect a useful picture at much shorter distances. Recordings go to a microSD card, which is not included, or to optional cloud storage. Before you mount them, check two things at each spot: the Wi-Fi signal, and several hours of direct sun. The sun is the harder one to fix later, especially in winter."
+  ],
+  "giverare": [
+    "This GIVERARE padlock does one thing: it opens with a fingerprint. There is no app, no Bluetooth, no key and no code, which keeps it simple for children, older relatives or anyone who dislikes phone setup. It stores up to 30 prints, two of them administrators.",
+    "At 3.2 ounces it suits lockers, bags and cabinets. It charges by USB, and the brand claims more than 9,000 unlocks per charge, with a red light when the battery runs low. Because there is no backup key, register at least two fingers per person and charge it when the light shows. The 5 mm shackle is too thin for securing a shed, bike or gate against tools."
+  ],
+  "gloryair": [
+    "GloryAir's humidifier is for large open rooms. It holds 18 liters, and the brand lists coverage of up to 2,500 square feet and 90 hours on the lowest mist setting. At higher settings it will empty much sooner. A 17-inch extension tube lifts the mist above furniture, which helps keep the floor dry.",
+    "Control is by Tuya app, remote or touch panel, and Wi-Fi setup needs a 2.4 GHz network. A full tank weighs about 40 pounds, so fill it from the top where it stands. Clean it weekly and use distilled water if yours is hard, because ultrasonic mist carries minerals into the room as white dust."
+  ],
+  "gmk": [
+    "GMK's CG6 kit has four wire-free bullet cameras, enough to watch each side of a small house. They run on batteries, join 2.4 GHz Wi-Fi and record 3MP video, with color night vision listed to 33 feet. Each is rated IP65, so it can be mounted outdoors, and has two-way talk.",
+    "Everything runs through the VicoHome app. Save clips to a microSD card of up to 128 GB in each camera, or use cloud storage. Remember that cards in four cameras add to the cost. Battery cameras record when they detect movement instead of around the clock, so aim them at paths and doors, away from trees and traffic. Charging four cameras is a regular chore, and the 110-degree view is narrower than that of many doorbells."
+  ],
+  "google": [
+    "The Google products we track are Nest doorbells, thermostats and the Nest Hub display, and they work best together in the Google Home app. The battery doorbell fits any door and can also use existing wires. It includes three hours of event history, with longer storage through Nest Aware.",
+    "For heating, the Learning Thermostat builds a schedule from your habits, while the Nest Thermostat is the simpler one you program yourself."
+  ],
+  "goveelife": [
+    "GoveeLife is the home appliance side of Govee and shares the Govee Home app. We track humidifiers in two sizes and a motion sensor. The 3-liter humidifier is listed for rooms up to 290 square feet, and the 6-liter model runs for up to 60 hours on a fill.",
+    "The H5121 motion sensor is for people who already own Govee devices. It needs a Govee Wi-Fi product as its gateway and does not work with Alexa or Google."
+  ],
+  "hbn": [
+    "HBN's plug is made for outdoor jobs such as holiday lights, pond pumps and patio lamps. It has one grounded outlet rated at 15 amps and 1,875 watts, an IP44 rating against splashes, and an ETL listing. You can schedule it in the app or switch it through Alexa or Google Assistant.",
+    "IP44 means protection from splashing water, not from standing water or a hose. Hang it off the ground with the outlet facing down, and plug it into a GFCI-protected socket. It needs a secured 2.4 GHz Wi-Fi network, and the signal has to reach outside, so test with your phone where the plug will go. With a single outlet, several light strings have to share one circuit, so add up their wattage first."
+  ],
+  "heiman": [
+    "The Heiman S1-R is a three-pack of smoke alarms that talk to each other by radio. If one detects smoke in the basement, all three sound, which gives people upstairs more time. There is no wiring, no app and no Wi-Fi to set up. Each has a photoelectric sensor, a type that responds well to slow, smoldering fires, and is listed to UL 217.",
+    "The 656-foot link is an open-air figure, so test the connection between floors after mounting. These alarms detect smoke only. If you have a gas appliance, fireplace or attached garage, add a carbon monoxide alarm. Local rules may require hardwired alarms, so check before you replace any."
+  ],
+  "hiixhc": [
+    "HIIXHC's ten-pack is about the simplest alarm you can fit. Each unit is a magnet and a small siren. Open the door or window and it sounds at a listed 90 dB. There is no hub, app, Wi-Fi or monthly fee, and they stick on with adhesive, so they suit renters, dorm rooms and travel.",
+    "The batteries are not included according to the listing, so order enough for all ten. Nothing is sent to your phone, which means the alarm only helps if someone is close enough to hear it. For a warning while you are away, look at Wi-Fi contact sensors instead. Clean the frame before mounting, and keep the two halves close together."
+  ],
+  "hiseeu": [
+    "Hiseeu's system records around the clock to its own hard drive. The kit has eight 5MP cameras, a 4K recorder and a 3TB drive already installed, and the listing says it can grow to ten channels. There is no subscription, and you can choose continuous, scheduled or motion recording.",
+    "The word wireless describes the video link, not the power. Every camera plugs into an outlet with a 12-volt adapter, so you need power near each position. That is the trade for never charging a battery. The cameras are rated IP66 with night vision listed to 65 feet. Their 75-degree view is fairly narrow, which gives more detail on a gate or driveway but means corners may need a second camera."
+  ],
+  "hmcity": [
+    "HMCITY's two-pack of solar lights brightens a porch, deck or side path without wiring. Each has 120 LEDs, with a listed output of 1,200 lumens in a cool 6500K white. You can set them to come on only when something moves, or to glow dimly and brighten on motion.",
+    "Mount them where the panel gets direct sun, since the panel is part of the light and cannot be moved separately. Under a deep eave they will not charge well. Around seven to ten feet high is a good starting point for the motion sensor. The listing says waterproof without a full IP rating, and gives an 18-month warranty."
+  ],
+  "honeywell": [
+    "We track two Honeywell products: a 30-pint dehumidifier and a Wi-Fi thermostat. The dehumidifier is listed for rooms up to 3,000 square feet and has a 7-pint tank, though a drain tube lets it run without emptying.",
+    "The thermostat has a color touchscreen and 7-day programming for 24-volt heating and cooling systems. The listing says it needs a C-wire, so look behind your current thermostat before ordering. Both work with Alexa."
+  ],
+  "hubitat": [
+    "The Hubitat Elevation C-8 Pro is a hub for people who want their smart home to run locally. Automations are processed on the box itself, so lights and sensors keep working when the internet is down, and the brand says core features need no subscription.",
+    "It has radios for Zigbee 3.0 and Z-Wave 800, plus Matter over your network, so it can bring together devices from many makers. The price of that control is time: rules are built by hand, and it asks more of you than a plug-and-play hub. It is a strong choice for tinkerers and for replacing several brand hubs with one."
+  ],
+  "humilabs": [
+    "The HUMILABS dehumidifier is listed at 52 pints a day for spaces up to 4,500 square feet. It connects to the Smart Life app and works with Alexa and Google Assistant, so you can check a basement without going down. The target humidity is adjustable from 30 to 80 percent, and 50 percent is a sensible start.",
+    "The tank holds about 1.19 gallons, which is small for that capacity. In a wet basement it could fill several times a day, so plan to use the 3.3-foot drain hose, and place the machine close to a floor drain. The hose relies on gravity and must run downhill. Capacity figures like this one are usually measured in hot, humid air, and you will get less in a cool basement."
+  ],
+  "hyrion": [
+    "Hyrion's LED strip gives you 50 feet of color lighting over Wi-Fi. That is the main reason to pick it over cheaper Bluetooth strips: it works from outside the house and answers to Alexa and Google Assistant. There is also a remote, and the lights can follow music.",
+    "The strip has 240 light sources over its length, so the dots will show if you look straight at it. Hide it behind a desk, shelf or crown molding and let the wall spread the light. It is for indoor use and draws 12 watts from a 24-volt adapter. Plan the route from an outlet, and clean the surface before you press it down."
+  ],
+  "ilintek": [
+    "iLintek's in-wall outlet replaces a standard receptacle and gives you two plugs that switch separately, plus two USB charging ports. It looks neater than a plug-in adapter and cannot be knocked out of the wall. It runs on 2.4 GHz Wi-Fi with no hub, and works with Alexa and Google Home.",
+    "This is a wiring job. Turn off the breaker, check that the box is deep enough for a thicker device, and read the wiring instructions, since most smart outlets need a neutral wire. If any of that is unfamiliar, hire an electrician. It is rated at 15 amps and 1,875 watts across the unit, so do not run two large appliances from it at once."
+  ],
+  "invisiclean": [
+    "InvisiClean's AquaNova cleans and humidifies the air in one machine. Air passes through a pre-filter, a true HEPA filter and then a humidification filter. It is an evaporative humidifier, so it does not spray mist and is less likely to leave white dust than an ultrasonic model.",
+    "One machine saves floor space, but there are compromises. You have two filters to replace, so check the price of both before you buy. In a damp summer you may want clean air without extra moisture, so look at how the humidifier is turned off. Wi-Fi control through the InvisiClean app is optional, and the buttons do the same job. At about 10 inches square and under 9 pounds, it is easy to move between a bedroom and a home office."
+  ],
+  "juyace": [
+    "Juyace's 150-watt fixture is a commercial-style area light, the shoebox shape you see in parking lots. It is listed at 21,000 lumens, many times the output of a porch floodlight, so it belongs on a barn, workshop, large driveway or small business lot. A photocell turns it on at dusk and off at dawn.",
+    "There is no motion sensor, so it burns all night. Think about neighbors, and use the tilting arm to aim light down. It mounts to a wall or a square pole and connects to mains power, which is work for an electrician at height. It is listed as IP65 with a 5-year warranty."
+  ],
+  "keepsmile": [
+    "Keepsmile's set is 200 feet of color LED strip in two 100-foot rolls. Two rolls are handy for two rooms, or for running both ways around a large one from a central outlet. Control is by Bluetooth app or remote, with music, microphone, scene and timer modes.",
+    "Bluetooth works at room range only, so there is no control from outside the house, and the listing does not mention a voice assistant. The strips are not water resistant. Before you stick anything down, unroll the strip, plug it in and check every section lights. Then wipe the wall with alcohol and let it dry, as the adhesive will not hold on dust or rough texture. Long runs can look dimmer at the far end, so start at the spot you see most."
+  ],
+  "kidde": [
+    "Every Kidde product we track detects carbon monoxide, and two also detect smoke. The app-enabled smoke and CO alarm and the 900-CUAR-V are hardwired with AA backup. The COPDW plugs into an outlet and covers carbon monoxide only.",
+    "Pick the app-enabled or COPDW model if you want a phone alert while you are out. Both need 2.4 GHz Wi-Fi, with no subscription listed. The 900-CUAR-V speaks the type of danger aloud and links to other Kidde alarms."
+  ],
+  "klloque": [
+    "KLLOQUE's lock is a round door knob with a fingerprint reader built in. It opens by finger, by Bluetooth app or with the included key, and looks less conspicuous than a keypad. The thumb turn sets four modes: normal, which relocks after seven seconds, plus passage, privacy and silent.",
+    "Passage mode matters in daily use. It keeps the door open to everyone, so nobody gets locked out of a bedroom or office. The app shares access and shows who opened the door, but only within Bluetooth range, and remote control needs a gateway sold separately. The battery charges by USB-C. Keep the metal key somewhere outside the room in case it runs flat."
+  ],
+  "ksipze": [
+    "KSIPZE's strip is 100 feet of color lighting for a bedroom, dorm or game room. You control it from a Bluetooth app or the remote, set a timer, and let the built-in microphone match the lights to music.",
+    "It is a Bluetooth product, so you need to be in or near the room to use the app. It is also not water resistant, so keep it indoors. Measure the walls and note where the outlet is before you start. Corners are the weak point for adhesive strips: bend gently and add a clip."
+  ],
+  "kucacci": [
+    "Kucacci's lever lock is a full keyless handle for a front door, with fingerprint, PIN, key fob, phone app and two physical keys. Having keys as a backup is worth a lot if the batteries fail. The handle reverses for left- or right-opening doors, and fitting it takes a screwdriver.",
+    "Out of the box it uses Bluetooth, so the phone works only when you are close by. Unlocking from far away, or with Alexa, needs a Wi-Fi gateway sold separately. The app can set one-time codes for a cleaner or guest and keeps a log of entries. Measure your door's thickness and bore hole against the listing before buying."
+  ],
+  "larimuer": [
+    "Larimuer's padlock uses a short, soft-coated steel cable instead of a rigid shackle, so it threads through zipper pulls, locker hasps and box handles that a normal padlock does not fit. It opens with a fingerprint, stores up to 20 prints, and needs no app.",
+    "It is light, with a plastic body weighing about 1.4 ounces, and is meant for indoor use. Think of it as a way to keep honest people out of a bag, drawer or gym locker. The cable can be cut. It charges by USB-C and is listed at three to four months per charge with about five openings a day. An emergency USB key comes in the box for a flat battery."
+  ],
+  "ledvance": [
+    "LEDVANCE makes the Sylvania smart range, and the set we track is four Wi-Fi plugs. Four is a good number for putting the main lamps in a house on one schedule. They run from the SMART+ app with no hub, and carry a 2-year warranty.",
+    "Read the Apple details carefully. The plugs work with Siri Shortcuts but the listing says they are not compatible with Apple HomeKit, so they will not appear in the Home app. Alexa and Google Assistant are both supported. If HomeKit matters to you, look for a plug that lists HomeKit or Matter support instead."
+  ],
+  "lepower": [
+    "LEPOWER's motion-sensor floodlights split into two types. The 38-watt and 40-watt models are hardwired to 120 volts, while the 1600-lumen model is solar with a 15-foot cable to its panel. All list a sensor range of up to 72 feet.",
+    "Choose hardwired where you are replacing an existing fixture, since it gives steady brightness all year. Choose solar for a shed or fence with no power. The long cable lets you put the light in shade and the panel in sun."
+  ],
+  "lepro": [
+    "The Lepro S1 is a short strip with more control than most. At 16.4 feet, it suits a TV, desk or headboard, and you can color each segment separately instead of the whole strip at once. The app has an AI lighting designer, and the lights can follow music.",
+    "It uses both Wi-Fi and Bluetooth and works with Alexa, so you can control it from another room or away from home. Two limits need planning. The strip cannot be cut, so measure first and decide where any extra length will go. There is also no remote in the box, which leaves the app or your voice. It is for indoor use only. If you want to light a whole room, look for a longer strip instead."
+  ],
+  "leviton": [
+    "The Leviton Decora D315S is a smart rocker switch that looks like an ordinary one. It replaces a wall switch on a 120-volt lighting circuit and works on 1-way and 3-way wiring. It lists Wi-Fi, Bluetooth and Matter, with schedules and remote control in the My Leviton app.",
+    "It switches on and off and does not dim, so choose a dimmer for a dining room or bedroom. A smart switch is often better value than smart bulbs in a room with several fittings, because one device controls them all. The listing does not say whether a neutral wire is required, so check that before you buy. Turn off the breaker before you start, and call an electrician if your wiring does not match."
+  ],
+  "levoit": [
+    "The Levoit humidifiers we track run from the VeSync app or panel controls and fill from the top. Size is the first decision: 3-liter models are listed for rooms of about 290 square feet, 6-liter models for mid-size rooms, and the 10-liter OasisMist for up to 600.",
+    "Some models offer warm mist as well as cool. Keep warm mist away from children, and clean any of them weekly."
+  ],
+  "lg": [
+    "LG's PuriCare dehumidifier is a large unit for a basement or an open ground floor. It is rated to remove 50 pints a day and listed for up to 4,500 square feet. The ThinQ app changes settings and sends alerts, so you find out that the tank is full without walking downstairs.",
+    "The tank holds 14.3 pints, bigger than many, and a drain hose is included for continuous running. A one-hour boost mode is useful after a leak or a load of indoor laundry. It draws 545 watts, so running it all day adds to the power bill. Set a target of around 50 percent and let Auto mode do the rest."
+  ],
+  "linkind": [
+    "Linkind makes Matter smart plugs and color bulbs that share the AiDot app. The plugs come in packs of two or four, rated at 15 amps and 1,800 watts. Matter lets them join Apple Home, Alexa, Google Home or SmartThings, usually through a hub or speaker that acts as a controller.",
+    "Without one, the AiDot app still works. Everything here needs 2.4 GHz Wi-Fi."
+  ],
+  "litokam": [
+    "litokam's indoor camera is sold as a pair, which covers a living room and a nursery, or an entrance and a hallway. It plugs into an outlet, so there is no battery to charge. The video is 2304 x 1296, with infrared night vision listed to 33 feet, two-way audio, and alerts for motion and crying.",
+    "Recordings save to a microSD card of up to 128 GB, not included, so you need two. It works on 2.4 GHz Wi-Fi and with Alexa. Indoor cameras deserve some care: use a strong, unique password, keep them out of bedrooms and bathrooms used by guests, and tell people they are there."
+  ],
+  "lumary": [
+    "Lumary's in-wall outlets come as a four-pack, for a kitchen, office or bedroom where plug-in adapters would stick out. Each replaces a standard US receptacle and adds two USB-A ports, so phones charge without a brick. They are tamper-resistant, a good feature with small children around.",
+    "Control is through the Lumary app, Alexa or Google Assistant, on 2.4 GHz Wi-Fi with no hub. The USB ports are listed at 10 watts each, which is fine overnight but slow for a tablet. Smart outlets are deeper than ordinary ones, so measure the wall box and check which wires are present. Turn off the breaker, and hire an electrician if you are unsure."
+  ],
+  "lutec": [
+    "LUTEC's floodlight is a hardwired fixture with three heads you can aim separately, so one light can cover a driveway, a side path and a garage door. It is listed at 7,500 lumens in 5000K daylight white, which is bright enough for a large yard.",
+    "The motion sensor covers 180 degrees at up to 69 feet, and stays on for one, three or ten minutes. Start with one minute and a narrower range if the light faces a street, so passing cars do not keep setting it off. It needs a 120-volt supply at the mounting point and suits replacing an existing outdoor light. The aluminum body is rated IP65."
+  ],
+  "lutron": [
+    "Lutron's Caséta range centers on the Smart Hub, which plugs into your router and supports up to 75 devices. The dimmer needs it for app and voice control. The occupancy sensor switches Caséta dimmers when someone walks in.",
+    "The PD-6WCL dimmer needs no neutral wire, so it fits many older homes where other smart switches cannot go. You also keep your existing bulbs, as long as they are dimmable."
+  ],
+  "megafeis": [
+    "The MEGAFEIS padlock adds a Bluetooth app to a fingerprint lock. It stores up to 100 prints, and the app adds users and shows the last 1,000 openings, so it suits a shared locker, a club cupboard or a small workplace where you need to know who opened it and when.",
+    "It has a zinc alloy body, a stainless steel shackle and an IP65 rating against rain. The brand lists about 2,500 unlocks or six months of standby per charge. The battery is the weak point of any fingerprint padlock used outside: cold shortens its life, so recharge it on a fixed date. The listing mentions no key or code as a backup."
+  ],
+  "meross": [
+    "Meross is one of the easier brands for Apple homes, since its plugs and bulbs list HomeKit support without a hub. Alexa and Google are covered too. All of them use 2.4 GHz Wi-Fi.",
+    "Outdoors, the choice is between two and three separately switched sockets, both rated IP44. Indoors, there is a four-pack of 15-amp plugs and a two-pack of color bulbs."
+  ],
+  "midea": [
+    "Midea makes both dehumidifiers and air conditioners, and most connect to its app. For damp, choose between 20, 22 and 50 pints a day. The Cube nests for storage and holds 3.2 gallons.",
+    "For cooling, the U-shaped window unit lets you open the window with it in place, and is listed at 32 dB."
+  ],
+  "mihani": [
+    "MIHANI's solar floodlights each have three adjustable heads, so one fixture can light a wide corner of a yard or garage. Both sets we track come as a pair with wall brackets and are listed at 2,500 lumens, 6500K white and IP65.",
+    "The main difference is control: one uses a remote to change between three lighting modes, the other a button on the light. The remote is easier once the light is ten feet up a wall. Expect shorter run times in winter or on a north-facing wall, and wipe the panels now and then."
+  ],
+  "moes": [
+    "This MOES outlet replaces a wall receptacle with two smart sockets plus USB-A and USB-C charging. It uses the Smart Life or Tuya app, so it can share one app with the many brands built on that platform, and it works with Alexa and Google Assistant without a hub.",
+    "It is rated at 15 amps and 1,800 watts and listed as ETL certified. Wi-Fi is 2.4 GHz only. Before you order, turn off the breaker and look inside the wall box. You need room for a deeper device and the wires named in the instructions. An electrician can fit several in one visit, which costs less than calling them out for each. Use it where you charge phones and run a lamp."
+  ],
+  "moesgo": [
+    "The MoesGo switch solves a common problem in older homes: it needs no neutral wire. That makes smart lighting possible where most smart switches cannot be fitted. It is a three-gang touch panel, so one plate controls three separate lights, and it works with Alexa, Google Assistant and the Smart Life app over 2.4 GHz Wi-Fi.",
+    "No-neutral switches pass a tiny current through the bulb even when the light is off. With low-wattage LEDs this can cause faint glowing or flicker, so try your own bulbs early and look for a supplied adapter or capacitor. Check the minimum load in the instructions. The touch surface has no raised buttons to feel for in the dark, and you should turn off the breaker before opening the box."
+  ],
+  "nabu-casa": [
+    "Home Assistant Green is a small, silent box that runs Home Assistant, the open smart home platform, with the software already installed. Plug it into your router and power, and you can bring devices from many brands into one dashboard with automations that run inside your home.",
+    "It has Ethernet, two USB ports and 32 GB of storage. It does not have Zigbee, Z-Wave or Thread radios built in. Those come from USB adapters, so add one if you own sensors or bulbs that use them. Wi-Fi devices can join over your network. Compared with a SmartThings-style hub, expect more setup and more freedom. It suits someone happy to spend a weekend learning, who does not want to depend on one company's cloud."
+  ],
+  "nice-digi": [
+    "NICE DIGI's lever lock is a keypad lock with no app, Wi-Fi or Bluetooth. Nothing needs pairing, and there is no account to create or hack. It stores up to 20 codes of four to eight digits, creates one-time codes for visitors, and comes with two backup keys.",
+    "Auto-lock can be set from 5 to 99 seconds, and passage mode keeps the door open during a busy day. It runs on four AA batteries, not included, with a low-battery alert. Check that your door is 35 to 50 mm thick with a 54 mm bore. The trade-off is distance: you must be at the keypad to add or remove a code."
+  ],
+  "orbitell": [
+    "Orbitell's doorbell is a basic wireless model with 1080p video, two-way audio, infrared night vision and phone alerts. For a small porch, where visitors stand a few feet away, 1080p should be enough to see who is there. Look at a 2K model if you need to read details from the driveway.",
+    "It works on 2.4 GHz Wi-Fi only, and is listed with an IP65 rating for use outdoors. Before you buy, note that recordings go to cloud storage and some features are for cloud subscribers, so add the cost of a plan to the price of the doorbell. Test the Wi-Fi signal at the door with it closed. A weak signal causes late alerts and broken calls."
+  ],
+  "orein": [
+    "OREiN's bulbs are a four-pack that uses Matter, so they join Alexa, Apple Home, Google Home or SmartThings without tying you to one app. Each is a standard A19 bulb with an E26 base, giving 800 lumens from 9 watts, about the same as an old 60-watt bulb.",
+    "The CRI of 90 is higher than that of many smart bulbs, which means skin, food and fabrics look closer to their true color. They need 2.4 GHz Wi-Fi and will not join a 5 GHz network. Leave the wall switch on, because a bulb with no power cannot answer the app. Do not put them on a dimmer switch; dim them in the app."
+  ],
+  "philips": [
+    "The Philips name covers two separate things here: a WiZ smart plug and two door locks. The plug uses the WiZ app and does not work with Philips Hue, so check which system you own first.",
+    "Of the locks, the fingerprint deadbolt works with no app or hub, while the DDL242X adds Wi-Fi, remote codes and voice control with Alexa or Google Assistant."
+  ],
+  "pothunder": [
+    "Pothunder's padlock is made for gym bags, school lockers and luggage. It opens with a fingerprint, with no app, code or key, and stores up to 20 prints so a family can share it. At 62 grams you will hardly notice it on a zipper.",
+    "It recharges by USB, and the brand rates the battery at more than 2,000 unlocks. Charge it before you travel, because there is no other way in. For flights to or from the US, note that the listing does not mention a TSA-approved keyhole, so security staff may cut a lock on checked bags. The body is aluminum alloy with a stainless steel shackle, good against casual theft but not for outdoor gates."
+  ],
+  "qzyl": [
+    "QZYL's strip is the simple kind: 25 feet of color LEDs, a 44-key remote and no app. That makes it a good choice for a child's room, or for anyone who does not want another account on their phone. You get 20 colors, 14 modes and 8 brightness levels.",
+    "The remote uses infrared with a range of about three meters, so it needs a clear line to the small receiver at the end of the strip. Leave that sensor visible when you hide the rest. There is no Wi-Fi, voice control or schedule in the listing, although you could put the adapter on a smart plug if the strip remembers its last setting. Fix it to smooth, dry, flat surfaces only, and keep it away from water."
+  ],
+  "reolink": [
+    "Reolink is strongest in wired systems. Its PoE kits send power and video through one Ethernet cable to a recorder with a hard drive, so there are no batteries to charge and footage is stored at home. The two kits differ mainly in camera style, and both have four spare channels.",
+    "The 16-channel recorder is sold without cameras and works only with Reolink ones. The doorbell is hardwired too."
+  ],
+  "risinglink": [
+    "Risinglink's PD201W tells you when the power goes out. Plug it in near something that must not lose power, such as a freezer, sump pump, aquarium or server, and it sends a text message and email when the supply fails and again when it returns. An 85 dB siren warns anyone nearby.",
+    "It can alert two phone numbers and four email addresses. One thing to think through: it uses your 2.4 GHz Wi-Fi, so if the outage also takes down your router, the message cannot get out. Put the router and modem on a small battery backup. Replace the CR2 backup battery once a year."
+  ],
+  "rovsun": [
+    "ROVSUN's window unit cools and heats, so it can stay useful in spring and autumn. It delivers 8,000 BTU of cooling for rooms up to 350 square feet, with heat listed at 4,000 BTU. That heat takes the chill off a room on a cool day, but it is no substitute for central heating in a cold climate.",
+    "It fits openings 23 to 36 inches wide and runs on a normal 115-volt outlet. At 730 watts it is best on a circuit without other large appliances. You can control it by Wi-Fi app, remote, touch panel or voice. The listing gives 57 dB, which is noticeable in a bedroom. Seal the side panels well, because gaps waste more energy than any eco mode saves."
+  ],
+  "safety-1st": [
+    "Safety 1st is a children's brand, and this humidifier is made for a nursery. It fills from the top, holds one gallon, and shows the room's temperature and humidity on a touch display. A nightlight is built in. When the water runs low it shuts off and sends a reminder to your phone, so you do not have to go in and check.",
+    "It makes cool mist, the type usually recommended around children because there is no hot water to spill. Keep it out of reach of the crib, along with its cord. Rinse it daily and clean it weekly, and use distilled water to avoid white dust."
+  ],
+  "samsung": [
+    "The SmartThings Hub, third generation, connects compatible sensors, lights and switches to one phone app and runs automations between them, for example turning on a light when a door opens. The box includes a power adapter and a LAN cable, and it can be mounted on a wall.",
+    "This is an older model, so do some checking. Confirm that the seller's unit is new, that it can still be registered in the SmartThings app, and that your devices are on the supported list. Samsung's hub hardware has since moved to Aeotec, whose Smart Home Hub runs the same app and lists Matter support. That one is the safer choice for a new setup. This model makes most sense as a like-for-like replacement in a home that already uses one. The listing also mentions four AA batteries."
+  ],
+  "sanofuturion": [
+    "Sanofuturion's two-pack is a pair of compact Wi-Fi plugs for lamps, fans and chargers. They use the Smart Life app, pair by QR code, and answer to Alexa, Google Assistant and SmartThings. A touch switch on each plug works without a phone.",
+    "Check the rating before you use them: 10 amps and 1,100 watts, less than the 15 amps many rivals offer. That rules out heaters, kettles, hair dryers and most kitchen appliances. For lighting it is plenty. They need a 2.4 GHz network and no hub, and are listed as ETL certified. Group two lamps in the app so one voice command switches both."
+  ],
+  "satisure": [
+    "Satisure makes small alarms for specific jobs. The door sensor kit has three contact sensors and a plug-in chime, loud enough at a listed 110 dB for a large house or a shop. Each door can have its own ringtone.",
+    "The L8D two-pack warns you when power fails at a freezer, sump pump or GFCI outlet, with a siren and a phone alert. It relies on 2.4 GHz Wi-Fi, so keep your router on a battery backup if you want alerts during a house-wide outage."
+  ],
+  "schlage": [
+    "The two Schlage deadbolts we track suit different people. The BE365 is a plain keypad lock with no wireless connection. It holds up to 19 codes, runs on a 9-volt battery and has a backup key. Nothing needs an app, and there is little to go wrong.",
+    "The Encode has Wi-Fi built in, so it needs no hub. It stores up to 100 codes, and you can lock the door or add a code from anywhere in the Schlage Home app. Wi-Fi uses more power, and its four AA batteries are listed at up to six months. Both fit doors 1-3/8 to 1-3/4 inches thick."
+  ],
+  "seanme": [
+    "seanme's driveway kit has four motion sensors and one plug-in receiver, so you can watch the drive, the back gate, a side path and the garage at once. It uses its own radio, with no Wi-Fi or app, which is useful at a rural property. The listing gives a range of up to 328 feet.",
+    "Choose a different tone from the 38 for each sensor if the receiver allows it, so you know which side of the house to look at. The sensors need three AAA batteries each, or twelve in total, not included. Mount them about waist high and facing across the path, away from branches and direct sun, to cut false alerts from pets and heat."
+  ],
+  "semkap": [
+    "SEMKAP's dehumidifier uses a compressor, which removes much more water than the small thermoelectric type. It is listed for up to 2,500 square feet and 32 pints a day at only 130 watts. It suits a bedroom, laundry or modest basement.",
+    "The tank holds 2.5 liters, or about five pints, so in damp weather it will need emptying several times a day. Use the 3.28-foot drain hose if a drain or sump is within reach. The lowest fan speed is listed at 35 dB, quiet enough for most bedrooms. There are three modes and a 24-hour timer. Leave space around the vents, and let the unit stand upright for a few hours before first use."
+  ],
+  "senckit": [
+    "SENCKIT's gateway is a bridge for devices that use the Smart Life or Tuya app. Zigbee and Bluetooth sensors cannot reach your Wi-Fi on their own, so they connect to this box, which passes them to the app. It is listed for up to 128 devices and works with Alexa and Google Home.",
+    "The limit is in the small print: it supports Tuya and Smart Life devices only. A Zigbee sensor from Aqara or Philips Hue may not join, even though the radio is the same. If you own a mix of brands, look at an open hub such as Home Assistant or Hubitat. For an all-Tuya home, put it in a central place."
+  ],
+  "sengled": [
+    "This Sengled bulb is a full-color A19 with Matter support, listed for Alexa, Google Assistant, Apple HomeKit and SmartThings. It gives 800 lumens from 9 watts, like a 60-watt bulb, and has a 5000K daylight setting for reading or work. The base is a standard E26, and it is for indoor use.",
+    "Matter runs over 2.4 GHz Wi-Fi here, so you need a Matter controller, such as a recent smart speaker, for full use. Check that the bulb still receives app support before buying several, as a smart bulb depends on its maker's service more than a plain one does. Leave the wall switch on so it can respond."
+  ],
+  "sensi": [
+    "Sensi thermostats are made for people who want to fit one themselves. Both models cover furnaces, boilers, heat pumps and air conditioners, and work with Alexa, Apple HomeKit, Google Assistant and SmartThings.",
+    "The wiring separates them. The standard Sensi runs with help from two AA batteries, and the brand says most homes do not need a C-wire. The Touch ST75 has a 4.3-inch color screen but does need that common wire. Take your old thermostat off the wall and photograph the terminals before you choose."
+  ],
+  "serenelife": [
+    "SereneLife's two products here do different jobs. The SLACHTW1488 is a portable air conditioner listed at 14,000 BTU and 550 square feet, with cooling, fan, dehumidifier and heating modes. It vents through a window kit, included, so it needs a window nearby. At 1,230 watts, give it its own outlet and skip the extension cord.",
+    "The SLARP800WT is a small dehumidifier with a useful twist: a removable cylinder that absorbs moisture inside a closet or drawer, then dries out on its base. It has a 91-ounce tank and is listed for 1,500 square feet, which is optimistic for a body this compact. Treat it as a closet, bathroom or bedroom unit, and choose a compressor model for a basement."
+  ],
+  "shinco": [
+    "Shinco's SDZ1-120P is a big dehumidifier for basements, garages and open floors, listed for spaces up to 6,000 square feet. It has Wi-Fi control, a touch panel, a 24-hour timer and a child lock. Casters help, as it weighs 33 pounds.",
+    "The tank holds only 1.32 gallons, which a machine this strong can fill quickly. If you bought it for a wet basement, plan on continuous drainage with the included hose, and stand the unit higher than the drain so water runs down. It draws 565 watts. Set the target to about 50 percent instead of running it nonstop, and close windows and doors while it works. Clean the filter every few weeks, because dust cuts both airflow and drying power."
+  ],
+  "sifely": [
+    "Sifely's lever lock gives five ways in: fingerprint, PIN, phone app, key card and a normal key. That range suits a rental, office or busy family, where one person prefers a card and another a code. The lever reverses for left or right doors and has a satin nickel finish.",
+    "The app works over Bluetooth, so you need to be near the door. A separate gateway adds control from far away. It runs on four AA batteries, not included, and if they die you can power it from a micro-USB cable or use the key. It fits doors from 1-3/8 to 2-1/4 inches thick, more than most locks allow."
+  ],
+  "simplisafe": [
+    "SimpliSafe sells alarm kits you fit yourself, with a base station, keypad and wireless sensors. The choice is about how many openings you have. The 8-piece kit has four entry sensors and a panic button, for a house. The 5-piece has one, plus a keyfob, for an apartment.",
+    "You can add the four-pack of entry sensors later, though it is listed for the Gen 3 system, so check which version you own."
+  ],
+  "sonoff": [
+    "SONOFF suits people who build their own smart home. Most of its sensors use Zigbee and need a hub, which can be the ZB Bridge-P, or the USB dongle plugged into a computer running Home Assistant.",
+    "The NSPanel Pro is a wall touchscreen that brings controls, cameras and alarm modes together. Decide on the hub first, then add sensors."
+  ],
+  "sonos": [
+    "The two Sonos speakers we track differ mainly in sound. The Era 100 is compact and fits a shelf, desk or kitchen counter. The Era 300 is larger, with six drivers for Dolby Atmos music. Both use Wi-Fi, Bluetooth and AirPlay, plug into the wall, and can be paired for stereo or grouped across rooms.",
+    "For a smart home, the Era 100 lists Alexa built in, so it can control lights and locks by voice. Neither is water resistant, so keep them indoors and away from the sink."
+  ],
+  "switchbot": [
+    "The SwitchBot sensors we track watch for movement and for doors or windows opening. Both contain a light sensor, so they can trigger another SwitchBot device when a room gets dark, not only when someone walks in. The motion sensor is listed at almost 30 feet and three years on two AAA batteries.",
+    "The important detail is the hub. Without a SwitchBot Hub you do not get alerts away from home or most automations, so include one in your budget. If you already use SwitchBot curtains, bots or locks, these fit straight in."
+  ],
+  "tcl": [
+    "TCL's H10W35W is a 10,000 BTU window air conditioner for rooms up to 450 square feet, such as a large bedroom or small living room. It cools, dries and circulates air, with control by app, remote or voice through Alexa and Google Assistant. Being able to start cooling before you get home is the main use for the app.",
+    "Measure the opening: it fits windows 26 to 36 inches wide and 14.5 to 16 inches high. It runs on a standard 115-volt supply at 870 watts. An oversized unit cools too fast to remove moisture, so match it to the room. Clean the filter every few weeks in summer."
+  ],
+  "teeho": [
+    "TEEHO makes deadbolts with no app, hub or Wi-Fi. Codes are set at the door, and there is nothing to connect. The TE001 opens by code, and the TE002 adds a fingerprint reader. Both hold 20 codes, include two backup keys and lock themselves after a delay.",
+    "Both fit only the standard 2-1/8 inch (54 mm) door hole, so measure first. They are listed as ANSI Grade 3, the basic residential grade. Buy four AA batteries, as none are included."
+  ],
+  "temprium": [
+    "Temprium's portable air conditioners come in two sizes. The 12K model is listed at 12,000 BTU for rooms up to 600 square feet, and the 14K at 14,000 BTU for up to 750. Otherwise they are close relatives, with app, remote, touch and voice control, and 41 dB quoted for Silent Mode.",
+    "Both vent through a window kit that fits openings from 20.5 to 50 inches, a wider range than many. They suit renters and homes where a window unit is not allowed. Portable units lose some cooling through the warm exhaust hose, so keep it short and straight, and choose the larger model if your room is sunny or has a high ceiling. At around 65 pounds, the smaller one is heavy to carry upstairs."
+  ],
+  "tfzba": [
+    "TFZBA's 50-foot strip uses Wi-Fi, which many strips at this length do not. You can control it from anywhere through the Surplife app and use voice commands, while music sync matches the lights to what is playing. Segmented effects show several colors along the strip at once instead of one at a time.",
+    "It plugs in with a 24-volt adapter and is for indoor use, as it is not water resistant. Fifty feet goes around most bedrooms once. Start at the outlet, run the strip along the top of the wall or behind furniture, and hide the LEDs from direct view for a smoother glow. Try it on the floor first. If you plan to shorten it, check the cutting marks, because segmented strips do not always allow it."
+  ],
+  "thirdreality": [
+    "THIRDREALITY builds Zigbee devices for people who already have a hub, and an Echo with Zigbee built in counts as one. The plugs come in four-packs with energy monitoring and strengthen the Zigbee network as they go.",
+    "The contact sensor is for indoor use and not for metal doors. The vibration sensor has its own 110 dB siren, useful on a drawer, window or appliance."
+  ],
+  "tolviviov": [
+    "tolviviov's alarm kits differ by how many doors and windows they cover. We track versions with 5, 9 and 10 door sensors. The largest also has a motion sensor and keypad. All have remotes and a Wi-Fi base station.",
+    "Count your ground-floor openings before you choose. The system alerts you and does not call a monitoring center, so somebody has to see the message and act. The kits need 2.4 GHz Wi-Fi."
+  ],
+  "tosot": [
+    "TOSOT's unit is a ductless mini-split, a step up from a window or portable air conditioner. An indoor unit on the wall connects to a condenser outside. It is rated at 12,000 BTU, runs on 115 volts, and has a SEER of 19, well above the figures listed for most portable and window units we track. The listed 24 dB makes it suitable for a bedroom.",
+    "It is not a weekend project. The listing expects professional installation, since it involves a refrigerant line, an outdoor unit and a dedicated electrical supply. Get an installation quote before you order, so you know the full cost, and check whether the warranty depends on a licensed installer. It makes sense for a room you cool every day and a home you plan to stay in."
+  ],
+  "tp-link": [
+    "This is a TP-Link Tapo camera for use indoors. It plugs into an outlet and streams 1080p video with a 110-degree view, two-way audio, a siren and infrared night vision listed to 30 feet. It records to an SD card or the cloud, so you can avoid a subscription.",
+    "It is a good first camera for a pet, an entrance or a baby's room. It needs 2.4 GHz Wi-Fi. We list more Tapo devices under the Tapo brand, including newer cameras, so compare those before you decide."
+  ],
+  "treatlife": [
+    "TREATLIFE's dimmers come as a four-pack, enough for a living room, dining room and two bedrooms. They replace a wall switch and dim the bulbs you already own, by touch, app, Alexa or Google Assistant. There is no hub, and wall plates and wire nuts are in the box.",
+    "There are two wiring limits. Each needs a neutral wire, and they do not work in 3-way setups where two switches control one light. Use dimmable bulbs and stay within 150 watts of LED or 400 watts of incandescent. Turn off the breaker before you open the box. A 2-year warranty is listed."
+  ],
+  "tuffenough": [
+    "Tuffenough's pair of solar floodlights covers two sides of a house without wiring. Each has 210 LEDs, a listed output of up to 2,500 lumens and its own remote. You can choose bright only on motion, a dim glow that brightens on motion, or steady light.",
+    "The steady setting drains the battery fastest, so use motion mode for security and save steady light for an evening outside. The sensor is listed at 26 feet, shorter than most hardwired floodlights, so mount it close to the area you want to watch. Both are rated IP65. Give the panels full sun."
+  ],
+  "ultraloq": [
+    "The ULTRALOQ U-Bolt replaces a standard deadbolt and includes the Wi-Fi bridge in the box. Many rivals charge extra for that part. It lets you lock, unlock and see who came in from anywhere, and connects the lock to Alexa, Google Assistant, SmartThings and IFTTT.",
+    "At the door you can use the backlit keypad, the app, a watch, auto unlock or a mechanical key. The brand states ANSI/BHMA Grade 1, the top grade for residential locks, along with an IP65 weather rating. It runs on four AA batteries for up to a year by the brand's estimate. The bridge plugs into an outlet within Bluetooth range of the door, so check there is one nearby. This model has no fingerprint reader."
+  ],
+  "ultrapro": [
+    "These UltraPro alarms are sold under the GE name. Each of the four sticks to a door or window and sounds at a listed 120 dB when it opens. A side switch changes between off, a gentle chime and the full alarm, so the same unit can announce visitors by day and guard the door at night.",
+    "There is no app, wiring or fee, which suits renters, students and travel. The LR44 batteries are included, with a light that warns when they run low. The alarm is local only, so it will wake the house but not message your phone. A 120 dB siren is painfully loud at close range, so keep it out of reach of small children."
+  ],
+  "veise": [
+    "Veise makes fingerprint and keypad deadbolts. The KS01C opens by code and comes with two matching knobs. The KS02A adds a fingerprint reader. The VE017 adds Bluetooth, an app, key fobs and shareable codes.",
+    "For control away from home, the VE017 needs the Veise G1 gateway. All three come with a backup key and run on four AA batteries."
+  ],
+  "vision-well": [
+    "The VISION WELL camera is a wire-free bullet camera for a porch, garage or garden. It records 2K video over Wi-Fi, with color and infrared night vision listed at 33 feet, motion alerts, two-way talk and a siren. The body is rated IP65 against rain and dust.",
+    "Because it runs on a battery, it records events and not a continuous stream. Aim it where people walk, not at a road or a moving tree, to save charge. Clips go to a microSD card of up to 128 GB, not included, or to cloud storage."
+  ],
+  "vivosun": [
+    "VIVOSUN makes equipment for indoor growing, and both machines we track are designed around a grow tent. The AeroStream H05 is a 5-liter humidifier with a flexible hose that feeds mist into the tent. The AeroDrain D12 is a dehumidifier that removes up to 12 liters a day and is recommended for tents up to 5 by 5 feet.",
+    "They connect to the VIVOSUN app and the Smart Grow System, so a controller can hold a target. The humidifier also reads VPD, a measure growers use that combines temperature and humidity. You can use either in an ordinary room, and the humidifier is sold for living rooms too. If you have no plants, though, you would be paying for features you will not use, and a standard model is the better buy."
+  ],
+  "whynter": [
+    "The Whynter ARC-1030WN is a dual-hose portable air conditioner. One hose draws in outside air to cool the machine and the other blows hot air out. Single-hose models push out air from the room itself, which pulls warm air in through gaps, so two hoses cool more efficiently.",
+    "It is rated at 12,000 BTU, or 10,000 on the stricter SACC scale, for rooms up to 500 square feet. The inverter compressor slows down instead of switching on and off. It weighs 73 pounds, so wheels or not, plan to leave it on one floor."
+  ],
+  "wimupath": [
+    "WimuPath's 15-pack is enough to put an alarm on every ground-floor door and window. Each is a magnetic contact with a siren listed at 90 dB. They stick on, work alone, and need no hub, wiring or app.",
+    "A push-button switch on each one turns it off, so you can open a window without setting it off. Remember to turn it back on at night. Batteries are not included, and fifteen units need a good supply, so add them to the order. There are no phone alerts, so these help while someone is home. They are also useful on a pool gate or a medicine cabinet, as a second layer of child safety."
+  ],
+  "wiz": [
+    "WiZ bulbs connect straight to Wi-Fi with no hub, which is the main difference from Philips Hue. This two-pack of color A19 bulbs works by app, remote or voice through Alexa, Google or Siri. Each uses 8.8 watts to replace a 60-watt bulb, and the CRI of 90 keeps colors natural.",
+    "They are for indoor use on a 2.4 GHz network. Wi-Fi bulbs are simplest in small numbers. If you plan to light a whole house with dozens, a hub-based system puts less load on your router. Leave the wall switch on, and do not pair them with a dimmer switch."
+  ],
+  "x-sense": [
+    "X-Sense makes smoke and carbon monoxide alarms with sealed batteries listed to last 10 years. First decide whether you want them linked. The SC01 and SC07 work alone, while the SC06-W, XP0H-WN and SD19-W sound together.",
+    "The SD19-W detects smoke only, so pair it with a CO alarm."
+  ],
+  "yolink": [
+    "YoLink uses LoRa, a long-range radio, instead of Wi-Fi or Zigbee. The listed range of up to 2,034 feet in the open makes it a good fit for a barn, gate or detached garage. Everything needs a YoLink Hub.",
+    "The four-pack of door sensors includes one, so it is the natural starting point. Add the siren or the energy plug later."
+  ],
+  "youngzuth": [
+    "Youngzuth's switch puts two lights on one plate, for a bathroom light and fan or a hall and porch. It works with the Smart Life app, Alexa and Google Home, with 7-day schedules and countdowns. A countdown is a neat way to make sure a bathroom fan turns itself off.",
+    "It is on and off only, with no dimming, and rated at 10 amps and 1,100 watts. The listing does not state whether a neutral wire is needed, so ask the seller and look in your wall box before you order. Turn off the breaker first. If your current switches are wired as 3-way, ask an electrician whether this one will work."
+  ],
+  "zosi": [
+    "ZOSI's kit is a wired starter system: four cameras, an 8-channel recorder and a 1 TB drive that overwrites the oldest footage when full. Only half the channels are used, so you can add four more cameras later without replacing the recorder. The app is free to view from, and video is kept at home.",
+    "It records 1080p at 30 frames a second, with night vision listed to 80 feet and detection that picks out people and vehicles. You need to run a cable from every camera to the recorder, so plan the routes through an attic or along the eaves. Put the recorder somewhere a burglar will not see it."
+  ]
+}
