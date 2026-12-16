@@ -32,11 +32,21 @@ export data at all.
 
 ---
 
-## Hosting (since 9 Dec 2026)
+## Hosting: `devserver`, 94.23.205.188 (since 9 Dec 2026; live on the main domain and moved servers 17 Dec 2026)
 
-Preview: <https://dev.mysecure.homes> (hidden from search engines). The main domain is still on FreshStore, which also runs its DNS and email records.
+The main domain is live: `mysecure.homes` and `www` are A records **proxied through Cloudflare** (zone `mysecure.homes`) to the
+origin **94.23.205.188**. DNS left FreshStore; check MX and TXT there before assuming email still follows the old records.
+The `dev.mysecure.homes` preview no longer resolves in public DNS — its vhost and certificate are still on the server, so the
+host answers it locally, but the subdomain is effectively retired now that the main domain serves the same build.
 
-- Folder `/opt/sites/mysecure.homes`, branch `local-hosting`; `mysecure-homes.service` on 127.0.0.1:3015, log `/var/log/mysecure-homes.log`, nginx `/etc/nginx/sites-available/dev.mysecure.homes`.
+- Folder `/opt/sites/mysecure.homes`, branch `main`; `mysecure-homes.service` on 127.0.0.1:3015, log `/var/log/mysecure-homes.log`, nginx `/etc/nginx/sites-available/mysecure.homes` (plus `mysecure.homes.http` for port 80, and `dev.mysecure.homes` for the preview).
+- **Moved from 51.161.208.188 to 94.23.205.188 on 17 Dec 2026.** Cloudflare's origin had already been pointed at the new server
+  while it held no copy of the site, so requests fell through to the first SSL vhost there and were **301-redirected to
+  `https://www.bestlooking.skin/`** until the tree was synced, `npm ci` run, `./deploy.sh` completed and the two vhosts enabled.
+  The certificate (issued 16 Dec 2026, valid to 16 Mar 2027) was copied across with its renewal config; the same ACME account
+  already existed on the new server, so webroot renewal works there. On the old server the service and both vhosts are now
+  disabled and `/opt/sites/mysecure.homes` is left on disk as a cold copy. `.env.local`, `data/` (including
+  `catalog.live.json`) and `/opt/media/mysecure.homes` came across; `node_modules` and the build directories did not.
 - Deploy: commit, then `./deploy.sh` (builds aside, swaps, rolls back if the site does not answer). Pushing does not deploy.
 - Product data: `node /opt/projects/pim.fxnstudio.com/sync/bin/export-mysecure.mjs --write`, then commit and deploy. Never edit `data/catalog.json` by hand.
 - Merged and hidden product pages (9 Dec 2026): duplicates of one product get a 301 to the page kept, and products nobody could confirm are `noindex` and left out of the sitemap. Both lists live in `/opt/projects/pim.fxnstudio.com/sync/config/mysecure-pages.json`; remove a line there and re-export to undo it.
@@ -51,20 +61,13 @@ Preview: <https://dev.mysecure.homes> (hidden from search engines). The main dom
 - Product photos: use `productImage(url, size)` from `src/lib/product-image.ts`, which asks Amazon's image server for a WebP of that size, rather than the raw `image_url`.
 - Redirects for old addresses are in `astro.config.mjs`. The Pages project, D1 database and R2 bucket still exist, unused.
 
-### Go live
+### Go live — done
 
-Both nginx files are in `/etc/nginx/sites-available/` and not enabled.
+Done on 94.23.205.188: both vhosts are enabled, the certificate covers `mysecure.homes` and `www.mysecure.homes`, and
+`curl -sI https://mysecure.homes/about` answers 200 with no `X-Robots-Tag`. DNS is now Cloudflare-proxied rather than
+unproxied A records at FreshStore, so the origin address is not public.
 
-1. `ln -s ../sites-available/mysecure.homes.http /etc/nginx/sites-enabled/ && nginx -t && systemctl reload nginx`
-2. In the FreshStore DNS panel, set `A` for `@` and `www` to `51.161.208.188` and delete their `AAAA` records. Do not touch MX or TXT.
-3. Once `dig +short mysecure.homes` and `dig +short www.mysecure.homes` both show the new address and `AAAA` is empty:
-   `certbot certonly --webroot -w /var/www/certbot-webroot -d mysecure.homes -d www.mysecure.homes`
-4. `ln -s ../sites-available/mysecure.homes /etc/nginx/sites-enabled/ && nginx -t && systemctl reload nginx`
-5. Check `curl -sI https://mysecure.homes/about`: 200 and no `X-Robots-Tag`. Resubmit `/sitemap.xml` in Search Console.
-
-HTTPS does not work between steps 2 and 4, usually a few minutes. To avoid the gap, get the certificate before step 2 with
-`certbot certonly --manual --preferred-challenges dns` (TXT records at FreshStore); such a certificate does not renew by
-itself, so repeat step 3 with `--force-renewal` after the switch.
+Still outstanding: resubmit `/sitemap.xml` in Search Console for the main domain.
 
 ---
 
