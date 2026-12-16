@@ -7,6 +7,7 @@ import rehypeSlug from "rehype-slug";
 import { readFileSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { siteConfig } from "./src/config/site.ts";
+import { authorProfiles } from "./src/config/authors.ts";
 import { categorySlugs } from "./src/config/categories.ts";
 import { productCategories, categoryRedirects } from "./src/config/productCategories.ts";
 import { priceHistoryPlugin } from "./src/lib/price-history-build.mjs";
@@ -51,8 +52,25 @@ const emptyTopicPaths = Object.entries(categorySlugs)
   .filter(([category]) => !publishedCategories.has(category))
   .map(([, slug]) => `/article-category/${slug}`);
 
-/** @type {{ products: { slug: string, noindex?: number }[], brands: { slug: string }[] }} */
+/** @type {{ products: { slug: string, noindex?: number, brand_id?: number, category_id?: number }[], brands: { id: number, slug: string }[], product_categories: { id: number, slug: string }[] }} */
 const catalog = JSON.parse(readFileSync(new URL("./data/catalog.json", import.meta.url), "utf8"));
+
+// Page 2 and later of the product lists (20 products a page), each a canonical address of its own.
+const categoryIds = new Map(catalog.product_categories.map((c) => [c.slug, c.id]));
+/** @param {string} slug @returns {number} */
+const productsBelow = (slug) =>
+  catalog.products.filter((p) => p.category_id === categoryIds.get(slug)).length +
+  productCategories.filter((c) => c.parentSlug === slug).reduce((sum, c) => sum + productsBelow(c.slug), 0);
+/** @param {string} path @param {number} count */
+const laterPages = (path, count) =>
+  Array.from({ length: Math.max(0, Math.ceil(count / 20) - 1) }, (_, i) => `${path}?page=${i + 2}`);
+const pagedLists = [
+  ...laterPages("/all-products", catalog.products.length),
+  ...productCategories.flatMap((c) => laterPages(`/categories/${c.slug}`, productsBelow(c.slug))),
+  ...catalog.brands.flatMap((b) =>
+    laterPages(`/brands/${b.slug}`, catalog.products.filter((p) => p.brand_id === b.id).length),
+  ),
+];
 
 export default defineConfig({
   site: siteConfig.siteUrl,
@@ -67,6 +85,7 @@ export default defineConfig({
         ...catalog.products.filter((p) => !p.noindex).map((p) => `/products/${p.slug}`),
         ...catalog.brands.map((b) => `/brands/${b.slug}`),
         ...productCategories.map((c) => `/categories/${c.slug}`),
+        ...pagedLists,
       ].map((path) => siteConfig.siteUrl + path),
       // Leave out pages that are noindex: the draft home page, the search page and empty article topics.
       filter: (page) =>
@@ -112,6 +131,10 @@ export default defineConfig({
     // Categories folded into their parent (10 Dec 2026, CONTENT-AND-TAXONOMY-PLAN.md §6): permanent.
     ...Object.fromEntries(
       Object.entries(categoryRedirects).map(([from, to]) => [`/categories/${from}`, { status: 301, destination: `/categories/${to}` }]),
+    ),
+    // The theme built every author page twice; links and structured data use /authors/<slug>.
+    ...Object.fromEntries(
+      Object.keys(authorProfiles).map((slug) => [`/author/${slug}`, { status: 301, destination: `/authors/${slug}` }]),
     ),
     "/newsletter": "/",
     "/special-offers": "/",

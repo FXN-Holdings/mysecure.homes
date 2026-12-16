@@ -1,4 +1,6 @@
 ---
+import { productImage, productSrcset } from "@/lib/product-image";
+
 interface Props {
   slug: string;
   title: string;
@@ -27,7 +29,9 @@ const usd = (n: number) => `$${n.toFixed(2)}`;
     {
       image_url ? (
         <img
-          src={image_url}
+          src={productImage(image_url, 500)}
+          srcset={productSrcset(image_url, [320, 500, 800])}
+          sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw"
           alt={title}
           width="1200"
           height="1200"

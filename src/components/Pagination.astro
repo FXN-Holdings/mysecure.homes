@@ -10,7 +10,15 @@ const { page, totalPages, hrefFor, label = "Pagination" } = Astro.props;
 
 const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
   // Up to 15 pages are all linked, so every page is one click from the first (crawl depth).
-  .filter((n) => totalPages <= 15 || n === 1 || n === totalPages || Math.abs(n - page) <= 1)
+  // Longer lists link every fifth page and two either side, so no page is more than two clicks from the first.
+  .filter(
+    (n) =>
+      totalPages <= 15 ||
+      n === 1 ||
+      n === totalPages ||
+      n % 5 === 0 ||
+      Math.abs(n - page) <= 2,
+  )
   .reduce<(number | "…")[]>((acc, n, i, arr) => {
     if (i > 0 && n - (arr[i - 1] as number) > 1) acc.push("…");
     acc.push(n);

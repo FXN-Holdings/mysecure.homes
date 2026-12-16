@@ -126,6 +126,15 @@ if (db) {
 
 const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
+// A page past the end goes to the last one, as on /all-products.
+if (totalPages > 0 && page > totalPages) {
+  const p = new URLSearchParams(url.searchParams);
+  if (totalPages > 1) p.set("page", String(totalPages));
+  else p.delete("page");
+  const qs = p.toString();
+  return Astro.redirect(`/categories/${category.slug}${qs ? `?${qs}` : ""}`, 301);
+}
+
 const filterHref = (key: string, value: string) => {
   const p = new URLSearchParams(url.searchParams);
   if (value) p.set(key, value);
@@ -144,6 +153,10 @@ const pageHref = (n: number) => {
 
 const allPosts = visiblePosts(await getCollection("posts"));
 const categoryUrl = new URL(`/categories/${category.slug}`, siteConfig.siteUrl).toString();
+// Page 2 and later list other products than page 1, so each is its own address with its own title. Filtered and
+// sorted views are versions of the same list: they keep the plain address as canonical.
+const isPaged = page > 1 && brandSlugs.length === 0 && sort === "title";
+const pageLabel = `Page ${page} of ${totalPages}`;
 const breadcrumbItems = [
   { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
   ...(parent
@@ -171,9 +184,10 @@ const structuredData = {
 ---
 
 <BaseLayout
-  title={category.seo.title}
-  exactTitle
-  description={category.seo.description}
+  title={isPaged ? `${category.title}, ${pageLabel}` : category.seo.title}
+  exactTitle={!isPaged}
+  description={`${isPaged ? `${pageLabel}. ` : ""}${category.seo.description}`}
+  seoCanonical={isPaged ? `${categoryUrl}?page=${page}` : undefined}
   structuredData={structuredData}
 >
   <SiteHeader posts={allPosts} />
@@ -207,7 +221,7 @@ const structuredData = {
           )
         }
         <p class="mt-3 text-sm text-muted-foreground">
-          {totalCount}
+          {totalCount}{" "}
           {totalCount === 1 ? "product" : "products"}
           {brandSlugs.length > 0 ? " matching your filter" : ""}
         </p>

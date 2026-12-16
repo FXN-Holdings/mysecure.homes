@@ -1,17 +1,17 @@
 {
   "products": {
     "amazon-echo-dot-max-smart-speaker": {
-      "path": "/products/amazon-echo-dot-max-smart-speaker.png",
+      "path": "/products/amazon-echo-dot-max-smart-speaker.webp",
       "original_url": "https://m.media-amazon.com/images/I/713I4BW4fBL.jpg",
       "processed_at": "2026-12-11T16:05:46.942Z",
-      "bytes": 200448,
+      "bytes": 37560,
       "source": "directus.fxnstudio.com scripts/product-images (650x650, background removed)"
     },
     "10-pack-elegrp-smart-light-switch-wi-fi-compatible": {
-      "path": "/products/10-pack-elegrp-smart-light-switch-wi-fi-compatible.png",
+      "path": "/products/10-pack-elegrp-smart-light-switch-wi-fi-compatible.webp",
       "original_url": "https://m.media-amazon.com/images/I/618+rxcIw7L.jpg",
       "processed_at": "2026-12-11T16:05:46.942Z",
-      "bytes": 132368,
+      "bytes": 34404,
       "source": "directus.fxnstudio.com scripts/product-images (650x650, background removed)"
     }
   }

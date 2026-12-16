@@ -1,5 +1,6 @@
 ---
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import { productImage, productSrcset } from "@/lib/product-image";
 export const prerender = false;
 
 import { db, getCatalog, productRedirects } from "@/lib/db";
@@ -362,7 +363,9 @@ const productSchema = {
         {
           product.image_url ? (
             <img
-              src={product.image_url}
+              src={productImage(product.image_url, 1200)}
+              srcset={productSrcset(product.image_url, [500, 800, 1200])}
+              sizes="(min-width: 1024px) 500px, 90vw"
               alt={product.title}
               width="1200"
               height="1200"
@@ -817,7 +820,7 @@ const productSchema = {
                         <span class="flex size-20 shrink-0 items-center justify-center rounded-lg bg-white">
                           {item.image_url ? (
                             <img
-                              src={item.image_url}
+                              src={productImage(item.image_url, 160)}
                               alt={item.title}
                               width="1200"
                               height="1200"

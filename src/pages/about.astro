@@ -4,6 +4,7 @@
 export const prerender = false;
 
 import { getCollection } from "astro:content";
+import { productImage } from "@/lib/product-image";
 import { Image } from "astro:assets";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
@@ -225,7 +226,7 @@ const structuredData = [
               <span class="ab-photos" aria-hidden="true">
                 {
                   photos.map((product) => (
-                    <img src={product.image_url} alt="" width="300" height="300" decoding="async" />
+                    <img src={productImage(product.image_url, 500)} alt="" width="300" height="300" decoding="async" />
                   ))
                 }
               </span>
@@ -315,7 +316,7 @@ const structuredData = [
               <div class="ab-example-head">
                 <span class="ab-example-photo">
                   <img
-                    src={example.image_url}
+                    src={productImage(example.image_url, 320)}
                     alt=""
                     width="160"
                     height="160"

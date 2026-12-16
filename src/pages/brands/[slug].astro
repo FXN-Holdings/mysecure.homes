@@ -145,6 +145,11 @@ if (db) {
 }
 
 const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+
+// A page past the end goes to the last one, as on /all-products.
+if (totalPages > 0 && page > totalPages) {
+  return Astro.redirect(`/brands/${brand.slug}${totalPages > 1 ? `?page=${totalPages}` : ""}`, 301);
+}
 const pageHref = (n: number) => {
   const p = new URLSearchParams(url.searchParams);
   if (n > 1) p.set("page", String(n));
@@ -188,11 +193,29 @@ const dek =
     ? `${brand.name}'s one tracked product, with price and specs compared across ${retailerSentence || "the stores we check"}.`
     : `${plural(totalCount, "product")} tracked${categories.length > 1 ? ` across ${categoryWord(categories.length)}` : ""}, with prices compared across ${retailerSentence || "the stores we check"}.`;
 
-const title = `${brand.name} Products: Prices & Buying Guide`;
-const description =
+// Page 2 and later list other products than page 1, so each is its own address with its own title.
+const pageLabel = page > 1 ? `Page ${page} of ${totalPages}` : "";
+const title = pageLabel
+  ? `${brand.name} Products, ${pageLabel}`
+  : `${brand.name} Products: Prices & Buying Guide`;
+const summary =
   priceLo != null
     ? `Compare ${plural(totalCount, "tracked " + brand.name + " product")} from ${usd(priceLo)} to ${usd(priceHi!)} across ${retailerSentence}.${categories.length ? ` Covers ${categorySentence}.` : ""}`
-    : `Every ${brand.name} product ${siteConfig.name} tracks, with specs and current prices compared.`;
+    : `Every ${brand.name} product ${siteConfig.name} tracks, with specs and features side by side.`;
+// Search engines show 120 to 160 characters: fill a short summary up with the longest line that fits.
+const filler = (
+  priceLo != null
+    ? [
+        "See specs, store links and current prices before you buy.",
+        "Compare specs, prices and stores in one place.",
+        "Specs and prices side by side.",
+      ]
+    : [
+        "See photos, key features and full specs for each one before you buy.",
+        "See photos, key features and full specs.",
+      ]
+).find((line) => summary.length < 120 && summary.length + 1 + line.length <= 160);
+const description = [pageLabel && `${pageLabel}.`, summary, filler].filter(Boolean).join(" ");
 
 const brandUrl = new URL(`/brands/${brand.slug}`, siteConfig.siteUrl).toString();
 const brandLogo = brandLogos[brand.slug];
@@ -251,7 +274,12 @@ const faqs = [
 const allPosts = visiblePosts(await getCollection("posts"));
 ---
 
-<BaseLayout title={title} description={description} structuredData={structuredData}>
+<BaseLayout
+  title={title}
+  description={description}
+  seoCanonical={pageLabel ? `${brandUrl}?page=${page}` : undefined}
+  structuredData={structuredData}
+>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
     <section class="mx-auto max-w-site px-5 pt-10 sm:px-6 lg:px-10">

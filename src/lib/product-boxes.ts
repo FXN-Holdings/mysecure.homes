@@ -10,6 +10,7 @@
  * (noindex), is removed rather than shown as a broken box.
  */
 import { db } from "@/lib/db";
+import { productImage } from "@/lib/product-image";
 
 const MARKER = /(?:<p\b[^>]*>\s*)?::product:([a-z0-9-]+)::(?:\s*<\/p>)?/gi;
 const MAX_POINT_LENGTH = 180;
@@ -76,7 +77,7 @@ function box(p: BoxProduct, rank: number): string {
     `<aside class="product-box" data-rank="${rank}" aria-label="${esc(`Product: ${p.title}`)}">`,
     `<div class="product-box-header">`,
     p.image_url
-      ? `<a class="product-box-media" href="${href}" tabindex="-1" aria-hidden="true"><img src="${esc(p.image_url)}" alt="" width="1200" height="1200" loading="lazy" decoding="async" /></a>`
+      ? `<a class="product-box-media" href="${href}" tabindex="-1" aria-hidden="true"><img src="${esc(productImage(p.image_url, 500))}" alt="" width="1200" height="1200" loading="lazy" decoding="async" /></a>`
       : "",
     `<div class="product-box-header-text">`,
     `<span class="product-box-rank">${rank === 1 ? "TOP PICK" : `#${rank}`}</span>`,

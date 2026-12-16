@@ -2,6 +2,7 @@
 export const prerender = false;
 
 import { db } from "@/lib/db";
+import { productImage } from "@/lib/product-image";
 import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
@@ -285,7 +286,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
                     <div class="mb-3 flex h-40 items-center justify-center overflow-hidden rounded-lg bg-muted">
                       {product.image_url ? (
                         <img
-                          src={product.image_url}
+                          src={productImage(product.image_url, 500)}
                           alt={product.title}
                           width="1200"
                           height="1200"

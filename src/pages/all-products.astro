@@ -2,6 +2,7 @@
 export const prerender = false;
 
 import { db } from "@/lib/db";
+import { productImage, productSrcset } from "@/lib/product-image";
 import { getCollection } from "astro:content";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
@@ -555,7 +556,7 @@ const structuredData: Record<string, unknown>[] = [
                     <span class="ap-tile-cta">Compare prices</span>
                     <span class="ap-tile-photos" aria-hidden="true">
                       {cat.photos.slice(0, i === 0 ? 2 : i === 3 ? 3 : 1).map((src, j) => (
-                        <img src={src} alt="" loading="eager" decoding="async" width="300" height="300" style={`--j:${j}`} />
+                        <img src={productImage(src, 500)} alt="" loading="eager" decoding="async" width="300" height="300" style={`--j:${j}`} />
                       ))}
                     </span>
                   </a>
@@ -862,7 +863,9 @@ const structuredData: Record<string, unknown>[] = [
                         <span class="pcard-frame">
                           {product.image_url ? (
                             <img
-                              src={product.image_url}
+                              src={productImage(product.image_url, 500)}
+                              srcset={productSrcset(product.image_url, [320, 500])}
+                              sizes="(min-width: 768px) 260px, 45vw"
                               alt=""
                               width="600"
                               height="600"
@@ -932,7 +935,7 @@ const structuredData: Record<string, unknown>[] = [
             {mostCompared.map((product) => (
               <li class="cmp">
                 <a href={`/products/${product.slug}`} class="cmp-img" tabindex="-1" aria-hidden="true">
-                  {product.image_url && <img src={product.image_url} alt="" loading="lazy" decoding="async" width="160" height="160" />}
+                  {product.image_url && <img src={productImage(product.image_url, 320)} alt="" loading="lazy" decoding="async" width="160" height="160" />}
                 </a>
                 <div class="cmp-body">
                   <a href={`/products/${product.slug}`} class="cmp-title">{product.title}</a>
