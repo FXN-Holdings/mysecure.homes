@@ -55,8 +55,8 @@ systemctl restart mysecure-homes.service
 
 for _ in $(seq 1 20); do
   sleep 2
-  # The home page is a ready-made file; /all-products/ also proves that the product data loads.
-  code=$(curl -s -o /dev/null -w '%{http_code}' -m 20 http://127.0.0.1:3015/all-products/ || true)
+  # The home page is a ready-made file; /all-products also proves that the product data loads.
+  code=$(curl -s -o /dev/null -w '%{http_code}' -m 20 http://127.0.0.1:3015/all-products || true)
   [ "$code" = "200" ] && code=$(curl -s -o /dev/null -w '%{http_code}' -m 20 http://127.0.0.1:3015/ || true)
   [ "$code" = "200" ] && { echo "deployed: $(git log --oneline -1)"; exit 0; }
 done
