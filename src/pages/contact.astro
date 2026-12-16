@@ -1,83 +1,577 @@
 ---
 import { getCollection } from "astro:content";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { siteConfig } from "@/config/site";
 import { legal } from "@/config/legal";
+import { siteConfig } from "@/config/site";
 import { visiblePosts } from "@/lib/posts";
 
 const allPosts = visiblePosts(await getCollection("posts"));
+const email = siteConfig.email;
+const description = `Contact ${siteConfig.name} for editorial questions, corrections to a guide or review, advertising and partnership enquiries, or general questions about the site.`;
+
+const mailto = (subject: string, body?: string) =>
+  `mailto:${email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
+
+// The correction email, as prefilled in the link and as shown on the page.
+const correctionFields = [
+  { label: "Page address", hint: "Copy it from your browser's address bar" },
+  { label: "What is wrong", hint: "The sentence, spec or price, as it appears now" },
+  {
+    label: "Where the right answer is",
+    hint: "A manual, a store page or a photo of the label helps",
+  },
+];
+const correctionHref = mailto(
+  "Correction",
+  correctionFields.map((field) => `${field.label}:\r\n`).join("\r\n"),
+);
+
+// Subjects match the ones the legal pages ask for. `tone` is a hue and chroma from the topic palette.
+const reasons = [
+  {
+    name: "Fix a mistake",
+    text: "Something in a guide, spec or price is wrong.",
+    subject: "Correction",
+    href: correctionHref,
+    tone: [38, 0.15],
+    icon: "M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z",
+  },
+  {
+    name: "Ask a question",
+    text: "About a guide, a product page or the site.",
+    subject: "Question",
+    href: mailto("Question"),
+    tone: [262, 0.13],
+    icon: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z",
+  },
+  {
+    name: "Partnerships and advertising",
+    text: "For stores, brands and affiliate programs.",
+    subject: "Advertising inquiry",
+    href: mailto("Advertising inquiry"),
+    tone: [152, 0.13],
+    icon: "M3 9h18l-1.5-5h-15ZM5 9v11h14V9M9 20v-6h6v6",
+  },
+  {
+    name: "Make a privacy request",
+    text: "We usually reply to these within 30 days.",
+    subject: "Privacy request",
+    href: mailto("Privacy request"),
+    tone: [200, 0.1],
+    icon: "M6 11h12v10H6ZM8 11V7a4 4 0 0 1 8 0v4",
+  },
+];
+
+const faqs = [
+  {
+    q: "Do you sell the products on this site?",
+    a: "No. We publish guides and compare prices. When you choose a store on a product page you leave our site and buy from that store.",
+    link: { label: "How we compare prices", href: "/about/#prices" },
+  },
+  {
+    q: "Can you help with an order, a refund or a warranty?",
+    a: "Contact the store you bought from, or the manufacturer for a warranty. We have no access to your order and cannot change or refund it.",
+  },
+  {
+    q: "Why is the store's price different from yours?",
+    a: "Stores change prices and stock at any time, and our copy can be out of date. The price the store shows at checkout is the one that applies. If ours is clearly wrong, send us the page address.",
+  },
+  {
+    q: "Can a brand pay to be recommended?",
+    a: "No. Brands and stores cannot pay to change what a guide says about their product or to remove criticism. If we ever publish sponsored content, we will label it at the top and name the sponsor.",
+    link: { label: "Affiliate disclosure", href: "/affiliate-disclosure/" },
+  },
+  {
+    q: "Can you tell me which system to buy for my home?",
+    a: "Our guides are general information and cannot take your property, budget or local laws into account. Start with the guides for planning and choosing, and ask a licensed installer, locksmith or electrician about your own home.",
+    link: { label: "Browse all guides", href: "/articles/" },
+  },
+];
+
+const pageUrl = new URL("/contact/", siteConfig.siteUrl).toString();
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: `Contact ${siteConfig.name}`,
+    description,
+    url: pageUrl,
+    mainEntity: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      legalName: legal.businessName,
+      url: siteConfig.siteUrl,
+      logo: new URL("/logo.png", siteConfig.siteUrl).toString(),
+      email,
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
+      { "@type": "ListItem", position: 2, name: "Contact", item: pageUrl },
+    ],
+  },
+];
 ---
 
-<BaseLayout
-  title="Contact"
-  description={`Contact ${siteConfig.name} for editorial questions, corrections to a guide or review, advertising and partnership enquiries, or general questions about the site.`}
->
+<BaseLayout title="Contact" description={description} structuredData={structuredData}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-4xl px-6 pt-12 lg:px-10">
-      <p class="eyebrow text-primary">Contact</p>
-      <h1 class="mt-3 font-display text-h1 font-bold">Get in touch</h1>
-      <p class="mt-6 max-w-2xl text-pretty text-xl text-muted-foreground">
-        Use this page for editorial tips, partnerships, advertising, and general publication
-        inquiries.
-      </p>
-    </section>
+    <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "Contact" }]} />
 
-    <section class="mx-auto grid max-w-4xl gap-6 px-6 pt-14 md:grid-cols-2 lg:px-10">
-      <article class="border border-border bg-card p-6">
-        <h2 class="font-display text-2xl font-bold">Editorial</h2>
-        <p class="mt-3 text-sm leading-6 text-muted-foreground">
-          Send story ideas, corrections, and publication questions.
-        </p>
-        <a
-          class="story-link mt-5 inline-block text-sm text-primary"
-          href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a
-        >
-      </article>
+    <section
+      class="mx-auto max-w-site px-5 pt-6 pb-4 sm:px-6 lg:px-10"
+      aria-labelledby="contact-title"
+    >
+      <div class="ph-grid">
+        <div>
+          <h1 id="contact-title" class="ph-h1">
+            Get in touch.
+            <span>Pick the right subject.</span>
+          </h1>
+          <p class="ph-dek">
+            Choose a reason and your email app opens with the subject filled in. If nothing opens,
+            copy the address and write to us from your own email.
+          </p>
+          <p class="ct-address">
+            <a href={`mailto:${email}`}>{email}</a>
+            <button type="button" class="ph-btn" data-copy={email} hidden>Copy address</button>
+            <span class="sr-only" role="status" data-copy-status></span>
+          </p>
+        </div>
 
-      <article class="border border-border bg-card p-6">
-        <h2 class="font-display text-2xl font-bold">Advertising</h2>
-        <p class="mt-3 text-sm leading-6 text-muted-foreground">
-          Ask about sponsorships, display placements, newsletter inventory, and editorial
-          partnerships.
-        </p>
-        <a
-          class="story-link mt-5 inline-block text-sm text-primary"
-          href={`mailto:${siteConfig.email}?subject=Advertising inquiry`}>Advertise with us</a
-        >
-      </article>
-    </section>
-
-    <section class="mx-auto max-w-4xl px-6 pt-6 pb-16 lg:px-10">
-      <article class="border border-border bg-card p-6">
-        <h2 class="font-display text-2xl font-bold">Business details</h2>
-        <p class="mt-3 text-sm leading-6 text-muted-foreground">
-          {siteConfig.name} is operated by {legal.businessName}.
-        </p>
-        <address class="mt-3 text-sm leading-6 text-muted-foreground not-italic">
-          {legal.businessName}<br />
-          ABN {legal.abn}<br />
+        <ul class="ct-reasons" aria-label="Reasons to email us">
           {
-            legal.postalAddress.map((line) => (
-              <>
-                {line}
-                <br />
-              </>
+            reasons.map((reason) => (
+              <li>
+                <a href={reason.href} style={`--th: ${reason.tone[0]}; --tc: ${reason.tone[1]};`}>
+                  <span class="ct-mark" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d={reason.icon} />
+                    </svg>
+                  </span>
+                  <span class="ct-reason-name">{reason.name}</span>
+                  <span class="ct-reason-text">{reason.text}</span>
+                  <span class="ct-subject">Subject: {reason.subject}</span>
+                </a>
+              </li>
             ))
           }
-          Email: <a class="story-link text-primary" href={`mailto:${siteConfig.email}`}
-            >{siteConfig.email}</a
-          >
-        </address>
-        <p class="mt-4 text-sm leading-6 text-muted-foreground">
-          Privacy requests: see our <a class="story-link text-primary" href="/privacy/#your-rights"
-            >Privacy Policy</a
-          >.
-        </p>
-      </article>
+        </ul>
+      </div>
+    </section>
+
+    <section id="corrections" class="ct-band" aria-labelledby="corrections-title">
+      <div class="ct-correction mx-auto max-w-site px-5 sm:px-6 lg:px-10">
+        <div>
+          <h2 id="corrections-title" class="ct-title">Found a mistake?</h2>
+          <p>
+            Tell us where it is and what is wrong. We review every report and correct errors
+            promptly. Three details let us check it without writing back to you first.
+          </p>
+          <a href={correctionHref} class="ph-btn is-primary">Email a correction</a>
+        </div>
+        <dl class="ct-letter" aria-label="What a correction email should include">
+          <div><dt>To</dt><dd>{email}</dd></div>
+          <div><dt>Subject</dt><dd>Correction</dd></div>
+          {
+            correctionFields.map((field) => (
+              <div class="is-field">
+                <dt>{field.label}</dt>
+                <dd>{field.hint}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-site px-5 pt-16 sm:px-6 lg:px-10" aria-labelledby="faq-heading">
+      <div class="grid grid-cols-1 gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.75fr)]">
+        <div class="faq-intro lg:self-start">
+          <h2 id="faq-heading" class="ct-title">Before you write</h2>
+          <p class="mt-3 max-w-[24rem] text-pretty leading-relaxed text-muted-foreground">
+            Quick answers to questions about orders, prices and how the site works.
+          </p>
+        </div>
+        <div class="faq-list divide-y divide-border border-b border-border">
+          {
+            faqs.map((item) => (
+              <details class="group py-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold marker:content-none">
+                  {item.q}
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="shrink-0 transition-transform group-open:rotate-45"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </summary>
+                <p class="mt-3 max-w-[70ch] text-pretty leading-relaxed text-muted-foreground">
+                  {item.a}
+                </p>
+                {item.link && (
+                  <a href={item.link.href} class="ct-link mt-3 inline-block text-sm">
+                    {item.link.label}
+                  </a>
+                )}
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="business"
+      class="ct-business mx-auto max-w-site px-5 pt-16 pb-20 sm:px-6 lg:px-10"
+      aria-labelledby="business-title"
+    >
+      <h2 id="business-title" class="ct-title">Business details</h2>
+      <dl class="ct-details">
+        <div><dt>Operated by</dt><dd>{legal.businessName}</dd></div>
+        <div><dt>ABN</dt><dd class="tabular-nums">{legal.abn}</dd></div>
+        <div>
+          <dt>Postal address</dt>
+          <dd>
+            <address>{legal.postalAddress.map((line) => <span>{line}</span>)}</address>
+          </dd>
+        </div>
+        <div>
+          <dt>Policies</dt>
+          <dd>
+            <a href="/privacy/" class="ct-link">Privacy Policy</a>
+            <a href="/terms/" class="ct-link">Terms of Use</a>
+          </dd>
+        </div>
+      </dl>
     </section>
   </main>
   <SiteFooter />
 </BaseLayout>
+
+<script>
+  // The copy button needs the clipboard API, so it only appears where that exists.
+  const button = document.querySelector<HTMLButtonElement>("[data-copy]");
+  const status = document.querySelector<HTMLElement>("[data-copy-status]");
+  if (button && status && navigator.clipboard) {
+    const label = button.textContent ?? "";
+    let timer: number | undefined;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      let message = "Address copied";
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? "");
+      } catch {
+        message = "Select it to copy";
+      }
+      button.textContent = message;
+      status.textContent = message;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.textContent = label;
+        status.textContent = "";
+      }, 2500);
+    });
+  }
+</script>
+
+<style>
+  .ct-title {
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .ct-link {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, var(--primary) 35%, transparent);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 150ms;
+  }
+
+  .ct-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .ct-address {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .ct-address a {
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, var(--primary) 45%, transparent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    transition: color 150ms;
+  }
+
+  .ct-address a:hover {
+    color: var(--primary);
+  }
+
+  .ct-address .ph-btn {
+    min-width: 9.5rem;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .ct-address .ph-btn[hidden] {
+    display: none;
+  }
+
+  /* Four reasons, drawn like the topic grid on /articles/: shared hairlines, a toned icon mark. */
+  .ct-reasons {
+    display: grid;
+    padding: 1px 0 0 1px;
+  }
+
+  .ct-reasons > li {
+    display: flex;
+    margin: -1px 0 0 -1px;
+    border: 1px solid var(--border);
+  }
+
+  .ct-reasons a {
+    display: grid;
+    flex: 1;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    column-gap: 0.875rem;
+    padding: 1.25rem;
+    transition: background-color 150ms;
+  }
+
+  .ct-reasons a:hover {
+    background: oklch(0.97 calc(var(--tc) * 0.2) var(--th));
+  }
+
+  .ct-reasons a:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline-offset: -2px;
+  }
+
+  .ct-mark {
+    display: grid;
+    grid-row: 1 / span 3;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: oklch(0.94 calc(var(--tc) * 0.4) var(--th));
+    color: oklch(0.5 var(--tc) var(--th));
+  }
+
+  .ct-mark svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .ct-reason-name {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .ct-reason-text {
+    margin-top: 0.3rem;
+    color: var(--muted-foreground);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .ct-subject {
+    margin-top: 0.75rem;
+    color: var(--primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  :global(:root[data-theme="dark"]) .ct-reasons a:hover {
+    background: oklch(0.25 calc(var(--tc) * 0.3) var(--th));
+  }
+
+  :global(:root[data-theme="dark"]) .ct-mark {
+    background: oklch(0.3 calc(var(--tc) * 0.45) var(--th));
+    color: oklch(0.8 var(--tc) var(--th));
+  }
+
+  @media (min-width: 560px) {
+    .ct-reasons {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ct-reasons a {
+      min-height: 11.5rem;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto auto 1fr;
+    }
+
+    .ct-mark {
+      grid-row: auto;
+      margin-bottom: 0.875rem;
+    }
+
+    .ct-subject {
+      align-self: end;
+    }
+  }
+
+  .ct-band {
+    margin-top: 4rem;
+    padding-block: 4rem;
+    border-block: 1px solid var(--border);
+    background: var(--background-wash);
+    scroll-margin-top: var(--header-height);
+  }
+
+  .ct-correction {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .ct-correction p {
+    max-width: 34rem;
+    margin-block: 0.75rem 1.5rem;
+    color: var(--muted-foreground);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 1024px) {
+    .ct-correction {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      align-items: center;
+      gap: 4rem;
+    }
+  }
+
+  /* The email itself: address lines first, then what to write under each heading. */
+  .ct-letter {
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--elev-md);
+  }
+
+  .ct-letter > div {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.8rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+  }
+
+  .ct-letter dt {
+    color: var(--muted-foreground);
+  }
+
+  .ct-letter dd {
+    font-weight: 600;
+  }
+
+  .ct-letter > .is-field {
+    display: block;
+    padding-block: 1rem 0;
+    border: 0;
+  }
+
+  .ct-letter > .is-field:last-child {
+    padding-bottom: 1.5rem;
+  }
+
+  .ct-letter .is-field dt {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+
+  .ct-letter .is-field dd {
+    margin-top: 0.15rem;
+    color: var(--muted-foreground);
+    font-weight: 400;
+  }
+
+  .ct-business {
+    scroll-margin-top: calc(var(--header-height) - 2rem);
+  }
+
+  .ct-details {
+    display: grid;
+    gap: 1.5rem 2rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    line-height: 1.6;
+  }
+
+  .ct-details dt {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  .ct-details dd {
+    margin-top: 0.15rem;
+    font-weight: 600;
+  }
+
+  .ct-details address {
+    font-style: normal;
+  }
+
+  .ct-details :is(address span, dd a) {
+    display: block;
+    width: fit-content;
+  }
+
+  @media (min-width: 480px) {
+    .ct-details {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ct-details {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .faq-intro {
+      position: sticky;
+      top: calc(var(--header-height) + 2rem);
+    }
+  }
+
+  .faq-list > details:first-child {
+    padding-top: 0;
+  }
+</style>

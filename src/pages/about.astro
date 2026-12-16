@@ -1,48 +1,865 @@
 ---
+// Rendered per request, like /all-products/: the counts, the price-check date and the example
+// comparison come from the live catalog, which changes daily without a rebuild.
+export const prerender = false;
+
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
+import TopicTiles from "@/components/TopicTiles.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { brandLogos, logoSize } from "@/config/brandLogos";
+import { legal } from "@/config/legal";
 import { siteConfig } from "@/config/site";
-import { visiblePosts } from "@/lib/posts";
+import { storeLogos } from "@/config/storeLogos";
+import { db } from "@/lib/db";
+import {
+  authorHref,
+  byNewest,
+  categories,
+  categorySlug,
+  getAuthors,
+  visiblePosts,
+} from "@/lib/posts";
 
 const allPosts = visiblePosts(await getCollection("posts"));
+const authors = getAuthors(allPosts);
+const description = `About ${siteConfig.name}: who writes our smart home security guides, how we research and review cameras, doorbells and locks, and how we compare product prices.`;
+
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+const topics = categories
+  .map((category) => ({
+    category,
+    href: `/article-category/${categorySlug(category)}/`,
+    count: allPosts.filter((post) => post.data.category === category).length,
+  }))
+  .filter((topic) => topic.count > 0)
+  .sort((a, b) => b.count - a.count);
+
+const covers = [...allPosts].sort(byNewest).slice(0, 3);
+
+const totals = (await db
+  .prepare(
+    `SELECT (SELECT COUNT(*) FROM products) AS products,
+            (SELECT COUNT(DISTINCT brand_id) FROM products WHERE brand_id IS NOT NULL) AS brands,
+            (SELECT MAX(checked_at) FROM direct_links) AS checked`,
+  )
+  .first<{ products: number; brands: number; checked: string | null }>())!;
+
+const { results: stores } = await db
+  .prepare(
+    `SELECT retailer, COUNT(*) AS n FROM offers WHERE in_stock = 1 GROUP BY retailer ORDER BY n DESC`,
+  )
+  .all<{ retailer: string; n: number }>();
+
+const checkedLabel = totals.checked
+  ? new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(`${totals.checked}T00:00:00Z`))
+  : null;
+
+// Store and brand wordmarks for the hero tiles: the busiest ones whose logo says the name.
+const storeMarks = stores
+  .map(({ retailer }) => ({ name: retailer, logo: storeLogos[retailer] }))
+  .filter((s) => s.logo && !s.logo.symbol && s.logo.width > s.logo.height * 1.5)
+  .slice(0, 5);
+const { results: busiestBrands } = await db
+  .prepare(
+    `SELECT b.slug, b.name, COUNT(*) AS n FROM products p JOIN brands b ON b.id = p.brand_id
+     GROUP BY b.id ORDER BY n DESC, b.name ASC`,
+  )
+  .all<{ slug: string; name: string; n: number }>();
+const brandMarks = busiestBrands
+  .filter((b) => brandLogos[b.slug])
+  .slice(0, 4)
+  .map((b) => ({ name: b.name, logo: brandLogos[b.slug]! }));
+
+// The example comparison: the product sold at the most stores whose prices are all of one order
+// (dearest no more than twice the cheapest), so one odd listing never becomes the example.
+const { results: candidates } = await db
+  .prepare(
+    `SELECT p.id, p.slug, p.title, p.image_url, COUNT(DISTINCT o.retailer) AS stores,
+            MIN(o.price) AS lo, MAX(o.price) AS hi
+     FROM products p JOIN offers o ON o.product_id = p.id
+     WHERE o.in_stock = 1 AND o.price IS NOT NULL AND p.image_url IS NOT NULL AND COALESCE(p.noindex, 0) = 0
+     GROUP BY p.id HAVING stores >= 3 AND hi > lo AND hi <= lo * 2
+     ORDER BY stores DESC, p.title ASC LIMIT 3`,
+  )
+  .all<{
+    id: number;
+    slug: string;
+    title: string;
+    image_url: string;
+    stores: number;
+    lo: number;
+    hi: number;
+  }>();
+const example = candidates[0];
+// The next ones in line illustrate the products tile.
+const photos = candidates.slice(1);
+const { results: examplePrices } = example
+  ? await db
+      .prepare(
+        `SELECT retailer, MIN(price) AS price FROM offers
+         WHERE product_id = ? AND in_stock = 1 AND price IS NOT NULL
+         GROUP BY retailer ORDER BY price ASC, retailer ASC`,
+      )
+      .bind(example.id)
+      .all<{ retailer: string; price: number }>()
+  : { results: [] };
+const shownPrices = examplePrices.slice(0, 5);
+const morePrices = examplePrices.length - shownPrices.length;
+
+const steps = [
+  {
+    name: "Find the sources",
+    text: "We start from manufacturer documentation, standards and government bodies, consumer organisations and independent testing.",
+  },
+  {
+    name: "Write the draft",
+    text: "AI tools help us find sources and draft text. Every factual claim has to be backed by a source linked in the guide.",
+  },
+  {
+    name: "Check it",
+    text: "An editor reviews each guide against its sources before it is published.",
+  },
+  {
+    name: "Correct it",
+    text: "We review every report of a mistake and correct errors promptly.",
+    link: { label: "Report a mistake", href: "/contact/#corrections" },
+  },
+];
+
+const pageUrl = new URL("/about/", siteConfig.siteUrl).toString();
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: `About ${siteConfig.name}`,
+    description,
+    url: pageUrl,
+    mainEntity: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      legalName: legal.businessName,
+      url: siteConfig.siteUrl,
+      logo: new URL("/logo.png", siteConfig.siteUrl).toString(),
+      email: siteConfig.email,
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
+      { "@type": "ListItem", position: 2, name: "About", item: pageUrl },
+    ],
+  },
+];
 ---
 
-<BaseLayout
-  title="About"
-  description={`About ${siteConfig.name}: who writes our smart home security guides, how we research and review cameras, doorbells and locks, and how we compare product prices.`}
->
+<BaseLayout title="About" description={description} structuredData={structuredData}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-4xl px-6 pt-12 lg:px-10">
-      <p class="eyebrow text-primary">Masthead</p>
-      <h1 class="mt-3 font-display text-h1 font-bold">
-        {siteConfig.name}
-      </h1>
-      <p class="mt-6 max-w-2xl text-pretty text-xl text-muted-foreground">
-        {siteConfig.description}
-      </p>
+    <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "About" }]} />
+
+    <section
+      class="mx-auto max-w-site px-5 pt-6 pb-4 sm:px-6 lg:px-10"
+      aria-labelledby="about-title"
+    >
+      <div class="ph-grid">
+        <div>
+          <h1 id="about-title" class="ph-h1">
+            Smart home security, explained.
+            <span>Then priced.</span>
+          </h1>
+          <p class="ph-dek">
+            {siteConfig.name} helps you work out which cameras, doorbells, locks, sensors and alarms suit
+            your home, then shows what each one costs at different stores. It is free to read and you
+            don't need an account.
+          </p>
+          {
+            checkedLabel && (
+              <p class="ph-checked">
+                <span class="ph-checked-dot" aria-hidden="true" />
+                Prices checked {checkedLabel}
+              </p>
+            )
+          }
+          <div class="ph-actions">
+            <a href="/articles/" class="ph-btn is-primary">Read the guides</a>
+            <a href="/contact/" class="ph-btn">Contact us</a>
+          </div>
+        </div>
+
+        <ul class="ab-bento" aria-label={`What is on ${siteConfig.name}`}>
+          <li class="ab-tile ab-guides">
+            <a href="/articles/">
+              <span class="ab-name">{allPosts.length} guides</span>
+              <span class="ab-note">across {topics.length} topics</span>
+              <span class="ab-covers" aria-hidden="true">
+                {
+                  covers.map((post) => (
+                    <Image
+                      src={post.data.cover.src}
+                      alt=""
+                      width={640}
+                      height={427}
+                      loading="eager"
+                    />
+                  ))
+                }
+              </span>
+            </a>
+          </li>
+          <li class="ab-tile ab-products">
+            <a href="/all-products/">
+              <span class="ab-name">{totals.products} products</span>
+              <span class="ab-note">with their specs</span>
+              <span class="ab-photos" aria-hidden="true">
+                {
+                  photos.map((product) => (
+                    <img src={product.image_url} alt="" width="300" height="300" decoding="async" />
+                  ))
+                }
+              </span>
+            </a>
+          </li>
+          <li class="ab-tile ab-brands">
+            <a href="/brands/">
+              <span class="ab-name">{totals.brands} brands</span>
+              <span class="ab-note">listed A to Z</span>
+              <span class="ab-marks" aria-hidden="true">
+                {
+                  brandMarks.map(({ logo }) => (
+                    <img
+                      src={logo.src}
+                      alt=""
+                      width={logo.width}
+                      height={logo.height}
+                      style={logoSize(logo)}
+                      decoding="async"
+                    />
+                  ))
+                }
+              </span>
+            </a>
+          </li>
+          <li class="ab-tile ab-stores">
+            <a href={example ? "#prices" : "/all-products/"}>
+              <span class="ab-name">{stores.length} stores compared</span>
+              <span class="ab-note">See how a comparison works</span>
+              <span class="ab-marks" aria-hidden="true">
+                {
+                  storeMarks.map(({ logo }) => (
+                    <img
+                      src={logo!.src}
+                      alt=""
+                      width={logo!.width}
+                      height={logo!.height}
+                      decoding="async"
+                    />
+                  ))
+                }
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </section>
 
-    <section class="mx-auto grid max-w-4xl gap-10 px-6 pt-14 lg:px-10">
-      <div class="border-t border-border pt-8">
-        <h2 class="font-display text-3xl font-bold tracking-tight">Editorial Direction</h2>
-        <p class="mt-4 text-pretty leading-7 text-muted-foreground">
-          {siteConfig.name} tracks the forces reshaping technology, capital, energy, science, and global
-          business. The theme is designed for concise reporting, useful context, and a homepage that can
-          carry a busy daily news cycle.
+    <section class="mx-auto max-w-site px-5 pt-16 sm:px-6 lg:px-10" aria-labelledby="method-title">
+      <h2 id="method-title" class="ab-title">How a guide gets made</h2>
+      <ol class="ab-steps">
+        {
+          steps.map((step, i) => (
+            <li>
+              <span class="ph-step-no" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3 class="ab-step-name">{step.name}</h3>
+              <p>{step.text}</p>
+              {step.link && (
+                <a href={step.link.href} class="ab-link">
+                  {step.link.label}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+      <div class="ab-plain">
+        <p class="ab-plain-lead">We don't test products ourselves.</p>
+        <p>
+          When a guide reports test results, they come from the testing organisation it cites,
+          unless the guide says otherwise. Some cover and illustration images are made with AI. Our{
+            " "
+          }
+          <a href="/disclaimer/" class="ab-link">Disclaimer</a> covers sources, AI and the limits of our
+          advice in full.
         </p>
       </div>
+    </section>
 
-      <div class="border-t border-border pt-8">
-        <h2 class="font-display text-3xl font-bold tracking-tight">Editorial Standards</h2>
-        <p class="mt-4 text-pretty leading-7 text-muted-foreground">
-          Stories should be timely, clearly credited, and useful to readers who want the signal
-          without refreshing every dashboard, demo day, and regulatory filing.
-        </p>
+    <section id="prices" class="ab-band" aria-labelledby="prices-title">
+      <div class:list={["mx-auto max-w-site px-5 sm:px-6 lg:px-10", example && "ab-money"]}>
+        {
+          example && (
+            <figure class="ab-example">
+              <div class="ab-example-head">
+                <span class="ab-example-photo">
+                  <img
+                    src={example.image_url}
+                    alt=""
+                    width="160"
+                    height="160"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <figcaption>
+                  <span class="ab-example-name">{example.title}</span>
+                  <span class="ab-example-note">
+                    In stock at {example.stores} stores we checked
+                  </span>
+                </figcaption>
+              </div>
+              <table>
+                <thead class="sr-only">
+                  <tr>
+                    <>
+                      <th scope="col">Store</th>
+                      <th scope="col">Price</th>
+                    </>
+                  </tr>
+                </thead>
+                <tbody>
+                  {shownPrices.map((offer, i) => (
+                    <tr class={i === 0 ? "is-lowest" : undefined}>
+                      <th scope="row">
+                        {offer.retailer}
+                        {i === 0 && <span class="ab-lowest">Lowest</span>}
+                      </th>
+                      <td>{usd.format(offer.price)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <a href={`/products/${example.slug}/`} class="ab-example-more">
+                {morePrices > 0 ? `See all ${examplePrices.length} stores` : "See this product"}
+              </a>
+            </figure>
+          )
+        }
+        <div class="ab-money-copy">
+          <div>
+            <h2 id="prices-title" class="ab-title">How we compare prices</h2>
+            <p>
+              Each product page puts the prices we found side by side, with a link to every store.
+              Prices and stock change, so the price the store shows at checkout is the one that
+              counts. We don't sell anything ourselves.
+            </p>
+            <a href="/all-products/" class="ab-link">Compare product prices</a>
+          </div>
+          <div>
+            <h2 class="ab-title">How we earn money</h2>
+            <p>
+              Many links to stores are affiliate links. If you buy after clicking one, the store may
+              pay us a commission, and you pay the same price either way. As an Amazon Associate we
+              earn from qualifying purchases.
+            </p>
+            <p>
+              Brands and stores cannot pay to change what a guide says about their product, or to
+              remove criticism.
+            </p>
+            <a href="/affiliate-disclosure/" class="ab-link">Read the affiliate disclosure</a>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <section class="mx-auto max-w-site px-5 pt-16 sm:px-6 lg:px-10" aria-labelledby="people-title">
+      <h2 id="people-title" class="ab-title">Who is behind it</h2>
+      <div class="ab-people">
+        {
+          authors.map((author) => (
+            <div class="ab-person">
+              <span class="ab-avatar" aria-hidden="true">
+                {author.avatarUrl ? (
+                  <img src={author.avatarUrl} alt="" width="96" height="96" loading="lazy" />
+                ) : (
+                  author.name.charAt(0)
+                )}
+              </span>
+              <div>
+                <h3 class="ab-person-name">{author.name}</h3>
+                <p>{author.description}</p>
+                <a href={authorHref(author.name)} class="ab-link">
+                  {author.posts.length === 1
+                    ? "Read their guide"
+                    : `Read all ${author.posts.length} guides`}
+                </a>
+              </div>
+            </div>
+          ))
+        }
+        <div class="ab-company">
+          <h3 class="ab-person-name">{legal.businessName}</h3>
+          <p>
+            The Australian business that operates {siteConfig.name}.{" "}
+            <span class="whitespace-nowrap">ABN {legal.abn}</span>, {
+              legal.postalAddress.slice(0, 2).join(", ")
+            }.
+          </p>
+          <a href="/contact/#business" class="ab-link">Business details</a>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="mx-auto max-w-site px-5 pt-16 pb-20 sm:px-6 lg:px-10"
+      aria-labelledby="topics-title"
+    >
+      <h2 id="topics-title" class="ab-title mb-6">Find your topic</h2>
+      <TopicTiles topics={topics} label="Guide topics" />
     </section>
   </main>
   <SiteFooter />
 </BaseLayout>
+
+<style>
+  /* Section headings and links as the homepage, /articles/ and /all-products/ set them. */
+  .ab-title {
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .ab-link {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, var(--primary) 35%, transparent);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 150ms;
+  }
+
+  .ab-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Hero tiles: the plates of the /all-products/ bento, light in both themes so logos and
+     white-ground photos multiply onto them. */
+  .ab-bento {
+    display: grid;
+    grid-template-areas:
+      "guides products"
+      "guides brands"
+      "stores stores";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(10.5rem, auto)) minmax(7.5rem, auto);
+    gap: 0.75rem;
+  }
+
+  .ab-guides {
+    grid-area: guides;
+  }
+  .ab-products {
+    grid-area: products;
+  }
+  .ab-brands {
+    grid-area: brands;
+  }
+  .ab-stores {
+    grid-area: stores;
+  }
+
+  .ab-tile a {
+    position: relative;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1rem 1.1rem;
+    background: linear-gradient(160deg, oklch(0.965 0.02 257), oklch(0.9 0.055 257));
+    color: oklch(0.235 0.035 257);
+    isolation: isolate;
+  }
+
+  .ab-products a,
+  .ab-stores a {
+    background: linear-gradient(160deg, oklch(0.97 0.012 230), oklch(0.91 0.04 230));
+  }
+
+  .ab-tile a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .ab-name,
+  .ab-note {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ab-name {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  .ab-guides .ab-name {
+    font-size: 1.375rem;
+  }
+
+  .ab-note {
+    margin-top: 0.2rem;
+    color: oklch(0.42 0.04 257);
+    font-size: 0.8125rem;
+  }
+
+  .ab-tile a:hover .ab-name {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .ab-covers {
+    display: grid;
+    flex: 1;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 0.375rem;
+    min-height: 12rem;
+    margin: 1rem -1.1rem -1rem;
+  }
+
+  .ab-covers img {
+    /* No height of its own, so the covers fill the tile instead of stretching it. */
+    width: 100%;
+    height: 0;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: 100% 55%;
+  }
+
+  /* No z-index here: a stacking context of its own would stop the photos multiplying onto the plate. */
+  .ab-photos {
+    position: absolute;
+    right: 0;
+    bottom: -0.75rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .ab-photos img {
+    width: clamp(6.5rem, 20vw, 9rem);
+    aspect-ratio: 1;
+    height: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .ab-photos img + img {
+    margin-left: -2.5rem;
+  }
+
+  @media (max-width: 359px) {
+    .ab-photos img + img {
+      display: none;
+    }
+  }
+
+  .ab-marks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  .ab-marks img {
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .ab-brands .ab-marks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem 1rem;
+  }
+
+  .ab-brands .ab-marks img {
+    max-width: min(100%, 4.25rem);
+    max-height: 1.75rem;
+  }
+
+  .ab-stores .ab-marks {
+    justify-content: space-between;
+  }
+
+  .ab-stores .ab-marks img {
+    width: auto;
+    max-width: 5.5rem;
+    height: 1.625rem;
+  }
+
+  @media (max-width: 479px) {
+    .ab-stores .ab-marks img:nth-child(n + 4) {
+      display: none;
+    }
+  }
+
+  /* The four steps share the numbered, dashed line of the page headers, at reading size. */
+  .ab-steps {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .ab-steps li {
+    position: relative;
+    color: var(--muted-foreground);
+    line-height: 1.6;
+  }
+
+  .ab-steps li:first-child .ph-step-no {
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  .ab-step-name {
+    margin-bottom: 0.35rem;
+    color: var(--foreground);
+    font-size: 1.125rem;
+  }
+
+  .ab-steps .ab-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .ab-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ab-steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .ab-steps li:not(:last-child)::after {
+      position: absolute;
+      top: 0.875rem;
+      right: -1.25rem;
+      left: 2.5rem;
+      border-top: 1px dashed color-mix(in oklch, var(--primary) 55%, transparent);
+      content: "";
+    }
+  }
+
+  .ab-plain {
+    display: grid;
+    gap: 0.5rem 3rem;
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    color: var(--muted-foreground);
+    line-height: 1.65;
+  }
+
+  .ab-plain-lead {
+    color: var(--foreground);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 1024px) {
+    .ab-plain {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: center;
+      padding: 1.75rem 2rem;
+    }
+  }
+
+  .ab-band {
+    margin-top: 4rem;
+    padding-block: 4rem;
+    border-block: 1px solid var(--border);
+    background: var(--background-wash);
+    scroll-margin-top: var(--header-height);
+  }
+
+  .ab-money {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .ab-money-copy {
+    display: grid;
+    align-content: center;
+    gap: 2.5rem;
+  }
+
+  .ab-money-copy p {
+    max-width: 38rem;
+    margin-block: 0.75rem;
+    color: var(--muted-foreground);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 1024px) {
+    .ab-money {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 4rem;
+    }
+  }
+
+  .ab-example {
+    align-self: center;
+    border: 1px solid var(--border);
+    background: var(--card);
+  }
+
+  .ab-example-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .ab-example-photo {
+    flex: none;
+    padding: 0.5rem;
+    background: #fff;
+  }
+
+  .ab-example-photo img {
+    width: 5rem;
+    height: 5rem;
+    object-fit: contain;
+  }
+
+  .ab-example-name {
+    display: block;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .ab-example-note {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  .ab-example table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .ab-example tbody :is(th, td) {
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--border);
+    font-weight: 400;
+    text-align: left;
+  }
+
+  .ab-example tbody td {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .ab-example .is-lowest :is(th, td) {
+    background: var(--primary-soft);
+    font-weight: 700;
+  }
+
+  .ab-lowest {
+    margin-left: 0.5rem;
+    color: var(--primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .ab-example-more {
+    display: block;
+    padding: 0.9rem 1.25rem;
+    border-top: 1px solid var(--border);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .ab-example-more:hover {
+    background: var(--primary-soft);
+  }
+
+  .ab-example-more:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .ab-people {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 1.75rem;
+    color: var(--muted-foreground);
+    line-height: 1.65;
+  }
+
+  .ab-people p {
+    max-width: 36rem;
+    margin-block: 0.35rem 0.6rem;
+  }
+
+  .ab-person {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .ab-avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    overflow: hidden;
+    width: 4.5rem;
+    height: 4.5rem;
+    background: var(--brand);
+    color: #fff;
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  .ab-person-name {
+    color: var(--foreground);
+    font-size: 1.1875rem;
+  }
+
+  @media (min-width: 1024px) {
+    .ab-people {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 2.5rem 4rem;
+    }
+
+    .ab-company {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+</style>
