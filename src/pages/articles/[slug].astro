@@ -7,6 +7,7 @@ import ShareButton from "@/components/ShareButton.astro";
 import ShareSheet from "@/components/ShareSheet.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
+import AdSlot from "@/components/AdSlot.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import {
   categories,
@@ -26,6 +27,7 @@ import {
 } from "@/lib/posts";
 import { siteConfig } from "@/config/site";
 import { splitForToc } from "@/lib/article-toc";
+import { splitForMidBodyAd } from "@/lib/article-ads";
 import coverFocus from "@/data/cover-focus.json";
 import { renderProductBoxes } from "@/lib/product-boxes";
 
@@ -58,6 +60,9 @@ const rest = rawRest.replace(
   /(<h[2-6][^>]*>)\s*(?:FAQs?|Frequently Asked Questions)\s*(<\/h[2-6]>)/gi,
   "$1FAQs$2",
 );
+// The mid-body ad goes between two sections, with both halves staying inside one `.article-body`
+// element (see src/lib/article-ads.ts). `bodyAfter` is empty on articles too short for it.
+const { before: bodyBefore, after: bodyAfter } = splitForMidBodyAd(rest);
 const related = getRelated(allPosts, post, 4);
 const latestGuides = visiblePosts(allPosts)
   .filter((item) => item.id !== post.id)
@@ -176,6 +181,7 @@ const tocFiltered = toc.filter(
   type="article"
   structuredData={structuredData}
   seoCanonical={articleUrl}
+  ads
 >
   {/* Reading progress bar */}
   <div class="fg-progress-track" aria-hidden="true">
@@ -329,7 +335,17 @@ const tocFiltered = toc.filter(
                 )
               }
 
-              <div class="article-body" set:html={rest} />
+              <AdSlot slot="articleInContent" minHeight={280} class="my-9" />
+
+              <div class="article-body">
+                <Fragment set:html={bodyBefore} />
+                {bodyAfter && (
+                  <>
+                    <AdSlot slot="articleMidBody" minHeight={280} class="my-9" />
+                    <Fragment set:html={bodyAfter} />
+                  </>
+                )}
+              </div>
 
               {
                 (previousPost || nextPost) && (
@@ -392,6 +408,9 @@ const tocFiltered = toc.filter(
             {/* ── Sidebar ── */}
             <aside class="article-sidebar-col">
               <div class="article-sidebar-inner space-y-8">
+
+                {/* Advertisement */}
+                <AdSlot slot="articleSidebar" minHeight={250} format="rectangle" />
 
                 {/* Latest guides */}
                 {

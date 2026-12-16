@@ -1,0 +1,84 @@
+---
+import { ads } from "@/config/ads";
+
+/**
+ * One AdSense unit, with its height reserved so filling it shifts nothing.
+ *
+ * Layout shift is the risk worth engineering against here: Core Web Vitals carry the rankings
+ * these pages live on, so an ad that pushes the body down as it loads would cost more in search
+ * than it earns. The height is held from first paint, and an unfilled unit collapses instead of
+ * leaving a labelled gap.
+ *
+ * Renders nothing unless the slot has an ID in `src/config/ads.ts` and this is a production
+ * build. The page must also load the AdSense script (`ads` on BaseLayout), or the unit would
+ * sit waiting for a library that never arrives.
+ */
+
+interface Props {
+  /** Which unit in `ads.slots` to render. */
+  slot: keyof typeof ads.slots;
+  /** Reserved height in pixels. Match it to the unit's usual fill, or the reserve is wasted. */
+  minHeight?: number;
+  /** AdSense format: "auto" is responsive, "vertical" suits a sidebar rail. */
+  format?: "auto" | "horizontal" | "rectangle" | "vertical";
+  /** Spacing and placement from the page that owns the slot. */
+  class?: string;
+}
+
+const { slot, minHeight = 280, format = "auto", class: className } = Astro.props;
+
+const slotId = ads.slots[slot];
+const enabled = import.meta.env.PROD && ads.enabled && /^\d{6,}$/.test(slotId);
+---
+
+{
+  enabled && (
+    <aside
+      class:list={["ad-slot", className]}
+      aria-label="Advertisement"
+      style={`--ad-min-height: ${minHeight}px`}
+    >
+      <span class="ad-slot-label eyebrow">Advertisement</span>
+      <ins
+        class="adsbygoogle"
+        data-ad-client={ads.client}
+        data-ad-slot={slotId}
+        data-ad-format={format}
+        data-full-width-responsive="true"
+      />
+      <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  )
+}
+
+<style>
+  .ad-slot {
+    /* Hairline framing, as the editorial sections use, so an ad reads as part of the page
+       furniture rather than a pasted-in box. */
+    border-top: 1px solid var(--color-border);
+    padding-top: 0.75rem;
+  }
+
+  .ad-slot-label {
+    /* Labelled so an ad is never mistaken for editorial copy. Small and quiet, but readable:
+       not a contrast-failing whisper. */
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    color: var(--color-muted-foreground);
+  }
+
+  .adsbygoogle {
+    display: block;
+    /* Held from first paint: the space is the ad's before the ad exists. */
+    min-height: var(--ad-min-height);
+    width: 100%;
+  }
+
+  /* AdSense marks a unit it could not fill. Collapsing the whole block then is both tidier and
+     the documented way to avoid an empty reserved gap. */
+  .ad-slot:has(ins[data-ad-status="unfilled"]) {
+    display: none;
+  }
+</style>

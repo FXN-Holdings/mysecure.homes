@@ -1,6 +1,8 @@
 ---
 import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import { siteConfig } from "@/config/site";
+import Analytics from "@/components/Analytics.astro";
+import AdSense from "@/components/AdSense.astro";
 import "@/styles/global.css";
 
 interface Props {
@@ -16,6 +18,13 @@ interface Props {
   nextUrl?: string;
   seoCanonical?: string;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  /**
+   * Load AdSense on this page. Off by default, so the product, brand and category pages that
+   * earn through affiliate click-outs carry no ad script: it keeps Auto ads off the retailer
+   * offers, where an ad would both undercut a far more valuable click and sit against the
+   * buttons AdSense's accidental-click rules are written about.
+   */
+  ads?: boolean;
 }
 
 const {
@@ -29,6 +38,7 @@ const {
   nextUrl,
   seoCanonical,
   structuredData,
+  ads = false,
 } = Astro.props;
 
 // Search engines show about 160 characters; cut a longer description at a word boundary.
@@ -80,17 +90,8 @@ const BuyButton = Object.values(
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonical} />
-    <!-- Google AdSense. The first script honours Global Privacy Control, as the privacy policy says: ads are
-      then not personalised. It must come before the ad code. -->
-    <script is:inline>
-      if (navigator.globalPrivacyControl)
-        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
-    </script>
-    <script
-      is:inline
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2867376862905050"
-      crossorigin="anonymous"></script>
+    <Analytics />
+    {ads && <AdSense />}
     <link
       rel="preload"
       as="font"

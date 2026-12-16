@@ -1,0 +1,76 @@
+---
+import { analytics } from "@/config/ads";
+
+/**
+ * GA4, plus the outbound-click tracking the affiliate side of the site is measured by.
+ *
+ * Page views alone cannot tell whether an ad has cost a sale, because the money event happens
+ * off-site: a reader leaves for a retailer. Every link out is recorded, and the ones marked
+ * `rel="sponsored"` (the retailer offers on product pages) are recorded as `affiliate_click` so
+ * the click-out rate can be read per page type before and after an ad unit goes live.
+ *
+ * Consent in the EEA, the UK and Switzerland is handled by Google's own consent message
+ * (AdSense → Privacy & messaging), which the privacy policy already points readers to. It
+ * signals consent mode to both AdSense and GA4, so no consent default is set here: setting one
+ * in code would silently stop measurement if that message were ever turned off.
+ */
+
+const id = analytics.measurementId;
+// A measurement ID reaches the page through set:html below, so it is checked against the shape
+// Google issues rather than trusted as written.
+const enabled = import.meta.env.PROD && /^G-[A-Z0-9]{6,}$/.test(id);
+
+const script = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${id}', { transport_type: 'beacon' });
+
+(function () {
+  var path = location.pathname;
+  var pageType =
+    path.indexOf('/articles/') === 0 ? 'article' :
+    path.indexOf('/products/') === 0 ? 'product' :
+    path.indexOf('/brands/') === 0 ? 'brand' :
+    path.indexOf('/categories/') === 0 || path === '/all-products' ? 'category' :
+    path.indexOf('/article-category/') === 0 || path.indexOf('/tag/') === 0 ? 'listing' :
+    path === '/' ? 'home' : 'other';
+
+  function track(event) {
+    var target = event.target;
+    if (!(target instanceof Element)) return;
+    var link = target.closest('a[href]');
+    if (!link) return;
+    var url;
+    try {
+      url = new URL(link.href, location.href);
+    } catch (error) {
+      return;
+    }
+    if (url.origin === location.origin) return;
+    var sponsored = (link.getAttribute('rel') || '').split(/\\s+/).indexOf('sponsored') !== -1;
+    gtag('event', sponsored ? 'affiliate_click' : 'outbound_click', {
+      link_domain: url.hostname.replace(/^www\\./, ''),
+      link_url: url.href,
+      page_type: pageType,
+      page_path: path,
+      transport_type: 'beacon',
+    });
+  }
+
+  // Capture, so a handler that stops the event still leaves the click counted. Middle-click
+  // opens a retailer in a new tab without firing 'click', so 'auxclick' is watched too.
+  document.addEventListener('click', track, { capture: true });
+  document.addEventListener('auxclick', track, { capture: true });
+})();
+`.trim();
+---
+
+{
+  enabled && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} />
+      <script is:inline set:html={script} />
+    </>
+  )
+}
