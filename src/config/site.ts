@@ -28,8 +28,8 @@ export const siteConfig = {
   },
   // Put the profile link in `href`. While it is empty, the footer icon shares the site instead.
   socials: [
-    { label: "Facebook", href: "", icon: "/icons/facebook.svg" },
-    { label: "X", href: "", icon: "/icons/x.svg" },
+    { label: "Facebook", href: "https://www.facebook.com/1mysecurehomes/", icon: "/icons/facebook.svg" },
+    { label: "X", href: "https://x.com/mysecurehomes", icon: "/icons/x.svg" },
     { label: "WhatsApp", href: "", icon: "/icons/whatsapp.svg" },
     { label: "Instagram", href: "", icon: "/icons/instagram.svg" },
     { label: "RSS", href: "/rss.xml", icon: "/icons/rss.svg" },
