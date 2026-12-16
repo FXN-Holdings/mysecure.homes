@@ -6,7 +6,7 @@
  * Live catalog (11 Dec 2026): new prices and offers go live without a rebuild. The build bundles data/catalog.json as a
  * fallback; at runtime the server uses data/catalog.live.json when it exists (CATALOG_LIVE_FILE overrides the path),
  * checks it at most every RECHECK_MS and rebuilds the tables when it changes. Only the published copy is read, never
- * data/catalog.json itself: the daily job (cronmanager scripts/prices-mysecure.sh) writes catalog.live.json after the
+ * data/catalog.json itself: the weekly Crontab UI price job writes catalog.live.json after the
  * price guard passed and the export is committed, and deploy.sh writes it with each deploy. A file that does not parse
  * is ignored and the last good catalog stays.
  */

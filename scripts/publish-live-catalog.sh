@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Publish data/catalog.json to data/catalog.live.json, the copy the running server reads (src/lib/db.ts reloads it
 # within ~15 s, no rebuild). Atomic: the server never sees a half-written file. Run only after the price guard passed:
-# by deploy.sh with each deploy, and by the daily job (cronmanager scripts/prices-mysecure.sh) after it commits the export.
+# by deploy.sh with each deploy, and by the weekly Crontab UI price job after it commits the export.
 #   --keep-prev   also keep the replaced copy as data/catalog.live.json.prev (deploy.sh rolls back to it)
 set -euo pipefail
 cd "$(dirname "$0")/.."
