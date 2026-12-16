@@ -12,7 +12,7 @@ export const analytics = {
    * GA4 measurement ID, `G-` followed by the property's characters (Admin → Data streams → the
    * web stream). Empty: no analytics is loaded at all.
    */
-  measurementId: "",
+  measurementId: "G-ELRHXXS084",
 };
 
 export const ads = {
