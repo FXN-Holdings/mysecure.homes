@@ -219,6 +219,7 @@ const external = (href: string) => href.startsWith("http");
     margin-top: 6rem;
     background: var(--sf-bg);
     color: var(--sf-ink);
+    font-size: 1rem;
   }
 
   :global(:root[data-theme="dark"]) .sf {
@@ -231,7 +232,7 @@ const external = (href: string) => href.startsWith("http");
   }
 
   .sf :global(p) {
-    font-size: unset;
+    font-size: 1rem;
   }
 
   .sf a {
@@ -282,13 +283,11 @@ const external = (href: string) => href.startsWith("http");
 
   .sf .sf-about {
     color: var(--sf-muted);
-    font-size: 0.9375rem;
     line-height: 1.6;
   }
 
   .sf .sf-status {
     color: var(--sf-muted);
-    font-size: 0.8125rem;
     font-variant-numeric: tabular-nums;
   }
 
@@ -350,7 +349,7 @@ const external = (href: string) => href.startsWith("http");
   .sf-h {
     margin-bottom: 1.25rem;
     color: var(--sf-ink);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 700;
   }
 
@@ -392,7 +391,7 @@ const external = (href: string) => href.startsWith("http");
 
   .sf-key-name {
     padding-top: 1rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 600;
     line-height: 1.25;
   }
@@ -438,7 +437,7 @@ const external = (href: string) => href.startsWith("http");
     display: flex;
     flex-direction: column;
     gap: 0.8rem;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .sf-list a {
@@ -472,22 +471,16 @@ const external = (href: string) => href.startsWith("http");
     padding-top: 2rem;
     border-top: 1px solid var(--sf-line);
     color: var(--sf-muted);
-    font-size: 0.8125rem;
     line-height: 1.6;
   }
 
   .sf .sf-note {
     max-width: 75ch;
-    font-size: 0.8125rem;
   }
 
   .sf-note strong {
     color: var(--sf-ink);
     font-weight: 600;
-  }
-
-  .sf-legalline p {
-    font-size: 0.8125rem;
   }
 
   .sf-legalline {
