@@ -1,0 +1,126 @@
+{
+  "slug": "moes",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "MOES belongs to Wenzhou Morning Electronics, a Chinese switch and socket maker with its own factory. Help comes by email, and the manual for this USB outlet is free to download.",
+  "aboutTitle": "The factory behind MOES",
+  "about": [
+    "Wenzhou Morning Electronics was set up in 2014 and started the MOES name in 2017. It is a member of the Connectivity Standards Alliance, the group that runs the Zigbee and Matter standards.",
+    "Its outlet with USB needs a neutral wire as well as line and ground. Many older switch boxes lack a neutral, but this is an outlet, so you are more likely to find one. Look before you order, and call an electrician if you cannot identify the wires.",
+    "The two AC sockets and the USB ports can be switched separately. The USB-A and USB-C ports share up to 25 watts, which is fine for phones and slow for most laptops."
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "Wenzhou Morning Electronics Co., Ltd",
+      "source": "https://csa-iot.org/member/wenzhou-morning-electronics-co-ltd/"
+    },
+    {
+      "label": "Company founded",
+      "value": "2014",
+      "source": "https://csa-iot.org/member/wenzhou-morning-electronics-co-ltd/"
+    },
+    {
+      "label": "MOES name since",
+      "value": "2017",
+      "source": "https://csa-iot.org/member/wenzhou-morning-electronics-co-ltd/"
+    },
+    {
+      "label": "Outlet wiring",
+      "value": "Neutral required",
+      "source": "https://moeshouse.com/products/wifi-usb-wall-socket-with-type-c-port"
+    },
+    {
+      "label": "USB output",
+      "value": "Up to 25 W in total",
+      "source": "https://moeshouse.com/products/wifi-usb-wall-socket-with-type-c-port"
+    }
+  ],
+  "contactTitle": "Write to MOES",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "General questions",
+      "value": "info@moeshouse.com",
+      "source": "https://moeshouse.com/policies/refund-policy"
+    },
+    {
+      "type": "email",
+      "label": "Service and returns",
+      "value": "service@moeshouse.com",
+      "source": "https://moeshouse.com/policies/refund-policy"
+    },
+    {
+      "type": "form",
+      "label": "Contact form",
+      "value": "MOES contact page",
+      "url": "https://moeshouse.com/pages/contact"
+    }
+  ],
+  "warranty": {
+    "text": "The outlet's page lists two years. The manual excludes units that have been taken apart, damaged or have lost their label. The 60-day return offer covers only orders placed on the MOES site, so an Amazon order goes back through Amazon.",
+    "url": "https://moeshouse.com/policies/refund-policy"
+  },
+  "manualsTitle": "Manual and app for the USB outlet",
+  "manuals": [
+    {
+      "title": "Wi-Fi wall socket WK-US2-TC manual",
+      "url": "https://cdn.shopify.com/s/files/1/0095/4079/6497/files/wifi-usb-wall-socket-with-type-c-port.pdf",
+      "kind": "pdf",
+      "product": "moes-smart-in-wall-outlet-with-usb-a",
+      "note": "Wiring, pairing and warranty terms"
+    },
+    {
+      "title": "Outlet product page with specifications",
+      "url": "https://moeshouse.com/products/wifi-usb-wall-socket-with-type-c-port",
+      "kind": "page",
+      "product": "moes-smart-in-wall-outlet-with-usb-a"
+    },
+    {
+      "title": "MOES app download",
+      "url": "https://moeshouse.com/pages/app-download",
+      "kind": "page"
+    },
+    {
+      "title": "How to find a MOES manual",
+      "url": "https://moeshouse.com/pages/how-to-find-user-manual",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do I have to switch to the MOES app?",
+      "a": "No. The manual recommends it, but the outlet also works in Smart Life and Tuya Smart. If your other devices are already in one of those, keep using it."
+    },
+    {
+      "q": "How do I clear the outlet's old Wi-Fi settings?",
+      "a": "Press and hold its on/off button until the indicator blinks quickly. That wipes the settings and puts the outlet in pairing mode. Your phone needs to be on 2.4 GHz Wi-Fi."
+    },
+    {
+      "q": "Can children switch it on by hand?",
+      "a": "You can stop that. MOES lists a child lock for this model."
+    },
+    {
+      "q": "Can I turn off only the USB ports?",
+      "a": "Yes. They have their own control, separate from the two AC sockets."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MOES outlet product page",
+      "url": "https://moeshouse.com/products/wifi-usb-wall-socket-with-type-c-port"
+    },
+    {
+      "title": "MOES outlet manual",
+      "url": "https://cdn.shopify.com/s/files/1/0095/4079/6497/files/wifi-usb-wall-socket-with-type-c-port.pdf"
+    },
+    {
+      "title": "MOES refund policy",
+      "url": "https://moeshouse.com/policies/refund-policy"
+    },
+    {
+      "title": "Connectivity Standards Alliance: Wenzhou Morning Electronics",
+      "url": "https://csa-iot.org/member/wenzhou-morning-electronics-co-ltd/"
+    }
+  ]
+}

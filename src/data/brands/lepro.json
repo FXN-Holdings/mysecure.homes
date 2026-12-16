@@ -1,0 +1,117 @@
+{
+  "slug": "lepro",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Lighting brand with a US company in Las Vegas and a toll-free support number. Its S1 strip works only with the app called Lepro, not with the older Lepro LampUX app or Smart Life.",
+  "aboutTitle": "Lepro, and the two apps people mix up",
+  "about": [
+    "Lepro sells LED lighting under its own name on lepro.com and through its Amazon store. The manual for the S1 strip lists Lepro Innovation Inc in Las Vegas for the United States, with separate companies for Canada, the UK and Europe. The strips are made in China.",
+    "The brand has two apps in Apple's store. Lepro is the current one and was updated in November 2026. Lepro LampUX dates from an earlier range and was last updated in March 2022. The S1 will not pair with LampUX, so check the name before you download."
+  ],
+  "facts": [
+    {
+      "label": "US company",
+      "value": "Lepro Innovation Inc, Las Vegas",
+      "source": "https://m.media-amazon.com/images/I/91kMU-q9lqL.pdf"
+    },
+    {
+      "label": "App for the S1",
+      "value": "Lepro",
+      "source": "https://www.amazon.com/dp/B0CQR22RP7"
+    },
+    {
+      "label": "Wi-Fi",
+      "value": "2.4 GHz only",
+      "source": "https://www.amazon.com/dp/B0CQR22RP7"
+    },
+    {
+      "label": "S1-5 power",
+      "value": "12 W at 24 V",
+      "source": "https://m.media-amazon.com/images/I/91kMU-q9lqL.pdf"
+    },
+    {
+      "label": "Working temperature",
+      "value": "14 to 104°F",
+      "source": "https://m.media-amazon.com/images/I/91kMU-q9lqL.pdf"
+    }
+  ],
+  "contactTitle": "US phone and email for Lepro",
+  "contactIntro": "These details are printed on the back of the S1 manual, which covers the US version (S1-5-US).",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US support",
+      "value": "1 866-287-2558",
+      "source": "https://m.media-amazon.com/images/I/91kMU-q9lqL.pdf"
+    },
+    {
+      "type": "email",
+      "label": "US support",
+      "value": "cs@lepro.com",
+      "source": "https://m.media-amazon.com/images/I/91kMU-q9lqL.pdf"
+    },
+    {
+      "type": "address",
+      "label": "US company address",
+      "value": "3651 Lindell Road Suite D1048, Las Vegas, NV 89103",
+      "note": "As printed in the manual. Ask by email before you mail anything.",
+      "source": "https://m.media-amazon.com/images/I/91kMU-q9lqL.pdf"
+    }
+  ],
+  "warranty": {
+    "text": "The listing gives one year from the maker. The full warranty wording in the manual is written for Australia and New Zealand, so for a US claim, email support with your order number and ask what they need.",
+    "url": "https://m.media-amazon.com/images/I/91kMU-q9lqL.pdf"
+  },
+  "manualsTitle": "S1 strip manual and app",
+  "manuals": [
+    {
+      "title": "S1 strip light manual (S1-5, S1-10, S1-15, S1-20)",
+      "url": "https://m.media-amazon.com/images/I/91kMU-q9lqL.pdf",
+      "kind": "pdf",
+      "product": "lepro-s1-ai-smart-led-strip-lights-16-4ft",
+      "note": "Lepro's own manual, hosted by Amazon, in several languages"
+    },
+    {
+      "title": "Lepro app for iPhone",
+      "url": "https://apps.apple.com/us/app/lepro/id6443807626",
+      "kind": "page",
+      "product": "lepro-s1-ai-smart-led-strip-lights-16-4ft"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I reset the S1 strip?",
+      "a": "Hold the switch button on the small controller for five seconds. Then add the strip again in the Lepro app."
+    },
+    {
+      "q": "Alexa cannot find the lights. What now?",
+      "a": "Set the strip up in the Lepro app first. Then open the Alexa app and run Discover devices. The manual gives the same advice for Google Home."
+    },
+    {
+      "q": "Where should the controller go for music sync?",
+      "a": "Near the speaker. The microphone is inside the controller, not in your phone. Do not cover the controller with metal objects."
+    },
+    {
+      "q": "Is there a remote in the box?",
+      "a": "No. The strip has a button on its controller, and everything else is done in the app or by voice."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lepro S1 manual",
+      "url": "https://m.media-amazon.com/images/I/91kMU-q9lqL.pdf"
+    },
+    {
+      "title": "S1 strip on Amazon",
+      "url": "https://www.amazon.com/dp/B0CQR22RP7"
+    },
+    {
+      "title": "Lepro app",
+      "url": "https://apps.apple.com/us/app/lepro/id6443807626"
+    },
+    {
+      "title": "Lepro LampUX app",
+      "url": "https://apps.apple.com/us/app/lepro-lampux/id1450361878"
+    }
+  ]
+}

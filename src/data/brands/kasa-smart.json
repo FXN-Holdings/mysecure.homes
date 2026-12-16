@@ -1,0 +1,199 @@
+{
+  "slug": "kasa-smart",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "TP-Link's line of Wi-Fi plugs, switches, bulbs and cameras, run from the Kasa app without a hub. Home support answers by phone at any hour, every day of the week.",
+  "aboutTitle": "Kasa is TP-Link's smart home line",
+  "about": [
+    "Kasa Smart is a product line of TP-Link Systems Inc., the company also known for routers. TP-Link's own fact sheet puts its headquarters in Irvine, California, and says the firm entered the US market in 2008. It began separating from the Chinese company TP-LINK Technologies in 2022, and the Irvine parent company was set up in October 2024. TP-Link says the two no longer have any affiliation.",
+    "TP-Link also runs a second smart home line, Tapo. The two work together: most Kasa devices can be controlled in the Tapo app, with no need to set them up again. Both apps have to be signed in with the same TP-Link ID. Rooms do not carry over, and Kasa Care video plans stay separate from Tapo Care.",
+    "Kasa models change hardware versions often, and TP-Link publishes a US end-of-sale list. The September 2026 edition includes versions of the HS210 and HS220 switches, the KL110 bulb and version 4 of the KD110 doorbell, all with dates in 2026. TP-Link says most owners will not notice, but a warranty claim may be affected because the same model may no longer be in stock. If you need several matching switches, buy them together."
+  ],
+  "facts": [
+    {
+      "label": "Made by",
+      "value": "TP-Link Systems Inc.",
+      "source": "https://www.tp-link.com/us/landing/fact-sheet/"
+    },
+    {
+      "label": "Parent based in",
+      "value": "Irvine, California",
+      "source": "https://www.tp-link.com/us/landing/fact-sheet/"
+    },
+    {
+      "label": "Apps",
+      "value": "Kasa Smart; most devices also work in Tapo",
+      "source": "https://www.tp-link.com/us/support/faq/3614/"
+    },
+    {
+      "label": "Plug and bulb warranty",
+      "value": "2 years",
+      "source": "https://www.tp-link.com/us/support/replacement-warranty/"
+    },
+    {
+      "label": "IFTTT",
+      "value": "Ended August 1, 2026",
+      "source": "https://www.tp-link.com/us/support/faq/5154/"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2008",
+      "text": "TP-Link enters the US market.",
+      "source": "https://www.tp-link.com/us/landing/fact-sheet/"
+    },
+    {
+      "year": "2022",
+      "text": "The split from TP-LINK Technologies of China begins.",
+      "source": "https://www.tp-link.com/us/landing/fact-sheet/"
+    },
+    {
+      "year": "2024",
+      "text": "TP-Link Systems Inc. is set up in Irvine as the global parent company.",
+      "source": "https://www.tp-link.com/us/landing/fact-sheet/"
+    },
+    {
+      "year": "2026",
+      "text": "IFTTT support is switched off for Kasa and Tapo devices.",
+      "source": "https://www.tp-link.com/us/support/faq/5154/"
+    }
+  ],
+  "notesTitle": "Which Kasa plug, switch or camera fits",
+  "notes": [
+    "For a lamp or a fan, the HS103 and EP10 plugs do the basic job: on, off, timers and schedules. Pay for a step up only if you will use it. The KP115 adds energy monitoring, the EP25 adds Apple HomeKit as well, and the KP125M adds Matter. Outdoors, pick the KP401 for one socket or the EP40 for two that switch separately. Both are rated IP64. The KP200 replaces a wall outlet, and the KP303 is a power strip with three controlled outlets and two USB ports.",
+    "Wall switches need more care than plugs. The HS200, HS220 dimmer, KS200 and KS200M motion switch all need a neutral wire and are for single-pole circuits. If two switches control the same light, look at the HS210 kit. Use a dimmer or a smart bulb on a circuit, not both. Among the cameras, the EC70 is an indoor pan and tilt model and the KC420WS is the wired outdoor one. The KD110 doorbell needs existing doorbell wiring. The listings call for 2.4 GHz Wi-Fi, so check that your router has that band switched on."
+  ],
+  "contactTitle": "Getting help with a Kasa device",
+  "contactIntro": "Kasa shares TP-Link's home support line. TP-Link asks you to have the model number ready.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Home and smart home support",
+      "value": "1-866-225-8139",
+      "note": "24 hours a day, 7 days a week",
+      "source": "https://www.tp-link.com/us/support/contact-technical-support/"
+    },
+    {
+      "type": "email",
+      "label": "Email",
+      "value": "support.usa@tp-link.com",
+      "source": "https://www.tp-link.com/us/support/contact-technical-support/"
+    },
+    {
+      "type": "help",
+      "label": "Warranty claims",
+      "value": "Replacement and warranty page",
+      "url": "https://www.tp-link.com/us/support/replacement-warranty/"
+    },
+    {
+      "type": "community",
+      "label": "Owner forum",
+      "value": "TP-Link Community, smart home",
+      "url": "https://community.tp-link.com/us/smart-home"
+    }
+  ],
+  "warranty": {
+    "text": "For purchases from September 1, 2023, TP-Link gives smart plugs, smart lighting and wired cameras two years. The wired doorbell category gets one year, although some doorbell listings say two, so keep your receipt and check with support.",
+    "url": "https://www.tp-link.com/us/support/replacement-warranty/"
+  },
+  "manualsTitle": "Kasa user guides by model",
+  "manuals": [
+    {
+      "title": "HS103 plug user guide",
+      "url": "https://www.tp-link.com/us/document/79770/",
+      "kind": "pdf",
+      "product": "kasa-smart-plug-hs103p2-wi-fi-outlet"
+    },
+    {
+      "title": "KP125M Matter plug user guide",
+      "url": "https://www.tp-link.com/us/document/90312/",
+      "kind": "pdf",
+      "product": "kasa-smart-plug-with-energy-monitoring",
+      "note": "Includes setup through Matter"
+    },
+    {
+      "title": "HS200 light switch user guide",
+      "url": "https://www.tp-link.com/us/document/130221/",
+      "kind": "pdf",
+      "product": "kasa-hs200-smart-light-switch-single-pole"
+    },
+    {
+      "title": "HS220 dimmer user guide",
+      "url": "https://www.tp-link.com/us/document/79373/",
+      "kind": "pdf",
+      "product": "kasa-smart-dimmer-switch-single-pole-neutral-wire-2-4ghz"
+    },
+    {
+      "title": "HS210 three-way switch installation and user guide",
+      "url": "https://www.tp-link.com/us/document/112391/",
+      "kind": "page",
+      "product": "kasa-hs210-smart-3-way-switch-kit"
+    },
+    {
+      "title": "EC70 pan and tilt camera user guide",
+      "url": "https://www.tp-link.com/us/document/99179/",
+      "kind": "pdf",
+      "product": "kasa-ec70-1080p-pan-tilt-indoor-camera"
+    },
+    {
+      "title": "KD110 doorbell user guide",
+      "url": "https://www.tp-link.com/us/document/99792/",
+      "kind": "pdf",
+      "product": "kasa-kd110-2k-smart-video-doorbell-with-chime"
+    },
+    {
+      "title": "Download center, search any model",
+      "url": "https://www.tp-link.com/us/support/download/",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I reset a Kasa HS103 plug?",
+      "a": "Hold the button for 5 seconds, until the light flashes amber and blue, to put the plug back into setup mode. Hold it for 10 seconds, until it flashes amber rapidly, for a full factory reset. The HS200 wall switch uses the same two timings on its reset button."
+    },
+    {
+      "q": "Can I move from the Kasa app to the Tapo app?",
+      "a": "Usually, yes. In the Tapo app, open Me and choose Link Tapo with Kasa, using the same TP-Link ID in both. The KE100 and KE110 are the exceptions. Keep the Kasa app if you need old cloud videos, since those do not move across."
+    },
+    {
+      "q": "Do the Kasa cameras and doorbell work without a plan?",
+      "a": "Yes. The EC70, KC420WS and KD110 can all record to a microSD card, which you buy separately. The KD110 guide gives a limit of 256 GB. Cloud clips are the part that needs a subscription."
+    },
+    {
+      "q": "My IFTTT routines stopped working. What replaces them?",
+      "a": "TP-Link ended IFTTT for Kasa and Tapo on August 1, 2026. It points owners to Smart Actions, the automation section inside its own apps."
+    }
+  ],
+  "sources": [
+    {
+      "title": "TP-Link US technical support",
+      "url": "https://www.tp-link.com/us/support/contact-technical-support/"
+    },
+    {
+      "title": "TP-Link Systems fact sheet",
+      "url": "https://www.tp-link.com/us/landing/fact-sheet/"
+    },
+    {
+      "title": "Linking Kasa devices to the Tapo app",
+      "url": "https://www.tp-link.com/us/support/faq/3614/"
+    },
+    {
+      "title": "End-of-life products, TP-Link US",
+      "url": "https://www.tp-link.com/us/support/faq/3562/"
+    },
+    {
+      "title": "Warranty periods",
+      "url": "https://www.tp-link.com/us/support/replacement-warranty/"
+    },
+    {
+      "title": "IFTTT ending notice",
+      "url": "https://www.tp-link.com/us/support/faq/5154/"
+    }
+  ],
+  "caution": {
+    "title": "Lawsuits that mention the Kasa app",
+    "text": "Florida is one of five states suing TP-Link, the company behind Kasa Smart. Most of the dispute is about Wi-Fi routers, but Florida also says the Kasa Smart app does not properly explain how personal data may be shared. TP-Link denies wrongdoing. You can limit what is at stake by using a separate password for Kasa and turning off location access you do not need.",
+    "url": "https://cyberinsider.com/four-us-states-sue-tp-link-over-router-security-and-china-ties/"
+  }
+}

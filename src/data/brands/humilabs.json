@@ -1,0 +1,88 @@
+{
+  "slug": "humilabs",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "HUMILABS sells dehumidifiers through stores such as Amazon. Its 52-pint model is rated at 16 pints a day in the federal ENERGY STAR test, so size it by the lower number.",
+  "aboutTitle": "Why 52 pints can also mean 16",
+  "about": [
+    "Both figures describe the same machine, model OL20-D068Q. The Amazon listing gives 52 pints a day at 95°F and 90 percent humidity, which is close to a steam room. ENERGY STAR lists 16 pints a day under the standard US test. Compare that second number with other brands.",
+    "ENERGY STAR names the company as Humilabs LLC. We found no working website for it: humilabs.com leads to a page of ads."
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "Humilabs LLC",
+      "source": "https://data.energystar.gov/resource/mgiu-hu4z.json?$q=HUMILABS"
+    },
+    {
+      "label": "Capacity, ENERGY STAR test",
+      "value": "16 pints a day",
+      "source": "https://data.energystar.gov/resource/mgiu-hu4z.json?$q=HUMILABS"
+    },
+    {
+      "label": "Capacity, seller's figure",
+      "value": "52 pints a day at 95°F and 90% humidity",
+      "source": "https://www.amazon.com/dp/B0GWCR89Q8"
+    },
+    {
+      "label": "Refrigerant",
+      "value": "R-290 (propane), 2.5 oz",
+      "source": "https://data.energystar.gov/resource/mgiu-hu4z.json?$q=HUMILABS"
+    },
+    {
+      "label": "App",
+      "value": "Smart Life",
+      "source": "https://www.amazon.com/dp/B0GWCR89Q8"
+    }
+  ],
+  "contactTitle": "Getting help with a HUMILABS unit",
+  "contactIntro": "Start with the store you ordered from, since that is where a return or refund is handled.",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Amazon listing",
+      "value": "HUMILABS OL20-D068Q",
+      "url": "https://www.amazon.com/dp/B0GWCR89Q8"
+    },
+    {
+      "type": "email",
+      "label": "Address in a HUMILABS manual",
+      "value": "ushumilabs@outlook.com",
+      "note": "Printed in the guide for the larger D076E series, not in one for this model",
+      "source": "https://pdf.lowes.com/productdocuments/35c976c1-388f-4df4-91ab-6a75f2f56d2c/71008902.pdf"
+    }
+  ],
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "Is 16 pints a day enough for a basement?",
+      "a": "It depends on size and damp. ENERGY STAR has a sizing chart by floor area and wetness, and says it is better to buy too big than too small. For a wet or large basement, look at a higher rated model."
+    },
+    {
+      "q": "Will it work in a cold basement?",
+      "a": "ENERGY STAR warns that frost can form on the coils below 65°F, which cuts how much water a dehumidifier removes. The listing mentions automatic defrost. Still, check the lowest working temperature with the seller if your space gets cold."
+    },
+    {
+      "q": "Where do I find the exact model number?",
+      "a": "Read the label on the machine. HUMILABS sells several sizes that look alike, and the model number is what lets you look up the tested capacity."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ENERGY STAR listing for OL20-D068Q",
+      "url": "https://www.energystar.gov/productfinder/product/certified-dehumidifiers/details/4639175"
+    },
+    {
+      "title": "ENERGY STAR data for HUMILABS",
+      "url": "https://data.energystar.gov/resource/mgiu-hu4z.json?$q=HUMILABS"
+    },
+    {
+      "title": "HUMILABS dehumidifier on Amazon",
+      "url": "https://www.amazon.com/dp/B0GWCR89Q8"
+    },
+    {
+      "title": "ENERGY STAR dehumidifier sizing",
+      "url": "https://www.energystar.gov/products/dehumidifiers"
+    }
+  ]
+}

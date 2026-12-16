@@ -46,6 +46,8 @@ Preview: <https://dev.mysecure.homes> (hidden from search engines). The main dom
 - Addresses have no trailing slash, as on the old site (`trailingSlash: "never"`): write links as `/about`, not `/about/`. The server sends the slash form to the plain one with a 301. Unknown addresses answer 404.
 - Product lists (17 Dec 2026): page 2 and later (`?page=2`) have their own title and canonical and are in the sitemap; a page past the end goes to the last one. Sorted and filtered views (`sort`, `brand`, `category`, `topic`) are blocked in robots.txt. Author pages are only at `/authors/<slug>`; `/author/<slug>` is a 301.
 - Brand buying notes: `src/data/brand-copy.json`, two paragraphs per brand slug, written from the catalog's product facts (no prices, no testing claims). Update a brand's entry when its products change.
+- Brand profiles: `src/data/brands/<slug>.json` (format in `src/lib/brand-profiles.ts`): background, support contacts, warranty, manuals and questions, each with its source page and the date checked. After editing, run `node scripts/check-brand-profiles.mjs [slug]`; it finds dead links and phone numbers or emails no longer on the maker's page. A brand without a profile keeps the plain page.
+- Brand page layouts: `src/lib/brand-layout.ts` picks one of five from what the brand has (one product, no own website, dated history, many manuals, or none of these).
 - Product photos: use `productImage(url, size)` from `src/lib/product-image.ts`, which asks Amazon's image server for a WebP of that size, rather than the raw `image_url`.
 - Redirects for old addresses are in `astro.config.mjs`. The Pages project, D1 database and R2 bucket still exist, unused.
 

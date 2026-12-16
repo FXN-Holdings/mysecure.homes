@@ -1,0 +1,164 @@
+{
+  "slug": "dreo",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A home comfort brand launched in 2021 and run by Hesung Innovation. It keeps user manuals online by model, and the standard warranty is 12 months from the date you buy.",
+  "aboutTitle": "Who runs Dreo, and what its model numbers mean",
+  "about": [
+    "Dreo's marketing chief told Maddyness in 2025 that a team of engineers launched the brand in 2021. It began with tower fans, heaters and humidifiers and later moved into air conditioners and kitchen appliances. Its US website is owned and operated by Hesung Innovation Corp. and affiliates, including Dreo Incorporated, and it lists an address in Clifton, New Jersey.",
+    "Dreo gives each machine two names, which can make a manual hard to find. The label carries a long code such as DR-HHM005S, while the app and support site use a short one such as 735S. In our list, DR-HDH001S is the 711S dehumidifier, DR-HDH003S is the 733S, and DR-HHM004S is the 524S humidifier. An S on the end marks a smart version. Several humidifiers also exist without it, under their own manuals."
+  ],
+  "facts": [
+    { "label": "Launched", "value": "2021", "source": "https://www.maddyness.com/uk/?p=762489" },
+    {
+      "label": "Run by",
+      "value": "Hesung Innovation Corp.",
+      "source": "https://www.dreo.com/pages/terms-of-service"
+    },
+    { "label": "App", "value": "DREO", "source": "https://support.dreo.com/en" },
+    {
+      "label": "Standard warranty",
+      "value": "12 months",
+      "source": "https://www.dreo.com/pages/warranty-terms-conditions"
+    }
+  ],
+  "caution": {
+    "title": "One Dreo heater has been recalled",
+    "text": "The humidifiers, dehumidifiers and air conditioner on this page are not part of it. Dreo is recalling the DR-HSH015 Whole-Room Heater sold in the US and Canada with date codes 2025/04 to 2026/01. If you own one, check the sticker underneath, stop using it and register for a free replacement, or call 833-820-0887.",
+    "url": "https://www.dreo.com/pages/safety-recall-notice"
+  },
+  "contactTitle": "Dreo help by phone, email or form",
+  "contactIntro": "The support site had no manual posted for the 733S dehumidifier (DR-HDH003S) when we checked. If yours is missing from the box, ask for a copy by email.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Customer service",
+      "value": "(888)290-1688",
+      "note": "Monday to Friday, 9am to 5pm Pacific",
+      "source": "https://www.dreo.com/pages/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "US support",
+      "value": "support@dreo.com",
+      "source": "https://www.dreo.com/pages/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Canada support",
+      "value": "ca-support@dreo.com",
+      "source": "https://www.dreo.com/pages/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "Support request",
+      "value": "Send a request",
+      "url": "https://support.dreo.com/en/support/request"
+    },
+    {
+      "type": "help",
+      "label": "Guides by model",
+      "value": "Dreo Support Center",
+      "url": "https://support.dreo.com/en"
+    },
+    {
+      "type": "address",
+      "label": "Address",
+      "value": "377 Valley Rd, Unit #2686, Clifton, NJ 07013",
+      "source": "https://www.dreo.com/pages/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "Twelve months from purchase, for the original buyer, in the country where the product was bought. Keep the receipt. Without one, Dreo counts from two months after the manufacture date on the label. Purchases from sellers Dreo has not authorized are excluded.",
+    "url": "https://www.dreo.com/pages/warranty-terms-conditions"
+  },
+  "manualsTitle": "User manuals for Dreo air appliances",
+  "manuals": [
+    {
+      "title": "Dehumidifier 711S (DR-HDH001S) manual",
+      "url": "https://resources.dreo-tech.com/app/preSigned202506/91de587dad88c427eb9618fa59759b779.pdf",
+      "kind": "pdf",
+      "product": "dreo-110-pint-smart-dehumidifier"
+    },
+    {
+      "title": "Portable Air Conditioner 318S (DR-HAC008S) manual",
+      "url": "https://resources.dreo-tech.com/app/preSigned202503/200d5304ce77bc49d9819ea1389bdd1d77.pdf",
+      "kind": "pdf",
+      "product": "dreo-portable-air-conditioner-318s"
+    },
+    {
+      "title": "Humidifier 747S (DR-HHM017S) manual",
+      "url": "https://resources.dreo-tech.com/app/preSigned202603/363bf2c374fdf40c485b413eb91fee08d.pdf",
+      "kind": "pdf",
+      "product": "dreo-11l-smart-humidifier-747s"
+    },
+    {
+      "title": "Humidifier 735S (DR-HHM005S) manual",
+      "url": "https://resources.dreo-tech.com/app/preSigned202409/134b200add4b0540b6a7a20a154f47e0ee.pdf",
+      "kind": "pdf",
+      "product": "dreo-dr-hhm005s-11l-smart-humidifier-for-large-rooms"
+    },
+    {
+      "title": "Humidifier 524S (DR-HHM004S) manual",
+      "url": "https://resources.dreo-tech.com/app/preSigned202510/3014dd1b8914f14980b35b60c6ff9835c4.pdf",
+      "kind": "pdf",
+      "product": "dreo-6l-smart-humidifier-for-large-rooms"
+    },
+    {
+      "title": "Humidifier 311S (DR-HHM001S) manual",
+      "url": "https://resources.dreo-tech.com/app/presigned/202402/562c47da210b24e809f4e39c775d92d02.pdf",
+      "kind": "pdf",
+      "product": "dreo-dr-hhm001s-4l-smart-cool-mist-humidifier"
+    },
+    {
+      "title": "Humidifier 306S (DR-HHM006S) manual",
+      "url": "https://resources.dreo-tech.com/app/preSigned202409/138d383c4d4b5c44f596773d852898a815.pdf",
+      "kind": "pdf",
+      "product": "dreo-dr-hhm006s-3l-smart-top-fill-humidifier"
+    },
+    {
+      "title": "Humidifier 409S (DR-HHM009S) manual",
+      "url": "https://resources.dreo-tech.com/app/preSigned202509/29688c86c658cc4d449fa429c52806f45a.pdf",
+      "kind": "pdf",
+      "product": "dreo-smart-humidifier-for-bedroom-baby"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I put the 711S dehumidifier into Wi-Fi pairing mode?",
+      "a": "Turn on Bluetooth on your phone and open the DREO app. Hold the Timer button on the dehumidifier for 5 seconds until the Wi-Fi icon flashes, then tap Add Device and pick DH711S."
+    },
+    {
+      "q": "Can the 711S drain without me emptying the tank?",
+      "a": "Yes, through a hose. It drains by gravity, so no part of the hose may sit higher than the outlet, and Dreo suggests a length of about 3 meters. Without a hose, it goes to standby when the tank is full."
+    },
+    {
+      "q": "My 735S humidifier says it is out of water, but the tank is full. What now?",
+      "a": "Hold the power button for 5 seconds to reset it. If the warning stays, seat the tank squarely on the base and check that the float moves freely. Dreo also suggests letting a filled tank stand for 30 minutes so the pump gets wet."
+    },
+    {
+      "q": "The 318S air conditioner has no power. Is it broken?",
+      "a": "Look at the plug first. It has its own safety cutout, and pressing the RESET button on it restores power after a trip. Then try another grounded outlet."
+    }
+  ],
+  "sources": [
+    { "title": "Dreo contact page", "url": "https://www.dreo.com/pages/contact-us" },
+    {
+      "title": "Dreo warranty terms",
+      "url": "https://www.dreo.com/pages/warranty-terms-conditions"
+    },
+    {
+      "title": "Dreo support: Dehumidifier 711S",
+      "url": "https://support.dreo.com/en/support/product/dh711s/smart"
+    },
+    {
+      "title": "Dreo support: Humidifier 735S",
+      "url": "https://support.dreo.com/en/support/product/hm735s/smart"
+    },
+    {
+      "title": "Dreo support: Air Conditioner 318S",
+      "url": "https://support.dreo.com/en/support/product/ac318s/smart"
+    },
+    { "title": "Maddyness interview with Dreo", "url": "https://www.maddyness.com/uk/?p=762489" }
+  ]
+}

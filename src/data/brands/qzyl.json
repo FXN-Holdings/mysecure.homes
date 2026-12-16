@@ -1,0 +1,58 @@
+{
+  "slug": "qzyl",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "QZYL is a name on Amazon LED strips. No company website turned up, and the listing for this one says it has no warranty.",
+  "aboutTitle": "What we could find on QZYL",
+  "about": [
+    "Very little. QZYL has a store page on Amazon, and the listing gives the brand itself as manufacturer, with no company name or location. The web addresses we tried for the name do not exist.",
+    "With no warranty on offer, your protection is the store's return policy. Unroll the strip and run it on the day it arrives, through every color, before you stick it to anything."
+  ],
+  "facts": [
+    {
+      "label": "Sold through",
+      "value": "QZYL store on Amazon",
+      "source": "https://www.amazon.com/dp/B0CKW418R7"
+    },
+    {
+      "label": "Manufacturer warranty",
+      "value": "None, per the listing",
+      "source": "https://www.amazon.com/dp/B0CKW418R7"
+    },
+    {
+      "label": "Control",
+      "value": "44-key infrared remote",
+      "source": "https://www.amazon.com/dp/B0CKW418R7"
+    }
+  ],
+  "contactTitle": "If the strip fails",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Amazon",
+      "value": "Start a return or contact the seller from your order",
+      "url": "https://www.amazon.com/gp/help/customer/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "The listing states \"No warranty\". Check the return deadline on your order before you install it.",
+    "url": "https://www.amazon.com/dp/B0CKW418R7"
+  },
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "The listing mentions an app. Is there one?",
+      "a": "It is unclear. The title says \"App Control\", but the details list only infrared and a remote, and no app is named. Buy it as a remote-only strip."
+    },
+    {
+      "q": "Some colors are missing. Should I try to repair it?",
+      "a": "Return it if you are still in time. With no maker to supply parts, a faulty strip or control box is not worth chasing after that."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Amazon listing for the 25-foot strip",
+      "url": "https://www.amazon.com/dp/B0CKW418R7"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "slug": "breezome",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Breezome makes humidifiers and space heaters and answers support by email. On the MG07JS, the lowest automatic humidity setting is 55 percent, so read the manual before you rely on it.",
+  "aboutTitle": "Humidifiers, heaters and a Hong Kong trading company",
+  "about": [
+    "Breezome dates itself to 2016. Its contact page names Charm-Bond Trading Co., Limited, with an address in Hong Kong, and the footer also mentions Breezome America Inc. The range is mostly humidifiers and space heaters, plus an ice maker.",
+    "The MG07JS has no app or Wi-Fi in its manual. You set the mist level, timer and target humidity on the front panel. It remembers the last settings while plugged in, but goes back to the defaults once unplugged."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "2016, by its own account",
+      "source": "https://www.breezome.com/p/about-breezome"
+    },
+    {
+      "label": "Company named",
+      "value": "Charm-Bond Trading Co., Limited, Hong Kong",
+      "source": "https://www.breezome.com/p/contact-us-usa"
+    },
+    {
+      "label": "Auto humidity range",
+      "value": "55 to 90 percent",
+      "source": "https://www.dropbox.com/scl/fi/bmak3n8dvot8zckfbbdxm/MG07JS.pdf?rlkey=k57l6nze69xgyl782jvhidgkb&st=9zaw9e76&dl=0"
+    },
+    {
+      "label": "Timer",
+      "value": "Up to 24 hours",
+      "source": "https://www.dropbox.com/scl/fi/bmak3n8dvot8zckfbbdxm/MG07JS.pdf?rlkey=k57l6nze69xgyl782jvhidgkb&st=9zaw9e76&dl=0"
+    },
+    {
+      "label": "Rated power",
+      "value": "22 W",
+      "source": "https://www.dropbox.com/scl/fi/bmak3n8dvot8zckfbbdxm/MG07JS.pdf?rlkey=k57l6nze69xgyl782jvhidgkb&st=9zaw9e76&dl=0"
+    }
+  ],
+  "contactTitle": "Email or web form only",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Customer service",
+      "value": "support@breezome.com",
+      "note": "The company says it replies within 24 business hours",
+      "source": "https://www.breezome.com/p/contact-us-usa"
+    },
+    {
+      "type": "form",
+      "label": "Question form",
+      "value": "Breezome contact page",
+      "url": "https://www.breezome.com/p/contact-us-usa"
+    }
+  ],
+  "warranty": {
+    "text": "One year from the date of purchase. Breezome offers a second year if you register the product within 60 days of buying it.",
+    "url": "https://www.breezome.com/p/warranty-1"
+  },
+  "manualsTitle": "MG07JS manual",
+  "manuals": [
+    {
+      "title": "MG07JS user manual",
+      "url": "https://www.dropbox.com/scl/fi/bmak3n8dvot8zckfbbdxm/MG07JS.pdf?rlkey=k57l6nze69xgyl782jvhidgkb&st=9zaw9e76&dl=0",
+      "kind": "page",
+      "product": "breezome-mg07js-6l-humidifier-with-smart-humidistat",
+      "note": "Opens on Dropbox, where Breezome keeps its manuals"
+    },
+    {
+      "title": "All Breezome manuals",
+      "url": "https://www.breezome.com/pages/user-manual",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I set the MG07JS to 45 percent humidity?",
+      "a": "Not in automatic mode. The manual gives a range of 55 to 90 percent in steps of 5, starting at 65. For a drier target, use the manual mist level with the timer and watch the humidity reading."
+    },
+    {
+      "q": "Why has it stopped with a red light flashing?",
+      "a": "It is either out of water or the small filter at the bottom of the tank is clogged. Refill it, or rinse the filter under the tap. Breezome says to clean that filter at least once a week."
+    },
+    {
+      "q": "How often does the tank need cleaning?",
+      "a": "Empty and clean it every three days. The manual suggests soaking with vinegar and advises against bleach."
+    },
+    {
+      "q": "Is a gurgling sound normal?",
+      "a": "Yes. It is water running from the tank into the base."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MG07JS user manual",
+      "url": "https://www.dropbox.com/scl/fi/bmak3n8dvot8zckfbbdxm/MG07JS.pdf?rlkey=k57l6nze69xgyl782jvhidgkb&st=9zaw9e76&dl=0"
+    },
+    {
+      "title": "Breezome contact page",
+      "url": "https://www.breezome.com/p/contact-us-usa"
+    },
+    {
+      "title": "Breezome warranty page",
+      "url": "https://www.breezome.com/p/warranty-1"
+    },
+    {
+      "title": "About Breezome",
+      "url": "https://www.breezome.com/p/about-breezome"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "slug": "yolink",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "YoLink is the product line of YoSmart. Support is by email at any hour or by US phone on weekdays, and each device has its own long, detailed manual online.",
+  "aboutTitle": "YoSmart's long-range radio system",
+  "about": [
+    "YoSmart released its first YoLink products in November 2019. They are built on LoRa chips from Semtech, and YoSmart adds its own protocol on top. That is why YoLink sensors only talk to YoLink hubs and will not join a Zigbee or Z-Wave hub.",
+    "Sensors never touch your Wi-Fi. Only the hub does, over 2.4 GHz Wi-Fi or an Ethernet cable. YoLink's hub guide puts open-air range at up to a quarter of a mile, with extra hubs suggested for large buildings.",
+    "Some devices can also be paired straight to each other, a feature called Control-D2D. A door sensor can then set off a siren even if the internet or the hub is down. You set it up by hand, and it is not available on every device."
+  ],
+  "facts": [
+    {
+      "label": "Made by",
+      "value": "YoSmart Inc.",
+      "source": "https://apps.apple.com/us/app/yolink/id1457639983"
+    },
+    {
+      "label": "First products",
+      "value": "November 2019",
+      "source": "https://www.nasdaq.com/press-release/semtech-and-yosmart-deliver-advanced-smart-home-automation-solutions-2020-08-26"
+    },
+    {
+      "label": "Radio",
+      "value": "LoRa, from Semtech",
+      "source": "https://www.nasdaq.com/press-release/semtech-and-yosmart-deliver-advanced-smart-home-automation-solutions-2020-08-26"
+    },
+    {
+      "label": "Hub connection",
+      "value": "2.4 GHz Wi-Fi or Ethernet",
+      "source": "https://www.yosmart.com/help/docs/products/YS1603-UC/YS1603-UC_instruction.pdf"
+    },
+    {
+      "label": "Works with",
+      "value": "Alexa, Google, IFTTT, Home Assistant",
+      "source": "https://www.yosmart.com/help/docs/products/YS7704-UC/YS7704-UC_instruction.pdf"
+    }
+  ],
+  "contactTitle": "YoLink support from YoSmart",
+  "contactIntro": "YoSmart says email gets the fastest answer. The model number starts with YS and is printed on the label.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Service",
+      "value": "service@yosmart.com",
+      "note": "Accepts messages 24/7",
+      "source": "https://www.yosmart.com/help/docs/products/YS7103-UC/YS7103-UC_instruction.pdf"
+    },
+    {
+      "type": "phone",
+      "label": "US phone support",
+      "value": "831-292-4831",
+      "note": "Monday to Friday, 9am to 5pm Pacific",
+      "source": "https://www.yosmart.com/help/docs/products/YS7103-UC/YS7103-UC_instruction.pdf"
+    }
+  ],
+  "warranty": {
+    "text": "The manuals give two years for the hub and door sensor, and one year for the siren and the energy plug. You need proof of purchase from an authorized seller. Shipping and handling are not covered.",
+    "url": "https://www.yosmart.com/help/docs/products/YS7704-UC/YS7704-UC_instruction.pdf"
+  },
+  "manualsTitle": "Installation and user guides by YS number",
+  "manuals": [
+    {
+      "title": "YS1603 hub guide",
+      "url": "https://www.yosmart.com/help/docs/products/YS1603-UC/YS1603-UC_instruction.pdf",
+      "kind": "pdf",
+      "product": "yolink-door-and-window-sensor-kit-4-pack-with-hub",
+      "note": "Start here: the hub goes in first"
+    },
+    {
+      "title": "YS7704 door sensor guide",
+      "url": "https://www.yosmart.com/help/docs/products/YS7704-UC/YS7704-UC_instruction.pdf",
+      "kind": "pdf",
+      "product": "yolink-door-and-window-sensor-kit-4-pack-with-hub"
+    },
+    {
+      "title": "YS7103 siren alarm guide",
+      "url": "https://www.yosmart.com/help/docs/products/YS7103-UC/YS7103-UC_instruction.pdf",
+      "kind": "pdf",
+      "product": "yolink-ys7103-smart-security-siren-alarm"
+    },
+    {
+      "title": "YS6614 energy plug guide",
+      "url": "https://www.yosmart.com/help/docs/products/YS6614-UC/YS6614-UC_instruction.pdf",
+      "kind": "pdf",
+      "product": "yolink-smart-energy-plug-with-real-time-monitoring"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does the YS7103 siren run on batteries alone?",
+      "a": "Plan on plugging it in. It comes with a power adapter, and the manual treats the two AA batteries (not included) as backup for a power cut, lasting roughly three days."
+    },
+    {
+      "q": "How loud is the siren, and can I turn it down?",
+      "a": "A switch on the siren offers three levels: 110, 104 and 100 dB. All three are loud, so the manual says to keep it away from head height."
+    },
+    {
+      "q": "What gap does the YoLink door sensor allow?",
+      "a": "The manual lists about 0.71 to 0.89 inch (18 to 22 mm) between the sensor and its magnet. Fit it on the inside of the door."
+    },
+    {
+      "q": "Will a factory reset wipe my automations?",
+      "a": "The door sensor's manual says no. A reset does not remove the device from your account, and your automations stay in place."
+    }
+  ],
+  "sources": [
+    {
+      "title": "YS1603 hub guide",
+      "url": "https://www.yosmart.com/help/docs/products/YS1603-UC/YS1603-UC_instruction.pdf"
+    },
+    {
+      "title": "YS7103 siren guide",
+      "url": "https://www.yosmart.com/help/docs/products/YS7103-UC/YS7103-UC_instruction.pdf"
+    },
+    {
+      "title": "Semtech and YoSmart announcement, 2020",
+      "url": "https://www.nasdaq.com/press-release/semtech-and-yosmart-deliver-advanced-smart-home-automation-solutions-2020-08-26"
+    },
+    {
+      "title": "YS7704 door sensor guide",
+      "url": "https://www.yosmart.com/help/docs/products/YS7704-UC/YS7704-UC_instruction.pdf"
+    }
+  ]
+}

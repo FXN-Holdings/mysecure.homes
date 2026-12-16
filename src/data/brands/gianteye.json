@@ -1,0 +1,45 @@
+{
+  "slug": "gianteye",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "A camera name with no website of its own that we could find. The address gianteye.com holds a parked page, so start with the seller if you need help.",
+  "aboutTitle": "Little is published about Gianteye",
+  "about": [
+    "We could not find a company website or a maker's support page for Gianteye. For a camera that streams through an app, that matters: the app's owner runs the service your video depends on.",
+    "Ask the seller two things before you order. What is the app called, and which company publishes it? Then look the app up in your phone's store and read its privacy policy and the date of its last update."
+  ],
+  "facts": [],
+  "contactTitle": "Who to ask about a Gianteye camera",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Marketplace seller",
+      "value": "Use the contact option on your order",
+      "note": "Quote model CQ40W4S-W43J"
+    }
+  ],
+  "warranty": {
+    "text": "The listing says 2 years from the manufacturer. No terms are published that we could find, so ask the seller who handles a claim after the return period ends."
+  },
+  "faqs": [
+    {
+      "q": "Is gianteye.com the maker's website?",
+      "a": "It shows no products or support, only a parked page. Do not enter order or payment details there if that changes, unless the seller confirms the address."
+    },
+    {
+      "q": "What should I do in the first few weeks?",
+      "a": "Set up every camera while you can still send the kit back. Check alerts, night video and playback from the memory card, and let the batteries run through a few cloudy days."
+    },
+    {
+      "q": "Is gianteye.cn the same company?",
+      "a": "It does not appear to be. That site sells professional camera parts from brands such as Axis and Bosch, and we saw no home solar cameras on it."
+    }
+  ],
+  "manuals": [],
+  "sources": [
+    {
+      "title": "gianteye.cn",
+      "url": "https://www.gianteye.cn/en/"
+    }
+  ]
+}

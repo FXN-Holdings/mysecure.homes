@@ -43,7 +43,7 @@ Most competing content in this space is single-retailer affiliate blogging. MySe
 ## Evidence on Hand
 
 - Real content: 64 published articles with real cover images, ~134 real brands and their real tracked products, prices, and retailers, synced from the live AtroPIM catalog. No fabricated testimonials, reviews, or demo placeholder content should be introduced.
-- Per-brand FAQ copy, stat strip (products tracked, categories, price range, retailers compared), and related-brands are computed from real catalog data, not hand-written per brand — this pattern should be preserved rather than replaced with static copy.
+- Brand prices, product counts, stores and related brands are computed from real catalog data. Background, contacts, manuals and questions come from researched profiles in `src/data/brands/`, each fact with its source (since 17 Dec 2026).
 
 ## Product Principles
 

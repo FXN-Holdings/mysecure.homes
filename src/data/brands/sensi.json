@@ -1,0 +1,142 @@
+{
+  "slug": "sensi",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Sensi thermostats are made by Copeland, a century-old heating and cooling parts company. Support answers the phone seven days a week, and both models here carry a three-year warranty.",
+  "aboutTitle": "A thermostat from a compressor maker",
+  "about": [
+    "Copeland makes compressors and controls for heating, cooling and refrigeration, the parts inside the equipment a thermostat switches on. Edmund Copeland founded it in 1921. Emerson Electric later bought it and ran it as Emerson Climate Technologies.",
+    "In 2023 the business became a separate company again under its old name, with the investment firm Blackstone as majority owner. Older Sensi boxes, manuals and web links may still say Emerson or White-Rodgers. They refer to the same product line.",
+    "The current Sensi range also includes the Lite and the newer Touch 2. Manuals and support pages for the ST55 and the first Touch, the ST75, remain online."
+  ],
+  "facts": [
+    {
+      "label": "Maker",
+      "value": "Copeland LP",
+      "source": "https://sensi.copeland.com/en-us/contact-us"
+    },
+    {
+      "label": "Company founded",
+      "value": "1921",
+      "source": "https://www.copeland.com/en-us/about-us"
+    },
+    {
+      "label": "Warranty",
+      "value": "3 years, self-installed or not",
+      "source": "https://sensi.copeland.com/en-us/legal/sensi-warranty"
+    },
+    {
+      "label": "ST55 batteries",
+      "value": "2 AA alkaline",
+      "source": "https://sensi.copeland.com/en-us/support/how-do-i-replace-the-batteries-on-a-sensi-wi-fi-thermostat"
+    },
+    {
+      "label": "Wi-Fi",
+      "value": "2.4 GHz",
+      "source": "https://media.copeland.com/9965267c-e993-44e9-8551-b2210101fb88/4849238.pdf"
+    }
+  ],
+  "contactTitle": "Talk to Sensi support, weekends included",
+  "contactIntro": "The model number is on the back of the thermostat's front cover. Pull the cover straight off to read it.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Sensi support",
+      "value": "888-605-7131",
+      "note": "Closed on US holidays",
+      "source": "https://sensi.copeland.com/en-us/contact-us"
+    },
+    {
+      "type": "hours",
+      "label": "Phone hours",
+      "value": "Monday to Friday 7am to 7pm, Saturday and Sunday 8am to 5pm, Central time",
+      "source": "https://sensi.copeland.com/en-us/contact-us"
+    },
+    {
+      "type": "help",
+      "label": "Help articles",
+      "value": "Wiring, Wi-Fi and reset guides",
+      "url": "https://sensi.copeland.com/en-us/support"
+    }
+  ],
+  "warranty": {
+    "text": "Three years for the ST55 and ST75 bought in a store or online. The term is the same whether you or a contractor fitted it.",
+    "url": "https://sensi.copeland.com/en-us/legal/sensi-warranty"
+  },
+  "manualsTitle": "ST55 and ST75 guides",
+  "manuals": [
+    {
+      "title": "ST55 installation guide",
+      "url": "https://media.copeland.com/9965267c-e993-44e9-8551-b2210101fb88/4849238.pdf",
+      "kind": "pdf",
+      "product": "sensi-smart-thermostat-with-wi-fi-and-alexa-integration",
+      "note": "Also covers 1F87U-42WF"
+    },
+    {
+      "title": "Sensi smart thermostat: using it without the app",
+      "url": "https://media.copeland.com/bfc1e5ef-5156-4617-b9ae-b16b0105589b/R-5029%20-%20Sensi%20Smart%20Thermostat%20Manual%20Operation.pdf",
+      "kind": "pdf",
+      "product": "sensi-smart-thermostat-with-wi-fi-and-alexa-integration"
+    },
+    {
+      "title": "ST75 Touch installation guide",
+      "url": "https://media.copeland.com/dc3459e4-37ae-4670-9108-b16b0106589d/R-5021%20-%20Sensi%20Touch%20Thermostat%20Installation%20Guide.pdf",
+      "kind": "pdf",
+      "product": "sensi-touch-st75-smart-thermostat"
+    },
+    {
+      "title": "Sensi Touch: using it without the app",
+      "url": "https://media.copeland.com/6f791f23-508f-4b75-898c-b16b01075780/R-5030%20-%20Sensi%20Touch%20Thermostat%20Manual%20Operation%20Guide.pdf",
+      "kind": "pdf",
+      "product": "sensi-touch-st75-smart-thermostat"
+    },
+    {
+      "title": "App navigation and scheduling guide",
+      "url": "https://media.copeland.com/f2a325e9-6ef8-4584-8cf3-b16b01065887/R-5031-2%20-%20Sensi%20Nav%20and%20Scheduling%20Guide.pdf",
+      "kind": "pdf"
+    },
+    {
+      "title": "All Sensi manuals",
+      "url": "https://sensi.copeland.com/en-us/support/sensi-manuals",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When does the standard Sensi need a C-wire after all?",
+      "a": "With heat-only, cool-only, heat pump and zoned systems, according to Sensi's compatibility chart. It also needs one if you want to use Apple HomeKit. A normal furnace plus air conditioner can run without it."
+    },
+    {
+      "q": "Will a Sensi work with electric baseboard heaters on line voltage?",
+      "a": "No. The chart rules out line voltage and millivolt systems for every Sensi model, along with communicating systems that use a maker's own wiring."
+    },
+    {
+      "q": "How do I factory reset each model?",
+      "a": "On the ST55, hold the up arrow, down arrow and Fan buttons together until the screen flashes and restarts. On the ST75, tap Menu, then About thermostat, then Factory Reset. You will have to join it to Wi-Fi again."
+    },
+    {
+      "q": "What happens to the Wi-Fi when I change the batteries?",
+      "a": "The ST55 should reconnect by itself within one to five minutes. Use two fresh AA alkaline batteries, and wait for the screen to go blank before putting them in."
+    }
+  ],
+  "sources": [
+    { "title": "Sensi contact page", "url": "https://sensi.copeland.com/en-us/contact-us" },
+    {
+      "title": "Sensi warranty table",
+      "url": "https://sensi.copeland.com/en-us/legal/sensi-warranty"
+    },
+    {
+      "title": "C-wire guide and compatibility chart",
+      "url": "https://sensi.copeland.com/en-us/support/what-is-a-common-wire"
+    },
+    {
+      "title": "How to reset a Sensi",
+      "url": "https://sensi.copeland.com/en-us/support/reset-sensi"
+    },
+    { "title": "Copeland company history", "url": "https://www.copeland.com/en-us/about-us" },
+    {
+      "title": "ABF Journal on the 2023 sale by Emerson",
+      "url": "https://www.abfjournal.com/blackstone-completes-acquisition-of-copeland-formerly-emerson-climate-technologies/"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "slug": "ecobee",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Toronto thermostat maker, owned by Generac since 2021. You can phone its support team seven days a week, and its devices carry a three-year limited warranty.",
+  "aboutTitle": "A thermostat company that began with a cold house in Toronto",
+  "about": [
+    "Stuart Lombard started ecobee in 2007. The company tells the story this way: he tried to program his own thermostat to save energy during a family vacation, and came home to a freezing house. The first ecobee thermostat followed in 2008. Amazon was backing the company by 2018.",
+    "Generac, the American maker of home generators, bought ecobee in December 2021. The office is still in Toronto, and the product range now takes in a wired doorbell camera as well as thermostats and sensors.",
+    "The security side runs on a paid plan called ecobee Smart Security. The thermostat itself does not need it, but several sensor features do. Pausing the heating when a window is left open is one of them."
+  ],
+  "facts": [
+    {
+      "label": "Started",
+      "value": "2007, by Stuart Lombard",
+      "source": "https://www.ecobee.com/en-us/about/"
+    },
+    {
+      "label": "Owner",
+      "value": "Generac, since 2021",
+      "source": "https://www.ecobee.com/en-us/about/"
+    },
+    {
+      "label": "Head office",
+      "value": "Toronto, Canada",
+      "source": "https://en.wikipedia.org/wiki/Ecobee"
+    },
+    {
+      "label": "Sensor battery",
+      "value": "CR2477 (door and window sensor)",
+      "source": "https://www.ecobee.com/en-us/sensors/smart-door-window-sensor/"
+    },
+    {
+      "label": "Sensor range",
+      "value": "Up to 60 ft from the thermostat",
+      "source": "https://www.ecobee.com/en-us/sensors/smart-temperature-occupancy-sensor/"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2007",
+      "text": "Stuart Lombard founds the company.",
+      "source": "https://www.ecobee.com/en-us/about/"
+    },
+    {
+      "year": "2008",
+      "text": "The first thermostat, the ecobee Smart, comes out.",
+      "source": "https://en.wikipedia.org/wiki/Ecobee"
+    },
+    {
+      "year": "2020",
+      "text": "Door and window sensors arrive, along with an indoor camera.",
+      "source": "https://en.wikipedia.org/wiki/Ecobee"
+    },
+    {
+      "year": "2021",
+      "text": "Generac completes its purchase of ecobee.",
+      "source": "https://en.wikipedia.org/wiki/Ecobee"
+    },
+    {
+      "year": "2023",
+      "text": "A wired doorbell camera joins the range.",
+      "source": "https://en.wikipedia.org/wiki/Ecobee"
+    }
+  ],
+  "contactTitle": "Call or write to ecobee",
+  "contactIntro": "Homeowners and installers have separate numbers. Hours are given by ecobee in Eastern time.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Homeowners, toll free",
+      "value": "1-877-932-6233",
+      "note": "Monday to Friday 9am to 10pm, weekends 9am to 9pm ET",
+      "source": "https://www.ecobee.com/en-us/contact/"
+    },
+    {
+      "type": "phone",
+      "label": "From outside North America",
+      "value": "1-647-428-2220",
+      "source": "https://www.ecobee.com/en-us/contact/"
+    },
+    {
+      "type": "phone",
+      "label": "Contractors and installers",
+      "value": "1-866-518-6740",
+      "note": "Monday to Friday, 8am to 10pm ET",
+      "source": "https://www.ecobee.com/en-us/contact/"
+    },
+    {
+      "type": "form",
+      "label": "Send a message",
+      "value": "ecobee contact page",
+      "url": "https://www.ecobee.com/en-us/contact/"
+    },
+    {
+      "type": "help",
+      "label": "Support articles",
+      "value": "ecobee help center",
+      "url": "https://support.ecobee.com/s/"
+    }
+  ],
+  "warranty": {
+    "text": "Three-year limited warranty on ecobee devices. For the Smart Thermostat Enhanced, ecobee says this becomes five years when a professional installs it.",
+    "url": "https://www.ecobee.com/en-us/smart-thermostats/smart-thermostat-enhanced/"
+  },
+  "manualsTitle": "Wiring diagrams and setup guides",
+  "manuals": [
+    {
+      "title": "Smart Thermostat Premium quick start guide",
+      "url": "https://storage.googleapis.com/article_attachments/ST_Premium_QSG_Digital_US_20220404.pdf",
+      "kind": "pdf",
+      "product": "ecobee-smart-thermostat-premium-with-smartsensor"
+    },
+    {
+      "title": "Smart Thermostat Enhanced quick start guide",
+      "url": "https://storage.googleapis.com/article_attachments/ST_Enhanced_QSG_Digital_US_20220406.pdf",
+      "kind": "pdf",
+      "product": "ecobee-smart-thermostat-enhanced"
+    },
+    {
+      "title": "Enhanced wiring with the Power Extender Kit",
+      "url": "https://assets.ctfassets.net/a3qyhfznts9y/20Td6O2mzVx18bzkga3hNy/df3727132c2a9fd81d9ea7c0016d1adb/Smart_Thermostat-Enhanced_PEK_Conventional.pdf",
+      "kind": "pdf",
+      "product": "ecobee-smart-thermostat-enhanced",
+      "note": "For homes without a C-wire"
+    },
+    {
+      "title": "ecobee3 lite installation guide",
+      "url": "https://storage.googleapis.com/article_attachments/ecobee3lite_installation_guide.pdf",
+      "kind": "pdf",
+      "product": "ecobee3-lite-smart-thermostat-wifi-works-with-siri"
+    },
+    {
+      "title": "SmartSensor installation guide",
+      "url": "https://storage.googleapis.com/article_attachments/Install-your-SmartSensor.pdf",
+      "kind": "pdf",
+      "product": "ecobee-smartsensor-temperature-and-occupancy-sensor-2-pack"
+    },
+    {
+      "title": "Door and window sensor installation guide",
+      "url": "https://storage.googleapis.com/article_attachments/SmartSensorDoorAndWindow_WebManual.pdf",
+      "kind": "pdf",
+      "product": "ecobee-smart-sensor-for-doors-windows"
+    },
+    {
+      "title": "Every ecobee guide and wiring diagram",
+      "url": "https://support.ecobee.com/s/articles/download-documents-included-with-your-ecobee-device",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do the door and window sensors work on their own?",
+      "a": "No. They pair with an ecobee device, which can be a thermostat, the SmartCamera or the wired doorbell camera. Home monitoring and the feature that pauses your heating or cooling when a door stays open also need a Smart Security plan."
+    },
+    {
+      "q": "Which reset should I use before I move out?",
+      "a": "Choose Reset Registration. It removes your account but keeps the heating and cooling setup for the next person. Reset All also wipes the equipment settings, and ecobee warns that a technician may be needed to put them back. Both are in the main menu under Settings, then Reset."
+    },
+    {
+      "q": "Can the ecobee3 lite join a 5 GHz network?",
+      "a": "Go by ecobee's support page, which names the Premium, the Enhanced and the older SmartThermostat with voice control as its only 5 GHz models. Connect the 3 lite to the 2.4 GHz band."
+    },
+    {
+      "q": "Is the ecobee3 lite able to tell when a room is occupied?",
+      "a": "Not by itself, because it has no built-in occupancy sensor. Pair a SmartSensor with it and you can use the features that respond to people being home."
+    }
+  ],
+  "sources": [
+    { "title": "ecobee contact page", "url": "https://www.ecobee.com/en-us/contact/" },
+    { "title": "The ecobee story", "url": "https://www.ecobee.com/en-us/about/" },
+    {
+      "title": "Documents included with ecobee devices",
+      "url": "https://support.ecobee.com/s/articles/download-documents-included-with-your-ecobee-device"
+    },
+    {
+      "title": "Resetting an ecobee thermostat",
+      "url": "https://support.ecobee.com/s/articles/Resetting-your-ecobee-thermostat"
+    },
+    {
+      "title": "Thermostat Wi-Fi setup and troubleshooting",
+      "url": "https://support.ecobee.com/s/articles/Wi-Fi-FAQ-Setup-Guide-and-Troubleshooting"
+    },
+    { "title": "ecobee on Wikipedia", "url": "https://en.wikipedia.org/wiki/Ecobee" }
+  ]
+}

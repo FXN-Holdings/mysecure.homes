@@ -1,0 +1,158 @@
+{
+  "slug": "sonos",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Sonos is a US speaker company from Santa Barbara, California. Its speakers need Wi-Fi and the Sonos app for setup, even if you only plan to play music over Bluetooth.",
+  "aboutTitle": "From Rincon Audio to the Era speakers",
+  "about": [
+    "The company was founded in 2002 as Rincon Audio and took the name Sonos in 2004. It is based in Santa Barbara and its shares trade on Nasdaq as SONO. Home speakers that play in step across rooms are still the core of what it sells.",
+    "Both speakers we list, the Era 100 and the Era 300, came out in March 2023.",
+    "Software is the part of Sonos with the rougher history. A redesigned app released in May 2024 dropped features such as alarms and the sleep timer, and drew complaints about accessibility. The chief executive apologized that July and left in January 2025. Tom Conrad took over, first as interim chief and then for good in July 2025. A new version of the app, part of a release named Sonos 27, began to roll out in September 2026."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "2002, as Rincon Audio",
+      "source": "https://en.wikipedia.org/wiki/Sonos"
+    },
+    {
+      "label": "Headquarters",
+      "value": "Santa Barbara, California",
+      "source": "https://en.wikipedia.org/wiki/Sonos"
+    },
+    {
+      "label": "Stock ticker",
+      "value": "SONO on Nasdaq",
+      "source": "https://en.wikipedia.org/wiki/Sonos"
+    },
+    {
+      "label": "Warranty",
+      "value": "One year from purchase",
+      "source": "https://www.sonos.com/legal/terms-of-use"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2002",
+      "text": "Founded under the name Rincon Audio.",
+      "source": "https://en.wikipedia.org/wiki/Sonos"
+    },
+    {
+      "year": "2004",
+      "text": "Renamed Sonos in May.",
+      "source": "https://en.wikipedia.org/wiki/Sonos"
+    },
+    {
+      "year": "2023",
+      "text": "Era 100 and Era 300 go on sale.",
+      "source": "https://en.wikipedia.org/wiki/Sonos"
+    },
+    {
+      "year": "2024",
+      "text": "The new app draws heavy criticism and an apology from the chief executive.",
+      "source": "https://en.wikipedia.org/wiki/Sonos"
+    },
+    {
+      "year": "2025",
+      "text": "Tom Conrad becomes chief executive.",
+      "source": "https://en.wikipedia.org/wiki/Sonos"
+    }
+  ],
+  "contactTitle": "Talk to Sonos",
+  "contactIntro": "Sonos shows slightly different hours on different pages. Those below come from its worldwide contact list.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US support",
+      "value": "(800) 680-2345",
+      "source": "https://support.sonos.com/en-us/contact-global"
+    },
+    {
+      "type": "hours",
+      "label": "US phone hours",
+      "value": "Every day, 9:00 am to 11:00 pm Eastern",
+      "source": "https://support.sonos.com/en-us/contact-global"
+    },
+    {
+      "type": "chat",
+      "label": "Chat and other options",
+      "value": "Contact Sonos",
+      "url": "https://support.sonos.com/en-us/contact"
+    }
+  ],
+  "warranty": {
+    "text": "Sonos covers defects in materials and workmanship for one year from the original purchase. The terms are in section 10 of its terms of use, not on a separate warranty page.",
+    "url": "https://www.sonos.com/legal/terms-of-use"
+  },
+  "manualsTitle": "Era 100 and Era 300 guides",
+  "manuals": [
+    {
+      "title": "Era 100 user guide",
+      "url": "https://www.sonos.com/guides/era100",
+      "kind": "page",
+      "product": "sonos-era-100-wireless-smart-speaker-with-alexa"
+    },
+    {
+      "title": "Era 100 quick start",
+      "url": "https://www.sonos.com/pdfs/quickstart/sonosera-100.pdf",
+      "kind": "pdf",
+      "product": "sonos-era-100-wireless-smart-speaker-with-alexa"
+    },
+    {
+      "title": "Set up the Era 100",
+      "url": "https://support.sonos.com/en-us/article/set-up-your-sonos-era-100",
+      "kind": "page",
+      "product": "sonos-era-100-wireless-smart-speaker-with-alexa"
+    },
+    {
+      "title": "Era 300 user guide",
+      "url": "https://www.sonos.com/guides/era300",
+      "kind": "page",
+      "product": "sonos-era-300-smart-speaker-with-dolby-atmos"
+    },
+    {
+      "title": "Era 300 quick start",
+      "url": "https://www.sonos.com/pdfs/quickstart/sonosera-300.pdf",
+      "kind": "pdf",
+      "product": "sonos-era-300-smart-speaker-with-dolby-atmos"
+    },
+    {
+      "title": "Touch controls and the microphone switch",
+      "url": "https://support.sonos.com/en-us/article/using-touch-controls-on-sonos-products",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I make sure an Era speaker is not listening?",
+      "a": "Use the switch on the back, which cuts the microphone. The voice button on top only turns the assistant on and off."
+    },
+    {
+      "q": "Can I plug in a turntable or a network cable?",
+      "a": "Yes, with a Sonos adapter in the USB-C port. The Line-In Adapter adds a 3.5 mm input. The Combo Adapter adds that and an Ethernet port."
+    },
+    {
+      "q": "I bought a used Era. How do I clear it?",
+      "a": "Unplug it, then hold the Bluetooth button while you plug it back in. Keep holding until the light flashes orange and white. It flashes green when it is ready to set up. Sonos does not advise this as a fix for ordinary faults."
+    },
+    {
+      "q": "What do I need for Alexa on the Era 100?",
+      "a": "The Alexa app and the Sonos skill, on top of the Sonos app. Sonos also has its own voice control for music, which you can pick instead."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sonos contact numbers by country",
+      "url": "https://support.sonos.com/en-us/contact-global"
+    },
+    { "title": "Sonos on Wikipedia", "url": "https://en.wikipedia.org/wiki/Sonos" },
+    {
+      "title": "Sonos terms, with the warranty",
+      "url": "https://www.sonos.com/legal/terms-of-use"
+    },
+    {
+      "title": "Reset a Sonos product",
+      "url": "https://support.sonos.com/en-us/article/reset-your-sonos-product"
+    }
+  ]
+}

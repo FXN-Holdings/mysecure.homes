@@ -1,0 +1,124 @@
+{
+  "slug": "litokam",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A camera brand from 2021 with a US phone line, live chat and an online manual. Its app goes by a different name, Littlelf Smart.",
+  "aboutTitle": "Indoor cameras first, outdoor later",
+  "about": [
+    "litokam dates from 2021. It began with indoor cameras and has since moved outdoors. By its own count it sold 2,175,430 cameras between 2021 and 2023.",
+    "The indoor camera on our site is the LF-C1t, which litokam also calls the C1. When you search an app store, look for Littlelf Smart. That is the app litokam links to and the one its manual shows."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "2021",
+      "source": "https://litokam.com/pages/about-litokam"
+    },
+    {
+      "label": "App",
+      "value": "Littlelf Smart",
+      "source": "https://app.litokam.com/user-manual/c1/index.html"
+    },
+    {
+      "label": "LF-C1t Wi-Fi",
+      "value": "2.4 GHz only",
+      "source": "https://app.litokam.com/user-manual/c1/index.html"
+    },
+    {
+      "label": "Storage",
+      "value": "microSD card or paid cloud plan",
+      "source": "https://app.litokam.com/user-manual/c1/index.html"
+    }
+  ],
+  "contactTitle": "Getting hold of litokam",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US and Canada, toll-free",
+      "value": "1 (866)722-6296",
+      "source": "https://app.litokam.com/user-manual/c1/index.html"
+    },
+    {
+      "type": "hours",
+      "label": "Phone hours",
+      "value": "Mon-Sun: 11:00 AM- 6:30 PM",
+      "note": "The manual lists the number under Pacific time.",
+      "source": "https://app.litokam.com/user-manual/c1/index.html"
+    },
+    {
+      "type": "email",
+      "label": "Support",
+      "value": "support@litokam.com",
+      "source": "https://app.litokam.com/user-manual/c1/index.html"
+    },
+    {
+      "type": "chat",
+      "label": "Live chat",
+      "value": "Inside the Littlelf Smart app",
+      "note": "Tap Live Chat at the top of the home screen."
+    }
+  ],
+  "warranty": {
+    "text": "The C1 manual gives a 12-month limited warranty and 30 days for returns. Orders from litokam's own shop follow its returns page: ask for approval first, because parcels sent back without it are refused.",
+    "url": "https://app.litokam.com/user-manual/c1/index.html"
+  },
+  "manuals": [
+    {
+      "title": "C1 (LF-C1t) online manual",
+      "url": "https://app.litokam.com/user-manual/c1/index.html",
+      "kind": "page",
+      "product": "indoor-security-camera-with-night-vision-and-alexa-integration"
+    },
+    {
+      "title": "How to fit a microSD card in the P1 or C1",
+      "url": "https://litokam.com/blogs/how-tos/5-simple-steps-to-install-an-sd-card-for-your-litokam-p1-c1-camera",
+      "kind": "page",
+      "product": "indoor-security-camera-with-night-vision-and-alexa-integration"
+    },
+    {
+      "title": "litokam manuals and app download",
+      "url": "https://litokam.com/pages/user-manual",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "The card is in. Why is nothing being saved?",
+      "a": "Recording has to be switched on. Open the live view, tap the three dots, choose Recording Settings and turn on Local Recording. Then pick Event Recording for motion only, or Non-Stop to record all the time."
+    },
+    {
+      "q": "How do I fix a litokam camera that shows as offline?",
+      "a": "Check that your Wi-Fi is working and that the camera is within 20 meters of the router. Restart the router, reset the camera and add it to the app again. For a steady red light, unplug the camera for 3 minutes, plug it in and hold reset for 5 seconds."
+    },
+    {
+      "q": "My router has one name for both Wi-Fi bands. Is that a problem?",
+      "a": "It can be. The LF-C1t cannot use 5 GHz. litokam suggests giving the two bands separate names and joining your phone to the 2.4 GHz one while you set the camera up."
+    },
+    {
+      "q": "Can I watch motion clips without a subscription?",
+      "a": "Yes, with a microSD card in the camera. With neither a card nor a cloud plan you get still pictures of motion events, not video."
+    }
+  ],
+  "sources": [
+    {
+      "title": "litokam C1 manual",
+      "url": "https://app.litokam.com/user-manual/c1/index.html"
+    },
+    {
+      "title": "About litokam",
+      "url": "https://litokam.com/pages/about-litokam"
+    },
+    {
+      "title": "litokam returns and refunds",
+      "url": "https://litokam.com/pages/return-and-refund"
+    },
+    {
+      "title": "litokam: camera offline",
+      "url": "https://litokam.com/blogs/how-tos/how-to-diagnose-and-resolve-when-the-litokam-camera-is-offline"
+    },
+    {
+      "title": "litokam user manual page",
+      "url": "https://litokam.com/pages/user-manual"
+    }
+  ]
+}

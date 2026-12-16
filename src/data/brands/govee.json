@@ -1,0 +1,172 @@
+{
+  "slug": "govee",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A lighting company started in 2017 that also makes Wi-Fi plugs. One app, Govee Home, runs everything listed here. Its own warranty only covers items bought direct from Govee.",
+  "aboutTitle": "Light strips first, plugs second",
+  "about": [
+    "Govee was set up in January 2017 by Wu Wenlong, who had been chief technology officer at the charger maker Anker. It made its name with LED strips that react to music, the first of which came out in 2018. Anker later bought a small stake in the company, a little over 1 percent.",
+    "The company began preparing for a stock market listing in May 2025. It says it now sells in more than 80 countries and regions. Heaters, purifiers and other appliances carry a second name, GoveeLife, and the two share a support team.",
+    "Where you buy matters more than usual here. Govee's policy sends anyone who bought from another shop, Amazon and Walmart included, back to that seller for returns and faults."
+  ],
+  "facts": [
+    {
+      "label": "Started",
+      "value": "January 2017",
+      "source": "https://kr-asia.com/from-anker-to-ipo-how-govees-founder-turned-light-strips-into-a-global-brand"
+    },
+    {
+      "label": "Founder",
+      "value": "Wu Wenlong, formerly of Anker",
+      "source": "https://kr-asia.com/from-anker-to-ipo-how-govees-founder-turned-light-strips-into-a-global-brand"
+    },
+    {
+      "label": "App",
+      "value": "Govee Home",
+      "source": "https://us.govee.com/pages/contact-us"
+    },
+    {
+      "label": "Sister brand",
+      "value": "GoveeLife (appliances)",
+      "source": "https://us.govee.com/policies/refund-policy"
+    },
+    {
+      "label": "Warranty",
+      "value": "12 months when bought from Govee",
+      "source": "https://us.govee.com/policies/refund-policy"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2017",
+      "text": "Wu Wenlong leaves Anker and starts Govee.",
+      "source": "https://kr-asia.com/from-anker-to-ipo-how-govees-founder-turned-light-strips-into-a-global-brand"
+    },
+    {
+      "year": "2018",
+      "text": "The first music-reactive light strip goes on sale.",
+      "source": "https://kr-asia.com/from-anker-to-ipo-how-govees-founder-turned-light-strips-into-a-global-brand"
+    },
+    {
+      "year": "2021",
+      "text": "Anker invests in the company.",
+      "source": "https://kr-asia.com/from-anker-to-ipo-how-govees-founder-turned-light-strips-into-a-global-brand"
+    },
+    {
+      "year": "2024",
+      "text": "Govee and GoveeLife smart space heaters are recalled in the US and Canada.",
+      "source": "https://www.cpsc.gov/Recalls/2025/GoveeLife-and-Govee-Smart-Electric-Space-Heaters-Recalled-Due-to-Fire-and-Burn-Hazards-Imported-by-Govee"
+    }
+  ],
+  "notesTitle": "Sorting out the Govee model numbers",
+  "notes": [
+    "For strips, look for three things: RGB or RGBIC, the radio, and the length. RGB strips such as the H6159, H6110 and H615C show one color at a time along the whole strip. RGBIC strips show several at once. The H617A and H6147 are Bluetooth only, so they have no voice control and cannot be reached when you are out. Choose a Wi-Fi model such as the H618F or H619E if you want Alexa or Google Assistant. The H61E1 and the 9.8-foot COB strip (H61E5) add Matter. None of the indoor strips belong outside or near water.",
+    "With plugs, start with how many sockets you need. The H5080 runs one outlet at up to 15 amps, the H5082 gives two sockets you can switch separately, and the H5086 adds energy monitoring. The H5083 is a round single plug. All of them need 2.4 GHz Wi-Fi. If a lamp already has a standard bulb socket, the H6008 color bulb may be simpler than a plug, since it also dims. The H6167 is a short strip made for the back of a 40 to 50 inch TV."
+  ],
+  "caution": {
+    "title": "Own a Govee space heater? Check the recall",
+    "text": "In November 2024 about 512,500 Govee and GoveeLife smart space heaters were recalled in the US because they can overheat. The models are H7130 to H7135. Stop using the heater, unplug it and claim a refund at recall.goveelife.com/heater-recall or on 833-772-5360. The lights and plugs on this page are not part of it.",
+    "url": "https://www.cpsc.gov/Recalls/2025/GoveeLife-and-Govee-Smart-Electric-Space-Heaters-Recalled-Due-to-Fire-and-Burn-Hazards-Imported-by-Govee"
+  },
+  "contactTitle": "How to get hold of Govee",
+  "contactIntro": "Govee says it tries to answer messages within 24 hours. If you bought from Amazon or another store, start with that order page for a refund or replacement.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US and Canada",
+      "value": "+1 (855) 925 3570",
+      "note": "Monday to Friday, 9am to 5pm EST",
+      "source": "https://us.govee.com/pages/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Customer service",
+      "value": "support@govee.com",
+      "source": "https://us.govee.com/pages/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "Message form and live chat",
+      "value": "Contact page",
+      "url": "https://us.govee.com/pages/contact-us"
+    },
+    {
+      "type": "help",
+      "label": "Troubleshooting by product",
+      "value": "Support center",
+      "url": "https://us.govee.com/support"
+    },
+    {
+      "type": "community",
+      "label": "Owner forum",
+      "value": "Govee Community",
+      "url": "https://community.govee.com"
+    }
+  ],
+  "warranty": {
+    "text": "12 months from purchase for light strips, bulbs and smart home appliances, plus a 30-day return window. Both apply only to orders placed on Govee's website or in its app. Other stores handle claims under their own terms.",
+    "url": "https://us.govee.com/policies/refund-policy"
+  },
+  "manualsTitle": "Setup help from Govee",
+  "manuals": [
+    {
+      "title": "H5081 plug will not join Wi-Fi",
+      "url": "https://community.govee.com/support/faqs/article/115-116-why-this-smart-plug-h5081-failed-to-connect-to-my-wifi-network",
+      "kind": "page",
+      "product": "govee-smart-plug-wifi-outlet",
+      "note": "Pairing and reset steps"
+    },
+    {
+      "title": "H5086 plug: questions and answers",
+      "url": "https://us.govee.com/products/govee-smart-plug-pro-with-energy-monitoring",
+      "kind": "page",
+      "product": "govee-smart-plug-15a-wifi-bluetooth-4-pack",
+      "note": "Reset, light colors and maximum load"
+    },
+    {
+      "title": "Cutting a Govee strip to length",
+      "url": "https://community.govee.com/support/faqs/article/1-9-",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I cut a Govee light strip?",
+      "a": "It depends on the type. Govee's help page says RGB strips can be cut on the gold marks, and the cut piece needs a separate pin connector to work again. It warns against cutting RGBIC strips, because each section is run by its own chip. Check the guide in the box before you use scissors."
+    },
+    {
+      "q": "My H5081 plug will not connect. What should I try?",
+      "a": "Hold the button for more than 5 seconds until it flashes blue slowly, then pick H5081 in the app, not the similar H7014. Connect to a 2.4 GHz network. If your router uses one name for both bands, turn off 5 GHz for the first setup."
+    },
+    {
+      "q": "How do I reset the H5086 energy plug?",
+      "a": "Press and hold its button for 5 seconds until the light flashes quickly. A solid blue light means it is back on Wi-Fi."
+    },
+    {
+      "q": "Will Govee replace a faulty strip I bought on Amazon?",
+      "a": "Govee's policy says no: its warranty excludes products not bought directly from it, and points you to the seller. Keep your order number and contact the store first."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Govee contact page",
+      "url": "https://us.govee.com/pages/contact-us"
+    },
+    {
+      "title": "Govee after-sales policy",
+      "url": "https://us.govee.com/policies/refund-policy"
+    },
+    {
+      "title": "KrASIA on Govee's history",
+      "url": "https://kr-asia.com/from-anker-to-ipo-how-govees-founder-turned-light-strips-into-a-global-brand"
+    },
+    {
+      "title": "CPSC heater recall notice",
+      "url": "https://www.cpsc.gov/Recalls/2025/GoveeLife-and-Govee-Smart-Electric-Space-Heaters-Recalled-Due-to-Fire-and-Burn-Hazards-Imported-by-Govee"
+    },
+    {
+      "title": "Govee help: cutting strips",
+      "url": "https://community.govee.com/support/faqs/article/1-9-"
+    }
+  ]
+}

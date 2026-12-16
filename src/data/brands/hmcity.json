@@ -1,0 +1,90 @@
+{
+  "slug": "hmcity",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "HMCITY is a solar light brand from Shenzhen Ouli Digital. It has a small website with an email address, but Amazon is where most of its support happens.",
+  "aboutTitle": "A Shenzhen solar light company",
+  "about": [
+    "The company's site names Shenzhen Ouli Digital Co., Ltd. as the business behind HMCITY and says it has made LED solar lights for more than seven years. The manual in the box names no company, phone number or email address.",
+    "What the manual does give is useful. The battery is built in and cannot be taken out, so a light that no longer holds a charge is a warranty claim or a replacement, not a repair."
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "Shenzhen Ouli Digital Co., Ltd.",
+      "source": "https://hmcitytrade.com/about_us"
+    },
+    {
+      "label": "Listed warranty",
+      "value": "18 months",
+      "source": "https://www.amazon.com/dp/B0DT8XW26S"
+    },
+    {
+      "label": "Battery",
+      "value": "Built in, not removable",
+      "source": "https://m.media-amazon.com/images/I/F17bVx4Wr8L.pdf"
+    },
+    {
+      "label": "Light size",
+      "value": "3.74 by 3.38 inches",
+      "source": "https://www.amazon.com/dp/B0DT8XW26S"
+    }
+  ],
+  "contactTitle": "Email HMCITY or use your order",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "HMCITY",
+      "value": "hmsolarlights2025@outlook.com",
+      "source": "https://hmcitytrade.com/contact-us"
+    },
+    {
+      "type": "marketplace",
+      "label": "Amazon orders",
+      "value": "Open the order and contact the seller",
+      "url": "https://www.amazon.com/gp/help/customer/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "The listing says 18 months, with no terms attached. The warranty page on HMCITY's site only offers a sign-up form for other products, so ask in writing how a later claim works.",
+    "url": "https://www.amazon.com/dp/B0DT8XW26S"
+  },
+  "manuals": [
+    {
+      "title": "120 LED solar light manual",
+      "url": "https://m.media-amazon.com/images/I/F17bVx4Wr8L.pdf",
+      "kind": "pdf",
+      "product": "hmcity-120-led-solar-motion-sensor-lights",
+      "note": "Hosted by Amazon, large file"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "It arrived and will not light up. What now?",
+      "a": "It ships switched off. Leave it in direct sun for several hours, then press the button under the sensor in the dark. If you test by day, cover the solar panel first."
+    },
+    {
+      "q": "What do the three button presses do?",
+      "a": "One press: off until something moves, then full brightness for about 25 to 30 seconds. Two: steady medium light with the sensor off. Three: medium light that brightens on movement. A fourth press turns it off."
+    },
+    {
+      "q": "Can I store the lights over winter?",
+      "a": "Yes, but recharge them every three months while they are not in use."
+    }
+  ],
+  "sources": [
+    {
+      "title": "HMCITY solar light manual",
+      "url": "https://m.media-amazon.com/images/I/F17bVx4Wr8L.pdf"
+    },
+    {
+      "title": "Amazon listing",
+      "url": "https://www.amazon.com/dp/B0DT8XW26S"
+    },
+    {
+      "title": "HMCITY website",
+      "url": "https://hmcitytrade.com/about_us"
+    }
+  ],
+  "contactIntro": "The company says it replies within 24 hours and lists its hours as 9 a.m. to 6 p.m. Pacific, Monday to Friday."
+}

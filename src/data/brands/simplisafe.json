@@ -1,0 +1,149 @@
+{
+  "slug": "simplisafe",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A Boston company that sells self-installed alarm kits and the monitoring to go with them. The kits work without a paid plan, but nobody calls the police for you unless you subscribe.",
+  "aboutTitle": "An alarm company that began with renters",
+  "about": [
+    "Chad and Eleanor Laurans founded SimpliSafe in 2006 while they were students at Harvard Business School. Friends nearby had been burgled and could not find an alarm company that suited renters. Sales began in 2009 with a kit that customers fitted themselves, and the company says it now protects more than 5 million people.",
+    "In November 2025 the private equity firm GTCR completed its purchase of SimpliSafe from Hellman & Friedman, and Hilary Schneider took over as chief executive. The head office is still in Boston.",
+    "There are two generations in people's homes. Anything bought new from 2018 on is likely to be the Gen 3 system, which is what the products on this page belong to. The older Original system is no longer sold, so check the shape of your keypad against SimpliSafe's help page before you order extra sensors."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "2006, by Chad and Eleanor Laurans",
+      "source": "https://en.wikipedia.org/wiki/SimpliSafe"
+    },
+    {
+      "label": "Head office",
+      "value": "Boston, Massachusetts",
+      "source": "https://hf.com/simplisafe-announces-closing-of-sale-to-gtcr-and-appointment-of-ceo-and-president/"
+    },
+    {
+      "label": "Owner",
+      "value": "GTCR, since November 2025",
+      "source": "https://hf.com/simplisafe-announces-closing-of-sale-to-gtcr-and-appointment-of-ceo-and-president/"
+    },
+    {
+      "label": "Hub",
+      "value": "Base Station, required",
+      "source": "https://support.simplisafe.com/articles/entry-sensor/entry-sensor-installation-guide"
+    },
+    {
+      "label": "Backup battery",
+      "value": "Up to 24 hours in the Base Station",
+      "source": "https://support.simplisafe.com/articles/base-station/base-station-gen-3-installation-guide"
+    }
+  ],
+  "contactTitle": "Talk to SimpliSafe",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Customer support",
+      "value": "1-888-910-1458",
+      "note": "Every day, 8am to midnight Eastern",
+      "source": "https://support.simplisafe.com/pages/contact-us?lang=en_US"
+    },
+    {
+      "type": "chat",
+      "label": "Live chat",
+      "value": "Open 24 hours a day",
+      "url": "https://support.simplisafe.com/pages/contact-us?lang=en_US"
+    },
+    {
+      "type": "help",
+      "label": "Articles and videos",
+      "value": "SimpliSafe Help Center",
+      "url": "https://support.simplisafe.com/"
+    }
+  ],
+  "warranty": {
+    "text": "One year on hardware, including kits from authorized stores. Start a Pro Plus, Pro or Core plan within that year and cover lasts as long as you stay subscribed. Standard and Self-Monitoring plans can stretch it to three years in total.",
+    "url": "https://support.simplisafe.com/articles/orders-warranty/simplisafe-product-warranty"
+  },
+  "manualsTitle": "Installation guides for each part of the kit",
+  "manuals": [
+    {
+      "title": "Base Station (Gen 3)",
+      "url": "https://support.simplisafe.com/articles/base-station/base-station-gen-3-installation-guide",
+      "kind": "page",
+      "product": "simplisafe-8-piece-wireless-home-security-system",
+      "note": "Set this up first, in either kit"
+    },
+    {
+      "title": "Entry Sensor",
+      "url": "https://support.simplisafe.com/articles/entry-sensor/entry-sensor-installation-guide",
+      "kind": "page",
+      "product": "simplisafe-entry-sensor-4-pack"
+    },
+    {
+      "title": "Keypad",
+      "url": "https://support.simplisafe.com/articles/keypad/keypad-installation-guide",
+      "kind": "page"
+    },
+    {
+      "title": "Motion Sensor (Gen 1)",
+      "url": "https://support.simplisafe.com/articles/motion-sensor-gen-1/motion-sensor-gen-1-installation-guide",
+      "kind": "page"
+    },
+    {
+      "title": "Motion Sensor (Gen 2)",
+      "url": "https://support.simplisafe.com/articles/motion-sensor-gen-2/motion-sensor-gen-2-installation-guide",
+      "kind": "page"
+    },
+    {
+      "title": "Panic Button",
+      "url": "https://support.simplisafe.com/articles/panic-button/panic-button-installation-guide",
+      "kind": "page",
+      "product": "simplisafe-8-piece-wireless-home-security-system"
+    },
+    {
+      "title": "Key Fob",
+      "url": "https://support.simplisafe.com/articles/key-fob/key-fob-installation-guide",
+      "kind": "page",
+      "product": "simplisafe-5-piece-wireless-home-security-system"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What still works if I never buy a monitoring plan?",
+      "a": "The siren and sensors work, and you can arm or disarm from the app and watch live camera video while you have internet. You do not get emergency dispatch, the built-in network backup or camera recordings."
+    },
+    {
+      "q": "Does the panic button call the police on its own?",
+      "a": "Only with a professional monitoring plan. Hold it for 2 seconds and it signals the monitoring center. You can set it to send the signal without sounding the alarm in the house."
+    },
+    {
+      "q": "Which battery does an entry sensor take?",
+      "a": "One CR-2032 lithium coin cell, which SimpliSafe says lasts up to 5 years. Slide the sensor up off its bracket to change it. If it stays offline, remove it from the app and add it again."
+    },
+    {
+      "q": "Can I put an entry sensor on a metal door?",
+      "a": "You can, but SimpliSafe warns of interference and false alarms. It suggests a thin piece of cardboard between the sensor and the metal, and fixing the smaller magnet half to the magnetic side."
+    },
+    {
+      "q": "I bought my kit on Amazon. Does the 60-day return apply?",
+      "a": "SimpliSafe only takes back orders placed with SimpliSafe itself. A kit from another seller goes back to that seller under its own rules."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SimpliSafe contact page",
+      "url": "https://support.simplisafe.com/pages/contact-us?lang=en_US"
+    },
+    {
+      "title": "Residential monitoring plans",
+      "url": "https://support.simplisafe.com/articles/alarm-event-monitoring/what-are-the-service-plan-options"
+    },
+    {
+      "title": "SimpliSafe product warranty",
+      "url": "https://support.simplisafe.com/articles/orders-warranty/simplisafe-product-warranty"
+    },
+    {
+      "title": "Announcement of the sale to GTCR",
+      "url": "https://hf.com/simplisafe-announces-closing-of-sale-to-gtcr-and-appointment-of-ceo-and-president/"
+    },
+    { "title": "SimpliSafe on Wikipedia", "url": "https://en.wikipedia.org/wiki/SimpliSafe" }
+  ]
+}

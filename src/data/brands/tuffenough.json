@@ -1,0 +1,82 @@
+{
+  "slug": "tuffenough",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Tuffenough has its own web store for its solar lights and answers a US phone line on weekdays. Its site gives a longer warranty than its Amazon listing does.",
+  "aboutTitle": "A short product list",
+  "about": [
+    "The store sells this 210-LED solar light in packs of one to four, along with under-cabinet lights. The About page is empty, so the brand tells you nothing about its history. The Amazon listing names the manufacturer as Fresh Source International Inc."
+  ],
+  "facts": [
+    {
+      "label": "Main product",
+      "value": "Solar security lights",
+      "source": "https://www.tuffenough.com/products/solar-outdoor-lights-tuffenough-2500lm-210-led-security-lights-with-remote-control-3-heads-motion-sensor-lights-ip65-waterproof-270-wide-angle-flood-wall-lights-with-3-modes2-packs"
+    },
+    {
+      "label": "Manufacturer on the listing",
+      "value": "Fresh Source International Inc",
+      "source": "https://www.amazon.com/dp/B09F3DJNGF"
+    },
+    {
+      "label": "Battery",
+      "value": "1,800 mAh, built in",
+      "source": "https://www.amazon.com/dp/B09F3DJNGF"
+    }
+  ],
+  "contactTitle": "Phone and email for Tuffenough",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US line",
+      "value": "+1 888-969-7216",
+      "note": "Monday to Friday, 9am to 12pm and 1pm to 6pm Eastern",
+      "source": "https://www.tuffenough.com/pages/contact"
+    },
+    {
+      "type": "email",
+      "label": "Support",
+      "value": "Support@tuffenough.com",
+      "source": "https://www.tuffenough.com/pages/contact"
+    },
+    {
+      "type": "marketplace",
+      "label": "If you bought on Amazon",
+      "value": "Product page",
+      "url": "https://www.amazon.com/dp/B09F3DJNGF"
+    }
+  ],
+  "warranty": {
+    "text": "Tuffenough's website says two years with free replacement. The Amazon listing says one year. Ask support which applies to your order, and get the answer by email.",
+    "url": "https://www.tuffenough.com/pages/warranty"
+  },
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "The lights have gone dim after a week of rain. Are they broken?",
+      "a": "They may only be flat. The listing says to switch them off and leave the panels facing the sun for 2 to 3 days, then turn them on again."
+    },
+    {
+      "q": "My light is marked AMS297, not 8330D-210R. Did I get the wrong one?",
+      "a": "No. The Amazon page uses both. AMS297 is given as the model number and 8330D-210R as the part number for the same two-pack."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tuffenough contact page",
+      "url": "https://www.tuffenough.com/pages/contact"
+    },
+    {
+      "title": "Tuffenough warranty",
+      "url": "https://www.tuffenough.com/pages/warranty"
+    },
+    {
+      "title": "Two-pack on the Tuffenough store",
+      "url": "https://www.tuffenough.com/products/solar-outdoor-lights-tuffenough-2500lm-210-led-security-lights-with-remote-control-3-heads-motion-sensor-lights-ip65-waterproof-270-wide-angle-flood-wall-lights-with-3-modes2-packs"
+    },
+    {
+      "title": "Two-pack on Amazon",
+      "url": "https://www.amazon.com/dp/B09F3DJNGF"
+    }
+  ]
+}

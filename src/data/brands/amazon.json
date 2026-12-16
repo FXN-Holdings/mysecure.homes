@@ -1,0 +1,193 @@
+{
+  "slug": "amazon",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Amazon makes the Echo speakers and displays, plus an Alexa plug and thermostat. Guides are free to download, and warranty cover is one year on most Echo models but 90 days on a standard Echo Dot.",
+  "aboutTitle": "How the Echo range grew",
+  "about": [
+    "Amazon announced the first Echo in November 2014 and sold it by invitation at first, with general US sales following in 2015. A version with a screen, the Echo Show, arrived in June 2017. Displays now run from the 5.5-inch Echo Show 5 to the 21-inch Echo Show 21.",
+    "Some Echo devices have a smart home hub inside and others only talk to your devices over Wi-Fi. The names do not tell you which is which, so check Amazon's published hub list before you buy Zigbee bulbs or sensors.",
+    "One privacy setting has gone. In March 2025 Amazon removed the option that kept voice recordings from being sent to its cloud. The button that turns the microphones off is still on the device."
+  ],
+  "facts": [
+    {
+      "label": "First Echo",
+      "value": "Announced November 2014",
+      "source": "https://en.wikipedia.org/wiki/Amazon_Echo"
+    },
+    {
+      "label": "First Echo with a screen",
+      "value": "Echo Show, June 2017",
+      "source": "https://en.wikipedia.org/wiki/Echo_Show"
+    },
+    {
+      "label": "Voice assistant",
+      "value": "Alexa",
+      "source": "https://en.wikipedia.org/wiki/Amazon_Echo"
+    },
+    {
+      "label": "Warranty on most Echo models",
+      "value": "1 year (standard Echo Dot: 90 days)",
+      "source": "https://www.amazon.com/gp/help/customer/display.html?nodeId=TinAkuz1r93YId3WWz"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2014",
+      "text": "The Echo is announced and sold by invitation.",
+      "source": "https://en.wikipedia.org/wiki/Amazon_Echo"
+    },
+    {
+      "year": "2017",
+      "text": "The Echo Show adds a screen.",
+      "source": "https://en.wikipedia.org/wiki/Echo_Show"
+    },
+    {
+      "year": "2020",
+      "text": "The 4th generation Echo replaces both the Echo and the Echo Plus.",
+      "source": "https://en.wikipedia.org/wiki/Amazon_Echo"
+    },
+    {
+      "year": "2021",
+      "text": "The Echo Show 10, with a screen that turns, goes on sale.",
+      "source": "https://en.wikipedia.org/wiki/Echo_Show"
+    },
+    {
+      "year": "2024",
+      "text": "The Echo Show 21 joins the range in November.",
+      "source": "https://en.wikipedia.org/wiki/Echo_Show"
+    }
+  ],
+  "notesTitle": "Which Amazon device for which room",
+  "notes": [
+    "Start with whether you need a screen. The Echo Dot and Echo Dot Max are speakers, and the Echo Spot is a bedside clock. Among the displays, the Echo Show 5 fits a nightstand, while the Show 8 and Show 11 suit a counter or desk. The Show 15 and Show 21 have Fire TV built in and make more sense in a kitchen. The Show 10 turns its screen to follow you, so leave space around it. The Echo Hub is different: an 8-inch touch panel for the wall, meant for controlling lights, locks and cameras.",
+    "Then look at the hub. Amazon lists a Zigbee hub and Thread border router in the Echo Dot Max, Echo Hub, 4th generation Echo, Show 10, Show 11, Show 21, 2nd generation Show 15 and newest Show 8. The Show 5 and Spot are not on that list, and neither is the 5th generation Echo Dot. They still control Wi-Fi devices. The smart plug needs no hub. The thermostat is set up in the Alexa app and needs the right wiring, so check that first."
+  ],
+  "contactTitle": "Get help with an Echo, plug or thermostat",
+  "contactIntro": "Device help runs through your Amazon account. Sign in, then choose the option for Kindle, Fire, Alexa or other Amazon devices.",
+  "contacts": [
+    {
+      "type": "form",
+      "label": "Customer service",
+      "value": "Contact us page",
+      "url": "https://www.amazon.com/gp/help/customer/contact-us",
+      "note": "Sign in first"
+    },
+    {
+      "type": "help",
+      "label": "Device support",
+      "value": "Help by device",
+      "url": "https://www.amazon.com/devicesupport"
+    },
+    {
+      "type": "help",
+      "label": "Will the thermostat fit?",
+      "value": "Thermostat page with compatibility check",
+      "url": "https://www.amazon.com/amazonsmartthermostat"
+    }
+  ],
+  "warranty": {
+    "text": "Amazon's table gives one year on the Echo, Echo Dot Max, Echo Hub, 2024 Echo Spot and the Echo Show models we list. A standard Echo Dot from the 2nd generation on gets 90 days. The smart plug and thermostat are not in that table, so check the product page for those.",
+    "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=TinAkuz1r93YId3WWz"
+  },
+  "manualsTitle": "Quick start guides from Amazon",
+  "manuals": [
+    {
+      "title": "Echo Show 11 quick start guide",
+      "url": "https://d1ergij2b6wmg5.cloudfront.net/Alexa+Devices/Echo+Show+11+/Echo_Show_11_2025_QSG_EN.pdf",
+      "kind": "pdf",
+      "product": "amazon-echo-show-11-smart-display"
+    },
+    {
+      "title": "Echo Show 8 (2025) quick start guide",
+      "url": "https://d1ergij2b6wmg5.cloudfront.net/Alexa+Devices/Echo+Show+8+2025/Echo_8_2025_QSG_US_EN.pdf",
+      "kind": "pdf",
+      "product": "amazon-echo-show-8-hd-smart-display"
+    },
+    {
+      "title": "Echo Show 21 quick start guide",
+      "url": "https://d1ergij2b6wmg5.cloudfront.net/S3+Cloudfront/EFD/Echo+Show+21/EchoShow21_QSG_US.pdf",
+      "kind": "pdf",
+      "product": "amazon-echo-show-21-kitchen-hub"
+    },
+    {
+      "title": "Echo Hub quick start guide",
+      "url": "https://d1ergij2b6wmg5.cloudfront.net/S3+Cloudfront/EFD/Echo+Hub/EchoHub_QSG_USCA.pdf",
+      "kind": "pdf",
+      "product": "echo-hub-8-smart-home-control-panel-with-alexa"
+    },
+    {
+      "title": "Echo Show 10 (3rd Gen) quick start guide",
+      "url": "https://d1ergij2b6wmg5.cloudfront.net/Echo+Show10+(3rd+Generation)_QSG_US.pdf",
+      "kind": "pdf",
+      "product": "echo-show-10-3rd-gen-smart-display-charcoal"
+    },
+    {
+      "title": "Echo Dot Max setup",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=T7ZKJl8VgM2zOWXzk5",
+      "kind": "page",
+      "product": "amazon-echo-dot-max-smart-speaker"
+    },
+    {
+      "title": "Smart Thermostat wiring help",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=G5G4QAS54VUG26Z7",
+      "kind": "page",
+      "product": "amazon-smart-thermostat",
+      "note": "Read this before you take the old thermostat off"
+    },
+    {
+      "title": "All Echo and Alexa device guides",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=202016340",
+      "kind": "page",
+      "note": "Includes the Echo Show 5, Show 15, Spot, Echo Dot, 4th Gen Echo and smart plug"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which Echo devices can connect Zigbee lights without a separate hub?",
+      "a": "Amazon's list includes the Echo Dot Max, Echo Hub, 4th generation Echo, Show 10 (3rd Gen), Show 11, Show 21, the 2nd generation Show 15 and the newest Show 8. The Show 5 and Echo Spot are not on it."
+    },
+    {
+      "q": "Can I factory reset an Echo Dot without losing my smart home devices?",
+      "a": "On the 2nd to 5th generation Echo Dot, yes. Hold the Action button for 20 seconds and the smart home connections stay. Holding Volume Down and Microphone Off together for 20 seconds wipes everything."
+    },
+    {
+      "q": "My Echo Show has frozen. What should I do before a reset?",
+      "a": "Unplug it for 15 seconds and plug it back in. If that fails, hold Volume Down and the Microphone and Camera button until the Amazon logo appears, which takes about 15 seconds. That second step is a full reset."
+    },
+    {
+      "q": "Does the Amazon Smart Thermostat need a C wire?",
+      "a": "Yes, or a C-wire adapter. It does not work with high-voltage systems. Thick wires joined with wire nuts, or labels reading 110V, 220V, L1 or L2, are signs that you have one."
+    },
+    {
+      "q": "Can I stop my Echo sending voice recordings to Amazon?",
+      "a": "The old setting for that was removed on March 28, 2025, so requests go to Amazon's cloud. You can still turn the microphones off with the button on the device."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Amazon device warranty periods",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=TinAkuz1r93YId3WWz"
+    },
+    {
+      "title": "Alexa devices with a built-in hub",
+      "url": "https://developer.amazon.com/docs/alexa/smarthome/zigbee-support.html"
+    },
+    {
+      "title": "Quick start guides",
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=202016340"
+    },
+    {
+      "title": "NPR on the voice recording change",
+      "url": "https://www.npr.org/2025/03/23/nx-s1-5333729/amazon-smart-speakers-disable-a-privacy-setting-that-allowed-local-storage-of-voice-recordings"
+    },
+    {
+      "title": "Amazon Echo on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Amazon_Echo"
+    },
+    {
+      "title": "Echo Show on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Echo_Show"
+    }
+  ]
+}

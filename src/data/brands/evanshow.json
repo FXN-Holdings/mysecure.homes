@@ -1,0 +1,100 @@
+{
+  "slug": "evanshow",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Evanshow has a small web store but publishes no phone number or email there. The 33-page manual is the most useful help you will find, so keep a copy.",
+  "aboutTitle": "A small lock store with a bare contact page",
+  "about": [
+    "Evanshow sells fingerprint door handles and knobs for bedrooms, offices and rentals. The shop at evanshow.com offers several versions that look alike, including the five-way lock on our site. Its contact page is an empty message form, with no address, phone number or opening hours.",
+    "The app is not Evanshow's own. These locks use Tuya's, and the manual shows the steps in its Smart Life version. That gives you somewhere else to look for app help if the seller is slow to reply."
+  ],
+  "facts": [
+    {
+      "label": "App",
+      "value": "Tuya or Smart Life, over Bluetooth",
+      "source": "https://m.media-amazon.com/images/I/D1H6mXFknoL.pdf"
+    },
+    {
+      "label": "Batteries",
+      "value": "4 AAA alkaline",
+      "source": "https://m.media-amazon.com/images/I/D1H6mXFknoL.pdf"
+    },
+    {
+      "label": "Holes in the door",
+      "value": "54 mm handle bore, 25 mm latch bore",
+      "source": "https://m.media-amazon.com/images/I/D1H6mXFknoL.pdf"
+    },
+    {
+      "label": "Backset",
+      "value": "60 or 70 mm",
+      "source": "https://m.media-amazon.com/images/I/D1H6mXFknoL.pdf"
+    },
+    {
+      "label": "Card type",
+      "value": "13.56 MHz",
+      "source": "https://m.media-amazon.com/images/I/D1H6mXFknoL.pdf"
+    }
+  ],
+  "contactTitle": "How to reach the seller",
+  "contactIntro": "Use the order page at the store where you bought the lock first, because it keeps a record of your request.",
+  "contacts": [
+    {
+      "type": "form",
+      "label": "Evanshow store",
+      "value": "Message form",
+      "url": "https://evanshow.com/pages/contact",
+      "note": "The heading is in Chinese. The form itself is in English."
+    },
+    {
+      "type": "marketplace",
+      "label": "Amazon orders",
+      "value": "Product page on Amazon",
+      "url": "https://www.amazon.com/dp/B0F32PJG6T"
+    }
+  ],
+  "manuals": [
+    {
+      "title": "Fingerprint handle lock instruction manual",
+      "url": "https://m.media-amazon.com/images/I/D1H6mXFknoL.pdf",
+      "kind": "pdf",
+      "product": "evanshow-fingerprint-door-lock-biometric-door-knob",
+      "note": "Has codes to scan for the installation and setup videos."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does any fingerprint open my new lock?",
+      "a": "That is how it arrives. Until you register an administrator, any finger, any card or the code 123456# will open it. Add yourself as administrator before you rely on the lock."
+    },
+    {
+      "q": "How do I wipe the previous user's codes and prints?",
+      "a": "Hold the reset button on the inside handle. It beeps and flashes blue, and after about 5 seconds flashes red. Let go, and a green light confirms it. This clears every fingerprint, code and card."
+    },
+    {
+      "q": "How long do I have after the low battery warning?",
+      "a": "About 100 more openings, according to the manual. If the batteries are already flat, 5-volt power on the Type-C port will run the lock while you get in."
+    },
+    {
+      "q": "Can I leave the door unlocked during the day?",
+      "a": "Yes. Hold the normally open button on the inside for 3 seconds. Otherwise the lock closes itself 5 seconds after each opening. A registered user unlocking the door puts it back to automatic."
+    },
+    {
+      "q": "Can someone watch me type and learn the code?",
+      "a": "You can hide it. Type random digits before or after the real code, up to 26 digits in all, and the lock still opens."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Evanshow lock manual",
+      "url": "https://m.media-amazon.com/images/I/D1H6mXFknoL.pdf"
+    },
+    {
+      "title": "Evanshow store",
+      "url": "https://evanshow.com"
+    },
+    {
+      "title": "Evanshow contact page",
+      "url": "https://evanshow.com/pages/contact"
+    }
+  ]
+}

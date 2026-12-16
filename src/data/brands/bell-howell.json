@@ -1,0 +1,98 @@
+{
+  "slug": "bell-howell",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "An old camera name that now appears on lights and gadgets made by other companies. The Bionic Spotlight comes from Emson, a family business in New York, and Emson handles its support.",
+  "aboutTitle": "Movie cameras then, licensed gadgets now",
+  "about": [
+    "Bell & Howell was set up in Chicago in 1907 and spent decades making movie cameras and projectors. It stopped making movie cameras by the end of the 1970s. Since 2010 the name has been licensed for consumer electronics that the original company does not make.",
+    "Emson is the firm that matters for this spotlight. Three members of the Mishan family opened it as a Manhattan shop in 1946, and the family still runs it. It moved into TV infomercials in the 1980s, and its other labels include Gotham Steel and Granitestone."
+  ],
+  "facts": [
+    {
+      "label": "Original company",
+      "value": "Founded in Chicago, 1907",
+      "source": "https://en.wikipedia.org/wiki/Bell_%26_Howell"
+    },
+    {
+      "label": "Maker of this light",
+      "value": "Emson (E. Mishan & Sons)",
+      "source": "https://www.emson.com/"
+    },
+    {
+      "label": "Emson started",
+      "value": "1946, New York",
+      "source": "https://www.emson.com/story"
+    },
+    {
+      "label": "Brand use",
+      "value": "Licensed since 2010",
+      "source": "https://en.wikipedia.org/wiki/Bell_%26_Howell"
+    }
+  ],
+  "contactTitle": "Emson handles Bell+Howell lighting",
+  "contactIntro": "The business called Bell and Howell in Durham, North Carolina, is a separate services company. It did not make your light.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Bell+Howell product support",
+      "value": "support@bellhowell.zendesk.com",
+      "source": "https://www.emson.com/contact"
+    },
+    {
+      "type": "phone",
+      "label": "Emson office",
+      "value": "+1 (212) 689-9094",
+      "source": "https://www.emson.com/contact"
+    },
+    {
+      "type": "form",
+      "label": "Message form",
+      "value": "Emson contact page",
+      "url": "https://www.emson.com/contact"
+    },
+    {
+      "type": "address",
+      "label": "Office",
+      "value": "230 5th Ave, Suite 800, New York, NY 10001",
+      "source": "https://bellandhowell.com/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "The store listing gives the spotlight a five-year warranty. Emson's warranty page has documents for its TacLight flashlights but none for the Bionic Spotlight, so keep the card from the box and your receipt.",
+    "url": "https://www.emson.com/product-warranty-information"
+  },
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "Is this the same Bell & Howell that made film projectors?",
+      "a": "Only the name is. The light is an Emson product sold under a brand license."
+    },
+    {
+      "q": "Where is the manual for item 2963?",
+      "a": "We did not find it on the Bell+Howell or Emson sites. If yours is missing, email Bell+Howell support with the item number and ask for a copy."
+    },
+    {
+      "q": "Who do I contact if the light fails?",
+      "a": "Try the store first if you can still return it. Otherwise email Bell+Howell support with a photo of the light, the item number and proof of purchase."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Emson contact page",
+      "url": "https://www.emson.com/contact"
+    },
+    {
+      "title": "Emson company story",
+      "url": "https://www.emson.com/story"
+    },
+    {
+      "title": "Bell and Howell contact page",
+      "url": "https://bellandhowell.com/contact-us"
+    },
+    {
+      "title": "Bell & Howell on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bell_%26_Howell"
+    }
+  ]
+}

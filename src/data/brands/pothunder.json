@@ -1,0 +1,75 @@
+{
+  "slug": "pothunder",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "Pothunder padlocks are an Amazon product line. No company site turned up in our search, though a one-page manual is available.",
+  "aboutTitle": "What we know about Pothunder",
+  "about": [
+    "Very little is public. The address pothunder.com does not open, and the manual is a general one that says it covers several padlock models. It has no company name, phone or email.",
+    "Pothunder sells similar padlocks that open with a phone app. The gray one here does not. If a guide talks about Bluetooth, it is for another model."
+  ],
+  "facts": [
+    {
+      "label": "Sold through",
+      "value": "Amazon store",
+      "source": "https://www.amazon.com/dp/B08XQ8K41P"
+    },
+    {
+      "label": "Administrator fingerprints",
+      "value": "2, out of 20 in total",
+      "source": "https://m.media-amazon.com/images/I/A1oYzNCb5HL.pdf"
+    },
+    {
+      "label": "Solid red light",
+      "value": "Charging",
+      "source": "https://m.media-amazon.com/images/I/A1oYzNCb5HL.pdf"
+    }
+  ],
+  "contactTitle": "Reaching the padlock seller",
+  "contactIntro": "Use the message option on your Amazon order. The listing promises a reply from the seller but prints no address.",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Product page",
+      "value": "Pothunder on Amazon",
+      "url": "https://www.amazon.com/dp/B08XQ8K41P"
+    }
+  ],
+  "warranty": {
+    "text": "The listing says one year of free repair. It does not say where to send the lock or who pays for postage, so ask before you post it."
+  },
+  "manualsTitle": "Padlock manual",
+  "manuals": [
+    {
+      "title": "Smart padlock user's manual",
+      "url": "https://m.media-amazon.com/images/I/A1oYzNCb5HL.pdf",
+      "kind": "pdf",
+      "product": "biometric-fingerprint-smart-padlock-usb-rechargeable-waterproof-gray",
+      "note": "One page, from the Amazon listing"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does a new padlock open for anyone?",
+      "a": "That is how it ships. Until you register the first fingerprint, any finger opens it. Set your own before you lock anything up."
+    },
+    {
+      "q": "How do I erase the fingerprints before giving the lock away?",
+      "a": "Open it, then hold an administrator's finger on the sensor for 8 seconds until the light stays red. Press again with the same finger, and the light turns green when everything is wiped."
+    },
+    {
+      "q": "What happens if the battery dies while it is locked?",
+      "a": "It stays locked. A flashing red light is the low-battery warning, so charge it when you see one."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Smart padlock manual",
+      "url": "https://m.media-amazon.com/images/I/A1oYzNCb5HL.pdf"
+    },
+    {
+      "title": "Pothunder padlock on Amazon",
+      "url": "https://www.amazon.com/dp/B08XQ8K41P"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "slug": "ring",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Amazon's doorbell, camera and alarm company. Live view and alerts are free, but recorded video needs a Ring Protect subscription. Phone support is open day and night.",
+  "aboutTitle": "The doorbell startup that Amazon bought",
+  "about": [
+    "Ring began in November 2013 as Doorbot, a crowdfunded video doorbell created by Jamie Siminoff. He took it to the TV show Shark Tank that year and left without a deal. The product was renamed Ring in September 2014, and Amazon bought the company in 2018 for a reported figure of more than a billion dollars.",
+    "The range has since grown to battery and wired doorbells, indoor and outdoor cameras, and the Ring Alarm kits. They all share one app. Ring also runs Neighbors, a service where people post about local safety and share clips.",
+    "Privacy has been a sore point. In 2023 the Federal Trade Commission said Ring had let staff and contractors see customers' private videos and had not done enough to keep hackers out of accounts. Ring agreed to pay 5.8 million dollars, which the agency used for customer refunds."
+  ],
+  "facts": [
+    {
+      "label": "Started",
+      "value": "2013, under the name Doorbot",
+      "source": "https://en.wikipedia.org/wiki/Ring_(company)"
+    },
+    {
+      "label": "Owner",
+      "value": "Amazon, since 2018",
+      "source": "https://en.wikipedia.org/wiki/Ring_(company)"
+    },
+    {
+      "label": "Subscription",
+      "value": "Ring Protect, needed to record video",
+      "source": "https://ring.com/support/articles/lw54x/Understanding-Ring-Protect-subscriptions"
+    },
+    {
+      "label": "Free trial",
+      "value": "30 days, starts when you set up a device",
+      "source": "https://ring.com/support/articles/lw54x/Understanding-Ring-Protect-subscriptions"
+    },
+    {
+      "label": "Longest video storage",
+      "value": "180 days",
+      "source": "https://ring.com/support/articles/lw54x/Understanding-Ring-Protect-subscriptions"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2013",
+      "text": "Doorbot is crowdfunded and appears on Shark Tank.",
+      "source": "https://en.wikipedia.org/wiki/Ring_(company)"
+    },
+    {
+      "year": "2014",
+      "text": "The second version of the doorbell launches under the Ring name.",
+      "source": "https://en.wikipedia.org/wiki/Ring_(company)"
+    },
+    {
+      "year": "2018",
+      "text": "Amazon acquires the company.",
+      "source": "https://en.wikipedia.org/wiki/Ring_(company)"
+    },
+    {
+      "year": "2023",
+      "text": "Ring settles the FTC privacy case.",
+      "source": "https://en.wikipedia.org/wiki/Ring_(company)"
+    }
+  ],
+  "notesTitle": "Which Ring doorbell, camera or alarm kit",
+  "notes": [
+    "For a doorbell, start with the wires at your door. The Wired Doorbell 2K, Wired Doorbell Plus and Wired Doorbell Pro run on existing doorbell wiring. Without that, choose a battery model. The basic battery doorbells have the battery built in, so the whole unit comes off the wall to charge over USB-C. The Battery Doorbell 4K Pro has a removable pack, which is quicker to deal with. Compare zoom as well as resolution: 4K models are listed with up to 10x, most 2K battery models with up to 6x and the Wired Doorbell Plus with 4x.",
+    "The alarm kits differ mainly in size. The 8-piece set has one keypad, four contact sensors and a motion detector, and is sold for 1 to 2 bedroom homes. The 14-piece set adds a second keypad and motion detector and doubles the contact sensors, for 2 to 4 bedrooms. Alarm Pro also works as an eero Wi-Fi 6 router, so it makes most sense if you want to replace your router too. The indoor cameras all plug in. The Pan-Tilt model turns to follow a room, while the Indoor Cam (2nd Gen) has a cover that shuts off the camera and microphone."
+  ],
+  "caution": {
+    "title": "Buying or using an older Video Doorbell (2nd Generation)?",
+    "text": "Some of these doorbells were recalled in November 2020 because the battery can overheat if the wrong screws are used to fit them. You do not have to send the doorbell back. Check the model under Device Health in the Ring app, follow the updated manual, and use only the security screws made for it. Ring can supply replacement screws.",
+    "url": "https://ring.com/support/articles/cc35h/Ring-Video-Doorbell-Gen-2-Recall"
+  },
+  "contactTitle": "Call or chat with Ring, any hour",
+  "contactIntro": "Ring lists its phone line as open 24/7. The community forum is better for general questions than for anything tied to your account.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "United States",
+      "value": "800-656-1918",
+      "note": "Open 24/7",
+      "source": "https://ring.com/support/contact-us/call/americas"
+    },
+    {
+      "type": "phone",
+      "label": "Canada",
+      "value": "855-300-7289",
+      "source": "https://ring.com/support/contact-us/call/americas"
+    },
+    {
+      "type": "phone",
+      "label": "From other countries",
+      "value": "+1-310-929-7085",
+      "note": "Call charges may apply",
+      "source": "https://ring.com/support/contact-us/call/americas"
+    },
+    {
+      "type": "chat",
+      "label": "Live chat",
+      "value": "Start from the contact page",
+      "url": "https://ring.com/support/contact-us"
+    },
+    {
+      "type": "help",
+      "label": "Help center",
+      "value": "Articles by product",
+      "url": "https://ring.com/support"
+    },
+    {
+      "type": "community",
+      "label": "Forum",
+      "value": "Ring Community",
+      "url": "https://community.ring.com"
+    }
+  ],
+  "warranty": {
+    "text": "Ring gives a 1-year manufacturer's warranty. With a compatible subscription, an eligible device can get longer cover if you add it to the plan during that first year and keep the plan running. Ring's separate theft policy applies to doorbells and cameras bought from ring.com, not from other stores.",
+    "url": "https://ring.com/support/articles/lw54x/Understanding-Ring-Protect-subscriptions"
+  },
+  "manualsTitle": "User guides for Ring doorbells, cameras and alarms",
+  "manuals": [
+    {
+      "title": "All Ring device manuals",
+      "url": "https://ring.com/support/articles/q39h4/Ring-Device-Manuals",
+      "kind": "page",
+      "note": "Ring does not print manuals for the box, so this is the place to look"
+    },
+    {
+      "title": "Battery Doorbell 4K Pro user guide",
+      "url": "https://d1kusojqr3t85q.cloudfront.net/jrz4hnnvdyct/5aZdGD86YFkqrRakSshb4G/ad688f12e4cd583f220e9417d2836440/User_guide-_Battery_Doorbell_4K_Pro-_US-UK-ANZ-EN.pdf",
+      "kind": "pdf",
+      "product": "ring-battery-doorbell-4k-pro-with-night-vision"
+    },
+    {
+      "title": "Battery Doorbell 2K Plus user guide",
+      "url": "https://d1kusojqr3t85q.cloudfront.net/jrz4hnnvdyct/3WJtmiCAOWVuNWlFtUHOYg/fab4cfe74dec0eb629d0ba1c380cd628/User_Guide_-_Battery_Doorbell_2K_Plus-_US__UK__ANZ_-EN.pdf",
+      "kind": "pdf",
+      "product": "ring-battery-doorbell-plus-2k-latest-model"
+    },
+    {
+      "title": "Wired Doorbell 2K Plus user guide",
+      "url": "https://d1kusojqr3t85q.cloudfront.net/jrz4hnnvdyct/1nDQii1dvoJcP6x1ByXr6U/e122811afcf3edf9883c2c919815a674/User_guide-_Wired_Doorbell_2K_Plus__Chime_Kit_Mini_-_US_EN.pdf",
+      "kind": "pdf",
+      "product": "ring-wired-doorbell-plus-with-2k-video"
+    },
+    {
+      "title": "Video Doorbell Pro 2 manual",
+      "url": "https://d1kusojqr3t85q.cloudfront.net/jrz4hnnvdyct/75sxQoZHcwRGL9UFobBNJk/24e3d1872913f80a372bd324f352bacf/VideoDoorbellPro2_Manual.pdf",
+      "kind": "pdf",
+      "note": "The same doorbell is now called Wired Doorbell Pro",
+      "product": "ring-video-doorbell-pro-2-cutting-edge-home-automation"
+    },
+    {
+      "title": "Indoor Cam (2nd Gen) manual",
+      "url": "https://d1kusojqr3t85q.cloudfront.net/jrz4hnnvdyct/1k9cU5KTL7QwV2Z9vpQpRq/87650faa9eed1c35f295eb19db6f1696/NALA_Indoor_Cam_Gen-2_Manual.pdf",
+      "kind": "pdf",
+      "product": "ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black"
+    },
+    {
+      "title": "Ring Alarm (2nd Gen) manual",
+      "url": "https://d1kusojqr3t85q.cloudfront.net/jrz4hnnvdyct/7mUPoizHcwEmBa09UAqhgw/49fb86e6b34ea01b96469ec63a654647/360055831491_Ring_Alarm_manual_2nd_generation_web.pdf",
+      "kind": "pdf",
+      "product": "ring-alarm-8-piece-kit-home-security-system"
+    },
+    {
+      "title": "Ring Alarm Pro user guide",
+      "url": "https://d1kusojqr3t85q.cloudfront.net/jrz4hnnvdyct/176xabwZuajUXJNDmwc6LT/4a6f3914194db10b89c5d99d9f6befa0/Ring_Alarm_Pro_user_guide.pdf",
+      "kind": "pdf",
+      "product": "ring-alarm-pro"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What can a Ring camera or doorbell do if I do not subscribe?",
+      "a": "You can watch live video and answer alerts as they happen. Nothing is saved for later, because recording starts only once a subscription or the 30-day trial is active. Footage from before you subscribed cannot be recovered."
+    },
+    {
+      "q": "Can I use Ring Alarm with no monthly plan?",
+      "a": "Yes, with limits. You arm and disarm it from the keypad only. If it is triggered the siren sounds, but your phone gets no notification and nobody calls the emergency services for you."
+    },
+    {
+      "q": "How long does the alarm run in a power cut?",
+      "a": "The Ring Alarm base station has a backup battery that lasts up to 24 hours, depending on use. After 15 minutes it turns off extra features and carries on watching the sensors."
+    },
+    {
+      "q": "My doorbell is stuck. Should I reset it or restore it?",
+      "a": "Try a reboot first. If that fails, hold the setup button for 20 seconds. Depending on the model, this is either a reset, which keeps your settings, or a factory restore, which wipes the device so you must set it up again. Never do it during an update, when the light may be flashing."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ring phone numbers for the Americas",
+      "url": "https://ring.com/support/contact-us/call/americas"
+    },
+    {
+      "title": "Ring Protect subscriptions explained",
+      "url": "https://ring.com/support/articles/lw54x/Understanding-Ring-Protect-subscriptions"
+    },
+    {
+      "title": "Ring Alarm with and without a plan",
+      "url": "https://ring.com/support/articles/47t1b/Which-Ring-Alarm-Plan-Is-Right-for-Me"
+    },
+    {
+      "title": "Reset and restore instructions",
+      "url": "https://ring.com/support/articles/lc4kn/reset-or-power-cycle-your-ring-device"
+    },
+    {
+      "title": "Ring on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ring_(company)"
+    }
+  ]
+}

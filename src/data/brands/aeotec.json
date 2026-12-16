@@ -1,0 +1,128 @@
+{
+  "slug": "aeotec",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Aeotec makes the hardware that Samsung's SmartThings app runs on. Help comes through an online ticket desk with detailed guides, and you need a Samsung account to use the hub.",
+  "aboutTitle": "How Aeotec took over the SmartThings hub",
+  "about": [
+    "Aeotec was making Z-Wave sensors, plugs and energy meters before it sold hubs, and its help desk still covers them.",
+    "In October 2020 SmartThings, which Samsung owns, announced that Aeotec would take on its hardware line in Europe. The United States, Canada, Australia and the United Kingdom followed that December. SmartThings itself moved to software, so if a light or sensor drops out it can be worth checking both companies' help pages. Aeotec has since released a Smart Home Hub 2, and the one listed here is the earlier third-generation model."
+  ],
+  "facts": [
+    {
+      "label": "SmartThings hardware",
+      "value": "Made by Aeotec since 2020",
+      "source": "https://en.wikipedia.org/wiki/SmartThings"
+    },
+    {
+      "label": "App",
+      "value": "SmartThings, by Samsung",
+      "source": "https://aeotec.freshdesk.com/support/solutions/articles/6000240326-how-to-setup-smart-home-hub"
+    },
+    {
+      "label": "Hub radios",
+      "value": "Zigbee, Z-Wave Plus, Thread, Wi-Fi",
+      "source": "https://aeotec.freshdesk.com/support/solutions/articles/6000240466"
+    },
+    {
+      "label": "Hub Wi-Fi",
+      "value": "2.4 GHz with WPA2 only",
+      "source": "https://aeotec.freshdesk.com/support/solutions/articles/6000240466"
+    }
+  ],
+  "contactTitle": "Opening a ticket with Aeotec",
+  "contactIntro": "Support runs through tickets. Give the model number: GP-AEOHUBV3US for the hub, GP-AEOMSSUS for the sensor.",
+  "contacts": [
+    {
+      "type": "form",
+      "label": "Technical support",
+      "value": "Create a support ticket",
+      "url": "https://aeotec.freshdesk.com/support/tickets/new"
+    },
+    {
+      "type": "help",
+      "label": "Guides and fault finding",
+      "value": "Aeotec Help Desk",
+      "url": "https://aeotec.freshdesk.com/support/home"
+    },
+    {
+      "type": "community",
+      "label": "App questions",
+      "value": "SmartThings Community",
+      "url": "https://community.smartthings.com"
+    }
+  ],
+  "warranty": {
+    "text": "The hub is listed with a one-year warranty. Aeotec says goods from unauthorized resellers are not covered, so check the seller's name before you order.",
+    "url": "https://aeotec.freshdesk.com/support/solutions/articles/6000182864-unauthorised-resellers-"
+  },
+  "manualsTitle": "Hub and motion sensor guides",
+  "manuals": [
+    {
+      "title": "Smart Home Hub setup guide",
+      "url": "https://aeotec.freshdesk.com/support/solutions/articles/6000240326-how-to-setup-smart-home-hub",
+      "kind": "page",
+      "product": "aeotec-smart-home-hub-for-smartthings"
+    },
+    {
+      "title": "All hub articles, from lights to voice control",
+      "url": "https://aeotec.freshdesk.com/support/solutions/articles/6000240160-table-of-contents-smart-home-hub",
+      "kind": "page",
+      "product": "aeotec-smart-home-hub-for-smartthings"
+    },
+    {
+      "title": "Hub factory reset, step by step",
+      "url": "https://aeotec.freshdesk.com/support/solutions/articles/6000253816-complete-factory-reset-steps-for-smartthings-hubs",
+      "kind": "page",
+      "product": "aeotec-smart-home-hub-for-smartthings"
+    },
+    {
+      "title": "Motion Sensor user guide",
+      "url": "https://aeotec.freshdesk.com/support/solutions/articles/6000242257-aeotec-motion-sensor-user-guide",
+      "kind": "page",
+      "product": "aeotec-smartthings-zigbee-motion-sensor"
+    },
+    {
+      "title": "Motion Sensor technical details",
+      "url": "https://aeotec.freshdesk.com/support/solutions/articles/6000242258-aeotec-motion-sensor-technical-specifications",
+      "kind": "page",
+      "product": "aeotec-smartthings-zigbee-motion-sensor"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What battery does the Aeotec Motion Sensor use?",
+      "a": "Aeotec's guide and spec sheet both say one CR2, with a life of up to a year. Some store listings say CR123A, which is a bigger cell, so look at the battery in your sensor before buying spares."
+    },
+    {
+      "q": "Does the sensor work with hubs from other brands?",
+      "a": "Aeotec says it must be used with its own Smart Home Hub, although it speaks standard Zigbee 3. Other hubs may accept it, but Aeotec does not promise that."
+    },
+    {
+      "q": "Why does a second-hand hub refuse to set up?",
+      "a": "It is probably still tied to the last owner's account, which gives error 33-511. They must delete it in the SmartThings app first. After that, do the factory reset in Aeotec's guide."
+    },
+    {
+      "q": "Should I set the hub up by cable or Wi-Fi?",
+      "a": "Aeotec suggests starting with an Ethernet cable and switching to Wi-Fi in the app afterward. On Wi-Fi, give your 2.4 GHz and 5 GHz networks different names."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hub setup guide",
+      "url": "https://aeotec.freshdesk.com/support/solutions/articles/6000240326-how-to-setup-smart-home-hub"
+    },
+    {
+      "title": "Motion Sensor specifications",
+      "url": "https://aeotec.freshdesk.com/support/solutions/articles/6000242258-aeotec-motion-sensor-technical-specifications"
+    },
+    {
+      "title": "Aeotec on unauthorized resellers",
+      "url": "https://aeotec.freshdesk.com/support/solutions/articles/6000182864-unauthorised-resellers-"
+    },
+    {
+      "title": "SmartThings on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/SmartThings"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "slug": "philips-hue",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Hue is made by Signify, the former lighting arm of Philips. Bulbs and the plug can start on Bluetooth, but the motion sensor needs a Hue Bridge. US phone support is open day and night.",
+  "aboutTitle": "The Philips name, a Signify product",
+  "about": [
+    "Philips Hue first went on sale in October 2012 through Apple's store. Philips split off its lighting business in 2016, and that company took the name Signify in 2018. Signify, based in Eindhoven in the Netherlands and listed on the Amsterdam stock exchange, has made Hue ever since. The Philips name and shield still belong to Philips, which is why both names turn up on the box.",
+    "Hue lights talk to each other over Zigbee, a low-power radio separate from your Wi-Fi. A Bridge connects that network to your router and to the Hue app. Newer bulbs and the smart plug also have Bluetooth, so you can try one lamp first and add a Bridge later."
+  ],
+  "facts": [
+    {
+      "label": "On sale since",
+      "value": "October 2012",
+      "source": "https://en.wikipedia.org/wiki/Philips_Hue"
+    },
+    {
+      "label": "Made by",
+      "value": "Signify N.V.",
+      "source": "https://en.wikipedia.org/wiki/Signify_N.V."
+    },
+    {
+      "label": "Signify head office",
+      "value": "Eindhoven, the Netherlands",
+      "source": "https://www.signify.com/global/our-company"
+    },
+    {
+      "label": "Radio",
+      "value": "Zigbee, with Bluetooth on newer lights",
+      "source": "https://www.philips-hue.com/en-us/explore-hue/faq/controls/how-to-connect-philips-hue-without-a-bridge"
+    },
+    {
+      "label": "Lights per Bridge",
+      "value": "50, or 150+ on the Bridge Pro",
+      "source": "https://www.philips-hue.com/en-us/explore-hue/blog/hue-bridge-buying-guide"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2012",
+      "text": "The first Hue bulbs and the round Bridge are released.",
+      "source": "https://en.wikipedia.org/wiki/Philips_Hue"
+    },
+    {
+      "year": "2016",
+      "text": "Philips floats its lighting division as a separate company.",
+      "source": "https://en.wikipedia.org/wiki/Signify_N.V."
+    },
+    {
+      "year": "2018",
+      "text": "Philips Lighting is renamed Signify.",
+      "source": "https://en.wikipedia.org/wiki/Signify_N.V."
+    },
+    {
+      "year": "2020",
+      "text": "Online services and updates end for the original round Bridge.",
+      "source": "https://www.philips-hue.com/en-us/support/legal/end-of-support-policy"
+    }
+  ],
+  "notesTitle": "Do you need a Bridge, and which one?",
+  "notes": [
+    "Begin with the size of your setup. One or two white A19 bulbs or a lamp on the smart plug will run over Bluetooth from a phone in the same room. Once you want schedules, control away from home or the motion sensor, you need a Bridge. The standard Bridge handles up to 50 lights and connects to your router by cable, which suits most apartments and average houses.",
+    "The Bridge Pro is for larger systems. It is listed for more than 150 lights and 50 accessories, and it can use Hue lights themselves to sense movement. If you own fewer than 50 lights, that extra room may go unused. The white 75W-equivalent bulb gives 1,100 lumens at a fixed warm 2700K, so choose it for brightness, not for color or cool daylight. The smart plug fits lamps that cannot take a Hue bulb."
+  ],
+  "contactTitle": "Hue support, by phone or message",
+  "contactIntro": "Hue's support page warns that written replies may take about 24 hours when it is busy. The phone line is the quicker route.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US phone support",
+      "value": "+1 800 689 6837",
+      "note": "Open 24 hours a day, 7 days a week",
+      "source": "https://www.philips-hue.com/en-us/support/faq"
+    },
+    {
+      "type": "chat",
+      "label": "WhatsApp",
+      "value": "Message or send photos",
+      "url": "https://www.philips-hue.com/en-us/support/faq",
+      "note": "The link is on the support page"
+    },
+    {
+      "type": "help",
+      "label": "Help articles",
+      "value": "Hue support",
+      "url": "https://www.philips-hue.com/en-us/support/faq"
+    },
+    {
+      "type": "help",
+      "label": "Is Hue down?",
+      "value": "Service status",
+      "url": "https://www.philips-hue.com/en-us/support/status-of-service"
+    },
+    {
+      "type": "form",
+      "label": "Bought from the Hue store",
+      "value": "Start a return",
+      "url": "https://www.philips-hue.com/en-us/support/return-product"
+    }
+  ],
+  "warranty": {
+    "text": "Two years from delivery in the US and Canada, or three for Energy Star certified products. It covers the first buyer only, and only when the item came from Signify or an authorized reseller.",
+    "url": "https://www.philips-hue.com/en-us/support/legal/warranty"
+  },
+  "manualsTitle": "Guides for the Hue products we list",
+  "manuals": [
+    {
+      "title": "Hue Bridge quick guide",
+      "url": "https://www.assets.signify.com/is/content/Signify/046677458478-322263907431",
+      "kind": "pdf",
+      "product": "philips-hue-bridge-for-smart-lighting-control"
+    },
+    {
+      "title": "Hue Bridge Pro user manual",
+      "url": "https://www.assets.signify.com/is/content/Signify/046677582111-929003582615",
+      "kind": "pdf",
+      "product": "philips-hue-bridge-pro"
+    },
+    {
+      "title": "Motion sensor quick guide",
+      "url": "https://www.assets.signify.com/is/content/Signify/046677570972-322263907782",
+      "kind": "pdf",
+      "product": "philips-hue-motion-sensor-works-with-hue-smart-lights",
+      "note": "Mostly pictures"
+    },
+    {
+      "title": "Smart plug quick guide",
+      "url": "https://www.assets.signify.com/is/content/Signify/046677552343-322263908792",
+      "kind": "pdf",
+      "product": "philips-hue-smart-plug-for-bluetooth-lights",
+      "note": "Mostly pictures"
+    },
+    {
+      "title": "Setting up bulbs, with or without a Bridge",
+      "url": "https://www.philips-hue.com/en-us/support/connect-hue-product/bulbs-and-lamps",
+      "kind": "page",
+      "product": "philips-hue-white-a19-75w-smart-bulb-1100-lumen"
+    },
+    {
+      "title": "Manual search for every Hue product",
+      "url": "https://www.philips-hue.com/en-us/support/manuals",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What do I give up by using Hue without a Bridge?",
+      "a": "Over Bluetooth you can pair up to 10 lights, the range is about 10 meters (33 feet), and there is no control from outside the home. You get basic timers only."
+    },
+    {
+      "q": "Which batteries does the Hue motion sensor take?",
+      "a": "Two AAA cells, which come with it. The outdoor version is different and uses two AA cells."
+    },
+    {
+      "q": "How do I wipe a Bridge before selling it?",
+      "a": "Remove it in the Hue app under Settings, Hue Bridges. Then unplug the network cable and press the small button on the back with a paperclip for 5 to 10 seconds. The Bridge Pro works the same way. All rooms, scenes and automations are erased."
+    },
+    {
+      "q": "Can the Bridge Pro run on Wi-Fi?",
+      "a": "Yes. Signify still recommends the network cable in the box as the more reliable choice."
+    },
+    {
+      "q": "How long will Signify support a Bridge?",
+      "a": "Its policy promises security updates and app compatibility for at least three years from the day you buy from an authorized seller. After that it can continue or stop."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hue support and contact page",
+      "url": "https://www.philips-hue.com/en-us/support/faq"
+    },
+    {
+      "title": "Hue US warranty",
+      "url": "https://www.philips-hue.com/en-us/support/legal/warranty"
+    },
+    {
+      "title": "End of Support policy",
+      "url": "https://www.philips-hue.com/en-us/support/legal/end-of-support-policy"
+    },
+    {
+      "title": "Using Hue without a Bridge",
+      "url": "https://www.philips-hue.com/en-us/explore-hue/faq/controls/how-to-connect-philips-hue-without-a-bridge"
+    },
+    {
+      "title": "Resetting a Hue Bridge",
+      "url": "https://www.philips-hue.com/en-us/explore-hue/faq/controls/how-to-reset-a-hue-bridge"
+    },
+    {
+      "title": "Signify on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Signify_N.V."
+    }
+  ]
+}

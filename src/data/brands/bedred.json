@@ -1,0 +1,76 @@
+{
+  "slug": "bedred",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "BEDRED has a store on Amazon. Two websites carry its name, but both earn commission by sending you to Amazon, so use your order page for support.",
+  "aboutTitle": "Two BEDRED websites, neither one clearly official",
+  "about": [
+    "Search for BEDRED and you may land on thebedred.com or bedreddehumidifierstore.com. The first states that it belongs to Amazon's affiliate program, and the second links to Amazon with a referral code. Neither shows that it speaks for the maker.",
+    "The listing itself is thin. It has no manual to download and does not say who makes the machine. Read the label on the back when it arrives, and keep the box until you know it suits your outlet."
+  ],
+  "facts": [
+    {
+      "label": "Size",
+      "value": "6.7 x 8.7 x 14.6 inches",
+      "source": "https://www.amazon.com/dp/B0DXKRFFGM"
+    },
+    {
+      "label": "Weight",
+      "value": "5.84 lb",
+      "source": "https://www.amazon.com/dp/B0DXKRFFGM"
+    },
+    {
+      "label": "Type",
+      "value": "Semiconductor, no compressor",
+      "source": "https://www.amazon.com/dp/B0DXKRFFGM"
+    }
+  ],
+  "contactTitle": "Where BEDRED buyers get support",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Brand store",
+      "value": "BEDRED on Amazon",
+      "url": "https://www.amazon.com/stores/BEDRED/page/95309A8B-A5CC-4220-8D1B-0ADF0C681A59"
+    },
+    {
+      "type": "marketplace",
+      "label": "CT11 listing",
+      "value": "BEDRED 95 oz dehumidifier",
+      "url": "https://www.amazon.com/dp/B0DXKRFFGM"
+    }
+  ],
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "Should I write to the address on thebedred.com?",
+      "a": "Not for a return or a fault. The site calls itself a participant in Amazon's affiliate program. Your order is with the Amazon seller, so contact them from the order page."
+    },
+    {
+      "q": "Is it enough for a damp basement?",
+      "a": "Probably not. ENERGY STAR's sizing advice uses pints removed per day, and this listing does not give that figure. The 95 ounces is only the size of the tank."
+    },
+    {
+      "q": "How will I know if it is helping?",
+      "a": "Put a separate humidity gauge in the room. ENERGY STAR suggests keeping indoor humidity between 30 and 50 percent."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BEDRED CT11 on Amazon",
+      "url": "https://www.amazon.com/dp/B0DXKRFFGM"
+    },
+    {
+      "title": "BEDRED store on Amazon",
+      "url": "https://www.amazon.com/stores/BEDRED/page/95309A8B-A5CC-4220-8D1B-0ADF0C681A59"
+    },
+    {
+      "title": "thebedred.com, an affiliate site",
+      "url": "https://thebedred.com/en-us/"
+    },
+    {
+      "title": "ENERGY STAR dehumidifier advice",
+      "url": "https://www.energystar.gov/products/dehumidifiers"
+    }
+  ]
+}

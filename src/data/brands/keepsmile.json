@@ -1,0 +1,90 @@
+{
+  "slug": "keepsmile",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Keepsmile is an LED light brand from Dongguan, China, with a very small website. The app store page gives the clearest setup help we found.",
+  "aboutTitle": "The company behind the strips",
+  "about": [
+    "The site at ks-keepsmile.com belongs to Huaxin (Dongguan) Technology Co., Ltd. It presents two light brands, Keepsmile and Tenmiro, and sends shoppers to Amazon for both. Besides strips there are floor lamps and car lights.",
+    "There is no support section, warranty page or manual on the site. The phone app is published by another company, Shenzhen Youzhida Technology, and its App Store page links back to the Keepsmile site. Install it from that page, not from a search result."
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "Huaxin (Dongguan) Technology Co., Ltd.",
+      "source": "https://ks-keepsmile.com/about.html"
+    },
+    {
+      "label": "Sister brand",
+      "value": "Tenmiro",
+      "source": "https://ks-keepsmile.com"
+    },
+    {
+      "label": "App",
+      "value": "Keepsmile, by Shenzhen Youzhida Technology",
+      "source": "https://apps.apple.com/us/app/keepsmile/id1543351744"
+    },
+    {
+      "label": "iPhone needs",
+      "value": "iOS 12.0 or later",
+      "source": "https://apps.apple.com/us/app/keepsmile/id1543351744"
+    }
+  ],
+  "contactTitle": "Where to ask for help",
+  "contactIntro": "For a faulty strip, begin with the seller on your order. The listing leaves warranty questions to them.",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Amazon orders",
+      "value": "Product page on Amazon",
+      "url": "https://www.amazon.com/dp/B0H7HWMGHN"
+    },
+    {
+      "type": "address",
+      "label": "Company address",
+      "value": "Building 4, No.11 Fumin Road, Tangli, Fenggang Town,Dongguan City, Guangdong Province.",
+      "source": "https://ks-keepsmile.com/contact.html"
+    },
+    {
+      "type": "help",
+      "label": "Company contact page",
+      "value": "Email and phone in China",
+      "url": "https://ks-keepsmile.com/contact.html"
+    },
+    {
+      "type": "help",
+      "label": "App",
+      "value": "Keepsmile on the App Store",
+      "url": "https://apps.apple.com/us/app/keepsmile/id1543351744"
+    }
+  ],
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "How do I get white light in the Keepsmile app?",
+      "a": "The color wheel has no white. Open the Color screen, tap the RGB value button at the top left, slide all three values to 255 and tap Ok."
+    },
+    {
+      "q": "How does the timer work?",
+      "a": "For most lights the app shows four times, in this order: on, off, on, off. Enter them on a 24-hour clock and choose the days."
+    },
+    {
+      "q": "Can I save my own colors or patterns?",
+      "a": "Colors, yes. Choose one of the four buttons in the first row under the Color screen, then set the color, and it is stored. In a 2022 reply the developer said custom patterns were not available."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Keepsmile on the App Store",
+      "url": "https://apps.apple.com/us/app/keepsmile/id1543351744"
+    },
+    {
+      "title": "Keepsmile company site",
+      "url": "https://ks-keepsmile.com"
+    },
+    {
+      "title": "About page, ks-keepsmile.com",
+      "url": "https://ks-keepsmile.com/about.html"
+    }
+  ]
+}

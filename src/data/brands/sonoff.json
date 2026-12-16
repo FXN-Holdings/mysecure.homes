@@ -1,0 +1,157 @@
+{
+  "slug": "sonoff",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Shenzhen maker of switches, hubs and Zigbee sensors, run from the eWeLink app or from Home Assistant. Warranty is two years on most items, and changing the firmware ends it.",
+  "aboutTitle": "Started with a switch you wire in yourself",
+  "about": [
+    "SONOFF's first product was a small relay that turned an ordinary light or appliance into a Wi-Fi one. The company dates that start to 2015 to 2017. Zigbee hubs and sensors followed between 2018 and 2020, then the NSPanel wall screens, which it launched on Kickstarter.",
+    "The maker is Shenzhen Sonoff Technologies Co., Ltd. Recent manuals also name a US company, SONOFF Technology LLC in Bellevue, Washington, as the contact for FCC purposes. Support tickets are handled through a help desk that still carries the ITEAD name, so do not be put off when you land there.",
+    "There are two ways to run this gear. With the eWeLink app, you pair sensors to a SONOFF hub and set everything up on your phone. With open software such as Home Assistant or Zigbee2MQTT, the USB dongle does the radio work and your own computer runs the rules."
+  ],
+  "facts": [
+    {
+      "label": "Maker",
+      "value": "Shenzhen Sonoff Technologies Co., Ltd",
+      "source": "https://sonoff.tech/pages/about-us"
+    },
+    {
+      "label": "App",
+      "value": "eWeLink",
+      "source": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-03P_EN_V1.1.pdf"
+    },
+    {
+      "label": "Sensor radio",
+      "value": "Zigbee 3.0, hub required",
+      "source": "https://help.sonoff.tech/docs/snzb-03p"
+    },
+    {
+      "label": "Hub limit (ZB Bridge-P)",
+      "value": "128 Zigbee devices",
+      "source": "https://help.sonoff.tech/docs/lk902vfbs49fll4s"
+    },
+    {
+      "label": "Warranty",
+      "value": "2 years, 5 on the PRO Series",
+      "source": "https://sonoff.tech/pages/return-refund-us"
+    }
+  ],
+  "contactTitle": "Getting help from SONOFF",
+  "contactIntro": "A ticket is the route SONOFF asks for with warranty claims. Attach your order number or invoice, since a claim without proof of purchase is turned down.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Customer service",
+      "value": "support@sonoff.tech",
+      "note": "Monday to Friday, 9:30am to 6pm (listed as EST)",
+      "source": "https://sonoff.tech/pages/contact"
+    },
+    {
+      "type": "form",
+      "label": "Warranty and repair tickets",
+      "value": "ITEAD Customer Care Center",
+      "url": "https://itead.freshdesk.com/support/home",
+      "source": "https://sonoff.tech/pages/return-refund-us"
+    },
+    {
+      "type": "phone",
+      "label": "Head office, China",
+      "value": "+86-755-27955416",
+      "note": "International call. No US number is listed.",
+      "source": "https://sonoff.tech/pages/contact"
+    },
+    {
+      "type": "help",
+      "label": "Product guides and FAQs",
+      "value": "SONOFF Help Center",
+      "url": "https://help.sonoff.tech/"
+    }
+  ],
+  "warranty": {
+    "text": "Two years from purchase on the products here. Items bought outside SONOFF's own store can be repaired or exchanged but not refunded, and you pay shipping. Flashed or modified firmware, water damage and missing proof of purchase all rule out a claim.",
+    "url": "https://sonoff.tech/pages/return-refund-us"
+  },
+  "manualsTitle": "User manuals for SONOFF hubs and sensors",
+  "manuals": [
+    {
+      "title": "SNZB-03P motion sensor",
+      "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-03P_EN_V1.1.pdf",
+      "kind": "pdf",
+      "product": "sonoff-snzb-03p-zigbee-motion-sensor"
+    },
+    {
+      "title": "SNZB-04PR2 door and window sensor",
+      "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-04PR2_EN_V1.0_f4f52a65-c6d9-4cb2-bd33-7188edbb1a79.pdf",
+      "kind": "pdf",
+      "product": "sonoff-senseguard-dw-gen2-contact-sensor"
+    },
+    {
+      "title": "SNZB-09P indoor siren",
+      "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-09P_EN_V1.0.pdf",
+      "kind": "pdf",
+      "product": "sonoff-snzb-09p-zigbee-indoor-siren"
+    },
+    {
+      "title": "NSPanel Pro 120",
+      "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_NSPanel_Pro-120_EN_V1.0.pdf",
+      "kind": "pdf",
+      "product": "sonoff-nspanel-pro-120-smart-home-control"
+    },
+    {
+      "title": "ZB Bridge-P hub",
+      "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_manual_ZB_Bridge-P_V1.2.pdf",
+      "kind": "pdf",
+      "product": "sonoff-zb-bridge-p-zigbee-bridge-pro"
+    },
+    {
+      "title": "ZBDongle-P USB dongle",
+      "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_ZBDongle-P_V1.5.pdf",
+      "kind": "pdf",
+      "product": "sonoff-zbdongle-p-zigbee-3-0-usb-dongle-plus"
+    },
+    {
+      "title": "ZBDongle-P online guide",
+      "url": "https://dongle.sonoff.tech/guide/zbdongle-p/introduction-2/",
+      "kind": "page",
+      "product": "sonoff-zbdongle-p-zigbee-3-0-usb-dongle-plus",
+      "note": "Steps for ZHA, Zigbee2MQTT and firmware"
+    },
+    {
+      "title": "All SONOFF manuals",
+      "url": "https://sonoff.tech/pages/user-manual",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does the SNZB-03P really see movement 30 meters away?",
+      "a": "No. Thirty meters is how far its radio signal reaches indoors. The manual puts motion detection at 6 meters, about 20 feet, across a 110 degree angle. Mount it no higher than 2 meters."
+    },
+    {
+      "q": "How do I put a SONOFF sensor back into pairing mode?",
+      "a": "Hold the button for five seconds until the red light blinks slowly. You then have 180 seconds to add it. The SNZB-09P siren pairs the same way but needs a 10 second press for a full factory reset."
+    },
+    {
+      "q": "Do automations still run if the internet goes down?",
+      "a": "With the ZB Bridge-P, schedules and links between Zigbee devices run on the hub itself, so they carry on. Phone alerts need a connection."
+    },
+    {
+      "q": "Can the NSPanel Pro 120 replace my Zigbee hub?",
+      "a": "Yes, it has one built in and can add Zigbee sensors directly. It is wired to mains power at 100 to 240 volts, so plan for an electrician if you do not do your own wiring."
+    },
+    {
+      "q": "Will updating the dongle's firmware cost me the warranty?",
+      "a": "It could. SONOFF offers its own flashing tool for the ZBDongle-P, yet its US policy lists flashed firmware as a reason to refuse a claim. If the dongle is faulty on arrival, contact support before you flash anything."
+    }
+  ],
+  "sources": [
+    { "title": "SONOFF contact page", "url": "https://sonoff.tech/pages/contact" },
+    {
+      "title": "US returns and warranty policy",
+      "url": "https://sonoff.tech/pages/return-refund-us"
+    },
+    { "title": "About SONOFF", "url": "https://sonoff.tech/pages/about-us" },
+    { "title": "SONOFF manuals page", "url": "https://sonoff.tech/pages/user-manual" },
+    { "title": "ZB Bridge-P help page", "url": "https://help.sonoff.tech/docs/lk902vfbs49fll4s" }
+  ]
+}

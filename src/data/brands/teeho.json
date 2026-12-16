@@ -1,0 +1,105 @@
+{
+  "slug": "teeho",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "TEEHO is a door lock brand with a US phone line on weekdays. Both of its deadbolts here leave the factory with the same master code, so change it before you do anything else.",
+  "aboutTitle": "What the TEEHO manuals tell you first",
+  "about": [
+    "TEEHO prints its phone number, email and website, teeho.com, in the TE001 user manual. We could not open the website during our check, so the details here come from the manuals.",
+    "Every new TE001 and TE002 starts with the master code 12345678. Anyone who has read the manual knows it. Set your own code of 4 to 10 digits before you add users, and avoid runs such as 2345 or repeated digits, which the lock rejects."
+  ],
+  "facts": [
+    {
+      "label": "Website",
+      "value": "teeho.com",
+      "source": "https://cdn.shopify.com/s/files/1/0638/8970/3157/files/TE001_user_manual_V3.0_7d39d81b-66e9-45b2-8202-a67acfa5c3fe.pdf?v=1772267015"
+    },
+    {
+      "label": "Batteries",
+      "value": "4 AA, alkaline only",
+      "source": "https://m.media-amazon.com/images/I/C1mklA2UaOL.pdf"
+    },
+    {
+      "label": "Auto-lock delay",
+      "value": "10 to 99 seconds, off by default",
+      "source": "https://cdn.shopify.com/s/files/1/0638/8970/3157/files/TE001_user_manual_V3.0_7d39d81b-66e9-45b2-8202-a67acfa5c3fe.pdf?v=1772267015"
+    },
+    {
+      "label": "Wrong code limit",
+      "value": "10 tries, then a 3-minute shutdown",
+      "source": "https://cdn.shopify.com/s/files/1/0638/8970/3157/files/TE001_user_manual_V3.0_7d39d81b-66e9-45b2-8202-a67acfa5c3fe.pdf?v=1772267015"
+    }
+  ],
+  "contactTitle": "TEEHO phone and email support",
+  "contactIntro": "Have the model number ready. It starts with TE.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US support",
+      "value": "+1 (833) 878-3346",
+      "note": "Monday to Friday, 9am to 5pm Pacific",
+      "source": "https://cdn.shopify.com/s/files/1/0638/8970/3157/files/TE001_user_manual_V3.0_7d39d81b-66e9-45b2-8202-a67acfa5c3fe.pdf?v=1772267015"
+    },
+    {
+      "type": "email",
+      "label": "Email",
+      "value": "support@teeho.com",
+      "source": "https://cdn.shopify.com/s/files/1/0638/8970/3157/files/TE001_user_manual_V3.0_7d39d81b-66e9-45b2-8202-a67acfa5c3fe.pdf?v=1772267015"
+    }
+  ],
+  "manualsTitle": "TE001 and TE002 instructions",
+  "manuals": [
+    {
+      "title": "TE001 user manual",
+      "url": "https://cdn.shopify.com/s/files/1/0638/8970/3157/files/TE001_user_manual_V3.0_7d39d81b-66e9-45b2-8202-a67acfa5c3fe.pdf?v=1772267015",
+      "kind": "pdf",
+      "product": "teeho-te001-keypad-deadbolt",
+      "note": "Codes, auto-lock, vacation mode and reset"
+    },
+    {
+      "title": "TE001 installation manual",
+      "url": "https://cdn.shopify.com/s/files/1/0638/8970/3157/files/TE001_installation_manual_V4.0.pdf?v=1772267021",
+      "kind": "pdf",
+      "product": "teeho-te001-keypad-deadbolt"
+    },
+    {
+      "title": "TE002 installation and programming",
+      "url": "https://m.media-amazon.com/images/I/C1mklA2UaOL.pdf",
+      "kind": "pdf",
+      "product": "teeho-te002-fingerprint-keypad-deadbolt",
+      "note": "Includes adding and deleting fingerprints"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "I forgot my TEEHO master code. How do I get back in?",
+      "a": "A reset brings back 12345678 but erases the stored codes. On the TE001, keep the door open and unlocked, take out one battery, and hold the Reset Button for 5 seconds with the reset tool. Keep holding as you put the battery back, until you hear a long beep."
+    },
+    {
+      "q": "Will auto-lock wait until the door is shut?",
+      "a": "No. The TE001 has no door sensor, so the bolt comes out when the timer ends, even with the door open. Set a longer delay if you carry things in and out."
+    },
+    {
+      "q": "What does vacation mode do on the TE001?",
+      "a": "It blocks every user code until the master code is entered. An alarm also sounds if someone opens the lock from the inside with the thumb turn."
+    },
+    {
+      "q": "Can I hide my code from someone watching?",
+      "a": "Yes. Add random digits before or after the real code. On the TE001 the whole entry can be up to 16 digits."
+    }
+  ],
+  "sources": [
+    {
+      "title": "TE001 user manual",
+      "url": "https://cdn.shopify.com/s/files/1/0638/8970/3157/files/TE001_user_manual_V3.0_7d39d81b-66e9-45b2-8202-a67acfa5c3fe.pdf?v=1772267015"
+    },
+    {
+      "title": "TE001 installation manual",
+      "url": "https://cdn.shopify.com/s/files/1/0638/8970/3157/files/TE001_installation_manual_V4.0.pdf?v=1772267021"
+    },
+    {
+      "title": "TE002 programming and installation sheet",
+      "url": "https://m.media-amazon.com/images/I/C1mklA2UaOL.pdf"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "slug": "midea",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Chinese appliance maker with a US office in New Jersey and phone support six days a week. One U-shaped window unit on this page, the MAW08V1QWT, is part of a 2025 mold recall.",
+  "aboutTitle": "The company behind the U-shaped window unit and the Cube",
+  "about": [
+    "Midea Group began in 1968 in Beijiao, a town in southern China, where He Xiangjian's workshop made bottle lids. Electric fans came in 1980 and air conditioners about five years later. Today it is listed on the Shenzhen and Hong Kong stock exchanges and also owns Eureka vacuums and the robot maker KUKA.",
+    "You may own a Midea machine without knowing it. The company builds appliances for other brands, and Midea's own 2025 recall page for its U-shaped window units names Frigidaire, Insignia, Danby, Mr. Cool and several more alongside Midea.",
+    "The American arm, Midea America Corp., works from Parsippany, New Jersey, with a research office in Louisville, Kentucky. Owner support, parts and repair requests for the models here all go through the US website."
+  ],
+  "facts": [
+    {
+      "label": "Started",
+      "value": "1968, Beijiao, China",
+      "source": "https://en.wikipedia.org/wiki/Midea_Group"
+    },
+    {
+      "label": "US office",
+      "value": "Parsippany, New Jersey",
+      "source": "https://www.midea.com/us/support"
+    },
+    {
+      "label": "App named in the manuals",
+      "value": "SmartHome, 2.4 GHz Wi-Fi",
+      "source": "https://m.media-amazon.com/images/I/D1S4cpijyGL.pdf"
+    },
+    {
+      "label": "Also owns",
+      "value": "Eureka, KUKA",
+      "source": "https://en.wikipedia.org/wiki/Midea_Group"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "1968",
+      "text": "He Xiangjian starts the business, making bottle lids.",
+      "source": "https://en.wikipedia.org/wiki/Midea_Group"
+    },
+    {
+      "year": "1980",
+      "text": "The first finished product, an electric fan.",
+      "source": "https://en.wikipedia.org/wiki/Midea_Group"
+    },
+    {
+      "year": "2013",
+      "text": "The whole group is listed on the Shenzhen Stock Exchange.",
+      "source": "https://en.wikipedia.org/wiki/Midea_Group"
+    },
+    {
+      "year": "2016",
+      "text": "Midea buys Toshiba's home appliance business, KUKA and Eureka.",
+      "source": "https://en.wikipedia.org/wiki/Midea_Group"
+    },
+    {
+      "year": "2025",
+      "text": "About 1.7 million U and U+ window units are recalled in the US over mold.",
+      "source": "https://www.cbsnews.com/news/midea-air-conditioner-recall-mold/"
+    }
+  ],
+  "caution": {
+    "title": "Recall: U-shaped window units, including the MAW08V1QWT",
+    "text": "In June 2025 Midea recalled about 1.7 million U and U+ window air conditioners because water can pool inside and grow mold. The 8,000 BTU MAW08V1QWT is on the list, as are the MAW10V1QWT and MAW12V1QWT. The MAW06V1UWT and MAW10V1UWT are not. Check the label on the front right side of the unit. Owners can choose a free repair or a full or prorated refund: call 888-345-0256, 8am to 5pm ET on weekdays. Do not buy a listed model, new or used, unless the seller can show it has had the repair.",
+    "url": "https://mideaurecall.expertinquiry.com"
+  },
+  "contactTitle": "Midea's US support line and offices",
+  "contactIntro": "Search your model number on the support page first. It brings up that machine's manual, and the same page has the phone number, chat and a message form.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Customer service",
+      "value": "1-866-646-4332",
+      "note": "Monday to Friday 8am to 7pm, Saturday 9am to 4pm (EST)",
+      "source": "https://www.midea.com/us/support"
+    },
+    {
+      "type": "phone",
+      "label": "Orders placed on midea.com",
+      "value": "1-866-846-9592",
+      "note": "Order support only",
+      "source": "https://www.midea.com/us/support"
+    },
+    {
+      "type": "chat",
+      "label": "Live chat and message form",
+      "value": "Midea Support Center",
+      "url": "https://www.midea.com/us/support",
+      "source": "https://www.midea.com/us/support"
+    },
+    {
+      "type": "address",
+      "label": "US sales office",
+      "value": "300 Kimball Drive, Suite 201, Parsippany, NJ 07054",
+      "source": "https://www.midea.com/us/support"
+    }
+  ],
+  "warranty": {
+    "text": "One year from purchase or delivery on the machines here, according to their manuals. The manuals for the newer U-shaped units and the heat models add three years on the compressor and five on the sealed cooling system. Diagnosis, removal and reinstallation of a U-shaped unit are at your cost.",
+    "url": "https://m.media-amazon.com/images/I/D1S4cpijyGL.pdf"
+  },
+  "manualsTitle": "Manuals by machine type",
+  "manuals": [
+    {
+      "title": "22-pint dehumidifier (MAD22C1AWS) manual",
+      "url": "https://www.midea.com/content/dam/midea-aem/us/manuals/MAD20-50-C1AWS-and-MAD50P1AWS-User-Manual.pdf",
+      "kind": "pdf",
+      "product": "midea-22-pint-dehumidifier-for-basement",
+      "note": "Also covers the MAD50C1AWS"
+    },
+    {
+      "title": "50-pint EasyDry dehumidifier manual",
+      "url": "https://www.midea.com/content/dam/midea-aem/us/air-conditioners/dehumidifiers/easydry-50-pint-dehumidifier-mad50c1aws/User%20Manual%20EasyDry%20Dehum%20MADC1YWS.pdf",
+      "kind": "pdf",
+      "product": "midea-50-pint-dehumidifier-for-basements",
+      "note": "Listed by Midea for the MAD50C1AWS"
+    },
+    {
+      "title": "Cube dehumidifier manual",
+      "url": "https://www.midea.com/content/dam/midea-aem/us/air-conditioners/dehumidifiers/mad20s1qwt/MAD20S1QWT-2024-Cube-Manual.pdf",
+      "kind": "pdf",
+      "product": "midea-cube-dehumidifier-20-pint"
+    },
+    {
+      "title": "Portable AC manual (MAP07S1AWT and MAP05S1AWT)",
+      "url": "https://www.midea.com/content/dam/midea-aem/us/air-conditioners/portable-air-conditioners/map05s1awt-and-map07s1awt/MAP05S1AWT-MAP07S1AWT-Manual.pdf",
+      "kind": "pdf",
+      "product": "midea-10-000-btu-portable-air-conditioner",
+      "note": "One manual for both portable sizes"
+    },
+    {
+      "title": "Window AC with heat manual (MAW12HV1CWT and MAW08HV1CWT)",
+      "url": "https://www.midea.com/content/dam/midea-aem/us/air-conditioners/window-air-conditioners/maw12hv1cwt/MAW12HV1CWT-Manual.pdf",
+      "kind": "pdf",
+      "product": "midea-12000-btu-smart-inverter-window-ac-heat-dehumidifier-550-sq-ft",
+      "note": "One manual for both heat models"
+    },
+    {
+      "title": "U-shaped AC manual (MAW06V1UWT and MAW10V1UWT)",
+      "url": "https://m.media-amazon.com/images/I/D1S4cpijyGL.pdf",
+      "kind": "pdf",
+      "product": "midea-u-10-000-btu-window-air-conditioner",
+      "note": "Midea's manual, hosted by Amazon"
+    },
+    {
+      "title": "U-shaped AC manual (MAW08V1QWT)",
+      "url": "https://www.midea.com/content/dam/midea-aem/us/air-conditioners/window-air-conditioners/u-shape-all-models/Midea%20U%20AC%20User%20Manual.pdf",
+      "kind": "pdf",
+      "product": "midea-u-shaped-smart-inverter-window-ac",
+      "note": "Recalled model, see the notice on this page"
+    },
+    {
+      "title": "Find any manual by model number",
+      "url": "https://www.midea.com/us/support",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "My dehumidifier shows P2. What is wrong?",
+      "a": "Usually nothing is broken. P2 means the bucket is full or not seated properly. Empty it, push it back in and wait: the machine holds off for about three minutes before it restarts."
+    },
+    {
+      "q": "How often does the filter need washing?",
+      "a": "Every two weeks, for the dehumidifiers and the U-shaped window units alike. A clogged filter makes a dehumidifier louder, and dust left in an air conditioner gives mold something to grow on."
+    },
+    {
+      "q": "Will the heat mode on the MAW12HV1CWT work all winter?",
+      "a": "Not in a cold climate. Midea gives an outdoor range of 41 to 75°F for heating, so treat it as a spring and fall heater."
+    },
+    {
+      "q": "Does the U-shaped unit have to sit perfectly flat?",
+      "a": "No. It should tilt slightly so water drains out. The support bracket comes with a small bubble level, and the bubble must touch the marked line before you put the unit in. Midea suggests two people for the job."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Midea US Support Center",
+      "url": "https://www.midea.com/us/support"
+    },
+    {
+      "title": "Midea recall site, with the model check",
+      "url": "https://mideaurecall.expertinquiry.com"
+    },
+    {
+      "title": "Midea C1AWS dehumidifier manual",
+      "url": "https://www.midea.com/content/dam/midea-aem/us/manuals/MAD20-50-C1AWS-and-MAD50P1AWS-User-Manual.pdf"
+    },
+    {
+      "title": "Midea U-shaped AC manual",
+      "url": "https://m.media-amazon.com/images/I/D1S4cpijyGL.pdf"
+    },
+    {
+      "title": "Midea Group on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Midea_Group"
+    }
+  ]
+}

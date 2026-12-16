@@ -1,0 +1,59 @@
+{
+  "slug": "wimupath",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "WimuPath is an Amazon seller of simple stick-on door alarms. We found no company website, phone number or online manual, so plan on Amazon for any help.",
+  "aboutTitle": "An Amazon store, and not much else",
+  "about": [
+    "WimuPath sells this 15-pack itself, and its seller profile shows a registered business in Shenzhen, China. Our search found only shop listings and reviews of the alarms.",
+    "Because there is no app or account, the alarms do not depend on the company staying in business. The main risk is a faulty unit. Put batteries in all fifteen and test them in the first week, while a return is still easy."
+  ],
+  "facts": [
+    {
+      "label": "Sold by",
+      "value": "WimuPath",
+      "source": "https://www.amazon.com/dp/B0BRN8R4HG"
+    },
+    {
+      "label": "Batteries",
+      "value": "2 AAA in each alarm",
+      "source": "https://www.amazon.com/dp/B0BRN8R4HG"
+    },
+    {
+      "label": "Largest gap when closed",
+      "value": "0.4 in (10 mm)",
+      "source": "https://www.amazon.com/dp/B0BRN8R4HG"
+    }
+  ],
+  "contactTitle": "Contact through Amazon",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Seller profile",
+      "value": "WimuPath on Amazon",
+      "url": "https://www.amazon.com/sp?seller=A3KE5YT104TVHW",
+      "note": "Use the contact option on your order"
+    }
+  ],
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "Why does the alarm sound when the door is shut?",
+      "a": "The magnet is probably too far from the main unit. The gap must be 0.4 inch or less with the door closed. Line the two parts up again and test before you press the tape down."
+    },
+    {
+      "q": "How many batteries does the full pack take?",
+      "a": "Thirty AAA cells, two for each alarm. None are in the box."
+    }
+  ],
+  "sources": [
+    {
+      "title": "WimuPath alarms on Amazon",
+      "url": "https://www.amazon.com/dp/B0BRN8R4HG"
+    },
+    {
+      "title": "WimuPath seller profile",
+      "url": "https://www.amazon.com/sp?seller=A3KE5YT104TVHW"
+    }
+  ]
+}

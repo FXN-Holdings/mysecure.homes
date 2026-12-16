@@ -1,0 +1,149 @@
+{
+  "slug": "samsung",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Samsung still runs the SmartThings app but no longer makes the hubs. Its 2018 hub, the one listed here, sets up in the current app and has one year of warranty on the listing.",
+  "aboutTitle": "Samsung and the SmartThings hub",
+  "about": [
+    "SmartThings began as a Kickstarter project in 2012 and was bought by Samsung two years later. Samsung then sold hubs under its own name, including the third generation model from August 2018 that we list.",
+    "In June 2020 the company said SmartThings would stop making its own hardware. Aeotec took over the hubs in the US that December, and Samsung kept the app and the platform. So a Samsung-branded hub on sale today is old stock or a used unit, while the software on your phone is still maintained.",
+    "One reason people still look for this model is Z-Wave. Samsung's 2018 hub speaks both Zigbee and Z-Wave. The newest SmartThings hub, Aeotec's Smart Home Hub 2, leaves Z-Wave out, so check your locks and sensors before you replace an older hub."
+  ],
+  "facts": [
+    {
+      "label": "Hub released",
+      "value": "August 2018",
+      "source": "https://www.samsung.com/us/support/answer/ANS10006904/"
+    },
+    {
+      "label": "Name in the app",
+      "value": "SmartThings Hub 2018 (IM6001-V3P)",
+      "source": "https://www.samsung.com/us/support/answer/ANS10006903/"
+    },
+    {
+      "label": "Network",
+      "value": "Wi-Fi or Ethernet",
+      "source": "https://www.samsung.com/us/support/answer/ANS10006904/"
+    },
+    {
+      "label": "Hub maker since 2020",
+      "value": "Aeotec",
+      "source": "https://en.wikipedia.org/wiki/SmartThings"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2012",
+      "text": "SmartThings raises its first money from the public on Kickstarter.",
+      "source": "https://en.wikipedia.org/wiki/SmartThings"
+    },
+    {
+      "year": "2014",
+      "text": "Samsung buys the company.",
+      "source": "https://en.wikipedia.org/wiki/SmartThings"
+    },
+    {
+      "year": "2018",
+      "text": "The third generation hub goes on sale in August.",
+      "source": "https://www.samsung.com/us/support/answer/ANS10006904/"
+    },
+    {
+      "year": "2020",
+      "text": "SmartThings gives up making hardware, and Aeotec takes over the hubs.",
+      "source": "https://en.wikipedia.org/wiki/SmartThings"
+    }
+  ],
+  "caution": {
+    "title": "Changes for other apps that use SmartThings",
+    "text": "Since November 4, 2026, outside software that talks to the SmartThings cloud directly needs a paid plan. The SmartThings app, its routines and local connections stay free. If you link the hub to something like Home Assistant, check how that link works before you buy.",
+    "url": "https://blog.smartthings.com/smartthings-updates/smartthings-api-additional-details-for-developers-and-business-partners/"
+  },
+  "contactTitle": "Samsung US support lines",
+  "contactIntro": "Say that you have a SmartThings hub and have the model number ready. The GP-U999SJVLGDA code is on the listing, but the app calls it IM6001-V3P.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Product support",
+      "value": "1-800-726-7864",
+      "note": "The same number as 1-800-SAMSUNG",
+      "source": "https://www.samsung.com/us/support/contact/"
+    },
+    {
+      "type": "hours",
+      "label": "Phone hours",
+      "value": "Mon to Fri 8 AM to 9 PM, Sat and Sun 8 AM to 6 PM Eastern",
+      "source": "https://www.samsung.com/us/support/contact/"
+    },
+    {
+      "type": "chat",
+      "label": "Chat or text, day and night",
+      "value": "Samsung contact page",
+      "url": "https://www.samsung.com/us/support/contact/"
+    }
+  ],
+  "warranty": {
+    "text": "The listing gives one year of limited warranty. Because Samsung no longer makes this hub, ask the seller for an invoice with a date on it, and use Samsung's warranty page to check whether your unit is still covered.",
+    "url": "https://www.samsung.com/us/support/warranty/"
+  },
+  "manualsTitle": "Instructions for the 2018 hub",
+  "manuals": [
+    {
+      "title": "Set up a SmartThings hub",
+      "url": "https://www.samsung.com/us/support/answer/ANS10006903/",
+      "kind": "page",
+      "product": "samsung-smartthings-hub-3rd-generation"
+    },
+    {
+      "title": "Factory reset, by hub model",
+      "url": "https://www.samsung.com/us/support/answer/ANS10006823/",
+      "kind": "page",
+      "product": "samsung-smartthings-hub-3rd-generation"
+    },
+    {
+      "title": "Differences between hub versions",
+      "url": "https://www.samsung.com/us/support/answer/ANS10006904/",
+      "kind": "page",
+      "product": "samsung-smartthings-hub-3rd-generation"
+    },
+    {
+      "title": "Where to place the hub",
+      "url": "https://www.samsung.com/us/support/answer/ANS10006901/",
+      "kind": "page",
+      "product": "samsung-smartthings-hub-3rd-generation"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does the 2018 hub keep running on batteries in a power cut?",
+      "a": "Samsung describes battery backup, with four AA cells, for the earlier 2015 hub and not for this one. Do not count on it with the 2018 model, even though the listing mentions AA batteries. Put the hub and router on a battery backup unit if you need cover."
+    },
+    {
+      "q": "A used hub will not join my account. What should I do?",
+      "a": "Try a factory reset. Unplug the power, hold the RESET button with a pin while you plug it back in, and let go as soon as the light changes from flashing to solid yellow. This wipes every setting and paired device."
+    },
+    {
+      "q": "Can I move my devices from this hub to a newer one?",
+      "a": "SmartThings has a Hub Replace tool in the app that moves devices, routines and the Zigbee network to the new hub. It only works for the radio types the new hub has, so Z-Wave devices need a hub with Z-Wave."
+    },
+    {
+      "q": "Can I add it next to a hub I already have?",
+      "a": "Samsung advises one hub per location in the app. If you already have one set up at that address, use the replace tool or create a second location."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Samsung: SmartThings hub versions",
+      "url": "https://www.samsung.com/us/support/answer/ANS10006904/"
+    },
+    { "title": "Samsung US contact page", "url": "https://www.samsung.com/us/support/contact/" },
+    { "title": "SmartThings on Wikipedia", "url": "https://en.wikipedia.org/wiki/SmartThings" },
+    {
+      "title": "SmartThings: Hub Replace",
+      "url": "https://blog.smartthings.com/smartthings-updates/smartthings-hub-replace-upgrade-your-hub-without-starting-from-scratch/"
+    },
+    {
+      "title": "SamMobile on the newest hub and Z-Wave",
+      "url": "https://www.sammobile.com/news/newest-smartthings-hub-glaring-omission/"
+    }
+  ]
+}

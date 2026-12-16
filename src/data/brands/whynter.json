@@ -1,0 +1,104 @@
+{
+  "slug": "whynter",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A small-appliance company in Brea, California, in business since 2006. Portable air conditioners get one year of general cover and two more years on the compressor.",
+  "aboutTitle": "Coolers, ice makers and portable ACs from Brea",
+  "about": [
+    "Whynter LLC was set up in 2006. Its range has grown around keeping things cold: portable air conditioners, ice makers, ice cream machines, wine coolers and small refrigerators.",
+    "The ARC-1030WN belongs to its NEX inverter line. What looks like a single fat hose is a hose inside a hose, which is how it can be a dual-hose design. The app is NetHome Plus, not one with Whynter's name on it."
+  ],
+  "facts": [
+    { "label": "Established", "value": "2006", "source": "https://whynter.com/about-us/" },
+    {
+      "label": "Location",
+      "value": "Brea, California",
+      "source": "https://whynter.com/contact-us/"
+    },
+    {
+      "label": "App",
+      "value": "NetHome Plus",
+      "source": "https://whynter.com/wp-content/uploads/2021/07/User-Manual-ARC-1030WN-ARC-1230WN-ARC-1230WNH-2026.pdf"
+    },
+    {
+      "label": "Refrigerant",
+      "value": "R32",
+      "source": "https://whynter.com/wp-content/uploads/2021/07/User-Manual-ARC-1030WN-ARC-1230WN-ARC-1230WNH-2026.pdf"
+    }
+  ],
+  "contactTitle": "How to get Whynter on the line",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Phone",
+      "value": "866-949-6837",
+      "note": "Spelled 866-WHYNTER in the manual",
+      "source": "https://whynter.com/contact-us/"
+    },
+    {
+      "type": "email",
+      "label": "Email",
+      "value": "support@whynter.com",
+      "source": "https://whynter.com/contact-us/"
+    },
+    {
+      "type": "chat",
+      "label": "Live chat",
+      "value": "Open 24 hours a day",
+      "url": "https://whynter.com/contact-us/"
+    },
+    {
+      "type": "form",
+      "label": "Support form",
+      "value": "Whynter contact page",
+      "url": "https://whynter.com/contact-us/",
+      "note": "Replies in 24 to 48 hours"
+    }
+  ],
+  "warranty": {
+    "text": "One year from purchase on parts and workmanship, then two more years on the compressor. It applies to the first owner in the 48 mainland states. Whynter pays return freight for the first two months only. After that you pay to ship a heavy unit back, so keep the box.",
+    "url": "https://whynter.com/warranty-information/"
+  },
+  "manualsTitle": "ARC-1030WN manual and downloads",
+  "manuals": [
+    {
+      "title": "ARC-1030WN user manual, 2026 edition",
+      "url": "https://whynter.com/wp-content/uploads/2021/07/User-Manual-ARC-1030WN-ARC-1230WN-ARC-1230WNH-2026.pdf",
+      "kind": "pdf",
+      "product": "whynter-arc-1030wn-smart-wi-fi-portable-air-conditioner-12-000-btu",
+      "note": "Also covers the ARC-1230WN and ARC-1230WNH"
+    },
+    {
+      "title": "Search manuals by model number",
+      "url": "https://whynter.com/product-support/",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "The ARC-1030WN beeped eight times and shows P1. What should I do?",
+      "a": "The drain pan is full and cooling has stopped. Turn the unit off, unplug it, move it near a floor drain and take out the drain plug. Press the plug back in firmly when it is empty."
+    },
+    {
+      "q": "How do I connect it to Wi-Fi?",
+      "a": "Hold the POWER button for 3 seconds until AP shows on the display, then follow the steps in the NetHome Plus app. You have 8 minutes before the unit leaves pairing mode."
+    },
+    {
+      "q": "The filter light stays on after I cleaned the filter. How do I turn it off?",
+      "a": "Hold the SLEEP button for 3 seconds. The light is a timer that comes on after 250 hours of use, so it does not know the filter is clean."
+    },
+    {
+      "q": "Can I plug it into an extension cord?",
+      "a": "No. The manual rules out extension cords and sharing the outlet with other appliances. It also asks for 36 inches of clear space around the unit."
+    }
+  ],
+  "sources": [
+    { "title": "Whynter contact page", "url": "https://whynter.com/contact-us/" },
+    { "title": "Whynter warranty information", "url": "https://whynter.com/warranty-information/" },
+    { "title": "About Whynter", "url": "https://whynter.com/about-us/" },
+    {
+      "title": "ARC-1030WN user manual",
+      "url": "https://whynter.com/wp-content/uploads/2021/07/User-Manual-ARC-1030WN-ARC-1230WN-ARC-1230WNH-2026.pdf"
+    }
+  ]
+}

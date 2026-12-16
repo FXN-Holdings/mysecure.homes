@@ -1,0 +1,132 @@
+{
+  "slug": "annke",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "ANNKE is a Hong Kong security camera company that has sold recorders and camera kits under its own name since 2014.",
+  "aboutTitle": "A camera specialist from Hong Kong",
+  "about": [
+    "ANNKE Innovation (HK) Co., Limited was set up in 2014. Its about page says the founder had supplied security products to larger companies before deciding to sell directly to homes and small businesses.",
+    "It still sells through its own store, but the kit on this page is sold on Amazon by a seller called Security ANNKE Technology and shipped by Amazon. Keep the order record, because it shows who sold you the system and when."
+  ],
+  "facts": [
+    {
+      "label": "Established",
+      "value": "2014",
+      "source": "https://www.annke.com/pages/about-us"
+    },
+    {
+      "label": "Based in",
+      "value": "Hong Kong",
+      "source": "https://www.annke.com/pages/contact-us"
+    },
+    {
+      "label": "Phone app",
+      "value": "ANNKE Vision",
+      "source": "https://www.amazon.com/dp/B00L3W2QJ2"
+    },
+    {
+      "label": "Largest drive supported",
+      "value": "10 TB",
+      "source": "https://www.amazon.com/dp/B00L3W2QJ2"
+    }
+  ],
+  "contactTitle": "Phone and email for ANNKE",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US and Canada, free call",
+      "value": "+1 833 717 0187",
+      "source": "https://www.annke.com/pages/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Support",
+      "value": "support@annke.com",
+      "source": "https://www.annke.com/pages/contact-us"
+    },
+    {
+      "type": "help",
+      "label": "Help center",
+      "value": "Articles on apps, passwords and recording",
+      "url": "https://help.annke.com/hc/en-us"
+    },
+    {
+      "type": "address",
+      "label": "Office",
+      "value": "Flat/Rm 19H, Maxgrand Plaza, 3 Tai Yau Street, San Po Kong, Hong Kong",
+      "source": "https://www.annke.com/pages/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "ANNKE gives two years on new products, but only for purchases from its own website. For anything bought from another seller, Amazon included, it sends you to that seller. Ask the seller to confirm its terms before you order.",
+    "url": "https://www.annke.com/pages/warranty-return-policy"
+  },
+  "manualsTitle": "Guides for the recorder",
+  "manuals": [
+    {
+      "title": "DVR manual for DW81KT and related recorders",
+      "url": "https://download.annke.com/Manual/ANNKE/EN/DVR/DW81KDV7_User_Manual_EN.pdf",
+      "kind": "pdf",
+      "product": "annke-3k-lite-8-channel-wired-security-camera-system-with-8-cameras"
+    },
+    {
+      "title": "DVR quick start guide, five languages",
+      "url": "https://m.media-amazon.com/images/I/D1+cmh0AwOL.pdf",
+      "kind": "pdf",
+      "product": "annke-3k-lite-8-channel-wired-security-camera-system-with-8-cameras"
+    },
+    {
+      "title": "DVR quick start guide, short version",
+      "url": "https://m.media-amazon.com/images/I/C1RSyu-p23L.pdf",
+      "kind": "pdf",
+      "product": "annke-3k-lite-8-channel-wired-security-camera-system-with-8-cameras",
+      "note": "Has the camera placement reminders"
+    },
+    {
+      "title": "ANNKE download center",
+      "url": "https://www.annke.com/pages/download-center",
+      "kind": "page",
+      "note": "Apps, computer software and manuals"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What do the three lights on the recorder tell me?",
+      "a": "A solid yellow power light means it is running. Red on the drive light means it is reading or writing footage. A flickering yellow network light means the connection is good."
+    },
+    {
+      "q": "Night footage looks dark or washed out. What helps?",
+      "a": "Make sure nothing close to the camera blocks the edge of the picture. ANNKE also warns that large dark surfaces, water and wide open space soak up the infrared light. Mount cameras more than 2 meters up, and not facing the sun or a bright lamp."
+    },
+    {
+      "q": "Can I watch on a TV and on my phone?",
+      "a": "Yes. The recorder has HDMI and VGA outputs for a screen, and the ANNKE Vision app shows live and recorded video remotely once the box is wired to your router."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ANNKE contact page",
+      "url": "https://www.annke.com/pages/contact-us"
+    },
+    {
+      "title": "About ANNKE",
+      "url": "https://www.annke.com/pages/about-us"
+    },
+    {
+      "title": "ANNKE warranty and return policy",
+      "url": "https://www.annke.com/pages/warranty-return-policy"
+    },
+    {
+      "title": "DVR quick start guide",
+      "url": "https://m.media-amazon.com/images/I/D1+cmh0AwOL.pdf"
+    },
+    {
+      "title": "Amazon listing for the kit",
+      "url": "https://www.amazon.com/dp/B00L3W2QJ2"
+    },
+    {
+      "title": "ANNKE Vision app",
+      "url": "https://apps.apple.com/us/app/annke-vision/id1121463741"
+    }
+  ]
+}

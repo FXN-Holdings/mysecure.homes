@@ -1,0 +1,124 @@
+{
+  "slug": "sifely",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Sifely answers its US support line seven days a week, 8 am to 5 pm Pacific. The company behind the locks is LIFYFUN LLC, and the Sifely S guide is free to download.",
+  "aboutTitle": "Before you fit a Sifely S",
+  "about": [
+    "Sifely's site is run by LIFYFUN LLC. Its locks work with the Sifely Smart Lock app, and there is also a web portal, which helps if you manage several doors from a desk.",
+    "The Sifely S goes in without drilling on a prepared door and suits a latch backset of 2-3/8 or 2-3/4 inches. It can get in the way of an existing deadbolt. Where that happens, the guide says to put the lock in the upper hole and move the deadbolt to the lower one.",
+    "Sifely's tutorial page warns that some S locks were shipped with screws of the wrong size. If yours do not fit, do not force them. Ask support for the right set."
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "LIFYFUN LLC",
+      "source": "https://www.sifely.com/contact-us-support"
+    },
+    {
+      "label": "Support days",
+      "value": "Monday to Sunday",
+      "source": "https://www.sifely.com/contact-us-support"
+    },
+    {
+      "label": "App",
+      "value": "Sifely Smart Lock",
+      "source": "https://www.sifely.com/sifely-smart-lock-app"
+    },
+    {
+      "label": "Backset",
+      "value": "2-3/8 or 2-3/4 inches",
+      "source": "https://www.sifely.com/_files/ugd/7b5e00_c8b62e5c90ab4d93b9b019ebcdefd920.pdf"
+    },
+    {
+      "label": "Warranty",
+      "value": "1 year from purchase",
+      "source": "https://www.sifely.com/warranty"
+    }
+  ],
+  "contactTitle": "Call, chat or email Sifely",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Product support",
+      "value": "805-519-8895",
+      "note": "Every day, 8 am to 5 pm Pacific",
+      "source": "https://www.sifely.com/contact-us-support"
+    },
+    {
+      "type": "email",
+      "label": "Customer service",
+      "value": "cs@sifely.com",
+      "source": "https://www.sifely.com/warranty"
+    },
+    {
+      "type": "chat",
+      "label": "Live chat",
+      "value": "On the Sifely support page",
+      "url": "https://www.sifely.com/contact-us-support"
+    }
+  ],
+  "warranty": {
+    "text": "One year, counted from the day you bought it and not the day you fitted it. It covers the first owner, for locks used in the US and bought from Sifely or an authorized seller. An eBay purchase counts only if Sifely was the seller. Lost keys are not replaced.",
+    "url": "https://www.sifely.com/warranty"
+  },
+  "manualsTitle": "Sifely S guide and videos",
+  "manuals": [
+    {
+      "title": "Sifely S installation guide",
+      "url": "https://www.sifely.com/_files/ugd/7b5e00_c8b62e5c90ab4d93b9b019ebcdefd920.pdf",
+      "kind": "pdf",
+      "product": "sifely-fingerprint-smart-lock-with-handle"
+    },
+    {
+      "title": "Sifely S video tutorials",
+      "url": "https://www.sifely.com/blue",
+      "kind": "page",
+      "product": "sifely-fingerprint-smart-lock-with-handle",
+      "note": "Includes the notice about wrongly sized screws"
+    },
+    {
+      "title": "Gateway tutorials",
+      "url": "https://www.sifely.com/gateway-tutorials",
+      "kind": "page",
+      "note": "For control away from home"
+    },
+    {
+      "title": "All Sifely tutorials",
+      "url": "https://www.sifely.com/tutorials",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Where is the reset button on a Sifely S?",
+      "a": "On the inside panel. Someone has to be indoors to reach it."
+    },
+    {
+      "q": "Can I manage the lock from a computer?",
+      "a": "Yes. Sifely runs a web portal at manager.sifely.com alongside the phone app."
+    },
+    {
+      "q": "Does the warranty start when I install the lock?",
+      "a": "No. It starts on the purchase date. If you buy a lock for a later renovation, test it when it arrives."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sifely support",
+      "url": "https://www.sifely.com/contact-us-support"
+    },
+    {
+      "title": "Sifely warranty",
+      "url": "https://www.sifely.com/warranty"
+    },
+    {
+      "title": "Sifely S installation guide",
+      "url": "https://www.sifely.com/_files/ugd/7b5e00_c8b62e5c90ab4d93b9b019ebcdefd920.pdf"
+    },
+    {
+      "title": "Sifely S tutorials",
+      "url": "https://www.sifely.com/blue"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "slug": "geeni",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Geeni belongs to Merkury Innovations, which handles warranty claims and publishes the app that runs the plugs.",
+  "aboutTitle": "A Merkury Innovations brand",
+  "about": [
+    "Merkury Innovations owns the Geeni trademark. The range covers plugs, bulbs, light strips, cameras and pet feeders, all run from one Geeni app, so a second device does not mean a second account.",
+    "Names can trip you up. Model GN-WW217-199 is sold as the SPOT in some places, while Geeni's own store and the current Amazon listing call it the Dot. Go by the model number when you look for help."
+  ],
+  "facts": [
+    {
+      "label": "Owner",
+      "value": "Merkury Innovations",
+      "source": "https://mygeeni.com/pages/warranty"
+    },
+    {
+      "label": "Wi-Fi band",
+      "value": "2.4 GHz only",
+      "source": "https://m.media-amazon.com/images/I/91EtPJm9oiL.pdf"
+    },
+    {
+      "label": "App publisher",
+      "value": "Merkury Innovations LLC",
+      "source": "https://apps.apple.com/us/app/geeni/id1177386276"
+    },
+    {
+      "label": "Warranty",
+      "value": "1 year",
+      "source": "https://mygeeni.com/pages/warranty"
+    }
+  ],
+  "caution": {
+    "title": "Two load ratings for the same plug",
+    "text": "Listings give 15 amps for this plug, but the start guide linked from the Amazon page says 10 amps and 1,250 watts. Read the rating printed on your plug and stay under the lower figure. Keep space heaters and similar appliances off it.",
+    "url": "https://m.media-amazon.com/images/I/91EtPJm9oiL.pdf"
+  },
+  "contactTitle": "Getting help from Geeni",
+  "contactIntro": "The start guide asks owners to contact Geeni before taking a plug back to the store.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Support",
+      "value": "support@mygeeni.com",
+      "source": "https://m.media-amazon.com/images/I/91EtPJm9oiL.pdf"
+    },
+    {
+      "type": "form",
+      "label": "Send a request",
+      "value": "Online support form",
+      "url": "https://support.mygeeni.com/hc/en-us/requests/new"
+    },
+    {
+      "type": "help",
+      "label": "Help center",
+      "value": "Setup and troubleshooting articles",
+      "url": "https://support.mygeeni.com/hc/en-us"
+    }
+  ],
+  "warranty": {
+    "text": "One year for the original buyer, with proof of purchase. Merkury does not accept receipts from unauthorized dealers or auction sites, and you pay the postage to send a plug in.",
+    "url": "https://mygeeni.com/pages/warranty"
+  },
+  "manualsTitle": "Start guide",
+  "manuals": [
+    {
+      "title": "Smart Wi-Fi plug start guide",
+      "url": "https://m.media-amazon.com/images/I/91EtPJm9oiL.pdf",
+      "kind": "pdf",
+      "product": "geeni-spot-wi-fi-smart-outlet-plug-2-pack",
+      "note": "Setup, reset and light meanings"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the blinking blue light mean?",
+      "a": "Fast blinking means the plug is ready for normal setup, called Easy Mode. Slow blinking means AP Mode, the backup method. A steady light means the power is on."
+    },
+    {
+      "q": "How do I start setup again?",
+      "a": "Hold the power button for 3 seconds. Once brings it back to Easy Mode, and doing it a second time switches to AP Mode."
+    },
+    {
+      "q": "Can someone else in the house control the plugs?",
+      "a": "Yes. They install the app and make their own account first. Then open your profile in Geeni, choose Device Sharing and add them. You can remove access the same way."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Smart plug start guide",
+      "url": "https://m.media-amazon.com/images/I/91EtPJm9oiL.pdf"
+    },
+    {
+      "title": "Geeni warranty",
+      "url": "https://mygeeni.com/pages/warranty"
+    },
+    {
+      "title": "Geeni Dot 2-pack page",
+      "url": "https://mygeeni.com/products/geeni-gn-ww217-199-dot-smart-wi-fi-plug-2-pack-pack-of-2-white"
+    },
+    {
+      "title": "Geeni app listing",
+      "url": "https://apps.apple.com/us/app/geeni/id1177386276"
+    }
+  ]
+}

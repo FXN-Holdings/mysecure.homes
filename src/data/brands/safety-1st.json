@@ -1,0 +1,131 @@
+{
+  "slug": "safety-1st",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A baby gear name best known for car seats and home safety products, part of Canada's Dorel group since 2000. Help for the smart humidifier comes from Dorel's consumer care team.",
+  "aboutTitle": "A Dorel brand, alongside Maxi-Cosi and Cosco Kids",
+  "about": [
+    "Safety 1st joined the Dorel Group in 2000. Its US business runs through Dorel Juvenile, which also looks after Maxi-Cosi, Tiny Love and Cosco Kids, so letters and manuals about your humidifier may carry the Dorel name.",
+    "Most of the catalog is car seats, strollers, gates and cabinet locks. The smart humidifier, item IH555, belongs to a small connected nursery line with a soother, an air purifier and baby monitors. All of them share one app."
+  ],
+  "facts": [
+    {
+      "label": "Owner",
+      "value": "Dorel Juvenile, part of Dorel Industries",
+      "source": "https://safety1st.com/pages/about-dorel-juvenile"
+    },
+    {
+      "label": "Joined Dorel",
+      "value": "2000",
+      "source": "https://safety1st.com/pages/about-safety-1st"
+    },
+    {
+      "label": "Humidifier item number",
+      "value": "IH555",
+      "source": "https://safety1st.com/pages/humidifiers-purifiers-help-center"
+    },
+    {
+      "label": "App",
+      "value": "Connected Family",
+      "source": "https://apps.apple.com/us/app/connected-family/id1571781479"
+    },
+    {
+      "label": "Wi-Fi",
+      "value": "2.4 GHz only",
+      "source": "https://safety1st.com/products/smart-humidifier-ih555"
+    }
+  ],
+  "contactTitle": "Dorel consumer care for Safety 1st products",
+  "contactIntro": "For customers in the US and Canada. Have the item number from your humidifier ready before you call.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Product help",
+      "value": "1-800-544-1108",
+      "source": "https://consumercare.safety1st.com/s/contact-consumer-care?language=en_US"
+    },
+    {
+      "type": "phone",
+      "label": "Orders from safety1st.com",
+      "value": "1-888-521-6550",
+      "source": "https://consumercare.safety1st.com/s/contact-consumer-care?language=en_US"
+    },
+    {
+      "type": "hours",
+      "label": "Opening times",
+      "value": "Monday to Thursday 8am to 6pm, Friday 8am to 4:30pm Eastern",
+      "source": "https://consumercare.safety1st.com/s/contact-consumer-care?language=en_US"
+    },
+    {
+      "type": "form",
+      "label": "Written questions",
+      "value": "Consumer care form",
+      "url": "https://consumercare.safety1st.com/s/contact-consumer-care?language=en_US"
+    },
+    {
+      "type": "help",
+      "label": "Setup videos and questions",
+      "value": "Connected product support",
+      "url": "https://safety1st.com/pages/connected-support"
+    }
+  ],
+  "warranty": {
+    "text": "Humidifiers are covered for one year from purchase against faulty materials or workmanship. Only the first buyer can claim, a receipt is required, and you may have to pay shipping.",
+    "url": "https://safety1st.com/pages/warranty"
+  },
+  "manualsTitle": "Smart humidifier guides",
+  "manuals": [
+    {
+      "title": "IH555 user guide in English, Spanish and French",
+      "url": "https://images.salsify.com/image/upload/s--z2ggvkby--/c5f0b02922496f95a83639785e4ea0fffbd61a17.pdf",
+      "kind": "pdf",
+      "product": "1-gallon-smart-humidifier-with-hygrometer-nightlight-quiet"
+    },
+    {
+      "title": "Humidifier and air purifier help center",
+      "url": "https://safety1st.com/pages/humidifiers-purifiers-help-center",
+      "kind": "page",
+      "note": "Manuals for other Safety 1st humidifiers"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "The display says EF. What now?",
+      "a": "The humidifier thinks it has been overfilled. Unplug it, drain the base and dry it completely. Refill the tank no higher than the MAX line, then put it back together and switch it on."
+    },
+    {
+      "q": "The manual tells me to get the Safety 1st Connected app. Where is it?",
+      "a": "It is now listed as Connected Family, from Dorel Juvenile Group. Older printed guides still use the previous name."
+    },
+    {
+      "q": "How do I start pairing?",
+      "a": "Fill the tank, set it on the base and plug it in. When the nightlight underneath flashes red, follow the steps in the app. The Wi-Fi icon on the panel turns white once it is connected."
+    },
+    {
+      "q": "Can I add essential oil to the water?",
+      "a": "No. The manual says not to put oil in the tank. There is a small tray for scent pads, which are sold separately."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Contact Dorel Juvenile consumer care",
+      "url": "https://consumercare.safety1st.com/s/contact-consumer-care?language=en_US"
+    },
+    {
+      "title": "Safety 1st smart humidifier product page",
+      "url": "https://safety1st.com/products/smart-humidifier-ih555"
+    },
+    {
+      "title": "Safety 1st warranty",
+      "url": "https://safety1st.com/pages/warranty"
+    },
+    {
+      "title": "About Safety 1st",
+      "url": "https://safety1st.com/pages/about-safety-1st"
+    },
+    {
+      "title": "IH555 user guide",
+      "url": "https://images.salsify.com/image/upload/s--z2ggvkby--/c5f0b02922496f95a83639785e4ea0fffbd61a17.pdf"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "slug": "aqara",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Aqara is the smart home brand of Lumi United Technology in Shenzhen, China. Support is by email, ticket and online chat. Its US warranty page covers only orders from Aqara's own store.",
+  "aboutTitle": "Who is behind Aqara",
+  "about": [
+    "The parent company, Lumi, dates from 2009 and launched the Aqara name in China in 2016. It also builds products for Xiaomi, which was its largest customer in recent years and owns just under 8 percent of the company. Lumi applied to list its shares in Hong Kong in March 2026.",
+    "Sensors, hubs and wall controls are the core of the range, joined by cameras, door locks and lighting. Most work through the Aqara Home app, and many also show up in Apple Home. Newer devices use Thread and Matter, two shared standards that let one sensor work with several brands' hubs."
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "Lumi United Technology Co., Ltd.",
+      "source": "https://www.aqara.com/us/about-us/brand-story/"
+    },
+    {
+      "label": "Company founded",
+      "value": "2009",
+      "source": "https://eu.36kr.com/en/p/3745507469541896"
+    },
+    {
+      "label": "Based in",
+      "value": "Shenzhen, China",
+      "source": "https://cdn.aqara.com/cdn/website/mainland/static/docs/Door-and-Window-Sensor_Manuals_EU.pdf"
+    },
+    {
+      "label": "Part owner",
+      "value": "Xiaomi, 7.92 percent",
+      "source": "https://eu.36kr.com/en/p/3745507469541896"
+    },
+    {
+      "label": "App",
+      "value": "Aqara Home",
+      "source": "https://cdn.aqara.com/cdn/website/mainland/static/docs/Door-and-Window-Sensor_Manuals_EU.pdf"
+    }
+  ],
+  "contactTitle": "Aqara's support channels",
+  "contactIntro": "We found no US phone number on Aqara's site. Email is the main way in, so include the model code from the label, such as DW-S02E or HM-G01E.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Technical support",
+      "value": "support@aqara.com",
+      "source": "https://www.aqara.com/us/about-us/contact-us/"
+    },
+    {
+      "type": "email",
+      "label": "US store and warranty claims",
+      "value": "contact@aqara.com",
+      "source": "https://us.aqara.com/pages/limited-warranty"
+    },
+    {
+      "type": "form",
+      "label": "Support ticket",
+      "value": "Submit a ticket",
+      "url": "https://static-resource.aqara.com/html/feedback.html?lang=en"
+    },
+    {
+      "type": "chat",
+      "label": "Automated chat",
+      "value": "Aqara Support Center",
+      "url": "https://store-support.aqara.com/",
+      "note": "An AI assistant, available 24/7"
+    },
+    {
+      "type": "community",
+      "label": "User forum",
+      "value": "Aqara Forum",
+      "url": "https://forum.aqara.com/"
+    }
+  ],
+  "warranty": {
+    "text": "12 months on hubs, sensors and controllers bought from us.aqara.com, for the original buyer. If you order from Amazon or another reseller, that seller's terms apply.",
+    "url": "https://us.aqara.com/pages/limited-warranty"
+  },
+  "manualsTitle": "Aqara sensor, hub and plug manuals",
+  "manuals": [
+    {
+      "title": "Door and Window Sensor P2 manual",
+      "url": "https://cdn.shopify.com/s/files/1/0710/9220/7830/files/Door_and_Window_Sensor_P2_User_Manual.pdf?v=1752821210",
+      "kind": "pdf",
+      "product": "aqara-door-and-window-sensor-p2"
+    },
+    {
+      "title": "Door and Window Sensor (MCCGQ11LM) quick start",
+      "url": "https://cdn.aqara.com/cdn/website/mainland/static/docs/Door-and-Window-Sensor_Manuals_EU.pdf",
+      "kind": "pdf",
+      "product": "aqara-zigbee-door-window-sensor-1-pack",
+      "note": "European edition of the same model; English comes first"
+    },
+    {
+      "title": "Door and Window Sensor help page",
+      "url": "https://store-support.aqara.com/products/aqara-door-and-window-sensor",
+      "kind": "page",
+      "product": "aqara-zigbee-door-and-window-sensor-3-pack"
+    },
+    {
+      "title": "Hub M3 manual",
+      "url": "https://www.aqara.com/wp-content/uploads/2024/05/M3-User-Manual-1.pdf",
+      "kind": "pdf",
+      "product": "aqara-smart-home-hub-m3",
+      "note": "Large file, about 35 MB"
+    },
+    {
+      "title": "Smart Plug manual, US version",
+      "url": "https://cdn.shopify.com/s/files/1/0710/9220/7830/files/Smart_Plug_US_Version_User_Manual.pdf?v=1759047244",
+      "kind": "pdf",
+      "product": "aqara-smart-plug-with-energy-monitoring-and-voice-control"
+    },
+    {
+      "title": "Manuals and videos for all products",
+      "url": "https://store-support.aqara.com/",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which battery goes in each Aqara door sensor?",
+      "a": "The small Zigbee sensor (MCCGQ11LM) takes a CR1632 coin cell. The P2 is larger and takes a CR123A."
+    },
+    {
+      "q": "How far apart can the two halves of the Zigbee sensor be?",
+      "a": "Aqara gives a limit of 22 mm, a little under an inch, when the door is shut. Put the sensor on the frame, the magnet on the moving part, and keep both off metal if you can."
+    },
+    {
+      "q": "How do I put a sensor back into pairing mode?",
+      "a": "Hold the reset button: 3 seconds on the Zigbee sensor, 5 seconds on the P2 until its light blinks. A single press on the Zigbee model tests whether it can reach the hub."
+    },
+    {
+      "q": "Can I use these sensors as a burglar alarm?",
+      "a": "Aqara's leaflet for the Zigbee sensor says it is for convenience and reminders, and should not be used as security equipment. Treat alerts as useful information, and keep a proper alarm if you need one."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Aqara Support Center",
+      "url": "https://store-support.aqara.com/"
+    },
+    {
+      "title": "Aqara US contact page",
+      "url": "https://www.aqara.com/us/about-us/contact-us/"
+    },
+    {
+      "title": "Aqara US warranty policy",
+      "url": "https://us.aqara.com/pages/limited-warranty"
+    },
+    {
+      "title": "36Kr on Lumi's share listing",
+      "url": "https://eu.36kr.com/en/p/3745507469541896"
+    },
+    {
+      "title": "P2 sensor manual",
+      "url": "https://cdn.shopify.com/s/files/1/0710/9220/7830/files/Door_and_Window_Sensor_P2_User_Manual.pdf?v=1752821210"
+    }
+  ]
+}

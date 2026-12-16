@@ -1,0 +1,96 @@
+{
+  "slug": "boifun",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "BOIFUN sells battery video doorbells that work through its BoifunCam app. The J1 manual lists an email address for help, and we found no phone number in it.",
+  "aboutTitle": "Wire-free doorbells with a chime included",
+  "about": [
+    "BOIFUN has a website at boifun.net and a store on Amazon, and it makes more than one video doorbell. Its doorbells use the BoifunCam app. We found no company history that we could check, so we have not repeated any.",
+    "The J1 comes with an indoor chime in the box, so it can ring inside the house without any doorbell wiring. You can pair extra chimes with one doorbell, or add a second doorbell to the same app."
+  ],
+  "facts": [
+    {
+      "label": "App",
+      "value": "BoifunCam",
+      "source": "https://m.media-amazon.com/images/I/D1qwVRtS0CL.pdf"
+    },
+    {
+      "label": "Warranty",
+      "value": "2 years",
+      "source": "https://www.amazon.com/dp/B0CZLFJKYB"
+    },
+    {
+      "label": "Subscription",
+      "value": "Optional, for cloud storage and extra alerts",
+      "source": "https://www.amazon.com/dp/B0CZLFJKYB"
+    },
+    {
+      "label": "In the box",
+      "value": "Doorbell, indoor chime, USB cable and fixings",
+      "source": "https://m.media-amazon.com/images/I/D1qwVRtS0CL.pdf"
+    }
+  ],
+  "contactTitle": "Emailing BOIFUN support",
+  "contactIntro": "Include your order details and a description of the problem in the first message. The manual asks for both.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Support email in the J1 manual",
+      "value": "admin@boifun.net",
+      "source": "https://m.media-amazon.com/images/I/D1qwVRtS0CL.pdf"
+    },
+    {
+      "type": "help",
+      "label": "BOIFUN US website",
+      "value": "boifun.net",
+      "url": "https://www.boifun.net"
+    },
+    {
+      "type": "marketplace",
+      "label": "BOIFUN store on Amazon",
+      "value": "amazon.com/stores/Boifun",
+      "url": "https://www.amazon.com/stores/Boifun/page/6A0AAC95-C04F-4D8D-996E-7BA0D0EF3764"
+    }
+  ],
+  "warranty": {
+    "text": "The Amazon listing states a two-year warranty and 30 days for free returns. Save your order number, because support will ask for it.",
+    "url": "https://www.amazon.com/dp/B0CZLFJKYB"
+  },
+  "manualsTitle": "J1 doorbell manual",
+  "manuals": [
+    {
+      "title": "BOIFUN wireless video doorbell user manual",
+      "url": "https://m.media-amazon.com/images/I/D1qwVRtS0CL.pdf",
+      "kind": "pdf",
+      "product": "boifun-j1-2k-wireless-video-doorbell-camera"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How long does a charge last on the BOIFUN J1?",
+      "a": "The manual says one to two months. Cold weather and frequent motion shorten that. To stretch it, set recordings to 10 to 20 seconds and turn on human motion detection."
+    },
+    {
+      "q": "The indoor chime has stopped ringing. How do I fix it?",
+      "a": "Change its batteries first, which the manual suggests doing every three months. If it stays silent, place it beside the doorbell and hold the chime’s reset button for 3 seconds. The light changes from red to blue once the two are paired."
+    },
+    {
+      "q": "How high should the J1 be mounted?",
+      "a": "At least 5 feet off the ground. If direct sun hits the lens or visitors are missed, tilt the camera slightly and raise the motion sensitivity in the app."
+    },
+    {
+      "q": "What should I do before I delete the BoifunCam app?",
+      "a": "Write down the email address and password on the account. You need the same login to get your doorbell back after you reinstall the app."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BOIFUN doorbell user manual",
+      "url": "https://m.media-amazon.com/images/I/D1qwVRtS0CL.pdf"
+    },
+    {
+      "title": "BOIFUN J1 on Amazon",
+      "url": "https://www.amazon.com/dp/B0CZLFJKYB"
+    }
+  ]
+}

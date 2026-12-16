@@ -1,0 +1,185 @@
+{
+  "slug": "tapo",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Tapo is TP-Link's smart home line: plugs, switches, sensors, cameras and doorbells in one app. Help comes from TP-Link's US team, by phone at any hour.",
+  "aboutTitle": "TP-Link's smart home name",
+  "about": [
+    "Tapo is a product line, not a separate company. The gear is made by TP-Link, which two brothers founded in 1996 in Shenzhen, China, as a maker of networking equipment. TP-Link also sells a second smart home line, Kasa Smart.",
+    "The company split its international business from its Chinese one in 2024. The US side is TP-Link Systems Inc., based in Irvine, California. That is the name you will see on the support pages and in warranty terms.",
+    "Tapo cameras and doorbells work without a paid plan. Footage can stay on a microSD card that you buy yourself. Tapo Care, the optional subscription, adds cloud storage and more video history."
+  ],
+  "facts": [
+    {
+      "label": "Made by",
+      "value": "TP-Link, founded 1996",
+      "source": "https://en.wikipedia.org/wiki/TP-Link"
+    },
+    {
+      "label": "US company",
+      "value": "TP-Link Systems Inc., Irvine, California",
+      "source": "https://www.tp-link.com/us/landing/fact-sheet/"
+    },
+    {
+      "label": "Sensors need",
+      "value": "A Tapo hub, such as the H100",
+      "source": "https://www.tp-link.com/us/document/40763/"
+    },
+    {
+      "label": "Cloud plan",
+      "value": "Tapo Care, optional",
+      "source": "https://www.tapo.com/us/tapocare"
+    },
+    {
+      "label": "Warranty, plugs and switches",
+      "value": "2 years",
+      "source": "https://www.tp-link.com/us/support/replacement-warranty/"
+    },
+    {
+      "label": "Warranty, doorbells and sensors",
+      "value": "1 year",
+      "source": "https://www.tp-link.com/us/support/replacement-warranty/"
+    }
+  ],
+  "notesTitle": "Picking between Tapo plugs, switches, cameras and doorbells",
+  "notes": [
+    "Among the plugs, the P105 covers on/off control and schedules. The P115 adds energy tracking, the P125M adds Matter, and the P110M has both. The P306 turns one wall outlet into three smart outlets, three always-on outlets and three USB ports. For wall switches, pick the S505D to dim LED lights from a single location. Pick the S515 if the light is controlled from two or three places, since it handles 3-way and 4-way circuits but does not dim. Both need a neutral wire in the box, so check that before ordering.",
+    "For cameras, the C101 holds a fixed 117-degree view, the C210 pans and tilts indoors with a sharper 3MP picture, and the C500 is the weather-rated one for outside. All three stay plugged in. The D205 and D210 doorbells run on a battery. The D225 can also use existing doorbell wiring, sees a wider 180 degrees and comes with a plug-in chime, while the D205 has no chime in the box. If you want door sensors, the T31 kit already includes the H100 hub, so there is no need to buy that hub as well."
+  ],
+  "caution": {
+    "title": "State lawsuits against TP-Link",
+    "text": "Florida, Iowa, Montana and Nebraska sued TP-Link Systems in October 2026, after an earlier suit by Texas. They say it misled buyers about router security and its ties to China. Florida's privacy claims also name the Tapo app. TP-Link denies the claims and says it will contest them in court. If it worries you, read the coverage before buying, keep firmware current and put smart devices on a guest network.",
+    "url": "https://cyberinsider.com/four-us-states-sue-tp-link-over-router-security-and-china-ties/"
+  },
+  "contactTitle": "Getting help with a Tapo device",
+  "contactIntro": "TP-Link handles Tapo support. Find the model number first; it is the code that starts with a letter, such as C210 or P125M.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US home support, toll free",
+      "value": "1-866-225-8139",
+      "note": "24 hours a day, 7 days a week",
+      "source": "https://www.tp-link.com/us/support/contact-technical-support/"
+    },
+    {
+      "type": "email",
+      "label": "Email",
+      "value": "support.usa@tp-link.com",
+      "source": "https://www.tp-link.com/us/support/contact-technical-support/"
+    },
+    {
+      "type": "chat",
+      "label": "Live chat",
+      "value": "24-hour chat for home products",
+      "url": "https://www.tp-link.com/us/support/contact-technical-support/"
+    },
+    {
+      "type": "help",
+      "label": "Tapo help pages",
+      "value": "Setup guides and answers",
+      "url": "https://www.tapo.com/us/support"
+    }
+  ],
+  "warranty": {
+    "text": "Two years on smart plugs, switches, lighting and wired cameras. One year on doorbells, sensors, hubs and battery cameras. It covers the original buyer only, needs proof of purchase and the serial number, and does not apply to items from unauthorized resellers.",
+    "url": "https://www.tp-link.com/us/support/replacement-warranty/"
+  },
+  "manualsTitle": "Tapo guides by model number",
+  "manuals": [
+    {
+      "title": "P125M plug user guide",
+      "url": "https://www.tp-link.com/us/document/40917/",
+      "kind": "pdf",
+      "product": "tp-link-tapo-p125m-smart-plug-mini",
+      "note": "Includes Matter setup for each platform"
+    },
+    {
+      "title": "S505D dimmer user guide",
+      "url": "https://www.tp-link.com/us/document/41194/",
+      "kind": "pdf",
+      "product": "tapo-s505d-matter-smart-dimmer-switch-2-pack",
+      "note": "Wire types and reset steps"
+    },
+    {
+      "title": "S515 switch user guide",
+      "url": "https://www.tp-link.com/us/document/17154/",
+      "kind": "pdf",
+      "product": "tapo-s515-matter-smart-light-switch-3-way"
+    },
+    {
+      "title": "C101 camera user guide",
+      "url": "https://www.tp-link.com/us/document/42940/",
+      "kind": "pdf",
+      "product": "tapo-c101-1080p-indoor-security-camera"
+    },
+    {
+      "title": "D210 doorbell installation and user guide",
+      "url": "https://www.tp-link.com/us/document/121388/",
+      "kind": "page",
+      "product": "tp-link-tapo-2k-video-doorbell-with-night-vision",
+      "note": "For hardware version 2"
+    },
+    {
+      "title": "D205 doorbell user guide",
+      "url": "https://www.tp-link.com/us/document/45545/",
+      "kind": "pdf",
+      "product": "tapo-d205-2k-wireless-smart-video-doorbell"
+    },
+    {
+      "title": "T110 door sensor user guide",
+      "url": "https://www.tp-link.com/us/document/40763/",
+      "kind": "pdf",
+      "product": "tapo-t31-door-sensor-starter-kit",
+      "note": "The sensor in the T31 kit"
+    },
+    {
+      "title": "Download center for every other model",
+      "url": "https://www.tp-link.com/us/support/download/",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do I have to pay for Tapo Care to use a camera?",
+      "a": "No. TP-Link says the cameras work without a subscription. The plan adds cloud storage and longer history. To record without it, fit a microSD card and initialize it in the Tapo app."
+    },
+    {
+      "q": "How do I factory reset a Tapo camera?",
+      "a": "With the camera powered on, hold the Reset button for at least five seconds until the light blinks red. On pan and tilt models, tilt the lens up to find the button. On outdoor models it sits under a screwed cover on the back."
+    },
+    {
+      "q": "Can the T110 door sensors work without the H100 hub?",
+      "a": "No. The sensor manual says a Tapo hub is required. Add the hub in the app first, then the sensors."
+    },
+    {
+      "q": "My Matter plug will not enter setup mode. What should I do?",
+      "a": "Matter setup mode switches off 15 minutes after the plug gets power. Unplug it and plug it back in to start again. Your phone should be on 2.4 GHz Wi-Fi, and you need a Matter controller such as an Apple TV or HomePod."
+    },
+    {
+      "q": "Will resetting a camera cancel my Tapo Care plan?",
+      "a": "No. The plan belongs to your TP-Link ID, not the camera. After a reset, add the camera to the plan again in the app under Me, then Tapo Care."
+    }
+  ],
+  "sources": [
+    {
+      "title": "TP-Link US support contacts",
+      "url": "https://www.tp-link.com/us/support/contact-technical-support/"
+    },
+    {
+      "title": "TP-Link US warranty terms",
+      "url": "https://www.tp-link.com/us/support/replacement-warranty/"
+    },
+    {
+      "title": "Tapo Care plans and questions",
+      "url": "https://www.tapo.com/us/tapocare"
+    },
+    {
+      "title": "How to reset a Tapo camera",
+      "url": "https://www.tp-link.com/us/support/faq/2705/"
+    },
+    {
+      "title": "October 2026 state lawsuits, CyberInsider",
+      "url": "https://cyberinsider.com/four-us-states-sue-tp-link-over-router-security-and-china-ties/"
+    }
+  ]
+}

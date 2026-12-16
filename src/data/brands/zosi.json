@@ -1,0 +1,149 @@
+{
+  "slug": "zosi",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "ZOSI makes wired and Wi-Fi camera kits for people who install them themselves. The recorder's model number decides which manual and which phone app you need.",
+  "aboutTitle": "Recorders, cameras and several apps",
+  "about": [
+    "ZOSI describes itself as a manufacturer with 15 years in video surveillance. Its shop sells recorders, PoE and wired camera kits, Wi-Fi cameras and accessories.",
+    "The company has used many recorders over the years, and they do not all share one app. Zosi Smart covers a long list of models, while others need AVSS, Zosi Cloud or an older program. Turn the recorder over and copy the model from the label before you download anything or write to support."
+  ],
+  "facts": [
+    {
+      "label": "Main app",
+      "value": "Zosi Smart (AVSS and others on some models)",
+      "source": "https://supports.zositech.com/hc/en-us/articles/4405307305741-What-Kind-of-the-App-Can-I-Use"
+    },
+    {
+      "label": "Where the model number is",
+      "value": "Label on the underside of the recorder",
+      "source": "https://supports.zositech.com/hc/en-us/articles/360018236072-Quick-Start-Guide-for-DVR-NVR-system-Zosi-Smart"
+    },
+    {
+      "label": "Viewing at once",
+      "value": "Up to 5 phones",
+      "source": "https://supports.zositech.com/hc/en-us/articles/4409773776013-Can-I-View-One-Camera-From-Multiple-Phones"
+    },
+    {
+      "label": "DVR login as shipped",
+      "value": "User admin, no password",
+      "source": "https://cdn.shopify.com/s/files/1/1487/4888/files/User_Manual_-_ZOSI_DVR.pdf"
+    }
+  ],
+  "contactTitle": "Email first, with the model number",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Technical support",
+      "value": "support@zosisecurity.com",
+      "source": "https://www.zositech.com/pages/contact-zosi"
+    },
+    {
+      "type": "phone",
+      "label": "WhatsApp",
+      "value": "+1-866-841-6932",
+      "note": "Listed for WhatsApp messages, not calls.",
+      "source": "https://supports.zositech.com/hc/en-us/articles/360018236072-Quick-Start-Guide-for-DVR-NVR-system-Zosi-Smart"
+    },
+    {
+      "type": "help",
+      "label": "Help center",
+      "value": "DVR, NVR and app articles",
+      "url": "https://supports.zositech.com/hc/en-us"
+    },
+    {
+      "type": "form",
+      "label": "Contact page",
+      "value": "Contact ZOSI",
+      "url": "https://www.zositech.com/pages/contact-zosi"
+    }
+  ],
+  "warranty": {
+    "text": "ZOSI's policy gives two years on recorders, cameras and complete systems, and one year on cables, power adapters and solar panels. Some store listings state one year, so save a copy of the policy with your receipt. Refunds on kits from other shops go through that shop.",
+    "url": "https://www.zositech.com/pages/warranty-return"
+  },
+  "manualsTitle": "DVR manuals and app guides",
+  "manuals": [
+    {
+      "title": "ZOSI DVR user manual",
+      "url": "https://cdn.shopify.com/s/files/1/1487/4888/files/User_Manual_-_ZOSI_DVR.pdf",
+      "kind": "pdf",
+      "product": "zosi-8-channel-3k-lite-security-camera-system-with-4-cameras",
+      "note": "Covers the DVR range, not one kit."
+    },
+    {
+      "title": "Newer DVR user manual, several languages",
+      "url": "https://d2cjxvw3tr9apc.cloudfront.net/DVR_User_Manual.pdf",
+      "kind": "pdf",
+      "product": "zosi-8-channel-3k-lite-security-camera-system-with-4-cameras",
+      "note": "Covers the DVR range, not one kit."
+    },
+    {
+      "title": "Zosi Smart quick start, with the list of models",
+      "url": "https://supports.zositech.com/hc/en-us/articles/360018236072-Quick-Start-Guide-for-DVR-NVR-system-Zosi-Smart",
+      "kind": "page",
+      "product": "zosi-8-channel-3k-lite-security-camera-system-with-4-cameras"
+    },
+    {
+      "title": "Video: add a DVR to the Zosi Smart app",
+      "url": "https://supports.zositech.com/hc/en-us/articles/4413768770061-How-to-add-Zosi-DVR-to-Zosi-Smart-APP-Video",
+      "kind": "page",
+      "product": "zosi-8-channel-3k-lite-security-camera-system-with-4-cameras"
+    },
+    {
+      "title": "Connect the recorder to the internet",
+      "url": "https://supports.zositech.com/hc/en-us/articles/360017719491-Connecting-the-DVR-NVR-to-the-Internet",
+      "kind": "page",
+      "product": "zosi-8-channel-3k-lite-security-camera-system-with-4-cameras"
+    },
+    {
+      "title": "Which app fits which recorder",
+      "url": "https://supports.zositech.com/hc/en-us/articles/4405307305741-What-Kind-of-the-App-Can-I-Use",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the default password on a ZOSI DVR?",
+      "a": "The manual gives the user name admin with the password left blank. Set your own straight away under Main Menu, Setup, User(s). It needs at least 6 characters."
+    },
+    {
+      "q": "I am locked out of the recorder. How do I get back in?",
+      "a": "Send ZOSI support a photo of the recorder's device ID, the UID, and your order number. They use the order to check that the system is yours before giving you a way in."
+    },
+    {
+      "q": "The app says the password is wrong, but I can log in to my account. Why?",
+      "a": "There are two passwords. One is for your app account and the other belongs to the recorder. When you add the DVR, the app wants the recorder's own password."
+    },
+    {
+      "q": "Why did recording stop when the drive filled up?",
+      "a": "Look for the Recycle Record setting. When it is ticked, the DVR writes over the oldest files. When it is not, recording stops once the disk is full."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ZOSI warranty and returns",
+      "url": "https://www.zositech.com/pages/warranty-return"
+    },
+    {
+      "title": "ZOSI contact page",
+      "url": "https://www.zositech.com/pages/contact-zosi"
+    },
+    {
+      "title": "About ZOSI",
+      "url": "https://www.zositech.com/pages/about-us"
+    },
+    {
+      "title": "ZOSI DVR user manual",
+      "url": "https://cdn.shopify.com/s/files/1/1487/4888/files/User_Manual_-_ZOSI_DVR.pdf"
+    },
+    {
+      "title": "ZOSI help: forgotten password",
+      "url": "https://supports.zositech.com/hc/en-us/articles/17814293467161-What-to-Do-if-You-Forget-the-Password-for-Your-Zosi-DVR-NVR"
+    },
+    {
+      "title": "ZOSI help: which app to use",
+      "url": "https://supports.zositech.com/hc/en-us/articles/4405307305741-What-Kind-of-the-App-Can-I-Use"
+    }
+  ]
+}

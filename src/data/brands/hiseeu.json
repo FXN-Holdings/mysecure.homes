@@ -1,0 +1,102 @@
+{
+  "slug": "hiseeu",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Hiseeu makes camera kits that record to a box in your home. It has its own website with manuals and app downloads, and handles orders and returns by email.",
+  "aboutTitle": "Camera kits sold direct and on marketplaces",
+  "about": [
+    "Hiseeu sells wired and wireless camera systems on its own site as well as on Amazon. Where you buy decides who helps you. Its contact page sends reseller customers back to the shop they bought from, and its own one-year policy is written for orders from hiseeu.com.",
+    "Different Hiseeu pages show different phone numbers. We could not tell which one is current, so we list the email address instead."
+  ],
+  "facts": [
+    {
+      "label": "Products",
+      "value": "Wired and wireless security camera kits",
+      "source": "https://www.hiseeu.com/pages/support-center"
+    },
+    {
+      "label": "Orders and returns",
+      "value": "By email",
+      "source": "https://www.hiseeu.com/pages/contact"
+    },
+    {
+      "label": "Warranty",
+      "value": "1 year, limited",
+      "source": "https://www.hiseeu.com/pages/warranty-returns"
+    }
+  ],
+  "contactTitle": "Where to ask about a Hiseeu kit",
+  "contactIntro": "If you bought on Amazon, start with the seller on your order.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Orders and returns",
+      "value": "mia@hiseeu.com",
+      "source": "https://www.hiseeu.com/pages/contact"
+    },
+    {
+      "type": "help",
+      "label": "Support center",
+      "value": "Guides and downloads",
+      "url": "https://www.hiseeu.com/pages/support-center"
+    },
+    {
+      "type": "help",
+      "label": "Help articles",
+      "value": "Hiseeu help",
+      "url": "https://www.hiseeu.com/a/help"
+    }
+  ],
+  "warranty": {
+    "text": "One year, limited, on recorders, cameras and accessories bought from Hiseeu's own site. You need the order number and proof of purchase. For a kit from another shop, ask that seller what applies.",
+    "url": "https://www.hiseeu.com/pages/warranty-returns"
+  },
+  "manualsTitle": "Manuals and apps",
+  "manuals": [
+    {
+      "title": "Wireless camera system manual",
+      "url": "https://www.hiseeu.com/pages/wireless-camera-system-manual",
+      "kind": "page",
+      "product": "hiseeu-5mp-wireless-wi-fi-security-camera-system"
+    },
+    {
+      "title": "All Hiseeu manuals",
+      "url": "https://www.hiseeu.com/pages/manual",
+      "kind": "page"
+    },
+    {
+      "title": "App and computer software",
+      "url": "https://www.hiseeu.com/pages/app",
+      "kind": "page",
+      "note": "Use the app named in your kit's own manual"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Will the system record if my internet goes down?",
+      "a": "Yes. The recorder saves to its own hard drive, and you can watch on a monitor or TV plugged into it. You need the internet only to look in from your phone while you are away."
+    },
+    {
+      "q": "How do I get the recorder online for phone viewing?",
+      "a": "Connect it to your router first, for example with a network cable. Then add it in the app named in the manual."
+    },
+    {
+      "q": "Can I talk to a visitor through the cameras?",
+      "a": "No. The listing describes one-way audio, so you can listen but not speak."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hiseeu contact page",
+      "url": "https://www.hiseeu.com/pages/contact"
+    },
+    {
+      "title": "Hiseeu warranty and returns",
+      "url": "https://www.hiseeu.com/pages/warranty-returns"
+    },
+    {
+      "title": "Hiseeu support center",
+      "url": "https://www.hiseeu.com/pages/support-center"
+    }
+  ]
+}

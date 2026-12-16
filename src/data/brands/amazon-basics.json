@@ -1,0 +1,147 @@
+{
+  "slug": "amazon-basics",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Amazon Basics is Amazon's own house brand, so the store that sells the switch is also the company that answers for it.",
+  "aboutTitle": "Amazon's label, made by other factories",
+  "about": [
+    "Amazon started the Amazon Basics name in September 2009. Its warranty says the products may be made by outside manufacturers, but the promise to replace or refund comes from Amazon itself.",
+    "There is no separate app or brand account. The switch, dimmer, outlet and bulb are all added in the Alexa app, and the printed guides carry the barcode you scan to do it. Keep that small card: the barcode on the retail box is for shipping and will not work for setup."
+  ],
+  "facts": [
+    {
+      "label": "Owned by",
+      "value": "Amazon",
+      "source": "https://en.wikipedia.org/wiki/Amazon_Basics"
+    },
+    {
+      "label": "Started",
+      "value": "September 2009",
+      "source": "https://en.wikipedia.org/wiki/Amazon_Basics"
+    },
+    {
+      "label": "App",
+      "value": "Alexa app only",
+      "source": "https://www.amazon.com/dp/B0CG5VDC8P"
+    },
+    {
+      "label": "Warranty",
+      "value": "1 year",
+      "source": "https://m.media-amazon.com/images/I/616c9XCo3DL.pdf"
+    }
+  ],
+  "contactTitle": "Two Amazon numbers, two jobs",
+  "contactIntro": "The setup guides and the warranty print different numbers. Use the first for wiring and app trouble.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Setup help for smart devices",
+      "value": "+1 877-485-0385",
+      "note": "Printed in the smart outlet troubleshooting guide",
+      "source": "https://m.media-amazon.com/images/I/61TO3KQA07L.pdf"
+    },
+    {
+      "type": "phone",
+      "label": "Warranty claims",
+      "value": "1-888-280-4331",
+      "source": "https://m.media-amazon.com/images/I/616c9XCo3DL.pdf"
+    },
+    {
+      "type": "chat",
+      "label": "Amazon customer service",
+      "value": "Chat or request a call from your account",
+      "url": "https://www.amazon.com/gp/help/customer/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "One year from the original purchase, for the first buyer only. Amazon chooses between a replacement, which may be refurbished, and a refund, and pays return postage on a valid claim.",
+    "url": "https://m.media-amazon.com/images/I/616c9XCo3DL.pdf"
+  },
+  "manualsTitle": "Guides by product",
+  "manuals": [
+    {
+      "title": "Smart switch troubleshooting guide",
+      "url": "https://m.media-amazon.com/images/I/91bvX8nst5L.pdf",
+      "kind": "pdf",
+      "product": "white-smart-switch-with-neutral-wire-for-alexa-integration",
+      "note": "Covers single-pole and 3-way switches, with wiring diagrams"
+    },
+    {
+      "title": "Smart dimmer user manual",
+      "url": "https://m.media-amazon.com/images/I/C1sWhjB46XL.pdf",
+      "kind": "pdf",
+      "product": "amazon-basics-smart-dimmer-switch-single-pole"
+    },
+    {
+      "title": "Smart dimmer troubleshooting guide",
+      "url": "https://m.media-amazon.com/images/I/91AES8wLKJL.pdf",
+      "kind": "pdf",
+      "product": "amazon-basics-smart-dimmer-switch-single-pole",
+      "note": "Includes the list of compatible bulbs"
+    },
+    {
+      "title": "In-wall outlet user manual",
+      "url": "https://m.media-amazon.com/images/I/D12DkAD420L.pdf",
+      "kind": "pdf",
+      "product": "amazon-basics-smart-in-wall-outlet"
+    },
+    {
+      "title": "In-wall outlet troubleshooting guide",
+      "url": "https://m.media-amazon.com/images/I/61TO3KQA07L.pdf",
+      "kind": "pdf",
+      "product": "amazon-basics-smart-in-wall-outlet"
+    },
+    {
+      "title": "Color bulb user manual",
+      "url": "https://m.media-amazon.com/images/I/91ZYal7mAQL.pdf",
+      "kind": "pdf",
+      "product": "amazon-basics-smart-wi-fi-led-bulb-alexa-compatible"
+    },
+    {
+      "title": "Color bulb quick start guide",
+      "url": "https://m.media-amazon.com/images/I/61lRqBc3uxL.pdf",
+      "kind": "pdf",
+      "product": "amazon-basics-smart-wi-fi-led-bulb-alexa-compatible"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I factory reset each device?",
+      "a": "On the switch, hold the on/off switch for 10 seconds. On the outlet, hold the arrow-down button for 10 seconds. Let go when the light alternates green and red. For the bulb, delete it in the Alexa app, or flip the light switch off and on quickly five times and turn it on a sixth."
+    },
+    {
+      "q": "Alexa will not scan my barcode. What else can I do?",
+      "a": "Choose \"Don't have a barcode?\" in the app when it asks you to scan. On the outlet, then hold the arrow-down button until the light blinks green and red, and carry on from there."
+    },
+    {
+      "q": "Can the two sockets on the outlet have separate names?",
+      "a": "Yes. They first appear in Alexa as \"first plug\" and \"second plug\", and you can rename each one. Deleting either of them removes both."
+    },
+    {
+      "q": "What should not go on the dimmer?",
+      "a": "The manual shows fans, compact fluorescent bulbs and tube lamps crossed out. It is meant for dimmable LED and incandescent bulbs, and Amazon suggests using one bulb model throughout."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Amazon private brands warranty",
+      "url": "https://m.media-amazon.com/images/I/616c9XCo3DL.pdf"
+    },
+    {
+      "title": "Smart in-wall outlet troubleshooting guide",
+      "url": "https://m.media-amazon.com/images/I/61TO3KQA07L.pdf"
+    },
+    {
+      "title": "Smart switch troubleshooting guide",
+      "url": "https://m.media-amazon.com/images/I/91bvX8nst5L.pdf"
+    },
+    {
+      "title": "Smart bulb user manual",
+      "url": "https://m.media-amazon.com/images/I/91ZYal7mAQL.pdf"
+    },
+    {
+      "title": "Amazon Basics on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Amazon_Basics"
+    }
+  ]
+}

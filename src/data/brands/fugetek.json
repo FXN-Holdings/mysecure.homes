@@ -1,0 +1,99 @@
+{
+  "slug": "fugetek",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Fugetek is a Houston, Texas company that sells selfie sticks, tripods and desk lamps. The USB smart plug is the only item in its smart home section.",
+  "aboutTitle": "Phone accessories first, smart home second",
+  "about": [
+    "Most of Fugetek's shop is for phones and desks: selfie sticks, tripods, phone mounts and LED lamps. Its help files cover selfie sticks only, so there is no online guide for the FT-200 plug yet.",
+    "That matters less than it sounds. The plug uses Matter, so you set it up in Apple Home, Google Home or Alexa, and those apps have their own help."
+  ],
+  "facts": [
+    {
+      "label": "Based in",
+      "value": "Houston, Texas",
+      "source": "https://www.fugetek.com/contact/"
+    },
+    {
+      "label": "Main products",
+      "value": "Selfie sticks, tripods, LED desk lamps",
+      "source": "https://www.fugetek.com/contact/"
+    },
+    {
+      "label": "Office hours",
+      "value": "Monday to Friday, 9am to 6pm Central",
+      "source": "https://www.fugetek.com/contact/"
+    },
+    {
+      "label": "Warranty",
+      "value": "1 year",
+      "source": "https://www.fugetek.com/warranty-policy/"
+    }
+  ],
+  "contactTitle": "Contact the Houston office",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Phone",
+      "value": "713-787-9350",
+      "note": "Monday to Friday, 9am to 6pm Central",
+      "source": "https://www.fugetek.com/contact/"
+    },
+    {
+      "type": "form",
+      "label": "Message form",
+      "value": "Contact page",
+      "url": "https://www.fugetek.com/contact/"
+    },
+    {
+      "type": "address",
+      "label": "Address",
+      "value": "5904 Jessamine St, STE A-17, Houston, TX 77081",
+      "source": "https://www.fugetek.com/contact/"
+    },
+    {
+      "type": "help",
+      "label": "Register the plug",
+      "value": "Product registration",
+      "url": "https://www.fugetek.com/product-registration/",
+      "note": "Adds 3 months to the warranty"
+    }
+  ],
+  "warranty": {
+    "text": "One year from purchase. You need the order number and a return form, and you pay to ship the item to Houston. Fugetek may send a refurbished replacement. If a fault shows early, an Amazon return is likely to be simpler.",
+    "url": "https://www.fugetek.com/warranty-policy/"
+  },
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "Is there a Fugetek app to install?",
+      "a": "No. Add the plug as a Matter device in Apple Home, Google Home or Alexa, using the code supplied with it."
+    },
+    {
+      "q": "How do I add the plug to a second smart home app?",
+      "a": "Open the first app and put the plug in pairing mode. It will give you a new code to enter in the second app."
+    },
+    {
+      "q": "Why does the plug stop responding in Apple Home?",
+      "a": "Check that the plug and your HomePod or other Matter hub are on the same router. A HomePod can move to another network without telling you, and then it loses the plug."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fugetek contact page",
+      "url": "https://www.fugetek.com/contact/"
+    },
+    {
+      "title": "Fugetek warranty policy",
+      "url": "https://www.fugetek.com/warranty-policy/"
+    },
+    {
+      "title": "Fugetek smart home products",
+      "url": "https://www.fugetek.com/product-category/smart-home/"
+    },
+    {
+      "title": "Product registration",
+      "url": "https://www.fugetek.com/product-registration/"
+    }
+  ]
+}

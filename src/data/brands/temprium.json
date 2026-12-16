@@ -1,0 +1,161 @@
+{
+  "slug": "temprium",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "An air conditioner brand with its own website and a toll-free line. The site is mostly about mini splits, so help for the portable PAC010 units comes from the manual and the support desk.",
+  "aboutTitle": "Two kinds of air conditioner, one name",
+  "about": [
+    "Temprium sells cooling equipment. Its own shop is built around mini splits, the wall units with an outdoor half, from 9,000 to 24,000 BTU. The portable units on our site are a separate line.",
+    "That split can trip you up when you need a manual. The PDF on Temprium's support page covers the SAC001 and SAC002 mini splits only. The papers for the portable PAC010 are separate files, and we link to them below."
+  ],
+  "facts": [
+    {
+      "label": "PAC010-12K cooling",
+      "value": "12,000 BTU ASHRAE, 8,050 BTU SACC",
+      "source": "https://m.media-amazon.com/images/I/81Or7uMKapL.pdf"
+    },
+    {
+      "label": "PAC010-14K cooling",
+      "value": "14,000 BTU ASHRAE, 10,000 BTU SACC",
+      "source": "https://m.media-amazon.com/images/I/81Or7uMKapL.pdf"
+    },
+    {
+      "label": "Weight",
+      "value": "64.53 lb (12K), 68.56 lb (14K)",
+      "source": "https://m.media-amazon.com/images/I/81Or7uMKapL.pdf"
+    },
+    {
+      "label": "Window opening",
+      "value": "20.47 to 49.84 in",
+      "source": "https://m.media-amazon.com/images/I/D1QhkpjBC3L.pdf"
+    },
+    {
+      "label": "App",
+      "value": "Temprium",
+      "source": "https://m.media-amazon.com/images/I/C18bbVEA8dL.pdf"
+    }
+  ],
+  "contactTitle": "Who to call about a PAC010",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Toll-free support",
+      "value": "1-833-309-7860",
+      "source": "https://m.media-amazon.com/images/I/C18bbVEA8dL.pdf"
+    },
+    {
+      "type": "hours",
+      "label": "Phone hours",
+      "value": "Monday to Friday, 9:00 AM to 6:00 PM ET",
+      "source": "https://m.media-amazon.com/images/I/C18bbVEA8dL.pdf"
+    },
+    {
+      "type": "email",
+      "label": "Support",
+      "value": "support@temprium.com",
+      "note": "The manual says replies come within 24 hours on business days.",
+      "source": "https://m.media-amazon.com/images/I/C18bbVEA8dL.pdf"
+    },
+    {
+      "type": "form",
+      "label": "Website form",
+      "value": "Contact Temprium",
+      "url": "https://www.temprium.com/pages/contact"
+    },
+    {
+      "type": "help",
+      "label": "Support page",
+      "value": "Product support",
+      "url": "https://www.temprium.com/pages/customer-support",
+      "note": "Remote control answers and mini split manuals."
+    }
+  ],
+  "warranty": {
+    "text": "One year from purchase, for faults in materials or workmanship in normal household use. Temprium repairs or replaces the unit. The cover belongs to the first buyer and does not apply to units from unauthorized sellers, so keep the receipt and the serial number.",
+    "url": "https://m.media-amazon.com/images/I/C18bbVEA8dL.pdf"
+  },
+  "manuals": [
+    {
+      "title": "PAC010 user manual",
+      "url": "https://m.media-amazon.com/images/I/C18bbVEA8dL.pdf",
+      "kind": "pdf",
+      "product": "temprium-pac010-12k-smart-portable-air-conditioner-12-000-btu"
+    },
+    {
+      "title": "PAC010 quick guide",
+      "url": "https://m.media-amazon.com/images/I/D1QhkpjBC3L.pdf",
+      "kind": "pdf",
+      "product": "temprium-pac010-12k-smart-portable-air-conditioner-12-000-btu"
+    },
+    {
+      "title": "PAC010 troubleshooting and specifications",
+      "url": "https://m.media-amazon.com/images/I/81Or7uMKapL.pdf",
+      "kind": "pdf",
+      "product": "temprium-pac010-12k-smart-portable-air-conditioner-12-000-btu"
+    },
+    {
+      "title": "PAC010 user manual",
+      "url": "https://m.media-amazon.com/images/I/C1T5bIFRr%2BL.pdf",
+      "kind": "pdf",
+      "product": "temprium-pac010-14k-wi-fi-portable-air-conditioner-14-000-btu"
+    },
+    {
+      "title": "PAC010 quick guide",
+      "url": "https://m.media-amazon.com/images/I/D1JdO3aGSQL.pdf",
+      "kind": "pdf",
+      "product": "temprium-pac010-14k-wi-fi-portable-air-conditioner-14-000-btu"
+    },
+    {
+      "title": "PAC010 troubleshooting and specifications",
+      "url": "https://m.media-amazon.com/images/I/81eNYtbYHPL.pdf",
+      "kind": "pdf",
+      "product": "temprium-pac010-14k-wi-fi-portable-air-conditioner-14-000-btu"
+    },
+    {
+      "title": "Temprium support downloads",
+      "url": "https://www.temprium.com/pages/customer-support",
+      "kind": "page",
+      "note": "Mini split and remote control guides."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I get the PAC010 onto Wi-Fi?",
+      "a": "Install the Temprium app and turn on Bluetooth on your phone. Plug in the air conditioner and hold its Sleep button for 3 seconds until the display flashes AP. Then tap Add Device in the app and pick your model."
+    },
+    {
+      "q": "Do I really have to wait a day before using it?",
+      "a": "The manual says to stand it upright for at least 24 hours. Tipping during delivery can leave liquid refrigerant in the compressor, and starting too soon can damage it."
+    },
+    {
+      "q": "My window is narrower than the kit. Can I cut the panel?",
+      "a": "Yes, for openings under 20.47 inches. Trim Panel A at the end that does not have the hose hole, and never cut the hole itself. For openings over 49.84 inches, contact Temprium."
+    },
+    {
+      "q": "Why does it wait three minutes before restarting?",
+      "a": "That is normal. A safety device keeps the compressor off until three minutes after it last stopped."
+    },
+    {
+      "q": "How often does the filter need cleaning?",
+      "a": "Every two weeks. Vacuum light dust, or wash the filter in lukewarm water with mild detergent, and let it dry in the shade before you put it back."
+    }
+  ],
+  "sources": [
+    {
+      "title": "PAC010 user manual",
+      "url": "https://m.media-amazon.com/images/I/C18bbVEA8dL.pdf"
+    },
+    {
+      "title": "PAC010 quick guide",
+      "url": "https://m.media-amazon.com/images/I/D1QhkpjBC3L.pdf"
+    },
+    {
+      "title": "PAC010 troubleshooting and specifications",
+      "url": "https://m.media-amazon.com/images/I/81Or7uMKapL.pdf"
+    },
+    {
+      "title": "Temprium product support",
+      "url": "https://www.temprium.com/pages/customer-support"
+    }
+  ]
+}

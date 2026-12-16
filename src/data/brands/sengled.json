@@ -1,0 +1,82 @@
+{
+  "slug": "sengled",
+  "checked": "2026-12-17",
+  "status": "closed",
+  "intro": "Sengled has gone quiet. After long outages in 2025 Amazon dropped its Alexa skill, and its websites did not load when we checked in December 2026.",
+  "aboutTitle": "What happened to Sengled",
+  "about": [
+    "Sengled made smart bulbs that leaned on its own servers. During 2025 those servers failed for long stretches and owners lost app and voice control. The Verge reported that the company told customers nothing and did not answer its questions.",
+    "Amazon ended the Sengled Alexa skill on August 1, 2025. We tried the main, support and US store sites in December 2026 and none of them opened. We found no bankruptcy notice, so we cannot say what became of the company itself.",
+    "The bulb on this page is less exposed than most. It uses Matter, which connects it to your own smart speaker or hub instead of to Sengled. The Verge listed Matter, Zigbee and Bluetooth mesh models as ones that could still work with Alexa. Wi-Fi models that relied on the Sengled cloud could not."
+  ],
+  "facts": [
+    {
+      "label": "Alexa skill ended",
+      "value": "August 1, 2025",
+      "source": "https://www.theverge.com/analysis/718436/amazon-alexa-skill-ended-for-sengled-smart-lighting"
+    },
+    {
+      "label": "Manufacturer on the listing",
+      "value": "Zhejiang Shenghui Lighting Co., Ltd",
+      "source": "https://www.amazon.com/dp/B0C6QY1DRW"
+    },
+    {
+      "label": "Connection",
+      "value": "Matter over 2.4 GHz Wi-Fi",
+      "source": "https://m.media-amazon.com/images/I/A1i+X0zCC4L.pdf"
+    }
+  ],
+  "caution": {
+    "title": "Do not count on maker support",
+    "text": "Set this bulb up through Matter in the Alexa, Google Home, Apple Home or SmartThings app, not through the Sengled app. Treat the two-year warranty on the listing as doubtful, and buy only where the store itself takes returns.",
+    "url": "https://www.theverge.com/analysis/718436/amazon-alexa-skill-ended-for-sengled-smart-lighting"
+  },
+  "contactTitle": "Who to ask now",
+  "contactIntro": "The support address printed in the guide no longer opens.",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Bought on Amazon",
+      "value": "Ask for help or a return from your order",
+      "url": "https://www.amazon.com/gp/help/customer/contact-us"
+    }
+  ],
+  "manualsTitle": "Save a copy of this guide",
+  "manuals": [
+    {
+      "title": "Matter bulb user guide",
+      "url": "https://m.media-amazon.com/images/I/A1i+X0zCC4L.pdf",
+      "kind": "pdf",
+      "product": "sengled-matter-multicolor-smart-light-bulb-a19",
+      "note": "Setup steps for all four Matter apps, hosted by Amazon"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does the Matter bulb need the Sengled app?",
+      "a": "No. The guide shows how to add it straight to Alexa, Google, Apple or SmartThings. You need a Matter hub or speaker from the same system as the app."
+    },
+    {
+      "q": "Pairing timed out. How do I open it again?",
+      "a": "Pairing mode closes after 15 minutes. Turn the bulb off and on at the switch to restart it."
+    },
+    {
+      "q": "The setup code is refused in my second app. Why?",
+      "a": "The printed code works only for the first system. To add another, open the first app and have it create a new code. Take a photo of the printed one too, in case you ever reset the bulb."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Verge on the end of the Alexa skill",
+      "url": "https://www.theverge.com/analysis/718436/amazon-alexa-skill-ended-for-sengled-smart-lighting"
+    },
+    {
+      "title": "Sengled Matter bulb user guide",
+      "url": "https://m.media-amazon.com/images/I/A1i+X0zCC4L.pdf"
+    },
+    {
+      "title": "Amazon listing for the bulb",
+      "url": "https://www.amazon.com/dp/B0C6QY1DRW"
+    }
+  ]
+}

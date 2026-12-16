@@ -1,0 +1,151 @@
+{
+  "slug": "schlage",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A lock maker since 1920, now part of Allegion. Its keypad and Wi-Fi deadbolts come with a lifetime mechanical warranty, and US phone support runs on weekdays.",
+  "aboutTitle": "From a 1920 lock shop to Wi-Fi deadbolts",
+  "about": [
+    "Walter Schlage opened his first shop in 1920 in San Francisco, and the company that carries his name stayed in the city until 1997, when it moved to Colorado Springs, Colorado. Ingersoll Rand owned it from 1974. Since 2013 it has belonged to Allegion, a security hardware group registered in Ireland.",
+    "Home locks are only part of the business. Schlage also sells commercial hardware for schools, shops and healthcare buildings, and that side has a separate support line. If you are calling about a deadbolt on your house, use the residential number."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "1920, San Francisco",
+      "source": "https://en.wikipedia.org/wiki/Schlage"
+    },
+    {
+      "label": "Parent company",
+      "value": "Allegion plc",
+      "source": "https://en.wikipedia.org/wiki/Schlage"
+    },
+    {
+      "label": "Based in",
+      "value": "Colorado Springs, Colorado",
+      "source": "https://en.wikipedia.org/wiki/Schlage"
+    },
+    {
+      "label": "App",
+      "value": "Schlage Home (Encode models)",
+      "source": "https://www.schlage.com/en/home/support/faqs/schlage-encode.html"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "1920",
+      "text": "Walter Schlage opens his first shop.",
+      "source": "https://www.schlage.com/en/home/about-us.html"
+    },
+    {
+      "year": "1974",
+      "text": "Ingersoll Rand becomes the owner.",
+      "source": "https://en.wikipedia.org/wiki/Schlage"
+    },
+    {
+      "year": "1997",
+      "text": "The head office moves from San Francisco to Colorado Springs.",
+      "source": "https://en.wikipedia.org/wiki/Schlage"
+    },
+    {
+      "year": "2013",
+      "text": "Schlage becomes part of Allegion.",
+      "source": "https://en.wikipedia.org/wiki/Schlage"
+    }
+  ],
+  "contactTitle": "Reach Schlage about a home lock",
+  "contactIntro": "These are the residential lines. Have the model number ready: BE365 for the keypad deadbolt, BE489 for the Encode.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "United States",
+      "value": "888-805-9837",
+      "note": "Monday to Friday, 8am to 7pm ET",
+      "source": "https://www.schlage.com/en/home/contact-us.html"
+    },
+    {
+      "type": "phone",
+      "label": "Canada",
+      "value": "800-900-4734",
+      "note": "Monday to Friday, 8am to 5:30pm ET",
+      "source": "https://www.schlage.com/en/home/contact-us.html"
+    },
+    {
+      "type": "email",
+      "label": "Email",
+      "value": "consumerschlage@allegion.com",
+      "source": "https://www.schlage.com/en/home/contact-us.html"
+    },
+    {
+      "type": "form",
+      "label": "Customer care form",
+      "value": "Contact page",
+      "url": "https://www.schlage.com/en/home/contact-us.html"
+    },
+    {
+      "type": "help",
+      "label": "Register a lock",
+      "value": "Product registration",
+      "url": "https://www.schlage.com/en/home/support/product-registration.html"
+    }
+  ],
+  "warranty": {
+    "text": "Lifetime limited warranty on the mechanical parts and finish, and three years on the electronics. It covers the original buyer for as long as they live in the home where the lock was first fitted.",
+    "url": "https://www.schlage.com/content/dam/sch-us/documents/pdf/schlage_residential_warranty.pdf"
+  },
+  "manualsTitle": "Schlage manuals and door templates",
+  "manuals": [
+    {
+      "title": "BE365 installation instructions",
+      "url": "https://www.schlage.com/content/dam/sch-us/documents/pdf/installation-manuals/23780000.pdf",
+      "kind": "pdf",
+      "product": "schlage-be365-camelot-electronic-keypad-deadbolt"
+    },
+    {
+      "title": "BE365 keypad lock user guide",
+      "url": "https://www.schlage.com/content/dam/sch-us/documents/pdf/installation-manuals/23780042.pdf",
+      "kind": "pdf",
+      "product": "schlage-be365-camelot-electronic-keypad-deadbolt",
+      "note": "Codes, Lock & Leave and what the beeps mean"
+    },
+    {
+      "title": "Encode (BE489) interactive setup guide",
+      "url": "https://instructions.allegion.com/instr/143/0",
+      "kind": "page",
+      "product": "schlage-encode-smart-wi-fi-deadbolt-century-trim"
+    },
+    {
+      "title": "Encode door template, existing holes",
+      "url": "https://www.schlage.com/content/dam/sch-us/documents/pdf/installation-manuals/schlage-encode-door-prep-with-holes.pdf",
+      "kind": "pdf",
+      "product": "schlage-encode-smart-wi-fi-deadbolt-century-trim"
+    },
+    {
+      "title": "All manuals and templates",
+      "url": "https://www.schlage.com/en/home/support/installation-manuals-templates.html",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does my BE365 open when I just press the Schlage button?",
+      "a": "Schlage's user guide says that means the lock was fitted incorrectly and is not secure. Repeat the installation and check that the cam and bolt are in the positions shown in the instructions."
+    },
+    {
+      "q": "Can a visitor lock the BE365 from outside without a code?",
+      "a": "Yes, unless you change it. The Lock & Leave feature is on by default, so anyone can press the Schlage button and turn the thumbturn to lock up. With it off, a user code is needed first."
+    },
+    {
+      "q": "Does the warranty move to the next owner of the house?",
+      "a": "No. Schlage's warranty is for the original user, for as long as they occupy the home where the lock was first installed."
+    }
+  ],
+  "sources": [
+    { "title": "Schlage contact page", "url": "https://www.schlage.com/en/home/contact-us.html" },
+    { "title": "About Schlage", "url": "https://www.schlage.com/en/home/about-us.html" },
+    {
+      "title": "Keypad locks user guide",
+      "url": "https://www.schlage.com/content/dam/sch-us/documents/pdf/installation-manuals/23780042.pdf"
+    },
+    { "title": "Schlage on Wikipedia", "url": "https://en.wikipedia.org/wiki/Schlage" }
+  ]
+}

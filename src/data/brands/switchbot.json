@@ -1,0 +1,137 @@
+{
+  "slug": "switchbot",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "SwitchBot started with a small switch you work from your phone. The same company now makes sensors, curtain openers, locks and robot vacuums, all run from one app.",
+  "aboutTitle": "From one smart switch to a whole range",
+  "about": [
+    "The company behind SwitchBot was founded in 2015. Its first smart switch device, the SwitchBot Bot, went on sale in 2017, and you can work it or set a schedule from your phone. SwitchBot Curtain followed in 2020 and a door lock in 2022.",
+    "The parent company is OneRobotics (Shenzhen), which used to be called SwitchBot (Shenzhen). In December 2025 it passed its listing hearing with the Hong Kong stock exchange. Amazon names the manufacturer of the sensors as Wonderlabs, and the printed manuals name Woan Technology (Shenzhen), so you may see any of these names on a box or label."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "2015",
+      "source": "https://www.thestandard.com.hk/finance/article/319552/China-smart-home-robot-maker-OneRobotics-clears-Hong-Kong-IPO-hearing"
+    },
+    {
+      "label": "Parent company",
+      "value": "OneRobotics (Shenzhen)",
+      "source": "https://www.thestandard.com.hk/finance/article/319552/China-smart-home-robot-maker-OneRobotics-clears-Hong-Kong-IPO-hearing"
+    },
+    {
+      "label": "First product",
+      "value": "SwitchBot Bot, 2017",
+      "source": "https://www.thestandard.com.hk/finance/article/319552/China-smart-home-robot-maker-OneRobotics-clears-Hong-Kong-IPO-hearing"
+    },
+    {
+      "label": "Name on the manuals",
+      "value": "Woan Technology (Shenzhen) Co., Ltd.",
+      "source": "https://cdn.shopify.com/s/files/1/0252/6615/9704/files/Motion_Sensor_User_Manual.pdf"
+    },
+    {
+      "label": "Sensor warranty",
+      "value": "1 year from purchase, batteries excluded",
+      "source": "https://cdn.shopify.com/s/files/1/0252/6615/9704/files/Motion_Sensor_User_Manual.pdf"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2015",
+      "text": "The company is founded.",
+      "source": "https://www.thestandard.com.hk/finance/article/319552/China-smart-home-robot-maker-OneRobotics-clears-Hong-Kong-IPO-hearing"
+    },
+    {
+      "year": "2017",
+      "text": "SwitchBot Bot, its first smart switch device, is released.",
+      "source": "https://www.thestandard.com.hk/finance/article/319552/China-smart-home-robot-maker-OneRobotics-clears-Hong-Kong-IPO-hearing"
+    },
+    {
+      "year": "2020",
+      "text": "SwitchBot Curtain arrives.",
+      "source": "https://www.thestandard.com.hk/finance/article/319552/China-smart-home-robot-maker-OneRobotics-clears-Hong-Kong-IPO-hearing"
+    },
+    {
+      "year": "2022",
+      "text": "The first SwitchBot Lock is released.",
+      "source": "https://www.thestandard.com.hk/finance/article/319552/China-smart-home-robot-maker-OneRobotics-clears-Hong-Kong-IPO-hearing"
+    },
+    {
+      "year": "2023",
+      "text": "The S10 robot vacuum joins the range.",
+      "source": "https://www.thestandard.com.hk/finance/article/319552/China-smart-home-robot-maker-OneRobotics-clears-Hong-Kong-IPO-hearing"
+    }
+  ],
+  "contactTitle": "How to reach SwitchBot",
+  "contactIntro": "The app is the quickest place to start. Open Profile, then Support, then Feedback, and the team can look at the device you are asking about.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Support email",
+      "value": "support@switch-bot.com",
+      "source": "https://play.google.com/store/apps/details?id=com.theswitchbot.switchbot&hl=en_US"
+    },
+    {
+      "type": "help",
+      "label": "Help center",
+      "value": "support.switch-bot.com",
+      "url": "https://support.switch-bot.com",
+      "note": "Setup and troubleshooting articles, as listed in the sensor manuals"
+    }
+  ],
+  "warranty": {
+    "text": "Both sensor manuals give a one-year warranty that starts on the day of purchase. The batteries are not covered.",
+    "url": "https://cdn.shopify.com/s/files/1/0252/6615/9704/files/Contact_Sensor_User_Manual.pdf"
+  },
+  "manualsTitle": "Sensor manuals",
+  "manuals": [
+    {
+      "title": "Motion Sensor user manual (W1101500)",
+      "url": "https://cdn.shopify.com/s/files/1/0252/6615/9704/files/Motion_Sensor_User_Manual.pdf",
+      "kind": "pdf",
+      "product": "switchbot-motion-door-sensor-wireless-home-security-system"
+    },
+    {
+      "title": "Contact Sensor user manual",
+      "url": "https://cdn.shopify.com/s/files/1/0252/6615/9704/files/Contact_Sensor_User_Manual.pdf",
+      "kind": "pdf",
+      "product": "switchbot-contact-sensor-for-doors-and-windows"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I factory reset a SwitchBot sensor?",
+      "a": "Hold the reset button for 15 seconds, or until the LED comes on. This clears the logs and puts the settings back to default, so you will need to add the sensor to the app again."
+    },
+    {
+      "q": "Can the motion sensor ignore a dog or cat?",
+      "a": "You can make false alerts less likely. The manual says to mount the sensor with the reset button facing down, 0.1 to 0.2 meters higher than your pet. Keep it away from windows and heat sources too."
+    },
+    {
+      "q": "Why has my motion sensor become less sensitive in summer?",
+      "a": "It detects body heat against a cooler background. The manual warns that it responds less well when the room is close to 97°F."
+    },
+    {
+      "q": "How close do the two halves of the contact sensor need to be?",
+      "a": "Keep the gap between the sensor and its magnet under 30 mm when the door or window is shut."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Standard on OneRobotics and SwitchBot, December 2025",
+      "url": "https://www.thestandard.com.hk/finance/article/319552/China-smart-home-robot-maker-OneRobotics-clears-Hong-Kong-IPO-hearing"
+    },
+    {
+      "title": "SwitchBot Motion Sensor manual",
+      "url": "https://cdn.shopify.com/s/files/1/0252/6615/9704/files/Motion_Sensor_User_Manual.pdf"
+    },
+    {
+      "title": "SwitchBot Contact Sensor manual",
+      "url": "https://cdn.shopify.com/s/files/1/0252/6615/9704/files/Contact_Sensor_User_Manual.pdf"
+    },
+    {
+      "title": "SwitchBot app on Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.theswitchbot.switchbot&hl=en_US"
+    }
+  ]
+}

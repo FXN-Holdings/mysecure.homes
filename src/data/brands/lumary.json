@@ -1,0 +1,110 @@
+{
+  "slug": "lumary",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Lumary is mainly a smart lighting brand with a US address in Stafford, Texas. Its wall outlets use the same app as its recessed and outdoor lights.",
+  "aboutTitle": "Lights first, outlets on the side",
+  "about": [
+    "Recessed ceiling lights and outdoor lighting make up most of Lumary's range today, with a few outlets and switches beside them. On Apple's App Store, the Lumary app is published by Shenzhen Lingke Technology.",
+    "Lumary's website now shows an outlet with both USB-A and USB-C ports. The L-WOSU100 on this page has USB-A only, so check the model number before you follow a guide."
+  ],
+  "facts": [
+    {
+      "label": "Main products",
+      "value": "Smart recessed and outdoor lights",
+      "source": "https://www.lumarysmart.com/pages/about-lumary"
+    },
+    {
+      "label": "US address",
+      "value": "Stafford, Texas",
+      "source": "https://www.lumarysmart.com/pages/contact-us"
+    },
+    {
+      "label": "App publisher",
+      "value": "Shenzhen Lingke Technology Co., Ltd.",
+      "source": "https://apps.apple.com/us/app/lumary/id1457944893"
+    }
+  ],
+  "contactTitle": "Write to Lumary",
+  "contactIntro": "Lumary's contact page gives an email address and a form, with no phone number.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Support",
+      "value": "support@lumarysmart.com",
+      "source": "https://www.lumarysmart.com/pages/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "Message form",
+      "value": "Contact page",
+      "url": "https://www.lumarysmart.com/pages/contact-us"
+    },
+    {
+      "type": "address",
+      "label": "US address",
+      "value": "Lumary USA, 4111 Greenbriar Drive Suite A, Stafford, TX 77477",
+      "source": "https://www.lumarysmart.com/pages/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "The Amazon listing gives a two-year manufacturer warranty. Lumary's own returns page adds a 30-day money-back period, arranged by email.",
+    "url": "https://www.lumarysmart.com/pages/warranty-returns"
+  },
+  "manualsTitle": "Outlet guides and downloads",
+  "manuals": [
+    {
+      "title": "How to install the Lumary USB outlet",
+      "url": "https://www.lumarysmart.com/blogs/news-and-blogs/how-to-install-the-smart-outlet",
+      "kind": "page",
+      "product": "lumary-smart-in-wall-outlet-with-usb-ports"
+    },
+    {
+      "title": "Smart outlet questions",
+      "url": "https://www.lumarysmart.com/pages/smart-outlet-faq",
+      "kind": "page",
+      "product": "lumary-smart-in-wall-outlet-with-usb-ports"
+    },
+    {
+      "title": "User manual downloads",
+      "url": "https://www.lumarysmart.com/pages/downloads-user-manuals",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does the L-WOSU100 charge USB-C devices?",
+      "a": "Only with a USB-A to USB-C cable, because both USB ports on this model are USB-A. Lumary sells a different outlet that has a USB-C port."
+    },
+    {
+      "q": "How do I put the outlet back into pairing mode?",
+      "a": "Hold the reset button for about 5 seconds until the light flashes quickly. After a reset you have to add the outlet and its schedules again."
+    },
+    {
+      "q": "The outlet will not connect. How can I tell if it is the Wi-Fi?",
+      "a": "Lumary suggests trying a phone hotspot. If the outlet joins that, the problem is your home network. Check the password and make sure you are using 2.4 GHz."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lumary contact page",
+      "url": "https://www.lumarysmart.com/pages/contact-us"
+    },
+    {
+      "title": "About Lumary",
+      "url": "https://www.lumarysmart.com/pages/about-lumary"
+    },
+    {
+      "title": "Lumary help questions",
+      "url": "https://www.lumarysmart.com/pages/faq"
+    },
+    {
+      "title": "Lumary in-wall outlet",
+      "url": "https://www.lumarysmart.com/products/lumary-smart-outlet-usb-with-type-a-and-type-c-port-in-wall-wi-fi-socket-4-pcs"
+    },
+    {
+      "title": "Warranty and returns",
+      "url": "https://www.lumarysmart.com/pages/warranty-returns"
+    }
+  ]
+}

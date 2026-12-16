@@ -1,0 +1,64 @@
+{
+  "slug": "larimuer",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "A new Larimuer lock arrives in a demo mode, so enroll your own fingerprints before you rely on it. We found no website or support line for the brand beyond its Amazon listing.",
+  "aboutTitle": "A small name with one thing to do first",
+  "about": [
+    "The F335 ships in what the listing calls experience mode, and buyers are told to set their prints first. Do that at home, then try a finger you did not enroll to make sure the lock refuses it.",
+    "Little is published about Larimuer. The listing names the brand as its own manufacturer, and larimuer.com did not load when we tried it. The listing's title also mentions an emergency code, while the description and box contents mention only a USB key. Check the printed manual to see which your lock has."
+  ],
+  "facts": [
+    {
+      "label": "Cable length",
+      "value": "3.34 inches",
+      "source": "https://www.amazon.com/dp/B0F4MYR7VJ"
+    },
+    {
+      "label": "Size",
+      "value": "1.71 x 1.57 x 0.64 inches",
+      "source": "https://www.amazon.com/dp/B0F4MYR7VJ"
+    },
+    {
+      "label": "In the box",
+      "value": "Lock, manual, USB-C cable, USB key",
+      "source": "https://www.amazon.com/dp/B0F4MYR7VJ"
+    },
+    {
+      "label": "Use",
+      "value": "Indoors only",
+      "source": "https://www.amazon.com/dp/B0F4MYR7VJ"
+    }
+  ],
+  "contactTitle": "Support for the F335",
+  "contactIntro": "Amazon's order page is the only route we can confirm. Choose the F335 in your orders and contact the seller there.",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Amazon listing",
+      "value": "Larimuer F335 padlock",
+      "url": "https://www.amazon.com/dp/B0F4MYR7VJ"
+    }
+  ],
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "It misses my finger half the time. What helps?",
+      "a": "Enroll the same finger more than once, at different angles. The listing recommends this, and there is room for 20 prints."
+    },
+    {
+      "q": "Where should I keep the emergency USB key?",
+      "a": "Somewhere other than the bag or locker the padlock is on. If the battery runs flat, a key locked inside is no help."
+    },
+    {
+      "q": "Can I leave it on an outdoor gate?",
+      "a": "No. The listing says indoor use only."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Larimuer F335 on Amazon",
+      "url": "https://www.amazon.com/dp/B0F4MYR7VJ"
+    }
+  ]
+}

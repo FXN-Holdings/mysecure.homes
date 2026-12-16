@@ -1,0 +1,131 @@
+{
+  "slug": "elegrp",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "An electrical manufacturer founded in 2000 whose main trade is outlets, switches and shock protection devices. Smart switches are one part of a much larger wiring catalog.",
+  "aboutTitle": "A wiring company first, smart home second",
+  "about": [
+    "ELEGRP started in 2000 and reports more than 3,000 staff. Much of what it makes is hidden inside other products or behind a wall plate: GFCI outlets, plugs with built-in shock protection, power cords, dimmers and lampholders.",
+    "It runs a separate North American line of wiring devices, with service centers that cover the US and Canada. On Amazon the seller name is ELE GROUP, which is the same brand.",
+    "The smart range includes switches, dimmers, motion sensor switches, outlets and plugs. They pair with the ELEGRP Home app and with Alexa or Google Assistant."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "2000",
+      "source": "https://www.elegrp.com/company/about"
+    },
+    {
+      "label": "Employees",
+      "value": "More than 3,000",
+      "source": "https://www.elegrp.com/company/about"
+    },
+    {
+      "label": "Markets",
+      "value": "More than 40 countries and regions",
+      "source": "https://www.elegrp.com/company/about"
+    },
+    {
+      "label": "SPN30 warranty",
+      "value": "1 year, limited",
+      "source": "https://m.media-amazon.com/images/I/C1cIrdAf+LL.pdf"
+    }
+  ],
+  "contactTitle": "ELEGRP phone and email",
+  "contactIntro": "The smart switch leaflet and the website show the same phone number but different email addresses. Use the support address for a fault.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Customer service",
+      "value": "1-866-267-3272",
+      "source": "https://www.elegrp.com/company/about-elegrp-north-american"
+    },
+    {
+      "type": "hours",
+      "label": "Phone hours (Eastern)",
+      "value": "Monday to Friday 9:00 to 17:00",
+      "source": "https://m.media-amazon.com/images/I/C1cIrdAf+LL.pdf"
+    },
+    {
+      "type": "email",
+      "label": "Support",
+      "value": "support@elegrp.com",
+      "source": "https://m.media-amazon.com/images/I/C1cIrdAf+LL.pdf"
+    },
+    {
+      "type": "email",
+      "label": "General questions",
+      "value": "contact@elegrp.com",
+      "source": "https://www.elegrp.com/company/about-elegrp-north-american"
+    },
+    {
+      "type": "help",
+      "label": "FAQs and documents",
+      "value": "elegrp.com/support",
+      "url": "https://www.elegrp.com/support/faqs"
+    }
+  ],
+  "warranty": {
+    "text": "The SPN30 leaflet gives the first buyer one year from the purchase date. It does not pay for the labor to remove or refit a switch, and it is void if the switch was wired wrongly, overloaded or opened.",
+    "url": "https://m.media-amazon.com/images/I/C1cIrdAf+LL.pdf"
+  },
+  "manualsTitle": "SPN30 wiring and app guides",
+  "manuals": [
+    {
+      "title": "3-way smart switch installation instructions",
+      "url": "https://m.media-amazon.com/images/I/C1cIrdAf+LL.pdf",
+      "kind": "pdf",
+      "product": "10-pack-elegrp-smart-light-switch-wi-fi-compatible",
+      "note": "Wiring diagrams for both switch locations"
+    },
+    {
+      "title": "App connection troubleshooting",
+      "url": "https://m.media-amazon.com/images/I/71np3smkaxL.pdf",
+      "kind": "pdf",
+      "product": "10-pack-elegrp-smart-light-switch-wi-fi-compatible"
+    },
+    {
+      "title": "SPN30 product page",
+      "url": "https://www.elegrp.com/products/wiring-devices/smart-home/smart-switches/612",
+      "kind": "page",
+      "product": "10-pack-elegrp-smart-light-switch-wi-fi-compatible"
+    },
+    {
+      "title": "ELEGRP installation sheets",
+      "url": "https://www.elegrp.com/support/document-center/installation",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "My ELEGRP switch will not pair. What should I try first?",
+      "a": "Hold the OFF side for 6 to 10 seconds until the light blinks, then finish pairing within 3 minutes. Your phone must be on 2.4 GHz Wi-Fi with Bluetooth on. If your router merges both bands under one name, turn off 5 GHz until the switch is connected."
+    },
+    {
+      "q": "Is a fast blink different from a slow one?",
+      "a": "Yes. Fast means Bluetooth mode, which is the default. Slow means AP mode, where you join a hotspot with a name that starts with SMARTLIFE and carry on from there."
+    },
+    {
+      "q": "Do I swap both switches in a 3-way circuit?",
+      "a": "Only one. The smart switch goes in the box where the load wire to the light is. The other box keeps its ordinary 3-way switch, with a small change to its wiring. The leaflet has a diagram for each box."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ELEGRP company page",
+      "url": "https://www.elegrp.com/company/about"
+    },
+    {
+      "title": "ELEGRP North America",
+      "url": "https://www.elegrp.com/company/about-elegrp-north-american"
+    },
+    {
+      "title": "3-way smart switch instructions",
+      "url": "https://m.media-amazon.com/images/I/C1cIrdAf+LL.pdf"
+    },
+    {
+      "title": "ELEGRP app troubleshooting guide",
+      "url": "https://m.media-amazon.com/images/I/71np3smkaxL.pdf"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "semkap",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "SEMKAP sells through Amazon only, as far as we can tell. Its web address just forwards you to its Amazon store, and we found no support line or manual online.",
+  "aboutTitle": "A store page instead of a website",
+  "about": [
+    "Type semkap.com into a browser and you land on the brand's Amazon store. There is no company page behind it, so we cannot say who builds the dehumidifier or where repairs are done.",
+    "A dehumidifier has a compressor and runs for months at a time, so cover matters more here than it does for a lamp. Ask the seller in writing how long the warranty lasts and who pays return shipping on a heavy box. Save the answer."
+  ],
+  "facts": [],
+  "contactTitle": "Asking SEMKAP a question",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Amazon store",
+      "value": "SEMKAP on Amazon",
+      "url": "https://www.amazon.com/stores/SEMKAP/page/F01F9A35-FDCE-4452-97D3-021E517041EB",
+      "note": "Open a product and follow the seller's name to send a message."
+    }
+  ],
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "What humidity should I set in a basement?",
+      "a": "The EPA advises staying below 60 percent, and ideally between 30 and 50 percent. A small humidity meter will show whether the machine's own reading is close."
+    },
+    {
+      "q": "Is about 30 pints a day enough for 2,500 square feet?",
+      "a": "For a slightly or moderately damp space, yes. ENERGY STAR suggests 30 pints or more for rooms over 2,000 square feet in that state. A wetter basement needs a bigger machine."
+    },
+    {
+      "q": "Will it cope with a cold basement?",
+      "a": "Ask the seller for the lowest working temperature. ENERGY STAR warns that frost can form on the coils below 65 degrees F, and the machine may then run without drying the air."
+    }
+  ],
+  "sources": [
+    {
+      "title": "semkap.com (forwards to Amazon)",
+      "url": "https://semkap.com"
+    },
+    {
+      "title": "ENERGY STAR on dehumidifiers",
+      "url": "https://www.energystar.gov/products/dehumidifiers"
+    },
+    {
+      "title": "EPA guide to mold and moisture",
+      "url": "https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home"
+    }
+  ]
+}

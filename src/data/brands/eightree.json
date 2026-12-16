@@ -1,0 +1,132 @@
+{
+  "slug": "eightree",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "EIGHTREE has made smart plugs since 2021. Support is by email and web form; we found no phone number. Manuals for both the ET01 and ET05 plugs are on its site.",
+  "aboutTitle": "A young brand built around one plug",
+  "about": [
+    "EIGHTREE dates its start to 2021 and calls the smart plug its main product. It sells through its own store, EIGHTREE Club, as well as through marketplaces.",
+    "There is a mismatch to know about on the ET05, the dual-band plug. Its manual has a specification table with the current and power figures in each other's rows, and they read 10 A and 1,200 W. The store listing says 15 A and 1,800 W. Go by the rating printed on the plug itself, and ask EIGHTREE before you run a heater or another heavy load on it."
+  ],
+  "facts": [
+    {
+      "label": "Started",
+      "value": "2021",
+      "source": "https://eightreesmart.com/pages/about-us"
+    },
+    {
+      "label": "ET01 rating",
+      "value": "15 A, 1,800 W resistive load",
+      "source": "https://cdn.shopify.com/s/files/1/0763/8335/5177/files/ET01_User_Manual.pdf?v=1740473171"
+    },
+    {
+      "label": "ET01 Wi-Fi",
+      "value": "2.4 GHz only",
+      "source": "https://cdn.shopify.com/s/files/1/0763/8335/5177/files/ET01_User_Manual.pdf?v=1740473171"
+    },
+    {
+      "label": "ET05 Wi-Fi",
+      "value": "2.4 GHz and 5 GHz",
+      "source": "https://cdn.shopify.com/s/files/1/0763/8335/5177/files/ET05_User_Manual.pdf?v=1740473133"
+    },
+    {
+      "label": "ET01 warranty",
+      "value": "2 years",
+      "source": "https://cdn.shopify.com/s/files/1/0763/8335/5177/files/ET01_User_Manual.pdf?v=1740473171"
+    }
+  ],
+  "contactTitle": "Two email addresses and a form",
+  "contactIntro": "Use the support address from the manual for a plug that will not connect or has failed. The other address is the one the store gives for returns.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "US product support",
+      "value": "support.us@eightree.club",
+      "note": "Printed in the ET01 and ET05 manuals",
+      "source": "https://cdn.shopify.com/s/files/1/0763/8335/5177/files/ET01_User_Manual.pdf?v=1740473171"
+    },
+    {
+      "type": "email",
+      "label": "Store returns",
+      "value": "marketing@eightree.club",
+      "note": "For orders placed on eightreesmart.com",
+      "source": "https://eightreesmart.com/policies/refund-policy"
+    },
+    {
+      "type": "form",
+      "label": "Contact form",
+      "value": "Write to EIGHTREE",
+      "url": "https://eightreesmart.com/pages/contact"
+    }
+  ],
+  "warranty": {
+    "text": "The ET01 manual gives two years. Returns are separate: the EIGHTREE store accepts them for 30 days, and that applies to orders from its own site. For a marketplace order, follow the marketplace's return rules.",
+    "url": "https://eightreesmart.com/policies/refund-policy"
+  },
+  "manualsTitle": "ET01 and ET05 manuals",
+  "manuals": [
+    {
+      "title": "ET01 user manual",
+      "url": "https://cdn.shopify.com/s/files/1/0763/8335/5177/files/ET01_User_Manual.pdf?v=1740473171",
+      "kind": "pdf",
+      "product": "eightree-wifi-smart-plug-for-alexa-and-google-home",
+      "note": "Also covers the ET01A packs of two and four"
+    },
+    {
+      "title": "ET05 user manual",
+      "url": "https://cdn.shopify.com/s/files/1/0763/8335/5177/files/ET05_User_Manual.pdf?v=1740473133",
+      "kind": "pdf",
+      "product": "eightree-smart-plug-15a-wifi-outlet-4-pack"
+    },
+    {
+      "title": "Connecting an ET01A or ET01B to Wi-Fi",
+      "url": "https://eightreesmart.com/pages/wifi-connection-ez-mode",
+      "kind": "page"
+    },
+    {
+      "title": "Connecting the dual-band plug",
+      "url": "https://eightreesmart.com/pages/connection-for-dualband-smart-plug",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "My ET01 will not join the Wi-Fi. What should I try?",
+      "a": "Put your phone on the 2.4 GHz network first. If the router merges both bands under one name, the manual advises splitting them. Keep the plug within 100 feet of the router, then hold its power button for five seconds until the light flashes."
+    },
+    {
+      "q": "What does the light on an ET01 tell me?",
+      "a": "Flashing means it is ready to pair. Solid blue means the plug is on. No light means it is off."
+    },
+    {
+      "q": "Why does my coffee maker stay off when the plug turns on?",
+      "a": "It probably has a touch button. The plug only restores power, so it can start appliances with a mechanical switch or knob. With touch controls it can only cut the power."
+    },
+    {
+      "q": "Can I use the ET05 on a porch?",
+      "a": "No. Its manual says indoor use only."
+    }
+  ],
+  "sources": [
+    {
+      "title": "About EIGHTREE",
+      "url": "https://eightreesmart.com/pages/about-us"
+    },
+    {
+      "title": "EIGHTREE manual list",
+      "url": "https://eightreesmart.com/pages/user-manual"
+    },
+    {
+      "title": "EIGHTREE refund policy",
+      "url": "https://eightreesmart.com/policies/refund-policy"
+    },
+    {
+      "title": "ET01 manual",
+      "url": "https://cdn.shopify.com/s/files/1/0763/8335/5177/files/ET01_User_Manual.pdf?v=1740473171"
+    },
+    {
+      "title": "ET05 manual",
+      "url": "https://cdn.shopify.com/s/files/1/0763/8335/5177/files/ET05_User_Manual.pdf?v=1740473133"
+    }
+  ]
+}

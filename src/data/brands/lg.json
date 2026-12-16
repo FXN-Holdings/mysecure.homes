@@ -1,0 +1,94 @@
+{
+  "slug": "lg",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A large South Korean electronics maker. Its DT50 series manual covers setup, draining and warranty service for the PuriCare dehumidifier, and LG has a toll-free US number for claims.",
+  "aboutTitle": "The company once called GoldStar",
+  "about": [
+    "LG Electronics goes back to 1958, when it was founded in South Korea as GoldStar. It took the LG name in 1995. Head office is in Seoul, and the US company opened a new headquarters in Englewood Cliffs, New Jersey, in 2019.",
+    "The dehumidifier connects to LG ThinQ, the app LG publishes for its connected products. In the app you can run a fault check and set how long the fan runs to dry the inside after use."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "1958, as GoldStar",
+      "source": "https://en.wikipedia.org/wiki/LG_Electronics"
+    },
+    {
+      "label": "Head office",
+      "value": "Seoul, South Korea",
+      "source": "https://en.wikipedia.org/wiki/LG_Electronics"
+    },
+    {
+      "label": "Dehumidifier warranty",
+      "value": "1 year, parts and labor",
+      "source": "https://www.sylvane.com/cdn/shop/files/owners-manual-lg-25-50-pint-dehumidifier.pdf"
+    },
+    {
+      "label": "Wi-Fi band",
+      "value": "2.4 GHz",
+      "source": "https://www.sylvane.com/cdn/shop/files/owners-manual-lg-25-50-pint-dehumidifier.pdf"
+    }
+  ],
+  "contactTitle": "Calling LG about the dehumidifier",
+  "contactIntro": "Have the model number, serial number and dated receipt ready. Report dents or scratches within seven days of delivery, or the warranty will not cover them.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "LG service line",
+      "value": "1-800-243-0000",
+      "note": "Choose the right option from the menu",
+      "source": "https://www.sylvane.com/cdn/shop/files/owners-manual-lg-25-50-pint-dehumidifier.pdf"
+    }
+  ],
+  "warranty": {
+    "text": "One year from purchase or delivery. LG lists in-home service where it is available in the US. Rental, office and other commercial use is excluded, and so are open-box and refurbished units.",
+    "url": "https://www.sylvane.com/cdn/shop/files/owners-manual-lg-25-50-pint-dehumidifier.pdf"
+  },
+  "manualsTitle": "DT50 series owner's manual",
+  "manuals": [
+    {
+      "title": "Owner's manual, DT50 series",
+      "url": "https://www.sylvane.com/cdn/shop/files/owners-manual-lg-25-50-pint-dehumidifier.pdf",
+      "kind": "pdf",
+      "product": "lg-puricare-50-pint-dehumidifier",
+      "note": "LG's 2026 manual, copy hosted by the retailer Sylvane"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why did my LG dehumidifier stop for an hour by itself?",
+      "a": "That is built in. After 23 hours of nonstop running it rests for one hour with a red light on, then starts again."
+    },
+    {
+      "q": "Will it work in a cold basement?",
+      "a": "LG's manual gives a range of 38 to 109 degrees F. It removes less water in cool air, and around freezing the water can turn to ice inside. If dF shows on the display, it is clearing frost."
+    },
+    {
+      "q": "Can it drain without emptying the bucket?",
+      "a": "Yes. Use the included hose, or a standard garden hose with the included adapter. The end of the hose must sit at least 4 inches below the drain connection, and the bucket still has to be in place."
+    },
+    {
+      "q": "The buttons do not respond. Is it broken?",
+      "a": "Check the lock first. Hold the Speed button for 3 seconds to turn the Lock function off."
+    },
+    {
+      "q": "How often should I clean the filter?",
+      "a": "Once a month. Vacuum it or wash it in water below 104 degrees F, let it dry in the shade, then hold Filter Reset for 3 seconds."
+    }
+  ],
+  "sources": [
+    {
+      "title": "LG DT50 series owner's manual",
+      "url": "https://www.sylvane.com/cdn/shop/files/owners-manual-lg-25-50-pint-dehumidifier.pdf"
+    },
+    {
+      "title": "LG Electronics on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/LG_Electronics"
+    },
+    {
+      "title": "LG ThinQ on the App Store",
+      "url": "https://apps.apple.com/us/app/lg-thinq/id993504342"
+    }
+  ]
+}

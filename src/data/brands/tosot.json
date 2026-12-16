@@ -1,0 +1,101 @@
+{
+  "slug": "tosot",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "TOSOT is an air conditioning brand backed by Gree, a large Chinese manufacturer. One thing to know early: tosot.com belongs to the Canadian distributor and is not a US help desk.",
+  "aboutTitle": "Gree's second name in air conditioning",
+  "about": [
+    "TOSOT products come out of the factories of Gree Electric Appliances, and the brand has been sold internationally since 2005. The link is easy to spot once you own one, because the phone app for a TOSOT unit is called Gree+.",
+    "Which website you need depends on where you live. The site at tosot.com is run by TOSOT Supplies Inc., the master distributor for Canada, and its dealers serve Canadian buyers. A separate TOSOT store is at tosotdirect.com, and there is an official TOSOT store on Amazon.",
+    "The 12,000 BTU system we list belongs to the Cosmo series, which comes in sizes from 9,000 to 36,000 BTU."
+  ],
+  "facts": [
+    {
+      "label": "Manufacturer",
+      "value": "Gree Electric Appliances",
+      "source": "https://tosot.com/about-us/"
+    },
+    {
+      "label": "Sold internationally since",
+      "value": "2005",
+      "source": "https://tosot.com/about-us/"
+    },
+    {
+      "label": "App",
+      "value": "Gree+ or TOSOT+",
+      "source": "https://cdn.shopify.com/s/files/1/2651/6306/files/TOSOT_wifi_connect_guide_v3.pdf"
+    },
+    {
+      "label": "Parts warranty",
+      "value": "5 years",
+      "source": "https://www.amazon.com/dp/B0BTS77PGD"
+    },
+    {
+      "label": "Compressor warranty",
+      "value": "8 years, per the Amazon listing",
+      "source": "https://www.amazon.com/dp/B0BTS77PGD"
+    }
+  ],
+  "contactTitle": "Getting help with a TOSOT unit in the US",
+  "contactIntro": "Start with whoever sold you the system. Have the model and serial numbers from the indoor and outdoor units to hand, plus your invoice. We could not confirm a US phone number, so none is shown.",
+  "contacts": [
+    {
+      "type": "help",
+      "label": "TOSOT Direct store",
+      "value": "tosotdirect.com",
+      "url": "https://tosotdirect.com"
+    },
+    {
+      "type": "marketplace",
+      "label": "TOSOT store on Amazon",
+      "value": "amazon.com/stores/TOSOT",
+      "url": "https://www.amazon.com/stores/TOSOT/page/D3F97251-6888-4E6D-A6BD-9A19E973F09B",
+      "note": "For units bought on Amazon, open the order page to contact the seller"
+    }
+  ],
+  "warranty": {
+    "text": "The Amazon listing for this model gives five years on parts and eight years on the compressor. It also says professional installation is required, including vacuuming the lines and handling the refrigerant, so keep the installer’s invoice with your receipt.",
+    "url": "https://www.amazon.com/dp/B0BTS77PGD"
+  },
+  "manualsTitle": "App setup guide",
+  "manuals": [
+    {
+      "title": "TOSOT Wi-Fi connection guide",
+      "url": "https://cdn.shopify.com/s/files/1/2651/6306/files/TOSOT_wifi_connect_guide_v3.pdf",
+      "kind": "pdf",
+      "note": "For the Gree+ and TOSOT+ apps"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which app works with a TOSOT mini-split?",
+      "a": "Use Gree+ or TOSOT+. Make sure your phone and router are on 2.4 GHz, check that Wi-Fi is switched on at the unit, then tap the plus sign in the app to add it."
+    },
+    {
+      "q": "Is tosot.com the right site for US owners?",
+      "a": "No, it serves Canada. The contact details and dealer network there are for the Canadian market. If you are in the US, go back to the seller, or try tosotdirect.com."
+    },
+    {
+      "q": "Can I put this system in without an HVAC contractor?",
+      "a": "The listing says professional installation is required. The job includes vacuuming the refrigerant lines, which needs special tools. Wait until every box has arrived before you book the installer, as the system ships in more than one."
+    }
+  ],
+  "sources": [
+    {
+      "title": "TOSOT Wi-Fi connection guide",
+      "url": "https://cdn.shopify.com/s/files/1/2651/6306/files/TOSOT_wifi_connect_guide_v3.pdf"
+    },
+    {
+      "title": "TOSOT Canada: about the brand",
+      "url": "https://tosot.com/about-us/"
+    },
+    {
+      "title": "TOSOT 12,000 BTU Cosmo on Amazon",
+      "url": "https://www.amazon.com/dp/B0BTS77PGD"
+    },
+    {
+      "title": "Gree+ app on Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.gree.greeplus&hl=en_US"
+    }
+  ]
+}

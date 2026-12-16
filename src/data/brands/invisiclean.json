@@ -1,0 +1,119 @@
+{
+  "slug": "invisiclean",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A Southern California air purifier brand that sells its machines, filters and spare parts from its own website. Support is a phone call or web form away on weekdays.",
+  "aboutTitle": "Air purifiers shipped from Southern California",
+  "about": [
+    "InvisiClean is a trademark of JP Commerce, LLC. Orders ship from Southern California to addresses in the US and Canada. The office is not open to the public, so help is by phone or online.",
+    "The website has a parts page for each machine. That matters with a purifier, which is only useful while you can still get filters for it. You can also have filters sent on a repeat schedule."
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "JP Commerce, LLC",
+      "source": "https://www.invisiclean.com/contact"
+    },
+    {
+      "label": "Ships from",
+      "value": "Southern California",
+      "source": "https://www.invisiclean.com/contact"
+    },
+    {
+      "label": "Warranty",
+      "value": "1 year from purchase",
+      "source": "https://www.invisiclean.com/faqs.html"
+    },
+    {
+      "label": "Ships to",
+      "value": "US and Canada",
+      "source": "https://www.invisiclean.com/faqs.html"
+    }
+  ],
+  "contactTitle": "Speak to InvisiClean",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Customer service",
+      "value": "(818) 787-1188",
+      "source": "https://www.invisiclean.com/contact"
+    },
+    {
+      "type": "hours",
+      "label": "Open",
+      "value": "Monday to Friday, 9am to 4pm Pacific",
+      "source": "https://www.invisiclean.com/contact"
+    },
+    {
+      "type": "form",
+      "label": "Contact form",
+      "value": "invisiclean.com/contact",
+      "url": "https://www.invisiclean.com/contact"
+    }
+  ],
+  "warranty": {
+    "text": "New machines have a one-year warranty from the date of purchase. Returns are separate. You have 30 days, you must ask for authorization first, and you pay the postage back.",
+    "url": "https://www.invisiclean.com/faqs.html"
+  },
+  "manualsTitle": "AquaNova manual and parts",
+  "manuals": [
+    {
+      "title": "AquaNova user manual",
+      "url": "https://media.versacdn.com/media/attachments/InvisiClean-AquaNova.pdf",
+      "kind": "pdf",
+      "product": "invisiclean-aquanova-smart-air-purifier-and-humidifier"
+    },
+    {
+      "title": "AquaNova filters and parts",
+      "url": "https://www.invisiclean.com/replacement-parts/aquanova-air-purifier-and-humidifier-parts.html",
+      "kind": "page",
+      "product": "invisiclean-aquanova-smart-air-purifier-and-humidifier"
+    },
+    {
+      "title": "AquaNova product page",
+      "url": "https://www.invisiclean.com/invisiclean-aquanova-air-purifier-and-humidifier.html",
+      "kind": "page",
+      "product": "invisiclean-aquanova-smart-air-purifier-and-humidifier"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I run the AquaNova with no water in it?",
+      "a": "Yes. Without water it works as an air purifier only. Fill the tank again when you want it to add moisture. Tap water is fine."
+    },
+    {
+      "q": "How do I clear the filter light after a change?",
+      "a": "Fit the new filter, put the top half back on the tank and plug the unit in. Then press and hold the filter reset button. The manual advises cleaning the filters monthly and replacing them every 6 to 12 months."
+    },
+    {
+      "q": "The AquaNova lost its Wi-Fi when I changed routers. What now?",
+      "a": "With the unit on, hold the power button until the Wi-Fi symbol blinks. One page of the manual says 3 seconds and another says 5. Then add the machine again in the InvisiClean app."
+    },
+    {
+      "q": "How do I lock the controls?",
+      "a": "Hold the water level button for 5 seconds. The lock symbol lights up and the other buttons stop responding. Hold it for 5 seconds again to unlock."
+    }
+  ],
+  "sources": [
+    {
+      "title": "InvisiClean contact page",
+      "url": "https://www.invisiclean.com/contact"
+    },
+    {
+      "title": "InvisiClean FAQs",
+      "url": "https://www.invisiclean.com/faqs.html"
+    },
+    {
+      "title": "AquaNova product page",
+      "url": "https://www.invisiclean.com/invisiclean-aquanova-air-purifier-and-humidifier.html"
+    },
+    {
+      "title": "AquaNova user manual",
+      "url": "https://media.versacdn.com/media/attachments/InvisiClean-AquaNova.pdf"
+    },
+    {
+      "title": "Shipping and returns",
+      "url": "https://www.invisiclean.com/shipping-returns"
+    }
+  ]
+}

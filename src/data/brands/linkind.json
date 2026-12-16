@@ -1,0 +1,101 @@
+{
+  "slug": "linkind",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Linkind is the lighting and smart plug brand of AiDot, run in the US from Smyrna, Georgia. It has a weekday hotline, and the AiDot app controls its plugs and bulbs.",
+  "aboutTitle": "The brand behind the AiDot app",
+  "about": [
+    "Linkind belongs to AiDot. Its site lists the company name as Aidot Technology Inc and gives an office address in Smyrna, Georgia. The plug manual names Leedarson IoT Technology Inc. of Xiamen, China, as the manufacturer.",
+    "Lighting is the main business. The current store is mostly bulbs, outdoor lights, light strips and solar spotlights, with a Matter plug for indoors and another for outdoors. If you buy a plug now and want lights later, both can live in the same app.",
+    "One thing to check with the bulbs: some Linkind A19 bulbs support Matter and some do not, and they look much the same. The standard Wi-Fi and Bluetooth A19 works with Alexa, Google Home and SmartThings but not Apple Home."
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "Aidot Technology Inc",
+      "source": "https://linkind.com/pages/contact-us"
+    },
+    {
+      "label": "US office",
+      "value": "Smyrna, Georgia",
+      "source": "https://linkind.com/pages/contact-us"
+    },
+    {
+      "label": "Plug manufacturer",
+      "value": "Leedarson IoT Technology Inc.",
+      "source": "https://d258wsdn4alkbw.cloudfront.net/media/catalog/product/attachment/l/i/linkind_matter_smart_plug_user_manual.pdf"
+    },
+    { "label": "App", "value": "AiDot", "source": "https://linkind.com/pages/app" },
+    {
+      "label": "Warranty on plugs and A19 bulbs",
+      "value": "1 year",
+      "source": "https://linkind.com/products/linkind-wifi-matter-smart-plug"
+    }
+  ],
+  "contactTitle": "Linkind's US hotline and email",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Customer hotline",
+      "value": "1 (877) 770-5727",
+      "note": "Monday to Friday, 8am to 5pm PT",
+      "source": "https://linkind.com/pages/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Technical support",
+      "value": "support@linkind.com",
+      "source": "https://linkind.com/pages/contact-us"
+    },
+    {
+      "type": "address",
+      "label": "Office",
+      "value": "300 Technology CT SE Suite 100, Smyrna, GA 30082",
+      "source": "https://linkind.com/pages/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "One to four years depending on the product; the Matter plug and the standard A19 bulb are listed at one year. Purchases from linkind.com, aidot.com, Amazon and authorized stores count. The cover is for the first buyer, so keep the order receipt.",
+    "url": "https://linkind.com/pages/warranty"
+  },
+  "manualsTitle": "Setting up a Linkind Matter plug",
+  "manuals": [
+    {
+      "title": "Matter smart plug operation manual",
+      "url": "https://d258wsdn4alkbw.cloudfront.net/media/catalog/product/attachment/l/i/linkind_matter_smart_plug_user_manual.pdf",
+      "kind": "pdf",
+      "note": "Linked from Linkind's current four-pack, LC09008. Light colors, pairing and reset"
+    },
+    {
+      "title": "Matter plug page with setup questions",
+      "url": "https://linkind.com/products/linkind-wifi-matter-smart-plug",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What do the colored lights on a Linkind plug mean?",
+      "a": "Alternating green and orange means it is ready to set up. Fast orange is connecting, solid green is connected and on, and solid red means the connection failed. Fast red means a factory reset is under way."
+    },
+    {
+      "q": "How do I reset the plug to factory settings?",
+      "a": "Hold its button for more than 10 seconds. Holding it for a little over five seconds only restarts pairing. After a full reset the old entry can still show in the app, so delete it there."
+    },
+    {
+      "q": "The plug pairs with AiDot but not with Apple Home or Alexa. Why?",
+      "a": "Those platforms need a Matter controller on the same network, such as an Apple HomePod or an Echo. Linkind also tells owners to turn on IPv6 in the router and to use 2.4 GHz Wi-Fi."
+    }
+  ],
+  "sources": [
+    { "title": "Linkind contact page", "url": "https://linkind.com/pages/contact-us" },
+    { "title": "Linkind warranty policy", "url": "https://linkind.com/pages/warranty" },
+    {
+      "title": "Matter plug manual",
+      "url": "https://d258wsdn4alkbw.cloudfront.net/media/catalog/product/attachment/l/i/linkind_matter_smart_plug_user_manual.pdf"
+    },
+    {
+      "title": "Linkind A19 Wi-Fi bulb",
+      "url": "https://linkind.com/products/linkind-wi-fi-smart-light-bulb-a19-rgbtw"
+    }
+  ]
+}

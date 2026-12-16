@@ -1,0 +1,60 @@
+{
+  "slug": "youngzuth",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "Youngzuth switches run on the Smart Life app, which other brands share. We found no Youngzuth website, so wiring questions go to the seller or an electrician.",
+  "aboutTitle": "The app has a company behind it, the switch has a seller",
+  "about": [
+    "We searched for a Youngzuth company site and did not find one, and youngzuth.com did not respond. The name appears on marketplace listings for wall switches.",
+    "Smart Life is published by Volcano Technology Limited and controls many brands of device. That helps if the seller disappears: the app is not tied to Youngzuth. It cannot help with a faulty switch, though, so the one-year warranty in the listing depends on the seller."
+  ],
+  "facts": [
+    {
+      "label": "App",
+      "value": "Smart Life",
+      "source": "https://apps.apple.com/us/app/smartlife-smart-living/id1115101477"
+    },
+    {
+      "label": "App publisher",
+      "value": "Volcano Technology Limited",
+      "source": "https://apps.apple.com/us/app/smartlife-smart-living/id1115101477"
+    }
+  ],
+  "contactTitle": "Who to ask about this switch",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Seller",
+      "value": "Contact the seller through your order",
+      "note": "For wiring diagrams, missing parts and warranty"
+    },
+    {
+      "type": "help",
+      "label": "App",
+      "value": "Smart Life on the App Store",
+      "url": "https://apps.apple.com/us/app/smartlife-smart-living/id1115101477",
+      "note": "For account and app problems"
+    }
+  ],
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "Is there a separate Youngzuth app?",
+      "a": "Not that we found. The listing points to Smart Life, the same app used by many other plugs, bulbs and switches."
+    },
+    {
+      "q": "What should the seller confirm before I order?",
+      "a": "Ask for the wiring diagram, whether the switch needs a neutral wire, and the depth of the part that goes into the wall. Get the answer in writing through the marketplace."
+    },
+    {
+      "q": "What if the switch arrives without instructions?",
+      "a": "Do not guess at the wires. Ask the seller for the diagram for your exact version, and have an electrician fit it if anything in the wall box does not match."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Smart Life on the App Store",
+      "url": "https://apps.apple.com/us/app/smartlife-smart-living/id1115101477"
+    }
+  ]
+}

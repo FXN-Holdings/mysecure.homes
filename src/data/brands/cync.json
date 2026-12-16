@@ -1,0 +1,122 @@
+{
+  "slug": "cync",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Cync smart lights and plugs carry the GE name, but GE does not make them. GE Lighting has belonged to Savant, a home automation company, since July 2020.",
+  "aboutTitle": "The GE name, with Savant behind it",
+  "about": [
+    "GE Lighting dates back to 1911 and is based at Nela Park in East Cleveland, Ohio. General Electric sold it to Savant Systems in 2020, and the website now signs itself \"GE Lighting, a Savant company\". If something goes wrong with a Cync product, that is who you deal with, through a support team set up for Cync alone.",
+    "The range used to be called C by GE, so an older bulb or strip with that name still belongs in the Cync app. GE Lighting keeps a list of retired products. GE Link bulbs, the Sol lamp and the C-Reach bridge have lost all software service and support. C by GE bulbs and the 80-inch strip are no longer made, but the company says it still gives technical help for them. Neither product on this page was on that list when we checked."
+  ],
+  "facts": [
+    {
+      "label": "Run by",
+      "value": "GE Lighting, a Savant company",
+      "source": "https://www.gelighting.com/smart-home/contact"
+    },
+    {
+      "label": "Savant took over",
+      "value": "July 1, 2020",
+      "source": "https://en.wikipedia.org/wiki/GE_Lighting"
+    },
+    {
+      "label": "Earlier name",
+      "value": "C by GE",
+      "source": "https://cyncsupport.gelighting.com/s/article/end-of-support"
+    },
+    {
+      "label": "Wi-Fi band",
+      "value": "2.4 GHz",
+      "source": "https://shop.gelighting.com/pages/about-us"
+    }
+  ],
+  "contactTitle": "Cync has its own support line",
+  "contactIntro": "Use the Cync number for anything that runs in the app. The general GE Lighting number is for ordinary bulbs.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Cync smart products",
+      "value": "1-844-302-2943",
+      "note": "Monday to Friday, 10am to 7pm ET, US and Canada",
+      "source": "https://www.gelighting.com/smart-home/contact"
+    },
+    {
+      "type": "chat",
+      "label": "Live chat",
+      "value": "On the Cync contact page, during phone hours",
+      "url": "https://www.gelighting.com/smart-home/contact"
+    },
+    {
+      "type": "phone",
+      "label": "GE Lighting, non-smart bulbs",
+      "value": "1-800-435-4448",
+      "note": "Monday to Friday, 8am to 5pm ET",
+      "source": "https://www.gelighting.com/contact"
+    },
+    {
+      "type": "help",
+      "label": "How-to articles",
+      "value": "Cync support center",
+      "url": "https://cyncsupport.gelighting.com/s/"
+    }
+  ],
+  "warranty": {
+    "text": "GE Lighting's warranty page covers smart bulbs and light strips for three years at three hours of use a day, in the US and Canada. The listing for the 16-foot strip says one year, so check the wording on your box and keep proof of purchase.",
+    "url": "https://www.gelighting.com/warranty"
+  },
+  "manualsTitle": "Setup, trimming and reset pages",
+  "manuals": [
+    {
+      "title": "Setting up Cync light strips",
+      "url": "https://cyncsupport.gelighting.com/s/article/setting-up-light-strips",
+      "kind": "page",
+      "product": "cync-ge-smart-led-strip-light"
+    },
+    {
+      "title": "Which strips can be trimmed or extended",
+      "url": "https://cyncsupport.gelighting.com/s/article/Cync-Light-Strip-Trim-and-Extend-Capability-Guide",
+      "kind": "page",
+      "product": "cync-ge-smart-led-strip-light",
+      "note": "Look for model CSTR16CBDM"
+    },
+    {
+      "title": "Factory reset for light strips",
+      "url": "https://cyncsupport.gelighting.com/s/article/resetting-light-strips",
+      "kind": "page",
+      "product": "cync-ge-smart-led-strip-light"
+    },
+    {
+      "title": "Factory reset for indoor and outdoor plugs",
+      "url": "https://cyncsupport.gelighting.com/s/article/resetting-plugs",
+      "kind": "page",
+      "product": "ge-cync-smart-plug-with-alexa-and-google-support"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can the 16-foot strip be cut or joined to another one?",
+      "a": "You can cut it, but you cannot add to it. GE Lighting's chart lists CSTR16CBDM as trimmable, not extendable, with 16 feet as the maximum. For a longer run, the same thin style comes in a 32-foot version."
+    },
+    {
+      "q": "What is the reset for a Cync plug or strip?",
+      "a": "Both use the on/off button, held for at least 10 seconds. On the indoor plug, let go when the light turns red. On the strip, switch it on first, then hold the button on the control box until the strip flashes."
+    },
+    {
+      "q": "Will it connect to a 5 GHz network?",
+      "a": "No. Cync's Wi-Fi strips join 2.4 GHz only. GE Lighting says they work with most routers that combine both bands under one network name."
+    }
+  ],
+  "sources": [
+    { "title": "Cync contact page", "url": "https://www.gelighting.com/smart-home/contact" },
+    {
+      "title": "Cync end of support list",
+      "url": "https://cyncsupport.gelighting.com/s/article/end-of-support"
+    },
+    {
+      "title": "Light strip FAQ",
+      "url": "https://cyncsupport.gelighting.com/s/article/light-strip-faq"
+    },
+    { "title": "GE Lighting warranties", "url": "https://www.gelighting.com/warranty" },
+    { "title": "GE Lighting on Wikipedia", "url": "https://en.wikipedia.org/wiki/GE_Lighting" }
+  ]
+}

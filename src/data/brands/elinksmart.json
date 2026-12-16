@@ -1,0 +1,79 @@
+{
+  "slug": "elinksmart",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "eLinkSmart is a lock and app maker in Shenzhen, China. Its website is in Chinese, so US buyers will usually get further through the seller named on their order.",
+  "aboutTitle": "One Shenzhen company, lock and app",
+  "about": [
+    "Shenzhen eLinkSmart publishes the eSmartLock app under its own name, and the app's store page links back to elinksmart.com. The company site shows other smart locks, but we did not find the gym locker padlock or an English manual there.",
+    "The app has a low rating on the US App Store, 2.3 out of 5 when we looked. Reviewers complain of slow connections and having to sign in again. Set up more than one fingerprint on the first day, so you rely less on the phone."
+  ],
+  "facts": [
+    {
+      "label": "Based in",
+      "value": "Shenzhen, China",
+      "source": "https://www.elinksmart.com/"
+    },
+    {
+      "label": "App publisher",
+      "value": "Shenzhen Elink Smart Co., Ltd.",
+      "source": "https://apps.apple.com/us/app/esmartlock/id1453141716"
+    },
+    {
+      "label": "Runs on",
+      "value": "iPhone, Apple Watch and Android",
+      "source": "https://apps.apple.com/us/app/esmartlock/id1453141716"
+    }
+  ],
+  "contactTitle": "Seller first, then the company",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Padlock seller",
+      "value": "Contact the seller from your order",
+      "note": "The listing gives a 12-month warranty and names Anweller"
+    },
+    {
+      "type": "phone",
+      "label": "Company office, China",
+      "value": "0755-29126481",
+      "note": "Number as shown on the Chinese-language site",
+      "source": "https://www.elinksmart.com/"
+    },
+    {
+      "type": "help",
+      "label": "App page",
+      "value": "eSmartLock on the App Store",
+      "url": "https://apps.apple.com/us/app/esmartlock/id1453141716"
+    }
+  ],
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "Why does eSmartLock reject my new password?",
+      "a": "It may be a symbol. One App Store reviewer found that the app does not accept special characters and shows only a general error. Try letters and numbers."
+    },
+    {
+      "q": "Is myelinksmart.com the maker's site?",
+      "a": "We do not think you should rely on it. It calls itself official, but the app's store page points to elinksmart.com instead. Use your order page for warranty claims."
+    },
+    {
+      "q": "Should I test the lock before taking it to the gym?",
+      "a": "Yes. Pair it at home, add your fingerprints, then open and close it several times while it is not attached to anything. That way a setup problem cannot lock up your things."
+    }
+  ],
+  "sources": [
+    {
+      "title": "eLinkSmart company site",
+      "url": "https://www.elinksmart.com/"
+    },
+    {
+      "title": "eSmartLock on the App Store",
+      "url": "https://apps.apple.com/us/app/esmartlock/id1453141716"
+    },
+    {
+      "title": "eSmartLock on Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.elink.smartlock&hl=en"
+    }
+  ]
+}

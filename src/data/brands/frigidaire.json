@@ -1,0 +1,148 @@
+{
+  "slug": "frigidaire",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "American appliance name owned by Sweden's Electrolux since 1986. The dehumidifiers here carry a one-year limited warranty and have US phone support.",
+  "aboutTitle": "A century-old refrigerator brand that also dries basements",
+  "about": [
+    "Frigidaire began in Fort Wayne, Indiana, as the Guardian Frigerator Company, built around a self-contained electric refrigerator designed in 1916. It took its present name in 1919 and spent the next 60 years as part of General Motors. White Consolidated Industries bought it in 1979, and Electrolux bought White in 1986.",
+    "Electrolux still owns the brand, but in 2026 it teamed up with the Chinese appliance maker Midea in North America. The two companies said in October that their three joint ventures were running. The warranty on these dehumidifiers is still given by Electrolux Consumer Products in Charlotte, North Carolina."
+  ],
+  "facts": [
+    {
+      "label": "Owner",
+      "value": "Electrolux Group, Sweden",
+      "source": "https://en.wikipedia.org/wiki/Frigidaire"
+    },
+    {
+      "label": "US warranty company",
+      "value": "Electrolux Consumer Products, Charlotte, NC",
+      "source": "https://frigidaire.bynder.com/m/480c6c68044fb100/original/16120300A35994_EN-pdf.pdf"
+    },
+    {
+      "label": "Lowest working temperature",
+      "value": "41°F",
+      "source": "https://frigidaire.bynder.com/m/480c6c68044fb100/original/16120300A35994_EN-pdf.pdf"
+    },
+    {
+      "label": "Humidity setting",
+      "value": "35% to 85%, in 5% steps",
+      "source": "https://frigidaire.bynder.com/m/480c6c68044fb100/original/16120300A35994_EN-pdf.pdf"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "1916",
+      "text": "The first self-contained refrigerator is developed in Indiana.",
+      "source": "https://en.wikipedia.org/wiki/Frigidaire"
+    },
+    {
+      "year": "1919",
+      "text": "The company takes the Frigidaire name, under General Motors.",
+      "source": "https://en.wikipedia.org/wiki/Frigidaire"
+    },
+    {
+      "year": "1979",
+      "text": "General Motors sells it to White Consolidated Industries.",
+      "source": "https://en.wikipedia.org/wiki/Frigidaire"
+    },
+    {
+      "year": "1986",
+      "text": "Electrolux buys White Consolidated.",
+      "source": "https://en.wikipedia.org/wiki/Frigidaire"
+    },
+    {
+      "year": "2026",
+      "text": "Electrolux and Midea start three North American joint ventures.",
+      "source": "https://technode.global/prnasia/midea-and-electrolux-group-officially-begin-new-chapter-in-north-america-as-all-three-joint-ventures-go-live/"
+    }
+  ],
+  "contactTitle": "Which Frigidaire number to call",
+  "contactIntro": "Frigidaire runs separate lines. Use the owner's guide number for a machine fault and the connected appliance line for app or Wi-Fi trouble.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Dehumidifier service (printed in the manual)",
+      "value": "1-800-944-9044",
+      "source": "https://frigidaire.bynder.com/m/480c6c68044fb100/original/16120300A35994_EN-pdf.pdf"
+    },
+    {
+      "type": "phone",
+      "label": "App and Wi-Fi help",
+      "value": "1-800-311-4667",
+      "source": "https://owner.frigidaire.com/support-articles/article/1847443-connected-appliances-how-do-i-reach-frigidaire-customer-care-for-my-connected-home-comfort-appliance-"
+    },
+    {
+      "type": "email",
+      "label": "App and Wi-Fi help",
+      "value": "SmartHelp.US@Frigidaire.com",
+      "source": "https://owner.frigidaire.com/support-articles/article/1847443-connected-appliances-how-do-i-reach-frigidaire-customer-care-for-my-connected-home-comfort-appliance-"
+    },
+    {
+      "type": "address",
+      "label": "Warranty claims by mail",
+      "value": "Electrolux Consumer Products, Inc., 10200 David Taylor Drive, Charlotte, NC 28262",
+      "source": "https://frigidaire.bynder.com/m/480c6c68044fb100/original/16120300A35994_EN-pdf.pdf"
+    }
+  ],
+  "warranty": {
+    "text": "One year from purchase, covering repair or replacement of faulty parts. It applies to the first owner only, in the US and Canada, and not to units bought as-is or used commercially. Keep the receipt.",
+    "url": "https://frigidaire.bynder.com/m/480c6c68044fb100/original/16120300A35994_EN-pdf.pdf"
+  },
+  "manualsTitle": "Owner's guides for the 22 and 50-pint models",
+  "manuals": [
+    {
+      "title": "FHDD5034Y1 use and care guide",
+      "url": "https://frigidaire.bynder.com/m/480c6c68044fb100/original/16120300A35994_EN-pdf.pdf",
+      "kind": "pdf",
+      "product": "frigidaire-fhdd5034y1-wi-fi-dehumidifier-50-pint"
+    },
+    {
+      "title": "FHDD2234W1 use and care guide",
+      "url": "https://frigidaire.bynder.com/asset/2b68d421-c644-4605-9c42-51658ac0ead2/16120300A34220_en-pdf.pdf",
+      "kind": "pdf",
+      "product": "frigidaire-fhdd2234w1-wi-fi-dehumidifier-22-pint",
+      "note": "Also covers the 35-pint FHDD3534W1"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I turn off the filter light?",
+      "a": "It comes on after 250 hours of running. Wash the filter in clean water, dry it and put it back, then hold the Fan button for three seconds."
+    },
+    {
+      "q": "The display says CO. Is that a carbon monoxide alarm?",
+      "a": "No. On these machines CO stands for continuous mode, where the dehumidifier runs without stopping and hides the room reading. Press the plus button to leave it."
+    },
+    {
+      "q": "What do E0, E1, E2 and E3 mean?",
+      "a": "E1 and E2 point to a failed sensor, so call for service. For E0 or E3, unplug the machine and plug it back in. If the code returns, that needs service too."
+    },
+    {
+      "q": "Can I stop the Wi-Fi light blinking if I never use the app?",
+      "a": "Yes. Switch the dehumidifier off, unplug it and plug it in again. The buttons on top do everything needed for daily use."
+    },
+    {
+      "q": "What size hose fits the drain outlet?",
+      "a": "An ordinary garden hose. The guide asks for half an inch or wider, run downhill to the drain with no raised sections along the way."
+    }
+  ],
+  "sources": [
+    {
+      "title": "FHDD5034Y1 use and care guide",
+      "url": "https://frigidaire.bynder.com/m/480c6c68044fb100/original/16120300A35994_EN-pdf.pdf"
+    },
+    {
+      "title": "Connected appliance support",
+      "url": "https://owner.frigidaire.com/support-articles/article/1847443-connected-appliances-how-do-i-reach-frigidaire-customer-care-for-my-connected-home-comfort-appliance-"
+    },
+    {
+      "title": "Frigidaire on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Frigidaire"
+    },
+    {
+      "title": "Electrolux and Midea joint venture release",
+      "url": "https://technode.global/prnasia/midea-and-electrolux-group-officially-begin-new-chapter-in-north-america-as-all-three-joint-ventures-go-live/"
+    }
+  ]
+}

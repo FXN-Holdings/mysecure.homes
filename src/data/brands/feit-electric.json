@@ -1,0 +1,144 @@
+{
+  "slug": "feit-electric",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A family-owned lighting company from Pico Rivera, California, in business since 1978. You can phone its customer service on weekdays, and manuals are free to download.",
+  "aboutTitle": "Light bulbs first, smart home later",
+  "about": [
+    "Feit Electric started in Pico Rivera in 1978 and still has its base there. It made its name with ordinary bulbs sold in stores, moved through compact fluorescent and LED, and brought out its first Bluetooth smart lights in 2017. Cameras, door locks, dimmers and plugs now sit beside the bulbs.",
+    "It has also been buying other lighting names. LIFX, known for Wi-Fi bulbs, joined in 2022, and Good Earth Lighting followed in 2026."
+  ],
+  "facts": [
+    { "label": "Started", "value": "1978", "source": "https://www.feit.com/pages/about-us" },
+    {
+      "label": "Home base",
+      "value": "Pico Rivera, California",
+      "source": "https://www.feit.com/pages/contact-us"
+    },
+    {
+      "label": "Ownership",
+      "value": "Family-owned",
+      "source": "https://www.feit.com/pages/about-us"
+    },
+    {
+      "label": "Also owns",
+      "value": "LIFX, Good Earth Lighting",
+      "source": "https://www.feit.com/pages/about-us"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "1978",
+      "text": "The company is founded in Pico Rivera.",
+      "source": "https://www.feit.com/pages/about-us"
+    },
+    {
+      "year": "2011",
+      "text": "It brings out an LED bulb shaped like a traditional incandescent.",
+      "source": "https://www.feit.com/pages/about-us"
+    },
+    {
+      "year": "2017",
+      "text": "First Bluetooth smart lights.",
+      "source": "https://www.feit.com/pages/about-us"
+    },
+    { "year": "2022", "text": "Buys LIFX.", "source": "https://www.feit.com/pages/about-us" },
+    {
+      "year": "2026",
+      "text": "Buys Good Earth Lighting.",
+      "source": "https://www.feit.com/pages/about-us"
+    }
+  ],
+  "contactTitle": "Call, email or open a ticket with Feit Electric",
+  "contactIntro": "Warranty claims have their own form on the help site, so you can skip the phone queue for those.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Toll free",
+      "value": "(800) 543-FEIT (3348)",
+      "note": "Monday to Friday, 8am to 4:30pm PT",
+      "source": "https://www.feit.com/pages/contact-us"
+    },
+    {
+      "type": "phone",
+      "label": "Local line",
+      "value": "(562) 463-BULB (2852)",
+      "source": "https://www.feit.com/pages/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Email",
+      "value": "info@feit.com",
+      "source": "https://www.feit.com/pages/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "Support ticket",
+      "value": "Answers in 24 to 48 hours",
+      "url": "https://www.feit.com/pages/contact-us",
+      "source": "https://www.feit.com/pages/contact-us"
+    },
+    {
+      "type": "address",
+      "label": "Head office",
+      "value": "4901 Gregg Road, Pico Rivera, CA 90660",
+      "source": "https://www.feit.com/pages/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "Feit's own site lists one year for the PLUG/WIFI plug and three years for the OM60/RGBW/CA/AG bulb. The store listing for the bulb three-pack says one year, so go by what is printed on your box.",
+    "url": "https://www.feit.com/products/9w-60w-replacement-color-changing-a19-alexa-google-smart-bulb-om60-rgbw-ca-ag"
+  },
+  "manualsTitle": "Guides for the Feit plug and color bulb",
+  "manuals": [
+    {
+      "title": "Indoor smart plug app guide",
+      "url": "https://images.salsify.com/image/upload/s--obCBYxQM--/dovani35bee8bub8sofh.pdf",
+      "kind": "pdf",
+      "product": "feit-electric-smart-plug-for-home-and-business",
+      "note": "Setup, schedules, sharing, Alexa and Google"
+    },
+    {
+      "title": "OM60/RGBW/CA/AG bulb manual",
+      "url": "https://images.salsify.com/image/upload/s--gnujenyn--/vwbsndkvnnupzuaz8y7z.pdf",
+      "kind": "pdf",
+      "product": "feit-electric-rgbw-color-smart-light-bulbs-3-pack"
+    },
+    {
+      "title": "Smart product guides by model",
+      "url": "https://www.feit.com/pages/user-guides",
+      "kind": "page"
+    },
+    {
+      "title": "All manuals and downloads",
+      "url": "https://www.feit.com/pages/download-center",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "The light on my Feit plug is not blinking. How do I get it into setup mode?",
+      "a": "Press and hold the power button on the plug for five seconds. The light has to blink quickly before the app can find it."
+    },
+    {
+      "q": "Can other people in the house control the same Feit devices?",
+      "a": "Yes. Use Share Devices in the app profile. Each person needs their own Feit Electric account before you can add them."
+    },
+    {
+      "q": "Can the color bulbs go in a closed glass fixture?",
+      "a": "Yes. Feit's product page lists the OM60/RGBW/CA/AG as rated for enclosed fixtures."
+    }
+  ],
+  "sources": [
+    { "title": "Feit Electric contact page", "url": "https://www.feit.com/pages/contact-us" },
+    { "title": "Feit Electric history", "url": "https://www.feit.com/pages/about-us" },
+    {
+      "title": "Indoor smart plug guide",
+      "url": "https://images.salsify.com/image/upload/s--obCBYxQM--/dovani35bee8bub8sofh.pdf"
+    },
+    {
+      "title": "Color bulb product page",
+      "url": "https://www.feit.com/products/9w-60w-replacement-color-changing-a19-alexa-google-smart-bulb-om60-rgbw-ca-ag"
+    }
+  ]
+}

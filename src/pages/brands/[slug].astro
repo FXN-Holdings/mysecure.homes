@@ -13,6 +13,15 @@ import brandCopy from "@/data/brand-copy.json";
 import { storeLogos } from "@/config/storeLogos";
 import { brandLogos, logoSize } from "@/config/brandLogos";
 import { visiblePosts } from "@/lib/posts";
+import { brandProfile } from "@/lib/brand-profiles";
+import { brandLayout, brandVariant } from "@/lib/brand-layout";
+import BrandAbout from "@/components/brand/BrandAbout.astro";
+import BrandContact from "@/components/brand/BrandContact.astro";
+import BrandFacts from "@/components/brand/BrandFacts.astro";
+import BrandFaq from "@/components/brand/BrandFaq.astro";
+import BrandFeature from "@/components/brand/BrandFeature.astro";
+import BrandStores from "@/components/brand/BrandStores.astro";
+import BrandManuals from "@/components/brand/BrandManuals.astro";
 
 const { slug } = Astro.params;
 
@@ -30,12 +39,20 @@ interface ProductRow {
   category_name: string | null;
   category_slug: string | null;
   min_price: number | null;
+  description: string | null;
+  highlights: string | null;
 }
 
 interface CategoryRow {
   name: string;
   slug: string;
   count: number;
+}
+
+interface ManualProduct {
+  slug: string;
+  title: string;
+  image_url: string | null;
 }
 
 interface RelatedBrand {
@@ -80,7 +97,7 @@ if (db) {
 
   const productRows = await db
     .prepare(
-      `SELECT p.id, p.slug, p.title, p.image_url,
+      `SELECT p.id, p.slug, p.title, p.image_url, p.description, p.highlights,
               c.name AS category_name, c.slug AS category_slug,
               MIN(o.price) AS min_price
        FROM products p
@@ -220,8 +237,70 @@ const description = [pageLabel && `${pageLabel}.`, summary, filler].filter(Boole
 
 const brandUrl = new URL(`/brands/${brand.slug}`, siteConfig.siteUrl).toString();
 const brandLogo = brandLogos[brand.slug];
-// Our own buying notes (src/data/brand-copy.json), on the first page only so page 2 does not repeat them.
-const notes = page === 1 ? ((brandCopy as Record<string, string[]>)[brand.slug] ?? []) : [];
+// The researched profile and our buying notes are on the first page only, so page 2 does not repeat them.
+const profile = page === 1 ? brandProfile(brand.slug) : null;
+const notes =
+  page === 1 ? ((brandCopy as Record<string, string[]>)[brand.slug] ?? profile?.notes ?? []) : [];
+const layout = brandLayout(profile, totalCount);
+const { flip, openFaq, faqHeading } = brandVariant(brand.slug);
+
+// The product the page shows large: only when it is the brand's one product.
+const feature = profile && totalCount === 1 ? products[0] : undefined;
+
+// Photos and titles for the manuals list; a brand can have more products than the first page shows.
+const manualProducts = new Map<string, ManualProduct>();
+if (db && profile?.manuals.some((m) => m.product)) {
+  const rows = await db
+    .prepare(`SELECT slug, title, image_url FROM products WHERE brand_id = ?`)
+    .bind(brand.id)
+    .all<ManualProduct>();
+  for (const row of rows.results ?? []) manualProducts.set(row.slug, row);
+}
+
+// Section order per layout. A section with nothing to show is left out.
+const dated = (profile?.milestones?.length ?? 0) >= 3;
+// Two or three products leave half a row empty, so the stores go beside them instead of above.
+const compact = !!profile && !feature && totalCount > 0 && totalCount <= 3;
+const ORDER: Record<typeof layout, string[]> = {
+  single: ["feature", "stores", "about", "notes", "manuals", "contact", "faq"],
+  seller: ["feature", "grid", "about", "contact", "notes", "manuals", "faq", "stores"],
+  story: ["about", "grid", "stores", "notes", "manuals", "contact", "faq"],
+  desk: ["facts", "stores", "grid", "support", "about", "faq"],
+  shelf: ["stores", "grid", "columns"],
+  plain: ["stores", "grid", "notes", "faq"],
+};
+const sections = ORDER[layout].filter((name) => {
+  switch (name) {
+    case "feature":
+      return !!feature;
+    case "grid":
+      return !feature;
+    case "about":
+      return layout !== "desk" || dated;
+    case "notes":
+      return notes.length > 0;
+    case "manuals":
+      return !!profile?.manuals.length;
+    case "facts":
+      return !!profile?.facts.length;
+    case "contact":
+      return !!(profile?.contacts.length || profile?.contactIntro || profile?.warranty);
+    case "stores":
+      return !compact && (retailerMarks.length > 0 || (categories.length > 0 && !feature));
+    default:
+      return true;
+  }
+});
+const notesTitle = profile?.notesTitle ?? `What to know before you buy ${brand.name}`;
+const faqTitle = profile
+  ? [
+      `${brand.name} questions, answered`,
+      `What ${brand.name} owners ask`,
+      `Questions buyers ask about ${brand.name}`,
+      `Using a ${brand.name} product: common questions`,
+    ][faqHeading]
+  : `Common questions about ${brand.name}`;
+const manualsTitle = profile?.manualsTitle ?? `${brand.name} manuals and setup guides`;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -238,24 +317,26 @@ const structuredData = {
   ],
 };
 
-// Computed from the catalog, not written per brand -- true for all 134 brands including the
-// ~60% that carry a single tracked product, so none of them render as a bare product grid.
-const faqs = [
-  {
-    q: `How many ${brand.name} products does ${siteConfig.name} track?`,
-    a: `${plural(totalCount, "product")}${categories.length ? `, across ${categorySentence}` : ""}.`,
-  },
-  ...(priceLo != null
-    ? [
+// A brand with a profile has its own questions; only the price answer, which follows the catalog, is added to them.
+// Without a profile, every answer is computed from the catalog.
+const costFaq =
+  priceLo == null
+    ? []
+    : [
         {
           q: `What does ${brand.name} cost?`,
           a:
             priceLo === priceHi
-              ? `The tracked ${brand.name} product we carry is ${usd(priceLo)}.`
-              : `Tracked ${brand.name} prices currently range from ${usd(priceLo)} to ${usd(priceHi!)}, depending on the model and retailer.`,
+              ? `The ${brand.name} product we track is ${usd(priceLo)}.`
+              : `The ${brand.name} prices we track run from ${usd(priceLo)} to ${usd(priceHi!)}, depending on the model and store.`,
         },
-      ]
-    : []),
+      ];
+const computedFaqs = [
+  {
+    q: `How many ${brand.name} products does ${siteConfig.name} track?`,
+    a: `${plural(totalCount, "product")}${categories.length ? `, across ${categorySentence}` : ""}.`,
+  },
+  ...costFaq,
   ...(retailers.length
     ? [
         {
@@ -273,6 +354,7 @@ const faqs = [
       ]
     : []),
 ];
+const faqs = profile ? [...profile.faqs, ...(totalCount > 1 ? costFaq : [])] : computedFaqs;
 
 const allPosts = visiblePosts(await getCollection("posts"));
 ---
@@ -293,7 +375,12 @@ const allPosts = visiblePosts(await getCollection("posts"));
         {" / "}
         <span aria-current="page">{brand.name}</span>
       </nav>
-      <div class:list={["opener rule-top mt-4 border-b border-border pt-4 pb-7", brandLogo && "brand-opener"]}>
+      <div
+        class:list={[
+          "opener rule-top mt-4 border-b border-border pt-4 pb-7",
+          brandLogo && "brand-opener",
+        ]}
+      >
         {
           brandLogo && (
             <div class="brand-mark">
@@ -313,7 +400,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
           {brand.name}
         </h1>
         <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          {dek}
+          {profile?.intro ?? dek}
         </p>
         <p
           class="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-muted-foreground"
@@ -339,167 +426,261 @@ const allPosts = visiblePosts(await getCollection("posts"));
       </div>
     </section>
 
-    <!-- Real retailer marks instead of a bare count: this is where a reader actually goes next. -->
     {
-      retailerMarks.length > 0 && (
+      profile?.caution && (
         <section
           class="mx-auto max-w-site px-5 pt-7 sm:px-6 lg:px-10"
-          aria-labelledby="brand-retailers-heading"
+          aria-labelledby="brand-caution"
         >
-          <h2 id="brand-retailers-heading" class="eyebrow text-muted-foreground">
-            Compare prices at
-          </h2>
-          <ul class="mt-4 flex flex-wrap items-center gap-x-8 gap-y-4">
-            {retailerMarks.map(({ retailer, logo }) => (
-              <li class="flex items-center">
-                {logo ? (
-                  <img
-                    src={logo.src}
-                    alt={retailer}
-                    width={logo.width}
-                    height={logo.height}
-                    loading="lazy"
-                    decoding="async"
-                    class="h-6 w-auto object-contain opacity-80 grayscale transition-[filter,opacity] duration-200 hover:opacity-100 hover:grayscale-0"
-                  />
-                ) : (
-                  <span class="rounded-lg border border-border px-3 py-1 text-sm font-medium text-foreground">
-                    {retailer}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      categories.length > 0 && (
-        <section class="mx-auto max-w-site px-5 pt-8 sm:px-6 lg:px-10">
-          <h2 class="eyebrow text-muted-foreground">Shop {brand.name} by category</h2>
-          <ul class="mt-3 flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <li>
-                <a
-                  href={`/categories/${cat.slug}?brand=${brand!.slug}`}
-                  class="inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-1.5 text-sm font-medium hover:border-primary hover:text-primary"
-                >
-                  {cat.name}
-                  <span class="text-xs tabular-nums text-muted-foreground">{cat.count}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    <!-- Product grid -->
-    <section class="mx-auto max-w-site px-5 pt-10 pb-4 sm:px-6 lg:px-10">
-      {
-        products.length === 0 ? (
-          <div class="py-16 text-center">
-            <p class="text-lg font-semibold">No products listed yet</p>
-            <p class="mt-2 text-sm text-muted-foreground">
-              <a href="/brands" class="text-primary hover:underline">
-                Browse all brands
-              </a>{" "}
-              instead.
+          <div class="max-w-3xl border border-(--warning-ink) p-5">
+            <h2 id="brand-caution" class="text-base font-bold text-(--warning-ink)">
+              {profile.caution.title}
+            </h2>
+            <p class="mt-1.5 text-pretty leading-relaxed">
+              {profile.caution.text}
+              {profile.caution.url && (
+                <>
+                  {" "}
+                  <a
+                    href={profile.caution.url}
+                    target="_blank"
+                    rel="noopener"
+                    class="font-semibold text-primary hover:underline"
+                  >
+                    Read the notice
+                  </a>
+                </>
+              )}
             </p>
           </div>
-        ) : (
-          <>
-            <div class="mb-5 flex items-center justify-between gap-4">
-              <p class="text-sm text-muted-foreground">
-                Showing {offset + 1}–{Math.min(offset + products.length, totalCount)} of{" "}
-                {totalCount}
-              </p>
-              {totalPages > 1 && (
-                <p class="text-sm text-muted-foreground">
-                  Page {page} of {totalPages}
-                </p>
-              )}
-            </div>
-
-            <ul class="grid-cards col-rules-2-4 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-              {products.map((product, i) => (
-                <li>
-                  <ProductTile
-                    slug={product.slug}
-                    title={product.title}
-                    image_url={product.image_url}
-                    category_name={product.category_name}
-                    brand_name={brand!.name}
-                    min_price={product.min_price}
-                    eager={i < 4}
-                  />
-                </li>
-              ))}
-            </ul>
-
-            <div class="mt-14 border-t border-border pt-8">
-              <Pagination
-                page={page}
-                totalPages={totalPages}
-                hrefFor={pageHref}
-                label={`${brand.name} products pagination`}
-              />
-            </div>
-          </>
-        )
-      }
-    </section>
-
-    {
-      notes.length > 0 && (
-        <section
-          class="mx-auto max-w-site px-5 pt-10 pb-4 sm:px-6 lg:px-10"
-          aria-labelledby="brand-notes-heading"
-        >
-          <div class="max-w-3xl border-t border-border pt-10">
-            <h2 id="brand-notes-heading" class="font-display text-2xl font-bold tracking-tight">
-              What to know before you buy {brand.name}
-            </h2>
-            {notes.map((text) => (
-              <p class="mt-4 text-pretty leading-relaxed text-muted-foreground">{text}</p>
-            ))}
-          </div>
         </section>
       )
     }
 
     {
-      faqs.length > 0 && (
-        <section class="mx-auto max-w-site px-5 pt-10 pb-4 sm:px-6 lg:px-10">
-          <div class="max-w-3xl border-t border-border pt-10">
-            <h2 class="font-display text-2xl font-bold tracking-tight">
-              Common questions about {brand.name}
-            </h2>
-            <div class="mt-5 divide-y divide-border border-y border-border">
-              {faqs.map((item) => (
-                <details class="group py-4">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold marker:content-none">
-                    {item.q}
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="18"
-                      height="18"
-                      aria-hidden="true"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="shrink-0 transition-transform group-open:rotate-45"
-                    >
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
-                  </summary>
-                  <p class="mt-3 text-pretty leading-relaxed text-muted-foreground">{item.a}</p>
-                </details>
-              ))}
+      sections.map((name) => (
+        <section class:list={["mx-auto max-w-site px-5 sm:px-6 lg:px-10", `brand-${name}`]}>
+          {name === "stores" && (
+            <BrandStores
+              name={brand!.name}
+              slug={brand!.slug}
+              retailers={retailerMarks}
+              categories={feature ? [] : categories}
+            />
+          )}
+
+          {name === "feature" && feature && (
+            <BrandFeature
+              slug={feature.slug}
+              title={feature.title}
+              image_url={feature.image_url}
+              category_name={feature.category_name}
+              category_slug={feature.category_slug}
+              description={feature.description}
+              highlights={feature.highlights ? JSON.parse(feature.highlights) : []}
+              min_price={feature.min_price}
+              flip={flip}
+            />
+          )}
+
+          {name === "grid" &&
+            (products.length === 0 ? (
+              <div class="py-16 text-center">
+                <p class="text-lg font-semibold">No products listed yet</p>
+                <p class="mt-2 text-sm text-muted-foreground">
+                  <a href="/brands" class="text-primary hover:underline">
+                    Browse all brands
+                  </a>{" "}
+                  instead.
+                </p>
+              </div>
+            ) : (
+              <>
+                <h2 class="sr-only">{brand!.name} products</h2>
+                {totalPages > 1 && (
+                  <div class="mb-5 flex items-center justify-between gap-4 text-sm text-muted-foreground">
+                    <p>
+                      Showing {offset + 1} to {Math.min(offset + products.length, totalCount)} of{" "}
+                      {totalCount}
+                    </p>
+                    <p>
+                      Page {page} of {totalPages}
+                    </p>
+                  </div>
+                )}
+                <div class:list={[compact && `compact compact-${totalCount}`]}>
+                  <ul
+                    class:list={[
+                      "grid-cards grid gap-x-8 gap-y-10 sm:grid-cols-2",
+                      !compact
+                        ? "col-rules-2-4 lg:grid-cols-4"
+                        : totalCount === 3
+                          ? "col-rules-3 md:grid-cols-3"
+                          : "col-rules-2",
+                    ]}
+                  >
+                    {products.map((product, i) => (
+                      <li>
+                        <ProductTile
+                          slug={product.slug}
+                          title={product.title}
+                          image_url={product.image_url}
+                          category_name={product.category_name}
+                          brand_name={brand!.name}
+                          min_price={product.min_price}
+                          eager={i < 4 && layout !== "story"}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                  {compact && (
+                    <BrandStores
+                      name={brand!.name}
+                      slug={brand!.slug}
+                      retailers={retailerMarks}
+                      categories={categories}
+                      stacked
+                    />
+                  )}
+                </div>
+                {totalPages > 1 && (
+                  <div class="mt-14 border-t border-border pt-8">
+                    <Pagination
+                      page={page}
+                      totalPages={totalPages}
+                      hrefFor={pageHref}
+                      label={`${brand!.name} products pagination`}
+                    />
+                  </div>
+                )}
+              </>
+            ))}
+
+          {name === "facts" && profile && <BrandFacts facts={profile.facts} />}
+
+          {name === "about" && profile && (
+            <BrandAbout profile={profile} variant={dated ? "story" : "facts"} />
+          )}
+
+          {name === "notes" && (
+            <>
+              <h2 class="text-balance font-display text-2xl font-bold tracking-tight">
+                {notesTitle}
+              </h2>
+              <div class={layout === "plain" ? "max-w-3xl" : "notes-columns"}>
+                {notes.map((text) => (
+                  <p class="mt-4 text-pretty leading-relaxed text-muted-foreground">{text}</p>
+                ))}
+              </div>
+            </>
+          )}
+
+          {name === "manuals" && profile && (
+            <BrandManuals
+              title={manualsTitle}
+              manuals={profile.manuals}
+              products={manualProducts}
+              variant={totalCount === 1 ? "list" : "shelf"}
+            />
+          )}
+
+          {name === "contact" && profile && <BrandContact profile={profile} variant="rows" />}
+
+          {name === "support" && profile && (
+            <div class="split">
+              <div class="stack">
+                <div>
+                  <BrandManuals
+                    title={manualsTitle}
+                    manuals={profile.manuals}
+                    products={manualProducts}
+                    variant="shelf"
+                  />
+                </div>
+                {!dated && <BrandAbout profile={profile} variant="plain" />}
+                {notes.length > 0 && (
+                  <div>
+                    <h2 class="text-balance font-display text-2xl font-bold tracking-tight">
+                      {notesTitle}
+                    </h2>
+                    {notes.map((text) => (
+                      <p class="mt-4 max-w-[68ch] text-pretty leading-relaxed text-muted-foreground">
+                        {text}
+                      </p>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <BrandContact profile={profile} variant="panel" />
             </div>
+          )}
+
+          {name === "columns" && profile && (
+            <div class="split">
+              <div class="stack">
+                <BrandAbout profile={profile} variant="plain" />
+                {notes.length > 0 && (
+                  <div>
+                    <h2 class="text-balance font-display text-2xl font-bold tracking-tight">
+                      {notesTitle}
+                    </h2>
+                    {notes.map((text) => (
+                      <p class="mt-4 max-w-[68ch] text-pretty leading-relaxed text-muted-foreground">
+                        {text}
+                      </p>
+                    ))}
+                  </div>
+                )}
+                {profile.manuals.length > 0 && (
+                  <div>
+                    <BrandManuals
+                      title={manualsTitle}
+                      manuals={profile.manuals}
+                      products={manualProducts}
+                      variant="list"
+                    />
+                  </div>
+                )}
+                <div>
+                  <BrandFaq title={faqTitle} faqs={faqs} variant="fold" />
+                </div>
+              </div>
+              <div class="side">
+                <BrandContact profile={profile} variant="panel" />
+                {profile.facts.length > 0 && (
+                  <div class="mt-8">
+                    <BrandFacts facts={profile.facts} />
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {name === "faq" && faqs.length > 0 && (
+            <BrandFaq title={faqTitle} faqs={faqs} variant={profile && openFaq ? "open" : "fold"} />
+          )}
+        </section>
+      ))
+    }
+
+    {
+      profile && profile.sources.length > 0 && (
+        <section class="brand-sources mx-auto max-w-site px-5 sm:px-6 lg:px-10">
+          <div class="max-w-[80ch] text-sm leading-relaxed text-muted-foreground">
+            Sources:{" "}
+            {profile.sources.map((source, i) => (
+              <>
+                {i > 0 && ", "}
+                <a
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener"
+                  class="underline decoration-border-strong underline-offset-2 hover:text-primary"
+                >
+                  {source.title}
+                </a>
+              </>
+            ))}
           </div>
         </section>
       )
@@ -534,6 +715,52 @@ const allPosts = visiblePosts(await getCollection("posts"));
 </BaseLayout>
 
 <style>
+  /* Sections follow each other in a different order per layout, so spacing belongs to the section itself. */
+  main > section[class*="brand-"] {
+    padding-top: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+  }
+  main > .brand-facts,
+  main > .brand-stores:nth-of-type(2) {
+    padding-top: 1.75rem;
+  }
+  .split {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .stack {
+    display: grid;
+    gap: 3rem;
+    align-content: start;
+  }
+  @media (min-width: 768px) {
+    .notes-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 4rem;
+    }
+  }
+  .compact {
+    display: grid;
+    gap: 2.5rem 4rem;
+  }
+  @media (min-width: 1024px) {
+    .compact-2 {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+    .compact-3 {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    }
+    .split {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      align-items: start;
+      gap: 4rem;
+    }
+    .side {
+      position: sticky;
+      top: calc(var(--header-height) + 1.5rem);
+    }
+  }
+
   /* The brand's own wordmark on white (as on its site), beside the heading from 640px and above it on
      phones. Grid areas keep the h1, dek and stats line in their usual order. */
   .brand-opener {

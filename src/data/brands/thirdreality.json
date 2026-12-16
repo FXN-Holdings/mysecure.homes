@@ -1,0 +1,110 @@
+{
+  "slug": "thirdreality",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Third Reality makes Zigbee plugs and sensors that join a hub you may already own. Its manuals give separate pairing steps for Alexa, SmartThings, Hubitat and Home Assistant.",
+  "aboutTitle": "Zigbee devices for other people's hubs",
+  "about": [
+    "Third Reality, Inc. publishes the Third Reality app, which began as the companion to its own smart light switches. The plugs and sensors sold here can skip that app, because they use Zigbee 3.0 and can pair with another brand's hub.",
+    "The manuals cover Echo speakers with Zigbee built in, SmartThings, Hubitat and Home Assistant, and the Gen3 plug adds Homey. A small bridge called the MZ1, sold separately, presents the door sensor to Matter systems such as Apple Home and Google Home."
+  ],
+  "facts": [
+    {
+      "label": "App publisher",
+      "value": "Third Reality, Inc.",
+      "source": "https://apps.apple.com/us/app/third-reality/id1282331931"
+    },
+    {
+      "label": "Radio",
+      "value": "Zigbee 3.0 (Gen3 plug and vibration sensor)",
+      "source": "https://tr-common-us-prod.s3.us-west-1.amazonaws.com/product/manual/SmartPlugGen3.pdf"
+    },
+    {
+      "label": "Vibration sensor power",
+      "value": "Two AAA batteries",
+      "source": "https://tr-common-us-prod.s3.us-west-1.amazonaws.com/product/manual/VibrationSensorQSG.pdf"
+    },
+    {
+      "label": "Matter bridge",
+      "value": "Smart Bridge MZ1, sold separately",
+      "source": "https://tr-common-us-prod.s3.us-west-1.amazonaws.com/product/manual/DoorSensor.pdf"
+    }
+  ],
+  "contactTitle": "Third Reality customer support",
+  "contactIntro": "Tell them which hub you use as well as the product name, since the pairing steps depend on the hub. Some plug manuals print info@3reality.com instead. The address below is the one in the door and vibration sensor manuals.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Support",
+      "value": "support@thirdreality.com",
+      "source": "https://tr-common-us-prod.s3.us-west-1.amazonaws.com/product/manual/DoorSensor.pdf"
+    }
+  ],
+  "manualsTitle": "Pairing guides for each sensor and plug",
+  "manuals": [
+    {
+      "title": "Door sensor user manual",
+      "url": "https://tr-common-us-prod.s3.us-west-1.amazonaws.com/product/manual/DoorSensor.pdf",
+      "kind": "pdf",
+      "product": "thirdreality-zigbee-contact-sensor"
+    },
+    {
+      "title": "Vibration sensor user manual",
+      "url": "https://tr-common-us-prod.s3.us-west-1.amazonaws.com/product/manual/VibrationSensorQSG.pdf",
+      "kind": "pdf",
+      "product": "thirdreality-zigbee-vibration-sensor-with-110db-alarm"
+    },
+    {
+      "title": "Smart Plug Gen3 user manual",
+      "url": "https://tr-common-us-prod.s3.us-west-1.amazonaws.com/product/manual/SmartPlugGen3.pdf",
+      "kind": "pdf",
+      "product": "thirdreality-smart-plug-gen3-4-pack-with-zigbee"
+    },
+    {
+      "title": "Smart Plug Gen2 user manual",
+      "url": "https://tr-common-us-prod.s3.us-west-1.amazonaws.com/product/manual/SmartPlugGen2NB.pdf",
+      "kind": "pdf",
+      "note": "Energy monitoring version, printed for model 3RSP03028BZ"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which Echo speakers can pair with these plugs directly?",
+      "a": "The Gen3 manual lists the Echo 4th Gen, Echo Plus, Echo Studio and the 2nd and 3rd Gen Echo Show 10, plus the Eero 6 and 6 Pro routers. With other Echo models you need a separate Zigbee hub."
+    },
+    {
+      "q": "How far apart can the two halves of the door sensor be?",
+      "a": "Less than 5/8 inch (16 mm) when the door is closed, with the marks on the two parts facing each other."
+    },
+    {
+      "q": "How do I put each device back into pairing mode?",
+      "a": "Hold the plug's button for more than 10 seconds until it flashes red. Hold the reset button for 3 seconds on the door sensor, or 5 seconds on the vibration sensor, until the light flashes blue quickly."
+    },
+    {
+      "q": "Can I turn off the siren on the vibration sensor?",
+      "a": "Yes. One small switch turns the siren on or off, and two more set the sensitivity to one of four levels."
+    },
+    {
+      "q": "Where are the warranty terms?",
+      "a": "The printed manuals do not give a length. They send you to the help center at thirdreality.com, so check there, or ask support, before you rely on a particular period."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Door sensor manual",
+      "url": "https://tr-common-us-prod.s3.us-west-1.amazonaws.com/product/manual/DoorSensor.pdf"
+    },
+    {
+      "title": "Vibration sensor manual",
+      "url": "https://tr-common-us-prod.s3.us-west-1.amazonaws.com/product/manual/VibrationSensorQSG.pdf"
+    },
+    {
+      "title": "Smart Plug Gen3 manual",
+      "url": "https://tr-common-us-prod.s3.us-west-1.amazonaws.com/product/manual/SmartPlugGen3.pdf"
+    },
+    {
+      "title": "Third Reality app on the App Store",
+      "url": "https://apps.apple.com/us/app/third-reality/id1282331931"
+    }
+  ]
+}

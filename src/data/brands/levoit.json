@@ -1,0 +1,154 @@
+{
+  "slug": "levoit",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "VeSync's home air brand, sold alongside Cosori and Etekcity. Its manuals list a two-year warranty and a weekday US support line for humidifier questions.",
+  "aboutTitle": "The air care brand in the VeSync family",
+  "about": [
+    "Levoit launched in 2016. Its owner, VeSync, had started four years earlier with Etekcity and brought out the Cosori kitchen brand in the same year as Levoit. All three share the VeSync app, so one account covers a Levoit humidifier and a Cosori air fryer.",
+    "VeSync's shares traded in Hong Kong until May 2025, when the company was taken private. Levoit is still one of its own brands, alongside Cosori, Etekcity and Pawsync. The name on US manuals and warranty papers is Arovast Corporation, at VeSync's Anaheim, California address."
+  ],
+  "facts": [
+    { "label": "Launched", "value": "2016", "source": "https://www.vesync.com/about" },
+    { "label": "Owner", "value": "VeSync", "source": "https://www.vesync.com/about" },
+    {
+      "label": "Sister brands",
+      "value": "Cosori, Etekcity, Pawsync",
+      "source": "https://www.conyers.com/publications/view/vesync-co-ltd-privatisation/"
+    },
+    {
+      "label": "App",
+      "value": "VeSync, over 2.4 GHz Wi-Fi",
+      "source": "https://m.media-amazon.com/images/I/B1fwuI+mpsL.pdf"
+    },
+    {
+      "label": "US warranty",
+      "value": "2 years",
+      "source": "https://m.media-amazon.com/images/I/B1fwuI+mpsL.pdf"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2012",
+      "text": "The company begins with the Etekcity brand.",
+      "source": "https://www.vesync.com/about"
+    },
+    {
+      "year": "2015",
+      "text": "The VeSync app is developed.",
+      "source": "https://www.vesync.com/about"
+    },
+    {
+      "year": "2016",
+      "text": "Levoit and Cosori launch.",
+      "source": "https://www.vesync.com/about"
+    },
+    {
+      "year": "2017",
+      "text": "Levoit's first smart product, an air purifier, goes on sale.",
+      "source": "https://www.vesync.com/about"
+    },
+    {
+      "year": "2025",
+      "text": "VeSync leaves the Hong Kong stock exchange and becomes a private company.",
+      "source": "https://www.conyers.com/publications/view/vesync-co-ltd-privatisation/"
+    }
+  ],
+  "contactTitle": "Levoit's US support desk",
+  "contactIntro": "The phone number and hours below are printed in the US humidifier manuals. Have your invoice and order ID to hand, because the support team asks for both.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Toll-free",
+      "value": "(888) 726-8520",
+      "note": "Monday to Friday, 9am to 5pm Pacific",
+      "source": "https://m.media-amazon.com/images/I/B1fwuI+mpsL.pdf"
+    },
+    {
+      "type": "email",
+      "label": "Product support",
+      "value": "support@levoit.com",
+      "source": "https://m.media-amazon.com/images/I/B1fwuI+mpsL.pdf"
+    },
+    {
+      "type": "email",
+      "label": "VeSync store and app",
+      "value": "service@vesync.com",
+      "source": "https://www.vesync.com/contact"
+    },
+    {
+      "type": "help",
+      "label": "VeSync help center",
+      "value": "vesync.com/help-center",
+      "url": "https://www.vesync.com/help-center"
+    }
+  ],
+  "warranty": {
+    "text": "The US humidifier manuals give a two-year limited warranty to the first buyer. Contact support before you send anything back or throw the unit away, since the claim has to be approved with proof of purchase."
+  },
+  "manualsTitle": "Humidifier manuals by model",
+  "manuals": [
+    {
+      "title": "Dual 200S user manual",
+      "url": "https://levoit.com/cdn/shop/files/02.00_M1.1_1121Dual200_2021-11-08_PRINT_US-revised.pdf",
+      "kind": "pdf",
+      "product": "levoit-dual-200s-smart-humidifier"
+    },
+    {
+      "title": "LUH-D301S user manual",
+      "url": "https://cdn.shopify.com/s/files/1/0674/7488/2801/files/Dual_200S_Smart_Humidifier_User_Manual_UK.pdf",
+      "kind": "pdf",
+      "product": "levoit-smart-cool-mist-humidifier",
+      "note": "UK edition, for the LUH-D301S-WUK"
+    },
+    {
+      "title": "Classic 300S user manual",
+      "url": "https://m.media-amazon.com/images/I/B1fwuI+mpsL.pdf",
+      "kind": "pdf",
+      "product": "levoit-humidifiers-for-bedroom-6l",
+      "note": "US edition on Amazon's server. The second half covers the OasisMist 1000S."
+    },
+    {
+      "title": "OasisMist 600S user manual",
+      "url": "https://levoit.com/cdn/shop/files/600SCPDV_0305_LUH-O601S-WUS_M1_print_us_en_v2.pdf",
+      "kind": "pdf",
+      "product": "levoit-luh-o601s-6l-smart-warm-and-cool-mist-humidifier",
+      "note": "Printed for the LUH-O601S-WUS version"
+    },
+    {
+      "title": "OasisMist 1000S user manual",
+      "url": "https://levoit.com/cdn/shop/files/D3_01.00_M1_LUH-M101S-WUS_2022-11-04_PRINT.pdf",
+      "kind": "pdf",
+      "product": "levoit-oasismist-1000s-10l-smart-humidifier"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why is there white dust near my Levoit humidifier?",
+      "a": "It comes from minerals in the water. The manuals suggest filling the tank with distilled or purified water and avoiding water with a high mineral content."
+    },
+    {
+      "q": "How do I reset a Levoit humidifier's Wi-Fi?",
+      "a": "On the Dual 200S, Classic 300S, OasisMist 600S and OasisMist 1000S, hold the button shown in the manual for 15 seconds until the Wi-Fi light goes off. That restores the default settings and removes the unit from the app, so you will need to add it again."
+    },
+    {
+      "q": "It will not connect to my home Wi-Fi. What should I check?",
+      "a": "These models join a secured 2.4 GHz network, so make sure your phone and router are not trying to use 5 GHz during setup. If the password is right and it still fails, do the 15-second reset and try again."
+    },
+    {
+      "q": "Can I clean the tank with vinegar?",
+      "a": "Yes. Levoit's instructions use distilled white vinegar to loosen mineral scale in the tank and base. Unplug the unit first, and rinse every part until the smell has gone."
+    }
+  ],
+  "sources": [
+    { "title": "About VeSync", "url": "https://www.vesync.com/about" },
+    {
+      "title": "Classic 300S manual, with support and warranty details",
+      "url": "https://m.media-amazon.com/images/I/B1fwuI+mpsL.pdf"
+    },
+    {
+      "title": "Conyers on VeSync going private, May 2025",
+      "url": "https://www.conyers.com/publications/view/vesync-co-ltd-privatisation/"
+    }
+  ]
+}

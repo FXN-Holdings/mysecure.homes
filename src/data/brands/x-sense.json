@@ -1,0 +1,151 @@
+{
+  "slug": "x-sense",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "X-Sense specializes in home alarms for smoke, carbon monoxide and water leaks. Its US office is in Pico Rivera, California, and its smoke and CO alarms have a five-year warranty.",
+  "aboutTitle": "An alarm specialist with several separate systems",
+  "about": [
+    "Alarms are the core of what X-Sense sells. Its small XS03 smoke alarm won a Red Dot award and an iF Design Award in 2022.",
+    "The range is easy to mix up. Some models work alone, some link to each other by radio, and others connect to a base station and an app. The SC07 and SC06-W on this page do not work with the base station, so neither will send an alert to your phone."
+  ],
+  "facts": [
+    {
+      "label": "US company",
+      "value": "X-SENSE USA LLC",
+      "source": "https://www.x-sense.com/pages/contact-us"
+    },
+    {
+      "label": "US office",
+      "value": "Pico Rivera, California",
+      "source": "https://www.x-sense.com/pages/contact-us"
+    },
+    {
+      "label": "Design awards",
+      "value": "Red Dot and iF, 2022 (XS03)",
+      "source": "https://www.x-sense.com/pages/about-us"
+    },
+    {
+      "label": "Alarm warranty",
+      "value": "5 years",
+      "source": "https://www.x-sense.com/pages/warranty-policy"
+    }
+  ],
+  "contactTitle": "Contact X-Sense in the US",
+  "contactIntro": "X-Sense says its after-sales form gets a quicker answer than email. Have your order number and the model code from the back of the alarm.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US phone",
+      "value": "+1 (833) 952-1880",
+      "note": "Monday to Friday, 9am to 5pm ET",
+      "source": "https://www.x-sense.com/pages/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Service",
+      "value": "service@x-sense.com",
+      "source": "https://www.x-sense.com/pages/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "After-sales form",
+      "value": "Contact page",
+      "url": "https://www.x-sense.com/pages/contact-us"
+    },
+    {
+      "type": "address",
+      "label": "US office",
+      "value": "X-SENSE USA LLC, 3639 San Gabriel River Pkwy, Pico Rivera, CA 90660",
+      "source": "https://www.x-sense.com/pages/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "Five years on smoke, CO and combination alarms, counted from the delivery date. The alarm must come from an official channel: X-Sense's own site, or its Amazon or Walmart store. Note that the alarms are built to last 10 years, so the warranty ends well before the alarm does.",
+    "url": "https://www.x-sense.com/pages/warranty-policy"
+  },
+  "manualsTitle": "X-Sense alarm manuals",
+  "manuals": [
+    {
+      "title": "SC01, SC06 and SC07 user manual",
+      "url": "https://cdn.shopify.com/s/files/1/0115/9223/7122/files/sc01-sc06-sc07-user-manual.pdf",
+      "kind": "pdf",
+      "product": "x-sense-sc07-smoke-and-co-detector",
+      "note": "One manual covers all three"
+    },
+    {
+      "title": "SC01 user manual (same file)",
+      "url": "https://cdn.shopify.com/s/files/1/0115/9223/7122/files/sc01-sc06-sc07-user-manual.pdf",
+      "kind": "pdf",
+      "product": "x-sense-smoke-and-carbon-monoxide-detector-sc01"
+    },
+    {
+      "title": "SC06-W linked alarm manual",
+      "url": "https://cdn.shopify.com/s/files/1/0115/9223/7122/files/sc01-w-sc06-w-sc07-w-user-manual.pdf",
+      "kind": "pdf",
+      "product": "x-sense-sc06-w-interconnected-smoke-and-co-detector-6-pack"
+    },
+    {
+      "title": "XP0H-WN linked alarm manual (same file)",
+      "url": "https://cdn.shopify.com/s/files/1/0115/9223/7122/files/sc01-w-sc06-w-sc07-w-user-manual.pdf",
+      "kind": "pdf",
+      "product": "x-sense-xp0h-wn-wireless-smoke-and-co-detector-3-pack"
+    },
+    {
+      "title": "SD19-W linked smoke alarm manual",
+      "url": "https://cdn.shopify.com/s/files/1/0115/9223/7122/files/SD19-W_User_Manual.pdf",
+      "kind": "pdf",
+      "product": "x-sense-sd19-w-interconnected-smoke-detector"
+    },
+    {
+      "title": "SD2J0AX smoke alarm manual",
+      "url": "https://cdn.shopify.com/s/files/1/0115/9223/7122/files/SD2J0AX_User_Manual.pdf",
+      "kind": "pdf",
+      "product": "x-sense-smoke-alarm-with-10-year-battery-led"
+    },
+    {
+      "title": "Every X-Sense manual",
+      "url": "https://www.x-sense.com/pages/user-manuals",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "My SC07 beeps once a minute. Can I change the battery?",
+      "a": "No. One beep with a yellow flash every 60 seconds and Lb on the screen means the battery is low, and it is sealed in. Replace the alarm. Pressing the test button quiets the beep for 10 hours."
+    },
+    {
+      "q": "What do two, three or four beeps mean on an SC01 or SC07?",
+      "a": "Two beeps mean a fault, so replace the unit. Three mean it has reached the end of its 10 years. Four point to dust in the smoke chamber: vacuum the outside with a soft brush, and replace the alarm if the beeps carry on."
+    },
+    {
+      "q": "The screen shows 40 ppm of carbon monoxide but there is no alarm. Is it broken?",
+      "a": "No. The SC07 shows readings from 30 ppm, but the alarm depends on level and time. At 70 ppm it sounds after 60 to 240 minutes, and at 400 ppm after 4 to 15 minutes. Any reading that stays up needs attention, so do not wait for the alarm."
+    },
+    {
+      "q": "How do I add another SD19-W to the ones I have?",
+      "a": "Press the test button four times on one alarm until it flashes blue slowly, then press twice quickly on the other. Alarms from the same multi-pack come linked already. The limit is 18 units, with no more than 12 that detect smoke."
+    }
+  ],
+  "sources": [
+    {
+      "title": "X-Sense contact page",
+      "url": "https://www.x-sense.com/pages/contact-us"
+    },
+    {
+      "title": "X-Sense warranty policy",
+      "url": "https://www.x-sense.com/pages/warranty-policy"
+    },
+    {
+      "title": "About X-Sense",
+      "url": "https://www.x-sense.com/pages/about-us"
+    },
+    {
+      "title": "SC01, SC06 and SC07 manual",
+      "url": "https://cdn.shopify.com/s/files/1/0115/9223/7122/files/sc01-sc06-sc07-user-manual.pdf"
+    },
+    {
+      "title": "SD19-W manual",
+      "url": "https://cdn.shopify.com/s/files/1/0115/9223/7122/files/SD19-W_User_Manual.pdf"
+    }
+  ]
+}

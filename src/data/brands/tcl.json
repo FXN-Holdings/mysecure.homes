@@ -1,0 +1,109 @@
+{
+  "slug": "tcl",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Better known in the US for televisions, TCL also makes window air conditioners. Room units have their own support number, separate from the TV line and answered every day.",
+  "aboutTitle": "A TV maker with a large air conditioner business",
+  "about": [
+    "TCL started in China in 1981 making cassette tapes under the name TTK. A dispute with the Japanese tape maker TDK led to the current name in 1985, taken from Telephone Communications Limited. The group is based in Huizhou, Guangdong, and Li Dongsheng, one of the two founders, still leads it.",
+    "US customers deal with TCL North America. It supports TVs, phones, refrigerators and air conditioners through separate phone numbers, so calling the TV line about a window unit will cost you time. The warranty on room air conditioners is the same one-year policy TCL applies to its televisions."
+  ],
+  "facts": [
+    {
+      "label": "Started",
+      "value": "1981, as TTK",
+      "source": "https://en.wikipedia.org/wiki/TCL_Technology"
+    },
+    {
+      "label": "Home base",
+      "value": "Huizhou, China",
+      "source": "https://en.wikipedia.org/wiki/TCL_Technology"
+    },
+    {
+      "label": "App",
+      "value": "TCL Home",
+      "source": "https://cdn.shopify.com/s/files/1/0687/7151/2385/files/5K-14k-UMChassis-Smart-UserManual-2023.pdf"
+    },
+    {
+      "label": "Wi-Fi",
+      "value": "2.4 GHz only",
+      "source": "https://cdn.shopify.com/s/files/1/0687/7151/2385/files/5K-14k-UMChassis-Smart-UserManual-2023.pdf"
+    }
+  ],
+  "contactTitle": "TCL's air conditioner support line",
+  "contactIntro": "TCL asks for the model, serial number, ZIP code and proof of purchase. Its manual also asks you not to take a faulty unit back to the store before calling.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Window and portable air conditioners",
+      "value": "1-800-825-6747",
+      "note": "Monday to Friday 9am to midnight ET, weekends 9am to 6pm ET. Closed on federal holidays",
+      "source": "https://support.tcl.com/contact-us"
+    },
+    {
+      "type": "chat",
+      "label": "Online chat",
+      "value": "TCL contact page",
+      "url": "https://support.tcl.com/contact-us"
+    },
+    {
+      "type": "help",
+      "label": "Troubleshooting articles",
+      "value": "TCL Support",
+      "url": "https://support.tcl.com/us"
+    }
+  ],
+  "warranty": {
+    "text": "One year on parts and labor for home use, or six months if the unit is used in a business or rental. It covers the original owner and needs a receipt from an authorized dealer. TCL decides whether to repair or replace.",
+    "url": "https://us.tcl.com/pages/air-conditioning-warranty"
+  },
+  "manualsTitle": "Manual for the H10W35W",
+  "manuals": [
+    {
+      "title": "5K to 14K window AC user manual",
+      "url": "https://cdn.shopify.com/s/files/1/0687/7151/2385/files/5K-14k-UMChassis-Smart-UserManual-2023.pdf",
+      "kind": "pdf",
+      "product": "tcl-h10w35w-smart-window-air-conditioner-10-000-btu",
+      "note": "The file TCL links from its H10W35W page. It covers several sizes"
+    },
+    {
+      "title": "H10W35W product page",
+      "url": "https://us.tcl.com/products/tcl-10-000-btu-smart-window-air-conditioner-h10w35w",
+      "kind": "page",
+      "product": "tcl-h10w35w-smart-window-air-conditioner-10-000-btu"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "My TCL window unit came back on after a power cut but is not cooling. Why?",
+      "a": "A built-in delay protects the compressor. Give it about 3 minutes after the power returns before you expect cold air."
+    },
+    {
+      "q": "What is the RESET button on the plug for?",
+      "a": "The plug cuts the power if it detects a fault. Press RESET to restore it. If the button will not stay in, stop using the air conditioner and call a technician."
+    },
+    {
+      "q": "When does the filter light come on, and how do I clear it?",
+      "a": "It lights after the fan has run for 500 hours. The filter is washable, so clean it, put it back and press the Filter button to turn the light off."
+    },
+    {
+      "q": "Is it normal to hear water inside or see it drip outside?",
+      "a": "Yes. Water collects in the base on rainy or humid days. It may ping against the coil and can overflow on the outdoor side."
+    }
+  ],
+  "sources": [
+    { "title": "TCL support phone numbers", "url": "https://support.tcl.com/contact-us" },
+    {
+      "title": "TCL air conditioning warranty",
+      "url": "https://us.tcl.com/pages/air-conditioning-warranty"
+    },
+    {
+      "title": "TCL window AC user manual",
+      "url": "https://cdn.shopify.com/s/files/1/0687/7151/2385/files/5K-14k-UMChassis-Smart-UserManual-2023.pdf"
+    },
+    {
+      "title": "TCL Technology on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/TCL_Technology"
+    }
+  ]
+}

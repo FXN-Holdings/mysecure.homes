@@ -1,0 +1,121 @@
+{
+  "slug": "bn-link",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "BN-LINK sells plugs, timers and outlets from a company in City of Industry, California. Support is by phone and email on weekdays, and the smart plug has a 12-month warranty.",
+  "aboutTitle": "A California timer and plug company",
+  "about": [
+    "The booklet packed with this smart plug names BNLINK INC. of City of Industry, California, and says the plug is made in China. The company's phone app is published by Century Products Inc.",
+    "The app is worth a note, because two names are in use. The booklet tells you to install SmartLife, and the product page also mentions the company's own BN-LINK SMART app. If you already use SmartLife for other devices, you can add this plug there and skip the second app."
+  ],
+  "facts": [
+    {
+      "label": "US company",
+      "value": "BNLINK INC., City of Industry, CA",
+      "source": "https://m.media-amazon.com/images/I/B1Q7noDI1YL.pdf"
+    },
+    {
+      "label": "App in the booklet",
+      "value": "SmartLife",
+      "source": "https://m.media-amazon.com/images/I/B1Q7noDI1YL.pdf"
+    },
+    {
+      "label": "Lamp load limit",
+      "value": "10 A, 1,250 W (tungsten)",
+      "source": "https://m.media-amazon.com/images/I/B1Q7noDI1YL.pdf"
+    },
+    {
+      "label": "Motor limit",
+      "value": "1/2 HP",
+      "source": "https://m.media-amazon.com/images/I/B1Q7noDI1YL.pdf"
+    },
+    {
+      "label": "Working temperature",
+      "value": "14 to 140°F",
+      "source": "https://m.media-amazon.com/images/I/B1Q7noDI1YL.pdf"
+    }
+  ],
+  "contactTitle": "Phone, email and hours",
+  "contactIntro": "The booklet gives one number for US callers and another for calls from abroad.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US customer support",
+      "value": "424-279-6074",
+      "source": "https://m.media-amazon.com/images/I/B1Q7noDI1YL.pdf"
+    },
+    {
+      "type": "phone",
+      "label": "International calls",
+      "value": "+1 888-491-5507",
+      "source": "https://m.media-amazon.com/images/I/B1Q7noDI1YL.pdf"
+    },
+    {
+      "type": "email",
+      "label": "Customer support",
+      "value": "support@bn-link.com",
+      "source": "https://m.media-amazon.com/images/I/B1Q7noDI1YL.pdf"
+    },
+    {
+      "type": "hours",
+      "label": "Working hours",
+      "value": "Monday to Friday, 9 AM to 5 PM Pacific",
+      "source": "https://m.media-amazon.com/images/I/B1Q7noDI1YL.pdf"
+    },
+    {
+      "type": "address",
+      "label": "Company address",
+      "value": "17890 Castleton St, Suite 228, City of Industry, CA 91748",
+      "source": "https://m.media-amazon.com/images/I/B1Q7noDI1YL.pdf"
+    }
+  ],
+  "warranty": {
+    "text": "Twelve months against failures and defects that are not caused by the user. There is also a 30-day money-back offer if you do not like the plug.",
+    "url": "https://m.media-amazon.com/images/I/B1Q7noDI1YL.pdf"
+  },
+  "manualsTitle": "U133T plug booklet",
+  "manuals": [
+    {
+      "title": "U133T Wi-Fi smart plug manual",
+      "url": "https://m.media-amazon.com/images/I/B1Q7noDI1YL.pdf",
+      "kind": "pdf",
+      "product": "bn-link-heavy-duty-wi-fi-smart-plug",
+      "note": "BN-LINK's booklet, hosted by Amazon"
+    },
+    {
+      "title": "Splitting a dual-band router for setup",
+      "url": "https://m.media-amazon.com/images/I/61R8VXWNiCL.pdf",
+      "kind": "pdf",
+      "product": "bn-link-heavy-duty-wi-fi-smart-plug",
+      "note": "For routers that show one name for both bands"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What do the red and blue lights mean?",
+      "a": "Red means the plug is on and blue means it is off, which is the opposite of what many people expect. A blinking red light means it is ready to pair."
+    },
+    {
+      "q": "I changed my router. Do I have to set the plug up again?",
+      "a": "Yes, if the network name or the router is new. Hold the power button for five seconds to reset it, then add it in the app. Moving the same router to another room changes nothing."
+    },
+    {
+      "q": "Can it run a space heater or an old-style lamp?",
+      "a": "The rating is 15 amps, or 1,875 watts, for plain heating loads. For tungsten bulbs it drops to 10 amps. Check the label on the appliance and stay under the figure that applies."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BN-LINK U133T manual",
+      "url": "https://m.media-amazon.com/images/I/B1Q7noDI1YL.pdf"
+    },
+    {
+      "title": "BN-LINK plug on Amazon",
+      "url": "https://www.amazon.com/dp/B07CX5KLXN"
+    },
+    {
+      "title": "BN-LINK Smart app",
+      "url": "https://apps.apple.com/us/app/bn-link-smart/id1543390446"
+    }
+  ]
+}

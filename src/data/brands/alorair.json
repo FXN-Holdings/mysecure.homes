@@ -1,0 +1,148 @@
+{
+  "slug": "alorair",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A California drying and dehumidifier company that answers its own phone and posts its manuals as PDFs. Read how the two Sentinel models drain before you pick one.",
+  "aboutTitle": "From flood drying to crawl spaces",
+  "about": [
+    "AlorAir Solutions Inc. dates from 2012. It is based in California, and its research and development address is in Dongguan, China. Besides crawl space dehumidifiers it makes air movers, HEPA air scrubbers and the large machines used to dry buildings after water damage.",
+    "The Sentinel name covers the crawl space range. The small letter i matters: the HDi65S has a pump inside, so it can push water uphill. The HD55 has no pump, and its hose has to run downhill all the way."
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "AlorAir Solutions Inc.",
+      "source": "https://www.alorair.com/contact-us"
+    },
+    {
+      "label": "Founded",
+      "value": "2012",
+      "source": "https://www.alorair.com/page/about-us"
+    },
+    {
+      "label": "HDi65S pump lift",
+      "value": "Up to 19.6 feet",
+      "source": "https://files.alorair.com/files/2026/06/HDi-65S-User-Manual.pdf"
+    },
+    {
+      "label": "Power needed",
+      "value": "115 V, 15 amp, grounded outlet",
+      "source": "https://files.alorair.com/files/2026/06/HDi-65S-User-Manual.pdf"
+    },
+    {
+      "label": "HDi65S size",
+      "value": "19.2 x 12.2 x 13.3 in, 44 lb",
+      "source": "https://files.alorair.com/files/2026/06/AlorAir-Sentinel-HDi65S-Specification-20251219.pdf"
+    }
+  ],
+  "contactTitle": "Phone, email and claim form",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Customer service",
+      "value": "(888) 990 - 7469",
+      "source": "https://www.alorair.com/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Support",
+      "value": "support@alorair.com",
+      "source": "https://files.alorair.com/files/2026/06/HDi-65S-User-Manual.pdf"
+    },
+    {
+      "type": "hours",
+      "label": "Phone hours",
+      "value": "Monday-Friday: 7:00AM to 4:00PM PST",
+      "source": "https://www.alorair.com/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "Contact form",
+      "value": "Send a message",
+      "url": "https://www.alorair.com/contact-us",
+      "note": "The page says replies come within 24 hours."
+    },
+    {
+      "type": "address",
+      "label": "Office",
+      "value": "14752 Yorba Ct, Chino, CA 91710",
+      "source": "https://www.alorair.com/contact-us"
+    },
+    {
+      "type": "help",
+      "label": "Wi-Fi apps",
+      "value": "App downloads",
+      "url": "https://www.alorair.com/app-download",
+      "note": "Choose AlorAir-C for a crawl space dehumidifier."
+    }
+  ],
+  "warranty": {
+    "text": "AlorAir's site gives six years. The first two cover parts and labor. Years three to six cover only the refrigeration parts: compressor, condenser and evaporator, without labor or shipping. Register the unit, or the period counts from the day it left the warehouse. Keep the box, because you may have to ship the machine back. The PDF manual prints older, shorter terms, so save a copy of the web page with your receipt.",
+    "url": "https://www.alorair.com/page/product-warranty"
+  },
+  "manuals": [
+    {
+      "title": "Sentinel HDi65S installation and operations manual",
+      "url": "https://files.alorair.com/files/2026/06/HDi-65S-User-Manual.pdf",
+      "kind": "pdf",
+      "product": "alorair-sentinel-hdi65s-wi-fi-crawlspace-dehumidifier-120-pint"
+    },
+    {
+      "title": "Sentinel HDi65S specification sheet",
+      "url": "https://files.alorair.com/files/2026/06/AlorAir-Sentinel-HDi65S-Specification-20251219.pdf",
+      "kind": "pdf",
+      "product": "alorair-sentinel-hdi65s-wi-fi-crawlspace-dehumidifier-120-pint"
+    },
+    {
+      "title": "Sentinel HD55 and HD55S installation and operations manual",
+      "url": "https://files.alorair.com/files/2026/06/AlorAir-Sentinel-HD55S-User-Manual-20230810.pdf",
+      "kind": "pdf",
+      "product": "alorair-sentinel-hd55-wi-fi-crawlspace-dehumidifier-113-pint"
+    },
+    {
+      "title": "All AlorAir product PDFs",
+      "url": "https://www.alorair.com/product-pdf-download",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does E4 mean on a Sentinel HDi65S?",
+      "a": "The pump has a problem. Unplug the dehumidifier and plug it back in, as it will not run until the code clears. Then press the drain button and see whether water comes out. If it does not, look for a blocked or kinked hose, or one that climbs higher than 19.6 feet."
+    },
+    {
+      "q": "Can I put it straight on the vapor barrier?",
+      "a": "No. The manual wants it on blocks or pavers so that it sits level. Leave at least 6 inches at the air inlet and 36 inches at the outlet."
+    },
+    {
+      "q": "How long must it stand before I switch it on?",
+      "a": "At least two hours on a level surface, if it was tipped or laid on its side while being moved."
+    },
+    {
+      "q": "Why does the screen say HI or LO?",
+      "a": "The space is too hot or too cold for it. The HDi65S stops above 105 degrees F or below 33 degrees F and shows one of those two codes. If the temperature is fine, the sensor may be faulty."
+    }
+  ],
+  "sources": [
+    {
+      "title": "About AlorAir",
+      "url": "https://www.alorair.com/page/about-us"
+    },
+    {
+      "title": "AlorAir contact page",
+      "url": "https://www.alorair.com/contact-us"
+    },
+    {
+      "title": "AlorAir product warranty",
+      "url": "https://www.alorair.com/page/product-warranty"
+    },
+    {
+      "title": "Sentinel HDi65S manual",
+      "url": "https://files.alorair.com/files/2026/06/HDi-65S-User-Manual.pdf"
+    },
+    {
+      "title": "Sentinel HD55 manual",
+      "url": "https://files.alorair.com/files/2026/06/AlorAir-Sentinel-HD55S-User-Manual-20230810.pdf"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "slug": "lepower",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "LEPOWER sells outdoor security lights, floor lamps and desk lamps, mostly through Amazon. Its own website uses the longer name Lepower-tec.",
+  "aboutTitle": "LEPOWER and Lepower-tec",
+  "about": [
+    "The name on the box is LEPOWER, while the website is lepower-tec.com. The slogan on both is the same, \"Light Your Home, Power Your Life\". A site called lepowerled.com belongs to a maker of industrial street and tunnel lighting, so do not send a warranty question there.",
+    "The three lights here share a family of model numbers. YY01A is the two-head wired light, YY02A the three-head wired one and YY02C the solar version. The letters at the end give the color."
+  ],
+  "facts": [
+    {
+      "label": "Website name",
+      "value": "Lepower-tec",
+      "source": "https://www.lepower-tec.com/"
+    },
+    {
+      "label": "Warranty",
+      "value": "12 months",
+      "source": "https://www.lepower-tec.com/pages/warranty-policy"
+    },
+    {
+      "label": "Suggested mounting height",
+      "value": "7 to 8 feet, solar model",
+      "source": "https://m.media-amazon.com/images/I/D1CuSB29Y-L.pdf"
+    }
+  ],
+  "contactTitle": "Reaching LEPOWER",
+  "contactIntro": "We found no phone number in the manuals or on the contact page. Email is the direct route.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Product and after-sales questions",
+      "value": "support@lepower-tec.com",
+      "source": "https://www.lepower-tec.com/pages/contact"
+    },
+    {
+      "type": "marketplace",
+      "label": "Bought on Amazon",
+      "value": "Use \"Ask a question\" in the LEPOWER store, or open your order",
+      "url": "https://www.amazon.com/gp/help/customer/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "Message form",
+      "value": "Contact page",
+      "url": "https://www.lepower-tec.com/pages/contact"
+    }
+  ],
+  "warranty": {
+    "text": "Security lights have a 12-month warranty for the original buyer. The brand's site offers two extra years if you fill in its form within 12 months of purchase. Ask by email whether an Amazon order qualifies. Labor to remove or refit a light is not covered.",
+    "url": "https://www.lepower-tec.com/pages/warranty-policy"
+  },
+  "manualsTitle": "Manual for each light",
+  "manuals": [
+    {
+      "title": "YY02A three-head wired light",
+      "url": "https://m.media-amazon.com/images/I/C1oqQwkbPoL.pdf",
+      "kind": "pdf",
+      "product": "lepower-led-motion-sensor-outdoor-security-light-38w"
+    },
+    {
+      "title": "YY01A two-head wired light",
+      "url": "https://m.media-amazon.com/images/I/D1g5iJui9tL.pdf",
+      "kind": "pdf",
+      "product": "lepower-40w-hardwired-motion-sensor-security-light"
+    },
+    {
+      "title": "YY02C solar light",
+      "url": "https://m.media-amazon.com/images/I/D1CuSB29Y-L.pdf",
+      "kind": "pdf",
+      "product": "lepower-1600lm-solar-motion-sensor-security-light"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "The light does nothing in daylight. Is it faulty?",
+      "a": "Probably not. It works only after dark unless the timer dial is on Test. To check by day, cover the sensor with a black cloth for a minute, then move your hand under it. Turn the dial off Test when you finish."
+    },
+    {
+      "q": "Can I put it on a dimmer or timer switch?",
+      "a": "No. The YY01A manual says to use a plain on/off switch. A dimmer or timer is one of its listed reasons for a light that will not come on."
+    },
+    {
+      "q": "Which batteries does the solar model take?",
+      "a": "Rechargeable ones that match the pair already inside. The manual rules out alkaline and carbon-zinc cells and mixing types. They sit behind a cover held by two screws."
+    },
+    {
+      "q": "Why does it miss people walking straight at it?",
+      "a": "The sensor notices movement across its view far better than movement toward it. Aim it so visitors pass from side to side."
+    }
+  ],
+  "sources": [
+    {
+      "title": "YY02C solar light manual",
+      "url": "https://m.media-amazon.com/images/I/D1CuSB29Y-L.pdf"
+    },
+    {
+      "title": "YY01A manual",
+      "url": "https://m.media-amazon.com/images/I/D1g5iJui9tL.pdf"
+    },
+    {
+      "title": "YY02A manual",
+      "url": "https://m.media-amazon.com/images/I/C1oqQwkbPoL.pdf"
+    },
+    {
+      "title": "LEPOWER warranty policy",
+      "url": "https://www.lepower-tec.com/pages/warranty-policy"
+    },
+    {
+      "title": "Extended warranty page",
+      "url": "https://www.lepower-tec.com/pages/how-to-get-2-year-extended-warranty"
+    },
+    {
+      "title": "Contact page",
+      "url": "https://www.lepower-tec.com/pages/contact"
+    }
+  ]
+}

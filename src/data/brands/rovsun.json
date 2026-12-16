@@ -1,0 +1,121 @@
+{
+  "slug": "rovsun",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "ROVSUN sells restaurant kitchen gear and home appliances, window air conditioners among them. Support is by email, normally within 24 hours, and it also covers Amazon and Walmart orders.",
+  "aboutTitle": "Kitchen equipment first, air conditioning second",
+  "about": [
+    "ROVSUN has been trading since 2015. Most of its range is for commercial kitchens and catering, with home appliances beside it.",
+    "Measure your window before ordering the 8,000 BTU unit with heat. ROVSUN's own page asks for an opening 26 to 36 inches wide and at least 16 inches high. Some listings start at 23 inches, and the manual shows that width too, but it gives 26 to 36 inches for the models with heat.",
+    "It weighs about 69 pounds, so plan on two people to lift it in. The refrigerant is R32, which can burn. The manual says to keep the unit away from open flames and never to pierce it."
+  ],
+  "facts": [
+    {
+      "label": "Trading since",
+      "value": "2015",
+      "source": "https://www.rovsun.com/pages/about-us"
+    },
+    {
+      "label": "Window width",
+      "value": "26 to 36 inches",
+      "source": "https://www.rovsun.com/products/rovsun-8000-btu-115v-window-air-conditioner-with-heat-wifi-remote-app-control-install-kit"
+    },
+    {
+      "label": "Weight",
+      "value": "68.56 lb",
+      "source": "https://www.rovsun.com/products/rovsun-8000-btu-115v-window-air-conditioner-with-heat-wifi-remote-app-control-install-kit"
+    },
+    {
+      "label": "Plug",
+      "value": "NEMA 5-15P with LCDI protection",
+      "source": "https://www.rovsun.com/products/rovsun-8000-btu-115v-window-air-conditioner-with-heat-wifi-remote-app-control-install-kit"
+    },
+    {
+      "label": "Circuit for this model",
+      "value": "15 A time-delay fuse or breaker",
+      "source": "https://cdn.shopify.com/s/files/1/0555/6201/0796/files/G46000626-G46000627.pdf?v=1712911460"
+    },
+    {
+      "label": "Warranty",
+      "value": "365 days",
+      "source": "https://www.rovsun.com/pages/warranty-policy"
+    }
+  ],
+  "contactTitle": "How to reach ROVSUN",
+  "contactIntro": "Have the order number ready. Photos or a short video of the fault are needed for a warranty claim and speed up the reply.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Customer support",
+      "value": "support@rovsun.com",
+      "note": "Replies normally within 24 hours",
+      "source": "https://www.rovsun.com/pages/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "Contact form",
+      "value": "Choose where you bought it",
+      "url": "https://www.rovsun.com/pages/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "365 days from purchase for the original buyer. Normal wear is not covered. Claims go through the store that sold you the unit, so start there if you bought it on a marketplace.",
+    "url": "https://www.rovsun.com/pages/warranty-policy"
+  },
+  "manualsTitle": "Window air conditioner manual and Wi-Fi guide",
+  "manuals": [
+    {
+      "title": "Window air conditioner manual",
+      "url": "https://cdn.shopify.com/s/files/1/0555/6201/0796/files/G46000626-G46000627.pdf?v=1712911460",
+      "kind": "pdf",
+      "product": "rovsun-8-000-btu-window-air-conditioner-with-heat",
+      "note": "Item G46000626. Covers several sizes, so follow the 8K heating lines"
+    },
+    {
+      "title": "Wi-Fi setup guide",
+      "url": "https://cdn.shopify.com/s/files/1/0555/6201/0796/files/WIFI_direction_of_window_ac_88d90263-0e54-4012-baad-9a979672b397.pdf?v=1716341830",
+      "kind": "pdf",
+      "product": "rovsun-8-000-btu-window-air-conditioner-with-heat"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "The filter light came on. Is something wrong?",
+      "a": "No. It lights after the fan has run for 500 hours. Wash the filter behind the front panel, then press the Filter button to clear the light."
+    },
+    {
+      "q": "Why does the fan keep starting and stopping in ECO mode?",
+      "a": "That is how ECO works. The unit switches off when the room reaches the set temperature, and the fan runs now and then before cooling starts again."
+    },
+    {
+      "q": "My remote has no heat setting. Can I bring it back?",
+      "a": "Hold the MODE button on the remote for more than five seconds. That adds or removes heat mode, because the same remote is used for cooling-only models."
+    },
+    {
+      "q": "What temperatures can I set?",
+      "a": "From 61 to 88 degrees Fahrenheit."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ROVSUN 8,000 BTU product page",
+      "url": "https://www.rovsun.com/products/rovsun-8000-btu-115v-window-air-conditioner-with-heat-wifi-remote-app-control-install-kit"
+    },
+    {
+      "title": "ROVSUN window unit manual",
+      "url": "https://cdn.shopify.com/s/files/1/0555/6201/0796/files/G46000626-G46000627.pdf?v=1712911460"
+    },
+    {
+      "title": "ROVSUN contact page",
+      "url": "https://www.rovsun.com/pages/contact-us"
+    },
+    {
+      "title": "ROVSUN warranty policy",
+      "url": "https://www.rovsun.com/pages/warranty-policy"
+    },
+    {
+      "title": "About ROVSUN",
+      "url": "https://www.rovsun.com/pages/about-us"
+    }
+  ]
+}

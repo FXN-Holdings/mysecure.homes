@@ -1,0 +1,142 @@
+{
+  "slug": "tp-link",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "TP-Link makes the Tapo C100 camera, which can record to a microSD card without a paid plan. It has round-the-clock US support and a two-year warranty on wired cameras.",
+  "aboutTitle": "A router company that moved into cameras",
+  "about": [
+    "Two brothers started TP-Link in Shenzhen, China, in 1996. It became known for home networking gear and opened a US arm in 2008. Tapo and Kasa are its smart home names, so a C100 box may carry both the TP-Link and Tapo logos.",
+    "The international business separated from the Chinese one in a restructuring completed in 2024. US products now come from TP-Link Systems Inc. in Irvine, California."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "1996, Shenzhen, China",
+      "source": "https://en.wikipedia.org/wiki/TP-Link"
+    },
+    {
+      "label": "US company",
+      "value": "TP-Link Systems Inc., Irvine, California",
+      "source": "https://www.tp-link.com/us/landing/fact-sheet/"
+    },
+    {
+      "label": "Largest microSD card",
+      "value": "512 GB, sold separately",
+      "source": "https://www.tp-link.com/us/document/42432/"
+    },
+    {
+      "label": "Optional cloud plan",
+      "value": "Tapo Care",
+      "source": "https://www.tp-link.com/us/document/42432/"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "1996",
+      "text": "TP-Link is founded in Shenzhen.",
+      "source": "https://en.wikipedia.org/wiki/TP-Link"
+    },
+    {
+      "year": "2008",
+      "text": "TP-Link USA is set up.",
+      "source": "https://en.wikipedia.org/wiki/TP-Link"
+    },
+    {
+      "year": "2024",
+      "text": "The split from the Chinese business is completed, with a California headquarters.",
+      "source": "https://en.wikipedia.org/wiki/TP-Link"
+    }
+  ],
+  "caution": {
+    "title": "TP-Link is being sued by several US states",
+    "text": "The October 2026 cases from Florida, Iowa, Montana and Nebraska, and an earlier one from Texas, are mainly about router security and the company's links to China. Florida's complaint also covers the Tapo app, which the C100 camera uses. TP-Link rejects the allegations. If you buy the camera, install firmware updates and use a strong, unique password for your Tapo account.",
+    "url": "https://cyberinsider.com/four-us-states-sue-tp-link-over-router-security-and-china-ties/"
+  },
+  "contactTitle": "TP-Link help for home products",
+  "contactIntro": "TP-Link asks for the model number. It also helps to know the hardware version of your C100, because there are several.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Home support, toll free",
+      "value": "1-866-225-8139",
+      "note": "24 hours a day, 7 days a week",
+      "source": "https://www.tp-link.com/us/support/contact-technical-support/"
+    },
+    {
+      "type": "email",
+      "label": "Email",
+      "value": "support.usa@tp-link.com",
+      "source": "https://www.tp-link.com/us/support/contact-technical-support/"
+    },
+    {
+      "type": "chat",
+      "label": "Live chat",
+      "value": "24-hour home product chat",
+      "url": "https://www.tp-link.com/us/support/contact-technical-support/"
+    }
+  ],
+  "warranty": {
+    "text": "Two years for wired indoor cameras like the C100, counted from delivery. You need proof of purchase and the serial number. Used, open-box and refurbished units, and items from unauthorized resellers, are not covered by this policy.",
+    "url": "https://www.tp-link.com/us/support/replacement-warranty/"
+  },
+  "manualsTitle": "Tapo C100 guides",
+  "manuals": [
+    {
+      "title": "C100 user guide",
+      "url": "https://www.tp-link.com/us/document/42432/",
+      "kind": "pdf",
+      "product": "tp-link-tapo-1080p-indoor-security-camera-for-home",
+      "note": "For hardware versions 5.0, 5.6 and 5.8"
+    },
+    {
+      "title": "C100 quick installation guide",
+      "url": "https://www.tp-link.com/us/document/42901/",
+      "kind": "pdf",
+      "product": "tp-link-tapo-1080p-indoor-security-camera-for-home",
+      "note": "For version 5.6"
+    },
+    {
+      "title": "C100 downloads for every version",
+      "url": "https://www.tp-link.com/us/support/download/tapo-c100/",
+      "kind": "page",
+      "product": "tp-link-tapo-1080p-indoor-security-camera-for-home",
+      "note": "Guides, firmware notes and setup videos"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I set up recording to a card on the C100?",
+      "a": "Push a microSD card of up to 512 GB straight into the slot, without forcing it. Then open the Tapo app and initialize the card. It is not included with the camera."
+    },
+    {
+      "q": "What does it take to reset the C100?",
+      "a": "Hold the RESET button for at least 5 seconds. The light blinks red when the reset starts, and you can then add the camera to the app again."
+    },
+    {
+      "q": "Can I block part of the room from the camera's view?",
+      "a": "Yes. TP-Link says you can set privacy zones in the Tapo app and pause recording when you want."
+    }
+  ],
+  "sources": [
+    {
+      "title": "TP-Link technical support",
+      "url": "https://www.tp-link.com/us/support/contact-technical-support/"
+    },
+    {
+      "title": "Warranty and RMA policy",
+      "url": "https://www.tp-link.com/us/support/replacement-warranty/"
+    },
+    {
+      "title": "Tapo C100 user guide",
+      "url": "https://www.tp-link.com/us/document/42432/"
+    },
+    {
+      "title": "TP-Link on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/TP-Link"
+    },
+    {
+      "title": "State lawsuits, CyberInsider",
+      "url": "https://cyberinsider.com/four-us-states-sue-tp-link-over-router-security-and-china-ties/"
+    }
+  ]
+}

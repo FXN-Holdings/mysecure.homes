@@ -1,0 +1,79 @@
+{
+  "slug": "gloryair",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "A humidifier brand sold through Amazon. We found no official website or published support line, so help starts with the seller on your order.",
+  "aboutTitle": "What we could confirm about GloryAir",
+  "about": [
+    "The GloryAir range shown on Amazon is made up of humidifiers, from 9-liter models up to a 24-liter unit. The 18-liter model here is sold by a seller named PuyonTech and shipped by Amazon.",
+    "The obvious web address, gloryair.com, opens a parked page with nothing about humidifiers. The listing does not say who owns the brand or where it is based."
+  ],
+  "facts": [
+    {
+      "label": "Where it is sold",
+      "value": "Amazon",
+      "source": "https://www.amazon.com/dp/B0H4VLMPCY"
+    },
+    {
+      "label": "Seller when we checked",
+      "value": "PuyonTech",
+      "source": "https://www.amazon.com/dp/B0H4VLMPCY"
+    },
+    {
+      "label": "Model number",
+      "value": "HQ-JS2508W",
+      "source": "https://www.amazon.com/dp/B0H4VLMPCY"
+    },
+    {
+      "label": "App",
+      "value": "Tuya",
+      "source": "https://www.amazon.com/dp/B0H4VLMPCY"
+    }
+  ],
+  "contactTitle": "Getting help with a GloryAir humidifier",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Seller messages",
+      "value": "GloryAir listing on Amazon",
+      "url": "https://www.amazon.com/dp/B0H4VLMPCY",
+      "note": "Open your order and choose the option to contact the seller"
+    },
+    {
+      "type": "help",
+      "label": "App",
+      "value": "Tuya: Smart Life, Smart Living",
+      "url": "https://apps.apple.com/us/app/tuya-smart-life-smart-living/id1034649547",
+      "note": "Made by Tuya, not by GloryAir"
+    }
+  ],
+  "warranty": {
+    "text": "The listing states one year but gives no claim address. Save the order confirmation and the printed manual, since a claim will have to go through the seller.",
+    "url": "https://www.amazon.com/dp/B0H4VLMPCY"
+  },
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "Is gloryair.com the maker's site?",
+      "a": "It did not look like it when we checked in December 2026. It showed a parked page, so do not enter order or payment details there."
+    },
+    {
+      "q": "Where can I get another copy of the manual?",
+      "a": "A printed one comes in the box. We found no download from the brand for the HQ-JS2508W, so photograph the pages you need and ask the seller if you lose it."
+    },
+    {
+      "q": "What should I check before ordering?",
+      "a": "Look at who the seller is on the day, how long you have to return it, and whether replacement parts are listed. Those matter more than usual when there is no company site to fall back on."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GloryAir 18L humidifier on Amazon",
+      "url": "https://www.amazon.com/dp/B0H4VLMPCY"
+    },
+    {
+      "title": "Tuya app on the App Store",
+      "url": "https://apps.apple.com/us/app/tuya-smart-life-smart-living/id1034649547"
+    }
+  ]
+}

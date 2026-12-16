@@ -1,0 +1,159 @@
+{
+  "slug": "chamberlain",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Chamberlain is best known for garage door openers. Its myQ doorbell streams live video for free, but saved recordings need a paid plan.",
+  "aboutTitle": "Garage door openers first, cameras second",
+  "about": [
+    "Chamberlain Group was founded in 1954 and is based in Oak Brook, Illinois. It also owns LiftMaster, the name often seen on openers fitted by a dealer. The investment firm Blackstone bought the group from The Duchossois Group in 2021.",
+    "myQ is the app that ties its products together, and it is fairly closed. The company restricted outside access to myQ in November 2023, and in December 2025 it left the Connectivity Standards Alliance, the group behind the Matter standard. If you want a doorbell that joins a mixed smart home system, check that your platform is supported before you buy this one."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "1954",
+      "source": "https://en.wikipedia.org/wiki/Chamberlain_Group"
+    },
+    {
+      "label": "Based in",
+      "value": "Oak Brook, Illinois",
+      "source": "https://en.wikipedia.org/wiki/Chamberlain_Group"
+    },
+    {
+      "label": "Owner",
+      "value": "Blackstone, since 2021",
+      "source": "https://en.wikipedia.org/wiki/Chamberlain_Group"
+    },
+    {
+      "label": "Sister brand",
+      "value": "LiftMaster",
+      "source": "https://en.wikipedia.org/wiki/Chamberlain_Group"
+    },
+    {
+      "label": "Operating range",
+      "value": "-4°F to 122°F",
+      "source": "https://support.chamberlaingroup.com/s/article/myQ-Video-Doorbell-FAQ"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "1954",
+      "text": "The company is founded.",
+      "source": "https://en.wikipedia.org/wiki/Chamberlain_Group"
+    },
+    {
+      "year": "2021",
+      "text": "Blackstone buys it from The Duchossois Group.",
+      "source": "https://en.wikipedia.org/wiki/Chamberlain_Group"
+    },
+    {
+      "year": "2023",
+      "text": "Third-party access to myQ is restricted.",
+      "source": "https://en.wikipedia.org/wiki/Chamberlain_Group"
+    },
+    {
+      "year": "2025",
+      "text": "Chamberlain leaves the group that runs the Matter standard.",
+      "source": "https://en.wikipedia.org/wiki/Chamberlain_Group"
+    }
+  ],
+  "caution": {
+    "title": "New myQ terms start January 6, 2027",
+    "text": "In December 2026 myQ proposed terms that claimed irrevocable rights to camera footage, then revised them after complaints. The new wording says you keep ownership of your content, and that using it to train AI is something you can opt in to and out of in the app. Look at the privacy settings in myQ before you add a camera.",
+    "url": "https://arstechnica.com/gadgets/2026/12/myq-revises-terms-of-service-after-seeking-irrevocable-rights-to-users-footage/"
+  },
+  "contactTitle": "Where to get help with a myQ doorbell",
+  "contactIntro": "Chamberlain does not print a phone number on its support page. You pick your product, then choose chat or the call button. Stand near the doorbell with your Wi-Fi password ready.",
+  "contacts": [
+    {
+      "type": "help",
+      "label": "Locks and cameras",
+      "value": "Chat or click to call",
+      "url": "https://support.chamberlaingroup.com/s/contact-us/myq-support/locks-and-cameras"
+    },
+    {
+      "type": "hours",
+      "label": "Phone hours",
+      "value": "Monday to Friday 7am to 8pm ET, Saturday 9am to 6pm ET",
+      "source": "https://support.chamberlaingroup.com/s/contact-us"
+    },
+    {
+      "type": "chat",
+      "label": "Automated chat",
+      "value": "Amber, an AI assistant, at any hour",
+      "url": "https://support.chamberlaingroup.com/s/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Privacy requests",
+      "value": "privacy@chamberlain.com",
+      "source": "https://www.chamberlaingroup.com/privacy-notice"
+    }
+  ],
+  "warranty": {
+    "text": "One year for the first buyer. It only applies to a doorbell bought from Chamberlain or an authorized seller in the US or Canada, so check who the seller is on a marketplace listing.",
+    "url": "https://www.myq.com/video-doorbell/p/MYQ-D49TXXB"
+  },
+  "manualsTitle": "myQ Video Doorbell guides",
+  "manuals": [
+    {
+      "title": "Installation guide (MYQ-D49TXXB)",
+      "url": "https://cgi.widen.net/content/m0orjxy5rr/original/114-6127-000.pdf?u=mcyivk&download=true",
+      "kind": "pdf",
+      "product": "chamberlain-myq-video-doorbell-with-2k-camera",
+      "note": "English, French and Spanish"
+    },
+    {
+      "title": "Setting up the doorbell in the app",
+      "url": "https://support.chamberlaingroup.com/s/article/How-to-Set-Up-a-myQ-Video-Doorbell",
+      "kind": "page",
+      "product": "chamberlain-myq-video-doorbell-with-2k-camera"
+    },
+    {
+      "title": "Doorbell FAQ and light colors",
+      "url": "https://support.chamberlaingroup.com/s/article/myQ-Video-Doorbell-FAQ",
+      "kind": "page",
+      "product": "chamberlain-myq-video-doorbell-with-2k-camera"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What do you lose without a myQ plan?",
+      "a": "Video history and event recordings, along with person, vehicle and animal detection. Live view and motion alerts stay free. The doorbell comes with a 30-day trial of the paid features."
+    },
+    {
+      "q": "The app cannot find the doorbell. What now?",
+      "a": "Hold the reset button on the back until the light turns solid red, then let go. When it blinks blue, start setup again and choose Video Doorbell. Use a 2.4 GHz network, because the doorbell cannot see 5 GHz ones."
+    },
+    {
+      "q": "Does my old chime still ring if I run it on battery?",
+      "a": "No. An existing chime only rings when the doorbell is connected to the house wiring. On battery you get phone alerts, or you can add myQ's own wireless chime. Chimes from other brands do not pair with it."
+    },
+    {
+      "q": "Why does a wired doorbell still run low?",
+      "a": "The house wiring only trickle-charges the battery. Chamberlain says frequent motion events, heavy use or overheating can drain it faster than it fills. Charge it by USB-C, then lower the motion sensitivity."
+    }
+  ],
+  "sources": [
+    {
+      "title": "myQ Video Doorbell FAQ",
+      "url": "https://support.chamberlaingroup.com/s/article/myQ-Video-Doorbell-FAQ"
+    },
+    {
+      "title": "myQ Video Doorbell product page",
+      "url": "https://www.myq.com/video-doorbell/p/MYQ-D49TXXB"
+    },
+    {
+      "title": "Chamberlain Group support",
+      "url": "https://support.chamberlaingroup.com/s/contact-us"
+    },
+    {
+      "title": "Ars Technica on the myQ terms",
+      "url": "https://arstechnica.com/gadgets/2026/12/myq-revises-terms-of-service-after-seeking-irrevocable-rights-to-users-footage/"
+    },
+    {
+      "title": "Chamberlain Group on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Chamberlain_Group"
+    }
+  ]
+}

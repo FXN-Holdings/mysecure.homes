@@ -1,0 +1,182 @@
+{
+  "slug": "reolink",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A camera and recorder maker founded in 2009. New products carry a two-year warranty, with six more months if you register, and there is a weekday US phone line.",
+  "aboutTitle": "Cameras and recorders since 2009",
+  "about": [
+    "Reolink was founded in 2009 and says its products are used in more than 110 countries and regions. Its contact address is an office in Hong Kong. Besides its own online store it sells through retailers and marketplaces, and in 2025 it said more than 3,000 physical shops carried its cameras.",
+    "Battery cameras are a large part of the range, starting with the Argus in 2017 and a 4G LTE model a year later. The products on this page come from the wired side: recorders, kits that run on network cable, and a doorbell that needs wiring or a plug. Models starting with RP belong to a separate Professional Series with a three-year warranty."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "2009",
+      "source": "https://reolink.com/about-us/"
+    },
+    {
+      "label": "Contact office",
+      "value": "Mong Kok, Hong Kong",
+      "source": "https://reolink.com/contact-us/"
+    },
+    {
+      "label": "Standard warranty",
+      "value": "2 years, plus 6 months if registered",
+      "source": "https://reolink.com/warranty-and-return/"
+    },
+    {
+      "label": "Monthly fee",
+      "value": "None for local recording",
+      "source": "https://reolink.com/us/product/rln8-410/"
+    },
+    {
+      "label": "Updates after a product is retired",
+      "value": "At least 3 years",
+      "source": "https://reolink.com/warranty-and-return/"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2009",
+      "text": "The company is set up.",
+      "source": "https://reolink.com/about-us/"
+    },
+    {
+      "year": "2017",
+      "text": "The battery-powered Argus camera arrives.",
+      "source": "https://reolink.com/about-us/"
+    },
+    {
+      "year": "2018",
+      "text": "Reolink Go, a battery camera with a 4G LTE connection, follows.",
+      "source": "https://reolink.com/about-us/"
+    },
+    {
+      "year": "2025",
+      "text": "Reolink reports being stocked in more than 3,000 stores.",
+      "source": "https://reolink.com/about-us/"
+    }
+  ],
+  "contactTitle": "Phone and online help from Reolink",
+  "contactIntro": "Do not mail a return to the Hong Kong office. Reolink asks you to start a warranty request first.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Phone",
+      "value": "+1 888-895-1558",
+      "note": "Monday to Friday, 10am to 7pm EST, English only",
+      "source": "https://reolink.com/contact-us/"
+    },
+    {
+      "type": "form",
+      "label": "Support, orders and warranty requests",
+      "value": "Contact page",
+      "url": "https://reolink.com/contact-us/"
+    },
+    {
+      "type": "help",
+      "label": "Help articles",
+      "value": "support.reolink.com",
+      "url": "https://support.reolink.com/"
+    },
+    {
+      "type": "address",
+      "label": "Office (not for returns)",
+      "value": "FLAT/RM 705 7/F, Fa Yuen Commercial Building 75-77, Fa Yuen Street, Mong KoK, KL, Hong Kong",
+      "source": "https://reolink.com/contact-us/"
+    }
+  ],
+  "warranty": {
+    "text": "Two years from delivery on new products, extended by six months when you register. Refurbished units get one year. Cover applies only to purchases from Reolink or an authorized seller, so check who the seller is on a marketplace listing. If you bought through a retailer, refunds go through that retailer.",
+    "url": "https://reolink.com/warranty-and-return/"
+  },
+  "manualsTitle": "Quick start guides for the kits, recorders and doorbell",
+  "manuals": [
+    {
+      "title": "Video Doorbell WiFi quick start guide (PDF)",
+      "url": "https://home-cdn.reolink.us/wp-content/uploads/2024/03/250639321711348772.4075.pdf",
+      "kind": "page",
+      "product": "reolink-2k-wifi-video-doorbell-camera"
+    },
+    {
+      "title": "RLK8-410B4 kit quick start guide (PDF)",
+      "url": "https://home-cdn.reolink.us/wp-content/uploads/2024/03/250730041711351804.7981.pdf",
+      "kind": "page",
+      "product": "reolink-rlk8-410b4-5mp-8-channel-poe-security-camera-system"
+    },
+    {
+      "title": "RLK8-520D4 kit quick start guide (PDF)",
+      "url": "https://home-cdn.reolink.us/wp-content/uploads/2024/03/250731501711351910.6596.pdf",
+      "kind": "page",
+      "product": "reolink-rlk8-520d4-5mp-8-channel-poe-security-camera-system"
+    },
+    {
+      "title": "RLN16-410 recorder quick start guide (PDF)",
+      "url": "https://home-cdn.reolink.us/wp-content/uploads/2024/03/250743011711352581.4568.pdf",
+      "kind": "page",
+      "product": "reolink-rln16-410-16-channel-poe-nvr-security-system"
+    },
+    {
+      "title": "RLN8-410 recorder quick start guide (PDF)",
+      "url": "https://home-cdn.reolink.us/wp-content/uploads/2024/03/250740361711352436.8393.pdf",
+      "kind": "page",
+      "note": "The recorder supplied in both eight-channel kits"
+    },
+    {
+      "title": "Video Doorbell WiFi help topics",
+      "url": "https://support.reolink.com/c/video-doorbell-wifi/",
+      "kind": "page",
+      "product": "reolink-2k-wifi-video-doorbell-camera"
+    },
+    {
+      "title": "Download center",
+      "url": "https://reolink.com/download-center/?tab=guide-and-others",
+      "kind": "page",
+      "note": "Guides and firmware by model"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "I forgot the password on my Reolink recorder. What now?",
+      "a": "Connect a monitor and choose \"Forget password\". You can answer your security question or use a recovery email, if you set one up. The last resort on the RLN8-410 and RLN16-410 is a reset button inside the case. Power the unit off, remove the cover, power it back on and hold the button for 10 seconds until it beeps. That returns it to factory settings."
+    },
+    {
+      "q": "Can the Wi-Fi doorbell record to an RLN8-410 or RLN16-410?",
+      "a": "Yes, as long as the recorder and the doorbell are on the same router and the recorder has a supported hardware version. Some recorders need a firmware update first. The doorbell still needs a plug or doorbell wires for power."
+    },
+    {
+      "q": "What does the doorbell do when the internet is down?",
+      "a": "It keeps detecting people and saving video to a microSD card, which is sold separately, and a connected chime still rings. You get no phone alerts and no live view."
+    },
+    {
+      "q": "Will another brand's camera work with a Reolink recorder?",
+      "a": "Sometimes, but Reolink does not guarantee it. The camera must support ONVIF and be on the same local network as the recorder."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Reolink contact page",
+      "url": "https://reolink.com/contact-us/"
+    },
+    {
+      "title": "About Reolink",
+      "url": "https://reolink.com/about-us/"
+    },
+    {
+      "title": "Warranty and return policy",
+      "url": "https://reolink.com/warranty-and-return/"
+    },
+    {
+      "title": "Video Doorbell WiFi questions",
+      "url": "https://support.reolink.com/articles/12704251320345-FAQs-Video-Doorbell-WiFi/"
+    },
+    {
+      "title": "Resetting a recorder password",
+      "url": "https://support.reolink.com/articles/4405336959001-How-to-Reset-Reolink-NVR-Recorder-s-Password/"
+    },
+    {
+      "title": "Using other brands' cameras",
+      "url": "https://support.reolink.com/articles/360004384713-Guide-on-Integrating-Third-Party-Cameras-with-Reolink-NVRs/"
+    }
+  ]
+}

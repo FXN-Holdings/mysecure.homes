@@ -1,0 +1,116 @@
+{
+  "slug": "ledvance",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "The lighting company that came out of Osram and sells SYLVANIA bulbs and smart plugs in the US. Warranty help comes from its Massachusetts office by phone or email.",
+  "aboutTitle": "Why the box says SYLVANIA and the maker is LEDVANCE",
+  "about": [
+    "LEDVANCE was Osram's general lighting business until it was split off in 2016. A Chinese group that included the LED maker MLS completed its purchase in March 2017, and MLS has been the only owner since 2018. Head office is in Garching, near Munich.",
+    "In the US and Canada it uses the SYLVANIA name under license for general lighting. Other SYLVANIA goods come from other firms: LEDVANCE says it has nothing to do with the radios, tablets and TVs, and car bulbs belong to OSRAM SYLVANIA."
+  ],
+  "facts": [
+    {
+      "label": "Parent company",
+      "value": "MLS, since 2018",
+      "source": "https://en.wikipedia.org/wiki/LEDVANCE"
+    },
+    {
+      "label": "Head office",
+      "value": "Garching, Germany",
+      "source": "https://en.wikipedia.org/wiki/LEDVANCE"
+    },
+    {
+      "label": "US office",
+      "value": "Wilmington, Massachusetts",
+      "source": "https://shop.ledvanceus.com/smartsupport/"
+    },
+    {
+      "label": "Smart app",
+      "value": "SYLVANIA Smart WiFi, by LEDVANCE LLC",
+      "source": "https://apps.apple.com/us/app/sylvania-smart-wifi/id1489197734"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2016",
+      "text": "Osram's lamp business starts operating on its own as LEDVANCE.",
+      "source": "https://en.wikipedia.org/wiki/LEDVANCE"
+    },
+    {
+      "year": "2017",
+      "text": "The sale to a Chinese consortium closes in March.",
+      "source": "https://en.wikipedia.org/wiki/LEDVANCE"
+    },
+    {
+      "year": "2018",
+      "text": "MLS becomes the sole owner.",
+      "source": "https://en.wikipedia.org/wiki/LEDVANCE"
+    }
+  ],
+  "contactTitle": "Reaching LEDVANCE in the US",
+  "contactIntro": "Go to the store first if you are still inside its return window. After that, LEDVANCE takes over.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Consumer line",
+      "value": "1-800-544-4828",
+      "note": "Spelled 800-LIGHTBULB",
+      "source": "https://shop.ledvanceus.com/warranty/"
+    },
+    {
+      "type": "email",
+      "label": "Products bought from a store or marketplace",
+      "value": "lightbulb@ledvance.com",
+      "source": "https://shop.ledvanceus.com/warranty/"
+    },
+    {
+      "type": "email",
+      "label": "Orders from LEDVANCE's own US shop",
+      "value": "shop.support@ledvance.com",
+      "source": "https://shop.ledvanceus.com/warranty/"
+    },
+    {
+      "type": "address",
+      "label": "US office",
+      "value": "181 Ballardvale Street, Suite 203, Wilmington, MA 01887",
+      "source": "https://shop.ledvanceus.com/smartsupport/"
+    }
+  ],
+  "warranty": {
+    "text": "Cover starts on the purchase date and lasts for the period on the packaging. LEDVANCE's table gives SMART+ home products two years, or three if they are Energy Star rated. Damage from misuse or ignoring the instructions is excluded.",
+    "url": "https://shop.ledvanceus.com/warranty/"
+  },
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "Which SYLVANIA app is the right one for a Wi-Fi plug?",
+      "a": "SYLVANIA Smart WiFi, published by LEDVANCE LLC. There is an older app called SYLVANIA Smart Home for HomeKit accessories, and the names are easy to mix up."
+    },
+    {
+      "q": "My SYLVANIA TV is broken. Can LEDVANCE help?",
+      "a": "No. LEDVANCE only holds the license for general lighting. Look on the TV's label for the company that made it."
+    },
+    {
+      "q": "What should I have ready for a warranty claim?",
+      "a": "Know where and when you bought the plug, and keep the packaging, because that is where the warranty period is printed. The right email address depends on whether you bought from LEDVANCE's shop or from another store."
+    }
+  ],
+  "sources": [
+    {
+      "title": "LEDVANCE US consumer warranty",
+      "url": "https://shop.ledvanceus.com/warranty/"
+    },
+    {
+      "title": "LEDVANCE SMART+ support page",
+      "url": "https://shop.ledvanceus.com/smartsupport/"
+    },
+    {
+      "title": "SYLVANIA Smart WiFi on the App Store",
+      "url": "https://apps.apple.com/us/app/sylvania-smart-wifi/id1489197734"
+    },
+    {
+      "title": "LEDVANCE on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/LEDVANCE"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "mihani",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "MIHANI sells solar lights through a store on Amazon. We found no website of its own, so the listing and your Amazon order are where any help will come from.",
+  "aboutTitle": "Who is behind MIHANI?",
+  "about": [
+    "We could not find out. The obvious web address, mihani.com, is up for sale and has nothing to do with the lights. The manual on the Amazon page never mentions MIHANI. It calls the lights Daphino and gives no address.",
+    "The manual sets out a 12-month warranty but leaves the contact details blank. Your order page matters more than usual here, so keep the order number."
+  ],
+  "facts": [
+    {
+      "label": "Sold through",
+      "value": "Amazon store",
+      "source": "https://www.amazon.com/dp/B0DFLDYNVD"
+    },
+    {
+      "label": "Weather rating",
+      "value": "IP65",
+      "source": "https://m.media-amazon.com/images/I/81WgAX9OROL.pdf"
+    },
+    {
+      "label": "Light stays on after motion",
+      "value": "About 15 seconds (remote model)",
+      "source": "https://m.media-amazon.com/images/I/81WgAX9OROL.pdf"
+    },
+    {
+      "label": "Remote range",
+      "value": "7 meters, about 23 feet",
+      "source": "https://m.media-amazon.com/images/I/81WgAX9OROL.pdf"
+    }
+  ],
+  "contactTitle": "How to get help with a MIHANI light",
+  "contactIntro": "Open the order in your Amazon account and message the seller from there.",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Brand store",
+      "value": "MIHANI on Amazon",
+      "url": "https://www.amazon.com/stores/MIHANI/page/78037BAD-26D3-4F13-BE70-57BBA7C559BD"
+    }
+  ],
+  "warranty": {
+    "text": "The papers do not agree. The remote-control listing says 18 months, the other listing says one year, and the manual says 12 months. Save a copy of the listing on the day you order."
+  },
+  "manualsTitle": "Manual for the remote-control model",
+  "manuals": [
+    {
+      "title": "Three-head solar light manual",
+      "url": "https://m.media-amazon.com/images/I/81WgAX9OROL.pdf",
+      "kind": "pdf",
+      "product": "3-head-solar-motion-lights-w-high-brightness",
+      "note": "From the Amazon listing. It describes a 232-LED version, so check it against the light you receive"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does the remote do nothing?",
+      "a": "Set the light to one of its modes with the button on the back first. The remote is infrared, so point it straight at the light from within about 23 feet. It takes two AAA batteries."
+    },
+    {
+      "q": "The light glows all night but ignores movement. Is the sensor faulty?",
+      "a": "Probably not. In the steady all-night mode the sensor is off. The manual says it works only in modes 2 and 3."
+    },
+    {
+      "q": "Should I charge the lights before I put them up?",
+      "a": "Yes. Leave them in direct sun for at least eight hours, switched off. The manual then suggests fixing them 7 to 8 feet high."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MIHANI remote-control light on Amazon",
+      "url": "https://www.amazon.com/dp/B09YXPKGY2"
+    },
+    {
+      "title": "MIHANI 232N light on Amazon",
+      "url": "https://www.amazon.com/dp/B0DFLDYNVD"
+    },
+    {
+      "title": "MIHANI solar light manual",
+      "url": "https://m.media-amazon.com/images/I/81WgAX9OROL.pdf"
+    }
+  ]
+}

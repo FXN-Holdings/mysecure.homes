@@ -1,0 +1,109 @@
+{
+  "slug": "kucacci",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Smart lock brand run by a company in Guangzhou, China. Setup help is mostly video, and the Z2 shares its guides with the Z1.",
+  "aboutTitle": "Kucacci and the Nice Digi app",
+  "about": [
+    "Guangzhou Ruishuo Electronic Technology Co., Ltd. is the company on Kucacci's contact page, and the brand gives 2016 as its start.",
+    "The Z2 does not use an app with the Kucacci name. Its guide tells you to pair it with Nice Digi, and to allow Bluetooth for that app first. Kucacci marks that permission as the key step, so check it before anything else if the lock does not show up."
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "Guangzhou Ruishuo Electronic Technology Co., Ltd.",
+      "source": "https://kucacci.com/pages/contact-us"
+    },
+    {
+      "label": "Established",
+      "value": "2016",
+      "source": "https://kucacci.com/pages/about-us"
+    },
+    {
+      "label": "App for the Z2",
+      "value": "Nice Digi",
+      "source": "https://kucacci.com/pages/guide-video-of-z1-z2"
+    }
+  ],
+  "contactTitle": "Contact Kucacci about a lock",
+  "contactIntro": "Expect an answer in one or two business days. No phone number is listed, so leave one of the spare keys with someone you trust in case you are locked out.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Support",
+      "value": "support@kucacci.com",
+      "source": "https://kucacci.com/pages/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "Contact form",
+      "value": "Kucacci contact page",
+      "url": "https://kucacci.com/pages/contact-us"
+    },
+    {
+      "type": "address",
+      "label": "Company address",
+      "value": "Unit A03-101 (Room 2742), Building 17, 804 Tianyuan Road, Tianhe District, Guangzhou, China",
+      "source": "https://kucacci.com/pages/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "Kucacci's policy page contradicts itself: one section says 12 months and another says 24. The Z2 listing says 1 year. Email support with your order number and ask which applies to you, then keep the reply.",
+    "url": "https://kucacci.com/pages/warranty-return-refund-policy"
+  },
+  "manualsTitle": "Z2 video guides",
+  "manuals": [
+    {
+      "title": "Install and pair the Z1 and Z2",
+      "url": "https://kucacci.com/pages/guide-video-of-z1-z2",
+      "kind": "video",
+      "product": "kucacci-smart-keypad-door-lock-convenient-front-entry"
+    },
+    {
+      "title": "Wi-Fi gateway setup",
+      "url": "https://kucacci.com/pages/guide-video-of-nice-digi-wifi-gateway",
+      "kind": "video",
+      "product": "kucacci-smart-keypad-door-lock-convenient-front-entry",
+      "note": "For the gateway sold separately"
+    },
+    {
+      "title": "Connect the Z2 to Alexa",
+      "url": "https://kucacci.com/pages/guide-video-of-alexa-connection-z1-z2-q1",
+      "kind": "video",
+      "product": "kucacci-smart-keypad-door-lock-convenient-front-entry"
+    },
+    {
+      "title": "Guides for all Kucacci locks",
+      "url": "https://kucacci.com/pages/video-guide",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which gateway fits the Z2?",
+      "a": "The one Kucacci lists as the Tuya Wifi Gateway for the Z1, Z2, Q1 and T13B. The G2 gateway is for other models, the H15B and T17B."
+    },
+    {
+      "q": "Who pays the postage if the lock is faulty?",
+      "a": "Kucacci says it covers shipping when a quality problem is reported within 30 days. Its FAQ asks you to report defects within 7 days, so write as soon as you notice one."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kucacci contact page",
+      "url": "https://kucacci.com/pages/contact-us"
+    },
+    {
+      "title": "Kucacci warranty and return policy",
+      "url": "https://kucacci.com/pages/warranty-return-refund-policy"
+    },
+    {
+      "title": "Z1 and Z2 guide",
+      "url": "https://kucacci.com/pages/guide-video-of-z1-z2"
+    },
+    {
+      "title": "About Kucacci",
+      "url": "https://kucacci.com/pages/about-us"
+    }
+  ]
+}

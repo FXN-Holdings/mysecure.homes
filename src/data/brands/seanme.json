@@ -1,0 +1,37 @@
+{
+  "slug": "seanme",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "We looked for a seanme website and support line and found neither. Treat this driveway alarm as a marketplace buy, and test it while you can still return it.",
+  "aboutTitle": "Little to go on beyond the listing",
+  "about": [
+    "No company details turned up for seanme, and seanme.com did not respond when we tried it. That leaves the seller as your only route for a missing part or a faulty sensor.",
+    "Keep the printed booklet, since we did not find a copy from the maker online. The listing shows the model number as 0256-0258, which is worth noting if you ever need a matching sensor."
+  ],
+  "facts": [],
+  "contactTitle": "Help comes from your order page",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Seller",
+      "value": "Open your order and contact the seller",
+      "note": "Quote model 0256-0258"
+    }
+  ],
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "How should I test the kit when it arrives?",
+      "a": "Put batteries in all four sensors and walk past each one indoors first. Then place them outside and check that the receiver still sounds from the room where you will keep it."
+    },
+    {
+      "q": "One sensor has stopped triggering. What can I try?",
+      "a": "Fit fresh batteries, then bring the sensor close to the receiver. If it works there, distance or walls were the problem. If it does not, ask the seller for a replacement."
+    },
+    {
+      "q": "Can I add sensors from another brand?",
+      "a": "Do not count on it. The listing does not promise it, so ask the seller for the exact matching part."
+    }
+  ],
+  "sources": []
+}

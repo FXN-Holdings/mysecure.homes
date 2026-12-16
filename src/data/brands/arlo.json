@@ -1,0 +1,137 @@
+{
+  "slug": "arlo",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Arlo began inside the router company Netgear and has been a separate, publicly traded business since 2018. Phone support is open every day, and chat runs around the clock.",
+  "aboutTitle": "A Netgear spin-off",
+  "about": [
+    "Netgear started Arlo in 2014 as its camera division. Four years later Arlo listed on the New York Stock Exchange under its own name, with the ticker ARLO. Its warranty page gives an address in Carlsbad, California.",
+    "Two generations of doorbell are on this page, and they are serviced differently. The 2nd generation 2K models (AVD4001) have a battery that stays inside the unit and charges by USB-C. The older HD Essential wire-free doorbell is the AVD2001, with its own manual and reset button."
+  ],
+  "facts": [
+    {
+      "label": "Started",
+      "value": "2014, as part of Netgear",
+      "source": "https://en.wikipedia.org/wiki/Arlo_Technologies"
+    },
+    {
+      "label": "Public company",
+      "value": "Since August 2018 (NYSE: ARLO)",
+      "source": "https://en.wikipedia.org/wiki/Arlo_Technologies"
+    },
+    {
+      "label": "Address",
+      "value": "Carlsbad, California",
+      "source": "https://us.arlo.com/pages/product-warranty"
+    },
+    {
+      "label": "Doorbell Wi-Fi",
+      "value": "2.4 GHz only (2nd Gen)",
+      "source": "https://downloads.arlo.com/files/QSG/UM_AVD3001_AVD4001_EN.pdf"
+    }
+  ],
+  "contactTitle": "Phone, chat and community support",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Arlo support",
+      "value": "1-877-427-5680",
+      "note": "Every day, 6am to 8pm Pacific",
+      "source": "https://us.arlo.com/pages/contact-us"
+    },
+    {
+      "type": "chat",
+      "label": "Live chat",
+      "value": "Open 24/7",
+      "url": "https://us.arlo.com/pages/contact-us",
+      "note": "Also in the Support Center of the Arlo app"
+    },
+    {
+      "type": "community",
+      "label": "Owner forum",
+      "value": "Arlo Community",
+      "url": "https://community.arlo.com/"
+    },
+    {
+      "type": "help",
+      "label": "Ways to get support",
+      "value": "Arlo help article",
+      "url": "https://kb.arlo.com/000062610/Arlo-Support-Options"
+    }
+  ],
+  "warranty": {
+    "text": "Generally one year from purchase, for the original buyer, and only if the seller was an authorized one. Claims start in the Arlo Secure app or at my.arlo.com. Arlo says you usually do not have to send the faulty unit back.",
+    "url": "https://us.arlo.com/pages/product-warranty"
+  },
+  "manualsTitle": "Doorbell manuals by model number",
+  "manuals": [
+    {
+      "title": "2nd Gen doorbell manual (AVD3001, AVD4001)",
+      "url": "https://downloads.arlo.com/files/QSG/UM_AVD3001_AVD4001_EN.pdf",
+      "kind": "pdf",
+      "product": "arlo-2nd-gen-2k-video-doorbell-battery-wired"
+    },
+    {
+      "title": "2K doorbell with chime, same manual",
+      "url": "https://downloads.arlo.com/files/QSG/UM_AVD3001_AVD4001_EN.pdf",
+      "kind": "pdf",
+      "product": "arlo-2k-video-doorbell-with-chime-and-alerts"
+    },
+    {
+      "title": "Essential wire-free doorbell manual (AVD2001)",
+      "url": "https://www.arlo.com/content/dam/arlo/support/Arlo%20Video%20Doorbell%20Wire-free%20User%20Manual%20En.pdf",
+      "kind": "pdf",
+      "product": "arlo-essential-video-doorbell-hd-1800-view"
+    },
+    {
+      "title": "2nd Gen doorbell questions and answers",
+      "url": "https://kb.arlo.com/000063193/Arlo-Video-Doorbell-2nd-Generation-FAQ",
+      "kind": "page"
+    },
+    {
+      "title": "How to reset an Arlo doorbell",
+      "url": "https://kb.arlo.com/000062934/How-do-I-factory-reset-my-Arlo-Video-Doorbell-Arlo-Secure-4-0",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "If I wire the 2nd Gen doorbell, does it still use the battery?",
+      "a": "Yes. It always runs from its battery. The 8 to 24V AC wiring tops the battery up slowly and lets your existing chime ring."
+    },
+    {
+      "q": "How do I charge the 2K doorbell?",
+      "a": "Take it off the wall and charge it indoors with a USB-C cable. The battery does not come out. The light is solid blue when it is full."
+    },
+    {
+      "q": "My Arlo doorbell is offline and I cannot remove it in the app. How do I reset it?",
+      "a": "On the 2nd Gen model, hold the pairing button on the back for about 15 seconds with the release pin or a paper clip. The light flashes amber, then blue. The doorbell leaves your account, so you have to add it again."
+    },
+    {
+      "q": "Do I need an Arlo SmartHub?",
+      "a": "No, the 2nd Gen doorbell can join your 2.4 GHz Wi-Fi directly. A hub is optional. Arlo lists the VMB5000, VMB4540, VMB4500 and VMB4000 as compatible, and a hub adds local storage."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Arlo contact page",
+      "url": "https://us.arlo.com/pages/contact-us"
+    },
+    {
+      "title": "Arlo product warranty",
+      "url": "https://us.arlo.com/pages/product-warranty"
+    },
+    {
+      "title": "2nd Gen doorbell manual",
+      "url": "https://downloads.arlo.com/files/QSG/UM_AVD3001_AVD4001_EN.pdf"
+    },
+    {
+      "title": "Doorbell reset article",
+      "url": "https://kb.arlo.com/000062934/How-do-I-factory-reset-my-Arlo-Video-Doorbell-Arlo-Secure-4-0"
+    },
+    {
+      "title": "Arlo Technologies on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Arlo_Technologies"
+    }
+  ]
+}

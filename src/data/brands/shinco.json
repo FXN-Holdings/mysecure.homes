@@ -1,0 +1,110 @@
+{
+  "slug": "shinco",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Shinco is a Chinese air conditioner and dehumidifier maker that sells the SDZ1-120P to US buyers from its own store. Support is by email or web form.",
+  "aboutTitle": "An air conditioner maker since 1992",
+  "about": [
+    "The company behind the name is Jiangsu Yoau Intelligent Technology, which says it was founded in 1992 and has a factory with 12 production lines. Portable air conditioners are its main line, with dehumidifiers alongside.",
+    "Go to shincoglobal.com, because shincousa.com is only a parked page. The SDZ1-120P manual covers the controls, drainage and error codes but has no Wi-Fi instructions. If you want the app, look for a separate Wi-Fi sheet in the box and ask Shinco if it is missing."
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "Jiangsu Yoau Intelligent Technology Co., Ltd",
+      "source": "https://shincoglobal.com/about-shinco/"
+    },
+    {
+      "label": "Rated removal",
+      "value": "50 pints a day at 80°F and 60% humidity",
+      "source": "https://images.thdstatic.com/catalog/pdfImages/09/09ef79c2-0b76-4d8c-b8c7-b977b36ef279.pdf"
+    },
+    {
+      "label": "Highest removal",
+      "value": "120 pints a day",
+      "source": "https://images.thdstatic.com/catalog/pdfImages/09/09ef79c2-0b76-4d8c-b8c7-b977b36ef279.pdf"
+    },
+    {
+      "label": "Working temperature",
+      "value": "41 to 95°F",
+      "source": "https://images.thdstatic.com/catalog/pdfImages/09/09ef79c2-0b76-4d8c-b8c7-b977b36ef279.pdf"
+    },
+    {
+      "label": "Refrigerant",
+      "value": "R32",
+      "source": "https://images.thdstatic.com/catalog/pdfImages/09/09ef79c2-0b76-4d8c-b8c7-b977b36ef279.pdf"
+    }
+  ],
+  "contactTitle": "Contact Shinco",
+  "contactIntro": "Shinco says it answers within one to two working days. The form asks where you bought the machine, so have the order number ready.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Service",
+      "value": "service@shinco.net",
+      "source": "https://shincoglobal.com/our-guarantee/"
+    },
+    {
+      "type": "form",
+      "label": "Contact form",
+      "value": "Choose United States and your store",
+      "url": "https://shincoglobal.com/contact-us/"
+    },
+    {
+      "type": "help",
+      "label": "Shinco store",
+      "value": "SDZ1-120P product page",
+      "url": "https://shincoglobal.com/product/shinco-sdz1-120p-energy-star-120-pint-dehumidifier-us/"
+    }
+  ],
+  "warranty": {
+    "text": "One year from purchase. Shinco repairs or replaces faulty parts, but you pay for removal and transport, so keep the box. Orders from its own site also have a 60-day return guarantee.",
+    "url": "https://shincoglobal.com/warranty/"
+  },
+  "manualsTitle": "SDZ1-120P manual",
+  "manuals": [
+    {
+      "title": "Shinco SDZ1-120P user manual",
+      "url": "https://images.thdstatic.com/catalog/pdfImages/09/09ef79c2-0b76-4d8c-b8c7-b977b36ef279.pdf",
+      "kind": "pdf",
+      "product": "shinco-sdz1-120p-wi-fi-dehumidifier-for-large-rooms",
+      "note": "Copy hosted by Home Depot"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What do P1, E2 and FL mean on the display?",
+      "a": "P1 is normal: the machine is clearing ice from its coils. FL means the tank is full or not seated. E2 is a temperature sensor fault, so unplug the unit, plug it back in, and ask for service if the code returns. E1 also needs service."
+    },
+    {
+      "q": "Will it work in a cold basement?",
+      "a": "Only if the room stays at 41°F or warmer. The manual gives 41 to 95°F as the working range and says performance drops sharply outside it."
+    },
+    {
+      "q": "Why does the tank fill when a hose is attached?",
+      "a": "Water is not getting out through the hose. Look for a bend, a blockage, a stretch that runs uphill, or an end that sits under water."
+    },
+    {
+      "q": "How much space does it need around it?",
+      "a": "About 8 inches at the sides and back and 20 inches above. The refrigerant can burn if it leaks, so the manual also rules out unventilated spaces under 43 square feet and rooms with an open flame."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Shinco SDZ1-120P manual",
+      "url": "https://images.thdstatic.com/catalog/pdfImages/09/09ef79c2-0b76-4d8c-b8c7-b977b36ef279.pdf"
+    },
+    {
+      "title": "About Shinco",
+      "url": "https://shincoglobal.com/about-shinco/"
+    },
+    {
+      "title": "Shinco warranty",
+      "url": "https://shincoglobal.com/warranty/"
+    },
+    {
+      "title": "Shinco guarantee",
+      "url": "https://shincoglobal.com/our-guarantee/"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "slug": "ksipze",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "KSIPZE is an LED strip brand with its own web store and its own phone app, so you are not tied to the Amazon listing for help.",
+  "aboutTitle": "A small brand with its own app",
+  "about": [
+    "The store at ksipze.com sells strips in several lengths, including the 100-foot one here, with collections for the US, UK and Germany. The site is signed Ilapus Co., Limited, and the Amazon listing names a Shenzhen company as the maker.",
+    "The app matters most over time, because a Bluetooth strip loses its phone controls if the app disappears. When we checked, the KSIPZE app had been updated on December 11, 2026. The remote in the box works without it."
+  ],
+  "facts": [
+    {
+      "label": "Website run by",
+      "value": "Ilapus Co., Limited",
+      "source": "https://www.ksipze.com/"
+    },
+    {
+      "label": "Phone app",
+      "value": "KSIPZE",
+      "source": "https://apps.apple.com/us/app/ksipze/id1544222476"
+    },
+    {
+      "label": "Listed warranty",
+      "value": "1 year",
+      "source": "https://www.amazon.com/dp/B09V366BDY"
+    }
+  ],
+  "contactTitle": "KSIPZE store and order help",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Support",
+      "value": "support@ksipze.com",
+      "source": "https://www.ksipze.com/pages/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "Exchange and warranty request",
+      "value": "Form on the exchange page",
+      "url": "https://www.ksipze.com/pages/exchange"
+    },
+    {
+      "type": "marketplace",
+      "label": "Amazon orders",
+      "value": "Contact the seller from your order",
+      "url": "https://www.amazon.com/gp/help/customer/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "The Amazon listing says one year. KSIPZE handles claims itself for orders from its website or its own store on Amazon, and sends buyers from other resellers back to them. Have the order number and model number ready.",
+    "url": "https://www.ksipze.com/pages/exchange"
+  },
+  "manualsTitle": "App",
+  "manuals": [
+    {
+      "title": "KSIPZE app for iPhone",
+      "url": "https://apps.apple.com/us/app/ksipze/id1544222476",
+      "kind": "page",
+      "product": "ksipze-100ft-rgb-music-sync-led-strip-lights"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do I have to use the app for music mode?",
+      "a": "The microphone is built into the light set, so it reacts to sound in the room. It does not need your phone to play the music."
+    },
+    {
+      "q": "Will it switch on by itself every evening?",
+      "a": "Yes. The listing describes a timer that turns the strip on and off at set times and repeats on the days you pick."
+    },
+    {
+      "q": "How should I prepare the wall?",
+      "a": "Clean it and let it dry fully before peeling the tape. Lay the strip out on the floor first to check the length."
+    }
+  ],
+  "sources": [
+    {
+      "title": "KSIPZE store",
+      "url": "https://www.ksipze.com/"
+    },
+    {
+      "title": "KSIPZE exchange page",
+      "url": "https://www.ksipze.com/pages/exchange"
+    },
+    {
+      "title": "KSIPZE app listing",
+      "url": "https://apps.apple.com/us/app/ksipze/id1544222476"
+    },
+    {
+      "title": "Amazon listing",
+      "url": "https://www.amazon.com/dp/B09V366BDY"
+    }
+  ]
+}

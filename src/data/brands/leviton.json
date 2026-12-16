@@ -1,0 +1,151 @@
+{
+  "slug": "leviton",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A private American company that has made electrical parts since 1906. Smart switch owners get their own support line, separate from the general one, and it is staffed seven days a week.",
+  "aboutTitle": "More than a century of switches and outlets",
+  "about": [
+    "Leviton began in 1906 on the Lower East Side of Manhattan. Evser Leviton and his son Isidor made brass tips for gas lights. When homes moved to electricity the business moved with them, and in 1910 it brought out a screw-in lampholder.",
+    "Production shifted to Brooklyn, first to Williamsburg in 1916 and then to Greenpoint in 1922. Wall switches and outlets joined the catalog in that decade. Leviton is still privately owned, with its head office in Melville, New York.",
+    "Decora is the Leviton name on its rocker style switches. Decora Smart models add wireless control, and you set them up in the My Leviton app."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "1906, New York City",
+      "source": "https://leviton.com/company/about-leviton/our-history"
+    },
+    {
+      "label": "Headquarters",
+      "value": "Melville, New York",
+      "source": "https://en.wikipedia.org/wiki/Leviton"
+    },
+    {
+      "label": "Ownership",
+      "value": "Private company",
+      "source": "https://en.wikipedia.org/wiki/Leviton"
+    },
+    {
+      "label": "Smart switch app",
+      "value": "My Leviton",
+      "source": "https://leviton.com/content/dam/leviton/residential/product_documents/instruction_sheet/d315s-mobile-instruction-sheet-enfrsp.pdf"
+    },
+    {
+      "label": "D315S warranty",
+      "value": "Limited, 1 year",
+      "source": "https://leviton.com/content/dam/leviton/residential/product_documents/instruction_sheet/d315s-mobile-instruction-sheet-enfrsp.pdf"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "1906",
+      "text": "Leviton starts out making brass mantle tips for gas lights.",
+      "source": "https://leviton.com/company/about-leviton/our-history"
+    },
+    {
+      "year": "1910",
+      "text": "Its screw-in lampholder marks the move into electrical goods.",
+      "source": "https://leviton.com/company/about-leviton/our-history"
+    },
+    {
+      "year": "1916",
+      "text": "Headquarters move to Williamsburg, Brooklyn.",
+      "source": "https://leviton.com/company/about-leviton/our-history"
+    },
+    {
+      "year": "1922",
+      "text": "The company moves again, to Greenpoint.",
+      "source": "https://leviton.com/company/about-leviton/our-history"
+    }
+  ],
+  "contactTitle": "Decora Smart support line and email",
+  "contactIntro": "When you call, choose option 1, then option 1 again, to reach the Decora Smart team.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Decora Smart support",
+      "value": "800-824-3005",
+      "source": "https://leviton.com/support/resources/product-support/decora-smart-support/decora-smart-wi-fi/how-can-i-get-assistance-with-decora-smart-products"
+    },
+    {
+      "type": "hours",
+      "label": "Opening hours (Eastern)",
+      "value": "Monday to Friday 8AM to 10PM, Saturday 9AM to 7PM, Sunday 9AM to 5PM",
+      "source": "https://leviton.com/support/resources/product-support/decora-smart-support/decora-smart-wi-fi/how-can-i-get-assistance-with-decora-smart-products"
+    },
+    {
+      "type": "email",
+      "label": "Decora Smart email",
+      "value": "DSSupport@leviton.com",
+      "source": "https://leviton.com/support/resources/product-support/decora-smart-support/decora-smart-wi-fi/how-can-i-get-assistance-with-decora-smart-products"
+    },
+    {
+      "type": "form",
+      "label": "Help request form",
+      "value": "decorasmartsupport.leviton.com",
+      "url": "https://decorasmartsupport.leviton.com/hc/en-us/requests/new"
+    },
+    {
+      "type": "help",
+      "label": "All Leviton support",
+      "value": "leviton.com/support",
+      "url": "https://leviton.com/support",
+      "note": "You can also use Submit Feedback in the My Leviton app"
+    }
+  ],
+  "warranty": {
+    "text": "The D315S instruction sheet gives a limited one-year warranty. Leviton will send a printed copy if you call 1-800-824-3005.",
+    "url": "https://leviton.com/content/dam/leviton/residential/product_documents/instruction_sheet/d315s-mobile-instruction-sheet-enfrsp.pdf"
+  },
+  "manualsTitle": "D315S instructions",
+  "manuals": [
+    {
+      "title": "D315S instruction sheet (English, French, Spanish)",
+      "url": "https://leviton.com/content/dam/leviton/residential/product_documents/instruction_sheet/d315s-mobile-instruction-sheet-enfrsp.pdf",
+      "kind": "pdf",
+      "product": "leviton-decora-d315s-wi-fi-smart-switch"
+    },
+    {
+      "title": "D315S product page and downloads",
+      "url": "https://leviton.com/products/d315s-1rw",
+      "kind": "page",
+      "product": "leviton-decora-d315s-wi-fi-smart-switch"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does the Leviton D315S need a neutral wire?",
+      "a": "Yes. The instruction sheet lists a neutral as required. If there is no neutral in the wall box, this model is not the right one for it."
+    },
+    {
+      "q": "What do the diagnostic light colors mean?",
+      "a": "Press the top of the rocker for 2 to 7 seconds and let go. Amber means the switch is not on Wi-Fi. Red means it is on Wi-Fi but cannot reach the My Leviton cloud. Green means all is well."
+    },
+    {
+      "q": "How do I wipe the switch before I move out?",
+      "a": "Hold the top of the rocker for 14 seconds. The light turns amber at about 7 seconds. Keep holding until it flashes red and amber quickly, then release. The switch is back to factory settings."
+    },
+    {
+      "q": "How many LED bulbs can one D315S run?",
+      "a": "The limit is current, not a number of bulbs. The sheet allows 3 amps of LED or CFL lighting, compared with 15 amps for general use. Leviton also says not to use it for high-power heaters."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Leviton: help with Decora Smart products",
+      "url": "https://leviton.com/support/resources/product-support/decora-smart-support/decora-smart-wi-fi/how-can-i-get-assistance-with-decora-smart-products"
+    },
+    {
+      "title": "D315S instruction sheet",
+      "url": "https://leviton.com/content/dam/leviton/residential/product_documents/instruction_sheet/d315s-mobile-instruction-sheet-enfrsp.pdf"
+    },
+    {
+      "title": "Leviton company history",
+      "url": "https://leviton.com/company/about-leviton/our-history"
+    },
+    {
+      "title": "Leviton on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Leviton"
+    }
+  ]
+}

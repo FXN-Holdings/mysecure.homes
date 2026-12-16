@@ -1,0 +1,79 @@
+{
+  "slug": "hyrion",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "A maker of color-changing strip and string lights that sells on Amazon. We found no working official website, though the product page answers several setup questions.",
+  "aboutTitle": "Hyrion sells on Amazon, with Tuya behind the app",
+  "about": [
+    "Hyrion describes itself as a specialist in smart LED lighting: strip lights, curtain lights and outdoor string lights. It gives no company address or founding date. The site at hyrion.com was only a hosting company's placeholder when we looked.",
+    "Not all of its strips use the same app. The brand's comparison chart puts this 50-foot Wi-Fi strip on the Tuya app, while its other lengths and Bluetooth sets use Hyrion's in-house app."
+  ],
+  "facts": [
+    {
+      "label": "Sales channel",
+      "value": "Amazon store",
+      "source": "https://www.amazon.com/dp/B08DQXNN5F"
+    },
+    {
+      "label": "Model",
+      "value": "H-207WLG305-N",
+      "source": "https://www.amazon.com/dp/B08DQXNN5F"
+    },
+    {
+      "label": "App for this strip",
+      "value": "Tuya",
+      "source": "https://www.amazon.com/dp/B08DQXNN5F"
+    },
+    {
+      "label": "Remote",
+      "value": "24-key infrared",
+      "source": "https://www.amazon.com/dp/B08DQXNN5F"
+    }
+  ],
+  "contactTitle": "Hyrion help runs through Amazon",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Hyrion store listing",
+      "value": "50ft Wi-Fi LED strip on Amazon",
+      "url": "https://www.amazon.com/dp/B08DQXNN5F",
+      "note": "Contact the seller from your order page"
+    },
+    {
+      "type": "help",
+      "label": "App download",
+      "value": "Tuya: Smart Life, Smart Living",
+      "url": "https://apps.apple.com/us/app/tuya-smart-life-smart-living/id1034649547",
+      "note": "Published by Tuya Smart Inc."
+    }
+  ],
+  "warranty": {
+    "text": "Hyrion's product page offers a 30-day money-back service for damaged strips, decided case by case. It does not state a longer warranty.",
+    "url": "https://www.amazon.com/dp/B08DQXNN5F"
+  },
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "How do I connect the strip to my phone?",
+      "a": "Turn on Wi-Fi and Bluetooth on the phone. Plug the lights in and out three times until they flash red, then open the app and let it find them."
+    },
+    {
+      "q": "I plugged everything in and nothing lights up. Is it faulty?",
+      "a": "Maybe not. Hyrion says the usual cause is the strip being pushed into the controller the wrong way round. Unplug it, flip the connector over and try again."
+    },
+    {
+      "q": "Will the remote still work if the app is offline?",
+      "a": "Yes. The brand says the app and the remote work independently of each other."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hyrion 50ft Wi-Fi LED strip on Amazon",
+      "url": "https://www.amazon.com/dp/B08DQXNN5F"
+    },
+    {
+      "title": "Tuya app on the App Store",
+      "url": "https://apps.apple.com/us/app/tuya-smart-life-smart-living/id1034649547"
+    }
+  ]
+}

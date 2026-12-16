@@ -1,0 +1,103 @@
+{
+  "slug": "cotinse",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "COTINSE sells this motion chime through its own Amazon store. Read the manual before you mount it: the sensor is not waterproof and is meant for use indoors.",
+  "aboutTitle": "An indoor sensor, whatever the photos suggest",
+  "about": [
+    "The manual lists shops, houses, offices and similar indoor places, and says plainly that the sensor is not waterproof. It suggests fixing it above the inside of a door, about 6 to 8 feet up. For a driveway or a gate, choose a sensor with an outdoor rating.",
+    "The seller on Amazon is Cotinse Direct US. A store under the same name runs at cotinse.net, with Christmas decorations, carports and alarms. We could not confirm that the two are the same business. It describes a similar sensor as fine for covered outdoor spots, so follow the manual that comes with yours."
+  ],
+  "facts": [
+    {
+      "label": "Sold by",
+      "value": "Cotinse Direct US",
+      "source": "https://www.amazon.com/dp/B0BDRVL8YH"
+    },
+    {
+      "label": "Sensor",
+      "value": "Indoor use, not waterproof",
+      "source": "https://m.media-amazon.com/images/I/B1a+xrcQAAL.pdf"
+    },
+    {
+      "label": "Sensor power",
+      "value": "2 AAA batteries or USB cable",
+      "source": "https://m.media-amazon.com/images/I/B1a+xrcQAAL.pdf"
+    },
+    {
+      "label": "Detection range",
+      "value": "Up to 16 feet",
+      "source": "https://m.media-amazon.com/images/I/B1a+xrcQAAL.pdf"
+    },
+    {
+      "label": "Radio",
+      "value": "433 MHz, no Wi-Fi",
+      "source": "https://m.media-amazon.com/images/I/B1a+xrcQAAL.pdf"
+    }
+  ],
+  "contactTitle": "Contact Cotinse Direct US",
+  "contactIntro": "The listing promises an answer within 24 hours. If you bought on Amazon, message the seller from your order and include the order number.",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Brand store",
+      "value": "COTINSE on Amazon",
+      "url": "https://www.amazon.com/stores/COTINSE/page/70295688-F0C9-4D42-8253-AAB188A3C430"
+    },
+    {
+      "type": "help",
+      "label": "Orders from cotinse.net",
+      "value": "Contact form and email address",
+      "url": "https://www.cotinse.net/pages/contact"
+    }
+  ],
+  "warranty": {
+    "text": "The listing offers returns for 30 days and a refund or replacement through the seller for one year. The manual has no warranty terms, so save a copy of the listing."
+  },
+  "manualsTitle": "Motion sensor manual",
+  "manuals": [
+    {
+      "title": "Motion sensor alarm detector user manual",
+      "url": "https://m.media-amazon.com/images/I/B1a+xrcQAAL.pdf",
+      "kind": "pdf",
+      "product": "wireless-motion-sensor-led-light-with-500-ft-range",
+      "note": "From the Amazon listing. Pairing, ringtones and false alarms"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I pair a second sensor with the receiver?",
+      "a": "Pick a ringtone with the up or down button. Hold the volume button for about five seconds until the receiver dings and flashes, then wave at the new sensor. You have five seconds before pairing times out."
+    },
+    {
+      "q": "It keeps chiming when nobody is there. What sets it off?",
+      "a": "Pets, moving air and heat can all do it. Keep the sensor away from heaters, air conditioners and refrigerators, and do not point it at a window. If the cause is another receiver nearby, reset yours and pair again."
+    },
+    {
+      "q": "How do I reset the receiver?",
+      "a": "Hold the down button for five seconds. It plays a ding-dong and the light flashes. You then need to pair every sensor again."
+    },
+    {
+      "q": "Does a USB cable charge the sensor's batteries?",
+      "a": "No. USB can power the sensor in place of the batteries, but it does not charge them. A red light means the batteries are low."
+    }
+  ],
+  "sources": [
+    {
+      "title": "COTINSE motion sensor manual",
+      "url": "https://m.media-amazon.com/images/I/B1a+xrcQAAL.pdf"
+    },
+    {
+      "title": "COTINSE motion sensor on Amazon",
+      "url": "https://www.amazon.com/dp/B0BDRVL8YH"
+    },
+    {
+      "title": "COTINSE store on Amazon",
+      "url": "https://www.amazon.com/stores/COTINSE/page/70295688-F0C9-4D42-8253-AAB188A3C430"
+    },
+    {
+      "title": "Cotinse online store",
+      "url": "https://www.cotinse.net/pages/about-us"
+    }
+  ]
+}

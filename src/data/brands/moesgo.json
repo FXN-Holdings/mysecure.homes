@@ -1,0 +1,103 @@
+{
+  "slug": "moesgo",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "The Amazon label of Wenzhou Morning Electronics, the Chinese switch maker behind MOES. It has no site of its own that we could find, so the MOES website is the place to look for guides.",
+  "aboutTitle": "MoesGo and MOES share a manufacturer",
+  "about": [
+    "The listing for this switch names Wenzhou Morning Electronics as the manufacturer. The Connectivity Standards Alliance, the body behind Matter and Zigbee, links that company to the MOES website. MOES sells smart switches, thermostats, sensors and curtain motors in the US and Europe.",
+    "MOES also sells a no-neutral touch switch with the same Wi-Fi and 433 MHz radio control in a three-gang version. Its guide is a useful reference, but neither brand says the two are identical. Follow the wiring diagram packed with your own switch if they differ."
+  ],
+  "facts": [
+    {
+      "label": "Manufacturer",
+      "value": "Wenzhou Morning Electronics Co., Ltd.",
+      "source": "https://www.amazon.com/dp/B08R1GB3QX"
+    },
+    {
+      "label": "Related brand",
+      "value": "MOES",
+      "source": "https://csa-iot.org/member/wenzhou-morning-electronics-co-ltd/"
+    },
+    {
+      "label": "App",
+      "value": "Smart Life",
+      "source": "https://www.amazon.com/dp/B08R1GB3QX"
+    },
+    {
+      "label": "Remote control",
+      "value": "433 MHz remotes, sold separately",
+      "source": "https://moeshouse.com/products/us-rf433-wifi-wall-touch-switch-no-neutral"
+    }
+  ],
+  "contactTitle": "Where to ask about a MoesGo switch",
+  "contactIntro": "MOES says its return policy only covers orders from its own site. For an Amazon purchase, message the seller from your order before anything else.",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Seller on Amazon",
+      "value": "MOESGO Official Store",
+      "url": "https://www.amazon.com/dp/B08R1GB3QX",
+      "note": "Use the contact option on your order"
+    },
+    {
+      "type": "email",
+      "label": "MOES after-sales",
+      "value": "service@moeshouse.com",
+      "source": "https://cdn.shopify.com/s/files/1/0095/4079/6497/files/us-star-ring-wifi-light-switch-no-neutral.pdf"
+    },
+    {
+      "type": "form",
+      "label": "MOES customer support",
+      "value": "Contact form",
+      "url": "https://moeshouse.com/pages/contact"
+    },
+    {
+      "type": "help",
+      "label": "MOES guide pages",
+      "value": "App, voice assistant and manual help",
+      "url": "https://moeshouse.com/pages/supportmorning"
+    }
+  ],
+  "manualsTitle": "Guide from MOES",
+  "manuals": [
+    {
+      "title": "MOES no-neutral Wi-Fi and RF433 touch switch manual",
+      "url": "https://drive.google.com/file/d/1yoELyj_GeYkUpWcBToQtsSoLHTpXijak/view",
+      "kind": "page",
+      "note": "For MOES's version of this switch, one to four gang. Check it against the sheet in your box"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I put the switch back into pairing mode?",
+      "a": "On the MOES version, tap a button six times and keep holding on the sixth. Let go after three beeps. The blue light flashes quickly about three seconds later, and you can add it in the app."
+    },
+    {
+      "q": "Can I turn off the beep when I touch it?",
+      "a": "The MOES guide has a way. Leave the switch alone for six seconds, then press a button four times and hold the fourth press until it beeps twice."
+    },
+    {
+      "q": "Which terminals do the wires go to?",
+      "a": "The guide shows the live wire on L and each lamp wire on L1, L2 and L3. Confirm this on your own diagram, test that the power is off, and call an electrician if your wall box looks different."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MoesGo three-gang switch on Amazon",
+      "url": "https://www.amazon.com/dp/B08R1GB3QX"
+    },
+    {
+      "title": "Wenzhou Morning Electronics at the Connectivity Standards Alliance",
+      "url": "https://csa-iot.org/member/wenzhou-morning-electronics-co-ltd/"
+    },
+    {
+      "title": "MOES no-neutral touch switch",
+      "url": "https://moeshouse.com/products/us-rf433-wifi-wall-touch-switch-no-neutral"
+    },
+    {
+      "title": "MOES refund policy",
+      "url": "https://moeshouse.com/policies/refund-policy"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "slug": "risinglink",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A small Texas company that makes Wi-Fi alarms for power cuts, leaks and water levels. Its devices need no app, and you set them up in a phone browser.",
+  "aboutTitle": "Risinglink, from Texas",
+  "about": [
+    "Risinglink LLC says it designs its devices in the US and runs its servers there. Besides the power outage alarm it makes a water leak detector and a water level monitor.",
+    "There is no account to manage. Email addresses and phone numbers are entered on a setup page inside the device. If you need to change them later, support can do it for you by email.",
+    "The power alarm comes with 300 text messages, which the company expects to last five years or more. Emails are unlimited. Once the device is over five years old you can ask for a free renewal, and a reminder goes out when 20 texts are left."
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "Risinglink LLC, Texas",
+      "source": "https://www.risinglink.com/about-us/"
+    },
+    {
+      "label": "App or subscription",
+      "value": "None needed",
+      "source": "https://www.risinglink.com/product/wi-fi-power-outage-alarm/"
+    },
+    {
+      "label": "Texts included",
+      "value": "300, US and Canadian numbers only",
+      "source": "https://www.risinglink.com/product/wi-fi-power-outage-alarm/"
+    },
+    {
+      "label": "Backup battery",
+      "value": "CR2, not rechargeable",
+      "source": "https://www.risinglink.com/wp-content/uploads/2026/08/Risinglink_Power_Outage_Alarm_User_Manual_v6.pdf"
+    }
+  ],
+  "contactTitle": "Write to Risinglink",
+  "contactIntro": "Include the serial number from the label on the bottom of the device. There is no phone line on the site.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Support",
+      "value": "support@risinglink.com",
+      "source": "https://www.risinglink.com/contact-us/"
+    },
+    {
+      "type": "form",
+      "label": "Contact form",
+      "value": "Risinglink contact page",
+      "url": "https://www.risinglink.com/contact-us/"
+    },
+    {
+      "type": "address",
+      "label": "Mailing address",
+      "value": "2033 W. McDermott Drive, Ste 320 #215, Allen, TX 75013-4675",
+      "note": "Email before you send anything back",
+      "source": "https://www.risinglink.com/contact-us/"
+    }
+  ],
+  "manualsTitle": "PD201W guides",
+  "manuals": [
+    {
+      "title": "Power outage alarm user manual",
+      "url": "https://www.risinglink.com/wp-content/uploads/2026/08/Risinglink_Power_Outage_Alarm_User_Manual_v6.pdf",
+      "kind": "pdf",
+      "product": "risinglink-pd201w-wi-fi-power-outage-alarm"
+    },
+    {
+      "title": "Setup troubleshooting guide",
+      "url": "https://www.risinglink.com/wp-content/uploads/2026/08/Risinglink_Power_Outage_Alarm_Setup_Troubleshooting_Guide_v3.pdf",
+      "kind": "pdf",
+      "product": "risinglink-pd201w-wi-fi-power-outage-alarm",
+      "note": "Step by step checks for Wi-Fi trouble"
+    },
+    {
+      "title": "All Risinglink manuals",
+      "url": "https://www.risinglink.com/manuals-guides/",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "The red light came back on after setup. Is it broken?",
+      "a": "Probably not. A steady red light means the alarm could not join your Wi-Fi, most often because of a typing error in the name or password. If it blinks once a second, Wi-Fi is fine but something on the network is blocking the alarm's server."
+    },
+    {
+      "q": "Why does my phone say PowerDetector has no internet?",
+      "a": "That is expected. PowerDetector is a temporary hotspot inside the alarm, used only for setup. Stay connected to it and open http://powerdetector.config in your browser."
+    },
+    {
+      "q": "Can I silence the siren but keep the texts?",
+      "a": "Yes. You can switch the siren off on the setup page. If you leave it on, it sounds for 30 seconds in a power cut, and the black switch mutes it."
+    },
+    {
+      "q": "Do I lose my settings when I change the battery?",
+      "a": "No. Turn the alarm off, fit a new CR2 and turn it on again. Wi-Fi details and contacts stay stored in the device."
+    },
+    {
+      "q": "What does a Device OFFLINE message mean?",
+      "a": "The alarm has not checked in for more than 24 hours. Check your Wi-Fi and internet, then restart the alarm. A Device Startup message tells you it is back."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Risinglink FAQs",
+      "url": "https://www.risinglink.com/faqs/"
+    },
+    {
+      "title": "Power outage alarm manual",
+      "url": "https://www.risinglink.com/wp-content/uploads/2026/08/Risinglink_Power_Outage_Alarm_User_Manual_v6.pdf"
+    },
+    {
+      "title": "About Risinglink",
+      "url": "https://www.risinglink.com/about-us/"
+    },
+    {
+      "title": "Risinglink contact page",
+      "url": "https://www.risinglink.com/contact-us/"
+    }
+  ]
+}

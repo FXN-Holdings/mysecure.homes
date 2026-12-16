@@ -1,0 +1,78 @@
+{
+  "slug": "tfzba",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "A light strip name with a store on Amazon and no website that we could find. The strip is run from Surplife, an app that belongs to a separate lighting company in China.",
+  "aboutTitle": "Little is public about TFZBA",
+  "about": [
+    "The listing gives the maker as TFZBA Co.,Ltd. and stops there. We searched for that name and found no company site, support page or online manual.",
+    "The app has a clearer owner. Surplife is published by Jiangmen Zhiji Technology Co., Ltd, works with lights from many sellers, and was updated in November 2026. That matters, because the strip's scenes and timers depend on it."
+  ],
+  "facts": [
+    {
+      "label": "Maker on the listing",
+      "value": "TFZBA Co.,Ltd.",
+      "source": "https://www.amazon.com/dp/B0H7HSQ8GK"
+    },
+    {
+      "label": "App",
+      "value": "Surplife",
+      "source": "https://www.amazon.com/dp/B0H7HSQ8GK"
+    },
+    {
+      "label": "App publisher",
+      "value": "Jiangmen Zhiji Technology Co., Ltd",
+      "source": "https://apps.apple.com/us/app/surplife/id1607260535"
+    },
+    {
+      "label": "Power supply",
+      "value": "24 V, 2 A",
+      "source": "https://www.amazon.com/dp/B0H7HSQ8GK"
+    }
+  ],
+  "contactTitle": "Where to take a problem",
+  "contactIntro": "Start with the Amazon seller for anything to do with the strip, the remote or the power supply.",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "TFZBA on Amazon",
+      "value": "50-foot strip listing",
+      "url": "https://www.amazon.com/dp/B0H7HSQ8GK"
+    },
+    {
+      "type": "help",
+      "label": "Surplife app questions",
+      "value": "Surplife help center",
+      "url": "https://www.surplife.net/help/"
+    }
+  ],
+  "warranty": {
+    "text": "One year, according to the listing. With no company website to fall back on, that promise depends on the Amazon seller, so save your order details.",
+    "url": "https://www.amazon.com/dp/B0H7HSQ8GK"
+  },
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "Do I have to use the app?",
+      "a": "No. An infrared remote comes in the box and handles brightness and lighting modes. Point it at the receiver, as you would with a TV remote. The app adds custom scenes and schedules."
+    },
+    {
+      "q": "Can the strip be cut shorter?",
+      "a": "The listing says yes. Follow the printed instructions for where to cut, unplug it first, and test the full length before you do, as a cut strip is unlikely to be accepted as a return."
+    }
+  ],
+  "sources": [
+    {
+      "title": "TFZBA strip on Amazon",
+      "url": "https://www.amazon.com/dp/B0H7HSQ8GK"
+    },
+    {
+      "title": "Surplife app",
+      "url": "https://apps.apple.com/us/app/surplife/id1607260535"
+    },
+    {
+      "title": "Surplife help center",
+      "url": "https://www.surplife.net/help/"
+    }
+  ]
+}

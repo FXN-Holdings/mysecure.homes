@@ -1,0 +1,123 @@
+{
+  "slug": "anyfree",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A Hong Kong doorbell brand with a US phone number. On its own site and in its app, the doorbell listed here goes by the name Hello Doorbell Pro.",
+  "aboutTitle": "One doorbell, two names",
+  "about": [
+    "The company lists an office in Kowloon, Hong Kong. Its site links straight to the Amazon listing on this page as the gold Hello Doorbell Pro, and a silver one is sold separately. Search for Hello Doorbell, not anyfree, when you install the app.",
+    "The kit has two parts: the doorbell and a separate box that the company calls the signal station or repeater. The memory card goes into that box, so a stolen doorbell does not take your clips with it.",
+    "New accounts get 90 days of cloud storage and AI features free. After that you either pay for the plan or put a memory card in the signal station. With neither, alerts and live answering still work but nothing is recorded."
+  ],
+  "facts": [
+    {
+      "label": "Based in",
+      "value": "Kowloon, Hong Kong",
+      "source": "https://www.anyfree.com/pages/contact-us"
+    },
+    {
+      "label": "App",
+      "value": "Hello Doorbell",
+      "source": "https://www.anyfree.com/pages/faq"
+    },
+    {
+      "label": "Cloud plan",
+      "value": "Optional, 180 days of clips, two doorbells",
+      "source": "https://www.anyfree.com/pages/cloud-plan"
+    },
+    {
+      "label": "Doorbells per account",
+      "value": "Up to 5",
+      "source": "https://www.anyfree.com/pages/faq"
+    },
+    {
+      "label": "Returns",
+      "value": "30 days from delivery, buyer pays shipping",
+      "source": "https://www.anyfree.com/policies/refund-policy"
+    }
+  ],
+  "contactTitle": "Phone, email and app chat",
+  "contactIntro": "The chat inside the Hello Doorbell app is listed as open 24 hours a day. No hours are given for the phone line.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Customer service",
+      "value": "+1 800-815-1995",
+      "source": "https://www.anyfree.com/pages/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Customer service",
+      "value": "info@anyfree.com",
+      "source": "https://www.anyfree.com/pages/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "Message form",
+      "value": "anyfree contact page",
+      "url": "https://www.anyfree.com/pages/contact-us"
+    },
+    {
+      "type": "address",
+      "label": "Office",
+      "value": "2116C, 21/F, Tower A, 83 King Lam Street, Lai Chi Kok, Kowloon, Hong Kong",
+      "source": "https://www.anyfree.com/pages/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "Generally one year from purchase, for the first owner only. It applies to orders from anyfree or an authorized reseller, and you need proof of purchase. You pay to send a faulty unit in, and anyfree pays to send the replacement.",
+    "url": "https://www.anyfree.com/pages/anyfree-limited-hardware"
+  },
+  "manualsTitle": "Hello Doorbell Pro help pages",
+  "manuals": [
+    {
+      "title": "Hello Doorbell Pro support center",
+      "url": "https://www.anyfree.com/pages/hello-doorbell-pro",
+      "kind": "page",
+      "product": "anyfree-wireless-solar-doorbell-camera-with-ai-detection",
+      "note": "Guides, questions and videos"
+    },
+    {
+      "title": "Setup and troubleshooting questions",
+      "url": "https://www.anyfree.com/pages/faq",
+      "kind": "page",
+      "product": "anyfree-wireless-solar-doorbell-camera-with-ai-detection"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Will the solar panel keep it charged on its own?",
+      "a": "No. anyfree says the panel only stretches the time between charges. Expect to recharge the battery by hand, more often in winter, in shade or with many visitors."
+    },
+    {
+      "q": "How do I pair it with my phone?",
+      "a": "Install the app and create an account. Hold the side button on the signal station for 3 seconds until the green light flashes, turn on Bluetooth, and follow the app."
+    },
+    {
+      "q": "Which memory card should I buy?",
+      "a": "A microSD card of up to 128 GB, formatted as FAT32. It goes in the slot on the side of the signal station."
+    },
+    {
+      "q": "How can my family answer the door too?",
+      "a": "Each person installs the app and makes an account. Then open the menu in your own app, choose Invite Member, and enter the phone number or email they signed up with."
+    }
+  ],
+  "sources": [
+    {
+      "title": "anyfree FAQ",
+      "url": "https://www.anyfree.com/pages/faq"
+    },
+    {
+      "title": "anyfree contact page",
+      "url": "https://www.anyfree.com/pages/contact-us"
+    },
+    {
+      "title": "anyfree warranty",
+      "url": "https://www.anyfree.com/pages/anyfree-limited-hardware"
+    },
+    {
+      "title": "anyfree cloud plan",
+      "url": "https://www.anyfree.com/pages/cloud-plan"
+    }
+  ]
+}

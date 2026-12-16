@@ -1,0 +1,102 @@
+{
+  "slug": "klloque",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "KLLOQUE has no working website that we could find, but its door knob comes with a proper manual and a support email. The app it uses, Smart Life, is shared by many brands.",
+  "aboutTitle": "A lock brand with an email address and no website",
+  "about": [
+    "The address klloque.com does not load. What exists is an Amazon store, an installation guide and a service email printed several times in that guide.",
+    "The knob itself is model K10B, also listed as KLL10. It pairs with Smart Life, so your lock will sit next to any other Smart Life devices you own. Fingerprints are stored in the lock and not in the app, according to the manual."
+  ],
+  "facts": [
+    {
+      "label": "Model",
+      "value": "K10B",
+      "source": "https://m.media-amazon.com/images/I/B1lZFV8Rq2L.pdf"
+    },
+    {
+      "label": "App",
+      "value": "Smart Life",
+      "source": "https://m.media-amazon.com/images/I/B1lZFV8Rq2L.pdf"
+    },
+    {
+      "label": "Fingerprints",
+      "value": "Up to 20",
+      "source": "https://m.media-amazon.com/images/I/B1lZFV8Rq2L.pdf"
+    },
+    {
+      "label": "Fits",
+      "value": "Backset of 2-3/8 or 2-3/4 inches",
+      "source": "https://m.media-amazon.com/images/I/B1lZFV8Rq2L.pdf"
+    }
+  ],
+  "contactTitle": "Support for the K10B knob",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Customer service",
+      "value": "service@klloque.com",
+      "note": "Ask here for the installation video and include your order number",
+      "source": "https://m.media-amazon.com/images/I/B1lZFV8Rq2L.pdf"
+    },
+    {
+      "type": "marketplace",
+      "label": "Brand store",
+      "value": "KLLOQUE on Amazon",
+      "url": "https://www.amazon.com/stores/KLLOQUE/page/ECE08A3E-FDBD-465C-8257-AD9783621269"
+    }
+  ],
+  "warranty": {
+    "text": "One year. The guide asks you to scan its QR code and send the order number within 30 days to claim it, so do that when you fit the lock.",
+    "url": "https://m.media-amazon.com/images/I/B1lZFV8Rq2L.pdf"
+  },
+  "manualsTitle": "Installation and app guides",
+  "manuals": [
+    {
+      "title": "K10B installation and app manual",
+      "url": "https://m.media-amazon.com/images/I/B1lZFV8Rq2L.pdf",
+      "kind": "pdf",
+      "product": "smart-fingerprint-door-lock-silver",
+      "note": "KLLOQUE's manual, hosted by Amazon"
+    },
+    {
+      "title": "K10B tips sheet",
+      "url": "https://m.media-amazon.com/images/I/817NDLXXqNL.pdf",
+      "kind": "pdf",
+      "product": "smart-fingerprint-door-lock-silver",
+      "note": "Charging, fingerprints and lockouts"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "The battery is dead and I am outside. How do I get in?",
+      "a": "Plug a power bank into the USB-C port on the knob and use your finger as normal, or use the metal key. The manual says to use a USB-A to USB-C cable. A C-to-C cable will not work."
+    },
+    {
+      "q": "Why has the knob stopped reading any fingerprint?",
+      "a": "Five wrong tries in a row lock the reader. Wait two minutes, or open the door with the app or the key."
+    },
+    {
+      "q": "Who can open the door in privacy mode?",
+      "a": "Only the administrator's fingerprint works in that mode. Members can still use the app."
+    },
+    {
+      "q": "Can two phones control the lock at once?",
+      "a": "No. Only one app can hold the Bluetooth link, so the other person has to close Smart Life completely first."
+    }
+  ],
+  "sources": [
+    {
+      "title": "K10B manual",
+      "url": "https://m.media-amazon.com/images/I/B1lZFV8Rq2L.pdf"
+    },
+    {
+      "title": "K10B tips sheet",
+      "url": "https://m.media-amazon.com/images/I/817NDLXXqNL.pdf"
+    },
+    {
+      "title": "KLLOQUE door knob on Amazon",
+      "url": "https://www.amazon.com/dp/B0D1KFGKNF"
+    }
+  ]
+}

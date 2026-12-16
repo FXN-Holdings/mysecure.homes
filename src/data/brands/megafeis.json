@@ -1,0 +1,69 @@
+{
+  "slug": "megafeis",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "Fingerprint padlocks made by Bofei. Security researchers found serious flaws in the app for MEGAFEIS locks, so read the warning below before you rely on one.",
+  "aboutTitle": "Who makes this padlock",
+  "about": [
+    "The listing names Bofei as the manufacturer and FB50 as the model. The address megafeis.com now shows safety systems for railways and says nothing about padlocks, so it is no help to a lock owner."
+  ],
+  "facts": [
+    {
+      "label": "App tested by researchers",
+      "value": "DBD+ version 1.4.4",
+      "source": "https://nvd.nist.gov/vuln/detail/CVE-2022-45636"
+    },
+    {
+      "label": "Published flaws",
+      "value": "Four, CVE-2022-45634 to CVE-2022-45637",
+      "source": "https://github.com/ReversecLabs/megafeis-palm"
+    },
+    {
+      "label": "Severity of the unlock flaw",
+      "value": "8.1 out of 10, high",
+      "source": "https://nvd.nist.gov/vuln/detail/CVE-2022-45636"
+    }
+  ],
+  "caution": {
+    "title": "Known flaws in the MEGAFEIS app",
+    "text": "In 2023, researchers from WithSecure published four flaws in the DBD+ app. One lets an attacker unlock some models without permission, and another concerns password resets. The proven models include the FB50S. The FB50 sold here is not named, and we found no statement that the flaws were fixed. Do not use it to guard anything valuable.",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-45636"
+  },
+  "contactTitle": "Getting help with a MEGAFEIS lock",
+  "contactIntro": "We found no phone, email or support page from the maker.",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Amazon order",
+      "value": "Open the order and message the seller"
+    }
+  ],
+  "warranty": {
+    "text": "The listing states 12 months. With no maker's site to turn to, a claim goes through the seller, so keep the order record."
+  },
+  "faqs": [
+    {
+      "q": "Is the FB50 affected by the published flaws?",
+      "a": "We cannot say for certain. The researchers list the FB50S, GS40F, GS60FB and GQ10FB. The FB50 has a very similar name, so ask the seller for a clear answer in writing before you trust it."
+    },
+    {
+      "q": "Would I be safe if I only used my fingerprint?",
+      "a": "Do not assume so. The main flaw is about opening the lock without the owner's permission, and we found nothing that says skipping the app prevents it."
+    },
+    {
+      "q": "What is it still reasonable to use it for?",
+      "a": "Low-risk jobs, such as keeping a gym locker or a garden box closed. For a bike, a shed with tools or a storage unit, choose a lock without these open questions."
+    }
+  ],
+  "manuals": [],
+  "sources": [
+    {
+      "title": "CVE-2022-45636 in the US vulnerability database",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-45636"
+    },
+    {
+      "title": "Researchers' notes on MEGAFEIS locks",
+      "url": "https://github.com/ReversecLabs/megafeis-palm"
+    }
+  ]
+}

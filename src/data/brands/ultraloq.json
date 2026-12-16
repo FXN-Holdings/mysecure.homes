@@ -1,0 +1,96 @@
+{
+  "slug": "ultraloq",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "ULTRALOQ locks come from U-tec, a Silicon Valley company that now trades under the Xthings name. All three names lead to the same support line.",
+  "aboutTitle": "ULTRALOQ, U-tec and Xthings",
+  "about": [
+    "You will meet two websites, u-tec.com and ultraloq.com, and a third name, Xthings, at the foot of the second. They belong together: U-tec says it invents and makes ULTRALOQ locks, and ultraloq.com calls the lock a brand of Xthings.",
+    "The U-Bolt is a family of models, and the differences matter when you read the instructions. The version on this page pairs the basic lock with a separate Wi-Fi bridge. It is not the U-Bolt WiFi, the U-Bolt Z-Wave or the U-Bolt Pro."
+  ],
+  "facts": [
+    {
+      "label": "Parent name",
+      "value": "Xthings",
+      "source": "https://ultraloq.com/pages/contact"
+    },
+    {
+      "label": "Based in",
+      "value": "Silicon Valley",
+      "source": "https://u-tec.com/pages/about"
+    },
+    {
+      "label": "Users per lock",
+      "value": "Up to 60, one code each",
+      "source": "https://u-tec.com/products/ultraloq-u-bolt-series"
+    },
+    {
+      "label": "Batteries",
+      "value": "4 alkaline AA",
+      "source": "https://u-tec.com/products/ultraloq-u-bolt-series"
+    }
+  ],
+  "contactTitle": "Calling ULTRALOQ",
+  "contactIntro": "Have the model name ready, since several locks share the U-Bolt name.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Customer support",
+      "value": "1 (844) 439-8832",
+      "note": "Monday to Friday. The two company sites give different hours, so try 7am to 6pm Pacific, which both cover.",
+      "source": "https://ultraloq.com/pages/contact"
+    },
+    {
+      "type": "help",
+      "label": "Articles and videos",
+      "value": "ULTRALOQ help center",
+      "url": "https://support.ultraloq.com/hc/en-us"
+    }
+  ],
+  "warranty": {
+    "text": "The maker gives the U-Bolt series a lifetime warranty on mechanical parts and 18 months on the electronics.",
+    "url": "https://u-tec.com/products/ultraloq-u-bolt-series"
+  },
+  "manualsTitle": "Model details",
+  "manuals": [
+    {
+      "title": "U-Bolt Series specifications and Q&A",
+      "url": "https://u-tec.com/products/ultraloq-u-bolt-series",
+      "kind": "page",
+      "product": "ultraloq-u-bolt-smart-lock-with-wifi-bridge-keypad",
+      "note": "Compares the four U-Bolt versions; look for U-Bolt + Bridge"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What happens when the batteries die?",
+      "a": "Use the metal backup key. The lock warns you first: the red light flashes three times with three beeps when you use it, and the app shows a low battery alert. Keep a key somewhere outside the house."
+    },
+    {
+      "q": "Can this version tell me if the door was left open?",
+      "a": "No. Door status needs the U-Bolt WiFi or the Z-Wave model. The U-Bolt with bridge locks itself on a timer you set, whether or not the door is shut."
+    },
+    {
+      "q": "My door is thicker than usual. Will it fit?",
+      "a": "For doors between 1 3/4 and 2 1/4 inches, the maker asks you to order its thick door kit."
+    }
+  ],
+  "sources": [
+    {
+      "title": "U-Bolt Series product page",
+      "url": "https://u-tec.com/products/ultraloq-u-bolt-series"
+    },
+    {
+      "title": "ULTRALOQ contact page",
+      "url": "https://ultraloq.com/pages/contact"
+    },
+    {
+      "title": "About U-tec",
+      "url": "https://u-tec.com/pages/about"
+    },
+    {
+      "title": "U-tec contact page",
+      "url": "https://u-tec.com/pages/contact"
+    }
+  ]
+}

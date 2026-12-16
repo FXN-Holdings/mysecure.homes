@@ -1,0 +1,103 @@
+{
+  "slug": "comfort-zone",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Heaters, fans and air conditioners now sold by Mr. Brands. The brand changed hands in June 2023, and that date decides who handles a claim.",
+  "aboutTitle": "New owner since 2023",
+  "about": [
+    "Mr. Brands LLC, a company that sells goods under licensed names such as Simoniz, took over Comfort Zone in June 2023. It says it cannot process warranty claims for orders placed before then.",
+    "Some pages have not caught up with the change. The refund policy on the Comfort Zone site still names World and Main, so go by the support address below. The site at comfortzone.com belongs to a different company that makes calming products for cats and dogs."
+  ],
+  "facts": [
+    {
+      "label": "Owner",
+      "value": "Mr. Brands LLC",
+      "source": "https://www.comfortzoneproducts.com/blogs/news/comfort-zone-brand-update"
+    },
+    {
+      "label": "Spare parts",
+      "value": "Not sold",
+      "source": "https://www.comfortzoneproducts.com/pages/faq"
+    },
+    {
+      "label": "Cooling unit modes",
+      "value": "Cool, Dry, Fan and Auto",
+      "source": "https://www.comfortzoneproducts.com/products/comfort-zone-8-000-btu-window-mounted-smart-wi-fi-room-air-conditioner-with-remote-control"
+    }
+  ],
+  "contactTitle": "Reaching Comfort Zone support",
+  "contactIntro": "Support runs on email and an online request form. No phone number is published on the site.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Consumer support",
+      "value": "consumersupport@mrbrands.com",
+      "source": "https://www.comfortzoneproducts.com/pages/owners-manuals"
+    },
+    {
+      "type": "form",
+      "label": "Support request",
+      "value": "Send a request to Comfort Zone",
+      "url": "https://support.comfortzoneproducts.com/hc/en-us/requests/new",
+      "source": "https://www.comfortzoneproducts.com/pages/faq"
+    },
+    {
+      "type": "help",
+      "label": "Common questions",
+      "value": "Comfort Zone FAQ",
+      "url": "https://www.comfortzoneproducts.com/pages/faq"
+    }
+  ],
+  "warranty": {
+    "text": "One year from purchase on all products, and you need the sales receipt. Claims and returns start with the online request form.",
+    "url": "https://www.comfortzoneproducts.com/pages/faq"
+  },
+  "manualsTitle": "CZ12758 information",
+  "manuals": [
+    {
+      "title": "CZ12758 product page",
+      "url": "https://www.comfortzoneproducts.com/products/comfort-zone-8-000-btu-window-mounted-smart-wi-fi-room-air-conditioner-with-remote-control",
+      "kind": "page",
+      "product": "comfort-zone-cz12758-smart-wi-fi-window-air-conditioner-8-000-btu",
+      "note": "Modes, timer and sleep settings"
+    },
+    {
+      "title": "Comfort Zone owner's manuals",
+      "url": "https://www.comfortzoneproducts.com/pages/owners-manuals",
+      "kind": "page",
+      "note": "We did not find the CZ12758 manual online. Email support to ask for it."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does Sleep mode do on the CZ12758?",
+      "a": "It dims the display and lets the set temperature climb in small steps every 30 to 60 minutes, up to about 81 or 82 degrees. If you wake up warm at night, use Cool mode with a fixed temperature instead."
+    },
+    {
+      "q": "My unit was bought in 2022. Who covers it?",
+      "a": "Not the present owner. Mr. Brands does not take warranty claims for orders from before June 2023, so ask the retailer, or check whether your credit card adds cover."
+    },
+    {
+      "q": "Can I order a replacement filter or remote?",
+      "a": "Comfort Zone says it does not sell replacement parts. Keep the remote, brackets and side panels together when you store the unit for winter."
+    },
+    {
+      "q": "Is there a fee for sending one back?",
+      "a": "There can be. On orders from Comfort Zone's own site, returns are open for 30 days and if the product is not defective you can be charged a 20 percent restocking fee plus the original shipping. Other stores set their own rules."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Comfort Zone brand update",
+      "url": "https://www.comfortzoneproducts.com/blogs/news/comfort-zone-brand-update"
+    },
+    {
+      "title": "Comfort Zone FAQ",
+      "url": "https://www.comfortzoneproducts.com/pages/faq"
+    },
+    {
+      "title": "CZ12758 product page",
+      "url": "https://www.comfortzoneproducts.com/products/comfort-zone-8-000-btu-window-mounted-smart-wi-fi-room-air-conditioner-with-remote-control"
+    }
+  ]
+}

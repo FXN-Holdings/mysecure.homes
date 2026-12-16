@@ -1,0 +1,133 @@
+{
+  "slug": "heiman",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Heiman is a Chinese fire alarm maker that has been in business since 2005. It has a separate support email for Amazon buyers and posts the S1-R manuals online.",
+  "aboutTitle": "A fire alarm factory in Shenzhen",
+  "about": [
+    "Shenzhen Heiman Technology makes smoke, carbon monoxide and heat alarms, along with smart home sensors. It was founded in 2005, is based in Shenzhen, China, and also has a factory in Vietnam.",
+    "The S1-R belongs to a family of near-identical alarms, so read the last letter with care. S1-R is the one that links by radio. S1-S has no radio at all, S1-W uses Wi-Fi, and S1-M is the Matter version. One shared user manual covers them, and a second manual explains linking the S1-R."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "2005, Shenzhen, China",
+      "source": "https://www.heimantech.com/aboutus/"
+    },
+    {
+      "label": "S1-R battery",
+      "value": "One replaceable CR123A",
+      "source": "https://support.heimanhome.com/products/common/upload/2026/10/23/20261023161933x9.pdf"
+    },
+    {
+      "label": "Stated battery life",
+      "value": "8.3 years",
+      "source": "https://www.heimantech.com/product/heiman-photoelectric-smoke-alarm-s1-r-915-mhz-wireless-interconnection"
+    },
+    {
+      "label": "Link radio",
+      "value": "915 MHz",
+      "source": "https://www.heimantech.com/product/heiman-photoelectric-smoke-alarm-s1-r-915-mhz-wireless-interconnection"
+    },
+    {
+      "label": "Replace the alarm",
+      "value": "10 years after purchase",
+      "source": "https://support.heimanhome.com/products/common/upload/2026/10/23/20261023161933x9.pdf"
+    }
+  ],
+  "contactTitle": "Support for alarms bought on Amazon",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Amazon store after-sales",
+      "value": "support@heimanhome.com",
+      "source": "https://www.heimantech.com/contactus/"
+    },
+    {
+      "type": "email",
+      "label": "General and complaints",
+      "value": "inquiry@heiman.com.cn",
+      "source": "https://www.heimantech.com/contactus/"
+    },
+    {
+      "type": "phone",
+      "label": "Head office, China",
+      "value": "+86-0755-84193930",
+      "source": "https://www.heimantech.com/contactus/"
+    },
+    {
+      "type": "help",
+      "label": "Manual library",
+      "value": "Heiman support site",
+      "url": "https://support.heimanhome.com/products/"
+    }
+  ],
+  "manualsTitle": "S1-R user and linking manuals",
+  "manuals": [
+    {
+      "title": "S1 series user manual",
+      "url": "https://support.heimanhome.com/products/common/upload/2026/10/23/20261023161933x9.pdf",
+      "kind": "pdf",
+      "product": "heiman-s1-r-wireless-interconnected-smoke-alarm-3-pack",
+      "note": "Placement, weekly test, chirps and battery"
+    },
+    {
+      "title": "S1-R network manual",
+      "url": "https://support.heimanhome.com/products/common/upload/2026/03/02/20260302144920lz.pdf",
+      "kind": "pdf",
+      "product": "heiman-s1-r-wireless-interconnected-smoke-alarm-3-pack",
+      "note": "Linking alarms with or without a gateway"
+    },
+    {
+      "title": "S1-R support page",
+      "url": "https://support.heimanhome.com/products/101021589",
+      "kind": "page",
+      "product": "heiman-s1-r-wireless-interconnected-smoke-alarm-3-pack",
+      "note": "Also in French and Spanish, with a linking video"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I link S1-R alarms without a hub?",
+      "a": "On one alarm, press the reset button three times within 2 seconds, then hold it for 1 second. Its green light flashes slowly. On each of the others, hold reset for 5 seconds until you hear a beep. Pairing mode ends after a minute."
+    },
+    {
+      "q": "How do I check that all the alarms are linked?",
+      "a": "Hold the test button on any one for more than a second. Every alarm in the group should sound. If one stays quiet, move it closer to the others or link it again."
+    },
+    {
+      "q": "What do the different chirps mean?",
+      "a": "One beep about every 54 seconds is a low battery. Two beeps mean a fault, and three beeps with a yellow light mean the alarm has reached the end of its life. Replace the alarm for either of those."
+    },
+    {
+      "q": "Does the S1-R have a phone app?",
+      "a": "Only with a Heiman gateway such as the WS3GW-R, which brings alerts to the Heiman Home app. The alarms sound together without it."
+    },
+    {
+      "q": "Can I quiet a cooking alarm?",
+      "a": "Press the Test/Hush button for about 10 minutes of quiet. Make sure there is no fire first. If the smoke is heavy, the alarm keeps sounding."
+    }
+  ],
+  "sources": [
+    {
+      "title": "S1-R product page",
+      "url": "https://www.heimantech.com/product/heiman-photoelectric-smoke-alarm-s1-r-915-mhz-wireless-interconnection"
+    },
+    {
+      "title": "Heiman contact page",
+      "url": "https://www.heimantech.com/contactus/"
+    },
+    {
+      "title": "Heiman company profile",
+      "url": "https://www.heimantech.com/aboutus/"
+    },
+    {
+      "title": "S1-R user manual",
+      "url": "https://support.heimanhome.com/products/common/upload/2026/10/23/20261023161933x9.pdf"
+    },
+    {
+      "title": "S1-R linking manual",
+      "url": "https://support.heimanhome.com/products/common/upload/2026/03/02/20260302144920lz.pdf"
+    }
+  ]
+}

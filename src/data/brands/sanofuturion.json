@@ -1,0 +1,74 @@
+{
+  "slug": "sanofuturion",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "Sanofuturion sells smart plugs and sensors on Amazon under the seller name SanoFutur. No brand website turned up when we looked.",
+  "aboutTitle": "An Amazon store brand with few details",
+  "about": [
+    "The only place we found this brand is its Amazon store, which shows plugs, motion sensors, lights and controllers. We found no company address, history or manual online.",
+    "The plug’s own listing uses three model names: WHM01, WHM02 and ET01. If you ask for help or look up the safety papers, quote what is printed on the plug itself. The listing gives its FCC ID as 2A67O-ET01."
+  ],
+  "facts": [
+    {
+      "label": "Seller name",
+      "value": "SanoFutur",
+      "source": "https://www.amazon.com/dp/B0F9FVF25Q"
+    },
+    {
+      "label": "App",
+      "value": "Smart Life",
+      "source": "https://www.amazon.com/dp/B0F9FVF25Q"
+    },
+    {
+      "label": "Warranty",
+      "value": "24 months from delivery",
+      "source": "https://www.amazon.com/dp/B0F9FVF25Q"
+    },
+    {
+      "label": "FCC ID",
+      "value": "2A67O-ET01",
+      "source": "https://www.amazon.com/dp/B0F9FVF25Q"
+    }
+  ],
+  "contactTitle": "Support for Sanofuturion plugs",
+  "contactIntro": "The listing tells buyers to write through Amazon or use a support email, but it does not show the address. Amazon messages are the safer bet, as they keep a record.",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Sanofuturion store on Amazon",
+      "value": "amazon.com/stores/SanofuturionSmart",
+      "url": "https://www.amazon.com/stores/SanofuturionSmart/page/BF12B699-B219-4A69-B9D2-F03933A8B303"
+    },
+    {
+      "type": "help",
+      "label": "Smart Life, the app for these plugs",
+      "value": "Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.tuya.smartlife&hl=en_US"
+    }
+  ],
+  "warranty": {
+    "text": "Cover lasts 24 months and starts on the delivery date. It is for mechanical and electrical faults that appear in normal use.",
+    "url": "https://www.amazon.com/dp/B0F9FVF25Q"
+  },
+  "faqs": [
+    {
+      "q": "How do I put a Sanofuturion plug in pairing mode?",
+      "a": "Press and hold its button for more than 5 seconds. When the light blinks quickly, open Smart Life, choose Add Device, then Socket Wi-Fi, and type in your 2.4 GHz Wi-Fi password."
+    },
+    {
+      "q": "Is there a printed guide for the plug?",
+      "a": "A user manual is listed as part of the package. We did not find a PDF copy, so take a photo of the pages before you throw out the box."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sanofuturion smart plug on Amazon",
+      "url": "https://www.amazon.com/dp/B0F9FVF25Q"
+    },
+    {
+      "title": "Smart Life app on Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.tuya.smartlife&hl=en_US"
+    }
+  ],
+  "manuals": []
+}

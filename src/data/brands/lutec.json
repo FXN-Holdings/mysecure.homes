@@ -1,0 +1,133 @@
+{
+  "slug": "lutec",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "LUTEC makes only lighting, chiefly for outdoors. It is the house brand of Ningbo UTEC Electric in China, and US buyers have a service office in North Carolina.",
+  "aboutTitle": "From die-cast aluminum to floodlights",
+  "about": [
+    "The company began as an aluminum die-casting factory and learned outdoor lighting by making bulkhead lights and garden lanterns. Its first exports left in 1996. For years it built lights for other brands, then launched LUTEC as its own in 2010.",
+    "The main website is written for Europe, so some of what you read there does not apply in the US. The clearest case is the five-year guarantee, which covers lights bought in the European Union, Switzerland or the UK."
+  ],
+  "facts": [
+    {
+      "label": "Owner",
+      "value": "Ningbo UTEC Electric Co., Ltd",
+      "source": "https://www.lutec.com/contactus"
+    },
+    {
+      "label": "Head office",
+      "value": "Yuyao, Zhejiang, China",
+      "source": "https://www.lutec.com/contactus"
+    },
+    {
+      "label": "US company",
+      "value": "LUTEC USA LLC",
+      "source": "https://m.media-amazon.com/images/I/A1hrNnTU0uL.pdf"
+    },
+    {
+      "label": "Brand launched",
+      "value": "2010",
+      "source": "https://www.lutec.com/about"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "1996",
+      "text": "First export shipment",
+      "source": "https://www.lutec.com/about"
+    },
+    {
+      "year": "2001",
+      "text": "New factory opens in Yuyao",
+      "source": "https://www.lutec.com/about"
+    },
+    {
+      "year": "2010",
+      "text": "LUTEC brand launched with LED and solar lights",
+      "source": "https://www.lutec.com/about"
+    },
+    {
+      "year": "2012",
+      "text": "Second factory opens",
+      "source": "https://www.lutec.com/about"
+    }
+  ],
+  "contactTitle": "US customer service",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "LUTEC USA",
+      "value": "877-714-8669",
+      "note": "Monday to Friday, 9am to 5pm EST",
+      "source": "https://m.media-amazon.com/images/I/A1hrNnTU0uL.pdf"
+    },
+    {
+      "type": "email",
+      "label": "Support, including Amazon orders",
+      "value": "support@lutec.com",
+      "source": "https://www.lutec.com/contactus"
+    },
+    {
+      "type": "address",
+      "label": "LUTEC USA LLC",
+      "value": "149B Houston Rd, Troutman, NC 28166",
+      "source": "https://m.media-amazon.com/images/I/A1hrNnTU0uL.pdf"
+    }
+  ],
+  "warranty": {
+    "text": "The US listing gives a three-year limited warranty. The longer guarantee on lutec.com is for European purchases. Call the US office with your receipt to claim.",
+    "url": "https://www.amazon.com/dp/B0BBVWRHSR"
+  },
+  "manualsTitle": "Installation manual",
+  "manuals": [
+    {
+      "title": "Three-head security light, 7632801053 and 7632801012",
+      "url": "https://m.media-amazon.com/images/I/A1hrNnTU0uL.pdf",
+      "kind": "pdf",
+      "product": "lutec-72w-led-security-lights-motion-sensor-outdoor",
+      "note": "English, French and Spanish"
+    },
+    {
+      "title": "LUTEC manual search",
+      "url": "https://www.lutec.com/support/manuals",
+      "kind": "page",
+      "note": "Other models, by number"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I keep the light on without any movement?",
+      "a": "Yes. With the light on, flip the wall switch off and on twice within 3 seconds. It stays lit for about six hours, or until you switch it off for more than 3 seconds."
+    },
+    {
+      "q": "What is the D2D setting?",
+      "a": "Dusk to dawn. The light glows low all night and goes to full brightness when something moves. In that setting the sensor stays on its longest range, 39 to 69 feet."
+    },
+    {
+      "q": "Which way should the sensor controls point?",
+      "a": "Toward the ground once the light is up. The manual warns that water can get in and cause a shock risk otherwise. It also says not to wire the light to a dimmer or timer."
+    }
+  ],
+  "sources": [
+    {
+      "title": "LUTEC installation manual",
+      "url": "https://m.media-amazon.com/images/I/A1hrNnTU0uL.pdf"
+    },
+    {
+      "title": "LUTEC contact page",
+      "url": "https://www.lutec.com/contactus"
+    },
+    {
+      "title": "About LUTEC",
+      "url": "https://www.lutec.com/about"
+    },
+    {
+      "title": "LUTEC warranty conditions",
+      "url": "https://www.lutec.com/warranty"
+    },
+    {
+      "title": "Amazon listing",
+      "url": "https://www.amazon.com/dp/B0BBVWRHSR"
+    }
+  ]
+}

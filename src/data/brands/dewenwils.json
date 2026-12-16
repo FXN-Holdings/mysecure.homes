@@ -1,0 +1,94 @@
+{
+  "slug": "dewenwils",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "DEWENWILS makes plugs, timers and lighting controls. Its Matter smart plug will not finish setup without a Matter controller such as an Echo speaker, a HomePod or a SmartThings hub.",
+  "aboutTitle": "Who sells DEWENWILS products",
+  "about": [
+    "On Amazon the seller behind the DEWENWILS store is registered as Dewenwils Network Technology Co., Ltd. The brand also has its own web store at dewenwils.com, and the plug itself is made in China.",
+    "The company publishes a phone app, but the guide for this Matter plug never asks you to use it. You add the plug straight to Alexa, Apple Home, Google Home or SmartThings with the code printed on it."
+  ],
+  "facts": [
+    {
+      "label": "Seller",
+      "value": "Dewenwils Network Technology Co., Ltd",
+      "source": "https://www.amazon.com/sp?seller=A33V0LA7KRMN9P"
+    },
+    {
+      "label": "Needs",
+      "value": "A Matter controller",
+      "source": "https://m.media-amazon.com/images/I/A1QoqXJhqJL.pdf"
+    },
+    {
+      "label": "Highest load",
+      "value": "15 A, 1,800 W",
+      "source": "https://m.media-amazon.com/images/I/A1QoqXJhqJL.pdf"
+    },
+    {
+      "label": "Old-style bulbs",
+      "value": "8 A",
+      "source": "https://m.media-amazon.com/images/I/A1QoqXJhqJL.pdf"
+    },
+    {
+      "label": "Plug size",
+      "value": "2.6 x 1.5 x 1.6 in",
+      "source": "https://m.media-amazon.com/images/I/A1QoqXJhqJL.pdf"
+    }
+  ],
+  "contactTitle": "How to reach DEWENWILS",
+  "contactIntro": "The guide says to contact customer service but prints no phone number or email. If you bought on Amazon, message the seller from your order and include your name and order number.",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Seller page on Amazon",
+      "value": "Dewenwils",
+      "url": "https://www.amazon.com/sp?seller=A33V0LA7KRMN9P"
+    }
+  ],
+  "warranty": {
+    "text": "One year from purchase for faults in materials and workmanship. Misuse and wrong installation are not covered.",
+    "url": "https://m.media-amazon.com/images/I/A1QoqXJhqJL.pdf"
+  },
+  "manualsTitle": "Matter plug guide",
+  "manuals": [
+    {
+      "title": "DEWENWILS Matter smart plug guide",
+      "url": "https://m.media-amazon.com/images/I/A1QoqXJhqJL.pdf",
+      "kind": "pdf",
+      "product": "dewenwils-hwsp02m2-matter-smart-plug-2-pack",
+      "note": "Linked from the Amazon listing. Steps for Alexa, Apple, Google and SmartThings"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "The plug stopped showing up during setup. Why?",
+      "a": "Pairing mode only lasts five minutes. Unplug it and plug it back in to start the clock again, or hold the button for more than five seconds until the red light blinks slowly."
+    },
+    {
+      "q": "Can I use it in Alexa and Apple Home at once?",
+      "a": "Yes, but the printed code only works for the first app. Open the settings for the plug in that app, choose device sharing, and enter the new code in the second app. These codes run out fast: 3 minutes in Google Home, 5 in Apple Home, 15 in Alexa and SmartThings."
+    },
+    {
+      "q": "My router is fine, but Matter setup still fails. What else can I check?",
+      "a": "Make sure IPv6 is turned on in the router, and that your phone and your Matter hub are both on the 2.4 GHz network. Then update the hub and restart the phone."
+    },
+    {
+      "q": "Is it safe to plug it into a power strip?",
+      "a": "No. The guide warns against plugging it into a strip, an extension cord or another smart plug. Use a wall outlet in a dry indoor spot."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DEWENWILS Matter plug guide",
+      "url": "https://m.media-amazon.com/images/I/A1QoqXJhqJL.pdf"
+    },
+    {
+      "title": "DEWENWILS plug on Amazon",
+      "url": "https://www.amazon.com/dp/B0FX3NSNCJ"
+    },
+    {
+      "title": "DEWENWILS Amazon seller profile",
+      "url": "https://www.amazon.com/sp?seller=A33V0LA7KRMN9P"
+    }
+  ]
+}

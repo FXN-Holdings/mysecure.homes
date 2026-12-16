@@ -1,0 +1,89 @@
+{
+  "slug": "tolviviov",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "tolviviov alarm kits are sold through Amazon, and that is where real support comes from. The website using the brand name lists a made-up phone number and address.",
+  "aboutTitle": "What we could find out about tolviviov",
+  "about": [
+    "The listings name Daping as the manufacturer. That matches Shenzhen Daping Computer Co., Ltd, which publishes a smart home app called AGSHOME. An owner's review also names AGSHOME as the app for the alarm. Your printed guide has the final word on which app to install.",
+    "There is a site at tolviviov.com, but treat it with care. It sends shoppers to Amazon through referral links, and its contact details are filler text: a 555 phone number and a street in \"Tech City\". We have left those out."
+  ],
+  "facts": [
+    {
+      "label": "Manufacturer on the listing",
+      "value": "Daping",
+      "source": "https://www.amazon.com/dp/B0CZLL7BPT"
+    },
+    {
+      "label": "Most sensors per base",
+      "value": "20",
+      "source": "https://www.amazon.com/dp/B08LKXCL65"
+    },
+    {
+      "label": "Most remotes and keypads",
+      "value": "5",
+      "source": "https://www.amazon.com/dp/B08LKXCL65"
+    },
+    {
+      "label": "Backup battery",
+      "value": "8 hours",
+      "source": "https://www.amazon.com/dp/B08LKXCL65"
+    }
+  ],
+  "contactTitle": "Getting support for a tolviviov alarm",
+  "contactIntro": "Find the kit under Your Orders on Amazon and use the option to contact the seller. Do it inside the return window if a sensor will not pair.",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Seller on Amazon",
+      "value": "tolviviov Direct",
+      "url": "https://www.amazon.com/sp?seller=AMEYGMZN0DBBJ"
+    }
+  ],
+  "manualsTitle": "Keypad instructions",
+  "manuals": [
+    {
+      "title": "Keypad user manual",
+      "url": "https://m.media-amazon.com/images/I/C1N2w-Qx4sS.pdf",
+      "kind": "pdf",
+      "product": "15-piece-wifi-home-security-system",
+      "note": "Linked from other tolviviov listings. We found no online copy of the base station guide."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the default code on the keypad?",
+      "a": "It is 0000 for everyday use and 000000 for the admin code. Change both on the first day. Enter the admin code and the check mark, then 1 plus a new four-digit code and the check mark. Use 2 plus six digits for a new admin code."
+    },
+    {
+      "q": "How do I pair a keypad with the base station?",
+      "a": "In the app, open Accessories, then Remotes, and tap Add. When the base beeps, hold the panic button on the keypad for three seconds. One beep confirms it."
+    },
+    {
+      "q": "Will the alarm work in a power cut?",
+      "a": "The base has a backup battery rated for eight hours. It is for emergencies only, and the base should stay plugged in the rest of the time. Phone alerts also need your router to have power."
+    },
+    {
+      "q": "Can I add more door sensors later?",
+      "a": "Yes, up to 20 sensors on one base. Motion and water sensors count toward that number."
+    }
+  ],
+  "sources": [
+    {
+      "title": "tolviviov 15-piece kit on Amazon",
+      "url": "https://www.amazon.com/dp/B0CZLL7BPT"
+    },
+    {
+      "title": "tolviviov 8-piece kit on Amazon",
+      "url": "https://www.amazon.com/dp/B08LKXCL65"
+    },
+    {
+      "title": "tolviviov keypad manual",
+      "url": "https://m.media-amazon.com/images/I/C1N2w-Qx4sS.pdf"
+    },
+    {
+      "title": "AGSHOME app",
+      "url": "https://apps.apple.com/us/app/agshome/id1601916513"
+    }
+  ]
+}

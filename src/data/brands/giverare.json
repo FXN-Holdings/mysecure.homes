@@ -1,0 +1,73 @@
+{
+  "slug": "giverare",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "GIVERARE names itself as the maker of this padlock but gives no company details. Its Amazon store is the only official presence we could find.",
+  "aboutTitle": "What the listing leaves out",
+  "about": [
+    "There is no manual to download, no stated warranty and no support address on the Amazon page for the FPL-JZ01. The web address giverare.com is up for sale, so treat any site that appears there later with care.",
+    "That makes the paper instructions worth keeping. Photograph them along with your order number, because you will need the setup steps again if you ever want to change who can open the lock."
+  ],
+  "facts": [
+    {
+      "label": "Battery",
+      "value": "140 mAh, rechargeable by USB",
+      "source": "https://www.amazon.com/dp/B0FQJHLGB4"
+    },
+    {
+      "label": "Standby time claimed",
+      "value": "6 months",
+      "source": "https://www.amazon.com/dp/B0FQJHLGB4"
+    },
+    {
+      "label": "Fingerprints",
+      "value": "2 administrators and 28 users",
+      "source": "https://www.amazon.com/dp/B0FQJHLGB4"
+    },
+    {
+      "label": "Body",
+      "value": "Zinc alloy, 3 x 1.8 x 0.5 inches",
+      "source": "https://www.amazon.com/dp/B0FQJHLGB4"
+    }
+  ],
+  "contactTitle": "Ask through the Amazon store",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Brand store",
+      "value": "GIVERARE on Amazon",
+      "url": "https://www.amazon.com/stores/GIVERARE/page/9C890821-EDFF-4690-93EA-F9BA036CE67D"
+    },
+    {
+      "type": "marketplace",
+      "label": "Padlock listing",
+      "value": "Model FPL-JZ01",
+      "url": "https://www.amazon.com/dp/B0FQJHLGB4"
+    }
+  ],
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "What does a red light mean when I touch the sensor?",
+      "a": "The battery is low. Charge the lock over USB soon, since it has no key to fall back on."
+    },
+    {
+      "q": "Who can add or remove people?",
+      "a": "The lock has two administrator prints and 28 user prints. Decide who the administrators are before you enroll anyone, and make one of them someone who is usually around."
+    },
+    {
+      "q": "What should I check in the first week?",
+      "a": "Try every enrolled finger several times, with dry and damp hands. Then run the lock on something unimportant. If it misreads often, return it while your Amazon return window is open."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GIVERARE FPL-JZ01 on Amazon",
+      "url": "https://www.amazon.com/dp/B0FQJHLGB4"
+    },
+    {
+      "title": "GIVERARE store on Amazon",
+      "url": "https://www.amazon.com/stores/GIVERARE/page/9C890821-EDFF-4690-93EA-F9BA036CE67D"
+    }
+  ]
+}

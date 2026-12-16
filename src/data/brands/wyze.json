@@ -1,0 +1,197 @@
+{
+  "slug": "wyze",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Low-cost cameras, doorbells and locks from Kirkland, Washington, all run from one app. Plug-in cameras can record to a microSD card, and the support team works seven days a week.",
+  "aboutTitle": "Started by former Amazon staff in 2017",
+  "about": [
+    "Four co-founders set up Wyze in Seattle in July 2017, and its first camera went on sale that October. The company is still private and now works from Kirkland, Washington. Plugs, bulbs and sensors followed in 2019, a doorbell and a home monitoring service in 2020, and fingerprint and palm locks after that.",
+    "Wyze has had privacy failures that a camera buyer should know about. A server leak in 2019 exposed details of roughly 2.4 million customers. In February 2024, about 13,000 customers were shown images from other people's homes. Wyze added more security testing afterward, and in 2025 it introduced VerifiedView, which ties each image and video to the account that owns it and refuses requests that do not match.",
+    "The locks handle biometric data differently from the cameras. Wyze says Palm Lock scans are encrypted and kept on the lock itself, and that they are never uploaded."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "July 2017, Seattle",
+      "source": "https://en.wikipedia.org/wiki/Wyze_Labs"
+    },
+    {
+      "label": "Company",
+      "value": "Wyze Labs, Inc. (private)",
+      "source": "https://en.wikipedia.org/wiki/Wyze_Labs"
+    },
+    {
+      "label": "Office",
+      "value": "Kirkland, Washington",
+      "source": "https://www.wyze.com/policies/contact-information"
+    },
+    {
+      "label": "App",
+      "value": "Wyze, for Android and iOS",
+      "source": "https://www.wyze.com/products/wyze-cam-v4"
+    },
+    {
+      "label": "Voice assistants",
+      "value": "Alexa and Google Assistant (Cam v4)",
+      "source": "https://www.wyze.com/products/wyze-cam-v4"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2017",
+      "text": "Wyze is incorporated in July and releases its first camera in October.",
+      "source": "https://en.wikipedia.org/wiki/Wyze_Labs"
+    },
+    {
+      "year": "2020",
+      "text": "The first video doorbell and the Wyze Home Monitoring service arrive.",
+      "source": "https://en.wikipedia.org/wiki/Wyze_Labs"
+    },
+    {
+      "year": "2023",
+      "text": "Cam OG and the weather-resistant Cam Pan v3 go on sale.",
+      "source": "https://en.wikipedia.org/wiki/Wyze_Labs"
+    },
+    {
+      "year": "2024",
+      "text": "About 13,000 customers see images from other homes in February. Cam v4 launches in March.",
+      "source": "https://en.wikipedia.org/wiki/Wyze_Labs"
+    },
+    {
+      "year": "2025",
+      "text": "VerifiedView starts checking that video belongs to the account asking for it.",
+      "source": "https://en.wikipedia.org/wiki/Wyze_Labs"
+    }
+  ],
+  "caution": {
+    "title": "Recall of the Solar Cam Pan, June 2026",
+    "text": "None of the products on this page are included. Wyze recalled about 321,000 white Solar Cam Pan cameras, model WYZESCPWH, because following the original assembly instructions can lead to a fire. If you have one, stop using it and check it on Wyze's recall page, or call 888-832-7226 on weekdays from 8am to 6pm CT.",
+    "url": "https://www.wyze.com/pages/scprecall"
+  },
+  "notesTitle": "Choosing between Wyze cameras, doorbells and locks",
+  "notes": [
+    "For cameras, start with resolution and coverage. The Cam OG two-pack is the basic 1080p choice for two fixed spots. Cam v4 records in 2.5K and adds a siren and spotlight. Cam Pan v3 turns and tilts, so one camera can follow movement across a room or yard. All three need a power outlet. At the front door, the Battery Video Doorbell gives you one tall view, while the Duo adds a second camera aimed at packages and comes with a chime.",
+    "Both locks are Wi-Fi deadbolts with a keypad, auto-lock and a backup key. The Palm Lock opens when you hold your hand near it and runs on a rechargeable pack with a second battery behind it. The Lock Bolt v2 reads a fingerprint and uses eight AA batteries, which are easier to replace in a hurry. Skip the entry sensors unless you own the Wyze home security kit, because they cannot connect without its hub."
+  ],
+  "contactTitle": "Get hold of Wyze support",
+  "contactIntro": "Support runs through the help center, where you can open a chat or a ticket. Wyze asks for a ticket, with proof of purchase, for any warranty claim.",
+  "contacts": [
+    {
+      "type": "chat",
+      "label": "Chat or support ticket",
+      "value": "Wyze Help Center",
+      "url": "https://support.wyze.com/hc/en-us"
+    },
+    {
+      "type": "hours",
+      "label": "Support hours",
+      "value": "Monday to Friday 6am to 6pm PT, weekends 8am to 4pm PT",
+      "source": "https://www.wyze.com/policies/contact-information"
+    },
+    {
+      "type": "help",
+      "label": "Returns, orders and community links",
+      "value": "Wyze contact page",
+      "url": "https://www.wyze.com/policies/contact-information"
+    },
+    {
+      "type": "address",
+      "label": "Office",
+      "value": "8815 122nd Ave NE, Suite #201, Kirkland, Washington 98033",
+      "source": "https://www.wyze.com/policies/contact-information"
+    }
+  ],
+  "warranty": {
+    "text": "One year when you buy from an authorized retailer. Products bought on wyze.com since January 1, 2026 get 18 months. Cover is for the original buyer only, and you need proof of purchase.",
+    "url": "https://www.wyze.com/policies/refund-policy"
+  },
+  "manualsTitle": "Setup steps and specs on Wyze's product pages",
+  "manuals": [
+    {
+      "title": "Palm Lock installation, setup and calibration",
+      "url": "https://www.wyze.com/products/wyze-palm-lock",
+      "kind": "page",
+      "product": "wyze-palm-lock-with-biometric-recognition"
+    },
+    {
+      "title": "Lock Bolt v2 installation, setup and calibration",
+      "url": "https://www.wyze.com/products/wyze-lock-bolt-v2",
+      "kind": "page",
+      "product": "wyze-auto-lock-bolt-v2-fingerprint-smart-deadbolt"
+    },
+    {
+      "title": "Battery Video Doorbell specs and questions",
+      "url": "https://www.wyze.com/products/wyze-battery-video-doorbell",
+      "kind": "page",
+      "product": "wyze-wireless-video-doorbell-camera-with-night-vision"
+    },
+    {
+      "title": "Duo Cam Doorbell installation and setup",
+      "url": "https://www.wyze.com/products/wyze-duo-cam-doorbell",
+      "kind": "page",
+      "product": "wyze-video-doorbell-duo-wireless-with-chime"
+    },
+    {
+      "title": "Cam v4 setup and reset steps",
+      "url": "https://www.wyze.com/products/wyze-cam-v4",
+      "kind": "page",
+      "product": "wyze-cam-v4-2-5k-indoor-outdoor-security-camera"
+    },
+    {
+      "title": "Cam Pan v3 setup steps",
+      "url": "https://www.wyze.com/products/wyze-cam-pan-v3",
+      "kind": "page",
+      "product": "wyze-cam-pan-v3-indoor-outdoor-security-camera"
+    },
+    {
+      "title": "Cam OG specs and questions",
+      "url": "https://www.wyze.com/products/wyze-cam-og",
+      "kind": "page",
+      "product": "wyze-cam-og-1080p-wi-fi-security-camera-2-pack"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I use a Wyze camera without paying for Cam Plus?",
+      "a": "You can record to a microSD card instead, sold separately. Wyze's product pages list cards up to 256 GB for the cameras and both doorbells here. A paid plan adds 14 days of cloud storage and smarter alerts. The doorbells only record nonstop to a card when they are hardwired."
+    },
+    {
+      "q": "Where is the reset step on a Wyze lock?",
+      "a": "Both locks have a button marked RESET. Wyze's setup steps have you hold it for 8 seconds until the status light pulses red, then carry on pairing in the app."
+    },
+    {
+      "q": "What if a Wyze lock runs out of battery while I am outside?",
+      "a": "Both locks have a USB-C port for emergency power, though the cable is not supplied. Each also comes with metal keys, so keep one somewhere other than inside the house."
+    },
+    {
+      "q": "Will the Cam v4 connect to 5 GHz Wi-Fi?",
+      "a": "No. It only uses the 2.4 GHz band, so put your phone on the same 2.4 GHz network before you start setup."
+    },
+    {
+      "q": "How do I reset a Cam v4?",
+      "a": "Take out the microSD card first and leave the camera plugged in. Hold the SETUP button for 10 seconds until the status light turns red, then add the camera in the app as new. A quick press of the button does not reset it."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wyze contact information",
+      "url": "https://www.wyze.com/policies/contact-information"
+    },
+    {
+      "title": "Wyze return policy and limited warranty",
+      "url": "https://www.wyze.com/policies/refund-policy"
+    },
+    {
+      "title": "Wyze Cam v4 product page",
+      "url": "https://www.wyze.com/products/wyze-cam-v4"
+    },
+    {
+      "title": "Wyze Palm Lock product page",
+      "url": "https://www.wyze.com/products/wyze-palm-lock"
+    },
+    {
+      "title": "Wyze Labs on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wyze_Labs"
+    }
+  ]
+}

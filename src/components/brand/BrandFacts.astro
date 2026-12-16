@@ -1,0 +1,32 @@
+---
+import type { BrandFact } from "@/lib/brand-profiles";
+
+interface Props {
+  facts: BrandFact[];
+}
+
+const { facts } = Astro.props;
+---
+
+<dl class="fact-strip" aria-label="Key facts">
+  {
+    facts.map((f) => (
+      <div>
+        <dt class="text-sm text-muted-foreground">{f.label}</dt>
+        <dd class="text-pretty font-semibold">{f.value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .fact-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 1.25rem 1.5rem;
+  }
+  dd {
+    margin: 0.15rem 0 0;
+    overflow-wrap: anywhere;
+  }
+</style>

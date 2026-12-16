@@ -1,0 +1,87 @@
+---
+import type { BrandProfile } from "@/lib/brand-profiles";
+
+interface Props {
+  profile: BrandProfile;
+  /** story: dated history beside the text. facts: key facts beside it. plain: text only. */
+  variant: "story" | "facts" | "plain";
+}
+
+const { profile, variant } = Astro.props;
+const milestones = variant === "story" ? (profile.milestones ?? []) : [];
+const facts = variant === "facts" ? profile.facts : [];
+const beside = milestones.length > 0 || facts.length > 0;
+---
+
+<div class:list={["brand-about", beside && "has-aside"]}>
+  <div>
+    <h2
+      id="brand-about-heading"
+      class="text-balance font-display text-2xl font-bold tracking-tight"
+    >
+      {profile.aboutTitle}
+    </h2>
+    {
+      profile.about.map((text) => (
+        <p class="mt-4 max-w-[68ch] text-pretty leading-relaxed text-muted-foreground">{text}</p>
+      ))
+    }
+  </div>
+  {
+    milestones.length > 0 && (
+      <ol class="timeline" aria-label="Key dates">
+        {milestones.map((m) => (
+          <li>
+            <span class="font-display text-lg font-bold tabular-nums">{m.year}</span>
+            <span class="text-sm leading-relaxed text-muted-foreground">{m.text}</span>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  {
+    facts.length > 0 && (
+      <dl class="facts">
+        {facts.map((f) => (
+          <div>
+            <dt class="text-sm text-muted-foreground">{f.label}</dt>
+            <dd class="font-semibold">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
+</div>
+
+<style>
+  .brand-about {
+    display: grid;
+    gap: 2rem;
+  }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0 1rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .timeline li:first-child,
+  .facts > div:first-child {
+    border-top: 1px solid var(--border);
+  }
+  .facts > div {
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .facts dd {
+    margin: 0.1rem 0 0;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 900px) {
+    .has-aside {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 4rem;
+    }
+  }
+</style>

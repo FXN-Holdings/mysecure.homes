@@ -1,0 +1,140 @@
+{
+  "slug": "ghome-smart",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "GHome Smart sells Wi-Fi plugs, wall switches and fingerprint door knobs, and shares its roots with Gosund. The wall switches need a neutral wire, and setup needs 2.4 GHz Wi-Fi.",
+  "aboutTitle": "GHome, Gosund and the app behind both",
+  "about": [
+    "If a GHome plug looks like an older Gosund one, there is a reason. The GHome app on Apple's App Store is published by Shenzhen Gosund Technology, and GHome's own product page for the SW5 switch still labels it a Gosund switch. The contact page gives a company address in Hong Kong and a research office in Shenzhen, China. US returns go to a warehouse in Chino, California.",
+    "The name has nothing to do with Google. GHome devices do work with Google Home and with Alexa, but you set them up in the GHome app first."
+  ],
+  "facts": [
+    {
+      "label": "App publisher",
+      "value": "Shenzhen Gosund Technology Co., Ltd.",
+      "source": "https://apps.apple.com/us/app/ghome-ghome-smart/id1456965228"
+    },
+    {
+      "label": "Company addresses",
+      "value": "Hong Kong and Shenzhen, China",
+      "source": "https://us.ghomesmart.com/pages/contact-us"
+    },
+    {
+      "label": "Wi-Fi for setup",
+      "value": "2.4 GHz",
+      "source": "https://us.ghomesmart.com/pages/smart-plug-faqs"
+    },
+    {
+      "label": "Wall switch wiring",
+      "value": "Neutral wire needed",
+      "source": "https://us.ghomesmart.com/pages/switch-faqs"
+    },
+    {
+      "label": "Warranty",
+      "value": "One year, first buyer only",
+      "source": "https://us.ghomesmart.com/pages/warranty-policy"
+    }
+  ],
+  "notesTitle": "Which GHome plug, switch or lock",
+  "notes": [
+    "Most of the plugs here are the same WP3 model sold in different packs, so choose by how many you need. The WP3 is rated at 10 amps, which is fine for lamps, fans and chargers. The WP3-A listing gives a higher rating of 15 amps. Check the figure on the plug itself before you connect anything with a heavy load.",
+    "For ceiling lights, the SW5 four-pack turns them on and off, and the SW2 three-pack also dims. Both are for lights controlled from a single switch, so count your switches before you order. The fingerprint knob is meant for indoor doors such as a bedroom, office or closet. It recharges instead of taking AA batteries, and it comes with a key."
+  ],
+  "contactTitle": "How to reach GHome Smart in the US",
+  "contactIntro": "Email with your order number, the model and a photo or video of the fault. The company says it aims to reply within 24 hours.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US phone line",
+      "value": "1-844-394-5218",
+      "note": "Monday to Friday, 9am to 5pm PT, closed on holidays",
+      "source": "https://us.ghomesmart.com/pages/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Customer service",
+      "value": "service@ghomesmart.com",
+      "source": "https://us.ghomesmart.com/pages/contact-us"
+    },
+    {
+      "type": "help",
+      "label": "App help",
+      "value": "App and general FAQs",
+      "url": "https://us.ghomesmart.com/pages/app-general-faqs"
+    }
+  ],
+  "warranty": {
+    "text": "One year from purchase for defects in materials and workmanship, with repair or replacement. It stays with the original buyer and does not cover items from unauthorized sellers or bought second hand. Some Amazon listings state a longer period, so keep a copy of the listing with your order.",
+    "url": "https://us.ghomesmart.com/pages/warranty-policy"
+  },
+  "manualsTitle": "GHome setup help and lock video",
+  "manuals": [
+    {
+      "title": "Smart plug FAQs: reset, offline, Wi-Fi",
+      "url": "https://us.ghomesmart.com/pages/smart-plug-faqs",
+      "kind": "page",
+      "product": "ghome-smart-wifi-plug-for-alexa-google-home",
+      "note": "Covers the WP3 and other plugs"
+    },
+    {
+      "title": "Wall switch and dimmer FAQs",
+      "url": "https://us.ghomesmart.com/pages/switch-faqs",
+      "kind": "page",
+      "product": "4-pack-ghome-smart-wi-fi-light-switch-alexa-google",
+      "note": "Wiring, dimming and reset"
+    },
+    {
+      "title": "SW2 dimmer details",
+      "url": "https://us.ghomesmart.com/products/app-smart-dimmer-switch-sw2",
+      "kind": "page",
+      "product": "ghome-smart-sw2-dimmer-light-switch-3-pack",
+      "note": "Wattage limits and wiring"
+    },
+    {
+      "title": "K10 door knob installation video",
+      "url": "https://us.ghomesmart.com/pages/smart-door-knobs-fingerprint-door-lock-k10-installation-video",
+      "kind": "video"
+    },
+    {
+      "title": "All GHome product guides",
+      "url": "https://us.ghomesmart.com/pages/product-guide",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I run a space heater from a WP3 plug?",
+      "a": "No. GHome says the WP3 is rated at 10 amps and is not suitable for heaters, air conditioners, microwave ovens, water pumps or power strips."
+    },
+    {
+      "q": "How do I reset a GHome plug that will not connect?",
+      "a": "Hold the power button for about 5 seconds until the light blinks. Fast blinking is Easy mode and slow blinking is AP mode, two ways to pair it. If it has been set up before, remove it from the app first."
+    },
+    {
+      "q": "Do I need a neutral wire for the SW5 or SW2 switch?",
+      "a": "Yes, both need one. It is often white, but not always, so confirm it in the wall box before you order."
+    },
+    {
+      "q": "Can the SW2 dimmer control smart bulbs?",
+      "a": "No. GHome says the SW2 is not compatible with smart bulbs. Use ordinary dimmable bulbs, up to 150 watts of LED."
+    },
+    {
+      "q": "Does the SW5 switch still work when the internet is down?",
+      "a": "Yes, by hand. App and voice control stop until the Wi-Fi comes back."
+    }
+  ],
+  "sources": [
+    { "title": "GHome Smart US contact page", "url": "https://us.ghomesmart.com/pages/contact-us" },
+    { "title": "Warranty policy", "url": "https://us.ghomesmart.com/pages/warranty-policy" },
+    { "title": "Smart plug FAQs", "url": "https://us.ghomesmart.com/pages/smart-plug-faqs" },
+    { "title": "Switch FAQs", "url": "https://us.ghomesmart.com/pages/switch-faqs" },
+    {
+      "title": "SW5 product page",
+      "url": "https://us.ghomesmart.com/products/app-ghome-smart-light-switch-sw5"
+    },
+    {
+      "title": "GHome app on the App Store",
+      "url": "https://apps.apple.com/us/app/ghome-ghome-smart/id1456965228"
+    }
+  ]
+}

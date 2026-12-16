@@ -1,0 +1,113 @@
+{
+  "slug": "aosu",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A camera brand registered in Hong Kong, with a US phone line on weekdays. Its doorbell hub and its camera hub are two different boxes and do not work together.",
+  "aboutTitle": "Who is behind aosu",
+  "about": [
+    "The seller named on aosu's website is Hong Kong Glazero International Trade Co., Limited. The same site also carries the name AOSU Life Pte. Ltd. It runs its own store and forum, and lists Amazon and Walmart among the places that stock its products. We found no founding date we could confirm, so we have left that out.",
+    "The first three characters of the model code tell you which doorbell you have. V8S is the Ultra with 5MP video, V8P is the Pro with 2K video and an aosuBase Mini, and V8E is the SE. Support will ask for this, and the setup steps differ between them."
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "Hong Kong Glazero International Trade Co., Limited",
+      "source": "https://www.aosulife.com/pages/contact-us"
+    },
+    {
+      "label": "Registered in",
+      "value": "Kowloon, Hong Kong",
+      "source": "https://www.aosulife.com/pages/contact-us"
+    },
+    {
+      "label": "Optional cloud plan",
+      "value": "aosuProtect+, 30 days of event video",
+      "source": "https://www.aosulife.com/pages/cloud-storage"
+    },
+    {
+      "label": "Returns",
+      "value": "30 days on orders from aosu's own site",
+      "source": "https://www.aosulife.com/products/video-doorbell-pro"
+    }
+  ],
+  "contactTitle": "Phone and email support from aosu",
+  "contactIntro": "Outside phone hours, email is the way in. Staff also reply on the aosu forum.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US and Canada",
+      "value": "+1-866-905-9950",
+      "note": "Monday to Friday, 9am to 5pm Pacific",
+      "source": "https://www.aosulife.com/pages/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Support and warranty",
+      "value": "support@aosulife.com",
+      "source": "https://www.aosulife.com/pages/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "Message form",
+      "value": "aosu contact page",
+      "url": "https://www.aosulife.com/pages/contact-us"
+    },
+    {
+      "type": "community",
+      "label": "Forum",
+      "value": "aosu community",
+      "url": "https://community.aosulife.com/"
+    }
+  ],
+  "warranty": {
+    "text": "12 months from purchase, but only for items bought through aosu's official sales channels. You will need the order number, the serial number and a photo or video of the fault. aosu says it pays for the return label on a covered claim.",
+    "url": "https://www.aosulife.com/pages/warranty-policy"
+  },
+  "manualsTitle": "aosu setup help",
+  "manuals": [
+    {
+      "title": "D1 Classic kit quick start guide",
+      "url": "https://cdn.shopify.com/s/files/1/0610/8830/1292/files/SolarCam-D1-Classic-Kit-Quick-Start-Guide-compressed.pdf",
+      "kind": "pdf",
+      "product": "aosu-d1-classic-solar-security-camera-4-cam-kit",
+      "note": "English section comes first"
+    },
+    {
+      "title": "Add a doorbell to the app by hand",
+      "url": "https://community.aosulife.com/t/how-to-manually-add-the-video-doorbell-camera-to-the-app/95",
+      "kind": "page",
+      "product": "aosu-wireless-doorbell-camera-2k-resolution",
+      "note": "Staff post covering the V8P and V8S doorbells"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I store doorbell clips on the aosuBase from my camera kit?",
+      "a": "Do not count on it. aosu staff say the aosuBase Mini supplied with the doorbell does not work with the camera systems, and not every doorbell can join the camera hub. Their suggestion is a memory card in the doorbell setup, or the cloud plan."
+    },
+    {
+      "q": "Which aosu doorbells can use 5 GHz Wi-Fi?",
+      "a": "Staff list 2.4 GHz or 5 GHz for the V8S, and 2.4 GHz only for the V8P. The V8E listing on this page is also 2.4 GHz only."
+    },
+    {
+      "q": "The app cannot find my doorbell. What now?",
+      "a": "Move the hub next to the router and choose the manual option in the app. Then hold the SYNC button on the hub for more than 5 seconds until it beeps, and the SYNC button on the back of the doorbell for 3 seconds until a blue light shows."
+    },
+    {
+      "q": "What works on the D1 Classic kit with no plan?",
+      "a": "Alerts, live video, saved clips, downloads, pan and tilt, tracking, two-way talk and the siren. Clips go to the 32 GB of storage in the aosuBase."
+    }
+  ],
+  "sources": [
+    { "title": "aosu contact page", "url": "https://www.aosulife.com/pages/contact-us" },
+    { "title": "aosu warranty policy", "url": "https://www.aosulife.com/pages/warranty-policy" },
+    {
+      "title": "What works with no subscription",
+      "url": "https://www.aosulife.com/blogs/buying-guides/do-aosu-cameras-need-a-subscription-local-storage-aosubase-and-aosucortex-explained-1"
+    },
+    {
+      "title": "Staff answer on doorbells and aosuBase",
+      "url": "https://community.aosulife.com/t/is-it-possible-to-link-doorbell-pro-to-the-homebase/6514"
+    }
+  ]
+}

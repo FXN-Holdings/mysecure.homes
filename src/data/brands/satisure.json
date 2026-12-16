@@ -1,0 +1,85 @@
+{
+  "slug": "satisure",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "Satisure is an Amazon seller of small alarms. Its website is a single page with an email address, and the app its alarms use comes from another company.",
+  "aboutTitle": "An Amazon store and a shared app",
+  "about": [
+    "Both products are sold by SATISURE DIRECT and shipped by Amazon. The site at satisure.com lists no products, manuals or warranty terms, so the Amazon order is still the stronger route if something fails.",
+    "The alarms connect to Smart Life or Tuya, general apps used by many small brands. That has one practical upside: the app does not depend on Satisure staying in business. It also means app problems and hardware problems have different owners."
+  ],
+  "facts": [
+    {
+      "label": "Sold by",
+      "value": "SATISURE DIRECT",
+      "source": "https://www.amazon.com/dp/B0FQJ3P1F1"
+    },
+    {
+      "label": "App",
+      "value": "Smart Life or Tuya",
+      "source": "https://www.amazon.com/dp/B0GBWJBQP7"
+    },
+    {
+      "label": "Sensors per chime",
+      "value": "Up to 20",
+      "source": "https://www.amazon.com/dp/B0FQJ3P1F1"
+    }
+  ],
+  "contactTitle": "Who fixes what",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Alarm or sensor faults",
+      "value": "Message SATISURE DIRECT from your Amazon order",
+      "url": "https://www.amazon.com/gp/help/customer/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Email on satisure.com",
+      "value": "ydlw_us@outlook.com",
+      "source": "http://www.satisure.com/"
+    },
+    {
+      "type": "help",
+      "label": "App trouble",
+      "value": "Smart Life app page",
+      "url": "https://apps.apple.com/us/app/id1115101477"
+    }
+  ],
+  "warranty": {
+    "text": "We saw no warranty length on either listing. Ask the seller before ordering and save the reply in your Amazon messages."
+  },
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "Are the phone alerts free?",
+      "a": "App notifications are. Text messages and phone calls are paid extras inside the app, according to the listings, so you can ignore those screens."
+    },
+    {
+      "q": "Will the door chime forget its settings in a power cut?",
+      "a": "The listing says it keeps the ringtone and volume you chose."
+    },
+    {
+      "q": "How long will the power alarm sound?",
+      "a": "Up to 12 hours on a full charge, by the seller's figure. It stops by itself when power returns, or you can press the cancel button."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Door sensor chime listing",
+      "url": "https://www.amazon.com/dp/B0FQJ3P1F1"
+    },
+    {
+      "title": "L8D power failure alarm listing",
+      "url": "https://www.amazon.com/dp/B0GBWJBQP7"
+    },
+    {
+      "title": "Smart Life app",
+      "url": "https://apps.apple.com/us/app/id1115101477"
+    },
+    {
+      "title": "Satisure website",
+      "url": "http://www.satisure.com/"
+    }
+  ]
+}

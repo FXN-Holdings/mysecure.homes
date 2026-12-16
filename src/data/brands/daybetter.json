@@ -1,0 +1,109 @@
+{
+  "slug": "daybetter",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "LED strip maker from Shenzhen, China, with its own store and app. Support is by email only, and the warranty depends on where you bought the lights.",
+  "aboutTitle": "The company behind DAYBETTER lights",
+  "about": [
+    "DAYBETTER dates itself to 2016. Its iPhone app is published by Shenzhen Daybetter Opto-Electronics Co., Ltd., and that listing points to daybetter.com as the developer's site. Use that address when you look for help, because other shops also use the DAYBETTER name in their web address.",
+    "Part numbers are long and differ by only a few characters, such as TCF0223124G-V4 for the 200-foot set on this page. Copy the full number from the label or order before you write to support or buy a spare remote."
+  ],
+  "facts": [
+    {
+      "label": "Started",
+      "value": "2016",
+      "source": "https://www.daybetter.com/pages/about-us"
+    },
+    {
+      "label": "App publisher",
+      "value": "Shenzhen Daybetter Opto-Electronics Co., Ltd.",
+      "source": "https://apps.apple.com/us/app/daybetter/id6444903068"
+    },
+    {
+      "label": "Returns",
+      "value": "30 days, not installed or damaged, buyer pays shipping",
+      "source": "https://www.daybetter.com/policies/refund-policy"
+    }
+  ],
+  "contactTitle": "Email DAYBETTER support",
+  "contactIntro": "The company aims to answer within 24 hours. Give your order number and say which store you used. We found no phone number on its site.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Customer service",
+      "value": "service@daybetter.com",
+      "source": "https://www.daybetter.com/pages/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "Contact form",
+      "value": "DAYBETTER contact page",
+      "url": "https://www.daybetter.com/pages/contact-us"
+    },
+    {
+      "type": "help",
+      "label": "Help center",
+      "value": "Articles on strips, remotes and the app",
+      "url": "https://help.daybetter.com/"
+    }
+  ],
+  "warranty": {
+    "text": "DAYBETTER's policy gives 12 months from purchase on orders from its own site, its app store or Amazon. Bought elsewhere, you have to go to that seller. The listing for the 110-foot strip says 2 years, so save a copy of it with your receipt.",
+    "url": "https://www.daybetter.com/policies/refund-policy"
+  },
+  "manualsTitle": "Setup help for DAYBETTER strips",
+  "manuals": [
+    {
+      "title": "DAYBETTER help center",
+      "url": "https://help.daybetter.com/",
+      "kind": "page",
+      "note": "Covers dead sections, cutting, music sync and timers"
+    },
+    {
+      "title": "200 ft set, product page with questions and answers",
+      "url": "https://www.daybetter.com/products/daybetter-led-strip-lights-200-ft-2-rolls-of-100-ft-smart-app-control-lighting-bedroom-rome-decor",
+      "kind": "page",
+      "note": "Part number TCF0223124G-JA02, a close relative of the V4 set listed here"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is the 200-foot set one long strip?",
+      "a": "No. The 200-foot set on DAYBETTER's site is two rolls of 100 feet, so plan where each one starts and ends."
+    },
+    {
+      "q": "How does the music mode hear the music?",
+      "a": "On the 200-foot set it goes through the phone. You turn on music sync in the app and the phone's microphone picks up the sound, so keep the phone in the room."
+    },
+    {
+      "q": "Can I trim a DAYBETTER strip to fit?",
+      "a": "DAYBETTER says its 100-foot strip can be cut at the marked points. Connectors for joining pieces are not in that box. Unplug the strip first, and check that yours has the same marks."
+    },
+    {
+      "q": "What surface will the adhesive hold on?",
+      "a": "DAYBETTER asks for a surface that is clean, dry and smooth. Wipe off dust and grease and let the wall dry before you peel the backing."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DAYBETTER contact page",
+      "url": "https://www.daybetter.com/pages/contact-us"
+    },
+    {
+      "title": "DAYBETTER return and warranty policy",
+      "url": "https://www.daybetter.com/policies/refund-policy"
+    },
+    {
+      "title": "About DAYBETTER",
+      "url": "https://www.daybetter.com/pages/about-us"
+    },
+    {
+      "title": "DAYBETTER app on the App Store",
+      "url": "https://apps.apple.com/us/app/daybetter/id6444903068"
+    },
+    {
+      "title": "100 ft strip product page",
+      "url": "https://www.daybetter.com/products/daybetter-smart-rgb-led-strip-lights-100ft-led-lights-for-bedroom-with-app-control-multicolor-changing-led-light-strips"
+    }
+  ]
+}

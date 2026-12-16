@@ -1,0 +1,140 @@
+{
+  "slug": "veise",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Veise makes keypad, fingerprint and app-controlled door locks for US homes. A US phone line is printed in every manual, and registering a lock doubles the one-year warranty.",
+  "aboutTitle": "A lock specialist with a US help desk",
+  "about": [
+    "Veise is a door lock brand. The range runs from plain keypad deadbolts to models with fingerprint readers, Bluetooth and Wi-Fi, some sold with matching knobs, levers or handles.",
+    "The company's own website is iveise.com. Check the spelling, because the i at the start is easy to miss. The site, support email and phone number all appear inside the lock manuals, which Veise also posts on its Amazon listings.",
+    "Models with app control use an app called KK Home. The KS01 and KS02A have no app, and every setting is made at the keypad."
+  ],
+  "facts": [
+    {
+      "label": "Official website",
+      "value": "iveise.com",
+      "source": "https://m.media-amazon.com/images/I/D1OFo7OuDUL.pdf"
+    },
+    {
+      "label": "App",
+      "value": "KK Home, for models with Bluetooth",
+      "source": "https://m.media-amazon.com/images/I/D1OFo7OuDUL.pdf"
+    },
+    {
+      "label": "Warranty",
+      "value": "1 year, plus 1 more with registration",
+      "source": "https://www.amazon.com/dp/B0DS2KZFHR"
+    },
+    {
+      "label": "Lock grade",
+      "value": "ANSI Grade 3, BHMA certified (VE017)",
+      "source": "https://www.amazon.com/dp/B0DS2KZFHR"
+    }
+  ],
+  "contactTitle": "Call or email the Veise team",
+  "contactIntro": "The manuals suggest having your order ID ready, along with photos or a short video of the fault if you can take one.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US support",
+      "value": "+1(855)400-3853",
+      "source": "https://m.media-amazon.com/images/I/D1OFo7OuDUL.pdf"
+    },
+    {
+      "type": "hours",
+      "label": "Phone hours (Pacific)",
+      "value": "Monday to Friday 9:00am to 5:00pm",
+      "note": "Amazon listings also show Saturday, 7 AM to 3 PM",
+      "source": "https://m.media-amazon.com/images/I/D1OFo7OuDUL.pdf"
+    },
+    {
+      "type": "email",
+      "label": "Support email",
+      "value": "support@iveise.com",
+      "source": "https://m.media-amazon.com/images/I/D1OFo7OuDUL.pdf"
+    },
+    {
+      "type": "marketplace",
+      "label": "Veise store on Amazon",
+      "value": "amazon.com/stores/Veise",
+      "url": "https://www.amazon.com/stores/Veise/page/EC44AB91-000A-4AAB-984B-1335C00350C2"
+    }
+  ],
+  "warranty": {
+    "text": "You get a one-year limited warranty. Registering the lock with Veise adds a second year free, so do it soon after you buy and keep the order confirmation.",
+    "url": "https://www.amazon.com/dp/B0BMQ3B3SC"
+  },
+  "manualsTitle": "Guides for our three Veise locks",
+  "manuals": [
+    {
+      "title": "VE017 user manual",
+      "url": "https://m.media-amazon.com/images/I/D1OFo7OuDUL.pdf",
+      "kind": "pdf",
+      "product": "veise-ve017-fingerprint-smart-door-lock"
+    },
+    {
+      "title": "VE017 installation manual",
+      "url": "https://m.media-amazon.com/images/I/D1b44xXcwOL.pdf",
+      "kind": "pdf",
+      "product": "veise-ve017-fingerprint-smart-door-lock"
+    },
+    {
+      "title": "KS02A user manual",
+      "url": "https://m.media-amazon.com/images/I/B1zipND196L.pdf",
+      "kind": "pdf",
+      "product": "veise-ks02a-fingerprint-keypad-deadbolt"
+    },
+    {
+      "title": "KS01 user manual",
+      "url": "https://m.media-amazon.com/images/I/B1n6xolLxNL.pdf",
+      "kind": "pdf",
+      "product": "veise-ks01c-keypad-deadbolt-with-knobs"
+    },
+    {
+      "title": "KS01C knob installation",
+      "url": "https://m.media-amazon.com/images/I/D18hl5j0yeL.pdf",
+      "kind": "pdf",
+      "product": "veise-ks01c-keypad-deadbolt-with-knobs"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What master code does a new Veise lock use?",
+      "a": "All three manuals give 12345678 as the factory code. Change it before you add any other codes, since anyone can look it up."
+    },
+    {
+      "q": "How do I reset a VE017 if I forget the master code?",
+      "a": "Keep the door open and the bolt unlocked. Hold the reset button with the small tool from the box until you hear a long beep and the bolt slides out. It takes about 5 seconds. Every code goes back to the factory setting."
+    },
+    {
+      "q": "Will auto lock throw the bolt while the door is open?",
+      "a": "It can. None of these locks has a door sensor, so the timer runs whether the door is shut or not. Get into the habit of closing the door first, or leave auto lock off."
+    },
+    {
+      "q": "What happens after too many wrong codes?",
+      "a": "The lock shuts down for 3 minutes after 10 failed tries. A mechanical key still opens it during that time."
+    },
+    {
+      "q": "Can two people run the same VE017 in the app?",
+      "a": "Yes, by sharing. A lock can belong to only one KK Home account, but the owner can invite others as family, with full control, or as guests, with less."
+    }
+  ],
+  "sources": [
+    {
+      "title": "VE017 user manual",
+      "url": "https://m.media-amazon.com/images/I/D1OFo7OuDUL.pdf"
+    },
+    {
+      "title": "KS02A user manual",
+      "url": "https://m.media-amazon.com/images/I/B1zipND196L.pdf"
+    },
+    {
+      "title": "KS01 user manual",
+      "url": "https://m.media-amazon.com/images/I/B1n6xolLxNL.pdf"
+    },
+    {
+      "title": "VE017 on Amazon",
+      "url": "https://www.amazon.com/dp/B0DS2KZFHR"
+    }
+  ]
+}

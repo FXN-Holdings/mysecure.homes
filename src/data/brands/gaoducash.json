@@ -1,0 +1,83 @@
+{
+  "slug": "gaoducash",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "Gaoducash is a small sensor brand with an Amazon store. We could not find a website, phone line or downloadable manual, so your order page is the way to reach the seller.",
+  "aboutTitle": "What we could find out about Gaoducash",
+  "about": [
+    "There is not much public information on this brand. Its Amazon store offers Wi-Fi door sensors, motion sensors, thermometers, sirens and smoke detectors. Gaoducash is both the named manufacturer and the seller.",
+    "The sensors do not have an app of their own. They work through Smart Life or Tuya Smart, two general apps that also run devices from other brands. That means setup problems are often app problems, and the app’s support page can help with those."
+  ],
+  "facts": [
+    {
+      "label": "Sold by",
+      "value": "Gaoducash, on Amazon",
+      "source": "https://www.amazon.com/dp/B0CLTSX9DC"
+    },
+    {
+      "label": "Apps",
+      "value": "Smart Life or Tuya Smart",
+      "source": "https://www.amazon.com/dp/B0CLTSX9DC"
+    },
+    {
+      "label": "Single sensor warranty",
+      "value": "24 months",
+      "source": "https://www.amazon.com/dp/B0CLTSX9DC"
+    },
+    {
+      "label": "Largest gap when shut",
+      "value": "0.7 inches",
+      "source": "https://www.amazon.com/dp/B0CLTSX9DC"
+    }
+  ],
+  "contactTitle": "Reaching the seller",
+  "contactIntro": "Open Your Orders on Amazon, find the sensor and choose to contact the seller. For login or account trouble, go to the app’s support instead.",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Gaoducash store on Amazon",
+      "value": "amazon.com/stores",
+      "url": "https://www.amazon.com/stores/GaoducashforSmartLife/page/475760AD-BD31-4F46-8738-22C96492C173"
+    },
+    {
+      "type": "help",
+      "label": "Smart Life app page",
+      "value": "Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.tuya.smartlife&hl=en_US",
+      "note": "Lists the current support contact for the app"
+    }
+  ],
+  "warranty": {
+    "text": "The single sensor’s listing promises 24 months. The four-pack’s listing does not state a period, so message the seller and keep the reply before you rely on one.",
+    "url": "https://www.amazon.com/dp/B0CLTSX9DC"
+  },
+  "faqs": [
+    {
+      "q": "How do I add a Gaoducash sensor to the app?",
+      "a": "Turn on Bluetooth and Wi-Fi on your phone, open Smart Life or Tuya Smart and tap the plus sign. The app should find the sensor by itself."
+    },
+    {
+      "q": "My sensor reports open when the door is closed. Why?",
+      "a": "The two parts are probably too far apart. They must sit within 0.7 inches of each other with the small alignment notches facing. Uneven trim is a common cause, so try a spacer under the smaller half."
+    },
+    {
+      "q": "Can other people in the house get the alerts?",
+      "a": "Yes. The listing says you can share the sensor with family through the app, so each person gets alerts on their own phone."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gaoducash door sensor on Amazon",
+      "url": "https://www.amazon.com/dp/B0CLTSX9DC"
+    },
+    {
+      "title": "Gaoducash sensor four-pack on Amazon",
+      "url": "https://www.amazon.com/dp/B0BKT1RBW4"
+    },
+    {
+      "title": "Smart Life app on Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.tuya.smartlife&hl=en_US"
+    }
+  ],
+  "manuals": []
+}

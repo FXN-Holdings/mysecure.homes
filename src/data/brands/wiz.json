@@ -1,0 +1,118 @@
+{
+  "slug": "wiz",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Signify, the company that makes Philips Hue, also owns WiZ. It handles US support by phone, email and in-app chat, and its lights carry a two-year limited warranty.",
+  "aboutTitle": "The Wi-Fi lighting brand owned by Signify",
+  "about": [
+    "WiZ came out of a software team in Hong Kong and had a quiet first launch early in 2017. Signify bought the business in June 2019, and the name on the box for US bulbs is now Signify. The brand says its lights are sold in more than 60 countries.",
+    "The lights keep their schedules in their own memory. If your internet goes down, a schedule still runs as long as the lamp has power at the start time. WiZ remotes and buttons talk to the lights directly, so they also work when the Wi-Fi is off.",
+    "Signify publishes how long it will look after WiZ products. Security and compatibility updates run for at least five years from purchase, and new features for at least one."
+  ],
+  "facts": [
+    {
+      "label": "Owner",
+      "value": "Signify, since June 2019",
+      "source": "https://www.wizconnected.com/en-us/about-wiz"
+    },
+    {
+      "label": "First launch",
+      "value": "Early 2017",
+      "source": "https://www.wizconnected.com/en-us/about-wiz"
+    },
+    {
+      "label": "Warranty",
+      "value": "2-year limited",
+      "source": "https://www.wizconnected.com/en-us/support/faq"
+    },
+    {
+      "label": "Wi-Fi",
+      "value": "2.4 GHz b/g/n, up to WPA3 Personal",
+      "source": "https://www.wizconnected.com/en-us/support/faq"
+    },
+    {
+      "label": "Security updates",
+      "value": "At least 5 years from purchase",
+      "source": "https://www.usa.lighting.philips.com/consumer/wiz-end-of-support-policy"
+    }
+  ],
+  "caution": {
+    "title": "Skip the app called WiZ (legacy)",
+    "text": "Support for the WiZ (legacy) app began to end in August 2024. Both apps can show up in a search. Install the one named WiZ for a new bulb, and move to it if you still use the old one.",
+    "url": "https://www.usa.lighting.philips.com/consumer/wiz-end-of-support-policy"
+  },
+  "contactTitle": "WiZ customer care in the US",
+  "contactIntro": "Phone support covers technical problems and warranty claims. The chat inside the WiZ app is listed as open around the clock.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Technical support and warranty",
+      "value": "+1-800-555-0050",
+      "note": "English only",
+      "source": "https://www.wizconnected.com/en-us/support/faq"
+    },
+    {
+      "type": "email",
+      "label": "Email",
+      "value": "support@wizconnected.com",
+      "source": "https://www.wizconnected.com/en-us/support/faq"
+    },
+    {
+      "type": "help",
+      "label": "WiZ questions and answers",
+      "value": "wizconnected.com",
+      "url": "https://www.wizconnected.com/en-us/support/faq"
+    }
+  ],
+  "warranty": {
+    "text": "WiZ gives a two-year limited warranty in the US. Claims go through the phone line above, so keep your receipt.",
+    "url": "https://www.wizconnected.com/en-us/support/faq"
+  },
+  "manualsTitle": "Setup help for WiZ lights",
+  "manuals": [
+    {
+      "title": "WiZ setup and app guide",
+      "url": "https://www.wizconnected.com/en-us/support/faq",
+      "kind": "page",
+      "note": "Covers adding a light, scenes, schedules and user roles"
+    },
+    {
+      "title": "Help center for the WiZ (legacy) app",
+      "url": "https://faq.wizconnected.com/hc/en/3-wiz-legacy/section/49-getting-started/",
+      "kind": "page",
+      "note": "Only for homes still on the older app"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can WiZ bulbs sense motion without a sensor?",
+      "a": "Yes, with a feature called SpaceSense. It looks for changes in the Wi-Fi signal between lights. You need at least two compatible lights in the room, on the same access point and ideally 2 meters or more apart."
+    },
+    {
+      "q": "Can a babysitter control the lights without changing my settings?",
+      "a": "Invite them as a guest. Guests can use the lights only while on your home Wi-Fi and cannot edit anything. A person added as a user can control the lights from anywhere but still cannot change settings."
+    },
+    {
+      "q": "Can I use WiZ on an office or dorm network?",
+      "a": "Probably not. WiZ does not support open or enterprise networks, and those are common in offices and dorms. It needs an ordinary home network with a password."
+    },
+    {
+      "q": "What does the wall switch do once a WiZ bulb is fitted?",
+      "a": "A feature called WiZclick lets you switch between light settings by flicking an ordinary wall switch. Leave the switch on the rest of the time, because a bulb without power cannot follow the app or a schedule."
+    }
+  ],
+  "sources": [
+    {
+      "title": "WiZ US support and FAQ",
+      "url": "https://www.wizconnected.com/en-us/support/faq"
+    },
+    {
+      "title": "About WiZ",
+      "url": "https://www.wizconnected.com/en-us/about-wiz"
+    },
+    {
+      "title": "WiZ end of support policy",
+      "url": "https://www.usa.lighting.philips.com/consumer/wiz-end-of-support-policy"
+    }
+  ]
+}

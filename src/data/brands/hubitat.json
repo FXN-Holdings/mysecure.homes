@@ -1,0 +1,124 @@
+{
+  "slug": "hubitat",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Hubitat makes one thing: a home automation hub that runs without the cloud. The standard warranty is only 90 days, and most help comes from its user forum.",
+  "aboutTitle": "A small company built around one hub",
+  "about": [
+    "Hubitat describes its founders as home automation enthusiasts. Every version of its Elevation hub has followed the same plan: rules run on the box in your home, and device data stays there. The C-8 Pro has a faster processor and twice the memory of the C-8.",
+    "Support works differently from most brands on this site. We found no public phone number. Questions about rules, pairing and odd behavior are answered on the Hubitat Community forum, by experienced owners and by staff. Web forms handle warranty claims, subscriptions and account problems.",
+    "The hub does its everyday work without a plan. What Hubitat sells on top is optional: Remote Admin for changing settings while away, Cloud Extend for hosted backups, and Hub Protect, which adds backups and a longer warranty."
+  ],
+  "facts": [
+    {
+      "label": "Standard warranty",
+      "value": "90 days",
+      "source": "https://support.hubitat.com/warranty-claims/"
+    },
+    {
+      "label": "Required subscription",
+      "value": "None",
+      "source": "https://hubitat.com/products/7194320273451"
+    },
+    {
+      "label": "In the box",
+      "value": "Hub, two antennas, USB-C power supply, Ethernet cable",
+      "source": "https://docs2.hubitat.com/en/getting-started/registration-and-setup"
+    },
+    {
+      "label": "Phone apps",
+      "value": "iOS and Android, free",
+      "source": "https://hubitat.com/products/7194320273451"
+    }
+  ],
+  "contactTitle": "Where Hubitat owners get answers",
+  "contacts": [
+    {
+      "type": "community",
+      "label": "Start here",
+      "value": "Hubitat Community forum",
+      "url": "https://community.hubitat.com"
+    },
+    {
+      "type": "form",
+      "label": "Warranty claim",
+      "value": "For hubs bought from hubitat.com or Amazon",
+      "url": "https://support.hubitat.com/warranty-claims/",
+      "note": "Have the order number and the MAC address from the bottom of the hub"
+    },
+    {
+      "type": "form",
+      "label": "Sales, subscriptions and general questions",
+      "value": "Contact form",
+      "url": "https://hubitat.com/contacts"
+    },
+    {
+      "type": "help",
+      "label": "Support center",
+      "value": "support.hubitat.com",
+      "url": "https://support.hubitat.com"
+    }
+  ],
+  "warranty": {
+    "text": "90 days for hubs bought from hubitat.com or Amazon. Other resellers have their own claim page. A Hub Protect subscription keeps the hub covered for as long as you pay for it. Returns to Hubitat are accepted within 30 days, and you lose that right if the MAC address sticker is missing or damaged.",
+    "url": "https://support.hubitat.com/warranty-claims/"
+  },
+  "manualsTitle": "Hubitat Elevation documentation",
+  "manuals": [
+    {
+      "title": "Registration and setup, C-8 and C-8 Pro",
+      "url": "https://docs2.hubitat.com/en/getting-started/registration-and-setup",
+      "kind": "page",
+      "product": "hubitat-elevation-c-8-pro-smart-home-hub"
+    },
+    {
+      "title": "Move from an older hub to a C-8 Pro",
+      "url": "https://docs2.hubitat.com/en/how-to/migrate-to-a-new-hub",
+      "kind": "page",
+      "product": "hubitat-elevation-c-8-pro-smart-home-hub"
+    },
+    {
+      "title": "Troubleshoot your hub",
+      "url": "https://docs2.hubitat.com/en/how-to/troubleshoot-your-hub",
+      "kind": "page"
+    },
+    {
+      "title": "Compatible devices",
+      "url": "https://docs2.hubitat.com/en/devices/list-of-compatible-devices",
+      "kind": "page",
+      "note": "Check your locks, sensors and switches here before you buy"
+    },
+    { "title": "All documentation", "url": "https://docs2.hubitat.com/", "kind": "page" }
+  ],
+  "faqs": [
+    {
+      "q": "Can I set up a C-8 Pro over Wi-Fi?",
+      "a": "Yes, although Hubitat recommends a cable. Power the hub with no Ethernet cable attached, join the network called MyNewHubitat from your phone or computer, and enter your Wi-Fi details there."
+    },
+    {
+      "q": "What do the blue and green lights mean?",
+      "a": "Blue means the hub is starting up. Green means it has finished and is ready."
+    },
+    {
+      "q": "Is it safe to plug the hub into a PoE switch?",
+      "a": "No. Hubitat warns that a Power over Ethernet port can permanently damage the hub and void the warranty. Use an ordinary network port and the supplied power adapter."
+    },
+    {
+      "q": "Do I have to pair everything again if I upgrade from a C-5 or C-7?",
+      "a": "Usually not. Hubitat's free migration moves Z-Wave, Zigbee and Matter devices from a C-5 or newer hub. The company says it can fail in rare cases, and then devices must be added again one at a time."
+    }
+  ],
+  "sources": [
+    { "title": "Hubitat warranty claims", "url": "https://support.hubitat.com/warranty-claims/" },
+    {
+      "title": "Hub Protect and Cloud Extend",
+      "url": "https://docs2.hubitat.com/en/services/hub-protect"
+    },
+    { "title": "C-8 Pro product page", "url": "https://hubitat.com/products/7194320273451" },
+    {
+      "title": "Hubitat setup guide",
+      "url": "https://docs2.hubitat.com/en/getting-started/registration-and-setup"
+    },
+    { "title": "Hubitat return policy", "url": "https://hubitat.com/return-policy" }
+  ]
+}

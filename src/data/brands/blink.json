@@ -1,0 +1,176 @@
+{
+  "slug": "blink",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Amazon has owned this camera brand since 2017. Live view and motion alerts work without a plan, and phone support is open around the clock. Which Sync Module you get decides whether you can save clips at home.",
+  "aboutTitle": "A chip company that ended up making cameras",
+  "about": [
+    "Blink started in 2009 as Immedia Semiconductor, a chip business in Massachusetts. It turned to consumer electronics, and a 2014 Kickstarter campaign for an indoor camera raised more than a million dollars. Amazon announced that it had bought the company in December 2017. The legal name is still Immedia Semiconductor, and that is the name you will see on the warranty.",
+    "The line splits by power source. Mini cameras plug into the wall. Outdoor cameras run on AA lithium batteries. Doorbells come in both kinds, and the difference matters more than the names suggest: the battery models need a Sync Module, and the hardwired Wired Doorbell 2K+ does not.",
+    "Everything is set up and watched in one app, the Blink Home Monitor app. Blink cameras can also be linked to an Alexa account for control through compatible Alexa devices."
+  ],
+  "facts": [
+    {
+      "label": "Started",
+      "value": "2009, as Immedia Semiconductor",
+      "source": "https://en.wikipedia.org/wiki/Blink_Home"
+    },
+    {
+      "label": "Owner",
+      "value": "Amazon, since 2017",
+      "source": "https://en.wikipedia.org/wiki/Blink_Home"
+    },
+    {
+      "label": "App",
+      "value": "Blink Home Monitor",
+      "source": "https://blinkforhome.com/about-us"
+    },
+    {
+      "label": "Wi-Fi band (Mini 2K+)",
+      "value": "2.4 GHz",
+      "source": "https://support.blinkforhome.com/en_US/faq-mini-2k/mini-2k-faq"
+    },
+    {
+      "label": "Warranty",
+      "value": "One year, limited",
+      "source": "https://blinkforhome.com/warranty"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2009",
+      "text": "Immedia Semiconductor is founded.",
+      "source": "https://en.wikipedia.org/wiki/Blink_Home"
+    },
+    {
+      "year": "2014",
+      "text": "A Kickstarter campaign funds the first indoor camera.",
+      "source": "https://en.wikipedia.org/wiki/Blink_Home"
+    },
+    {
+      "year": "2017",
+      "text": "Amazon announces that it has acquired Blink.",
+      "source": "https://en.wikipedia.org/wiki/Blink_Home"
+    }
+  ],
+  "notesTitle": "Picking between the Blink doorbells and cameras",
+  "notes": [
+    "For a front door, start with the wiring. The Wired Doorbell 2K+ needs existing doorbell wires and never needs batteries. The other three run on batteries, so they suit a door with no wires. Two of those come with a Sync Module in the box. The 2K Wireless Doorbell is listed as an add-on, so it makes sense if you already own a Sync Module. It also has the sharper picture.",
+    "Indoors, the two Mini listings are 1080p plug-in cameras with two-way audio, enough for a hallway or a pet. The Mini 2K+ bundle gives you two cameras with higher resolution and a siren. For a yard or driveway with no outlet, the Outdoor 4 three-pack is the wire-free choice, and it includes a Sync Module 2 and AA lithium batteries."
+  ],
+  "contactTitle": "Talk to Blink, day or night",
+  "contactIntro": "Blink handles setup, faults and warranty claims. For an order, delivery or store return, it sends you back to the shop that sold the device.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US and Canada, toll free",
+      "value": "1-833-392-5465",
+      "note": "24 hours a day, 7 days a week",
+      "source": "https://support.blinkforhome.com/en_US/contact-support/blink-support-contact-information"
+    },
+    {
+      "type": "phone",
+      "label": "US and Canada, direct",
+      "value": "781-332-5465",
+      "source": "https://support.blinkforhome.com/en_US/contact-support/blink-support-contact-information"
+    },
+    {
+      "type": "chat",
+      "label": "Live chat",
+      "value": "Chat on the support site",
+      "url": "https://support.blinkforhome.com/en_US/contact-support/blink-support-contact-information",
+      "note": "Ask the chat assistant for an associate"
+    },
+    {
+      "type": "help",
+      "label": "Help articles",
+      "value": "Blink Support",
+      "url": "https://support.blinkforhome.com/"
+    }
+  ],
+  "warranty": {
+    "text": "One year from the original purchase date, for defects in materials and workmanship. It covers new and Certified Refurbished devices but not ones sold as used. Theft is outside the warranty, though Blink may offer a courtesy replacement if you send a police report.",
+    "url": "https://blinkforhome.com/warranty"
+  },
+  "manualsTitle": "Setup guides by Blink model",
+  "manuals": [
+    {
+      "title": "Battery Doorbell 2K+ setup guide",
+      "url": "https://support.blinkforhome.com/en_US/battery-doorbell-2k-plus-set-up-guide",
+      "kind": "page",
+      "product": "blink-2k-wireless-video-doorbell-add-on"
+    },
+    {
+      "title": "Wired Doorbell 2K+ installation and setup",
+      "url": "https://support.blinkforhome.com/en_US/wired-doorbell-2k-plus-getting-started/setting-up-your-wired-doorbell-2k-plus",
+      "kind": "page",
+      "product": "blink-wired-doorbell-2k-with-continuous-power"
+    },
+    {
+      "title": "Video Doorbell (2nd Gen) setup guide",
+      "url": "https://support.blinkforhome.com/en_US/video-doorbell-gen-2-getting-started/setting-up-your-video-doorbell-gen-2",
+      "kind": "page",
+      "product": "blink-video-doorbell-hd-view-and-easy-setup"
+    },
+    {
+      "title": "Mini 2K+ setup guide",
+      "url": "https://support.blinkforhome.com/en_US/mini-2k-getting-started",
+      "kind": "page",
+      "product": "blink-mini-2k-indoor-security-camera-bundle"
+    },
+    {
+      "title": "Mini (1st Gen) setup guide",
+      "url": "https://support.blinkforhome.com/en_US/setting-up-mini/setting-up-your-plug-in-camera",
+      "kind": "page",
+      "product": "blink-mini-indoor-smart-security-camera-with-alexa"
+    },
+    {
+      "title": "Outdoor 4 setup guide",
+      "url": "https://support.blinkforhome.com/en_US/outdoor4-camera-setup",
+      "kind": "page",
+      "product": "blink-outdoor-4-wireless-smart-security-cameras-3-pack"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What still works on a Blink camera without a subscription?",
+      "a": "Motion notifications and live view are free on all cameras. Cloud storage, live view recording and person or vehicle detection need a plan."
+    },
+    {
+      "q": "Which Sync Module lets me save clips at home?",
+      "a": "The Sync Module 2 saves to a USB drive and the Sync Module XR saves to a microSD card. The Sync Module Core has no local storage, so check which one is in the box if you want to avoid a plan."
+    },
+    {
+      "q": "Will the Wired Doorbell 2K+ ring my existing chime?",
+      "a": "No. Its installation puts a bypass cable on the chime, which stops it from working. You hear visitors through the Blink app, a Blink Mini, a Blink Chime or a compatible Alexa device."
+    },
+    {
+      "q": "If I wire the Video Doorbell (2nd Gen), can I leave out the batteries?",
+      "a": "No. Blink says it needs three AA 1.5-volt lithium batteries whether it is wired or not. It gives a life of up to two years with default settings and typical use."
+    },
+    {
+      "q": "Can the Mini 2K+ go outside?",
+      "a": "Yes, with Blink's Weather Resistant Power Adapter, which is sold separately. The camera has an IP65 rating."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Blink support contact information",
+      "url": "https://support.blinkforhome.com/en_US/contact-support/blink-support-contact-information"
+    },
+    {
+      "title": "Blink plan comparison",
+      "url": "https://support.blinkforhome.com/en_US/subscriptions/zz_subs_plans_comparison_table"
+    },
+    {
+      "title": "Mini 2K+ FAQ",
+      "url": "https://support.blinkforhome.com/en_US/faq-mini-2k/mini-2k-faq"
+    },
+    {
+      "title": "Wired Doorbell 2K+ FAQ",
+      "url": "https://support.blinkforhome.com/en_US/wired-doorbell-2k-plus-faq/blink-wired-doorbell-2k-faq"
+    },
+    { "title": "One-year limited warranty", "url": "https://blinkforhome.com/warranty" },
+    { "title": "Blink Home on Wikipedia", "url": "https://en.wikipedia.org/wiki/Blink_Home" }
+  ]
+}

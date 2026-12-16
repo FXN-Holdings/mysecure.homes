@@ -1,0 +1,131 @@
+---
+import type { BrandManual } from "@/lib/brand-profiles";
+import { productImage } from "@/lib/product-image";
+
+interface Props {
+  title: string;
+  manuals: BrandManual[];
+  /** The catalogue products the manuals are for, by slug. */
+  products: Map<string, { slug: string; title: string; image_url: string | null }>;
+  /** shelf: one block per product with its photo. list: plain lines. */
+  variant: "shelf" | "list";
+}
+
+const { title, manuals, products, variant } = Astro.props;
+const kindLabel = { pdf: "PDF", page: "Web page", video: "Video" } as const;
+
+// Group by product in the order the profile lists them; general links go last.
+const groups = new Map<string, BrandManual[]>();
+for (const m of manuals) {
+  const key = variant === "shelf" && m.product && products.has(m.product) ? m.product : "";
+  groups.set(key, [...(groups.get(key) ?? []), m]);
+}
+const general = groups.get("") ?? [];
+groups.delete("");
+---
+
+<h2 id="brand-manuals-heading" class="text-balance font-display text-2xl font-bold tracking-tight">
+  {title}
+</h2>
+{
+  groups.size > 0 && (
+    <ul class="shelf">
+      {[...groups].map(([slug, items]) => {
+        const product = products.get(slug)!;
+        return (
+          <li class="product">
+            {product.image_url ? (
+              <img
+                src={productImage(product.image_url, 160)}
+                alt=""
+                width="72"
+                height="72"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <span class="blank" />
+            )}
+            <div class="min-w-0">
+              <h3 class="text-base leading-snug font-bold">
+                <a href={`/products/${slug}`} class="hover:text-primary">
+                  {product.title}
+                </a>
+              </h3>
+              <ul class="mt-1.5 space-y-1.5">
+                {items.map((m) => (
+                  <li class="text-sm leading-snug">
+                    <a
+                      href={m.url}
+                      target="_blank"
+                      rel="noopener"
+                      class="font-semibold text-primary hover:underline"
+                    >
+                      {m.title}
+                    </a>{" "}
+                    <span class="text-muted-foreground">({kindLabel[m.kind]})</span>
+                    {m.note && <span class="block text-muted-foreground">{m.note}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  )
+}
+{
+  general.length > 0 && (
+    <ul class:list={["lines", groups.size > 0 && "mt-5"]}>
+      {general.map((m) => (
+        <li>
+          <a
+            href={m.url}
+            target="_blank"
+            rel="noopener"
+            class="font-semibold text-primary hover:underline"
+          >
+            {m.title}
+          </a>{" "}
+          <span class="text-sm text-muted-foreground">({kindLabel[m.kind]})</span>
+          {m.note && <span class="block text-sm text-muted-foreground">{m.note}</span>}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: 1.5rem 2.5rem;
+    margin-top: 1.5rem;
+  }
+  .product {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+  }
+  .product img,
+  .blank {
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: 0.25rem;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  .lines {
+    margin-top: 1rem;
+  }
+  .lines > li {
+    padding-block: 0.65rem;
+    border-top: 1px solid var(--border);
+  }
+  .lines > li:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+</style>

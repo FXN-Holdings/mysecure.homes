@@ -1,0 +1,136 @@
+{
+  "slug": "goveelife",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Govee's appliance brand, started in 2023. Its own warranty policy only covers products bought straight from GoveeLife, so if you order elsewhere, the seller handles problems.",
+  "aboutTitle": "Where Govee ends and GoveeLife begins",
+  "about": [
+    "Govee has sold app-controlled lighting since 2017. In 2023 it set up GoveeLife for household appliances and sensors, run as a separate brand with its own website and support address. The company says its main focus from 2026 is the kitchen, especially ice makers.",
+    "The two names still overlap. GoveeLife devices are set up in the Govee Home app, the H7140 humidifier manual gives a Govee email address, and Govee's own store sells the same models. Either brand's support page is a sensible place to start."
+  ],
+  "facts": [
+    {
+      "label": "Brand started",
+      "value": "2023",
+      "source": "https://us.goveelife.com/pages/about-us"
+    },
+    {
+      "label": "Sister brand",
+      "value": "Govee",
+      "source": "https://us.govee.com/pages/about-goveelife"
+    },
+    {
+      "label": "Wi-Fi band",
+      "value": "2.4 GHz only (H7140)",
+      "source": "https://m.media-amazon.com/images/I/B1jrf42z8CL.pdf"
+    },
+    {
+      "label": "Motion sensor battery",
+      "value": "About four months (H5121)",
+      "source": "https://us.govee.com/products/goveelife-smart-wireless-motion-sensor"
+    }
+  ],
+  "caution": {
+    "title": "Stop using recalled GoveeLife and Govee heaters",
+    "text": "Humidifiers and sensors are not affected. In November 2024 about 512,500 smart space heaters were recalled in the US because they can overheat and cause a fire. The models are H7130 to H7135, printed on the label underneath. Unplug the heater and claim a refund through the recall page or on 833-772-5360.",
+    "url": "https://recall.goveelife.com/heater-recall"
+  },
+  "contactTitle": "Two support desks: GoveeLife and Govee",
+  "contactIntro": "GoveeLife lists email only. The phone line belongs to Govee, whose store also sells these models.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "GoveeLife support",
+      "value": "support@goveelife.com",
+      "source": "https://us.goveelife.com/pages/contact-us"
+    },
+    {
+      "type": "phone",
+      "label": "Govee, US and Canada",
+      "value": "+1 (855) 925 3570",
+      "note": "Monday to Friday, 9am to 5pm EST",
+      "source": "https://us.govee.com/pages/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Govee support",
+      "value": "support@govee.com",
+      "source": "https://us.govee.com/pages/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "Message form",
+      "value": "GoveeLife contact page",
+      "url": "https://us.goveelife.com/pages/contact-us",
+      "note": "Accepts photos and videos of a fault"
+    }
+  ],
+  "warranty": {
+    "text": "Twelve months for appliances and sensors bought directly from GoveeLife, with proof of purchase. For orders placed on Amazon or at another store, GoveeLife tells you to contact that seller, and its terms may differ.",
+    "url": "https://us.goveelife.com/policies/refund-policy"
+  },
+  "manualsTitle": "H7140 manual and model pages",
+  "manuals": [
+    {
+      "title": "Smart Humidifier Lite (H7140) user manual",
+      "url": "https://m.media-amazon.com/images/I/B1jrf42z8CL.pdf",
+      "kind": "pdf",
+      "product": "goveelife-smart-humidifier-for-bedroom",
+      "note": "The maker's manual, hosted by Amazon"
+    },
+    {
+      "title": "Smart Humidifier 2 (H7145) specs and questions",
+      "url": "https://us.govee.com/products/goveelife-smart-humidifier-2",
+      "kind": "page",
+      "product": "goveelife-smart-humidifiers-for-bedroom",
+      "note": "Product page, not a full manual"
+    },
+    {
+      "title": "Motion Sensor (H5121) specs and questions",
+      "url": "https://us.govee.com/products/goveelife-smart-wireless-motion-sensor",
+      "kind": "page",
+      "product": "goveelife-h5121-wireless-smart-motion-sensor",
+      "note": "Product page, not a full manual"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I restore the H7140 humidifier to factory settings?",
+      "a": "Hold the power button for 10 seconds until the indicator flashes once. This also clears its Wi-Fi and Bluetooth links. Delete the humidifier from the Govee Home app before you add it again, or pairing will fail."
+    },
+    {
+      "q": "How often should the 3-liter model be cleaned?",
+      "a": "The manual says to change the water at least every two days and to clean the tank and base every two to three days. Use distilled white vinegar for scale, never detergent."
+    },
+    {
+      "q": "Will a cat or small dog set off the H5121?",
+      "a": "Govee says the sensor can be set to ignore pets under 20 pounds. Larger animals may still trigger it."
+    },
+    {
+      "q": "How far can the motion sensor be from its gateway device?",
+      "a": "Govee gives a range of 180 feet. The gateway can be a Govee plug-in product that has both Wi-Fi and Bluetooth, and one account can hold up to 10 of these sensors."
+    }
+  ],
+  "sources": [
+    {
+      "title": "About GoveeLife",
+      "url": "https://us.goveelife.com/pages/about-us"
+    },
+    {
+      "title": "GoveeLife after-sales policy",
+      "url": "https://us.goveelife.com/policies/refund-policy"
+    },
+    {
+      "title": "Govee contact page",
+      "url": "https://us.govee.com/pages/contact-us"
+    },
+    {
+      "title": "H7140 user manual",
+      "url": "https://m.media-amazon.com/images/I/B1jrf42z8CL.pdf"
+    },
+    {
+      "title": "H5121 product page",
+      "url": "https://us.govee.com/products/goveelife-smart-wireless-motion-sensor"
+    }
+  ]
+}

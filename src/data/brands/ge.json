@@ -1,0 +1,148 @@
+{
+  "slug": "ge",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "General Electric no longer makes either GE product listed here. Cync bulbs come from Savant, window air conditioners from Haier, and each has its own app, phone line and warranty.",
+  "aboutTitle": "One GE logo, two unrelated companies",
+  "about": [
+    "General Electric sold its appliance business to Haier of China in 2016, and the deal lets Haier use the GE name on appliances until 2056. GE Appliances is still run from Louisville, Kentucky. It makes the window air conditioner and the SmartHQ app.",
+    "Light bulbs went to a different buyer. Savant Systems completed its purchase of GE's lighting business in July 2020 and uses the GE name under a long-term license. The smart line was once called C by GE and is now Cync.",
+    "So pick the right number before you call. The appliance line cannot help with a bulb, and the Cync team cannot help with an air conditioner."
+  ],
+  "facts": [
+    {
+      "label": "Cync bulbs made by",
+      "value": "GE Lighting, a Savant company",
+      "source": "https://www.gelighting.com/smart-home/warranty"
+    },
+    {
+      "label": "Air conditioners made by",
+      "value": "GE Appliances, owned by Haier",
+      "source": "https://en.wikipedia.org/wiki/GE_Appliances"
+    },
+    {
+      "label": "Bulb app",
+      "value": "Cync",
+      "source": "https://cyncsupport.gelighting.com/s/article/setting-up-light-bulbs"
+    },
+    {
+      "label": "Air conditioner app",
+      "value": "SmartHQ",
+      "source": "https://apps.apple.com/us/app/smarthq/id992883749"
+    },
+    {
+      "label": "Bulb Wi-Fi",
+      "value": "2.4 GHz only",
+      "source": "https://cyncsupport.gelighting.com/s/article/setting-up-light-bulbs"
+    }
+  ],
+  "contactTitle": "Two GE phone lines: bulbs and appliances",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Cync smart bulbs",
+      "value": "1-844-302-2943",
+      "note": "Monday to Friday, 10am to 7pm ET",
+      "source": "https://www.gelighting.com/smart-home/contact"
+    },
+    {
+      "type": "email",
+      "label": "Cync security concerns",
+      "value": "help@cyncsmart.com",
+      "source": "https://www.gelighting.com/security-disclosure"
+    },
+    {
+      "type": "help",
+      "label": "Cync articles",
+      "value": "Cync Support Center",
+      "url": "https://cyncsupport.gelighting.com/s/"
+    },
+    {
+      "type": "phone",
+      "label": "Air conditioner questions",
+      "value": "1-800-626-2005",
+      "note": "Monday to Friday, 8am to 7pm ET",
+      "source": "https://www.geappliances.com/ge/service-and-support/contact.htm"
+    },
+    {
+      "type": "phone",
+      "label": "Air conditioner warranty and repair",
+      "value": "1-800-432-2737",
+      "note": "Monday to Friday, 8am to 8pm ET",
+      "source": "https://www.geappliances.com/ge/service-and-support/contact.htm"
+    },
+    {
+      "type": "chat",
+      "label": "GE Appliances chat",
+      "value": "Chat on the contact page",
+      "url": "https://www.geappliances.com/ge/service-and-support/contact.htm",
+      "note": "Monday to Friday, 8am to 8pm ET"
+    }
+  ],
+  "warranty": {
+    "text": "Cync bulbs carry a three-year limited warranty, based on three hours of use a day, for the original owner. The air conditioner has one year, which its manual says also covers a later owner. Return a faulty unit to the store first if you are still inside its return window.",
+    "url": "https://www.gelighting.com/smart-home/warranty"
+  },
+  "manualsTitle": "AWCS08WWA manual and Cync bulb guides",
+  "manuals": [
+    {
+      "title": "AWCS08 owner's manual and installation",
+      "url": "https://images.salsify.com/image/upload/s--Rr0OzIFg--/gzocbyyrxsjniagnrabn.pdf",
+      "kind": "pdf",
+      "product": "ge-awcs08wwa-smart-window-air-conditioner-8-000-btu",
+      "note": "Shared with the AWCS10, 12 and 14"
+    },
+    {
+      "title": "AWCS08WWA support page",
+      "url": "https://products.geappliances.com/appliance/gea-specs/AWCS08WWA/support",
+      "kind": "page",
+      "product": "ge-awcs08wwa-smart-window-air-conditioner-8-000-btu"
+    },
+    {
+      "title": "Setting up Cync bulbs",
+      "url": "https://cyncsupport.gelighting.com/s/article/setting-up-light-bulbs",
+      "kind": "page",
+      "product": "ge-cync-color-changing-smart-led-light-bulbs-with-matter-compatibility-bluetooth-wi-fi-alexa-google-home-4-pk"
+    },
+    {
+      "title": "Resetting Cync bulbs",
+      "url": "https://cyncsupport.gelighting.com/s/article/resetting-light-bulbs",
+      "kind": "page",
+      "product": "ge-cync-color-changing-smart-led-light-bulbs-with-matter-compatibility-bluetooth-wi-fi-alexa-google-home-4-pk"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I reset a Cync bulb?",
+      "a": "Start with it off at the switch. Turn it on for one second and off for one second, five times, until it flashes. Use a plain on/off switch, since dimmers and three-way lamps will not work for this. Older bulbs have a slower sequence, shown in the reset guide."
+    },
+    {
+      "q": "Why can't the Cync app find my Wi-Fi?",
+      "a": "Cync bulbs only join a 2.4 GHz network. Check that yours is switched on, that the bulb gets a good signal, and that Bluetooth is on in your phone during setup."
+    },
+    {
+      "q": "What does the Filter light on the AWCS08WWA mean?",
+      "a": "It comes on after 250 hours of use as a reminder to clean the air filter. Wash the filter in warm, soapy water, let it dry, refit it and press the Filter Reset pad."
+    },
+    {
+      "q": "The GE air conditioner has power but will not start. What now?",
+      "a": "Press the RESET button on the plug. If the button will not stay in, the manual says to stop using the unit. Also check the fuse or breaker for that outlet."
+    }
+  ],
+  "sources": [
+    { "title": "Cync contact page", "url": "https://www.gelighting.com/smart-home/contact" },
+    {
+      "title": "GE Lighting product warranty",
+      "url": "https://www.gelighting.com/smart-home/warranty"
+    },
+    {
+      "title": "GE Appliances contact page",
+      "url": "https://www.geappliances.com/ge/service-and-support/contact.htm"
+    },
+    {
+      "title": "GE completes the sale of GE Lighting",
+      "url": "https://www.ge.com/news/press-releases/ge-completes-sale-ge-lighting"
+    },
+    { "title": "GE Appliances on Wikipedia", "url": "https://en.wikipedia.org/wiki/GE_Appliances" }
+  ]
+}

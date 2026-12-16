@@ -1,0 +1,78 @@
+{
+  "slug": "dalattin",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "An LED strip light brand with a storefront on Amazon. Our search turned up no company website, phone number or email for it.",
+  "aboutTitle": "A storefront without a company site",
+  "about": [
+    "dalattin sells under its own name on Amazon, and the listing gives the brand itself as the manufacturer. It does not name a parent company or a country. The web addresses we tried for the brand did not load.",
+    "That has a practical effect. There is nobody to call about a dead roll, and no library of manuals, so the paper in the box and your order history are your support file."
+  ],
+  "facts": [
+    {
+      "label": "Sold through",
+      "value": "Amazon storefront",
+      "source": "https://www.amazon.com/dp/B0FL1NMSWL"
+    },
+    {
+      "label": "Part number",
+      "value": "TCF0243124G-JA01",
+      "source": "https://www.amazon.com/dp/B0FL1NMSWL"
+    },
+    {
+      "label": "Use",
+      "value": "Indoor only",
+      "source": "https://www.amazon.com/dp/B0FL1NMSWL"
+    },
+    {
+      "label": "Phone connection",
+      "value": "Bluetooth",
+      "source": "https://www.amazon.com/dp/B0FL1NMSWL"
+    }
+  ],
+  "contactTitle": "If your dalattin lights stop working",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Brand storefront",
+      "value": "dalattin store on Amazon",
+      "url": "https://www.amazon.com/stores/dalattin/page/460D53FE-C8AE-4D9F-8A18-FE1867ACDEB8"
+    },
+    {
+      "type": "marketplace",
+      "label": "dalattin on Amazon",
+      "value": "Product listing and storefront",
+      "url": "https://www.amazon.com/dp/B0FL1NMSWL",
+      "note": "Go to Your Orders to message the seller or start a return"
+    }
+  ],
+  "warranty": {
+    "text": "A one-year warranty is stated on the listing, with no further terms. Ask the seller in writing how a claim works while you can still return the set.",
+    "url": "https://www.amazon.com/dp/B0FL1NMSWL"
+  },
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "Which app do I download?",
+      "a": "The listing mentions an app but does not name it. Use the QR code or name printed in your own instructions. Several unrelated LED apps claim to work with many brands, and they are not from dalattin."
+    },
+    {
+      "q": "Can I still use the strips without a phone?",
+      "a": "Yes. An infrared remote is included, and it has a mode for making your own colors. Point it at the receiver, as infrared needs a clear line."
+    },
+    {
+      "q": "One roll is dead. Should I return everything?",
+      "a": "Message the seller first with a photo and the part number. Try the dead roll on a working roll's power supply beforehand, so you can say whether the strip or the adapter has failed."
+    }
+  ],
+  "sources": [
+    {
+      "title": "dalattin 400ft LED strip lights on Amazon",
+      "url": "https://www.amazon.com/dp/B0FL1NMSWL"
+    },
+    {
+      "title": "dalattin storefront on Amazon",
+      "url": "https://www.amazon.com/stores/dalattin/page/460D53FE-C8AE-4D9F-8A18-FE1867ACDEB8"
+    }
+  ]
+}

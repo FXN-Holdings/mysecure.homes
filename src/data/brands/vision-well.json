@@ -1,0 +1,90 @@
+{
+  "slug": "vision-well",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "VISION WELL cameras run on VicoHome, an app made by a separate company. For app, account or cloud trouble, write to VicoHome. For a faulty camera, go through your Amazon order.",
+  "aboutTitle": "A camera from one company, an app from another",
+  "about": [
+    "The name on the box is VISION WELL, but the software is VicoHome, published by Photon Sail Technologies of Singapore. Live view, alerts and cloud clips all depend on that app.",
+    "We could not confirm an official VISION WELL website. The site at vision-well.com describes the cameras but says it earns commission from Amazon links, and it offers no manual. We have not listed its contact details because nothing shows they reach the maker.",
+    "The Amazon listing also disagrees with itself on picture quality. The bullet points say 2K, while the maker's section further down says 1080p. If resolution matters to you, ask the seller first and check a recording while you can still return it."
+  ],
+  "facts": [
+    {
+      "label": "App",
+      "value": "VicoHome",
+      "source": "https://www.amazon.com/dp/B0B5GRGB58"
+    },
+    {
+      "label": "App publisher",
+      "value": "Photon Sail Technologies Pte. Ltd.",
+      "source": "https://apps.apple.com/us/app/vicohome-smart-home-camera/id1466734547"
+    },
+    {
+      "label": "Wi-Fi",
+      "value": "2.4 GHz only",
+      "source": "https://www.amazon.com/dp/B0B5GRGB58"
+    },
+    {
+      "label": "Battery life claimed",
+      "value": "1 to 5 months per charge",
+      "source": "https://www.amazon.com/dp/B0B5GRGB58"
+    }
+  ],
+  "contactTitle": "Who to ask about what",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "VicoHome app support",
+      "value": "support@vicohome.io",
+      "note": "App, account and cloud storage questions",
+      "source": "https://www.vicohome.io/about"
+    },
+    {
+      "type": "marketplace",
+      "label": "Camera faults and returns",
+      "value": "VISION WELL camera on Amazon",
+      "url": "https://www.amazon.com/dp/B0B5GRGB58"
+    }
+  ],
+  "manuals": [
+    {
+      "title": "VicoHome app for iPhone",
+      "url": "https://apps.apple.com/us/app/vicohome-smart-home-camera/id1466734547",
+      "kind": "page",
+      "note": "No camera manual was found online. A printed one comes in the box"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why can't the camera find my home Wi-Fi?",
+      "a": "It does not support 5 GHz. Connect your phone to the 2.4 GHz network, then start setup again."
+    },
+    {
+      "q": "Can other people in the house see the camera?",
+      "a": "Yes. The listing says one camera can be shared with several users through the app."
+    },
+    {
+      "q": "How do I stop alerts from the street?",
+      "a": "Set an activity zone in the app, so only movement in that part of the picture counts."
+    }
+  ],
+  "sources": [
+    {
+      "title": "VISION WELL camera on Amazon",
+      "url": "https://www.amazon.com/dp/B0B5GRGB58"
+    },
+    {
+      "title": "About VicoHome",
+      "url": "https://www.vicohome.io/about"
+    },
+    {
+      "title": "VicoHome on the App Store",
+      "url": "https://apps.apple.com/us/app/vicohome-smart-home-camera/id1466734547"
+    },
+    {
+      "title": "vision-well.com, an affiliate site",
+      "url": "https://www.vision-well.com"
+    }
+  ]
+}

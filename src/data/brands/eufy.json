@@ -1,0 +1,207 @@
+{
+  "slug": "eufy",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Anker's smart home name. Its cameras, doorbells and locks record to built-in storage, so a cloud plan is optional, and US phone support has a separate line for security products.",
+  "aboutTitle": "One of five names inside Anker",
+  "about": [
+    "eufy started in 2016 as the smart home arm of Anker, the Chinese electronics company founded in 2011 and based in Changsha. Robot vacuums and lighting were part of it early on, and by 2020 the range also covered home security. There is a baby care range too, with its own phone line.",
+    "In September 2026 Anker said it would bring its five sub-brands together under the Anker name. That is why the website and the app now say \"Anker eufy\". Existing eufy accounts still work, and owners of older security products do not have to register again.",
+    "The brand has a privacy history worth knowing. In late 2022 a security researcher showed that some eufy footage was less protected than the marketing claimed. New York's attorney general investigated and reached a settlement with three eufy distributors in January 2025."
+  ],
+  "facts": [
+    {
+      "label": "Launched",
+      "value": "2016",
+      "source": "https://en.wikipedia.org/wiki/Eufy"
+    },
+    {
+      "label": "Owner",
+      "value": "Anker Innovations, Changsha, China",
+      "source": "https://en.wikipedia.org/wiki/Eufy"
+    },
+    {
+      "label": "App",
+      "value": "Anker eufy (replaces eufy Security)",
+      "source": "https://service.eufy.com/article-description/Introduction-to-New-eufy-App"
+    },
+    {
+      "label": "Cloud plan",
+      "value": "Optional, not needed to record",
+      "source": "https://service.eufy.com/article-description/Do-I-need-to-subscribe-to-a-cloud-storage-plan-to-record-video"
+    },
+    {
+      "label": "Camera and doorbell warranty",
+      "value": "12 months",
+      "source": "https://www.eufy.com/policies/refund-policy"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2016",
+      "text": "Anker launches eufy as a smart home brand.",
+      "source": "https://en.wikipedia.org/wiki/Eufy"
+    },
+    {
+      "year": "2022",
+      "text": "A researcher publicly questions eufy's encryption claims.",
+      "source": "https://ag.ny.gov/press-release/2025/attorney-general-james-secures-450000-companies-selling-home-security-cameras"
+    },
+    {
+      "year": "2025",
+      "text": "Three eufy distributors settle with New York's attorney general and agree to stronger data protection.",
+      "source": "https://ag.ny.gov/press-release/2025/attorney-general-james-secures-450000-companies-selling-home-security-cameras"
+    },
+    {
+      "year": "2026",
+      "text": "Anker announces that its sub-brands will share the Anker name.",
+      "source": "https://en.wikipedia.org/wiki/Eufy"
+    }
+  ],
+  "notesTitle": "Choosing between eufy doorbells, cameras and kits",
+  "notes": [
+    "Start with wiring. The E340 and the C31 run on a battery or on existing doorbell wires, so they suit most front doors. The S330 Wired needs 16 to 24 volt doorbell wiring, and eufy describes the older T8200 as a hardwired model too. The E340 and the S330 Wired each have a second camera for seeing packages on the step. The C31 has one 120-degree camera and a battery you can take out to charge.",
+    "Outdoors, the SoloCam S340 is a single solar camera with two lenses and its own 8 GB of storage, while the E42 set brings four 4K solar cameras and a HomeBase 3 to keep the clips. The E30 is a plug-in indoor camera. The C220 lock has Wi-Fi built in and works without a hub. The five-piece alarm kit is the one to look at for door and motion sensors, and the E10 display is an extra screen for people who already own eufy cameras."
+  ],
+  "caution": {
+    "title": "A 2025 privacy settlement",
+    "text": "New York's attorney general found that eufy video streams were not always securely encrypted and could be open to anyone who had the link. The companies agreed to encrypt video and test their security. If you own an older eufy camera, install its firmware updates and use a password you use nowhere else.",
+    "url": "https://ag.ny.gov/press-release/2025/attorney-general-james-secures-450000-companies-selling-home-security-cameras"
+  },
+  "contactTitle": "Which eufy number to call",
+  "contactIntro": "eufy splits its US phone lines by product. Cameras, doorbells, locks and the alarm kit all belong to the security line.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Security products",
+      "value": "+1 (800) 988-7973",
+      "source": "https://www.eufy.com/contact"
+    },
+    {
+      "type": "phone",
+      "label": "Vacuums and cleaning",
+      "value": "+1 (800) 994-3056",
+      "source": "https://www.eufy.com/contact"
+    },
+    {
+      "type": "email",
+      "label": "Email",
+      "value": "support@eufy.com",
+      "source": "https://www.eufy.com/contact"
+    },
+    {
+      "type": "chat",
+      "label": "Live chat",
+      "value": "On the contact page",
+      "url": "https://www.eufy.com/contact",
+      "note": "Starts with a bot. Pick \"Chat with eufy expert\" to reach a person."
+    },
+    {
+      "type": "help",
+      "label": "Support center",
+      "value": "service.eufy.com",
+      "url": "https://service.eufy.com/"
+    }
+  ],
+  "warranty": {
+    "text": "Cameras, doorbells, sensors and the HomeBase have 12 months. Smart locks have 18 months on electronic parts and 36 months on mechanical parts. Items bought from eufy's own store can be returned within 30 days; other sellers set their own return terms.",
+    "url": "https://www.eufy.com/policies/refund-policy"
+  },
+  "manualsTitle": "eufy guides by model number",
+  "manuals": [
+    {
+      "title": "Video Doorbell E340 guides",
+      "url": "https://service.eufy.com/product-description/a085g00000EHUIVAA5",
+      "kind": "page",
+      "product": "smart-e340-video-doorbell-hd-dual-cameras"
+    },
+    {
+      "title": "Video Doorbell C31 user guide",
+      "url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000021198/en_US/000021198.pdf",
+      "kind": "pdf",
+      "product": "eufy-c31-2k-fhd-video-doorbell-camera"
+    },
+    {
+      "title": "Video Doorbell Dual (Wired) guide",
+      "url": "https://service.eufy.com/article-description/Video-Doorbell-Dual-2K-Wired-Manual-us",
+      "kind": "page",
+      "product": "eufy-wired-video-doorbell-with-dual-cam",
+      "note": "The S330 Wired. The guide calls it T8203."
+    },
+    {
+      "title": "Video Doorbell 2K (Wired) guide",
+      "url": "https://service.eufy.com/article-description/video-Doorbell-2K-Wired-Manual-us",
+      "kind": "page",
+      "product": "eufy-security-wireless-doorbell-camera-2k-resolution-human-detection",
+      "note": "Model T8200, with the chime bypass steps"
+    },
+    {
+      "title": "Smart Lock C220 user guide",
+      "url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024464/en_US/000024464.pdf",
+      "kind": "pdf",
+      "product": "eufy-smart-lock-c220-fingerprint-deadbolt"
+    },
+    {
+      "title": "SoloCam S340 user guide",
+      "url": "https://service.eufy.com/article-description/SoloCam-S340-User-Guide",
+      "kind": "page",
+      "product": "eufy-solocam-s340-dual-lens-solar-security-camera"
+    },
+    {
+      "title": "SoloCam E42 user guide",
+      "url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000029725/en_US/000029725.pdf",
+      "kind": "pdf",
+      "product": "eufy-solocam-e42-4k-solar-security-camera-4-cam-kit"
+    },
+    {
+      "title": "All eufy manuals and downloads",
+      "url": "https://service.eufy.com/recommended?type=DownLoad&secondType=Manuals",
+      "kind": "page",
+      "note": "Includes the alarm kit, E30 camera and E10 display"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do eufy cameras record without a paid plan?",
+      "a": "Yes. eufy says recording does not need a subscription. If you do not sign up for cloud backup, footage goes to the built-in storage."
+    },
+    {
+      "q": "The C220 lock's batteries are dead. How do I get in?",
+      "a": "Use the key, or power the lock from the USB-C port on its outside unit, which is there for emergencies. The lock takes eight AA batteries."
+    },
+    {
+      "q": "Will my old chime still ring with the T8200 doorbell?",
+      "a": "No. The guide has you bypass the existing chime with a jumper so the doorbell gets enough power. eufy's own plug-in chime does the ringing."
+    },
+    {
+      "q": "How do I turn off an E340 or C31 doorbell?",
+      "a": "Press the SYNC button five times within three seconds. A single press turns it back on, and holding it for two seconds starts setup."
+    },
+    {
+      "q": "Do I need a new account for the Anker eufy app?",
+      "a": "No. Sign in with your eufy Security login and your devices sync across. For security users the new app replaces the old one on the phone."
+    }
+  ],
+  "sources": [
+    {
+      "title": "eufy contact page",
+      "url": "https://www.eufy.com/contact"
+    },
+    {
+      "title": "eufy warranty and return policy (US)",
+      "url": "https://www.eufy.com/policies/refund-policy"
+    },
+    {
+      "title": "eufy support center",
+      "url": "https://service.eufy.com/"
+    },
+    {
+      "title": "New York attorney general, January 2025",
+      "url": "https://ag.ny.gov/press-release/2025/attorney-general-james-secures-450000-companies-selling-home-security-cameras"
+    },
+    {
+      "title": "Anker on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Eufy"
+    }
+  ]
+}

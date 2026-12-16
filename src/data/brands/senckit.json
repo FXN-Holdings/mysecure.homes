@@ -1,0 +1,74 @@
+{
+  "slug": "senckit",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "SENCKIT is a name on Amazon with no site that we could trace. The software behind its gateway belongs to Tuya, so most setup help sits inside that app.",
+  "aboutTitle": "The box is SENCKIT, the app is not",
+  "about": [
+    "The gateway works with the Smart Life app or the Tuya Smart app. SENCKIT supplies the hardware only. For a fault with the box, go to the seller. For a problem with pairing, scenes or voice control, look in the app's help first.",
+    "Before you order, check that the page still says Tuya or Smart Life, because hubs that look alike can be built for different apps."
+  ],
+  "facts": [
+    {
+      "label": "Model",
+      "value": "Multi-mode Gateway-1",
+      "source": "https://www.amazon.com/dp/B0D2D89SFQ"
+    },
+    {
+      "label": "On Amazon since",
+      "value": "April 2024",
+      "source": "https://www.amazon.com/dp/B0D2D89SFQ"
+    },
+    {
+      "label": "Size",
+      "value": "1.93 x 1.93 x 0.51 inches",
+      "source": "https://www.amazon.com/dp/B0D2D89SFQ"
+    },
+    {
+      "label": "Tuya app publisher",
+      "value": "Tuya Smart Inc.",
+      "source": "https://apps.apple.com/us/app/tuya-smart-life-smart-living/id1034649547"
+    }
+  ],
+  "contactTitle": "Who can help with the gateway",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Hardware",
+      "value": "SENCKIT store on Amazon",
+      "url": "https://www.amazon.com/stores/SENCKIT/page/F2DDB99E-DDAF-409A-991C-DF78C98B139C"
+    },
+    {
+      "type": "help",
+      "label": "Software",
+      "value": "Tuya app on the App Store",
+      "url": "https://apps.apple.com/us/app/tuya-smart-life-smart-living/id1034649547",
+      "note": "Help is inside the app"
+    }
+  ],
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "Does the gateway need a network cable?",
+      "a": "No. It joins your 2.4 GHz Wi-Fi, and 5 GHz is not supported."
+    },
+    {
+      "q": "How is it powered?",
+      "a": "By USB. A USB power cable is in the box. The contents list does not mention a wall adapter, so have a spare one ready."
+    },
+    {
+      "q": "Will it run a Zigbee device that has its own brand app?",
+      "a": "Only if that device can also be added to Smart Life or Tuya Smart. The listing says products from other platforms are not compatible."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SENCKIT gateway on Amazon",
+      "url": "https://www.amazon.com/dp/B0D2D89SFQ"
+    },
+    {
+      "title": "Tuya app on the App Store",
+      "url": "https://apps.apple.com/us/app/tuya-smart-life-smart-living/id1034649547"
+    }
+  ]
+}

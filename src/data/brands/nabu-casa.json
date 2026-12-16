@@ -1,0 +1,129 @@
+{
+  "slug": "nabu-casa",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Nabu Casa is the company behind the official Home Assistant hardware. The software is free. The only subscription, Home Assistant Link, is optional and adds remote access and voice assistants.",
+  "aboutTitle": "The company that funds Home Assistant",
+  "about": [
+    "The founders and main contributors of Home Assistant set up Nabu Casa in 2018 to pay for work on the project. It has no outside investors. Home Assistant itself belongs to a non-profit, the Open Home Foundation, and Nabu Casa says most of its profit goes there.",
+    "The company earns its money from hardware and from a subscription. That subscription used to be called Home Assistant Cloud and is now Home Assistant Link. It gives you access away from home, off-site backups, and Google Home and Alexa control.",
+    "Green is the ready-made hub in the range. The older Home Assistant Yellow and the Connect ZBT-1 adapter are discontinued. The current add-on radios are the Connect ZBT-2 for Zigbee or Thread and the ZWA-2 for Z-Wave."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "2018",
+      "source": "https://www.nabucasa.com/about-us/"
+    },
+    {
+      "label": "Ownership",
+      "value": "Independent, no venture capital",
+      "source": "https://www.nabucasa.com/about-us/"
+    },
+    {
+      "label": "Green processor",
+      "value": "Rockchip RK3566, four cores at 1.8 GHz",
+      "source": "https://www.home-assistant.io/green/"
+    },
+    {
+      "label": "Power use",
+      "value": "About 1.7 W idle, 3 W under load",
+      "source": "https://www.home-assistant.io/green/"
+    },
+    {
+      "label": "Subscription",
+      "value": "Optional",
+      "source": "https://www.home-assistant.io/faq/"
+    }
+  ],
+  "contactTitle": "Where to get help with Green",
+  "contactIntro": "Paid support that comes with the Link subscription covers Link only. For questions about automations or devices, start from the Home Assistant help page, which lists the forum and the Discord server.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Hardware faults",
+      "value": "hello@nabucasa.com",
+      "note": "Address given in the Green warranty leaflet",
+      "source": "https://raw.githubusercontent.com/NabuCasa/support/refs/heads/main/static/docs/green/ha-green_warranty-and-safety-information_v1-0.pdf"
+    },
+    {
+      "type": "community",
+      "label": "Forum and chat",
+      "value": "Home Assistant help page",
+      "url": "https://www.home-assistant.io/help/"
+    },
+    {
+      "type": "address",
+      "label": "Company address",
+      "value": "Nabu Casa Inc., 1500 Valley House Drive Suite 210, Rohnert Park, CA 94928",
+      "source": "https://www.nabucasa.com/hardware/"
+    }
+  ],
+  "warranty": {
+    "text": "The leaflet promises repair or replacement for faults in materials or workmanship. It gives no number of years, only the period set by law, so ask the seller how long you are covered. Repairs by an unauthorized shop and non-original parts are excluded.",
+    "url": "https://raw.githubusercontent.com/NabuCasa/support/refs/heads/main/static/docs/green/ha-green_warranty-and-safety-information_v1-0.pdf"
+  },
+  "manualsTitle": "Home Assistant Green documents",
+  "manuals": [
+    {
+      "title": "Quick start guide",
+      "url": "https://raw.githubusercontent.com/NabuCasa/support/refs/heads/main/static/docs/green/ha-green_quick-start-guide_v1-0.pdf",
+      "kind": "pdf",
+      "product": "home-assistant-green-smart-home-hub"
+    },
+    {
+      "title": "Warranty and safety leaflet",
+      "url": "https://raw.githubusercontent.com/NabuCasa/support/refs/heads/main/static/docs/green/ha-green_warranty-and-safety-information_v1-0.pdf",
+      "kind": "pdf",
+      "product": "home-assistant-green-smart-home-hub"
+    },
+    {
+      "title": "Green specifications and box contents",
+      "url": "https://www.home-assistant.io/green/",
+      "kind": "page",
+      "product": "home-assistant-green-smart-home-hub"
+    },
+    {
+      "title": "Locked out of Home Assistant",
+      "url": "https://www.home-assistant.io/docs/locked_out/",
+      "kind": "page",
+      "note": "Forgotten user names and passwords"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Will Green work when the internet is down?",
+      "a": "Yes. Your data stays on the box and you can still reach your smart home from inside the house. You do need an internet connection for the first setup."
+    },
+    {
+      "q": "I forgot the owner password. Is everything lost?",
+      "a": "No. The owner password can be reset with one command typed at the system console, and the Home Assistant lockout page has the steps. It cannot be done from inside the app, and there is only one owner per system."
+    },
+    {
+      "q": "What do the three lights on the box show?",
+      "a": "White is power, green is activity, and yellow is the state of the system."
+    },
+    {
+      "q": "Can I connect a TV or screen to the HDMI port?",
+      "a": "Not for everyday use. The port is meant for fault finding. You control Green from a phone app or a web browser on the same network."
+    }
+  ],
+  "sources": [
+    {
+      "title": "About Nabu Casa",
+      "url": "https://www.nabucasa.com/about-us/"
+    },
+    {
+      "title": "Home Assistant Green specifications",
+      "url": "https://www.home-assistant.io/green/"
+    },
+    {
+      "title": "Nabu Casa hardware list",
+      "url": "https://www.nabucasa.com/hardware/"
+    },
+    {
+      "title": "Home Assistant questions and answers",
+      "url": "https://www.home-assistant.io/faq/"
+    }
+  ]
+}

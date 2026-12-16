@@ -1,0 +1,166 @@
+{
+  "slug": "kidde",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A fire safety company founded in 1917 and now based in Mebane, North Carolina. Its consumer line takes calls until 7pm Eastern on weekdays, and it publishes a running list of safety notices.",
+  "aboutTitle": "More than a century of fire safety",
+  "about": [
+    "Walter Kidde founded the company in 1917, and it brought out the first portable carbon dioxide fire extinguisher in 1924. Home alarms and extinguishers still carry his name.",
+    "The owners have changed several times. Kidde belonged to United Technologies from 2005, then to Carrier from 2020. Since December 2024 it has been part of Kidde Global Solutions, a separate company.",
+    "Hardwired Kidde alarms can be linked so that all of them sound together. One smart alarm in that group is enough to send a phone alert for the rest, which saves replacing every unit at once."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "1917, by Walter Kidde",
+      "source": "https://en.wikipedia.org/wiki/Kidde"
+    },
+    {
+      "label": "Owner",
+      "value": "Kidde Global Solutions, since December 2024",
+      "source": "https://en.wikipedia.org/wiki/Kidde"
+    },
+    {
+      "label": "Head office",
+      "value": "Mebane, North Carolina",
+      "source": "https://en.wikipedia.org/wiki/Kidde"
+    },
+    {
+      "label": "Wi-Fi for smart alarms",
+      "value": "2.4 GHz only",
+      "source": "https://brand.kidde.com/m/604b4e6d01f2550b/original/UG_20SAR-W_30CUAR-W_EN.pdf"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "1917",
+      "text": "Walter Kidde founds the company.",
+      "source": "https://en.wikipedia.org/wiki/Kidde"
+    },
+    {
+      "year": "1924",
+      "text": "It introduces a portable carbon dioxide extinguisher.",
+      "source": "https://en.wikipedia.org/wiki/Kidde"
+    },
+    {
+      "year": "2005",
+      "text": "United Technologies becomes the owner.",
+      "source": "https://en.wikipedia.org/wiki/Kidde"
+    },
+    {
+      "year": "2020",
+      "text": "Kidde moves to Carrier Global.",
+      "source": "https://en.wikipedia.org/wiki/Kidde"
+    },
+    {
+      "year": "2024",
+      "text": "Carrier sells the business, now called Kidde Global Solutions.",
+      "source": "https://en.wikipedia.org/wiki/Kidde"
+    }
+  ],
+  "caution": {
+    "title": "Check older Kidde alarms and extinguishers",
+    "text": "Kidde's notices page lists recalls of TruSense smoke alarms in the 2040, 2050, 2060 and 2070 series (2021), PI2010 and PI9010 alarms (2018) and extinguishers with plastic handles (2017). A July 2025 bulletin covers linking older alarms with the DETECT series. The three models on this page are not among those recalls.",
+    "url": "https://www.kidde.com/support/product-safety-notices"
+  },
+  "contactTitle": "Call or write to Kidde",
+  "contactIntro": "Read the model number and date from the back of the alarm before you call. If an alarm is sounding for smoke or CO, get outside and call 911 first.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Home products",
+      "value": "1-800-880-6788",
+      "note": "Monday to Friday, 8am to 7pm Eastern",
+      "source": "https://www.kidde.com/support"
+    },
+    {
+      "type": "phone",
+      "label": "Business customers",
+      "value": "1-800-654-9677",
+      "note": "Monday to Friday, 8am to 5pm Eastern",
+      "source": "https://www.kidde.com/support"
+    },
+    {
+      "type": "form",
+      "label": "Email support",
+      "value": "Through the support page",
+      "url": "https://www.kidde.com/support"
+    },
+    {
+      "type": "help",
+      "label": "Recalls and bulletins",
+      "value": "Product safety notices",
+      "url": "https://www.kidde.com/support/product-safety-notices"
+    }
+  ],
+  "warranty": {
+    "text": "Most Kidde alarms have a 10-year limited warranty, and some CO alarms have seven. Opening the back of an alarm ends the cover.",
+    "url": "https://www.kidde.com/support/smoke-alarms/alarm-warranty-info"
+  },
+  "manualsTitle": "User guides for these alarms",
+  "manuals": [
+    {
+      "title": "Smart smoke and CO alarm user guide (30CUAR-W)",
+      "url": "https://brand.kidde.com/m/604b4e6d01f2550b/original/UG_20SAR-W_30CUAR-W_EN.pdf",
+      "kind": "pdf",
+      "product": "kidde-app-enabled-smart-smoke-and-co-detector"
+    },
+    {
+      "title": "Plug-in Wi-Fi CO alarm user guide (COPDW)",
+      "url": "https://brand.kidde.com/m/6a670375b9e44814/original/UG_CO-AC-Plug-In-Wi-Fi_En.pdf",
+      "kind": "pdf",
+      "product": "kidde-smart-carbon-monoxide-detector-copdw"
+    },
+    {
+      "title": "900-CUAR-V user guide",
+      "url": "https://brand.kidde.com/m/796dc8ac0243fcb5/original/UG_900-CUAR-V.pdf",
+      "kind": "pdf",
+      "product": "kidde-900-cuar-v-hardwired-smoke-and-co-detector-with-voice-alerts"
+    },
+    {
+      "title": "Resetting Wi-Fi on a smart alarm",
+      "url": "https://www.kidde.com/support/smart-products/resetting-smart-smoke-device",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is the Kidde 900-CUAR-V still made?",
+      "a": "Kidde marks it as discontinued and names the 30CUAR-V as its replacement. Shops may still have stock, so look at the date on the back before you install one."
+    },
+    {
+      "q": "Will the app-enabled alarm work on batteries only?",
+      "a": "No. It has to be wired to household power. The AA batteries are for a power cut, and the Wi-Fi features stop while the power is out. Use only the AA types Kidde names on its product page, and not lithium ones."
+    },
+    {
+      "q": "How do I connect the alarm after changing my router?",
+      "a": "Hold the center button for 8 to 12 seconds until you hear three beeps, then add the alarm again in the Kidde app. Use a 2.4 GHz network with WPA2 security."
+    },
+    {
+      "q": "What is the difference between a low battery chirp and an end-of-life chirp?",
+      "a": "On the app-enabled model, one chirp a minute with a spoken Low Battery message means new batteries. Two chirps a minute mean the alarm has reached the end of its life. Other Kidde models use other patterns, so check the guide for yours."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kidde support",
+      "url": "https://www.kidde.com/support"
+    },
+    {
+      "title": "Kidde safety notices",
+      "url": "https://www.kidde.com/support/product-safety-notices"
+    },
+    {
+      "title": "Kidde warranty information",
+      "url": "https://www.kidde.com/support/smoke-alarms/alarm-warranty-info"
+    },
+    {
+      "title": "900-CUAR-V replacement (30CUAR-V)",
+      "url": "https://www.kidde.com/products/combo-alarms/self-testing-hardwired-smoke-carbon-monoxide-voice-alarm"
+    },
+    {
+      "title": "Kidde on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kidde"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "slug": "philips",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Two different companies stand behind the Philips products here. Signify makes the WiZ plug, and Shenzhen Conex makes the door locks under license. Each has its own app and support.",
+  "aboutTitle": "Who makes a Philips plug or a Philips lock",
+  "about": [
+    "The smart plug comes from Signify, the former lighting arm of Philips. It was split off as Philips Lighting in 2016 and renamed Signify in 2018. Signify still sells lighting under the Philips name, and in 2019 it agreed to buy WiZ, the Wi-Fi smart lighting system this plug belongs to.",
+    "The locks are sold as Philips Home Access. Manuals for the range state that the Philips name is used under license and that Shenzhen Conex Intelligent Technology Co., Ltd. makes the locks, sells them and stands behind the warranty. Royal Philips owns the trademark only.",
+    "This matters when something goes wrong. A plug question goes to WiZ. A lock question goes through the Philips product support pages or the store you bought from."
+  ],
+  "facts": [
+    {
+      "label": "Smart plug maker",
+      "value": "Signify (WiZ)",
+      "source": "https://en.wikipedia.org/wiki/Signify_N.V."
+    },
+    {
+      "label": "Door lock maker",
+      "value": "Shenzhen Conex, under license",
+      "source": "https://www.documents.philips.com/assets/20250212/a1e93856c78f44b4b335b282007029ac.pdf"
+    },
+    { "label": "Plug app", "value": "WiZ", "source": "https://www.wizconnected.com/en-us/support" },
+    {
+      "label": "Wi-Fi lock app",
+      "value": "Philips Home Access",
+      "source": "https://play.google.com/store/apps/details?id=com.conex.philips&hl=en_US"
+    },
+    {
+      "label": "DDL242X batteries",
+      "value": "8 AA alkaline, not included",
+      "source": "https://www.documents.philips.com/assets/20250515/5a826d51fd0f41e881e5b2de0079fc0e.pdf"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2016",
+      "text": "Philips spins off its lighting business.",
+      "source": "https://en.wikipedia.org/wiki/Signify_N.V."
+    },
+    {
+      "year": "2018",
+      "text": "Philips Lighting takes the name Signify.",
+      "source": "https://en.wikipedia.org/wiki/Signify_N.V."
+    },
+    {
+      "year": "2019",
+      "text": "Signify agrees to buy WiZ Connected.",
+      "source": "https://www.signify.com/global/our-company/news/press-releases/2019/20190416-signify-acquires-wiz-connected-to-further-expand-its-leadership-in-connected-lighting"
+    }
+  ],
+  "contactTitle": "Plug support and lock support are separate",
+  "contactIntro": "Choose by product. The WiZ team cannot help with a deadbolt.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "WiZ plug: product questions",
+      "value": "+1-800-555-0050",
+      "note": "English only, listed as available 24/7",
+      "source": "https://www.wizconnected.com/en-us/support"
+    },
+    {
+      "type": "chat",
+      "label": "WiZ plug: technical help and warranty",
+      "value": "Chat inside the WiZ app, day and night",
+      "url": "https://www.wizconnected.com/en-us/support"
+    },
+    {
+      "type": "help",
+      "label": "Fingerprint deadbolt (1000 series)",
+      "value": "Support page with manual and contact options",
+      "url": "https://www.usa.philips.com/c-p/DDL210XI5KN0_37/1000-series-electronic-deadbolt/support"
+    },
+    {
+      "type": "help",
+      "label": "DDL242X Wi-Fi deadbolt",
+      "value": "Support page with manual and contact options",
+      "url": "https://www.usa.philips.com/c-p/DDL242XI5KMW_37/4000series-wifi-smart-deadbolt/support"
+    }
+  ],
+  "warranty": {
+    "text": "WiZ gives two years on the plug. The DDL242X manual lists two years on the electronics and limited lifetime cover on the mechanical parts, handled by Conex or its dealers. Keep the receipt, because the manual also points buyers back to the store.",
+    "url": "https://www.documents.philips.com/assets/20250515/5a826d51fd0f41e881e5b2de0079fc0e.pdf"
+  },
+  "manualsTitle": "Lock manuals and the plug data sheet",
+  "manuals": [
+    {
+      "title": "DDL242X (4200 series) user manual",
+      "url": "https://www.documents.philips.com/assets/20250515/5a826d51fd0f41e881e5b2de0079fc0e.pdf",
+      "kind": "pdf",
+      "product": "philips-ddl242x-wi-fi-keypad-deadbolt-with-handle",
+      "note": "Large file, 59 MB, in English, French and Spanish"
+    },
+    {
+      "title": "DDL210X (1000 series) user manual",
+      "url": "https://www.documents.philips.com/assets/20230823/46586c6f2f374a5b9d98b067010d4f5a.pdf",
+      "kind": "pdf",
+      "product": "philips-fingerprint-door-lock-with-keys-biometric-entry",
+      "note": "Covers the series; not every version has the fingerprint reader"
+    },
+    {
+      "title": "Questions and answers for Philips smart locks",
+      "url": "https://www.usa.philips.com/c-f/XC000021462/frequently-asked-questions-for-smart-door-locks",
+      "kind": "page"
+    },
+    {
+      "title": "WiZ plug data sheet, single pack",
+      "url": "https://www.assets.signify.com/is/content/Signify/US.en_US.046677609856",
+      "kind": "pdf",
+      "note": "For item 046677609856; compare with the number on your box"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the default master PIN on a Philips deadbolt?",
+      "a": "The DDL242X ships with 12345678. Change it as soon as the lock is on the door, because the code is printed in a public manual."
+    },
+    {
+      "q": "How do I delete a PIN code I do not recognize?",
+      "a": "You can only delete a code you know. Philips says to factory reset the lock instead: hold the Reset button for five seconds. This wipes every code and fingerprint, so set your own again straight after."
+    },
+    {
+      "q": "Does the DDL210X have Bluetooth?",
+      "a": "No. It is a standalone lock with no networking. Everyday codes are added on its own keypad."
+    },
+    {
+      "q": "Why will my DDL242X not join the Wi-Fi?",
+      "a": "It only works on 2.4 GHz. The manual suggests turning off the 5 GHz band on a dual-band router while you set it up, and keeping the lock within 65 feet of the router."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Philips DDL242X manual",
+      "url": "https://www.documents.philips.com/assets/20250515/5a826d51fd0f41e881e5b2de0079fc0e.pdf"
+    },
+    {
+      "title": "Philips smart lock questions",
+      "url": "https://www.usa.philips.com/c-f/XC000021462/frequently-asked-questions-for-smart-door-locks"
+    },
+    { "title": "WiZ support", "url": "https://www.wizconnected.com/en-us/support" },
+    { "title": "Signify on Wikipedia", "url": "https://en.wikipedia.org/wiki/Signify_N.V." },
+    {
+      "title": "Signify on the WiZ purchase",
+      "url": "https://www.signify.com/global/our-company/news/press-releases/2019/20190416-signify-acquires-wiz-connected-to-further-expand-its-leadership-in-connected-lighting"
+    }
+  ]
+}

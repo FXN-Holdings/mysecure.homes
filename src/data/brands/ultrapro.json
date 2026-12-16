@@ -1,0 +1,116 @@
+{
+  "slug": "ultrapro",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "UltraPro is a Jasco brand from Oklahoma City. The same door alarms have been sold with a GE logo, and Jasco answers the phone for both.",
+  "aboutTitle": "GE on the box, Jasco on the phone",
+  "about": [
+    "Jasco Products was founded in 1975 and is still run by the founder's family. It uses the GE name under license for some products and sells others as UltraPro.",
+    "That is why item 45174 can look like two products. The instruction sheet carries the GE logo, while Jasco's own store now calls the same item number an UltraPro alarm. For help with either version, contact Jasco and not GE."
+  ],
+  "facts": [
+    {
+      "label": "Parent company",
+      "value": "Jasco Products Company LLC",
+      "source": "https://m.media-amazon.com/images/I/91lWXVrb2OL.pdf"
+    },
+    {
+      "label": "Based in",
+      "value": "Oklahoma City, Oklahoma",
+      "source": "https://m.media-amazon.com/images/I/91lWXVrb2OL.pdf"
+    },
+    {
+      "label": "Company founded",
+      "value": "1975",
+      "source": "https://byjasco.com/pages/about-us"
+    },
+    {
+      "label": "Item number",
+      "value": "45174, four alarms",
+      "source": "https://byjasco.com/products/ge-battery-operated-magnetic-window-or-door-alarm-4-pack-white"
+    },
+    {
+      "label": "Batteries per alarm",
+      "value": "Four LR44 or 357 button cells",
+      "source": "https://m.media-amazon.com/images/I/91lWXVrb2OL.pdf"
+    }
+  ],
+  "contactTitle": "Call Jasco about an UltraPro or GE alarm",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Consumer Care",
+      "value": "1-800-654-8483",
+      "note": "Monday to Friday, 7am to 6pm Central. Option 9 for Spanish.",
+      "source": "https://byjasco.com/pages/contact"
+    },
+    {
+      "type": "form",
+      "label": "Product support",
+      "value": "Jasco support form",
+      "url": "https://byjasco.com/pages/product-support"
+    },
+    {
+      "type": "address",
+      "label": "Company address",
+      "value": "10 E. Memorial Rd., Oklahoma City, OK 73114",
+      "source": "https://m.media-amazon.com/images/I/91lWXVrb2OL.pdf"
+    }
+  ],
+  "warranty": {
+    "text": "The alarm has a 90-day limited warranty. During the store's return period, take it back there. After that, and while the 90 days last, call Jasco and choose option 4.",
+    "url": "https://byjasco.com/pages/return-policy"
+  },
+  "manualsTitle": "Door alarm instructions",
+  "manuals": [
+    {
+      "title": "Window and door alarm user manual",
+      "url": "https://m.media-amazon.com/images/I/91lWXVrb2OL.pdf",
+      "kind": "pdf",
+      "product": "ge-door-and-window-alarm-4-pack-diy-home-security",
+      "note": "GE-branded sheet that covers several item numbers, including 45174"
+    },
+    {
+      "title": "Item 45174 on Jasco's site",
+      "url": "https://byjasco.com/products/ge-battery-operated-magnetic-window-or-door-alarm-4-pack-white",
+      "kind": "page",
+      "product": "ge-door-and-window-alarm-4-pack-diy-home-security"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why does a new alarm make no sound?",
+      "a": "Look for the battery isolation tape. Slide the battery door open, hold the cells in place and pull the tape out. Then check that the side switch is not at OFF."
+    },
+    {
+      "q": "How close does the magnet have to be?",
+      "a": "Less than half an inch from the alarm when the door is shut. Mount it on the right side of the alarm with the two arrows lined up."
+    },
+    {
+      "q": "How do I check the batteries?",
+      "a": "Press the battery test button inside the battery compartment. A green light means they are still good. No light means you should change all four together. Jasco puts typical battery life at up to a year."
+    },
+    {
+      "q": "Can it go on a shed door or a gate?",
+      "a": "Only if the spot stays dry. The manual says indoor use only and not in wet locations."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jasco alarm manual",
+      "url": "https://m.media-amazon.com/images/I/91lWXVrb2OL.pdf"
+    },
+    {
+      "title": "Jasco contact page",
+      "url": "https://byjasco.com/pages/contact"
+    },
+    {
+      "title": "Jasco return and warranty policy",
+      "url": "https://byjasco.com/pages/return-policy"
+    },
+    {
+      "title": "About Jasco",
+      "url": "https://byjasco.com/pages/about-us"
+    }
+  ]
+}

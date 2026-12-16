@@ -1,0 +1,46 @@
+{
+  "slug": "juyace",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "We could not confirm a maker's website for Juyace. The site at juyace.com earns commission by linking to Amazon, so use your order page for help with this light.",
+  "aboutTitle": "Who is behind the Juyace name",
+  "about": [
+    "The listing names Kingwei as the manufacturer of this light, model KU293. We found no Kingwei support page for it.",
+    "A website at juyace.com calls itself the official site and says the lights are made in Shenzhen, China. It also says it is an Amazon affiliate, and its product buttons lead to Amazon. It mentions a support phone line but does not print a number. We would not count on it for a claim."
+  ],
+  "facts": [],
+  "contactTitle": "Where to take a warranty claim",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Seller",
+      "value": "Message the seller from your order",
+      "note": "Quote model KU293 and include a photo of the label"
+    }
+  ],
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "How long is the Juyace warranty?",
+      "a": "The listing for this light says five years. The juyace.com site says three to five years depending on the model. Save the listing page and your receipt, because the seller will need them."
+    },
+    {
+      "q": "The light stays on all day. What should I look at?",
+      "a": "Start with the photocell, the small sensor that detects daylight. Dirt or deep shade on it can make it read day as night. Turn off the breaker before you touch the fixture."
+    },
+    {
+      "q": "What should I ask the seller before ordering?",
+      "a": "Ask which mounting arm is in the box, what input voltage it takes, and who pays for return shipping on a heavy fixture."
+    }
+  ],
+  "sources": [
+    {
+      "title": "juyace.com, about page",
+      "url": "https://juyace.com/about.html"
+    },
+    {
+      "title": "juyace.com, contact page",
+      "url": "https://juyace.com/contact.html"
+    }
+  ]
+}

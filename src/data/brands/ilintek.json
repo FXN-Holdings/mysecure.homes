@@ -1,0 +1,110 @@
+{
+  "slug": "ilintek",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "iLintek and Lumary come from the same Chinese company, and this outlet now uses the Lumary app. We found no separate iLintek website.",
+  "aboutTitle": "iLintek today goes by Lumary",
+  "about": [
+    "Shenzhen Lingke Technology Co., Ltd. publishes both the iLintek Home app and the Lumary app. Lumary is the one it keeps current, with an update in October 2026. iLintek Home has not changed since May 2020.",
+    "The guide linked from the iLintek outlet listing is printed with the Lumary name all the way through, and it points buyers to lumary.tech for other products. So if your box says iLintek and the instructions say Lumary, nothing is wrong."
+  ],
+  "facts": [
+    {
+      "label": "Company",
+      "value": "Shenzhen Lingke Technology Co., Ltd.",
+      "source": "https://apps.apple.com/us/app/lumary/id1457944893"
+    },
+    {
+      "label": "App in the guide",
+      "value": "Lumary",
+      "source": "https://m.media-amazon.com/images/I/A1qiddrOU3L.pdf"
+    },
+    {
+      "label": "Limit per socket",
+      "value": "10 A",
+      "source": "https://m.media-amazon.com/images/I/A1qiddrOU3L.pdf"
+    },
+    {
+      "label": "Limit for the whole outlet",
+      "value": "15 A",
+      "source": "https://m.media-amazon.com/images/I/A1qiddrOU3L.pdf"
+    },
+    {
+      "label": "USB ports",
+      "value": "5 V, 2.1 A",
+      "source": "https://m.media-amazon.com/images/I/A1qiddrOU3L.pdf"
+    }
+  ],
+  "contactTitle": "Support address in the outlet guide",
+  "contactIntro": "The guide spells the email domain as inlintek, with an extra n. It may be a misprint, so contact the seller through your Amazon order as well.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Product support, as printed",
+      "value": "cs@inlintek.com",
+      "source": "https://m.media-amazon.com/images/I/A1qiddrOU3L.pdf"
+    },
+    {
+      "type": "marketplace",
+      "label": "iLintek listing on Amazon",
+      "value": "Smart in-wall outlet",
+      "url": "https://www.amazon.com/dp/B07V6YN6N2"
+    }
+  ],
+  "warranty": {
+    "text": "The listing says two years from the manufacturer. The guide says nothing about a warranty, so keep a copy of the listing with your receipt.",
+    "url": "https://www.amazon.com/dp/B07V6YN6N2"
+  },
+  "manualsTitle": "Outlet installation guide",
+  "manuals": [
+    {
+      "title": "Smart Wi-Fi outlet with 2 USB ports, start guide",
+      "url": "https://m.media-amazon.com/images/I/A1qiddrOU3L.pdf",
+      "kind": "pdf",
+      "product": "ilintek-smart-in-wall-outlet-with-2-usb-ports",
+      "note": "Printed under the Lumary name"
+    },
+    {
+      "title": "Earlier version of the start guide",
+      "url": "https://m.media-amazon.com/images/I/91VvpbsmnSL.pdf",
+      "kind": "pdf",
+      "product": "ilintek-smart-in-wall-outlet-with-2-usb-ports"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does this outlet need a neutral wire?",
+      "a": "Yes. The guide connects hot, neutral and ground, using copper wire only."
+    },
+    {
+      "q": "How deep does the wall box have to be?",
+      "a": "More than two inches. Measure before you order, since older homes often have shallower boxes."
+    },
+    {
+      "q": "How do I get it back into setup mode?",
+      "a": "Hold the reset button for five seconds until the blue light blinks fast. If the app still cannot connect, hold it for another five seconds. The light then blinks slowly, and you choose AP Mode in the app."
+    },
+    {
+      "q": "Can one socket take a 15-amp appliance?",
+      "a": "No. Each socket is limited to 10 amps, and the pair together to 15."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Outlet start guide",
+      "url": "https://m.media-amazon.com/images/I/A1qiddrOU3L.pdf"
+    },
+    {
+      "title": "iLintek outlet on Amazon",
+      "url": "https://www.amazon.com/dp/B07V6YN6N2"
+    },
+    {
+      "title": "Lumary app",
+      "url": "https://apps.apple.com/us/app/lumary/id1457944893"
+    },
+    {
+      "title": "iLintek Home app",
+      "url": "https://apps.apple.com/us/app/ilintek-home/id1435432534"
+    }
+  ]
+}

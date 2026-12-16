@@ -1,0 +1,90 @@
+{
+  "slug": "hbn",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "HBN plugs and timers are sold through an Amazon store. We found no HBN website, but the plug manual sends owners to BN-LINK for help.",
+  "aboutTitle": "The BN-LINK connection",
+  "about": [
+    "HBN describes itself as a direct distributor of home improvement products. Its Amazon store covers smart plugs, outlet timers, remote control outlets and string lights.",
+    "The manual for the outdoor Wi-Fi plug gives a BN-LINK website and email address for support. The newer app for the plug is also named BN-HUB. We did not find a page that explains how the two brands are related, so we can only say that BN-LINK handles the support."
+  ],
+  "facts": [
+    {
+      "label": "Support handled by",
+      "value": "BN-LINK",
+      "source": "https://m.media-amazon.com/images/I/A1ondpqzoNL.pdf"
+    },
+    {
+      "label": "Amazon seller name",
+      "value": "Official HBN",
+      "source": "https://www.amazon.com/dp/B07WNKQ28B"
+    },
+    {
+      "label": "Apps",
+      "value": "HBN Smart (older plugs), BN-HUB (newer plugs)",
+      "source": "https://www.amazon.com/dp/B07WNKQ28B"
+    },
+    {
+      "label": "Outdoor plug model",
+      "value": "U151T",
+      "source": "https://www.amazon.com/dp/B07WNKQ28B"
+    }
+  ],
+  "contactTitle": "Where HBN owners get support",
+  "contactIntro": "Give the model number, U151T, when you write, since the request goes to a company with a different name.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Support address in the HBN manual",
+      "value": "support@bn-link.com",
+      "source": "https://m.media-amazon.com/images/I/A1ondpqzoNL.pdf"
+    },
+    {
+      "type": "help",
+      "label": "BN-LINK website",
+      "value": "bn-link.com",
+      "url": "https://www.bn-link.com",
+      "note": "The site named in the HBN manual"
+    },
+    {
+      "type": "marketplace",
+      "label": "HBN store on Amazon",
+      "value": "amazon.com/stores/HBN",
+      "url": "https://www.amazon.com/stores/HBN/page/DA1D3526-5E59-4AB9-8CF1-6A3CF75F9D08"
+    }
+  ],
+  "manualsTitle": "Outdoor plug instructions",
+  "manuals": [
+    {
+      "title": "HBN outdoor Wi-Fi smart plug manual",
+      "url": "https://m.media-amazon.com/images/I/A1ondpqzoNL.pdf",
+      "kind": "pdf",
+      "product": "hbn-outdoor-smart-wi-fi-outlet-heavy-duty",
+      "note": "Written for the Smart Life app. Check your packaging for the app your version uses."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "HBN Smart, BN-HUB or Smart Life: which app do I need?",
+      "a": "Look at the packaging. Amazon may send either version of the plug. Older ones use HBN Smart and newer ones use BN-HUB. The PDF manual shows Smart Life and says the plug can be added there as well."
+    },
+    {
+      "q": "How do I reset the HBN outdoor plug?",
+      "a": "Leave it plugged in and hold the on/off button for 5 seconds. That restores the factory settings. A blue light that blinks twice a second shows it is ready to pair."
+    },
+    {
+      "q": "What do the red and blue lights mean on the plug?",
+      "a": "Steady red means the power is on and steady blue means it is off. Blinking blue means the plug is waiting to connect."
+    }
+  ],
+  "sources": [
+    {
+      "title": "HBN outdoor smart plug manual",
+      "url": "https://m.media-amazon.com/images/I/A1ondpqzoNL.pdf"
+    },
+    {
+      "title": "HBN outdoor plug on Amazon",
+      "url": "https://www.amazon.com/dp/B07WNKQ28B"
+    }
+  ]
+}

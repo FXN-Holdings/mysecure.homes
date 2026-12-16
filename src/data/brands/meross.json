@@ -1,0 +1,138 @@
+{
+  "slug": "meross",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Smart plug and bulb maker from Chengdu, China. Support is by email or ticket, with no phone line on its site, and its own policy gives a one-year warranty.",
+  "aboutTitle": "Who makes Meross plugs and bulbs",
+  "about": [
+    "Meross was set up in 2016 by people who had worked at Microsoft, Cisco, MediaTek and TP-Link. The company behind the name is Chengdu Meross Technology Co., Ltd., in the Chinese city of Chengdu. Besides plugs and lights it makes garage door openers, thermostats and sensors.",
+    "Many of its products come in two versions that look alike: one with Apple HomeKit and one without. The HomeKit model numbers usually have HK in them, as in MSS620HK. If you plan to use the Apple Home app, check for the letters on the box or the manual before you open it."
+  ],
+  "facts": [
+    { "label": "Founded", "value": "2016", "source": "https://www.meross.com/en-gc/about-us" },
+    {
+      "label": "Company",
+      "value": "Chengdu Meross Technology Co., Ltd.",
+      "source": "https://shop.meross.com/policies/refund-policy"
+    },
+    {
+      "label": "Connection",
+      "value": "2.4 GHz Wi-Fi, no hub",
+      "source": "https://www.meross.com/en-gc/seodescription/MSS110_US/2"
+    },
+    {
+      "label": "HomeKit models need",
+      "value": "iOS 13 or later",
+      "source": "https://www.meross.com/en-gc/seodescription/MSS110_US/2"
+    }
+  ],
+  "contactTitle": "Email and ticket support",
+  "contactIntro": "For a lost HomeKit code, Meross asks for your Amazon invoice and the Wi-Fi name the device shows after a reset, which starts with Meross_.",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Product support",
+      "value": "support@meross.com",
+      "source": "https://www.meross.com/en-gc/about-us"
+    },
+    {
+      "type": "form",
+      "label": "Open or track a ticket",
+      "value": "Contact Support",
+      "url": "https://www.meross.com/en-gc/support/contact/ticket"
+    },
+    {
+      "type": "email",
+      "label": "Returns from the Meross shop",
+      "value": "shopify@meross.com",
+      "note": "Ask before you send anything back",
+      "source": "https://shop.meross.com/policies/refund-policy"
+    },
+    {
+      "type": "help",
+      "label": "Setup questions",
+      "value": "Meross Help Center",
+      "url": "https://www.meross.com/en-gc/support"
+    }
+  ],
+  "warranty": {
+    "text": "Meross's policy page gives one year for the original buyer and covers replacement, not a refund. Some Amazon listings for the plugs say two years. Save a copy of the listing with your receipt if you are counting on the longer term.",
+    "url": "https://shop.meross.com/policies/refund-policy"
+  },
+  "manualsTitle": "Guides for the HomeKit versions",
+  "manuals": [
+    {
+      "title": "MSS620HK outdoor plug, two sockets",
+      "url": "https://d386u2e9lj99mt.cloudfront.net/public/staticfile/1688972622260/9516395.pdf",
+      "kind": "pdf",
+      "product": "outdoor-smart-plug-for-apple-homekit-with-siri"
+    },
+    {
+      "title": "MSS630HK outdoor plug, three sockets",
+      "url": "https://d386u2e9lj99mt.cloudfront.net/public/staticfile/1689044237098/4170456.pdf",
+      "kind": "pdf",
+      "product": "meross-outdoor-smart-plug-with-3-outlets"
+    },
+    {
+      "title": "MSS110HK indoor plug",
+      "url": "https://d386u2e9lj99mt.cloudfront.net/public/staticfile/1688530418157/433880.pdf",
+      "kind": "pdf",
+      "product": "meross-15a-smart-plug-apple-homekit-compatible-4-pack"
+    },
+    {
+      "title": "MSL120HK color bulb",
+      "url": "https://d386u2e9lj99mt.cloudfront.net/public/staticfile/1688607709997/291443.pdf",
+      "kind": "pdf",
+      "product": "meross-msl120-homekit-multicolor-smart-bulb"
+    },
+    {
+      "title": "MSL120 specifications and reset steps",
+      "url": "https://www.meross.com/en-gc/seodescription/MSL120/28",
+      "kind": "page",
+      "product": "meross-msl120-homekit-multicolor-smart-bulb"
+    },
+    {
+      "title": "Updating firmware on HomeKit devices",
+      "url": "https://www.meross.com/en-gc/support/FAQ/447.html",
+      "kind": "page",
+      "note": "Meross suggests this when a device keeps dropping offline"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I reset a Meross plug or bulb?",
+      "a": "For a plug, hold the power button for five seconds, then wait about 20 seconds for the light to flash amber and green. The bulb has no button. Switch it off and on five times, one second apart, and leave it on."
+    },
+    {
+      "q": "I lost the HomeKit setup code. Can I get it back?",
+      "a": "Often, yes. If the device is still in the Meross app, look under Device settings, then Device Info. If it is not, reset it, leave it for 20 minutes, add it as the Basic Version, and the code appears in its settings."
+    },
+    {
+      "q": "Can each socket on the MSS620 carry 15 amps?",
+      "a": "No. Fifteen amps is the total for the plug, and a single socket is limited to 10. The three-socket MSS630 is listed at 15 amps in all."
+    },
+    {
+      "q": "How cold can it get before a Meross outdoor plug is out of range?",
+      "a": "Both outdoor models are specified down to 14°F. The indoor MSS110 is only specified from 32°F up, so it is a poor choice for an unheated garage in winter."
+    }
+  ],
+  "sources": [
+    { "title": "About Meross", "url": "https://www.meross.com/en-gc/about-us" },
+    {
+      "title": "Meross warranty and refund policy",
+      "url": "https://shop.meross.com/policies/refund-policy"
+    },
+    {
+      "title": "MSS620 specifications",
+      "url": "https://www.meross.com/en-gc/seodescription/MSS620_US/20"
+    },
+    {
+      "title": "MSS110 specifications",
+      "url": "https://www.meross.com/en-gc/seodescription/MSS110_US/2"
+    },
+    {
+      "title": "Finding a HomeKit code",
+      "url": "https://www.meross.com/en-gc/support/FAQ/363.html"
+    }
+  ]
+}

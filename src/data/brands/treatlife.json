@@ -1,0 +1,141 @@
+{
+  "slug": "treatlife",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Treatlife specializes in smart switches, dimmers and fan controls. It has a US support line and a 2-year warranty, and its dimmers pair with the Smart Life app.",
+  "aboutTitle": "A switch and dimmer specialist",
+  "about": [
+    "Treatlife started with smart lighting and still sells mostly things that go in a wall box: switches, dimmers and fan controls. Plugs, sensors and cameras came as well.",
+    "Watch the model codes. The single-pole dimmer is the DS01C. The code DS02F on Treatlife's own site is a ceiling fan control, so a seller's part number such as V-DS02F can send you to the wrong instructions. Go by the model printed on the switch."
+  ],
+  "facts": [
+    {
+      "label": "Single-pole dimmer model",
+      "value": "DS01C",
+      "source": "https://m.media-amazon.com/images/I/C1fWonvW-dS.pdf"
+    },
+    {
+      "label": "App",
+      "value": "Smart Life",
+      "source": "https://www.treatlife.tech/pages/dimmer-switch"
+    },
+    {
+      "label": "Maximum load",
+      "value": "400 W incandescent, 150 W LED or CFL",
+      "source": "https://www.treatlife.tech/pages/dimmer-switch"
+    },
+    {
+      "label": "Wiring",
+      "value": "Neutral wire required",
+      "source": "https://www.treatlife.tech/pages/help-center"
+    }
+  ],
+  "caution": {
+    "title": "Smoke and CO detector recall",
+    "text": "In June 2026 about 20 Treatlife combination smoke and carbon monoxide detectors were recalled because they can fail to warn of a fire. They were sold on Amazon from November 2025 through April 2026. Look for FCC ID 2ANDL-XR3 and the date 2023.DEC.02. The CPSC says to keep the old one in use only until a replacement is fitted. Buy one now, then claim a full refund from treatlifeservice@outlook.com. The dimmers are not included.",
+    "url": "https://www.cpsc.gov/Recalls/2026/Combination-Smoke-and-Carbon-Monoxide-CO-Detectors-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Failure-to-Alert-Consumers-to-Fire-Sold-Exclusively-on-Amazon-com-by-Treatlife-Technology"
+  },
+  "contactTitle": "Technical support",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Technical support",
+      "value": "+1 (888)388 1468",
+      "source": "https://www.treatlife.tech/pages/contact-us"
+    },
+    {
+      "type": "hours",
+      "label": "Line open",
+      "value": "(M-F) 9am-5pm EST",
+      "source": "https://www.treatlife.tech/pages/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Support",
+      "value": "support@treatlife.tech",
+      "source": "https://www.treatlife.tech/pages/contact-us"
+    },
+    {
+      "type": "help",
+      "label": "Help center",
+      "value": "Articles by product",
+      "url": "https://www.treatlife.tech/pages/help-center"
+    },
+    {
+      "type": "address",
+      "label": "Business address",
+      "value": "1624 MARKET ST STE 226 #79525, DENVER Colorado 80202-2523, United States",
+      "source": "https://www.treatlife.tech/pages/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "Two years, limited. For a claim, Treatlife asks for your order number with photos or a video of the fault. After two years it still helps with troubleshooting, but not with replacements.",
+    "url": "https://www.treatlife.tech/pages/help-center"
+  },
+  "manuals": [
+    {
+      "title": "DS01C dimmer user manual",
+      "url": "https://m.media-amazon.com/images/I/C1fWonvW-dS.pdf",
+      "kind": "pdf",
+      "product": "treatlife-smart-dimmer-switch-4-pack-for-alexa"
+    },
+    {
+      "title": "Smart dimmer troubleshooting guide",
+      "url": "https://m.media-amazon.com/images/I/71dzrtj-FWL.pdf",
+      "kind": "pdf",
+      "product": "treatlife-smart-dimmer-switch-4-pack-for-alexa"
+    },
+    {
+      "title": "Dimmer problems and fixes",
+      "url": "https://www.treatlife.tech/pages/dimmer-switch",
+      "kind": "page",
+      "product": "treatlife-smart-dimmer-switch-4-pack-for-alexa"
+    },
+    {
+      "title": "How to reset a Treatlife switch",
+      "url": "https://www.treatlife.tech/pages/how-to-reset-your-device",
+      "kind": "page",
+      "product": "treatlife-smart-dimmer-switch-4-pack-for-alexa"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I reset the dimmer for a new Wi-Fi network?",
+      "a": "With the power on, hold the switch for about 5 seconds until the light flashes twice a second. Then add it again in the Smart Life app, on a 2.4 GHz network."
+    },
+    {
+      "q": "Why do my lights flicker or stay too bright at the lowest level?",
+      "a": "Open Dimmer Setting in the app. Switch the dimming mode and narrow the range until the flicker stops. If it carries on, try dimmable bulbs from another brand."
+    },
+    {
+      "q": "Alexa turns the lights on but will not dim them. Why?",
+      "a": "Treatlife suggests changing the device's name or type from plug or switch to light. Then check that dimming works on the switch itself."
+    },
+    {
+      "q": "The app connects, but the switch does nothing. What now?",
+      "a": "The wires may be swapped. Treatlife's help page tells you to check for reversed live and neutral. Turn off the breaker first, and call an electrician if you are not sure which wire is which."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Treatlife contact page",
+      "url": "https://www.treatlife.tech/pages/contact-us"
+    },
+    {
+      "title": "Treatlife help center",
+      "url": "https://www.treatlife.tech/pages/help-center"
+    },
+    {
+      "title": "Treatlife dimmer help",
+      "url": "https://www.treatlife.tech/pages/dimmer-switch"
+    },
+    {
+      "title": "About Treatlife",
+      "url": "https://www.treatlife.tech/pages/about-us"
+    },
+    {
+      "title": "CPSC recall 26-582",
+      "url": "https://www.cpsc.gov/Recalls/2026/Combination-Smoke-and-Carbon-Monoxide-CO-Detectors-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Failure-to-Alert-Consumers-to-Fire-Sold-Exclusively-on-Amazon-com-by-Treatlife-Technology"
+    }
+  ]
+}

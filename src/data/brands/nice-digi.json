@@ -1,0 +1,95 @@
+{
+  "slug": "nice-digi",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "NICE DIGI makes keypad door locks and has a website at nice-digi.com. The Z1A lever lock has a two-year warranty, with support by email.",
+  "aboutTitle": "Keypad locks, with email support",
+  "about": [
+    "You can find NICE DIGI at nice-digi.com and in its Amazon store, where the seller name is NiceDigi-Direct. We found no history of the company that we could check, so we have left that out.",
+    "Its Z1A saves codes inside the lock and never sends them to a cloud service. A small USB-C port on the outside takes a power bank if the batteries die. It gives the keypad enough power to open the door, but it does not charge the batteries."
+  ],
+  "facts": [
+    {
+      "label": "Warranty",
+      "value": "2 years",
+      "source": "https://www.amazon.com/dp/B0CGRB13DM"
+    },
+    {
+      "label": "Amazon seller name",
+      "value": "NiceDigi-Direct",
+      "source": "https://www.amazon.com/dp/B0CGRB13DM"
+    },
+    {
+      "label": "Lock memory",
+      "value": "Up to 20 codes, stored in the lock",
+      "source": "https://m.media-amazon.com/images/I/D1NIEgyLchL.pdf"
+    },
+    {
+      "label": "Emergency power",
+      "value": "USB-C, 5V",
+      "source": "https://m.media-amazon.com/images/I/D1NIEgyLchL.pdf"
+    }
+  ],
+  "contactTitle": "Contact NICE DIGI by email",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "Technical support",
+      "value": "support@nice-digi.com",
+      "source": "https://m.media-amazon.com/images/I/D1NIEgyLchL.pdf"
+    },
+    {
+      "type": "help",
+      "label": "NICE DIGI website",
+      "value": "nice-digi.com",
+      "url": "https://nice-digi.com"
+    },
+    {
+      "type": "marketplace",
+      "label": "NICE DIGI store on Amazon",
+      "value": "amazon.com/stores/NICEDIGI",
+      "url": "https://www.amazon.com/stores/NICEDIGI/page/6D9C47C8-71F3-49D9-A0A0-50DD8199C750"
+    }
+  ],
+  "warranty": {
+    "text": "The Amazon listing gives two years, with replacement or refund help when needed. Email the support address with your order number and say what the lock is doing.",
+    "url": "https://www.amazon.com/dp/B0CGRB13DM"
+  },
+  "manualsTitle": "Z1A lock manual",
+  "manuals": [
+    {
+      "title": "Z1A installation and programming manual",
+      "url": "https://m.media-amazon.com/images/I/D1NIEgyLchL.pdf",
+      "kind": "pdf",
+      "product": "keyless-entry-smart-door-lock-with-handle-easy-installation"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "I have forgotten the master code on my Z1A. Can I get back in?",
+      "a": "Use the mechanical key, then reset the lock. Hold the reset button under the battery cover until you hear beeps and the red light flashes. After two more beeps all codes are gone and the master code is 12345678 again. Set a new one right away."
+    },
+    {
+      "q": "The code is accepted but the latch sticks. What is wrong?",
+      "a": "The latch may have gone in at an angle. Its square hole has to sit level, and the manual warns that a tilted one jams the lock. Check too that the latch length suits your door, 2-3/8 or 2-3/4 inches."
+    },
+    {
+      "q": "Why does a red light flash after the door unlocks?",
+      "a": "The batteries are low. Replace all four with new AA alkaline cells, which is the only type the manual allows."
+    },
+    {
+      "q": "Can I flip the handle for a left-handed door?",
+      "a": "Yes. Loosen the screw with the hex key from the box, turn the handle to face the other way and tighten it again. Do this on both sides before you fit the lock."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Z1A user manual",
+      "url": "https://m.media-amazon.com/images/I/D1NIEgyLchL.pdf"
+    },
+    {
+      "title": "NICE DIGI Z1A on Amazon",
+      "url": "https://www.amazon.com/dp/B0CGRB13DM"
+    }
+  ]
+}

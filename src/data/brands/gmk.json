@@ -1,0 +1,78 @@
+{
+  "slug": "gmk",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "GMK is a camera brand we could only trace to Amazon. Its CG6 cameras run on VicoHome, an app made by another company, so help may come from two different places.",
+  "aboutTitle": "GMK sells the camera, VicoHome runs it",
+  "about": [
+    "We found no working GMK website. The brand has a store page on Amazon, and the listing names GMK as the manufacturer without giving a company address.",
+    "The app, alerts and cloud storage come from VicoHome, which Photon Sail Technologies Pte. Ltd. publishes. If the app will not log in or a cloud plan is billed wrongly, write to VicoHome. If a camera will not charge or arrives damaged, that is for the Amazon seller."
+  ],
+  "facts": [
+    {
+      "label": "App",
+      "value": "VicoHome",
+      "source": "https://www.amazon.com/dp/B0GFMHFQST"
+    },
+    {
+      "label": "App publisher",
+      "value": "Photon Sail Technologies Pte. Ltd.",
+      "source": "https://apps.apple.com/us/app/vicohome-smart-home-camera/id1466734547"
+    },
+    {
+      "label": "Free cloud trial",
+      "value": "7 days",
+      "source": "https://www.amazon.com/dp/B0GFMHFQST"
+    },
+    {
+      "label": "Charging time",
+      "value": "6 to 8 hours",
+      "source": "https://www.amazon.com/dp/B0GFMHFQST"
+    }
+  ],
+  "contactTitle": "Who to ask about a CG6 camera",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Camera faults and returns",
+      "value": "GMK store on Amazon",
+      "url": "https://www.amazon.com/stores/GMK/page/1CB86983-5DB3-4F6B-B574-B1BEAC0C4BE1",
+      "note": "Contact the seller from your order page"
+    },
+    {
+      "type": "email",
+      "label": "VicoHome app and cloud plans",
+      "value": "support@vicohome.io",
+      "source": "https://www.vicohome.io/about"
+    }
+  ],
+  "manuals": [],
+  "faqs": [
+    {
+      "q": "Why do I get pictures but no video clips?",
+      "a": "There is probably nowhere to save them. Claim the free cloud trial in the app, which does not start by itself, or put a memory card in the camera."
+    },
+    {
+      "q": "Can I swap the battery when it wears out?",
+      "a": "No. It is built in and cannot be removed. The listing says a full charge covers up to 3,000 motion events, and you can also leave the camera plugged in."
+    },
+    {
+      "q": "Will the CG6 join a 5 GHz network?",
+      "a": "No. It needs 2.4 GHz Wi-Fi. If your router uses one name for both bands, you may have to turn on a separate 2.4 GHz name for setup."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GMK CG6 kit on Amazon",
+      "url": "https://www.amazon.com/dp/B0GFMHFQST"
+    },
+    {
+      "title": "About VicoHome",
+      "url": "https://www.vicohome.io/about"
+    },
+    {
+      "title": "VicoHome app",
+      "url": "https://apps.apple.com/us/app/vicohome-smart-home-camera/id1466734547"
+    }
+  ]
+}

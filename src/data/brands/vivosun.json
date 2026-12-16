@@ -1,0 +1,116 @@
+{
+  "slug": "vivosun",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "VIVOSUN supplies indoor growers with tents, lights, fans and climate gear. It puts full setup guides online and lists a US toll-free number for after-sales questions.",
+  "aboutTitle": "Equipment for indoor growers",
+  "about": [
+    "The catalog covers most of what a small indoor garden needs: grow tents, lights, ventilation, controllers and humidity control.",
+    "Both devices on this page use a small wired probe that reads temperature and humidity where the plants are. Put it there, not beside the machine. For the dehumidifier, VIVOSUN suggests 2 to 4 inches above the tops of the plants."
+  ],
+  "facts": [
+    {
+      "label": "Main business",
+      "value": "Indoor growing equipment",
+      "source": "https://www.vivosun.com/help/contact-us"
+    },
+    {
+      "label": "App",
+      "value": "VIVOSUN, for iPhone and Android",
+      "source": "https://www.vivosun.com/support/guide/aerostream-h05"
+    },
+    {
+      "label": "Humidifier tank cleaning",
+      "value": "Weekly",
+      "source": "https://www.vivosun.com/support/guide/aerostream-h05"
+    },
+    {
+      "label": "Dehumidifier refrigerant",
+      "value": "R290, which is flammable",
+      "source": "https://www.vivosun.com/support/guide/aerodrain-dehumidifier-d12"
+    }
+  ],
+  "contactTitle": "After-sales help from VIVOSUN",
+  "contacts": [
+    {
+      "type": "email",
+      "label": "After-sales questions",
+      "value": "support@vivosun.com",
+      "source": "https://www.vivosun.com/help/contact-us"
+    },
+    {
+      "type": "phone",
+      "label": "Phone",
+      "value": "+1 888-505-8486",
+      "note": "Listed as Monday to Friday, 24 hours, Pacific time",
+      "source": "https://www.vivosun.com/help/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Bulk orders",
+      "value": "business@vivosun.com",
+      "source": "https://www.vivosun.com/help/contact-us"
+    },
+    {
+      "type": "help",
+      "label": "Contact page",
+      "value": "All VIVOSUN contacts",
+      "url": "https://www.vivosun.com/help/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "Two years on most products, and the D12 guide confirms two years for that model. Buy from vivosun.com or an official VIVOSUN store on Amazon, eBay or Walmart, because other sellers handle their own claims. The cover does not pass to a second owner.",
+    "url": "https://www.vivosun.com/help/warranty-policy"
+  },
+  "manualsTitle": "Online guides",
+  "manuals": [
+    {
+      "title": "AeroStream H05 humidifier guide",
+      "url": "https://www.vivosun.com/support/guide/aerostream-h05",
+      "kind": "page",
+      "product": "vivosun-aerostream-h05-smart-wi-fi-humidifier"
+    },
+    {
+      "title": "AeroDrain D12 dehumidifier guide",
+      "url": "https://www.vivosun.com/support/guide/aerodrain-dehumidifier-d12",
+      "kind": "page",
+      "product": "vivosun-aerodrain-d12-smart-dehumidifier"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I use tap water in the AeroStream H05?",
+      "a": "VIVOSUN says distilled water only. It also asks you to clean the machine every week, using a half-and-half mix of vinegar and distilled water in the base."
+    },
+    {
+      "q": "Why does the D12 show two dashes instead of a reading?",
+      "a": "The probe is not connected. Push it firmly into the 2.5 mm socket above the air inlet. The dehumidifier will not run if it cannot find the probe."
+    },
+    {
+      "q": "My D12 tipped over. Is it safe to restart?",
+      "a": "Set it level and leave it for at least 24 hours before you use it again."
+    },
+    {
+      "q": "How do I reset the H05 humidifier?",
+      "a": "Hold the On/Off and Menu buttons together for 3 seconds. That restores the factory settings. To pair it again, use 2.4 GHz Wi-Fi and have Bluetooth on."
+    }
+  ],
+  "sources": [
+    {
+      "title": "VIVOSUN contact page",
+      "url": "https://www.vivosun.com/help/contact-us"
+    },
+    {
+      "title": "VIVOSUN warranty policy",
+      "url": "https://www.vivosun.com/help/warranty-policy"
+    },
+    {
+      "title": "AeroStream H05 guide",
+      "url": "https://www.vivosun.com/support/guide/aerostream-h05"
+    },
+    {
+      "title": "AeroDrain D12 guide",
+      "url": "https://www.vivosun.com/support/guide/aerodrain-dehumidifier-d12"
+    }
+  ]
+}

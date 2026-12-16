@@ -1,0 +1,160 @@
+{
+  "slug": "honeywell",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Honeywell lends its name to other makers. Resideo builds and supports the thermostat. The company behind the dehumidifier has closed, and Honeywell now takes those warranty claims itself.",
+  "aboutTitle": "One name, two different makers",
+  "about": [
+    "Seeing Honeywell on a box does not mean Honeywell made what is inside. In 2018 the group spun off its home products business as Resideo, which sells thermostats and home security gear as Honeywell Home under a long-term license. Resideo still described that license as current in 2026.",
+    "The TP50AWKN dehumidifier came from a separate licensee, JMATEK of Mahwah, New Jersey, and its Airtek factory arm. Honeywell's support site now says that company is out of business and no longer offers customer service. Manuals printed before then still show JMATEK's phone number and email, so do not count on either.",
+    "The practical result is two support routes. Thermostat owners go to Resideo. Dehumidifier owners go to Honeywell's own support pages and claim form."
+  ],
+  "facts": [
+    {
+      "label": "Thermostat maker",
+      "value": "Resideo (Honeywell Home)",
+      "source": "https://www.resideo.com/us/en/support/"
+    },
+    {
+      "label": "Dehumidifier maker",
+      "value": "JMATEK / Airtek, now closed",
+      "source": "https://www.honeywell.com/us/en/support/home-products/portable-air-conditioners-and-dehumidifiers-support"
+    },
+    {
+      "label": "Thermostat app",
+      "value": "Total Connect Comfort",
+      "source": "https://digitalassets.resideo.com/damroot/Original/10011/69-2814EFS.pdf"
+    },
+    {
+      "label": "Dehumidifier app",
+      "value": "Honeywell Air Comfort",
+      "source": "https://www.honeywell.com/content/dam/honcorp/us-en/support/home-products/documents/portable-air-conditioners-and-dehumidifiers-support/portable-air-conditioner/hon-tp30awkn-tp30awknr-tp50awkn-tp50awknr-tp70awkn-tp70awknr.pdf"
+    },
+    {
+      "label": "Resideo spun off",
+      "value": "2018",
+      "source": "https://www.honeywell.com/us/en/press/2018/07/honeywell-to-license-its-brand-to-homes-spin-reveals-post-spin-company-name-will-be-resideo"
+    }
+  ],
+  "caution": {
+    "title": "The dehumidifier's maker has closed",
+    "text": "JMATEK ran support for the TP50AWKN and its Honeywell Air Comfort app. Before buying, ask the seller who will honor the warranty, and check that the app still works if Wi-Fi control matters to you. The controls on the unit work without it. US warranty claims now go through a form on the Honeywell store site.",
+    "url": "https://www.honeywell.com/us/en/support/home-products/portable-air-conditioners-and-dehumidifiers-support"
+  },
+  "contactTitle": "Pick the right Honeywell support line",
+  "contactIntro": "The first two entries are for the TH9320WF5003 thermostat. The others are for the TP50AWKN dehumidifier.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Thermostat technical support (Resideo)",
+      "value": "1-800-633-3991",
+      "note": "Monday to Friday 9am to 8pm CT, weekends 9am to 5:30pm CT",
+      "source": "https://www.resideo.com/us/en/support/"
+    },
+    {
+      "type": "chat",
+      "label": "Thermostat live chat",
+      "value": "Resideo support",
+      "url": "https://www.resideo.com/us/en/support/"
+    },
+    {
+      "type": "form",
+      "label": "Dehumidifier warranty claim",
+      "value": "US claim form",
+      "url": "https://www.honeywellstore.com/store/warranty-claim-form/"
+    },
+    {
+      "type": "help",
+      "label": "Dehumidifier faults and error codes",
+      "value": "Honeywell help page",
+      "url": "https://www.honeywell.com/us/en/support/home-products/portable-air-conditioners-and-dehumidifiers-support/portable-dehumidifier"
+    }
+  ],
+  "warranty": {
+    "text": "The thermostat has a five-year limited warranty from Resideo, not counting the battery. The dehumidifier's listing shows one year on parts and labor and five on the sealed system, but its maker is gone, so claims go through Honeywell's form.",
+    "url": "https://digitalassets.resideo.com/damroot/Original/10011/69-2814EFS.pdf"
+  },
+  "manualsTitle": "TP50AWKN and TH9320WF5003 manuals",
+  "manuals": [
+    {
+      "title": "TP series dehumidifier manual",
+      "url": "https://www.honeywell.com/content/dam/honcorp/us-en/support/home-products/documents/portable-air-conditioners-and-dehumidifiers-support/portable-dehumidifier/hon-dehumidifiers-universal-manual.pdf",
+      "kind": "pdf",
+      "product": "honeywell-tp50awkn-smart-wi-fi-dehumidifier-30-pint"
+    },
+    {
+      "title": "Honeywell Air Comfort app manual",
+      "url": "https://www.honeywell.com/content/dam/honcorp/us-en/support/home-products/documents/portable-air-conditioners-and-dehumidifiers-support/portable-air-conditioner/hon-tp30awkn-tp30awknr-tp50awkn-tp50awknr-tp70awkn-tp70awknr.pdf",
+      "kind": "pdf",
+      "product": "honeywell-tp50awkn-smart-wi-fi-dehumidifier-30-pint",
+      "note": "Wi-Fi setup"
+    },
+    {
+      "title": "TH9320WF5003 user guide",
+      "url": "https://digitalassets.resideo.com/damroot/Original/10011/69-2814EFS.pdf",
+      "kind": "pdf",
+      "product": "honeywell-th9320wf5003-wi-fi-programmable-thermostat"
+    },
+    {
+      "title": "TH9320WF5003 installation guide",
+      "url": "https://digitalassets.resideo.com/damroot/Original/10004/69-2815EFS.pdf",
+      "kind": "pdf",
+      "product": "honeywell-th9320wf5003-wi-fi-programmable-thermostat",
+      "note": "Wiring diagrams"
+    },
+    {
+      "title": "Thermostat support page",
+      "url": "https://www.honeywellhome.com/pages/support-9000-smart-color-touchscreen-thermostat-th9320wf5003-u",
+      "kind": "page",
+      "product": "honeywell-th9320wf5003-wi-fi-programmable-thermostat"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Was the TP50AWKN in the big dehumidifier recall?",
+      "a": "The TP50AWKN is not among the Honeywell models in the CPSC notice. That 2021 recall covered two million units made by New Widetech, including older Honeywell DH models sold up to 2017. If you have one of those, stop using it and check the notice."
+    },
+    {
+      "q": "What do the dehumidifier's error codes mean?",
+      "a": "E1 and E2 point to the temperature sensor. E3 means the room is above about 89°F, or the unit was moved recently and needs a day unplugged and upright. EH is the humidity sensor: unplug for 24 hours, then restart."
+    },
+    {
+      "q": "Why is it called 30 pint when I see 50 pint elsewhere?",
+      "a": "The US test changed. Honeywell's support page says the TP50 went from a 50-pint rating to 32 pints under the new test, with the same room-size advice. It is the same machine."
+    },
+    {
+      "q": "What if there is no C wire behind my old thermostat?",
+      "a": "The TH9320WF5003 needs constant 24-volt power. Resideo's installation guide shows a K terminal for a separate C-wire adapter, part THP9045A. If the wiring is unclear, call an HVAC technician."
+    },
+    {
+      "q": "I am moving out. How do I clear the thermostat from my account?",
+      "a": "Remove it on the Total Connect Comfort website before you leave. The user guide has a short section on unregistering."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Honeywell notice on JMATEK products",
+      "url": "https://www.honeywell.com/us/en/support/home-products/portable-air-conditioners-and-dehumidifiers-support"
+    },
+    {
+      "title": "Honeywell dehumidifier help",
+      "url": "https://www.honeywell.com/us/en/support/home-products/portable-air-conditioners-and-dehumidifiers-support/portable-dehumidifier"
+    },
+    {
+      "title": "Resideo support",
+      "url": "https://www.resideo.com/us/en/support/"
+    },
+    {
+      "title": "Thermostat user guide",
+      "url": "https://digitalassets.resideo.com/damroot/Original/10011/69-2814EFS.pdf"
+    },
+    {
+      "title": "2018 Resideo announcement",
+      "url": "https://www.honeywell.com/us/en/press/2018/07/honeywell-to-license-its-brand-to-homes-spin-reveals-post-spin-company-name-will-be-resideo"
+    },
+    {
+      "title": "CPSC dehumidifier recall, 2021",
+      "url": "https://cpsc.gov/Recalls/2021/Two-Million-Dehumidifiers-With-Well-Known-Brand-Names-Recalled-Due-to-Fire-and-Burn-Hazards-Manufactured-by-New-Widetech"
+    }
+  ]
+}

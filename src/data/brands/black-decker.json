@@ -1,0 +1,138 @@
+{
+  "slug": "black-decker",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "The name belongs to the toolmaker Stanley Black & Decker, but help with the portable air conditioners comes from Equity Brands in New York. Call them, not the power tool line.",
+  "aboutTitle": "A tool name on an air conditioner",
+  "about": [
+    "S. Duncan Black and Alonzo G. Decker started their company in 1910, and it grew up in Towson, Maryland. In 2010 it merged with Stanley Works to form Stanley Black & Decker.",
+    "Support for the BPACT portable air conditioners is separate from the tools. It goes through Equity Brands, which also runs the page where owners activate the warranty."
+  ],
+  "facts": [
+    {
+      "label": "Brand founded",
+      "value": "1910",
+      "source": "https://en.wikipedia.org/wiki/Black_%26_Decker"
+    },
+    {
+      "label": "Brand owner",
+      "value": "Stanley Black & Decker, formed in 2010",
+      "source": "https://en.wikipedia.org/wiki/Black_%26_Decker"
+    },
+    {
+      "label": "Air conditioner support",
+      "value": "Equity Brands, New York",
+      "source": "https://www.equitybrands.com/contact"
+    },
+    {
+      "label": "App",
+      "value": "Black+Decker Home",
+      "source": "https://m.media-amazon.com/images/I/C1zNilaHiKL.pdf"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "1910",
+      "text": "Black and Decker found their manufacturing company.",
+      "source": "https://en.wikipedia.org/wiki/Black_%26_Decker"
+    },
+    {
+      "year": "1917",
+      "text": "The first factory opens in Towson, Maryland.",
+      "source": "https://en.wikipedia.org/wiki/Black_%26_Decker"
+    },
+    {
+      "year": "2010",
+      "text": "The merger with Stanley Works is completed.",
+      "source": "https://en.wikipedia.org/wiki/Black_%26_Decker"
+    }
+  ],
+  "contactTitle": "Who to call about a BPACT unit",
+  "contactIntro": "The manual and the Equity Brands website give different phone numbers. The manual's number is for these air conditioners, and the other is the company's general line.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Number in the manual",
+      "value": "844-299-0879",
+      "note": "Monday to Friday, 10:30am to 6:30pm Eastern",
+      "source": "https://m.media-amazon.com/images/I/C1zNilaHiKL.pdf"
+    },
+    {
+      "type": "phone",
+      "label": "Equity Brands",
+      "value": "(646) 856-8650",
+      "source": "https://www.equitybrands.com/contact"
+    },
+    {
+      "type": "email",
+      "label": "Product support",
+      "value": "service@equitybrands.com",
+      "source": "https://www.equitybrands.com/contact"
+    },
+    {
+      "type": "help",
+      "label": "Air conditioner support center",
+      "value": "Help articles",
+      "url": "https://bdachelp.zendesk.com/hc/en-us"
+    },
+    {
+      "type": "form",
+      "label": "Activate the warranty",
+      "value": "Registration page",
+      "url": "https://blackdecker.equitybrands.com/c/FZR8"
+    }
+  ],
+  "warranty": {
+    "text": "The listings give a one-year limited warranty. Equity Brands has an online page for activating it, so register soon after delivery and keep the receipt.",
+    "url": "https://blackdecker.equitybrands.com/c/FZR8"
+  },
+  "manualsTitle": "Air conditioner manuals",
+  "manuals": [
+    {
+      "title": "BPACT12WT user manual",
+      "url": "https://m.media-amazon.com/images/I/C1zNilaHiKL.pdf",
+      "kind": "pdf",
+      "product": "black-decker-bpact12wt-smart-portable-air-conditioner-12-000-btu",
+      "note": "The maker's manual, hosted by Amazon"
+    },
+    {
+      "title": "BPACT12 and BPACT14 user manual",
+      "url": "https://images.thdstatic.com/catalog/pdfImages/12/127b07a1-322d-415f-9592-4da40f2e880c.pdf",
+      "kind": "pdf",
+      "product": "black-decker-smart-portable-ac-bpact14wt",
+      "note": "Covers both sizes. The maker's manual, hosted by The Home Depot"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "The unit arrived on its side. Can I switch it on?",
+      "a": "Stand it upright and wait. The manual asks for at least 6 hours, and 24 is better."
+    },
+    {
+      "q": "What does E2 on the display mean?",
+      "a": "The water tank inside is full. Switch the unit off and drain it as the manual shows."
+    },
+    {
+      "q": "Do I need the window hose when I only want to dehumidify?",
+      "a": "The manual recommends the hose but does not require it in that mode. The fan stays on low while it dehumidifies."
+    },
+    {
+      "q": "Why will it not join my Wi-Fi?",
+      "a": "The unit connects only to a 2.4 GHz network. If your router combines 2.4 and 5 GHz under one name, check that the 2.4 GHz band is switched on."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BPACT12WT manual",
+      "url": "https://m.media-amazon.com/images/I/C1zNilaHiKL.pdf"
+    },
+    {
+      "title": "Equity Brands contact page",
+      "url": "https://www.equitybrands.com/contact"
+    },
+    {
+      "title": "Black & Decker on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Black_%26_Decker"
+    }
+  ]
+}

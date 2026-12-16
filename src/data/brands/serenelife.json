@@ -1,0 +1,136 @@
+{
+  "slug": "serenelife",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A home and leisure label run by Sound Around in Brooklyn, the company behind Pyle audio. The two brands share one support team, so emails and manuals often mention Pyle.",
+  "aboutTitle": "Sister brand to Pyle, from Sound Around in Brooklyn",
+  "about": [
+    "SereneLife covers a lot of ground: pools, treadmills, massage gear, air conditioners and dehumidifiers. It belongs to Sound Around, Inc., whose other labels include Pyle, NutriChef, Hurtle and Squatz.",
+    "The two machines here work in different ways. The SLACHTW1488 is a compressor air conditioner that uses R32 refrigerant and vents through a window. The SLARP800WT is a small 54-watt dehumidifier that takes out about a pint a day in warm, damp conditions, so treat it as a closet or bedroom unit and not a fix for a wet basement."
+  ],
+  "facts": [
+    {
+      "label": "Parent company",
+      "value": "Sound Around, Inc.",
+      "source": "https://serenelifehome.com/pages/about-us"
+    },
+    {
+      "label": "Headquarters",
+      "value": "Brooklyn, New York",
+      "source": "https://serenelifehome.com/pages/about-us"
+    },
+    {
+      "label": "App",
+      "value": "SereneLife: Smart Home",
+      "source": "https://apps.apple.com/us/app/serenelife-smart-home/id6744183335"
+    },
+    {
+      "label": "Air conditioner cooling",
+      "value": "14,000 BTU ASHRAE, 10,200 BTU DOE",
+      "source": "https://serenelifehome.com/products/slachtw1488"
+    },
+    {
+      "label": "Dehumidifier output",
+      "value": "17 oz a day at 86°F and 80% humidity",
+      "source": "https://pyleaudio.com/Manuals/SLARP800WT.pdf"
+    }
+  ],
+  "contactTitle": "Talk to the SereneLife and Pyle team",
+  "contactIntro": "Use the web form first, as it asks for the model and where you bought it. Email is the fallback if nobody replies.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Customer support",
+      "value": "(888) 318-7953",
+      "source": "https://serenelifehome.com/pages/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Support email",
+      "value": "support@pyleusa.com",
+      "source": "https://serenelifehome.com/pages/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "Warranty and repair requests",
+      "value": "SereneLife contact form",
+      "url": "https://serenelifehome.com/pages/contact-us"
+    },
+    {
+      "type": "address",
+      "label": "Office",
+      "value": "1600 63rd Street, Brooklyn, NY 11204",
+      "source": "https://serenelifehome.com/pages/contact-us"
+    },
+    {
+      "type": "help",
+      "label": "Product registration",
+      "value": "Register a SereneLife product",
+      "url": "https://serenelifehome.com/pages/register"
+    }
+  ],
+  "warranty": {
+    "text": "One year as standard, with no registration needed. Some Sound Around products get three years if you register within 30 days, but air conditioners are left out of that offer. You need proof of purchase from an authorized seller.",
+    "url": "https://pyleusa.com/pages/warranty-disclaimer"
+  },
+  "manuals": [
+    {
+      "title": "SLACHTW1488 air conditioner manual",
+      "url": "https://pyleaudio.com/Manuals/SLACHTW1488.pdf",
+      "kind": "pdf",
+      "product": "serenelife-slachtw1488-wi-fi-portable-air-conditioner-14-000-btu",
+      "note": "Wi-Fi setup starts on page 30"
+    },
+    {
+      "title": "SLARP800WT dehumidifier manual",
+      "url": "https://pyleaudio.com/Manuals/SLARP800WT.pdf",
+      "kind": "pdf",
+      "product": "serenelife-slarp800wt-compact-dehumidifier"
+    },
+    {
+      "title": "Manual search by model number",
+      "url": "https://serenelifehome.com/pages/manuals",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why won't the air conditioner restart after a power cut?",
+      "a": "Give it about three minutes. The unit restarts by itself but waits first. If it stays off, check the breaker and then hold the RESET button on the power plug."
+    },
+    {
+      "q": "When does the dehumidifier's cylinder need drying?",
+      "a": "Look at the beads. Orange means dry and ready to use. Dark green means they are full, so set the cylinder on the base and press the Dry button. The cycle takes about three hours."
+    },
+    {
+      "q": "What do the light colors on the dehumidifier mean?",
+      "a": "Blue is normal running. Red means the tank is full or not seated. Purple means it is melting frost and will go back to work when it finishes."
+    },
+    {
+      "q": "How often should I clean the air conditioner filter?",
+      "a": "Once a month while it is in use, according to the manual. A clogged filter is also one of the first things to check when cooling gets weak."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SereneLife contact page",
+      "url": "https://serenelifehome.com/pages/contact-us"
+    },
+    {
+      "title": "About SereneLife",
+      "url": "https://serenelifehome.com/pages/about-us"
+    },
+    {
+      "title": "Pyle USA warranty terms",
+      "url": "https://pyleusa.com/pages/warranty-disclaimer"
+    },
+    {
+      "title": "SLACHTW1488 manual",
+      "url": "https://pyleaudio.com/Manuals/SLACHTW1488.pdf"
+    },
+    {
+      "title": "SLARP800WT manual",
+      "url": "https://pyleaudio.com/Manuals/SLARP800WT.pdf"
+    }
+  ]
+}

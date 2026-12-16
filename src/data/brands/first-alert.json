@@ -1,0 +1,148 @@
+{
+  "slug": "first-alert",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A smoke alarm name that goes back to 1958, owned by Resideo since 2022. Both alarms here carry a ten-year limited warranty, with claims handled by phone.",
+  "aboutTitle": "First Alert, BRK and Resideo: how the names fit together",
+  "about": [
+    "First Alert is the store brand of BRK Brands. BRK stands for Burke, Roberts and Kimberline, whose company was formed in 1958 and developed an early battery smoke detector. Sears was selling a BRK battery alarm by 1974.",
+    "The business has changed hands many times, passing through Sunbeam, Jarden and Newell Brands. Resideo bought it in 2022. That is why your alarm may say First Alert on the front, BRK in the paperwork and Resideo on the label. The manuals for both alarms on this page sit on Resideo's own website."
+  ],
+  "facts": [
+    {
+      "label": "Roots",
+      "value": "BRK Electronics, 1958",
+      "source": "https://en.wikipedia.org/wiki/First_Alert"
+    },
+    {
+      "label": "Owner",
+      "value": "Resideo Technologies",
+      "source": "https://www.firstalert.com/pages/support"
+    },
+    {
+      "label": "Based in",
+      "value": "Aurora, Illinois",
+      "source": "https://en.wikipedia.org/wiki/First_Alert"
+    },
+    {
+      "label": "Sensor service life",
+      "value": "10 years (SMICO100)",
+      "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/BRK-First%20Alert/SMICO100_SpecSheet.pdf"
+    },
+    {
+      "label": "Battery",
+      "value": "One 9V alkaline",
+      "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/BRK-First%20Alert/M08-178313_SMICO100_E.pdf"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "1958",
+      "text": "Burke, Roberts and Kimberline form BRK Electronics.",
+      "source": "https://en.wikipedia.org/wiki/First_Alert"
+    },
+    {
+      "year": "1974",
+      "text": "Sears begins selling a BRK battery smoke alarm.",
+      "source": "https://en.wikipedia.org/wiki/First_Alert"
+    },
+    {
+      "year": "1998",
+      "text": "Sunbeam buys the company.",
+      "source": "https://en.wikipedia.org/wiki/First_Alert"
+    },
+    {
+      "year": "2016",
+      "text": "It joins Newell Brands through the Jarden takeover.",
+      "source": "https://en.wikipedia.org/wiki/First_Alert"
+    },
+    {
+      "year": "2022",
+      "text": "Resideo acquires First Alert.",
+      "source": "https://en.wikipedia.org/wiki/First_Alert"
+    }
+  ],
+  "contactTitle": "First Alert consumer support",
+  "contactIntro": "If an alarm is sounding and anyone feels ill, get outside and call 911 first. For faults and warranty claims, have the model number and purchase date ready.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Consumer Support Team",
+      "value": "1-800-323-9005",
+      "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/BRK-First%20Alert/M08-178313_SMICO100_E.pdf"
+    },
+    {
+      "type": "help",
+      "label": "Help articles",
+      "value": "First Alert support topics",
+      "url": "https://www.firstalert.com/pages/support"
+    }
+  ],
+  "warranty": {
+    "text": "Both manuals give ten years from purchase against defects in material and workmanship, for the original buyer with a receipt. The supplied 9V battery is not covered. Claims go to First Alert support, not back to the store.",
+    "url": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/BRK-First%20Alert/M08-178313_SMICO100_E.pdf"
+  },
+  "manualsTitle": "SMICO100 manuals and data sheet",
+  "manuals": [
+    {
+      "title": "SMICO100 battery alarm user manual",
+      "url": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/BRK-First%20Alert/M08-178313_SMICO100_E.pdf",
+      "kind": "pdf",
+      "product": "first-alert-battery-smoke-co-alarm"
+    },
+    {
+      "title": "SMICO100 data sheet",
+      "url": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/BRK-First%20Alert/SMICO100_SpecSheet.pdf",
+      "kind": "pdf",
+      "product": "first-alert-battery-smoke-co-alarm",
+      "note": "Chirp codes, sensor type and operating range"
+    },
+    {
+      "title": "SMICO100-AC hardwired alarm user manual",
+      "url": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/BRK-First%20Alert/M08-170696_SMICO100-AC_E.pdf",
+      "kind": "pdf",
+      "product": "first-alert-hardwire-smoke-co-alarm",
+      "note": "Wiring steps and the list of alarms it can link to"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What do the chirps on a SMICO100 mean?",
+      "a": "Count them. One chirp a minute is a low battery. Three a minute means the alarm has a fault, and five means it has reached the end of its life. Replace the whole alarm in the last two cases."
+    },
+    {
+      "q": "Is it smoke or carbon monoxide?",
+      "a": "Three beeps and a pause means smoke. Four beeps and a pause means carbon monoxide."
+    },
+    {
+      "q": "Can two battery SMICO100 alarms set each other off?",
+      "a": "No. The battery model is a single-station alarm, and the manual says not to connect it to anything else. The hardwired SMICO100-AC can be linked with up to 18 compatible units, of which no more than 12 may be smoke alarms."
+    },
+    {
+      "q": "Can I quiet a low battery chirp overnight?",
+      "a": "Yes. Press the Test/Silence button to pause the chirp for up to 8 hours. Fit a new 9V alkaline battery as soon as you can, because the battery model gives no protection without one."
+    }
+  ],
+  "sources": [
+    {
+      "title": "First Alert support topics",
+      "url": "https://www.firstalert.com/pages/support"
+    },
+    {
+      "title": "SMICO100 user manual",
+      "url": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/BRK-First%20Alert/M08-178313_SMICO100_E.pdf"
+    },
+    {
+      "title": "SMICO100 data sheet",
+      "url": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/BRK-First%20Alert/SMICO100_SpecSheet.pdf"
+    },
+    {
+      "title": "SMICO100-AC user manual",
+      "url": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/BRK-First%20Alert/M08-170696_SMICO100-AC_E.pdf"
+    },
+    {
+      "title": "First Alert on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/First_Alert"
+    }
+  ]
+}

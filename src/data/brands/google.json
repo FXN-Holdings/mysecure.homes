@@ -1,0 +1,167 @@
+{
+  "slug": "google",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "Google sells its smart home gear under the Nest name. Help starts online, where you request a call or chat. The old Nest Aware plan is now called Google Home Premium.",
+  "aboutTitle": "How Nest became Google's home brand",
+  "about": [
+    "Two former Apple engineers, Tony Fadell and Matt Rogers, founded Nest Labs in 2010. Their first product, the Nest Learning Thermostat, came out in 2011. Google bought the company in January 2014 for 3.2 billion dollars.",
+    "Nest ran as a separate business from 2015 until 2018, when it was folded into Google's own device team. Speakers and displays that used to be called Google Home then moved over to the Nest name, which is why a thermostat and a kitchen display now share a brand.",
+    "The subscription for longer video history has been renamed too. If a listing or an older guide mentions Nest Aware, look for Google Home Premium in the app."
+  ],
+  "facts": [
+    {
+      "label": "Nest founded",
+      "value": "2010",
+      "source": "https://en.wikipedia.org/wiki/Google_Nest"
+    },
+    {
+      "label": "Joined Google",
+      "value": "January 2014",
+      "source": "https://en.wikipedia.org/wiki/Google_Nest"
+    },
+    {
+      "label": "Paid plan",
+      "value": "Google Home Premium, formerly Nest Aware",
+      "source": "https://support.google.com/googlehome/answer/13315909?hl=en"
+    },
+    {
+      "label": "Security updates",
+      "value": "At least 5 years from a device's US release",
+      "source": "https://support.google.com/product-documentation/answer/10231940?hl=en"
+    }
+  ],
+  "milestones": [
+    {
+      "year": "2011",
+      "text": "The first Nest Learning Thermostat goes on sale.",
+      "source": "https://en.wikipedia.org/wiki/Google_Nest"
+    },
+    {
+      "year": "2014",
+      "text": "Google acquires Nest Labs.",
+      "source": "https://en.wikipedia.org/wiki/Google_Nest"
+    },
+    {
+      "year": "2018",
+      "text": "Nest is merged into Google's home devices team.",
+      "source": "https://en.wikipedia.org/wiki/Google_Nest"
+    },
+    {
+      "year": "2025",
+      "text": "App support ends for the 1st and 2nd gen Learning Thermostats.",
+      "source": "https://support.google.com/googlehome/answer/16233096?hl=en"
+    }
+  ],
+  "caution": {
+    "title": "Check the generation of a used Learning Thermostat",
+    "text": "On October 25, 2025, Google cut off the 1st and 2nd gen Nest Learning Thermostats from the Nest and Google Home apps. They still heat and cool from the dial, but phone control and updates are gone. The 3rd gen model on this page is not on Google's list. Ask a second-hand seller for the model number.",
+    "url": "https://support.google.com/googlehome/answer/16233096?hl=en"
+  },
+  "contactTitle": "Getting help with a Nest device",
+  "contactIntro": "Google's contact page asks what is wrong before it offers a phone call or a chat, and it does not show one public number up front. We have left out numbers found elsewhere for that reason.",
+  "contacts": [
+    {
+      "type": "form",
+      "label": "Request a call or chat",
+      "value": "Google Home and Nest contact page",
+      "url": "https://support.google.com/googlehome/gethelp?hl=en"
+    },
+    {
+      "type": "help",
+      "label": "Help center",
+      "value": "Guides by device",
+      "url": "https://support.google.com/googlehome/?hl=en"
+    },
+    {
+      "type": "community",
+      "label": "User forum",
+      "value": "Google Home and Nest Community",
+      "url": "https://support.google.com/googlehome/community?hl=en"
+    },
+    {
+      "type": "help",
+      "label": "Warranty check",
+      "value": "Look up your device and start a claim",
+      "url": "https://support.google.com/store/answer/6160400"
+    }
+  ],
+  "warranty": {
+    "text": "One year for new Google hardware bought in the US or Canada, and 90 days for refurbished units. Google lists a longer two-year term for the Learning Thermostat (3rd gen). Cover applies only to products bought from Google or an authorized reseller, so ask before buying an imported unit such as the Nest Hub bundle with an international adapter.",
+    "url": "https://support.google.com/product-documentation/answer/12461608?hl=en"
+  },
+  "manualsTitle": "Nest setup guides and downloads",
+  "manuals": [
+    {
+      "title": "Learning Thermostat (3rd gen) installation guide",
+      "url": "https://storage.googleapis.com/support-kms-prod/NrjZ6NoGMxR5BhfCzALNA5Z16XJSj6jZ122G",
+      "kind": "pdf",
+      "product": "google-nest-learning-thermostat-3rd-gen-works-with-alexa"
+    },
+    {
+      "title": "Nest Thermostat welcome guide",
+      "url": "https://storage.googleapis.com/support-kms-prod/NUKp79Lbz8QzWVGLb3OAK0xe7S3DcP8glbQL",
+      "kind": "pdf",
+      "product": "google-nest-smart-thermostat-programmable-wifi-charcoal"
+    },
+    {
+      "title": "Nest Thermostat quick start guide",
+      "url": "https://storage.googleapis.com/support-kms-prod/E4vXatA7bJRhKdnBOkK9vzPQQLF9U2GtNZwF",
+      "kind": "pdf",
+      "product": "google-nest-smart-thermostat-programmable-wifi-charcoal"
+    },
+    {
+      "title": "Install the Nest Doorbell (battery)",
+      "url": "https://support.google.com/googlehome/answer/10732535?hl=en",
+      "kind": "page",
+      "product": "google-nest-battery-doorbell-ivy-color"
+    },
+    {
+      "title": "All thermostat documents",
+      "url": "https://support.google.com/googlehome/answer/9373007?hl=en",
+      "kind": "page",
+      "note": "Every generation, including discontinued ones"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do Nest thermostats need a C wire?",
+      "a": "Often not. Google says they can usually draw enough power from the heating and cooling wires. Some systems do need a C wire, or the Nest Power Connector in its place, and the Learning Thermostat needs one if it has power trouble. Check your wiring before you order."
+    },
+    {
+      "q": "Can the battery doorbell record around the clock if I wire it in?",
+      "a": "No. Google says 24/7 video history is not available on the Nest Doorbell (battery), even with wires connected. It saves clips of events only."
+    },
+    {
+      "q": "How do I restart a Nest Doorbell (battery) that has stopped responding?",
+      "a": "Find the pinhole below the USB port on the back and press for 5 seconds. Let go there. If you keep holding for about 12 seconds it does a factory reset, which erases settings and video history."
+    },
+    {
+      "q": "How do I wipe a Nest Hub before giving it away?",
+      "a": "Hold both volume buttons on the back together for about 10 seconds, until it says it is resetting. You cannot do this by voice or from the Google Home app, and it cannot be undone."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google hardware warranty, US and Canada",
+      "url": "https://support.google.com/product-documentation/answer/12461608?hl=en"
+    },
+    {
+      "title": "Nest warranty lengths by product",
+      "url": "https://support.google.com/product-documentation/answer/9233644?hl=en"
+    },
+    {
+      "title": "End of support for older thermostats",
+      "url": "https://support.google.com/googlehome/answer/16233096?hl=en"
+    },
+    {
+      "title": "Restart or reset a Nest camera or doorbell",
+      "url": "https://support.google.com/googlehome/answer/9252162?hl=en"
+    },
+    {
+      "title": "Event and 24/7 video history",
+      "url": "https://support.google.com/googlehome/answer/16593318?hl=en"
+    },
+    { "title": "Google Nest on Wikipedia", "url": "https://en.wikipedia.org/wiki/Google_Nest" }
+  ]
+}

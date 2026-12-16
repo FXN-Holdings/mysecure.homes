@@ -1,0 +1,134 @@
+{
+  "slug": "lutron",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "A Pennsylvania lighting company whose founder invented the solid-state dimmer. Technical support for its Caséta smart switches answers the phone around the clock.",
+  "aboutTitle": "Dimmers since 1961",
+  "about": [
+    "Joel Spira filed a patent for a solid-state light dimmer in 1959. In 1961 he and his wife Ruth Rodale Spira founded Lutron Electronics in Coopersburg, Pennsylvania, to sell it. The company is still privately held and still based there. It also makes motorized shades and temperature controls.",
+    "Caséta is the Lutron line for homeowners who want to fit smart switches themselves. Its parts do not join your Wi-Fi. The hub plugs into the router with a cable and talks to dimmers and sensors over Clear Connect, Lutron's own radio system. Sensors and remotes from other brands are therefore not a straight swap for Lutron's."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "1961",
+      "source": "https://en.wikipedia.org/wiki/Joel_Spira_(businessman)"
+    },
+    {
+      "label": "Home town",
+      "value": "Coopersburg, Pennsylvania",
+      "source": "https://en.wikipedia.org/wiki/Joel_Spira_(businessman)"
+    },
+    {
+      "label": "Ownership",
+      "value": "Privately held",
+      "source": "https://en.wikipedia.org/wiki/Joel_Spira_(businessman)"
+    },
+    {
+      "label": "Wireless system",
+      "value": "Clear Connect, separate from Wi-Fi",
+      "source": "https://www.casetawireless.com/us/en/caseta-advantage/smart-hub-advantage"
+    },
+    {
+      "label": "Sensor battery",
+      "value": "One CR123",
+      "source": "https://assets.lutron.com/a/documents/0302014.pdf"
+    }
+  ],
+  "contactTitle": "Lutron's 24-hour help line",
+  "contactIntro": "The number spells LUTRON1. Homeowners and electricians use the same line, so say at the start that you are calling about Caséta.",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "US and Canada",
+      "value": "1-844-588-7661",
+      "note": "1-844-LUTRON1, technical support 24/7",
+      "source": "https://assets.lutron.com/a/documents/caseta_works_with_alexa.pdf"
+    },
+    {
+      "type": "email",
+      "label": "Product support",
+      "value": "support@lutron.com",
+      "source": "https://assets.lutron.com/a/documents/3691334_caseta_1_year_warr.pdf"
+    },
+    {
+      "type": "address",
+      "label": "Head office and warranty returns",
+      "value": "7200 Suter Rd., Coopersburg, PA 18036-1299",
+      "note": "Get approval from support before mailing anything",
+      "source": "https://assets.lutron.com/a/documents/3691334_caseta_1_year_warr.pdf"
+    },
+    {
+      "type": "help",
+      "label": "Caséta website",
+      "value": "casetawireless.com",
+      "url": "https://www.casetawireless.com/us/en"
+    }
+  ],
+  "warranty": {
+    "text": "Caséta products are covered for one year from purchase. Lutron can refuse a claim if the item came from a seller it has not authorized, including online sellers, so check who is selling before you order and keep the receipt. The quick start guides offer an extra year if you send in product feedback.",
+    "url": "https://assets.lutron.com/a/documents/3691334_caseta_1_year_warr.pdf"
+  },
+  "manualsTitle": "Caséta wiring and setup guides",
+  "manuals": [
+    {
+      "title": "PD-6WCL in-wall dimmer quick start guide",
+      "url": "https://assets.lutron.com/a/documents/0301730.pdf",
+      "kind": "pdf",
+      "product": "lutron-caseta-pd-6wcl-smart-dimmer-switch",
+      "note": "Wiring for a light with one switch"
+    },
+    {
+      "title": "PD-OSENS motion sensor quick start guide",
+      "url": "https://assets.lutron.com/a/documents/0302014.pdf",
+      "kind": "pdf",
+      "product": "lutron-caseta-pd-osens-wireless-occupancy-motion-sensor"
+    },
+    {
+      "title": "Smart hub, remote and dimmer kit guide",
+      "url": "https://assets.lutron.com/a/documents/0302083.pdf",
+      "kind": "pdf",
+      "product": "lutron-caseta-smart-hub-for-home-automation",
+      "note": "Written for the kit that includes the L-BDG2 hub"
+    },
+    {
+      "title": "Caséta advanced installation guide",
+      "url": "https://assets.lutron.com/a/documents/0301710_caseta_advanced_instructions.pdf",
+      "kind": "pdf",
+      "note": "Large file. Covers 3-way wiring, dimming range and factory resets"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Will Caséta lights still work when the Wi-Fi goes down?",
+      "a": "Yes. Lutron says dimmers, switches and Pico remotes keep working, and so do scenes, schedules and timers that are already set."
+    },
+    {
+      "q": "Can the PD-OSENS turn lights off without turning them on?",
+      "a": "It can. Switch Auto-On to Disabled and you turn the light on by hand, while the sensor still turns it off once the room is empty. Lutron suggests this setting for bedrooms and for homes with pets."
+    },
+    {
+      "q": "How long does the sensor wait before it turns the lights off?",
+      "a": "15 minutes unless you change it. The other choices are 1, 5 and 30 minutes."
+    },
+    {
+      "q": "Where should the motion sensor go?",
+      "a": "Lutron recommends a height of 6 to 8 feet, at least 4 feet away from heating vents, light bulbs and other heat sources. It cannot see through glass. Keep it within 30 feet of the dimmer, or 60 feet with a clear line of sight."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Caséta limited warranty, May 2025",
+      "url": "https://assets.lutron.com/a/documents/3691334_caseta_1_year_warr.pdf"
+    },
+    {
+      "title": "What the Caséta smart hub does",
+      "url": "https://www.casetawireless.com/us/en/caseta-advantage/smart-hub-advantage"
+    },
+    { "title": "Motion sensor guide", "url": "https://assets.lutron.com/a/documents/0302014.pdf" },
+    {
+      "title": "Joel Spira on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Joel_Spira_(businessman)"
+    }
+  ]
+}

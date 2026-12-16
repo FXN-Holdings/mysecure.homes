@@ -1,0 +1,136 @@
+{
+  "slug": "orein",
+  "checked": "2026-12-17",
+  "status": "official",
+  "intro": "OREiN's smart bulbs run on AiDot's app, and its warranty page names AiDot stores too. Its real website is iorein.com, with an i in front.",
+  "aboutTitle": "OREiN, AiDot and the odd web address",
+  "about": [
+    "OREiN sells ceiling and recessed lights, flood lights, portable lamps and bathroom fans as well as smart bulbs. It says it grew out of a lighting manufacturer with 20 years in the trade.",
+    "You will meet a second name during setup. The bulbs use the AiDot app, OREiN's warranty refers to AiDot stores, and an OREiN bulb in the Matter certification list is filed by AiDot Inc. Seeing AiDot on a screen or an email is normal."
+  ],
+  "facts": [
+    {
+      "label": "App",
+      "value": "AiDot",
+      "source": "https://m.media-amazon.com/images/I/818n0IT6LdL.pdf"
+    },
+    {
+      "label": "Certified by",
+      "value": "AiDot Inc. (newer OREiN Matter bulb)",
+      "source": "https://csa-iot.org/csa_product/orein-smart-light-bulb-14/"
+    },
+    {
+      "label": "Wi-Fi",
+      "value": "2.4 GHz only",
+      "source": "https://m.media-amazon.com/images/I/C18QzQls-rL.pdf"
+    },
+    {
+      "label": "Also needed",
+      "value": "A Matter hub, such as a HomePod or Nest Hub",
+      "source": "https://m.media-amazon.com/images/I/C18QzQls-rL.pdf"
+    }
+  ],
+  "contactTitle": "Phone and email in the US",
+  "contacts": [
+    {
+      "type": "phone",
+      "label": "Support line",
+      "value": "1-844-506-1530",
+      "source": "https://iorein.com/contact-us"
+    },
+    {
+      "type": "hours",
+      "label": "Open",
+      "value": "Mon - Fri 8:00-17:00 (PT)",
+      "source": "https://iorein.com/contact-us"
+    },
+    {
+      "type": "email",
+      "label": "Support",
+      "value": "support@iorein.com",
+      "source": "https://iorein.com/contact-us"
+    },
+    {
+      "type": "form",
+      "label": "Message form",
+      "value": "Contact OREiN",
+      "url": "https://iorein.com/contact-us",
+      "note": "You can attach photos and a video of the fault."
+    },
+    {
+      "type": "address",
+      "label": "US address",
+      "value": "300 Technology Court SE Suite 100, Smyrna, GA 30082",
+      "source": "https://iorein.com/contact-us"
+    }
+  ],
+  "warranty": {
+    "text": "One year, with a 30-day money-back period, for items bought from the AiDot site or official AiDot stores on Amazon and elsewhere. Registering the product during that year adds six months.",
+    "url": "https://iorein.com/warranty"
+  },
+  "manuals": [
+    {
+      "title": "Matter bulb user guide for Alexa, Google, Apple and SmartThings",
+      "url": "https://m.media-amazon.com/images/I/B1tfqcmO34L.pdf",
+      "kind": "pdf",
+      "product": "orein-matter-color-smart-light-bulbs-a19-4-pack"
+    },
+    {
+      "title": "Matter setup troubleshooting",
+      "url": "https://m.media-amazon.com/images/I/818n0IT6LdL.pdf",
+      "kind": "pdf",
+      "product": "orein-matter-color-smart-light-bulbs-a19-4-pack"
+    },
+    {
+      "title": "Important notes before first use",
+      "url": "https://m.media-amazon.com/images/I/C18QzQls-rL.pdf",
+      "kind": "pdf",
+      "product": "orein-matter-color-smart-light-bulbs-a19-4-pack"
+    },
+    {
+      "title": "OREiN Matter products",
+      "url": "https://iorein.com/matter",
+      "kind": "page"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Matter setup fails every time. What is the usual cause?",
+      "a": "Time is a common one. The bulb accepts setup for 15 minutes after it gets power, so switch it off and on to start again. OREiN also says to turn on IPv6 in your router and to keep the phone and hub on 2.4 GHz Wi-Fi."
+    },
+    {
+      "q": "How do I add the bulb to a second app?",
+      "a": "Get a new pairing code from the app where it already works. Codes run out quickly: 3 minutes in Google Home, 5 in Apple Home, 15 in Alexa and SmartThings. Do not create several codes in a row, because the later ones will not work."
+    },
+    {
+      "q": "Can I use it with an existing wall dimmer?",
+      "a": "No. OREiN says a wall dimmer may make the bulb buzz or stop it lighting. Dim it in the app or by voice."
+    },
+    {
+      "q": "Does it keep working when the internet is down?",
+      "a": "OREiN says Matter devices can run on your local network without internet. Your own hub has to support that as well."
+    }
+  ],
+  "sources": [
+    {
+      "title": "OREiN contact page",
+      "url": "https://iorein.com/contact-us"
+    },
+    {
+      "title": "About OREiN",
+      "url": "https://iorein.com/about-us"
+    },
+    {
+      "title": "OREiN warranty",
+      "url": "https://iorein.com/warranty"
+    },
+    {
+      "title": "Matter on iorein.com",
+      "url": "https://iorein.com/matter"
+    },
+    {
+      "title": "OREiN Matter troubleshooting",
+      "url": "https://m.media-amazon.com/images/I/818n0IT6LdL.pdf"
+    }
+  ]
+}

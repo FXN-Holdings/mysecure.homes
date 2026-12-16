@@ -1,0 +1,68 @@
+{
+  "slug": "orbitell",
+  "checked": "2026-12-17",
+  "status": "marketplace",
+  "intro": "Orbitell doorbells are sold through marketplaces, and we found no website for the brand. The app is the part you depend on most, so check its name before you buy.",
+  "aboutTitle": "A doorbell that shares its model number",
+  "about": [
+    "The name Orbitell leads nowhere useful. The site at orbitell.com belongs to an unrelated trade software company, not a camera maker.",
+    "Our listing gives the model as M52. A doorbell with that same model number has an online manual naming HK EKO Electronics Limited of Hong Kong as manufacturer, and it runs on the Camtro app. It looks like the same type of product, but we could not confirm that it is the same one. Compare the app name in your box before you follow that manual."
+  ],
+  "facts": [],
+  "contactTitle": "Getting help with the M52 doorbell",
+  "contacts": [
+    {
+      "type": "marketplace",
+      "label": "Seller",
+      "value": "Use the help option on your order"
+    },
+    {
+      "type": "email",
+      "label": "Camtro app support",
+      "value": "service@camtro.cc",
+      "note": "Only if your doorbell uses the Camtro app. Give the model and the store name",
+      "source": "https://www.kement.cc/manual/m52/index.html"
+    }
+  ],
+  "manualsTitle": "Manual for an M52 doorbell",
+  "manuals": [
+    {
+      "title": "M52 doorbell manual, Camtro app",
+      "url": "https://www.kement.cc/manual/m52/index.html",
+      "kind": "page",
+      "note": "Same model number, but not published under the Orbitell name"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What do the lights on an M52 doorbell mean?",
+      "a": "In the Camtro M52 manual, flashing red means it has lost Wi-Fi, flashing blue means it is recording, and red and blue in turn means the battery is low. Solid red means it is charging."
+    },
+    {
+      "q": "How long does the first charge take?",
+      "a": "The same manual says about 10 hours by USB-C, using a power source of at least 5 volts and 1 amp."
+    },
+    {
+      "q": "Can other people in my home use it?",
+      "a": "With the Camtro app, yes. The owner can share the doorbell with up to eight other accounts, and three people can watch at once."
+    },
+    {
+      "q": "How do I stop paying for cloud storage?",
+      "a": "Camtro plans renew automatically. On an iPhone, cancel under Subscriptions in your Apple account at least 24 hours before the renewal date. Deleting the app does not cancel a plan."
+    }
+  ],
+  "sources": [
+    {
+      "title": "M52 doorbell manual",
+      "url": "https://www.kement.cc/manual/m52/index.html"
+    },
+    {
+      "title": "Camtro on the App Store",
+      "url": "https://apps.apple.com/us/app/camtro/id6745863842"
+    },
+    {
+      "title": "orbitell.com, an unrelated company",
+      "url": "https://www.orbitell.com/"
+    }
+  ]
+}
