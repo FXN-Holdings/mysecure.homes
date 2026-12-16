@@ -12,6 +12,7 @@ import LockupCard from "@/components/LockupCard.astro";
 import { brandLogos, logoSize } from "@/config/brandLogos";
 import { siteConfig } from "@/config/site";
 import { visiblePosts } from "@/lib/posts";
+import { categoryBlurbs, categoryGuides } from "@/config/categoryCopy";
 import { getChildCategories, productCategories } from "@/config/productCategories";
 import { descendantSlugs } from "@/lib/categories";
 
@@ -256,34 +257,6 @@ const accentOf = (_rootSlug: string | null | undefined) => "var(--primary)";
 const rootOf = new Map<string, string>();
 for (const cat of categories) for (const s of descendantSlugs(cat.slug)) rootOf.set(s, cat.slug);
 
-// Each top-level product category's own summary, written for this page; the legacy category copy in
-// productCategories is marketing text from the old store and reads as filler here.
-const categoryBlurbs: Record<string, string> = {
-  "security-systems":
-    "The core of a system: video doorbells, alarm kits, door and window sensors, motion sensors, cameras, and smoke and carbon monoxide detectors.",
-  "smart-home":
-    "Smart displays, speakers and hubs that act as the control point for the rest of the home, plus connected appliances such as air conditioners and humidifiers.",
-  "smart-home-automation":
-    "Lighting, thermostats and hubs that run on schedules and routines, so the house can look occupied and react to sensors and voice commands.",
-  "smart-plugs-4":
-    "Plugs and in-wall outlets that put ordinary lamps and appliances on a schedule or behind a voice command, with no rewiring.",
-  "indoor-cameras":
-    "Plug-in cameras and indoor alarm systems for keeping an eye on rooms, pets and entrances while you are away.",
-  "outdoor-cameras":
-    "Weatherproof cameras and motion-activated security lighting for driveways, yards and the edges of the property.",
-  "smart-locks-and-entry":
-    "Keypad and fingerprint locks that replace or back up a key, with access codes you can share and revoke.",
-};
-
-// The article topic that covers each top-level category, for a reader who wants advice before buying.
-const categoryGuides: Record<string, { label: string; slug: string }> = {
-  "security-systems": { label: "Home Security Systems", slug: "home-security-systems" },
-  "smart-home": { label: "Smart Home Technology", slug: "smart-home-technology" },
-  "smart-home-automation": { label: "Home Automation", slug: "home-automation" },
-  "indoor-cameras": { label: "Indoor Security", slug: "indoor-security" },
-  "outdoor-cameras": { label: "Outdoor Security", slug: "outdoor-security" },
-  "smart-locks-and-entry": { label: "Smart Locks & Entry", slug: "smart-locks-entry" },
-};
 const guideCounts = new Map<string, number>();
 for (const post of allPosts)
   guideCounts.set(post.data.category, (guideCounts.get(post.data.category) ?? 0) + 1);
@@ -573,7 +546,7 @@ const structuredData: Record<string, unknown>[] = [
 
         {
           categoryGuide.length >= 4 && (
-            <ul class="ap-bento" aria-label="Biggest product departments">
+            <ul class="ap-bento" aria-label="Biggest product categories">
               {categoryGuide.slice(0, 4).map((cat, i) => (
                 <li class={`ap-tile ap-tile-${i + 1}`}>
                   <a href={`/categories/${cat.slug}/`}>

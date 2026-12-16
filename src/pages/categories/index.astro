@@ -1,14 +1,120 @@
 ---
+// Rendered per request, like /all-products/: counts, prices and photos come from the live catalog,
+// which changes daily without a rebuild.
+export const prerender = false;
+
 import { getCollection } from "astro:content";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { siteConfig } from "@/config/site";
+import {
+  categoryBlurbs,
+  categoryGuides,
+  categoryPhotos,
+  categoryTasks,
+  subcategoryNotes,
+} from "@/config/categoryCopy";
 import { getChildCategories, productCategories } from "@/config/productCategories";
+import { siteConfig } from "@/config/site";
+import { descendantSlugs } from "@/lib/categories";
+import { db } from "@/lib/db";
 import { visiblePosts } from "@/lib/posts";
 
 const allPosts = visiblePosts(await getCollection("posts"));
-const roots = productCategories.filter((category) => category.parentSlug === null);
+
+interface Row {
+  slug: string;
+  title: string;
+  image_url: string | null;
+  noindex: number | null;
+  brand_id: number | null;
+  category_slug: string | null;
+  min_price: number | null;
+  retailers: number;
+}
+const { results: rows } = await db
+  .prepare(
+    `SELECT p.slug, p.title, p.image_url, p.noindex, p.brand_id, c.slug AS category_slug,
+            MIN(o.price) AS min_price, COUNT(DISTINCT o.retailer) AS retailers
+     FROM products p
+     LEFT JOIN product_categories c ON c.id = p.category_id
+     LEFT JOIN offers o ON o.product_id = p.id AND o.in_stock = 1
+     GROUP BY p.id`,
+  )
+  .all<Row>();
+const lastChecked = (
+  await db.prepare(`SELECT MAX(checked_at) AS d FROM direct_links`).first<{ d: string | null }>()
+)?.d;
+const checkedLabel = lastChecked
+  ? new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(`${lastChecked}T00:00:00Z`))
+  : null;
+
+const usd = (n: number) => `$${n % 1 === 0 ? n.toFixed(0) : n.toFixed(2)}`;
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const label = (title: string) => title.replace(/ and /g, " & ").replace(/(\w)\/(\w)/g, "$1 / $2");
+
+/** Counts, lowest price and photos (chosen ones, then those sold at the most stores) of a category and all below it. */
+function summary(slug: string) {
+  const slugs = new Set(descendantSlugs(slug));
+  const own = rows.filter((r) => r.category_slug && slugs.has(r.category_slug));
+  const chosen = categoryPhotos[slug] ?? [];
+  const rank = (r: Row) => (chosen.includes(r.slug) ? chosen.indexOf(r.slug) : chosen.length);
+  const prices = own.map((r) => r.min_price).filter((p): p is number => p != null);
+  return {
+    count: own.length,
+    brands: new Set(own.map((r) => r.brand_id).filter((id) => id != null)).size,
+    from: prices.length ? Math.min(...prices) : null,
+    photos: own
+      .filter((r) => r.image_url && !r.noindex)
+      .sort(
+        (a, b) =>
+          rank(a) - rank(b) ||
+          Number(b.retailers) - Number(a.retailers) ||
+          a.title.localeCompare(b.title),
+      )
+      .map((r) => r.image_url!),
+  };
+}
+
+const groups = productCategories
+  .filter((category) => category.parentSlug === null)
+  .map((root) => {
+    const guide = categoryGuides[root.slug];
+    return {
+      slug: root.slug,
+      title: label(root.title),
+      blurb: categoryBlurbs[root.slug],
+      ...summary(root.slug),
+      guide: guide && {
+        href: `/article-category/${guide.slug}/`,
+        count: allPosts.filter((post) => post.data.category === guide.label).length,
+      },
+      children: getChildCategories(root.slug)
+        .map((child) => ({
+          slug: child.slug,
+          title: label(child.title),
+          note: subcategoryNotes[child.slug],
+          ...summary(child.slug),
+        }))
+        .sort((a, b) => b.count - a.count),
+    };
+  })
+  .sort((a, b) => b.count - a.count);
+const productTotal = groups.reduce((n, group) => n + group.count, 0);
+const childTotal = groups.reduce((n, group) => n + group.children.length, 0);
+
+const tasks = categoryTasks.flatMap(({ task, slug }) => {
+  const category = productCategories.find((c) => c.slug === slug);
+  return category
+    ? [{ task, slug, title: label(category.title), photo: summary(slug).photos[0] }]
+    : [];
+});
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -18,7 +124,7 @@ const structuredData = {
     {
       "@type": "ListItem",
       position: 2,
-      name: "Categories",
+      name: "Product categories",
       item: new URL("/categories/", siteConfig.siteUrl).toString(),
     },
   ],
@@ -26,55 +132,454 @@ const structuredData = {
 ---
 
 <BaseLayout
-  title="Shop by Category"
-  description={`Browse every smart home security category on ${siteConfig.name}: cameras, video doorbells, smart locks, alarms, sensors, lighting and more, with prices compared.`}
+  title="Product Categories"
+  description={`Every smart home security category on ${siteConfig.name}: cameras, video doorbells, smart locks, alarms, sensors, lighting and more, with prices compared across stores.`}
   structuredData={structuredData}
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-site px-6 pt-12 lg:px-10">
-      <div class="opener rule-top border-b border-border pt-4 pb-7">
-        <p class="eyebrow text-primary">Categories</p>
-        <h1 class="mt-2 font-display text-h1 font-bold">Shop by Category</h1>
-        <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-          Every product category on {siteConfig.name}, from entry-level motion sensors to whole-home
-          alarm systems.
-        </p>
+    <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "Product categories" }]} />
+
+    <section class="mx-auto max-w-site px-5 pt-6 pb-16 sm:px-6 lg:px-10" aria-labelledby="pc-title">
+      <div class="ph-grid">
+        <div>
+          <h1 id="pc-title" class="ph-h1">
+            Product categories.
+            <span>Find the right place to look.</span>
+          </h1>
+          <p class="ph-dek">
+            {plural(productTotal, "product")} in {childTotal} categories. Pick one to see what it
+            includes and compare the prices we found at each store.
+          </p>
+          {
+            checkedLabel && (
+              <p class="ph-checked">
+                <span class="ph-checked-dot" aria-hidden="true" />
+                Prices checked {checkedLabel}
+              </p>
+            )
+          }
+          <nav class="pc-jump" aria-label="Category groups on this page">
+            {
+              groups.map((group) => (
+                <a href={`#${group.slug}`}>
+                  {group.title} <span>{group.count}</span>
+                </a>
+              ))
+            }
+          </nav>
+        </div>
+
+        <div class="pc-tasks">
+          <h2>What do you want to do?</h2>
+          <ul>
+            {
+              tasks.map((item) => (
+                <li>
+                  <a href={`/categories/${item.slug}/`}>
+                    <span class="pc-task-photo" aria-hidden="true">
+                      {item.photo && (
+                        <img src={item.photo} alt="" width="120" height="120" decoding="async" />
+                      )}
+                    </span>
+                    <span>
+                      <strong>{item.task}</strong>
+                      <span class="pc-task-cat">{item.title}</span>
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="mx-auto max-w-site px-6 pt-10 pb-16 lg:px-10">
-      <div class="grid gap-x-8 gap-y-10 md:grid-cols-2">
-        {
-          roots.map((root) => {
-            const children = getChildCategories(root.slug);
-            return (
-              <div class="rule-top border-b border-border pb-6">
-                <h2 class="font-display text-2xl font-bold tracking-tight">
-                  <a href={`/categories/${root.slug}/`} class="hover:text-primary">
-                    {root.title}
-                  </a>
-                </h2>
-                {children.length > 0 && (
-                  <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
-                    {children.map((child) => (
-                      <li>
-                        <a
-                          href={`/categories/${child.slug}/`}
-                          class="text-sm text-muted-foreground hover:text-primary"
-                        >
-                          {child.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+    <div class="mx-auto max-w-site px-5 sm:px-6 lg:px-10">
+      {
+        groups.map((group) => (
+          <section class="pc-group" id={group.slug} aria-labelledby={`${group.slug}-title`}>
+            <div class="pc-intro">
+              <h2 id={`${group.slug}-title`}>
+                <a href={`/categories/${group.slug}/`}>{group.title}</a>
+              </h2>
+              {group.blurb && <p class="pc-blurb">{group.blurb}</p>}
+              <p class="pc-facts">
+                {plural(group.brands, "brand")}
+                {group.from != null && ` · from ${usd(group.from)}`}
+              </p>
+              <p class="pc-links">
+                <a href={`/categories/${group.slug}/`}>See all {plural(group.count, "product")}</a>
+                {group.guide && group.guide.count > 0 && (
+                  <a href={group.guide.href}>Read {plural(group.guide.count, "guide")}</a>
                 )}
-              </div>
-            );
-          })
-        }
-      </div>
-    </section>
+              </p>
+            </div>
+            <ul class:list={["pc-tiles", group.children.length === 2 && "is-pair"]}>
+              {group.children.map((child) => (
+                <li>
+                  <a href={`/categories/${child.slug}/`} class="pc-tile">
+                    <span class="pc-tile-name">{child.title}</span>
+                    {child.note && <span class="pc-tile-note">{child.note}</span>}
+                    <span class="pc-tile-photos" aria-hidden="true">
+                      {child.photos.slice(0, group.children.length === 2 ? 2 : 1).map((src) => (
+                        <img src={src} alt="" width="300" height="300" loading="lazy" decoding="async" />
+                      ))}
+                    </span>
+                    <span class="pc-tile-facts">
+                      {plural(child.count, "product")}
+                      {child.from != null && <span>from {usd(child.from)}</span>}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+
+      <section class="pc-other" aria-labelledby="pc-other-title">
+        <div>
+          <h2 id="pc-other-title">Not sure what you need yet?</h2>
+          <p>Read a guide first, or go straight to a brand you already trust.</p>
+        </div>
+        <div class="ph-actions">
+          <a href="/articles/" class="ph-btn is-primary">Read the guides</a>
+          <a href="/brands/" class="ph-btn">See all brands</a>
+          <a href="/all-products/" class="ph-btn">Filter all products</a>
+        </div>
+      </section>
+    </div>
   </main>
   <SiteFooter />
 </BaseLayout>
+
+<style>
+  .pc-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: 36rem;
+    margin-top: 1.75rem;
+  }
+
+  .pc-jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0 0.85rem;
+    border: 1px solid var(--border);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: border-color 150ms, color 150ms;
+  }
+
+  .pc-jump a:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .pc-jump span {
+    color: var(--muted-foreground);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Start from the job: goal in bold, the category that does it underneath. */
+  .pc-tasks h2 {
+    font-size: 1.25rem;
+    letter-spacing: -0.015em;
+  }
+
+  .pc-tasks ul {
+    display: grid;
+    gap: 0.625rem;
+    margin-top: 1.25rem;
+  }
+
+  @media (min-width: 560px) {
+    .pc-tasks ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .pc-tasks a {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    height: 100%;
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.9rem 0.5rem 0.5rem;
+    line-height: 1.3;
+    transition: border-color 150ms;
+  }
+
+  .pc-tasks a:hover {
+    border-color: var(--primary);
+  }
+
+  .pc-tasks strong {
+    display: block;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .pc-tasks a:hover strong {
+    color: var(--primary);
+  }
+
+  .pc-task-cat {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  /* Light product plates in both themes, so the white-ground store photos sit on them (multiply). */
+  .pc-task-photo,
+  .pc-tile {
+    background: linear-gradient(160deg, oklch(0.965 0.02 257), oklch(0.9 0.055 257));
+    isolation: isolate;
+  }
+
+  .pc-task-photo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .pc-task-photo img {
+    width: 3.75rem;
+    height: 3.75rem;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .pc-group {
+    display: grid;
+    gap: 1.75rem;
+    padding-block: 3.5rem;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: var(--header-height);
+  }
+
+  @media (min-width: 1024px) {
+    .pc-group {
+      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+      gap: 4rem;
+    }
+  }
+
+  .pc-intro h2 {
+    font-size: 1.75rem;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .pc-intro h2 a:hover {
+    color: var(--primary);
+  }
+
+  .pc-blurb {
+    max-width: 38rem;
+    margin-top: 0.9rem;
+    color: var(--muted-foreground);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .pc-facts {
+    margin-top: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 0.9rem;
+  }
+
+  .pc-links a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, var(--primary) 35%, transparent);
+    text-underline-offset: 0.25em;
+  }
+
+  .pc-links a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .pc-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 767px) {
+    .pc-tiles li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .pc-tiles:not(.is-pair) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .pc-tile {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1.1rem 1.2rem;
+    color: oklch(0.235 0.035 257);
+  }
+
+  .pc-group:nth-of-type(even) .pc-tile {
+    background: linear-gradient(160deg, oklch(0.97 0.012 230), oklch(0.91 0.04 230));
+  }
+
+  .pc-tile-name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .pc-tile:hover .pc-tile-name {
+    color: oklch(0.5 0.14 257);
+  }
+
+  .pc-tile-note {
+    margin-top: 0.35rem;
+    color: oklch(0.4 0.04 257);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .pc-tile-photos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-block: auto;
+    padding-block: 1rem;
+  }
+
+  .pc-tile-photos img {
+    width: 7.5rem;
+    height: 7.5rem;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .is-pair .pc-tile-photos {
+    gap: 1rem;
+  }
+
+  .is-pair .pc-tile-photos img {
+    width: min(9rem, 44%);
+    height: 9rem;
+  }
+
+  .pc-tile:hover .pc-tile-photos img {
+    transform: translateY(-4px) scale(1.03);
+  }
+
+  .pc-tile-facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 0.75rem;
+    color: oklch(0.4 0.04 257);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pc-tile-facts span {
+    color: oklch(0.235 0.035 257);
+    font-weight: 600;
+  }
+
+  @media (max-width: 559px) {
+    .pc-jump {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pc-jump a {
+      justify-content: space-between;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.8125rem;
+      line-height: 1.25;
+    }
+
+    .pc-tile {
+      padding: 0.9rem;
+    }
+
+    .pc-tile-name {
+      font-size: 1rem;
+      overflow-wrap: anywhere;
+    }
+
+    .pc-tile-photos img,
+    .is-pair .pc-tile-photos img {
+      width: 6rem;
+      height: 6rem;
+    }
+
+    .is-pair .pc-tile-photos img + img {
+      display: none;
+    }
+  }
+
+  .pc-jump a:focus-visible,
+  .pc-tasks a:focus-visible,
+  .pc-tile:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .pc-other {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .pc-other h2 {
+    font-size: 1.5rem;
+  }
+
+  .pc-other p {
+    margin-top: 0.4rem;
+    color: var(--muted-foreground);
+  }
+
+  .pc-other .ph-actions {
+    margin-top: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pc-tile-photos img {
+      transition: none;
+    }
+
+    .pc-tile:hover .pc-tile-photos img {
+      transform: none;
+    }
+  }
+</style>
