@@ -11,6 +11,12 @@ import { readFileSync } from "node:fs";
 const FILE = "data/catalog.json";
 const DAYS = 90;
 const DAY = 864e5;
+// Past prices that came from a wrong store link: product slug -> last day to leave out of the chart.
+/** @type {Record<string, string>} */
+const WRONG_UNTIL = {
+  // eBay links to the smaller 3.95-inch NSPanel Pro and to a 2-pack, removed 17 Dec 2026.
+  "sonoff-nspanel-pro-120-smart-home-control": "2026-12-17",
+};
 
 /** @param {URL} root @returns {Record<string, PricePoint[]>} product slug -> points, oldest first */
 export function buildPriceHistory(root) {
@@ -39,6 +45,7 @@ export function buildPriceHistory(root) {
     for (const link of direct_links) {
       const slug = slugs.get(link.product_id);
       if (!slug || !link.price || link.retailer === "Amazon") continue;
+      if (link.checked_at <= (WRONG_UNTIL[slug] ?? "")) continue;
       groups.set(slug, [...(groups.get(slug) ?? []), link]);
     }
     for (const [slug, links] of groups) {
