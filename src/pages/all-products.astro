@@ -1350,7 +1350,27 @@ const structuredData: Record<string, unknown>[] = [
     outline-offset: 2px;
   }
 
-  @media (max-width: 479px) {
+  /* Two columns beside the intro text: the small tiles are at their narrowest here. */
+  @media (min-width: 1024px) and (max-width: 1099px) {
+    .ap-tile-photos img {
+      width: 5.5rem;
+      height: 5.5rem;
+    }
+  }
+
+  @media (max-width: 559px) {
+    /* Too narrow for photos beside the text, so they sit below it and the tile grows to fit. */
+    .ap-tile .ap-tile-photos {
+      position: static;
+      justify-content: flex-end;
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+
+    .ap-tile.ap-tile-1 .ap-tile-photos {
+      justify-content: center;
+    }
+
     .ap-bento {
       grid-template-areas:
         "a a"
