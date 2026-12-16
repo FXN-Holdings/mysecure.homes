@@ -9,13 +9,21 @@
     "Dreo gives each machine two names, which can make a manual hard to find. The label carries a long code such as DR-HHM005S, while the app and support site use a short one such as 735S. In our list, DR-HDH001S is the 711S dehumidifier, DR-HDH003S is the 733S, and DR-HHM004S is the 524S humidifier. An S on the end marks a smart version. Several humidifiers also exist without it, under their own manuals."
   ],
   "facts": [
-    { "label": "Launched", "value": "2021", "source": "https://www.maddyness.com/uk/?p=762489" },
+    {
+      "label": "Launched",
+      "value": "2021",
+      "source": "https://www.maddyness.com/uk/?p=762489"
+    },
     {
       "label": "Run by",
       "value": "Hesung Innovation Corp.",
       "source": "https://www.dreo.com/pages/terms-of-service"
     },
-    { "label": "App", "value": "DREO", "source": "https://support.dreo.com/en" },
+    {
+      "label": "App",
+      "value": "DREO",
+      "source": "https://support.dreo.com/en"
+    },
     {
       "label": "Standard warranty",
       "value": "12 months",
@@ -133,6 +141,10 @@
       "a": "Yes, through a hose. It drains by gravity, so no part of the hose may sit higher than the outlet, and Dreo suggests a length of about 3 meters. Without a hose, it goes to standby when the tank is full."
     },
     {
+      "q": "Is the 75-pint dehumidifier stronger than the 73-pint one?",
+      "a": "No. Both listings are the DR-HDH003S. Dreo measured 73 pints at 90 percent humidity and 75 at 95 percent. ENERGY STAR's milder test gives 22 pints a day for both, which is the fairer number to compare with other brands."
+    },
+    {
       "q": "My 735S humidifier says it is out of water, but the tank is full. What now?",
       "a": "Hold the power button for 5 seconds to reset it. If the warning stays, seat the tank squarely on the base and check that the float moves freely. Dreo also suggests letting a filled tank stand for 30 minutes so the pump gets wet."
     },
@@ -142,7 +154,10 @@
     }
   ],
   "sources": [
-    { "title": "Dreo contact page", "url": "https://www.dreo.com/pages/contact-us" },
+    {
+      "title": "Dreo contact page",
+      "url": "https://www.dreo.com/pages/contact-us"
+    },
     {
       "title": "Dreo warranty terms",
       "url": "https://www.dreo.com/pages/warranty-terms-conditions"
@@ -159,6 +174,13 @@
       "title": "Dreo support: Air Conditioner 318S",
       "url": "https://support.dreo.com/en/support/product/ac318s/smart"
     },
-    { "title": "Maddyness interview with Dreo", "url": "https://www.maddyness.com/uk/?p=762489" }
+    {
+      "title": "Maddyness interview with Dreo",
+      "url": "https://www.maddyness.com/uk/?p=762489"
+    },
+    {
+      "title": "ENERGY STAR record for the DR-HDH003S",
+      "url": "https://data.energystar.gov/resource/mgiu-hu4z.json?pd_id=4577080"
+    }
   ]
 }

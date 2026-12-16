@@ -64,7 +64,8 @@
       "title": "Smart Plug Gen2 user manual",
       "url": "https://tr-common-us-prod.s3.us-west-1.amazonaws.com/product/manual/SmartPlugGen2NB.pdf",
       "kind": "pdf",
-      "note": "Energy monitoring version, printed for model 3RSP03028BZ"
+      "note": "Printed for the later 3RSP03028BZ; our four-pack is the 3RSP02028BZ",
+      "product": "zigbee-smart-plug-4-pack-with-energy-monitoring"
     }
   ],
   "faqs": [

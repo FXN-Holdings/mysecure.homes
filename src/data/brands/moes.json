@@ -7,7 +7,7 @@
   "about": [
     "Wenzhou Morning Electronics was set up in 2014 and started the MOES name in 2017. It is a member of the Connectivity Standards Alliance, the group that runs the Zigbee and Matter standards.",
     "Its outlet with USB needs a neutral wire as well as line and ground. Many older switch boxes lack a neutral, but this is an outlet, so you are more likely to find one. Look before you order, and call an electrician if you cannot identify the wires.",
-    "The two AC sockets and the USB ports can be switched separately. The USB-A and USB-C ports share up to 25 watts, which is fine for phones and slow for most laptops."
+    "The two AC sockets and the USB ports can be switched separately. On USB power, check the model code. The manual for the WK-US2-TC gives 5 volts at 2.1 amps, about 10 watts, while the WK-US2-1U1C now on the MOES store advertises up to 25 watts. Either will charge a phone, and both are slow for a laptop."
   ],
   "facts": [
     {
@@ -32,7 +32,7 @@
     },
     {
       "label": "USB output",
-      "value": "Up to 25 W in total",
+      "value": "Up to 25 W on the current WK-US2-1U1C",
       "source": "https://moeshouse.com/products/wifi-usb-wall-socket-with-type-c-port"
     }
   ],

@@ -20,7 +20,11 @@
       "value": "Shenzhen Conex, under license",
       "source": "https://www.documents.philips.com/assets/20250212/a1e93856c78f44b4b335b282007029ac.pdf"
     },
-    { "label": "Plug app", "value": "WiZ", "source": "https://www.wizconnected.com/en-us/support" },
+    {
+      "label": "Plug app",
+      "value": "WiZ",
+      "source": "https://www.wizconnected.com/en-us/support"
+    },
     {
       "label": "Wi-Fi lock app",
       "value": "Philips Home Access",
@@ -108,6 +112,13 @@
       "url": "https://www.assets.signify.com/is/content/Signify/US.en_US.046677609856",
       "kind": "pdf",
       "note": "For item 046677609856; compare with the number on your box"
+    },
+    {
+      "title": "WiZ smart plug data sheet",
+      "url": "https://www.assets.signify.com/is/content/Signify/US.en_US.046677609856",
+      "kind": "pdf",
+      "product": "philips-wiz-smart-lighting-plug-with-voice-control",
+      "note": "Load rating, size and warranty"
     }
   ],
   "faqs": [
@@ -137,8 +148,14 @@
       "title": "Philips smart lock questions",
       "url": "https://www.usa.philips.com/c-f/XC000021462/frequently-asked-questions-for-smart-door-locks"
     },
-    { "title": "WiZ support", "url": "https://www.wizconnected.com/en-us/support" },
-    { "title": "Signify on Wikipedia", "url": "https://en.wikipedia.org/wiki/Signify_N.V." },
+    {
+      "title": "WiZ support",
+      "url": "https://www.wizconnected.com/en-us/support"
+    },
+    {
+      "title": "Signify on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Signify_N.V."
+    },
     {
       "title": "Signify on the WiZ purchase",
       "url": "https://www.signify.com/global/our-company/news/press-releases/2019/20190416-signify-acquires-wiz-connected-to-further-expand-its-leadership-in-connected-lighting"

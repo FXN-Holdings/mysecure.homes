@@ -44,7 +44,7 @@
     },
     {
       "q": "What should the seller confirm before I order?",
-      "a": "Ask for the wiring diagram, whether the switch needs a neutral wire, and the depth of the part that goes into the wall. Get the answer in writing through the marketplace."
+      "a": "Ask for the wiring diagram and the depth of the part that goes into the wall. The listing already says a neutral wire is required, so check your wall box for one first."
     },
     {
       "q": "What if the switch arrives without instructions?",
