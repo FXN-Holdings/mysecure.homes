@@ -1,4 +1,7 @@
 ---
+// Rendered per request: the form posts back to this page, and works without JavaScript.
+export const prerender = false;
+
 import { getCollection } from "astro:content";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
@@ -6,6 +9,16 @@ import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { legal } from "@/config/legal";
 import { siteConfig } from "@/config/site";
+import {
+  checkContact,
+  contactSettings,
+  LIMITS,
+  readContact,
+  sendContact,
+  withinLimits,
+  type ContactErrors,
+  type ContactValues,
+} from "@/lib/contact-form";
 import { visiblePosts } from "@/lib/posts";
 
 const allPosts = visiblePosts(await getCollection("posts"));
@@ -29,9 +42,13 @@ const correctionHref = mailto(
   correctionFields.map((field) => `${field.label}:\r\n`).join("\r\n"),
 );
 
+// The same headings as a start for the form's message box.
+const correctionTemplate = correctionFields.map((field) => `${field.label}:\n`).join("\n");
+
 // Subjects match the ones the legal pages ask for. `tone` is a hue and chroma from the topic palette.
 const reasons = [
   {
+    id: "correction",
     name: "Fix a mistake",
     text: "Something in a guide, spec or price is wrong.",
     subject: "Correction",
@@ -40,6 +57,7 @@ const reasons = [
     icon: "M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z",
   },
   {
+    id: "question",
     name: "Ask a question",
     text: "About a guide, a product page or the site.",
     subject: "Question",
@@ -48,6 +66,7 @@ const reasons = [
     icon: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z",
   },
   {
+    id: "partnership",
     name: "Partnerships and advertising",
     text: "For stores, brands and affiliate programs.",
     subject: "Advertising inquiry",
@@ -56,6 +75,7 @@ const reasons = [
     icon: "M3 9h18l-1.5-5h-15ZM5 9v11h14V9M9 20v-6h6v6",
   },
   {
+    id: "privacy",
     name: "Make a privacy request",
     text: "We usually reply to these within 30 days.",
     subject: "Privacy request",
@@ -64,6 +84,53 @@ const reasons = [
     icon: "M6 11h12v10H6ZM8 11V7a4 4 0 0 1 8 0v4",
   },
 ];
+
+// The form. Without mail settings (src/lib/contact-form.ts) the reasons stay plain email links.
+const settings = contactSettings();
+const topicParam = Astro.url.searchParams.get("topic");
+const startTopic = reasons.some((reason) => reason.id === topicParam) ? topicParam! : "question";
+let values: ContactValues = {
+  topic: startTopic,
+  name: "",
+  email: "",
+  message: startTopic === "correction" ? correctionTemplate : "",
+};
+let errors: ContactErrors = {};
+const wasSent = Astro.url.searchParams.has("sent");
+
+if (Astro.request.method === "POST") {
+  const data = await Astro.request.formData().catch(() => null);
+  values = data ? readContact(data) : values;
+  // A field people never see, and a form sent back within 2 seconds of opening it: both mean a bot.
+  // It gets the normal thank-you, so it learns nothing.
+  const opened = Number(data?.get("opened"));
+  const isBot = Boolean(data?.get("website")) || (opened > 0 && Date.now() - opened < 2000);
+  if (data && isBot) return Astro.redirect("/contact/?sent#write", 303);
+
+  errors = checkContact(
+    values,
+    reasons.map((reason) => reason.id),
+    correctionTemplate,
+  );
+  if (Object.keys(errors).length > 0) {
+    Astro.response.status = 422;
+  } else if (!settings) {
+    Astro.response.status = 503;
+    errors.form = `The form is not available right now. Please email ${email} instead.`;
+  } else if (
+    // nginx sets this header itself, so a visitor cannot choose it.
+    !withinLimits(Astro.request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown")
+  ) {
+    Astro.response.status = 429;
+    errors.form = `We can't take more messages from you for now. Try again in an hour, or email ${email}.`;
+  } else {
+    const subject = reasons.find((reason) => reason.id === values.topic)!.subject;
+    if (await sendContact(values, subject, settings))
+      return Astro.redirect("/contact/?sent#write", 303);
+    Astro.response.status = 502;
+    errors.form = `Your message was not sent. Try again in a minute, or email ${email}. What you wrote is still below.`;
+  }
+}
 
 const faqs = [
   {
@@ -135,8 +202,11 @@ const structuredData = [
             <span>Pick the right subject.</span>
           </h1>
           <p class="ph-dek">
-            Choose a reason and your email app opens with the subject filled in. If nothing opens,
-            copy the address and write to us from your own email.
+            {
+              settings
+                ? "Choose what it's about, write your message, and we'll reply by email. If you prefer, write to us directly at this address."
+                : "Choose a reason and your email app opens with the subject filled in. If nothing opens, copy the address and write to us from your own email."
+            }
           </p>
           <p class="ct-address">
             <a href={`mailto:${email}`}>{email}</a>
@@ -145,31 +215,184 @@ const structuredData = [
           </p>
         </div>
 
-        <ul class="ct-reasons" aria-label="Reasons to email us">
-          {
-            reasons.map((reason) => (
-              <li>
-                <a href={reason.href} style={`--th: ${reason.tone[0]}; --tc: ${reason.tone[1]};`}>
-                  <span class="ct-mark" aria-hidden="true">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d={reason.icon} />
-                    </svg>
-                  </span>
-                  <span class="ct-reason-name">{reason.name}</span>
-                  <span class="ct-reason-text">{reason.text}</span>
-                  <span class="ct-subject">Subject: {reason.subject}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+        {
+          settings ? (
+            <div id="write" class="ct-form">
+              {wasSent ? (
+                <div class="ct-sent" role="status" tabindex="-1">
+                  <h2 class="ct-sent-title">Message sent</h2>
+                  <p>
+                    Thanks for writing. If it needs an answer, we'll reply to the email address you
+                    gave.
+                  </p>
+                  <a href="/contact/#write" class="ct-link">
+                    Send another message
+                  </a>
+                </div>
+              ) : (
+                <form method="post" action="/contact/#write" data-contact-form>
+                  {errors.form && (
+                    <p class="ct-alert" role="alert">
+                      {errors.form}
+                    </p>
+                  )}
+                  <fieldset aria-describedby={errors.topic ? "topic-error" : undefined}>
+                    <legend class="ct-label">What is it about?</legend>
+                    <div class="ct-topics">
+                      {reasons.map((reason) => (
+                        <label
+                          class="ct-topic"
+                          style={`--th: ${reason.tone[0]}; --tc: ${reason.tone[1]};`}
+                        >
+                          <input
+                            type="radio"
+                            name="topic"
+                            value={reason.id}
+                            checked={values.topic === reason.id}
+                            required
+                          />
+                          <span class="ct-mark" aria-hidden="true">
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <path d={reason.icon} />
+                            </svg>
+                          </span>
+                          <span>{reason.name}</span>
+                        </label>
+                      ))}
+                    </div>
+                    {errors.topic && (
+                      <p id="topic-error" class="ct-error">
+                        {errors.topic}
+                      </p>
+                    )}
+                  </fieldset>
+                  <div class="ct-pair">
+                    <div>
+                      <label class="ct-label" for="contact-name">
+                        Your name
+                      </label>
+                      <input
+                        id="contact-name"
+                        class="ct-input"
+                        type="text"
+                        name="name"
+                        autocomplete="name"
+                        maxlength={LIMITS.name}
+                        required
+                        value={values.name}
+                        aria-invalid={errors.name ? "true" : undefined}
+                        aria-describedby={errors.name ? "name-error" : undefined}
+                      />
+                      {errors.name && (
+                        <p id="name-error" class="ct-error">
+                          {errors.name}
+                        </p>
+                      )}
+                    </div>
+                    <div>
+                      <label class="ct-label" for="contact-email">
+                        Your email
+                      </label>
+                      <input
+                        id="contact-email"
+                        class="ct-input"
+                        type="email"
+                        name="email"
+                        autocomplete="email"
+                        maxlength={LIMITS.email}
+                        required
+                        value={values.email}
+                        aria-invalid={errors.email ? "true" : undefined}
+                        aria-describedby={errors.email ? "email-error" : undefined}
+                      />
+                      {errors.email && (
+                        <p id="email-error" class="ct-error">
+                          {errors.email}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <div>
+                    <label class="ct-label" for="contact-message">
+                      Message
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      class="ct-input"
+                      name="message"
+                      rows="7"
+                      maxlength={LIMITS.message}
+                      required
+                      data-template={correctionTemplate}
+                      aria-invalid={errors.message ? "true" : undefined}
+                      aria-describedby={errors.message ? "message-error" : undefined}
+                      set:text={values.message}
+                    />
+                    {errors.message && (
+                      <p id="message-error" class="ct-error">
+                        {errors.message}
+                      </p>
+                    )}
+                  </div>
+                  <div class="ct-trap" aria-hidden="true">
+                    <label for="contact-website">Leave this empty</label>
+                    <input
+                      id="contact-website"
+                      type="text"
+                      name="website"
+                      tabindex="-1"
+                      autocomplete="off"
+                    />
+                  </div>
+                  <input type="hidden" name="opened" value={Date.now()} />
+                  <div class="ct-send">
+                    <button type="submit" class="ph-btn is-primary">
+                      Send message
+                    </button>
+                    <p>
+                      We only use this to answer you. See our{" "}
+                      <a href="/privacy/" class="ct-link">
+                        Privacy Policy
+                      </a>
+                      .
+                    </p>
+                  </div>
+                </form>
+              )}
+            </div>
+          ) : (
+            <ul class="ct-reasons" aria-label="Reasons to email us">
+              {reasons.map((reason) => (
+                <li>
+                  <a href={reason.href} style={`--th: ${reason.tone[0]}; --tc: ${reason.tone[1]};`}>
+                    <span class="ct-mark" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d={reason.icon} />
+                      </svg>
+                    </span>
+                    <span class="ct-reason-name">{reason.name}</span>
+                    <span class="ct-reason-text">{reason.text}</span>
+                    <span class="ct-subject">Subject: {reason.subject}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
       </div>
     </section>
 
@@ -181,10 +404,20 @@ const structuredData = [
             Tell us where it is and what is wrong. We review every report and correct errors
             promptly. Three details let us check it without writing back to you first.
           </p>
-          <a href={correctionHref} class="ph-btn is-primary">Email a correction</a>
+          <a
+            href={settings ? "/contact/?topic=correction#write" : correctionHref}
+            class="ph-btn is-primary">{settings ? "Report a mistake" : "Email a correction"}</a
+          >
         </div>
-        <dl class="ct-letter" aria-label="What a correction email should include">
-          <div><dt>To</dt><dd>{email}</dd></div>
+        <dl class="ct-letter" aria-label="What a correction should include">
+          {
+            !settings && (
+              <div>
+                <dt>To</dt>
+                <dd>{email}</dd>
+              </div>
+            )
+          }
           <div><dt>Subject</dt><dd>Correction</dd></div>
           {
             correctionFields.map((field) => (
@@ -292,6 +525,35 @@ const structuredData = [
         button.textContent = label;
         status.textContent = "";
       }, 2500);
+    });
+  }
+
+  // After a reload caused by sending: go to the first field to fix, or to the confirmation.
+  document
+    .querySelector<HTMLElement>('.ct-form [aria-invalid="true"], .ct-sent')
+    ?.focus({ preventScroll: true });
+
+  const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+  if (form) {
+    const send = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const message = form.querySelector<HTMLTextAreaElement>("textarea")!;
+    const template = message.dataset.template ?? "";
+    // Choosing "Fix a mistake" puts the three headings in an empty message; choosing another topic
+    // takes them out again if nothing was filled in.
+    form.addEventListener("change", (event) => {
+      const input = event.target as HTMLInputElement;
+      if (input.name !== "topic") return;
+      if (input.value === "correction" && !message.value.trim()) message.value = template;
+      else if (input.value !== "correction" && message.value === template) message.value = "";
+    });
+    form.addEventListener("submit", () => {
+      send.disabled = true;
+      send.textContent = "Sending…";
+    });
+    // Coming back with the Back button restores the page as it was left, sending state included.
+    window.addEventListener("pageshow", () => {
+      send.disabled = false;
+      send.textContent = "Send message";
     });
   }
 </script>
@@ -447,6 +709,198 @@ const structuredData = [
     .ct-subject {
       align-self: end;
     }
+  }
+
+  /* The form: the same hairlines and square controls as the rest of the page. */
+  .ct-form {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 1.25rem;
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+  }
+
+  .ct-form form {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .ct-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .ct-topics {
+    display: grid;
+    padding: 1px 0 0 1px;
+  }
+
+  .ct-topic {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    margin: -1px 0 0 -1px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-strong);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 150ms;
+  }
+
+  .ct-topic .ct-mark {
+    flex: none;
+    margin: 0;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .ct-topic .ct-mark svg {
+    width: 1.0625rem;
+    height: 1.0625rem;
+  }
+
+  .ct-topic input {
+    order: 1;
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0 0 0 auto;
+    accent-color: var(--primary);
+  }
+
+  .ct-topic:hover {
+    background: var(--background-wash);
+  }
+
+  .ct-topic:has(:checked) {
+    z-index: 1;
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .ct-topic:has(:focus-visible) {
+    z-index: 2;
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .ct-topic input:focus-visible {
+    outline: none;
+  }
+
+  .ct-pair {
+    display: grid;
+    gap: 1.25rem 1rem;
+  }
+
+  @media (min-width: 560px) {
+    .ct-form {
+      padding: 1.5rem;
+    }
+
+    .ct-topics,
+    .ct-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .ct-input {
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid color-mix(in oklch, var(--muted-foreground) 75%, var(--background));
+    border-radius: 0;
+    background: var(--background);
+    color: var(--foreground);
+    caret-color: var(--primary);
+    transition: border-color 150ms;
+  }
+
+  textarea.ct-input {
+    display: block;
+    line-height: 1.55;
+    resize: vertical;
+  }
+
+  .ct-input:hover {
+    border-color: var(--foreground);
+  }
+
+  .ct-input:focus-visible {
+    border-color: var(--primary);
+    outline-offset: 0;
+  }
+
+  .ct-input[aria-invalid="true"] {
+    border-color: var(--signal-ink);
+  }
+
+  .ct-error {
+    margin-top: 0.4rem;
+    color: var(--signal-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .ct-alert {
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--signal-ink);
+    background: color-mix(in oklch, var(--signal) 8%, var(--card));
+    line-height: 1.5;
+  }
+
+  .ct-trap {
+    position: absolute;
+    left: -100vw;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .ct-send {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .ct-send p {
+    flex: 1 1 14rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .ct-send .ph-btn {
+    min-width: 9.5rem;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .ct-send .ph-btn:disabled {
+    opacity: 0.65;
+    cursor: progress;
+  }
+
+  .ct-sent {
+    padding-block: 2rem;
+    outline: none;
+    line-height: 1.6;
+  }
+
+  .ct-sent-title {
+    font-size: 1.5rem;
+  }
+
+  .ct-sent p {
+    max-width: 32rem;
+    margin-block: 0.5rem 1rem;
+    color: var(--muted-foreground);
   }
 
   .ct-band {

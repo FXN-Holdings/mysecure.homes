@@ -95,6 +95,14 @@ export default defineConfig({
   },
 
   adapter: node({ mode: "standalone" }),
+  // nginx ends HTTPS and forwards the host and protocol. Trusting them for our own hosts lets Astro see the
+  // real origin, which its cross-site check on form posts (the contact form) compares against.
+  security: {
+    allowedDomains: ["mysecure.homes", "www.mysecure.homes", "dev.mysecure.homes"].map((hostname) => ({
+      hostname,
+      protocol: "https",
+    })),
+  },
   // deploy.sh builds into dist-new and swaps it in.
   outDir: process.env.OUT_DIR || "./dist",
   redirects: {
