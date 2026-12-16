@@ -1,19 +1,26 @@
 /**
- * The contact form's server side: settings, checks, limits and sending (through Resend's HTTP API).
+ * The contact form's server side: settings, checks, limits and sending (through Google Workspace's SMTP relay).
  *
- * Settings, from the environment or .env.local (read per request, so adding them needs no rebuild or restart):
- *   RESEND_API_KEY      a Resend key allowed to send from the address below
- *   CONTACT_FROM_EMAIL  sender on a domain verified in Resend
- *   CONTACT_TO_EMAIL    inbox that receives the messages
+ * Settings, from the environment or .env.local (read per request, so a change needs no rebuild or restart):
+ *   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS   the mail server and its login (port 587 when not given)
+ *   CONTACT_FROM_EMAIL                           sender, on a domain that login may send for
+ *   CONTACT_TO_EMAIL                             inbox that receives the messages
  * While any of them is missing the page shows its email links instead of the form.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseEnv } from "node:util";
+import nodemailer from "nodemailer";
 import { siteConfig } from "@/config/site";
 
-const KEYS = ["RESEND_API_KEY", "CONTACT_FROM_EMAIL", "CONTACT_TO_EMAIL"] as const;
-type Settings = Record<(typeof KEYS)[number], string>;
+const KEYS = [
+  "SMTP_HOST",
+  "SMTP_USER",
+  "SMTP_PASS",
+  "CONTACT_FROM_EMAIL",
+  "CONTACT_TO_EMAIL",
+] as const;
+type Settings = Record<(typeof KEYS)[number], string> & { port: number };
 
 export function contactSettings(): Settings | null {
   let file: NodeJS.Dict<string> = {};
@@ -22,8 +29,13 @@ export function contactSettings(): Settings | null {
   } catch {
     // No file: the environment alone decides.
   }
-  const values = KEYS.map((key) => [key, (process.env[key] || file[key] || "").trim()] as const);
-  return values.every(([, value]) => value) ? (Object.fromEntries(values) as Settings) : null;
+  const read = (key: string) => (process.env[key] || file[key] || "").trim();
+  const values = KEYS.map((key) => [key, read(key)] as const);
+  if (!values.every(([, value]) => value)) return null;
+  return {
+    ...(Object.fromEntries(values) as Record<(typeof KEYS)[number], string>),
+    port: Number(read("SMTP_PORT")) || 587,
+  };
 }
 
 export const LIMITS = { name: 100, email: 254, message: 5000 } as const;
@@ -93,28 +105,33 @@ export function withinLimits(ip: string, now = Date.now()) {
 }
 
 export async function sendContact(values: ContactValues, subject: string, settings: Settings) {
-  const base = process.env.RESEND_BASE_URL || "https://api.resend.com";
+  const transport = nodemailer.createTransport({
+    host: settings.SMTP_HOST,
+    port: settings.port,
+    secure: settings.port === 465,
+    requireTLS: settings.port !== 465,
+    // The relay looks at this name; the machine's own means nothing to it.
+    name: new URL(siteConfig.siteUrl).hostname,
+    auth: { user: settings.SMTP_USER, pass: settings.SMTP_PASS },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
+  });
   try {
-    const response = await fetch(`${base}/emails`, {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${settings.RESEND_API_KEY}`,
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({
-        from: settings.CONTACT_FROM_EMAIL,
-        to: [settings.CONTACT_TO_EMAIL],
-        reply_to: values.email,
-        subject: `[${siteConfig.name}] ${subject}`,
-        text: `From: ${values.name} <${values.email}>\nSubject: ${subject}\n\n${values.message}\n\n--\nSent with the contact form on ${siteConfig.name}`,
-      }),
-      signal: AbortSignal.timeout(10_000),
+    await transport.sendMail({
+      from: settings.CONTACT_FROM_EMAIL,
+      to: settings.CONTACT_TO_EMAIL,
+      replyTo: { name: values.name, address: values.email },
+      subject: `[${siteConfig.name}] ${subject}`,
+      text: `From: ${values.name} <${values.email}>\nSubject: ${subject}\n\n${values.message}\n\n--\nSent with the contact form on ${siteConfig.name}`,
     });
-    // Status only: the log must not collect what people wrote.
-    if (!response.ok) console.error(`[contact] Resend answered ${response.status}`);
-    return response.ok;
+    return true;
   } catch (error) {
-    console.error(`[contact] could not reach Resend: ${(error as Error).name}`);
+    // Codes only: the log must not collect what people wrote.
+    const { code, responseCode } = error as { code?: string; responseCode?: number };
+    console.error(`[contact] mail not sent: ${code ?? "error"} ${responseCode ?? ""}`.trim());
     return false;
+  } finally {
+    transport.close();
   }
 }
