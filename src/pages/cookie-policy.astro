@@ -8,11 +8,12 @@ const email = siteConfig.email;
 <LegalPage
   title="Cookie Policy"
   eyebrow="Cookies"
-  description={`${siteConfig.name} sets no cookies and runs no analytics or advertising trackers. What the site stores on your device, and what happens when you click through to a store.`}
-  intro={`${siteConfig.name} does not set cookies. This page explains the one small thing the site stores in your browser, and what happens when you click through to a store.`}
+  description={`${siteConfig.name} uses cookies from Google to show ads. What is stored on your device, how to turn off personalised ads, and what happens when you click through to a store.`}
+  intro={`${siteConfig.name} shows ads from Google, which uses cookies. This page explains what is stored in your browser, how to control it, and what happens when you click through to a store.`}
   summary={[
-    "No cookies are set by our own pages.",
-    "No analytics, advertising or social media trackers run on our pages.",
+    "Google AdSense shows ads on our pages. Google and its partners use cookies for this.",
+    "You can turn off personalised ads at any time.",
+    "No analytics tools or social media trackers run on our pages.",
     "Your light or dark theme choice is saved in your browser's local storage, only if you change it.",
     "Stores you click through to set their own cookies under their own policies.",
   ]}
@@ -47,13 +48,47 @@ const email = siteConfig.email;
           </td>
           <td>Until you clear your browser's site data</td>
         </tr>
+        <tr>
+          <td><code>__gads</code></td>
+          <td>Advertising cookie (Google)</td>
+          <td>Lets the site show Google ads.</td>
+          <td>13 months</td>
+        </tr>
+        <tr>
+          <td><code>IDE</code>, <code>id</code></td>
+          <td>Advertising cookies (Google, third party)</td>
+          <td>Show Google ads and, if you allow it, personalise them.</td>
+          <td>13 months in the EEA, the UK and Switzerland; 24 months elsewhere</td>
+        </tr>
       </tbody>
     </table>
   </div>
   <p>
-    It stores a setting you asked for and nothing else, so it is strictly necessary and needs no
-    consent banner. We do not use cookies, analytics tools, advertising tags, social media pixels or
-    fingerprinting.
+    The theme setting is something you asked for, so it is strictly necessary and needs no consent.
+    The advertising cookies are not strictly necessary. These are the main ones: Google and its
+    partners may set others, and Google lists its own on <a
+      href="https://policies.google.com/technologies/cookies"
+      rel="noopener"
+      target="_blank">How Google uses cookies</a
+    >. We do not use analytics tools or social media pixels.
+  </p>
+
+  <h3 id="advertising">Advertising cookies</h3>
+  <p>
+    We use Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on
+    your prior visits to this website or other websites. In the EEA, the UK and Switzerland, we rely
+    on your consent for these cookies, asked for through Google's consent message. Wherever you are,
+    you can turn off personalised ads in <a
+      href="https://www.google.com/settings/ads"
+      rel="noopener"
+      target="_blank">Google's Ads Settings</a
+    >, opt out of other vendors at <a
+      href="https://www.aboutads.info/choices/"
+      rel="noopener"
+      target="_blank">aboutads.info</a
+    >, or switch on Global Privacy Control in your browser. Our <a href="/privacy#advertising"
+      >Privacy Policy</a
+    > has more detail.
   </p>
 
   <h2 id="third-parties">3. Stores and other sites</h2>
@@ -80,8 +115,8 @@ const email = siteConfig.email;
   <h2 id="control">4. Managing what is stored</h2>
   <p>
     You can delete the theme setting at any time by clearing this site's data in your browser
-    settings. Most browsers also let you block or delete cookies set by the stores you visit. The
-    help pages for <a
+    settings. Most browsers also let you block or delete cookies, including advertising cookies and
+    those set by the stores you visit. The help pages for <a
       href="https://support.google.com/chrome/answer/95647"
       rel="noopener"
       target="_blank">Chrome</a
@@ -102,7 +137,7 @@ const email = siteConfig.email;
 
   <h2 id="changes">5. Changes</h2>
   <p>
-    If we ever add cookies or tools that are not strictly necessary, such as analytics, we will
+    If we add other cookies or tools that are not strictly necessary, such as analytics, we will
     update this page first. Where the law requires it, including in the EU and the UK, we will also
     ask for your consent before setting them, and you will be able to refuse or withdraw consent as
     easily as you gave it.

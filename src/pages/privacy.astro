@@ -13,9 +13,10 @@ const email = siteConfig.email;
   intro={`How ${siteConfig.name} handles personal information, and the rights you have wherever you read us from: Australia, the United Kingdom, the European Union or the United States.`}
   summary={[
     "You can read the whole site without an account and without telling us who you are.",
-    "We do not use analytics, advertising trackers or cookies on our own pages.",
+    "We use Google AdSense to show ads. Google and its partners use cookies for this, and you can turn off personalised ads.",
+    "We do not use analytics tools.",
     `Our web server keeps a short technical log of visits (including your IP address) for ${legal.serverLogDays} days, for security.`,
-    "We never sell your personal information or share it for advertising.",
+    "We never sell your personal information for money.",
     "When you click a link to a store, that store's own privacy policy applies from then on.",
   ]}
 >
@@ -70,11 +71,25 @@ const email = siteConfig.email;
         </tr>
         <tr>
           <td>
-            <strong>Your IP address when you use the contact form</strong>, held in the server's memory.
+            <strong>Your IP address when you use the contact form</strong>, held in the server's
+            memory.
           </td>
           <td>To limit how many messages one visitor can send, which stops spam.</td>
           <td>Legitimate interests (keeping the form usable).</td>
           <td>About an hour.</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Advertising data</strong>, collected by Google and its partners through cookies
+            and similar technologies when an ad or Google's ad code loads: IP address, cookie and
+            device identifiers, the page you are on, and which ads you see or click.
+          </td>
+          <td>To show ads, limit how often you see them, measure them and prevent fraud.</td>
+          <td>Your consent.</td>
+          <td>
+            Google sets the periods; see the <a href="/cookie-policy#advertising">Cookie Policy</a>.
+            We only see totals, not who you are.
+          </td>
         </tr>
         <tr>
           <td>
@@ -99,7 +114,7 @@ const email = siteConfig.email;
   </p>
   <p>
     <strong>Anonymity.</strong> You can read everything on {siteConfig.name} without identifying yourself.
-    You only give us personal information if you choose to email us or use our contact form.
+    You only tell us who you are if you choose to email us or use our contact form.
   </p>
 
   <h2 id="links-to-stores">3. Links to stores and content from other sites</h2>
@@ -121,12 +136,55 @@ const email = siteConfig.email;
     it would for any web request. We do not use these images to track you.
   </p>
 
+  <h3 id="advertising">Advertising by Google</h3>
+  <p>
+    We use Google AdSense to show ads, and Google's ad code loads on our pages. Third-party vendors,
+    including Google, use cookies to serve ads based on your prior visits to this website or other
+    websites. Google's use of advertising cookies enables it and its partners to serve ads to you
+    based on your visits to this site and other sites on the internet. Google explains this in <a
+      href="https://policies.google.com/technologies/partner-sites"
+      rel="noopener"
+      target="_blank">How Google uses information from sites that use its services</a
+    >.
+  </p>
+  <p>You can control this:</p>
+  <ul>
+    <li>
+      Turn off personalised advertising from Google in <a
+        href="https://www.google.com/settings/ads"
+        rel="noopener"
+        target="_blank">Google's Ads Settings</a
+      >.
+    </li>
+    <li>
+      Opt out of personalised ads from other vendors that take part at <a
+        href="https://www.aboutads.info/choices/"
+        rel="noopener"
+        target="_blank">aboutads.info</a
+      >.
+    </li>
+    <li>
+      Switch on Global Privacy Control in your browser. When we receive that signal, we ask Google
+      for ads that are not personalised.
+    </li>
+    <li>
+      In the EEA, the UK and Switzerland, we rely on your consent, asked for through Google's
+      consent message. You can refuse, or change your mind later.
+    </li>
+  </ul>
+  <p>You will still see ads if you opt out, but they will not be based on your past activity.</p>
+
   <h2 id="sharing">4. Who we share information with</h2>
   <ul>
     <li>
       <strong>Service providers</strong> who host and deliver the site and our email, and who process
-      data only on our instructions, such as our web hosting provider (OVHcloud) and Google
-      Workspace, which delivers messages sent with our contact form.
+      data only on our instructions, such as our web hosting provider (OVHcloud) and Google Workspace,
+      which delivers messages sent with our contact form.
+    </li>
+    <li>
+      <strong>Google and its advertising partners</strong>, which collect information directly from
+      your browser when ads load, as described in <a href="#advertising">section 3</a>. They handle
+      it under their own privacy policies.
     </li>
     <li>
       <strong>Professional advisers</strong> (for example lawyers or accountants), where needed.
@@ -141,10 +199,9 @@ const email = siteConfig.email;
     </li>
   </ul>
   <p>
-    <strong
-      >We do not sell your personal information, and we do not share it for targeted or
-      cross-context behavioural advertising.</strong
-    >
+    <strong>We do not sell your personal information for money.</strong> Letting Google and its partners
+    use cookies for personalised ads may count as "sharing" or "targeted advertising" under some US state
+    laws. You can opt out in the ways listed in <a href="#advertising">section 3</a>.
   </p>
 
   <h2 id="international">5. International transfers</h2>
@@ -215,23 +272,28 @@ const email = siteConfig.email;
     Depending on your state (for example California, Colorado, Connecticut, Virginia or Texas), you
     may have the right to know what personal information we collect, access it, correct it, delete
     it, and opt out of its sale, its sharing for targeted advertising, or profiling. We do not sell
-    or share personal information or use it for targeted advertising. We still treat a Global
-    Privacy Control signal from your browser as a valid opt-out request. We will not treat you
-    differently for using any of these rights. You can use an authorised agent to make a request; we
-    may ask them for proof that you authorised them. If we turn down your request, you can appeal by
-    replying to our answer, and we will respond within the time your state's law allows.
+    personal information for money, but personalised ads from Google may count as sharing or
+    targeted advertising under these laws. To opt out, use <a
+      href="https://www.google.com/settings/ads"
+      rel="noopener"
+      target="_blank">Google's Ads Settings</a
+    > or switch on Global Privacy Control in your browser. We treat that signal as a valid opt-out request.
+    We will not treat you differently for using any of these rights. You can use an authorised agent to
+    make a request; we may ask them for proof that you authorised them. If we turn down your request,
+    you can appeal by replying to our answer, and we will respond within the time your state's law allows.
   </p>
   <p>
     <strong>California.</strong> In the past 12 months we collected identifiers and internet activity
-    information (server log data such as IP addresses and the pages requested). If you email us, we also
-    collected the contents of your message. These come from you and your browser, and we use them for
-    the purposes in section 2. We have not sold or shared personal information, including that of anyone
-    under 16. We do not disclose personal information to third parties for their own direct marketing
-    (California's "Shine the Light" law).
+    information (server log data such as IP addresses and the pages requested). Since 17 December 2026,
+    Google and its partners also collect identifiers and internet activity through our pages for advertising,
+    which may count as sharing. If you email us, we also collected the contents of your message. These
+    come from you and your browser, and we use them for the purposes in section 2. We have not sold personal
+    information for money, and we do not knowingly share that of anyone under 16. We do not disclose personal
+    information to third parties for their own direct marketing (California's "Shine the Light" law).
   </p>
   <p>
-    <strong>Do Not Track.</strong> We do not track you across other websites, so Do Not Track signals
-    do not change how our site works.
+    <strong>Do Not Track.</strong> We do not respond to the older Do Not Track signal, because there is
+    no agreed standard for it. We do respond to Global Privacy Control, as described above.
   </p>
 
   <h3>How to make a request</h3>

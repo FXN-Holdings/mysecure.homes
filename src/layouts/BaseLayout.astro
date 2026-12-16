@@ -80,6 +80,17 @@ const BuyButton = Object.values(
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonical} />
+    <!-- Google AdSense. The first script honours Global Privacy Control, as the privacy policy says: ads are
+      then not personalised. It must come before the ad code. -->
+    <script is:inline>
+      if (navigator.globalPrivacyControl)
+        (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+    </script>
+    <script
+      is:inline
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2867376862905050"
+      crossorigin="anonymous"></script>
     <link
       rel="preload"
       as="font"
