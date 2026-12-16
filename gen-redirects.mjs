@@ -19,7 +19,6 @@ const splatRules = [];
 const unmappedPages = {
   "/newsletter":     "/",
   "/special-offers": "/",
-  "/site-map":       "/articles/",
 };
 
 for (const [from, to] of Object.entries(unmappedPages)) {

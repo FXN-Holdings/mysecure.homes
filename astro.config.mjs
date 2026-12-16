@@ -115,6 +115,5 @@ export default defineConfig({
     ),
     "/newsletter": "/",
     "/special-offers": "/",
-    "/site-map": "/articles",
   },
 });

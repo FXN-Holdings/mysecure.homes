@@ -1,0 +1,377 @@
+---
+// The sitemap for people, at the address the old site used. Search engines read /sitemap.xml.
+// Rendered per request, like /categories: products and brands come from the live catalog.
+export const prerender = false;
+
+import { getCollection } from "astro:content";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import { getChildCategories, productCategories } from "@/config/productCategories";
+import { siteConfig } from "@/config/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { db } from "@/lib/db";
+import { authorHref, categories, categorySlug, postHref, visiblePosts } from "@/lib/posts";
+import { legalPages, sitePages } from "@/lib/site-pages";
+
+const allPosts = visiblePosts(await getCollection("posts"));
+
+const topics = categories
+  .map((category) => ({
+    title: category,
+    href: `/article-category/${categorySlug(category)}`,
+    posts: allPosts
+      .filter((post) => post.data.category === category)
+      .sort((a, b) => a.data.title.localeCompare(b.data.title)),
+  }))
+  .filter((topic) => topic.posts.length > 0);
+
+interface ProductRow {
+  slug: string;
+  title: string;
+  category_slug: string | null;
+}
+// Products hidden from search engines (noindex) are left out here too.
+const { results: products } = await db
+  .prepare(
+    `SELECT p.slug, p.title, c.slug AS category_slug
+     FROM products p
+     LEFT JOIN product_categories c ON c.id = p.category_id
+     WHERE COALESCE(p.noindex, 0) = 0
+     ORDER BY p.title COLLATE NOCASE ASC`,
+  )
+  .all<ProductRow>();
+const { results: brands } = await db
+  .prepare(
+    `SELECT DISTINCT b.slug, b.name
+     FROM brands b
+     JOIN products p ON p.brand_id = b.id
+     ORDER BY b.name COLLATE NOCASE ASC`,
+  )
+  .all<{ slug: string; name: string }>();
+
+const label = (title: string) => title.replace(/ and /g, " & ").replace(/(\w)\/(\w)/g, "$1 / $2");
+const productsIn = (slug: string) => products.filter((p) => p.category_slug === slug);
+const departments = productCategories
+  .filter((category) => category.parentSlug === null)
+  .map((root) => ({
+    slug: root.slug,
+    title: label(root.title),
+    products: productsIn(root.slug),
+    children: getChildCategories(root.slug).map((child) => ({
+      slug: child.slug,
+      title: label(child.title),
+      products: productsIn(child.slug),
+    })),
+  }));
+const placed = new Set(
+  departments.flatMap((d) => [d.slug, ...d.children.map((child) => child.slug)]),
+);
+const otherProducts = products.filter((p) => !p.category_slug || !placed.has(p.category_slug));
+
+const authors = [...new Set(allPosts.map((post) => post.data.author.name))].sort();
+const mainPages = [
+  { href: "/", label: "Home" },
+  ...sitePages.filter((page) => page.slug !== "site-map"),
+];
+
+const sections = [
+  { id: "pages", title: "Pages", count: mainPages.length + authors.length + legalPages.length },
+  { id: "guides", title: "Guides", count: allPosts.length },
+  { id: "products", title: "Products", count: products.length },
+  { id: "brands", title: "Brands", count: brands.length },
+];
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Sitemap",
+      item: new URL("/site-map", siteConfig.siteUrl).toString(),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Sitemap"
+  description={`Every page on ${siteConfig.name} in one place: home security guides by topic, products by category, brands from A to Z, and information about the site.`}
+  structuredData={structuredData}
+>
+  <SiteHeader posts={allPosts} />
+  <main id="content" class="min-h-screen">
+    <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "Sitemap" }]} />
+
+    <div class="mx-auto max-w-site px-5 pt-6 pb-16 sm:px-6 lg:px-10">
+      <h1 class="ph-h1">Sitemap</h1>
+      <p class="ph-dek">
+        Every guide, product, category and brand on {siteConfig.name}, in one place.
+      </p>
+      <p class="sm-xml">
+        Looking for the version for search engines? <a href="/sitemap.xml">View the XML sitemap</a>
+      </p>
+      <nav class="sm-jump" aria-label="Sections on this page">
+        {
+          sections.map((section) => (
+            <a href={`#${section.id}`}>
+              {section.title} <span>{section.count}</span>
+            </a>
+          ))
+        }
+      </nav>
+
+      <section class="sm-section" id="pages" aria-labelledby="pages-title">
+        <h2 id="pages-title">Pages</h2>
+        <div class="sm-groups">
+          <div>
+            <h3>Main pages</h3>
+            <ul>
+              {mainPages.map((page) => <li><a href={page.href}>{page.label}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>Legal</h3>
+            <ul>
+              {legalPages.map((page) => <li><a href={page.href}>{page.label}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>{authors.length === 1 ? "Author" : "Authors"}</h3>
+            <ul>
+              {authors.map((name) => <li><a href={authorHref(name)}>{name}</a></li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sm-section" id="guides" aria-labelledby="guides-title">
+        <h2 id="guides-title">Guides</h2>
+        {
+          topics.map((topic) => (
+            <div class="sm-topic">
+              <h3>
+                <a href={topic.href}>{topic.title}</a>
+              </h3>
+              <ul class="sm-columns">
+                {topic.posts.map((post) => (
+                  <li>
+                    <a href={postHref(post)}>{post.data.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="sm-section" id="products" aria-labelledby="products-title">
+        <h2 id="products-title">Products</h2>
+        {
+          departments.map((department) => (
+            <div class="sm-topic">
+              <h3>
+                <a href={`/categories/${department.slug}`}>{department.title}</a>
+              </h3>
+              {department.products.length > 0 && (
+                <ul class="sm-columns">
+                  {department.products.map((product) => (
+                    <li>
+                      <a href={`/products/${product.slug}`}>{product.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {department.children.map((child) => (
+                <div class="sm-child">
+                  <h4>
+                    <a href={`/categories/${child.slug}`}>{child.title}</a>
+                  </h4>
+                  {child.products.length > 0 && (
+                    <details>
+                      <summary>
+                        {plural(child.products.length, "product")}
+                        <span class="sr-only"> in {child.title}</span>
+                      </summary>
+                      <ul class="sm-columns">
+                        {child.products.map((product) => (
+                          <li>
+                            <a href={`/products/${product.slug}`}>{product.title}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </div>
+              ))}
+            </div>
+          ))
+        }
+        {
+          otherProducts.length > 0 && (
+            <div class="sm-topic">
+              <h3>Other products</h3>
+              <ul class="sm-columns">
+                {otherProducts.map((product) => (
+                  <li>
+                    <a href={`/products/${product.slug}`}>{product.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </section>
+
+      <section class="sm-section" id="brands" aria-labelledby="brands-title">
+        <h2 id="brands-title">Brands</h2>
+        <ul class="sm-columns is-narrow">
+          {brands.map((brand) => <li><a href={`/brands/${brand.slug}`}>{brand.name}</a></li>)}
+        </ul>
+      </section>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .sm-xml {
+    margin-top: 0.75rem;
+    color: var(--muted-foreground);
+  }
+
+  .sm-xml a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .sm-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .sm-jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 0.85rem;
+    border: 1px solid var(--border);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: border-color 150ms, color 150ms;
+  }
+
+  .sm-jump a:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .sm-jump span {
+    color: var(--muted-foreground);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sm-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: var(--header-height);
+  }
+
+  .sm-section h2 {
+    font-size: 1.75rem;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .sm-section h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .sm-section h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .sm-groups {
+    display: grid;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .sm-groups {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .sm-topic {
+    margin-top: 2rem;
+  }
+
+  .sm-child {
+    margin-top: 1rem;
+  }
+
+  .sm-section ul {
+    margin-top: 0.6rem;
+  }
+
+  .sm-columns {
+    columns: 20rem;
+    column-gap: 2.5rem;
+  }
+
+  .sm-columns.is-narrow {
+    columns: 10rem;
+    margin-top: 1.5rem;
+  }
+
+  .sm-section li {
+    break-inside: avoid;
+  }
+
+  .sm-section li a {
+    display: block;
+    padding-block: 0.3rem;
+    color: var(--muted-foreground);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .sm-section a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .sm-section summary {
+    width: fit-content;
+    padding-block: 0.4rem;
+    color: var(--primary);
+    cursor: pointer;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sm-jump a:focus-visible,
+  .sm-xml a:focus-visible,
+  .sm-section a:focus-visible,
+  .sm-section summary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+</style>
