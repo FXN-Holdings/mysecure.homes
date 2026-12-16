@@ -92,7 +92,7 @@
     "Check your heating system first: the thermostats are for 24-volt systems. The SmartSensors need a compatible ecobee thermostat, while the door and window sensors send alerts through the ecobee app."
   ],
   "eightree": [
-    "EIGHTREE makes Wi-Fi plugs that use the Smart Life app, so they can sit next to plugs from many other brands. All are listed at 15 amps for lamps and everyday appliances, and none needs a hub.",
+    "EIGHTREE makes Wi-Fi plugs that use the Smart Life app, so they can sit next to plugs from many other brands. They suit lamps and small appliances, and none needs a hub. Listings say 15 amps, but the maker's manual for the ET05 gives 10 amps, so check the rating printed on the plug.",
     "The packs look alike, with one useful difference. The ET05 four-pack supports dual-band Wi-Fi, while the others need a 2.4 GHz network. Choose by pack size and by what your router offers."
   ],
   "elegrp": [
@@ -213,7 +213,7 @@
   ],
   "kidde": [
     "Every Kidde product we track detects carbon monoxide, and two also detect smoke. The app-enabled smoke and CO alarm and the 900-CUAR-V are hardwired with AA backup. The COPDW plugs into an outlet and covers carbon monoxide only.",
-    "Pick the app-enabled or COPDW model if you want a phone alert while you are out. Both need 2.4 GHz Wi-Fi, with no subscription listed. The 900-CUAR-V speaks the type of danger aloud and links to other Kidde alarms."
+    "Pick the app-enabled or COPDW model if you want a phone alert while you are out. Both need 2.4 GHz Wi-Fi, with no subscription listed. The 900-CUAR-V speaks the type of danger aloud and links to other Kidde alarms, but Kidde has discontinued it and names the 30CUAR-V as its replacement."
   ],
   "klloque": [
     "KLLOQUE's lock is a round door knob with a fingerprint reader built in. It opens by finger, by Bluetooth app or with the included key, and looks less conspicuous than a keypad. The thumb turn sets four modes: normal, which relocks after a few seconds, plus passage, privacy and silent.",
@@ -236,7 +236,7 @@
     "Read the Apple details carefully. The plugs work with Siri Shortcuts but the listing says they are not compatible with Apple HomeKit, so they will not appear in the Home app. Alexa and Google Assistant are both supported. If HomeKit matters to you, look for a plug that lists HomeKit or Matter support instead."
   ],
   "lepower": [
-    "LEPOWER's motion-sensor floodlights split into two types. The 38-watt and 40-watt models are hardwired to 120 volts, while the 1600-lumen model is solar with a 15-foot cable to its panel. All list a sensor range of up to 72 feet.",
+    "LEPOWER's motion-sensor floodlights split into two types. The two mains-powered models are hardwired to 120 volts, while the 1600-lumen model is solar with a 15-foot cable to its panel. All list a sensor range of up to 72 feet.",
     "Choose hardwired where you are replacing an existing fixture, since it gives steady brightness all year. Choose solar for a shed or fence with no power. The long cable lets you put the light in shade and the panel in sun."
   ],
   "lepro": [
@@ -275,17 +275,13 @@
     "Lutron's Caséta range centers on the Smart Hub, which plugs into your router and supports up to 75 devices. The dimmer needs it for app and voice control. The occupancy sensor switches Caséta dimmers when someone walks in.",
     "The PD-6WCL dimmer needs no neutral wire, so it fits many older homes where other smart switches cannot go. You also keep your existing bulbs, as long as they are dimmable."
   ],
-  "megafeis": [
-    "The MEGAFEIS padlock adds a Bluetooth app to a fingerprint lock. It stores up to 100 prints, and the app adds users and shows the last 1,000 openings, so it suits a shared locker, a club cupboard or a small workplace where you need to know who opened it and when.",
-    "It has a zinc alloy body, a stainless steel shackle and an IP65 rating against rain. The brand lists about 2,500 unlocks or six months of standby per charge. The battery is the weak point of any fingerprint padlock used outside: cold shortens its life, so recharge it on a fixed date. The listing mentions no key or code as a backup."
-  ],
   "meross": [
     "Meross is one of the easier brands for Apple homes, since its plugs and bulbs list HomeKit support without a hub. Alexa and Google are covered too. All of them use 2.4 GHz Wi-Fi.",
     "Outdoors, the choice is between two and three separately switched sockets, both rated IP44. Indoors, there is a four-pack of 15-amp plugs and a two-pack of color bulbs."
   ],
   "midea": [
     "Midea makes both dehumidifiers and air conditioners, and most connect to its app. For damp, choose between 20, 22 and 50 pints a day. The Cube nests for storage and holds 3.2 gallons.",
-    "For cooling, the U-shaped window unit lets you open the window with it in place. That model, the MAW08V1QWT, is part of a 2025 mold recall, so read the recall notice on this page before you buy one."
+    "For cooling, the U-shaped window unit lets you open the window with it in place. The 6,000 and 10,000 BTU models listed here are not part of the 2025 mold recall. The 8,000 BTU MAW08V1QWT is, so read the recall notice on this page if you own one or see one for sale."
   ],
   "mihani": [
     "MIHANI's solar floodlights each have three adjustable heads, so one fixture can light a wide corner of a yard or garage. Both sets we track come as a pair with wall brackets and are listed at 2,500 lumens, 6500K white and IP65.",

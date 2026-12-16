@@ -136,6 +136,11 @@ export default defineConfig({
     ...Object.fromEntries(
       Object.keys(authorProfiles).map((slug) => [`/author/${slug}`, { status: 301, destination: `/authors/${slug}` }]),
     ),
+    // Taken off the site 17 Dec 2026: a recalled air conditioner (its brand page carries the recall notice), and the
+    // MEGAFEIS padlock, the brand's only product, for its published security flaws.
+    "/products/midea-u-shaped-smart-inverter-window-ac": { status: 301, destination: "/brands/midea" },
+    "/products/smart-fingerprint-bluetooth-padlock-water-resistant-blue": { status: 301, destination: "/categories/biometric-locks" },
+    "/brands/megafeis": { status: 301, destination: "/categories/biometric-locks" },
     "/newsletter": "/",
     "/special-offers": "/",
   },
