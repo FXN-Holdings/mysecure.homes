@@ -105,7 +105,7 @@ if (Astro.request.method === "POST") {
   // It gets the normal thank-you, so it learns nothing.
   const opened = Number(data?.get("opened"));
   const isBot = Boolean(data?.get("website")) || (opened > 0 && Date.now() - opened < 2000);
-  if (data && isBot) return Astro.redirect("/contact/?sent#write", 303);
+  if (data && isBot) return Astro.redirect("/contact?sent#write", 303);
 
   errors = checkContact(
     values,
@@ -126,7 +126,7 @@ if (Astro.request.method === "POST") {
   } else {
     const subject = reasons.find((reason) => reason.id === values.topic)!.subject;
     if (await sendContact(values, subject, settings))
-      return Astro.redirect("/contact/?sent#write", 303);
+      return Astro.redirect("/contact?sent#write", 303);
     Astro.response.status = 502;
     errors.form = `Your message was not sent. Try again in a minute, or email ${email}. What you wrote is still below.`;
   }
@@ -136,7 +136,7 @@ const faqs = [
   {
     q: "Do you sell the products on this site?",
     a: "No. We publish guides and compare prices. When you choose a store on a product page you leave our site and buy from that store.",
-    link: { label: "How we compare prices", href: "/about/#prices" },
+    link: { label: "How we compare prices", href: "/about#prices" },
   },
   {
     q: "Can you help with an order, a refund or a warranty?",
@@ -149,16 +149,16 @@ const faqs = [
   {
     q: "Can a brand pay to be recommended?",
     a: "No. Brands and stores cannot pay to change what a guide says about their product or to remove criticism. If we ever publish sponsored content, we will label it at the top and name the sponsor.",
-    link: { label: "Affiliate disclosure", href: "/affiliate-disclosure/" },
+    link: { label: "Affiliate disclosure", href: "/affiliate-disclosure" },
   },
   {
     q: "Can you tell me which system to buy for my home?",
     a: "Our guides are general information and cannot take your property, budget or local laws into account. Start with the guides for planning and choosing, and ask a licensed installer, locksmith or electrician about your own home.",
-    link: { label: "Browse all guides", href: "/articles/" },
+    link: { label: "Browse all guides", href: "/articles" },
   },
 ];
 
-const pageUrl = new URL("/contact/", siteConfig.siteUrl).toString();
+const pageUrl = new URL("/contact", siteConfig.siteUrl).toString();
 const structuredData = [
   {
     "@context": "https://schema.org",
@@ -225,12 +225,12 @@ const structuredData = [
                     Thanks for writing. If it needs an answer, we'll reply to the email address you
                     gave.
                   </p>
-                  <a href="/contact/#write" class="ct-link">
+                  <a href="/contact#write" class="ct-link">
                     Send another message
                   </a>
                 </div>
               ) : (
-                <form method="post" action="/contact/#write" data-contact-form>
+                <form method="post" action="/contact#write" data-contact-form>
                   {errors.form && (
                     <p class="ct-alert" role="alert">
                       {errors.form}
@@ -358,7 +358,7 @@ const structuredData = [
                     </button>
                     <p>
                       We only use this to answer you. See our{" "}
-                      <a href="/privacy/" class="ct-link">
+                      <a href="/privacy" class="ct-link">
                         Privacy Policy
                       </a>
                       .
@@ -405,7 +405,7 @@ const structuredData = [
             promptly. Three details let us check it without writing back to you first.
           </p>
           <a
-            href={settings ? "/contact/?topic=correction#write" : correctionHref}
+            href={settings ? "/contact?topic=correction#write" : correctionHref}
             class="ph-btn is-primary">{settings ? "Report a mistake" : "Email a correction"}</a
           >
         </div>
@@ -493,8 +493,8 @@ const structuredData = [
         <div>
           <dt>Policies</dt>
           <dd>
-            <a href="/privacy/" class="ct-link">Privacy Policy</a>
-            <a href="/terms/" class="ct-link">Terms of Use</a>
+            <a href="/privacy" class="ct-link">Privacy Policy</a>
+            <a href="/terms" class="ct-link">Terms of Use</a>
           </dd>
         </div>
       </dl>

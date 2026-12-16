@@ -53,12 +53,12 @@ const footerLabelOverrides: Partial<Record<string, string>> = {
 
 export const featuredArticleNavigation = mainCategories.map((category) => ({
   label: footerLabelOverrides[category] ?? category,
-  href: `/article-category/${categorySlugs[category]}/`,
+  href: `/article-category/${categorySlugs[category]}`,
 }));
 
 export const articleNavigation = categories.map((category) => ({
   label: category,
-  href: `/article-category/${categorySlugs[category]}/`,
+  href: `/article-category/${categorySlugs[category]}`,
 }));
 
 const productFooterLabelOverrides: Record<string, string> = {
@@ -72,7 +72,7 @@ export const productNavigation = productCategories
   .filter((cat) => cat.parentSlug === null)
   .map((cat) => ({
     label: productFooterLabelOverrides[cat.title] ?? cat.title,
-    href: `/categories/${cat.slug}/`,
+    href: `/categories/${cat.slug}`,
   }));
 
 export const navigation = [...articleNavigation, ...productNavigation];

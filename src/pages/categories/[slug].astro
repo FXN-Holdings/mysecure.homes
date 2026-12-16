@@ -34,7 +34,8 @@ const { slug } = Astro.params;
 const category = slug ? getProductCategory(slug) : undefined;
 
 if (!category) {
-  return Astro.redirect("/", 302);
+  // Unknown address: a bodyless 404 makes Astro serve src/pages/404.astro.
+  return new Response(null, { status: 404 });
 }
 
 const parent = category.parentSlug ? getProductCategory(category.parentSlug) : undefined;
@@ -142,7 +143,7 @@ const pageHref = (n: number) => {
 };
 
 const allPosts = visiblePosts(await getCollection("posts"));
-const categoryUrl = new URL(`/categories/${category.slug}/`, siteConfig.siteUrl).toString();
+const categoryUrl = new URL(`/categories/${category.slug}`, siteConfig.siteUrl).toString();
 const breadcrumbItems = [
   { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
   ...(parent
@@ -151,7 +152,7 @@ const breadcrumbItems = [
           "@type": "ListItem",
           position: 2,
           name: parent.title,
-          item: new URL(`/categories/${parent.slug}/`, siteConfig.siteUrl).toString(),
+          item: new URL(`/categories/${parent.slug}`, siteConfig.siteUrl).toString(),
         },
       ]
     : []),
@@ -184,7 +185,7 @@ const structuredData = {
         {
           parent && (
             <>
-              <a href={`/categories/${parent.slug}/`} class="hover:text-foreground">
+              <a href={`/categories/${parent.slug}`} class="hover:text-foreground">
                 {parent.title}
               </a>
               {" / "}
@@ -221,7 +222,7 @@ const structuredData = {
             {children.map((child) => (
               <li>
                 <a
-                  href={`/categories/${child.slug}/`}
+                  href={`/categories/${child.slug}`}
                   class="inline-block rounded-lg border border-border px-4 py-1.5 text-sm font-medium hover:border-primary hover:text-primary"
                 >
                   {child.title}
@@ -344,7 +345,7 @@ const structuredData = {
               <p class="mt-2 text-sm text-muted-foreground">Try a different brand filter.</p>
               {brandSlugs.length > 0 && (
                 <a
-                  href={`/categories/${category.slug}/`}
+                  href={`/categories/${category.slug}`}
                   class="mt-4 inline-block text-sm text-primary hover:underline"
                 >
                   Clear filters

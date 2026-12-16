@@ -38,11 +38,9 @@ const { page } = Astro.props;
 const isFirst = page.currentPage === 1;
 const allPosts = visiblePosts(await getCollection("posts"));
 const title = isFirst ? "All Topics" : `All Topics - Page ${page.currentPage}`;
-const withTrailingSlash = (url: string | undefined) =>
-  url && !url.endsWith("/") ? `${url}/` : url;
-const prevUrl = withTrailingSlash(page.url.prev);
-const nextUrl = withTrailingSlash(page.url.next);
-const hrefFor = (n: number) => (n <= 1 ? "/articles/" : `/articles/${n}/`);
+const prevUrl = page.url.prev;
+const nextUrl = page.url.next;
+const hrefFor = (n: number) => (n <= 1 ? "/articles" : `/articles/${n}`);
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const latestDate = allPosts[0]?.data.date;
@@ -92,14 +90,14 @@ const topics = categoryCounts.map(({ category, slug, count }) => {
   return {
     category,
     slug,
-    href: `/article-category/${slug}/`,
+    href: `/article-category/${slug}`,
     count,
     description: categoryDescriptions[category],
     cover: posts[0]?.data.cover,
     latest: posts.slice(0, 3),
     shop:
       productSlug && productCount > 0
-        ? { href: `/categories/${productSlug}/`, count: productCount }
+        ? { href: `/categories/${productSlug}`, count: productCount }
         : null,
   };
 });
@@ -198,7 +196,7 @@ const faqs = [
     q: "How do the guides connect to product prices?",
     a: `Each topic on this page links to the matching category in the ${siteConfig.name} product catalog, where current prices for the same product are compared across retailers such as Amazon, Walmart and eBay. If you buy through one of those links we may earn a commission, at no extra cost to you.`,
     links: [],
-    extra: { label: "How we earn money", href: "/affiliate-disclosure/" },
+    extra: { label: "How we earn money", href: "/affiliate-disclosure" },
   },
 ].map((faq) => ({
   ...faq,
@@ -240,7 +238,7 @@ const structuredData: Record<string, unknown>[] = [
         "@type": "ListItem",
         position: 2,
         name: "All Topics",
-        item: new URL("/articles/", siteConfig.siteUrl).toString(),
+        item: new URL("/articles", siteConfig.siteUrl).toString(),
       },
       ...(isFirst
         ? []
@@ -277,7 +275,7 @@ const structuredData: Record<string, unknown>[] = [
       items={
         isFirst
           ? [{ title: "Home", href: "/" }, { title: "All Topics" }]
-          : [{ title: "Home", href: "/" }, { title: "All Topics", href: "/articles/" }, { title: `Page ${page.currentPage}` }]
+          : [{ title: "Home", href: "/" }, { title: "All Topics", href: "/articles" }, { title: `Page ${page.currentPage}` }]
       }
     />
     <section class="mx-auto max-w-site px-6 pt-6 pb-4 lg:px-10" aria-labelledby="articles-title">
@@ -298,7 +296,7 @@ const structuredData: Record<string, unknown>[] = [
               <p class="ph-dek">
                 Guides {page.start + 1} to {page.end + 1} of {page.total}, newest first. For guides grouped
                 by buying stage and topic, start from{" "}
-                <a href="/articles/" class="story-link text-foreground">the first page</a>.
+                <a href="/articles" class="story-link text-foreground">the first page</a>.
               </p>
             )
           }
@@ -329,7 +327,7 @@ const structuredData: Record<string, unknown>[] = [
               {isFirst ? `Browse all ${allPosts.length} guides` : "Browse this page"}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
             </a>
-            <a href="/all-products/" class="ph-btn">Compare product prices</a>
+            <a href="/all-products" class="ph-btn">Compare product prices</a>
           </div>
         </div>
 
@@ -517,7 +515,7 @@ const structuredData: Record<string, unknown>[] = [
               </div>
               <div class="mt-6 text-sm text-muted-foreground">
                 Still have a question?{" "}
-                <a href="/contact/" class="story-link font-semibold text-foreground">
+                <a href="/contact" class="story-link font-semibold text-foreground">
                   Contact us
                 </a>
               </div>

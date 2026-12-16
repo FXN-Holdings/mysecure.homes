@@ -33,7 +33,7 @@ const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" 
 const topics = categories
   .map((category) => ({
     category,
-    href: `/article-category/${categorySlug(category)}/`,
+    href: `/article-category/${categorySlug(category)}`,
     count: allPosts.filter((post) => post.data.category === category).length,
   }))
   .filter((topic) => topic.count > 0)
@@ -132,11 +132,11 @@ const steps = [
   {
     name: "Correct it",
     text: "We review every report of a mistake and correct errors promptly.",
-    link: { label: "Report a mistake", href: "/contact/#corrections" },
+    link: { label: "Report a mistake", href: "/contact#corrections" },
   },
 ];
 
-const pageUrl = new URL("/about/", siteConfig.siteUrl).toString();
+const pageUrl = new URL("/about", siteConfig.siteUrl).toString();
 const structuredData = [
   {
     "@context": "https://schema.org",
@@ -193,14 +193,14 @@ const structuredData = [
             )
           }
           <div class="ph-actions">
-            <a href="/articles/" class="ph-btn is-primary">Read the guides</a>
-            <a href="/contact/" class="ph-btn">Contact us</a>
+            <a href="/articles" class="ph-btn is-primary">Read the guides</a>
+            <a href="/contact" class="ph-btn">Contact us</a>
           </div>
         </div>
 
         <ul class="ab-bento" aria-label={`What is on ${siteConfig.name}`}>
           <li class="ab-tile ab-guides">
-            <a href="/articles/">
+            <a href="/articles">
               <span class="ab-name">{allPosts.length} guides</span>
               <span class="ab-note">across {topics.length} topics</span>
               <span class="ab-covers" aria-hidden="true">
@@ -219,7 +219,7 @@ const structuredData = [
             </a>
           </li>
           <li class="ab-tile ab-products">
-            <a href="/all-products/">
+            <a href="/all-products">
               <span class="ab-name">{totals.products} products</span>
               <span class="ab-note">with their specs</span>
               <span class="ab-photos" aria-hidden="true">
@@ -232,7 +232,7 @@ const structuredData = [
             </a>
           </li>
           <li class="ab-tile ab-brands">
-            <a href="/brands/">
+            <a href="/brands">
               <span class="ab-name">{totals.brands} brands</span>
               <span class="ab-note">listed A to Z</span>
               <span class="ab-marks" aria-hidden="true">
@@ -252,7 +252,7 @@ const structuredData = [
             </a>
           </li>
           <li class="ab-tile ab-stores">
-            <a href={example ? "#prices" : "/all-products/"}>
+            <a href={example ? "#prices" : "/all-products"}>
               <span class="ab-name">{stores.length} stores compared</span>
               <span class="ab-note">See how a comparison works</span>
               <span class="ab-marks" aria-hidden="true">
@@ -301,7 +301,7 @@ const structuredData = [
           unless the guide says otherwise. Some cover and illustration images are made with AI. Our{
             " "
           }
-          <a href="/disclaimer/" class="ab-link">Disclaimer</a> covers sources, AI and the limits of our
+          <a href="/disclaimer" class="ab-link">Disclaimer</a> covers sources, AI and the limits of our
           advice in full.
         </p>
       </div>
@@ -351,7 +351,7 @@ const structuredData = [
                   ))}
                 </tbody>
               </table>
-              <a href={`/products/${example.slug}/`} class="ab-example-more">
+              <a href={`/products/${example.slug}`} class="ab-example-more">
                 {morePrices > 0 ? `See all ${examplePrices.length} stores` : "See this product"}
               </a>
             </figure>
@@ -365,7 +365,7 @@ const structuredData = [
               Prices and stock change, so the price the store shows at checkout is the one that
               counts. We don't sell anything ourselves.
             </p>
-            <a href="/all-products/" class="ab-link">Compare product prices</a>
+            <a href="/all-products" class="ab-link">Compare product prices</a>
           </div>
           <div>
             <h2 class="ab-title">How we earn money</h2>
@@ -378,7 +378,7 @@ const structuredData = [
               Brands and stores cannot pay to change what a guide says about their product, or to
               remove criticism.
             </p>
-            <a href="/affiliate-disclosure/" class="ab-link">Read the affiliate disclosure</a>
+            <a href="/affiliate-disclosure" class="ab-link">Read the affiliate disclosure</a>
           </div>
         </div>
       </div>
@@ -417,7 +417,7 @@ const structuredData = [
               legal.postalAddress.slice(0, 2).join(", ")
             }.
           </p>
-          <a href="/contact/#business" class="ab-link">Business details</a>
+          <a href="/contact#business" class="ab-link">Business details</a>
         </div>
       </div>
     </section>

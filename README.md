@@ -43,7 +43,23 @@ Preview: <https://dev.mysecure.homes> (hidden from search engines). The main dom
 - `src/lib/db.ts` loads that file into an in-memory SQLite database with the same calls as D1, so page queries work unchanged.
 - Article covers are at most 1600px wide (JPG for photos): Astro serves the original as the `<img src>` fallback, so a larger cover is sent whole. Titles get " | MySecure.Homes" only when they fit in 60 characters; titles kept from the old site (`seo.title`, category SEO titles, the home page) are used as they are.
 - `cover.heading: true` puts the category, title and excerpt over a text-free cover with products on the right; cards and thumbnails crop such covers from the right. `cover.social` (optional, 1200x630 JPG with the title built in, e.g. `./social.jpg`) becomes the og:image and twitter:image; re-render it when the title changes. Without it the cover is shared.
+- Addresses have no trailing slash, as on the old site (`trailingSlash: "never"`): write links as `/about`, not `/about/`. The server sends the slash form to the plain one with a 301. Unknown addresses answer 404.
 - Redirects for old addresses are in `astro.config.mjs`. The Pages project, D1 database and R2 bucket still exist, unused.
+
+### Go live
+
+Both nginx files are in `/etc/nginx/sites-available/` and not enabled.
+
+1. `ln -s ../sites-available/mysecure.homes.http /etc/nginx/sites-enabled/ && nginx -t && systemctl reload nginx`
+2. In the FreshStore DNS panel, set `A` for `@` and `www` to `51.161.208.188` and delete their `AAAA` records. Do not touch MX or TXT.
+3. Once `dig +short mysecure.homes` and `dig +short www.mysecure.homes` both show the new address and `AAAA` is empty:
+   `certbot certonly --webroot -w /var/www/certbot-webroot -d mysecure.homes -d www.mysecure.homes`
+4. `ln -s ../sites-available/mysecure.homes /etc/nginx/sites-enabled/ && nginx -t && systemctl reload nginx`
+5. Check `curl -sI https://mysecure.homes/about`: 200 and no `X-Robots-Tag`. Resubmit `/sitemap.xml` in Search Console.
+
+HTTPS does not work between steps 2 and 4, usually a few minutes. To avoid the gap, get the certificate before step 2 with
+`certbot certonly --manual --preferred-challenges dns` (TXT records at FreshStore); such a certificate does not renew by
+itself, so repeat step 3 with `--force-renewal` after the switch.
 
 ---
 

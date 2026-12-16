@@ -149,7 +149,7 @@ if (db) {
 
 const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
-// One address per list page: /all-products/ with the slash, no ?page=1, and no page past the end.
+// One address per list page: /all-products with no slash, no ?page=1, and no page past the end.
 {
   const fixed = new URLSearchParams(url.searchParams);
   const rawPage = fixed.get("page");
@@ -158,15 +158,15 @@ const totalPages = Math.ceil(totalCount / PAGE_SIZE);
     else fixed.set("page", String(totalPages));
   }
   const qs = fixed.toString();
-  if (url.pathname !== "/all-products/" || qs !== url.searchParams.toString()) {
-    return Astro.redirect(`/all-products/${qs ? `?${qs}` : ""}`, 301);
+  if (url.pathname !== "/all-products" || qs !== url.searchParams.toString()) {
+    return Astro.redirect(`/all-products${qs ? `?${qs}` : ""}`, 301);
   }
 }
 
 // Every link that changes the list lands back on the toolbar, not the top of the page.
 const listHref = (params: URLSearchParams) => {
   const qs = params.toString();
-  return `/all-products/${qs ? `?${qs}` : ""}#products`;
+  return `/all-products${qs ? `?${qs}` : ""}#products`;
 };
 const withParams = (edit: (p: URLSearchParams) => void) => {
   const p = new URLSearchParams(url.searchParams);
@@ -324,7 +324,7 @@ const storeStrip = brands
   .map(({ brand, logo }) => ({
     label: brand.name,
     count: Number(brand.count),
-    href: `/brands/${brand.slug}/`,
+    href: `/brands/${brand.slug}`,
     logo,
     style: logoSize(logo),
   }));
@@ -414,12 +414,12 @@ const faqs = [
   {
     q: "I'm not sure which product I need. Where should I start?",
     a: `Start with the guides. The All Topics page groups ${allPosts.length} articles by buying stage, from planning what to cover to installing and tuning a system, and each category below links to the guides that discuss it.`,
-    link: { label: "Browse all guides", href: "/articles/" },
+    link: { label: "Browse all guides", href: "/articles" },
   },
   {
     q: `Does ${siteConfig.name} earn money from these links?`,
     a: "Yes. When you buy through a store link we may earn a commission from the retailer, at no extra cost to you. It does not change the price you pay or which offers we show.",
-    link: { label: "Read our affiliate disclosure", href: "/affiliate-disclosure/" },
+    link: { label: "Read our affiliate disclosure", href: "/affiliate-disclosure" },
   },
 ];
 
@@ -428,10 +428,10 @@ const faqs = [
 // list and point at /all-products/.
 const isPlainList = sort === "title" && !categorySlugs.length && !brandSlugs.length;
 const pageUrl = new URL(
-  isPlainList && page > 1 ? `/all-products/?page=${page}` : "/all-products/",
+  isPlainList && page > 1 ? `/all-products?page=${page}` : "/all-products",
   siteConfig.siteUrl,
 ).toString();
-const plainPageHref = (n: number) => (n > 1 ? `/all-products/?page=${n}` : "/all-products/");
+const plainPageHref = (n: number) => (n > 1 ? `/all-products?page=${n}` : "/all-products");
 const prevUrl = isPlainList && page > 1 ? plainPageHref(page - 1) : undefined;
 const nextUrl = isPlainList && page < totalPages ? plainPageHref(page + 1) : undefined;
 const pageLabel = page > 1 && totalPages > 1 ? `Page ${page} of ${totalPages}` : "";
@@ -448,7 +448,7 @@ const structuredData: Record<string, unknown>[] = [
       itemListElement: products.map((product, index) => ({
         "@type": "ListItem",
         position: offset + index + 1,
-        url: new URL(`/products/${product.slug}/`, siteConfig.siteUrl).toString(),
+        url: new URL(`/products/${product.slug}`, siteConfig.siteUrl).toString(),
         name: product.title,
       })),
     },
@@ -458,7 +458,7 @@ const structuredData: Record<string, unknown>[] = [
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.siteUrl },
-      { "@type": "ListItem", position: 2, name: "All Products", item: new URL("/all-products/", siteConfig.siteUrl).toString() },
+      { "@type": "ListItem", position: 2, name: "All Products", item: new URL("/all-products", siteConfig.siteUrl).toString() },
     ],
   },
   ...(isHub
@@ -540,7 +540,7 @@ const structuredData: Record<string, unknown>[] = [
               Browse all {productTotal} products
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
             </a>
-            <a href="/articles/" class="ph-btn">Read the buying guides</a>
+            <a href="/articles" class="ph-btn">Read the buying guides</a>
           </div>
         </div>
 
@@ -549,7 +549,7 @@ const structuredData: Record<string, unknown>[] = [
             <ul class="ap-bento" aria-label="Biggest product categories">
               {categoryGuide.slice(0, 4).map((cat, i) => (
                 <li class={`ap-tile ap-tile-${i + 1}`}>
-                  <a href={`/categories/${cat.slug}/`}>
+                  <a href={`/categories/${cat.slug}`}>
                     <span class="ap-tile-count">{plural(cat.count, "product")}</span>
                     <span class="ap-tile-name">{cat.name.replace(/ and /g, " & ")}</span>
                     <span class="ap-tile-cta">Compare prices</span>
@@ -572,7 +572,7 @@ const structuredData: Record<string, unknown>[] = [
         <section class="mx-auto max-w-site px-5 pb-12 sm:px-6 lg:px-10" aria-labelledby="ap-brands-heading">
           <div class="ap-row-head">
             <h2 id="ap-brands-heading" class="hub-title ap-brands-title">Popular brands</h2>
-            <a href="/brands/" class="hub-more">All {brandTotal} brands</a>
+            <a href="/brands" class="hub-more">All {brandTotal} brands</a>
           </div>
           <div class="ap-logos">
             {[0, 1].map((copy) => (
@@ -603,7 +603,7 @@ const structuredData: Record<string, unknown>[] = [
         <div
           class="relative mx-auto flex max-w-site flex-wrap items-center gap-2 px-5 py-3 sm:px-6 lg:px-10"
         >
-          <form method="get" action="/all-products/#products" class="contents" data-filter-form>
+          <form method="get" action="/all-products#products" class="contents" data-filter-form>
             {sort !== "title" && <input type="hidden" name="sort" value={sort} />}
 
             {
@@ -844,7 +844,7 @@ const structuredData: Record<string, unknown>[] = [
                   : "Try removing a filter, or pick a different category above."}
               </div>
               <a
-                href="/all-products/#products"
+                href="/all-products#products"
                 class="button-primary mt-6 inline-flex px-4 py-2 text-sm font-semibold"
               >
                 Show all products
@@ -858,7 +858,7 @@ const structuredData: Record<string, unknown>[] = [
                   const stores = Number(product.retailers);
                   return (
                     <li>
-                      <a href={`/products/${product.slug}/`} class="pcard">
+                      <a href={`/products/${product.slug}`} class="pcard">
                         <span class="pcard-frame">
                           {product.image_url ? (
                             <img
@@ -931,11 +931,11 @@ const structuredData: Record<string, unknown>[] = [
           <ol class="cmp-list">
             {mostCompared.map((product) => (
               <li class="cmp">
-                <a href={`/products/${product.slug}/`} class="cmp-img" tabindex="-1" aria-hidden="true">
+                <a href={`/products/${product.slug}`} class="cmp-img" tabindex="-1" aria-hidden="true">
                   {product.image_url && <img src={product.image_url} alt="" loading="lazy" decoding="async" width="160" height="160" />}
                 </a>
                 <div class="cmp-body">
-                  <a href={`/products/${product.slug}/`} class="cmp-title">{product.title}</a>
+                  <a href={`/products/${product.slug}`} class="cmp-title">{product.title}</a>
                   <p class="cmp-sub">
                     {product.brand_name && <>{product.brand_name} · </>}
                     {product.stores.length} stores
@@ -991,7 +991,7 @@ const structuredData: Record<string, unknown>[] = [
                         style={`--accent: ${cat.accent}`}
                         aria-hidden="true"
                       />
-                      <a href={`/categories/${cat.slug}/`} class="hover:text-primary">
+                      <a href={`/categories/${cat.slug}`} class="hover:text-primary">
                         {cat.name}
                       </a>
                     </h3>
@@ -1013,7 +1013,7 @@ const structuredData: Record<string, unknown>[] = [
                       >
                         {cat.children.map((child) => (
                           <li>
-                            <a href={`/categories/${child.slug}/`} class="chip">
+                            <a href={`/categories/${child.slug}`} class="chip">
                               {child.title}
                               <span class="tabular-nums text-muted-foreground">{child.count}</span>
                             </a>
@@ -1027,7 +1027,7 @@ const structuredData: Record<string, unknown>[] = [
                         {cat.topBrands.map((brand, i) => (
                           <>
                             {i > 0 && (i === cat.topBrands.length - 1 ? " and " : ", ")}
-                            <a href={`/brands/${brand.slug}/`} class="story-link text-foreground">
+                            <a href={`/brands/${brand.slug}`} class="story-link text-foreground">
                               {brand.name}
                             </a>
                           </>
@@ -1036,11 +1036,11 @@ const structuredData: Record<string, unknown>[] = [
                       </div>
                     )}
                     <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                      <a href={`/categories/${cat.slug}/`} class="hub-more">
+                      <a href={`/categories/${cat.slug}`} class="hub-more">
                         Browse {plural(cat.count, "product")}
                       </a>
                       {cat.guide && (
-                        <a href={`/article-category/${cat.guide.slug}/`} class="hub-more">
+                        <a href={`/article-category/${cat.guide.slug}`} class="hub-more">
                           Read {plural(cat.guide.count, "guide")}
                         </a>
                       )}
@@ -1060,7 +1060,7 @@ const structuredData: Record<string, unknown>[] = [
           <div class="ap-row-head border-t border-border pt-12">
             <h2 id="ap-latest-heading" class="hub-title">Latest buying guides</h2>
             <div class="ap-row-tools">
-              <a href="/articles/" class="hub-more">All guides</a>
+              <a href="/articles" class="hub-more">All guides</a>
               <button type="button" class="ap-scroll" data-scroll="-1" aria-label="Previous guides" aria-controls="ap-latest">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
               </button>
@@ -1100,7 +1100,7 @@ const structuredData: Record<string, unknown>[] = [
               <ul class="flex flex-wrap gap-2">
                 {topBrands.map((brand) => (
                   <li>
-                    <a href={`/brands/${brand.slug}/`} class="chip is-lg">
+                    <a href={`/brands/${brand.slug}`} class="chip is-lg">
                       {brand.name}
                       <span class="tabular-nums text-muted-foreground">{brand.count}</span>
                     </a>
@@ -1108,7 +1108,7 @@ const structuredData: Record<string, unknown>[] = [
                 ))}
               </ul>
               <div class="mt-6">
-                <a href="/brands/" class="hub-more">
+                <a href="/brands" class="hub-more">
                   All {brandTotal} brands
                 </a>
               </div>
@@ -1135,7 +1135,7 @@ const structuredData: Record<string, unknown>[] = [
               </div>
               <div class="mt-6 text-sm text-muted-foreground">
                 Still have a question?{" "}
-                <a href="/contact/" class="story-link font-semibold text-foreground">
+                <a href="/contact" class="story-link font-semibold text-foreground">
                   Contact us
                 </a>
               </div>

@@ -23,7 +23,7 @@ const posts = visiblePosts(await getCollection("posts")).sort(byNewest);
 const topics = categories
   .map((category) => ({
     category,
-    href: `/article-category/${categorySlug(category)}/`,
+    href: `/article-category/${categorySlug(category)}`,
     count: posts.filter((p) => p.data.category === category).length,
     tone: categoryTone[category],
   }))
@@ -34,7 +34,7 @@ const departments = productCategories
   .filter((c) => c.parentSlug === null)
   .map((c) => ({
     title: c.title.replace(/ and /g, " & "),
-    href: `/categories/${c.slug}/`,
+    href: `/categories/${c.slug}`,
   }));
 
 const latest = posts.slice(0, 4);
@@ -58,12 +58,12 @@ const pages = routeFiles
     const words = slug.replace(/-/g, " ");
     return {
       slug,
-      href: `/${slug}/`,
+      href: `/${slug}`,
       label: labelFor[slug] ?? (isLegal(slug) ? words.replace(/\b\w/g, (c) => c.toUpperCase()) : words[0].toUpperCase() + words.slice(1)),
     };
   });
 const sitePages = [
-  { slug: "articles", href: "/articles/", label: "All guides" },
+  { slug: "articles", href: "/articles", label: "All guides" },
   ...pages.filter((p) => !isLegal(p.slug)),
   { slug: "sitemap", href: "/sitemap-index.xml", label: "Sitemap" },
 ].sort((a, b) => a.label.localeCompare(b.label));

@@ -55,10 +55,10 @@ const posts = isEmpty ? closestPosts : ownPosts;
 
 // The intro is editor-written HTML; every guide it links to must exist.
 for (const paragraph of hub.intro ?? []) {
-  for (const [, slug] of paragraph.matchAll(/href="\/articles\/([^/"]+)\/"/g)) {
+  for (const [, slug] of paragraph.matchAll(/href="\/articles\/([^/"]+)"/g)) {
     if (!postsBySlug.has(slug)) {
       throw new Error(
-        `topicHubs["${cat}"].intro links to /articles/${slug}/, which is not a published guide`,
+        `topicHubs["${cat}"].intro links to /articles/${slug}, which is not a published guide`,
       );
     }
   }
@@ -71,12 +71,12 @@ const guides = await Promise.all(
     const { headings } = await render(post);
     return {
       post,
-      href: `/articles/${postSlug(post)}/`,
+      href: `/articles/${postSlug(post)}`,
       minutes: getReadMinutes(post),
       lockup: cardLockup(post),
       questions: headings
         .filter((h) => h.depth === 2 && !closingSections.has(h.text.trim().toLowerCase()))
-        .map((h) => ({ text: h.text, href: `/articles/${postSlug(post)}/#${h.slug}` })),
+        .map((h) => ({ text: h.text, href: `/articles/${postSlug(post)}#${h.slug}` })),
     };
   }),
 );
@@ -102,7 +102,7 @@ const shop = hub.shop
       (sum, s) => sum + (productCountBySlug.get(s) ?? 0),
       0,
     );
-    return page && count > 0 ? { href: `/categories/${slug}/`, title: page.title, count } : null;
+    return page && count > 0 ? { href: `/categories/${slug}`, title: page.title, count } : null;
   })
   .filter((entry) => entry !== null);
 
@@ -110,7 +110,7 @@ const shop = hub.shop
 const topics = categories
   .map((c) => ({
     category: c,
-    href: `/article-category/${categorySlug(c)}/`,
+    href: `/article-category/${categorySlug(c)}`,
     count: allPosts.filter((post) => post.data.category === c).length,
   }))
   .filter((t) => t.count > 0 || t.category === cat);
@@ -127,7 +127,7 @@ const description =
   categoryDescriptions[cat] ??
   `${cat} guides on ${siteConfig.name}.`;
 const categoryUrl = new URL(
-  `/article-category/${categorySlug(cat)}/`,
+  `/article-category/${categorySlug(cat)}`,
   siteConfig.siteUrl,
 ).toString();
 const structuredData = {
@@ -139,7 +139,7 @@ const structuredData = {
       "@type": "ListItem",
       position: 2,
       name: "All Topics",
-      item: new URL("/articles/", siteConfig.siteUrl).toString(),
+      item: new URL("/articles", siteConfig.siteUrl).toString(),
     },
     { "@type": "ListItem", position: 3, name: cat, item: categoryUrl },
   ],
@@ -156,7 +156,7 @@ const closestTopic = hub.closest?.topic;
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "All Topics", href: "/articles/" }, { title: cat }]} />
+    <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "All Topics", href: "/articles" }, { title: cat }]} />
     <section class="mx-auto max-w-site px-6 lg:px-10">
       <div
         class="hub-head mt-6 grid gap-10 border-b border-border pb-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16"
@@ -385,7 +385,7 @@ const closestTopic = hub.closest?.topic;
               {isEmpty && closestTopic && (
                 <p class="mt-8 text-[0.9375rem]">
                   <a
-                    href={`/article-category/${categorySlug(closestTopic)}/`}
+                    href={`/article-category/${categorySlug(closestTopic)}`}
                     class="story-link font-semibold text-primary"
                   >
                     All {closestTopic} guides →

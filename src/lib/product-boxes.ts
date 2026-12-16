@@ -47,7 +47,7 @@ function points(highlights: string | null): string[] {
 }
 
 function box(p: BoxProduct, rank: number): string {
-  const href = `/products/${p.slug}/`;
+  const href = `/products/${p.slug}`;
   const allPoints = points(p.highlights);
 
   // Split: first ⌈n/2⌉ → "What we like", remainder → "Worth knowing" (only when ≥4 points)

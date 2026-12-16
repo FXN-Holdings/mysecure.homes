@@ -94,14 +94,15 @@ const categoryEmoji: Record<string, string> = {
 const data = post.data;
 const slug = postSlug(post);
 const readMinutes = getReadMinutes(post);
-const categoryHref = `/article-category/${categorySlug(data.category)}/`;
-const ownUrl = new URL(`/articles/${slug}/`, siteConfig.siteUrl).toString();
+const categoryHref = `/article-category/${categorySlug(data.category)}`;
+const ownUrl = new URL(`/articles/${slug}`, siteConfig.siteUrl).toString();
 const articleUrl = (() => {
   const c = data.seo?.canonical;
   if (!c) return ownUrl;
   const u = new URL(c, siteConfig.siteUrl);
-  if (u.origin === new URL(siteConfig.siteUrl).origin && !u.pathname.endsWith("/"))
-    u.pathname += "/";
+  // Addresses carry no trailing slash (astro.config.mjs, trailingSlash).
+  if (u.origin === new URL(siteConfig.siteUrl).origin && u.pathname.length > 1)
+    u.pathname = u.pathname.replace(/\/+$/, "");
   return u.toString();
 })();
 const coverIsHeading = data.cover.heading;
@@ -300,7 +301,7 @@ const tocFiltered = toc.filter(
                   <strong>Heads up:</strong>{" "}
                   when you buy through links on this page we may earn a commission, at no extra cost
                   to you. It never changes which products we recommend or what we say about them.{" "}
-                  <a href="/affiliate-disclosure/">Read our full disclosure</a>.
+                  <a href="/affiliate-disclosure">Read our full disclosure</a>.
                 </p>
               </aside>
 
@@ -338,7 +339,7 @@ const tocFiltered = toc.filter(
                   >
                     {previousPost && (
                       <a
-                        href={`/articles/${postSlug(previousPost)}/`}
+                        href={`/articles/${postSlug(previousPost)}`}
                         class="article-prevnext-item group"
                         rel="prev"
                       >
@@ -361,7 +362,7 @@ const tocFiltered = toc.filter(
                     )}
                     {nextPost && (
                       <a
-                        href={`/articles/${postSlug(nextPost)}/`}
+                        href={`/articles/${postSlug(nextPost)}`}
                         class="article-prevnext-item article-prevnext-item--next group"
                         rel="next"
                       >
@@ -413,7 +414,7 @@ const tocFiltered = toc.filter(
                           <div class="relative flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition hover:shadow-md">
                             <div class="min-w-0 flex-1">
                               <a
-                                href={`/articles/${postSlug(guide)}/`}
+                                href={`/articles/${postSlug(guide)}`}
                                 class="line-clamp-2 text-[14px] leading-snug font-bold text-foreground after:absolute after:inset-0 hover:text-primary"
                               >
                                 {guide.data.title}
@@ -461,7 +462,7 @@ const tocFiltered = toc.filter(
                         {topics.map((topic) => (
                           <li>
                             <a
-                              href={`/article-category/${categorySlug(topic)}/`}
+                              href={`/article-category/${categorySlug(topic)}`}
                               class="topic-pill"
                               style={`--th: ${categoryTone[topic].hue}; --tc: ${categoryTone[topic].chroma};`}
                             >
@@ -516,7 +517,7 @@ const tocFiltered = toc.filter(
                                 </div>
                                 <div class="fp-body">
                                   <h3 class="fp-title">
-                                    <a href={`/articles/${postSlug(featured)}/`} class="fp-link">
+                                    <a href={`/articles/${postSlug(featured)}`} class="fp-link">
                                       <span>{featured.data.title}</span>
                                     </a>
                                   </h3>
@@ -556,7 +557,7 @@ const tocFiltered = toc.filter(
           </p>
         </div>
         <a
-          href="/articles/"
+          href="/articles"
           class="button-quiet inline-flex min-h-9 items-center px-3.5 text-sm font-semibold"
         >
           All stories

@@ -38,7 +38,7 @@ const entries = categories
         </p>
       </div>
       <a
-        href="/articles/"
+        href="/articles"
         class="button-quiet inline-flex min-h-9 items-center px-3.5 text-sm font-semibold"
       >
         Full archive
@@ -50,7 +50,7 @@ const entries = categories
         entries.map((entry) => (
           <li class="border-t border-border py-4">
             <a
-              href={`/article-category/${categorySlug(entry.category)}/`}
+              href={`/article-category/${categorySlug(entry.category)}`}
               class:list={["eyebrow story-link", categoryAccent[entry.category]]}
             >
               {entry.category}

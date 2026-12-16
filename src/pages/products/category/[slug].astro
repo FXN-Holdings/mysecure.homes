@@ -110,7 +110,8 @@ if (db && slug) {
 }
 
 if (!category) {
-  return Astro.redirect("/all-products/", 302);
+  // Unknown address: a bodyless 404 makes Astro serve src/pages/404.astro.
+  return new Response(null, { status: 404 });
 }
 
 const totalPages = Math.ceil(totalCount / PAGE_SIZE);
@@ -147,7 +148,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
       <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
         <a href="/" class="hover:text-foreground hover:underline">Home</a>
         <span aria-hidden="true">/</span>
-        <a href="/all-products/" class="hover:text-foreground hover:underline">Products</a>
+        <a href="/all-products" class="hover:text-foreground hover:underline">Products</a>
         <span aria-hidden="true">/</span>
         <span class="text-foreground">{category.name}</span>
       </nav>
@@ -246,7 +247,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
         )}
 
         <!-- Back to all products -->
-        <a href="/all-products/" class="text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground">
+        <a href="/all-products" class="text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground">
           ← All products
         </a>
       </aside>
@@ -257,7 +258,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
           <div class="py-16 text-center">
             <p class="text-lg font-semibold">No products found</p>
             <p class="mt-2 text-muted-foreground text-sm">Try a different brand filter.</p>
-            <a href={`/products/category/${slug}/`} class="mt-4 inline-block text-sm text-primary hover:underline">
+            <a href={`/products/category/${slug}`} class="mt-4 inline-block text-sm text-primary hover:underline">
               Clear filters
             </a>
           </div>
@@ -278,7 +279,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
               {products.map((product) => (
                 <li>
                   <a
-                    href={`/products/${product.slug}/`}
+                    href={`/products/${product.slug}`}
                     class="group flex h-full flex-col rounded-xl border border-border bg-surface p-4 transition-shadow hover:shadow-md"
                   >
                     <div class="mb-3 flex h-40 items-center justify-center overflow-hidden rounded-lg bg-muted">

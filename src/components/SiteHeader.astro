@@ -28,7 +28,7 @@ const currentPath = Astro.url.pathname;
 const topics = categories
   .map((category) => ({
     category,
-    href: `/article-category/${categorySlug(category)}/`,
+    href: `/article-category/${categorySlug(category)}`,
     count: posts.filter((p) => p.data.category === category).length,
     tone: categoryTone[category],
   }))
@@ -39,17 +39,17 @@ const departments = productCategories
   .filter((c) => c.parentSlug === null)
   .map((c) => ({
     title: c.title.replace(/ and /g, " & "),
-    href: `/categories/${c.slug}/`,
+    href: `/categories/${c.slug}`,
     children: getChildCategories(c.slug).map((k) => ({
       title: k.title.replace(/ and /g, " & "),
-      href: `/categories/${k.slug}/`,
+      href: `/categories/${k.slug}`,
     })),
   }));
-const inGuides = currentPath.startsWith("/article-category/") || currentPath.startsWith("/articles/");
-const inProducts = ["/all-products", "/categories/", "/products/"].some((p) => currentPath.startsWith(p));
+const inGuides = currentPath.startsWith("/article-category/") || currentPath.startsWith("/articles");
+const inProducts = ["/all-products", "/categories", "/products/"].some((p) => currentPath.startsWith(p));
 const directLinks = [
-  { label: "Brands", href: "/brands/" },
-  { label: "About", href: "/about/" },
+  { label: "Brands", href: "/brands" },
+  { label: "About", href: "/about" },
 ].map((l) => ({ ...l, current: currentPath.startsWith(l.href) }));
 ---
 
@@ -135,7 +135,7 @@ const directLinks = [
                     </li>
                   ))}
                 </ul>
-                <a href="/articles/" class="mega-all">All {posts.length} guides</a>
+                <a href="/articles" class="mega-all">All {posts.length} guides</a>
               </div>
             </div>
           </div>
@@ -168,9 +168,9 @@ const directLinks = [
               <div class="mega-col mega-side">
                 <p class="mega-h">Browse everything</p>
                 <ul class="mega-shortcuts">
-                  <li><a href="/all-products/"><strong>All products</strong><span>Filter the whole catalog by category, brand and price</span></a></li>
-                  <li><a href="/brands/"><strong>Brands</strong><span>Every maker we track, with price ranges</span></a></li>
-                  <li><a href="/categories/"><strong>Product categories</strong><span>Every category in one place, with photos and prices</span></a></li>
+                  <li><a href="/all-products"><strong>All products</strong><span>Filter the whole catalog by category, brand and price</span></a></li>
+                  <li><a href="/brands"><strong>Brands</strong><span>Every maker we track, with price ranges</span></a></li>
+                  <li><a href="/categories"><strong>Product categories</strong><span>Every category in one place, with photos and prices</span></a></li>
                 </ul>
               </div>
             </div>
@@ -192,7 +192,7 @@ const directLinks = [
         <Icon name="moon" class="theme-icon theme-icon-moon h-5 w-5" />
       </button>
       <a
-        href="/search/"
+        href="/search"
         class="site-search-toggle"
         aria-controls="site-search-dialog"
         aria-expanded="false"
@@ -262,7 +262,7 @@ const directLinks = [
         ></span>
       </button>
     </div>
-    <form action="/search/" method="get" role="search" class="site-search" data-site-search-form>
+    <form action="/search" method="get" role="search" class="site-search" data-site-search-form>
       <label for="site-search-dialog-input" class="sr-only">Search {siteConfig.name}</label>
       <div class="site-search-field site-search-dialog-field">
         <Icon name="search" class="h-5 w-5 text-muted-foreground" />
@@ -328,7 +328,7 @@ const directLinks = [
           </li>
         ))}
       </ul>
-      <a href="/articles/" class="mm-all">All {posts.length} guides</a>
+      <a href="/articles" class="mm-all">All {posts.length} guides</a>
     </nav>
 
     <nav aria-label="Product categories">
@@ -356,7 +356,7 @@ const directLinks = [
         ))}
       </ul>
       <div class="mm-links">
-        <a href="/all-products/">All products</a>
+        <a href="/all-products">All products</a>
         {directLinks.map((l) => <a href={l.href} aria-current={l.current ? "page" : undefined}>{l.label}</a>)}
       </div>
     </nav>
@@ -711,7 +711,7 @@ const directLinks = [
       panel.innerHTML = `
         <div class="site-search-panel-heading">
           <span>Results</span>
-          <a href="/search/?q=${encodeURIComponent(query)}">View all</a>
+          <a href="/search?q=${encodeURIComponent(query)}">View all</a>
         </div>
         <div class="site-search-results">
           ${posts

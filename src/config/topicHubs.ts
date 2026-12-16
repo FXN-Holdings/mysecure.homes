@@ -16,7 +16,7 @@ export interface TopicHub {
   closest?: { topic: Category; guides: string[] };
 }
 
-const a = (slug: string, text: string) => `<a href="/articles/${slug}/">${text}</a>`;
+const a = (slug: string, text: string) => `<a href="/articles/${slug}">${text}</a>`;
 
 export const topicHubs: Record<Category, TopicHub> = {
   "Doorbell Cameras": {

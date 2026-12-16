@@ -46,7 +46,7 @@ const deskDefs: { cat: Category; cls: string }[] = [
 const deskIndex = deskDefs.map(d => ({
   ...d,
   desc: categoryDescriptions[d.cat],
-  href: `/article-category/${categorySlugs[d.cat]}/`,
+  href: `/article-category/${categorySlugs[d.cat]}`,
   lead: sorted.find(p => p.data.category === d.cat),
 }));
 
@@ -182,7 +182,7 @@ const catCls = (cat: string): string =>
   .group:hover .nh-link { color: var(--primary) }
 </style>
 
-<BaseLayout title={`${siteConfig.name} — ${siteConfig.tagline}`}>
+<BaseLayout title={`${siteConfig.name} — ${siteConfig.tagline}`} noindex>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
     <h1 class="sr-only">{siteConfig.name} — {siteConfig.tagline}</h1>
@@ -216,7 +216,7 @@ const catCls = (cat: string): string =>
         <aside aria-labelledby="latest-heading">
           <div class="mb-5 flex items-center justify-between gap-4">
             <h2 id="latest-heading" class="font-display text-2xl font-bold tracking-tight">Latest</h2>
-            <a href="/articles/" class="nh-more text-sm">All articles</a>
+            <a href="/articles" class="nh-more text-sm">All articles</a>
           </div>
           <ul class="grid gap-5">
             {latest.map((post, i) => (
@@ -302,7 +302,7 @@ const catCls = (cat: string): string =>
             <h2 id="homesec-heading" class="nh-title">Home Security Systems</h2>
             <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">{categoryDescriptions["Home Security Systems"]}</p>
           </div>
-          <a href={`/article-category/${categorySlugs["Home Security Systems"]}/`} class="nh-more mb-1">More articles</a>
+          <a href={`/article-category/${categorySlugs["Home Security Systems"]}`} class="nh-more mb-1">More articles</a>
         </div>
         <div class="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
           <div>
@@ -352,7 +352,7 @@ const catCls = (cat: string): string =>
             <h2 id="smarthome-heading" class="nh-title">Smart Home Technology</h2>
             <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">{categoryDescriptions["Smart Home Technology"]}</p>
           </div>
-          <a href={`/article-category/${categorySlugs["Smart Home Technology"]}/`} class="nh-more mb-1">More articles</a>
+          <a href={`/article-category/${categorySlugs["Smart Home Technology"]}`} class="nh-more mb-1">More articles</a>
         </div>
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {smartHomePosts.slice(0, 4).map((post) => (
@@ -383,7 +383,7 @@ const catCls = (cat: string): string =>
             <h2 id="desks-heading" class="nh-title">Every topic, one front page</h2>
             <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">Six topics covered every week — here is what each is leading with.</p>
           </div>
-          <a href="/articles/" class="nh-more mb-1">Browse all articles</a>
+          <a href="/articles" class="nh-more mb-1">Browse all articles</a>
         </div>
         <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {deskIndex.map(desk => desk.lead && (
@@ -419,7 +419,7 @@ const catCls = (cat: string): string =>
             <h2 id="doorbell-heading" class="nh-title">Doorbell Cameras</h2>
             <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">{categoryDescriptions["Doorbell Cameras"]}</p>
           </div>
-          <a href={`/article-category/${categorySlugs["Doorbell Cameras"]}/`} class="nh-more mb-1">More articles</a>
+          <a href={`/article-category/${categorySlugs["Doorbell Cameras"]}`} class="nh-more mb-1">More articles</a>
         </div>
         <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {doorbellPosts.slice(0, 6).map((post) => (
@@ -448,7 +448,7 @@ const catCls = (cat: string): string =>
             <h2 id="outdoor-heading" class="nh-title">Outdoor Security</h2>
             <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">{categoryDescriptions["Outdoor Security"]}</p>
           </div>
-          <a href={`/article-category/${categorySlugs["Outdoor Security"]}/`} class="nh-more mb-1">More articles</a>
+          <a href={`/article-category/${categorySlugs["Outdoor Security"]}`} class="nh-more mb-1">More articles</a>
         </div>
         <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {outdoorPosts.slice(0, 4).map((post) => (
@@ -500,7 +500,7 @@ const catCls = (cat: string): string =>
             <h2 id="indoor-heading" class="nh-title">Indoor Security</h2>
             <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">{categoryDescriptions["Indoor Security"]}</p>
           </div>
-          <a href={`/article-category/${categorySlugs["Indoor Security"]}/`} class="nh-more mb-1">More articles</a>
+          <a href={`/article-category/${categorySlugs["Indoor Security"]}`} class="nh-more mb-1">More articles</a>
         </div>
         <div class="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
           <div>
@@ -550,7 +550,7 @@ const catCls = (cat: string): string =>
             <h2 id="locks-heading" class="nh-title">Smart Locks &amp; Entry</h2>
             <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">{categoryDescriptions["Smart Locks & Entry"]}</p>
           </div>
-          <a href={`/article-category/${categorySlugs["Smart Locks & Entry"]}/`} class="nh-more mb-1">More articles</a>
+          <a href={`/article-category/${categorySlugs["Smart Locks & Entry"]}`} class="nh-more mb-1">More articles</a>
         </div>
         <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {locksPosts.slice(0, 3).map((post) => (
@@ -577,12 +577,12 @@ const catCls = (cat: string): string =>
           <h2 id="more-heading" class="nh-title">More from the newsroom</h2>
           <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">More guides and tips, newest first.</p>
         </div>
-        <a href="/articles/" class="nh-more mb-1">All articles</a>
+        <a href="/articles" class="nh-more mb-1">All articles</a>
       </div>
       {allTags.length > 0 && (
         <ul class="mb-11 flex flex-wrap gap-2" aria-label="Topics">
           {allTags.map(tag => (
-            <li><a href={`/tag/${tag.toLowerCase().replace(/\s+/g, "-")}/`} class="nh-chip">{tag}</a></li>
+            <li><a href={`/tag/${tag.toLowerCase().replace(/\s+/g, "-")}`} class="nh-chip">{tag}</a></li>
           ))}
         </ul>
       )}

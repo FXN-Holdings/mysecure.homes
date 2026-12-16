@@ -49,29 +49,32 @@ for (const dir of readdirSync(postsDir)) {
 }
 const emptyTopicPaths = Object.entries(categorySlugs)
   .filter(([category]) => !publishedCategories.has(category))
-  .map(([, slug]) => `/article-category/${slug}/`);
+  .map(([, slug]) => `/article-category/${slug}`);
 
 /** @type {{ products: { slug: string, noindex?: number }[], brands: { slug: string }[] }} */
 const catalog = JSON.parse(readFileSync(new URL("./data/catalog.json", import.meta.url), "utf8"));
 
 export default defineConfig({
   site: siteConfig.siteUrl,
+  // The addresses Google indexed on the old site have no trailing slash. Keep them: links, canonicals and the
+  // sitemap leave it off, and the server sends /about/ to /about with a 301.
+  trailingSlash: "never",
   integrations: [
     sitemap({
       // Product pages are rendered by the server, so the sitemap cannot find them by itself.
       customPages: [
         // Pages hidden from search engines (noindex) stay out of the sitemap.
-        ...catalog.products.filter((p) => !p.noindex).map((p) => `/products/${p.slug}/`),
-        ...catalog.brands.map((b) => `/brands/${b.slug}/`),
-        ...productCategories.map((c) => `/categories/${c.slug}/`),
+        ...catalog.products.filter((p) => !p.noindex).map((p) => `/products/${p.slug}`),
+        ...catalog.brands.map((b) => `/brands/${b.slug}`),
+        ...productCategories.map((c) => `/categories/${c.slug}`),
       ].map((path) => siteConfig.siteUrl + path),
       // Leave out pages that are noindex: the draft home page, the search page and empty article topics.
       filter: (page) =>
-        !page.endsWith("/new-home/") &&
-        !page.endsWith("/search/") &&
+        !page.endsWith("/new-home") &&
+        !page.endsWith("/search") &&
         !emptyTopicPaths.some((path) => page.endsWith(path)),
       serialize(item) {
-        const m = /\/articles\/([^/]+)\/$/.exec(new URL(item.url).pathname);
+        const m = /\/articles\/([^/]+)$/.exec(new URL(item.url).pathname);
         const lastmod = m && articleLastmod.get(m[1]);
         if (lastmod) item.lastmod = lastmod;
         return item;
@@ -108,10 +111,10 @@ export default defineConfig({
   redirects: {
     // Categories folded into their parent (10 Dec 2026, CONTENT-AND-TAXONOMY-PLAN.md §6): permanent.
     ...Object.fromEntries(
-      Object.entries(categoryRedirects).map(([from, to]) => [`/categories/${from}`, { status: 301, destination: `/categories/${to}/` }]),
+      Object.entries(categoryRedirects).map(([from, to]) => [`/categories/${from}`, { status: 301, destination: `/categories/${to}` }]),
     ),
     "/newsletter": "/",
     "/special-offers": "/",
-    "/site-map": "/articles/",
+    "/site-map": "/articles",
   },
 });
