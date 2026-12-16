@@ -10,7 +10,7 @@ import ProductTile from "@/components/ProductTile.astro";
 import Pagination from "@/components/Pagination.astro";
 import { siteConfig } from "@/config/site";
 import { getChildCategories, getProductCategory } from "@/config/productCategories";
-import { descendantSlugs } from "@/lib/categories";
+import { CATEGORY_PAGE_SIZE, descendantSlugs } from "@/lib/categories";
 import { visiblePosts } from "@/lib/posts";
 
 interface ProductRow {
@@ -41,7 +41,7 @@ if (!category) {
 const parent = category.parentSlug ? getProductCategory(category.parentSlug) : undefined;
 const children = getChildCategories(category.slug);
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = CATEGORY_PAGE_SIZE;
 const url = new URL(Astro.request.url);
 const brandSlugs = url.searchParams.getAll("brand");
 const sort = url.searchParams.get("sort") ?? "title";
