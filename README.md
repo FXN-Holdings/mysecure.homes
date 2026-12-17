@@ -157,13 +157,12 @@ Run `node --test tests/affiliate.test.mjs` with Node 24 to check exclusions.
 ## Ads and analytics
 
 Analytics and the AdSense publisher ID are configured in `src/config/ads.ts`. AdSense loads on
-article pages and editorial guide indexes in production. Neither loads in `astro dev` or
-`astro preview`.
+full article pages in production. Neither loads in `astro dev` or `astro preview`.
 
-**Ads go on editorial pages.** `BaseLayout` takes an `ads` prop, off by default. Published
-articles, the `/articles` archive and populated `/article-category` topic hubs pass it. Empty,
-noindex topic hubs do not. Product, brand and product-category pages keep the script off: they
-earn through affiliate click-outs, and an ad beside retailer offers risks accidental clicks.
+**Ads go on full articles only.** `BaseLayout` takes an `ads` prop, off by default. The article
+route passes it. The `/articles` archive and `/article-category` hubs keep it off because Auto ads
+can push their headings below a large ad. Product, brand and product-category pages keep it off:
+they earn through affiliate click-outs, and an ad beside retailer offers risks accidental clicks.
 
 There are no manual ad units in the page markup. Manage Auto ads formats and placements in the
 AdSense dashboard. `ads.enabled` is true; set it to false to pause loading the publisher script.
