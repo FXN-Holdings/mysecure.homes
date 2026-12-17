@@ -18,12 +18,7 @@ interface Props {
   nextUrl?: string;
   seoCanonical?: string;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
-  /**
-   * Load AdSense on this page. Off by default, so the product, brand and category pages that
-   * earn through affiliate click-outs carry no ad script: it keeps Auto ads off the retailer
-   * offers, where an ad would both undercut a far more valuable click and sit against the
-   * buttons AdSense's accidental-click rules are written about.
-   */
+  /** Load AdSense on editorial pages. Off by default for retailer offer pages. */
   ads?: boolean;
 }
 

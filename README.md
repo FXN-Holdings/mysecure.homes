@@ -157,17 +157,20 @@ Run `node --test tests/affiliate.test.mjs` with Node 24 to check exclusions.
 ## Ads and analytics
 
 Analytics and the AdSense publisher ID are configured in `src/config/ads.ts`. AdSense loads on
-article pages in production. Neither loads in `astro dev` or `astro preview`.
+article pages and editorial guide indexes in production. Neither loads in `astro dev` or
+`astro preview`.
 
-**Ads go on articles only.** `BaseLayout` takes an `ads` prop, off by default, and
-`src/pages/articles/[slug].astro` is the one page that passes it. The product, brand and category
-pages do not load the AdSense script at all: they earn through affiliate click-outs, worth far
-more per click than a display impression, and an ad beside the retailer offers would both undercut
-that click and sit against the buttons AdSense's accidental-click rules are written about. Keeping
-the script off them also keeps Auto ads off them, which no dashboard setting reliably does.
+**Ads go on editorial pages.** `BaseLayout` takes an `ads` prop, off by default. Published
+articles, the `/articles` archive and populated `/article-category` topic hubs pass it. Empty,
+noindex topic hubs do not. Product, brand and product-category pages keep the script off: they
+earn through affiliate click-outs, and an ad beside retailer offers risks accidental clicks.
 
 There are no manual ad units in the page markup. Manage Auto ads formats and placements in the
 AdSense dashboard. `ads.enabled` is true; set it to false to pause loading the publisher script.
+Start with in-page ads within article text, after the opening section and between later sections.
+Keep the title, cover, contents, product boxes and retailer links clear of ads. Use the AdSense
+preview and excluded areas to correct any poor Auto ads positions; compare page RPM and affiliate
+earnings before raising ad density. The site also serves `public/ads.txt` for this publisher ID.
 Check that the consent message is live in AdSense → Privacy & messaging. The privacy policy tells
 EEA, UK and Swiss readers it is, and it signals consent mode to AdSense and GA4.
 
