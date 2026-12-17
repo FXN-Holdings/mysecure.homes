@@ -3,7 +3,6 @@ import type { AstroComponentFactory } from "astro/runtime/server/index.js";
 import { siteConfig } from "@/config/site";
 import Analytics from "@/components/Analytics.astro";
 import AdSense from "@/components/AdSense.astro";
-import { takeadsScriptUrl } from "@/config/affiliate";
 import "@/styles/global.css";
 
 interface Props {
@@ -78,20 +77,6 @@ const BuyButton = Object.values(
     eager: true,
   }),
 )[0]?.default;
-const sovrnScript = `
-  document.querySelectorAll('a[href]:not([rel~="sponsored"])').forEach(function (link) {
-    if (link.hostname && link.hostname !== location.hostname) link.classList.add("norewrite");
-  });
-  var vglnk = { key: "57c7ed5945d73dfe468a89d6cec70516" };
-  (function (d, t) {
-    var s = d.createElement(t);
-    s.type = "text/javascript";
-    s.async = true;
-    s.src = "//cdn.viglink.com/api/vglnk.js";
-    var r = d.getElementsByTagName(t)[0];
-    r.parentNode.insertBefore(s, r);
-  })(document, "script");
-`;
 ---
 
 <!doctype html>
@@ -225,12 +210,21 @@ const sovrnScript = `
     <a class="skip-link" href="#content">Skip to content</a>
     <slot />
     {BuyButton && <BuyButton />}
-    {
-      takeadsScriptUrl ? (
-        <script is:inline src={takeadsScriptUrl} />
-      ) : (
-        <script is:inline type="text/javascript" set:html={sovrnScript} />
-      )
-    }
+    <script is:inline type="text/javascript">
+      // Only retailer offers are eligible. Leave editorial and support links alone.
+      document.querySelectorAll('a[href]:not([rel~="sponsored"])').forEach(function (link) {
+        if (link.hostname && link.hostname !== location.hostname) link.classList.add("norewrite");
+      });
+
+      var vglnk = { key: "57c7ed5945d73dfe468a89d6cec70516" };
+      (function (d, t) {
+        var s = d.createElement(t);
+        s.type = "text/javascript";
+        s.async = true;
+        s.src = "//cdn.viglink.com/api/vglnk.js";
+        var r = d.getElementsByTagName(t)[0];
+        r.parentNode.insertBefore(s, r);
+      })(document, "script");
+    </script>
   </body>
 </html>
