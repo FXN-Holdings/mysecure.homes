@@ -164,8 +164,15 @@ route passes it. The `/articles` archive and `/article-category` hubs keep it of
 can push their headings below a large ad. Product, brand and product-category pages keep it off:
 they earn through affiliate click-outs, and an ad beside retailer offers risks accidental clicks.
 
-There are no manual ad units in the page markup. Manage Auto ads formats and placements in the
-AdSense dashboard. `ads.enabled` is true; set it to false to pause loading the publisher script.
+**In-article ads.** `src/lib/article-ads.ts` places one to four ads per article at build time, only at
+section breaks: none in the opening, at least 350 words apart, and none beside a product box or after
+the FAQ starts. They need an "In-article ad" unit: put its slot ID in `ads.inArticleSlot`. While that
+is empty, no unit is rendered. `astro dev` shows a grey stand-in at each position. Keep the
+"Advertisements" label: AdSense forbids ads that pass as editorial content. Once the slot ID is set,
+turn off Auto ads' in-page formats, or both will fill the same article. Run
+`node --test tests/article-ads.test.mjs` to check the rules.
+
+Manage Auto ads formats and placements in the AdSense dashboard. `ads.enabled` is true; set it to false to pause loading the publisher script.
 Start with in-page ads within article text, after the opening section and between later sections.
 Keep the title, cover, contents, product boxes and retailer links clear of ads. Use the AdSense
 preview and excluded areas to correct any poor Auto ads positions; compare page RPM and affiliate

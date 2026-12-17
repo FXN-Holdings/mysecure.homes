@@ -23,4 +23,11 @@ export const ads = {
 
   /** AdSense publisher ID, from the account's ad code. */
   client: "ca-pub-2867376862905050",
+
+  /**
+   * Slot ID of the "In-article ad" unit shown between article sections (AdSense → Ads → By ad unit;
+   * the number in `data-ad-slot`). One unit serves every position. Empty: no in-article ads.
+   * Positions are chosen by src/lib/article-ads.ts.
+   */
+  inArticleSlot: "" as string,
 } as const;

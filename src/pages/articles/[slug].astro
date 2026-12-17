@@ -25,6 +25,8 @@ import {
   type Post,
 } from "@/lib/posts";
 import { siteConfig } from "@/config/site";
+import { ads } from "@/config/ads";
+import { insertArticleAds } from "@/lib/article-ads";
 import { splitForToc } from "@/lib/article-toc";
 import coverFocus from "@/data/cover-focus.json";
 import { renderProductBoxes } from "@/lib/product-boxes";
@@ -54,10 +56,24 @@ const {
   rest: rawRest,
   toc,
 } = splitForToc(wrapTables(await renderProductBoxes(post.rendered?.html ?? "")));
-const rest = rawRest.replace(
+const restWithoutAds = rawRest.replace(
   /(<h[2-6][^>]*>)\s*(?:FAQs?|Frequently Asked Questions)\s*(<\/h[2-6]>)/gi,
   "$1FAQs$2",
 );
+// In-article ads between sections. `astro dev` shows a stand-in, so the layout can be judged without
+// serving real ads. Google allows only "Advertisements" or "Sponsored links" as the label.
+const showAds = import.meta.env.PROD && ads.enabled && Boolean(ads.inArticleSlot);
+const adUnit = import.meta.env.DEV
+  ? `<div class="article-ad-sample">In-article ad</div>`
+  : `<ins class="adsbygoogle" style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="${ads.client}" data-ad-slot="${ads.inArticleSlot}"></ins>`;
+const rest =
+  showAds || import.meta.env.DEV
+    ? insertArticleAds(
+        intro,
+        restWithoutAds,
+        `<aside class="article-ad" aria-label="Advertisements"><span class="article-ad-label">Advertisements</span>${adUnit}</aside>`,
+      )
+    : restWithoutAds;
 const related = getRelated(allPosts, post, 4);
 const latestGuides = visiblePosts(allPosts)
   .filter((item) => item.id !== post.id)
@@ -607,6 +623,20 @@ const tocFiltered = toc.filter(
       });
     });
   });
+</script>
+
+<script>
+  // Ask AdSense to fill each in-article unit. Nothing is requested when the library is blocked: the
+  // reserved space is removed instead.
+  const adSlots = document.querySelectorAll(".article-ad:has(ins.adsbygoogle)");
+  if (adSlots.length > 0) {
+    const page = window as unknown as { adsbygoogle?: { loaded?: boolean; push(unit: object): void } };
+    const queue = (page.adsbygoogle ??= [] as unknown as NonNullable<typeof page.adsbygoogle>);
+    adSlots.forEach(() => queue.push({}));
+    window.addEventListener("load", () => {
+      if (!page.adsbygoogle?.loaded) adSlots.forEach((slot) => slot.remove());
+    });
+  }
 </script>
 
 <script>
@@ -1925,6 +1955,51 @@ const tocFiltered = toc.filter(
 
   .fg-rule-top {
     border-top: 1px solid var(--fg-border);
+  }
+
+  /* ── In-article ads: the full text measure between two section breaks, held by the same hairlines
+     as the FAQ list. The label keeps them recognisable as ads, which AdSense requires. The height is
+     reserved so the text below does not jump when an ad arrives. ── */
+  .article-body :global(.article-ad) {
+    margin: 2.5rem 0;
+    padding: 0.75rem 0 1.25rem;
+    border-block: 1px solid var(--fg-border);
+  }
+
+  .article-body :global(.article-ad-label) {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: var(--fg-text-muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .article-body :global(.article-ad :is(.adsbygoogle, .article-ad-sample)) {
+    min-height: 17.5rem;
+  }
+
+  .article-body :global(.article-ad-sample) {
+    display: grid;
+    place-items: center;
+    background: var(--muted);
+    color: var(--fg-text-muted);
+    font-size: 0.875rem;
+  }
+
+  .article-body :global(.article-ad:has([data-ad-status="unfilled"])) {
+    display: none;
+  }
+
+  @media (scripting: none) {
+    .article-body :global(.article-ad) {
+      display: none;
+    }
+  }
+
+  @media print {
+    .article-body :global(.article-ad) {
+      display: none;
+    }
   }
 
   /* ── Product boxes — field guide palette ── */
