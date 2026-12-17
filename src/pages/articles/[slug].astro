@@ -879,6 +879,12 @@ const tocFiltered = toc.filter(
   }
 
   /* ── Article field guide header ── */
+  /* No Auto ads above the article body: Google otherwise puts one between the breadcrumb and the
+     cover. The rule is in place before the ad library runs, so a slot there has no size to fill. */
+  :global(.google-auto-placed:is(.article-fg-header *, :has(~ #content), :has(~ article), :has(~ .article-fg-body))) {
+    display: none !important;
+  }
+
   .article-fg-header {
     background: var(--background);
     color: var(--foreground);
