@@ -29,5 +29,5 @@ export const ads = {
    * the number in `data-ad-slot`). One unit serves every position. Empty: no in-article ads.
    * Positions are chosen by src/lib/article-ads.ts.
    */
-  inArticleSlot: "" as string,
+  inArticleSlot: "8616483775" as string,
 } as const;
