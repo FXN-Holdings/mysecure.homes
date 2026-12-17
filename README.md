@@ -59,7 +59,7 @@ host answers it locally, but the subdomain is effectively retired now that the m
 - Brand profiles: `src/data/brands/<slug>.json` (format in `src/lib/brand-profiles.ts`): background, support contacts, warranty, manuals and questions, each with its source page and the date checked. After editing, run `node scripts/check-brand-profiles.mjs [slug]`; it finds dead links and phone numbers or emails no longer on the maker's page. A brand without a profile keeps the plain page.
 - Brand page layouts: `src/lib/brand-layout.ts` picks one of five from what the brand has (one product, no own website, dated history, many manuals, or none of these).
 - Product photos: use `productImage(url, size)` from `src/lib/product-image.ts`, which asks Amazon's image server for a WebP of that size, rather than the raw `image_url`.
-- Redirects for old addresses are in `astro.config.mjs`. The Pages project, D1 database and R2 bucket still exist, unused.
+- Redirects for old addresses are in `astro.config.mjs`. The Pages project and D1 database still exist, unused.
 
 ### Go live — done
 
@@ -202,3 +202,16 @@ static rules but only **100 containing a splat**, and silently drops rules past 
 first and splats for media only. `gen-redirects.mjs` in
 `/opt/sites/cloudflare-pages/nxtsmarthome.com.au/scripts/` already does this correctly and should be ported rather
 than rewritten.
+
+## Images: Cloudflare R2 (since 17 Dec 2026)
+
+Images are served from the R2 bucket `mysecure-homes-media` at `https://media.mysecure.homes`. The site itself still runs on this server.
+
+- Keep site paths in content and data (`/products/`, `/brand-logos/`, `/diagrams/`); the build turns them into R2 addresses. A file has the same path in the bucket.
+- The originals stay on this server: they are the source for uploads and the backup, so do not delete them.
+- `./deploy.sh` uploads new images and the build's article covers before the new build goes live, and stops if that fails. `npm run media:upload` does it by hand and also refreshes `data/r2-media.json` (commit it).
+- The uploader (settings in its `config.json`) compares checksums, uploads only new and changed files, never deletes
+  anything, and creates the bucket and its domain if they do not exist. It uses this machine's Wrangler login.
+- Replacing an image under the same name can take a day to show (cache); use a new file name when it must show at once.
+- `scripts/r2-rewrite.mjs` (part of `npm run build`) points article covers and diagrams in the ready-made pages at R2.
+- Product photos on `m.media-amazon.com` stay on Amazon: the Associates agreement limits copying them.

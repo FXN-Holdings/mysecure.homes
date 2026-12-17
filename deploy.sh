@@ -46,6 +46,14 @@ if ! OUT_DIR=./dist-new npm run build 2>&1 | tee "$BUILD_LOG"; then
 fi
 rm -f "$BUILD_LOG"
 
+# Images are served from Cloudflare R2: put this build's covers and any new files there before it goes live.
+[ -d scripts/r2/node_modules ] || npm ci --prefix scripts/r2 --no-audit --no-fund
+if ! node scripts/r2/upload.mjs --deploy; then
+  echo "image upload to R2 failed -- the previous build is still serving" >&2
+  rm -rf dist-new
+  exit 1
+fi
+
 rm -rf dist-prev
 [ -d dist ] && mv dist dist-prev
 mv dist-new dist

@@ -1,0 +1,26 @@
+{
+  "bucket": "mysecure-homes-media",
+  "baseUrl": "https://media.mysecure.homes",
+  "zoneId": "d3bc1e8a6815ea3ff122d95f3428bee7",
+  "root": "../..",
+  "manifest": "data/r2-media.json",
+  "folders": [
+    {
+      "from": "public/products",
+      "to": "products"
+    },
+    {
+      "from": "public/brand-logos",
+      "to": "brand-logos"
+    },
+    {
+      "from": "public/diagrams",
+      "to": "diagrams"
+    },
+    {
+      "from": "dist-new/client/_astro",
+      "to": "_astro",
+      "cacheControl": "public, max-age=31536000, immutable"
+    }
+  ]
+}

@@ -14,7 +14,8 @@ import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import bundledCatalog from "../../data/catalog.json";
-// Local background-removed images (scripts/bulk-remove-product-bg.mjs), keyed by product slug.
+// Our own background-removed images (scripts/bulk-remove-product-bg.mjs), keyed by product slug: files in
+// public/products, served from Cloudflare R2 under the same path (scripts/r2/).
 // Kept out of catalog.json since that file is overwritten on every catalog export.
 import imageOverrides from "../../data/product-image-overrides.json";
 
@@ -63,7 +64,7 @@ function buildTables(catalog: Catalog) {
       table
     ]) {
       if (table === "products" && typeof row.slug === "string" && overriddenImageUrl[row.slug]) {
-        row = { ...row, image_url: overriddenImageUrl[row.slug].path };
+        row = { ...row, image_url: `https://media.mysecure.homes${overriddenImageUrl[row.slug].path}` };
       }
       insert.run(...columns.map((c) => row[c] ?? null));
     }

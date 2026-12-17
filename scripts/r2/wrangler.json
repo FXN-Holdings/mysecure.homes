@@ -1,0 +1,5 @@
+{
+  "name": "mysecure-homes-media-sync",
+  "compatibility_date": "2026-12-01",
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "mysecure-homes-media", "remote": true }]
+}

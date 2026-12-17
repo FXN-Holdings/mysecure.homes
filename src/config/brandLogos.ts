@@ -5,7 +5,8 @@ export interface BrandLogo {
 }
 
 const logo = (file: string, width: number, height: number): BrandLogo => ({
-  src: `/brand-logos/${file}`,
+  // public/brand-logos, served from Cloudflare R2 (scripts/r2/).
+  src: `https://media.mysecure.homes/brand-logos/${file}`,
   width,
   height,
 });

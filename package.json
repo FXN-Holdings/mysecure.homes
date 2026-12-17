@@ -26,7 +26,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/r2-rewrite.mjs",
+    "media:upload": "node scripts/r2/upload.mjs",
     "check": "astro check",
     "release:check": "npm run check && npm run build && npm run format:check",
     "preview": "astro preview",
