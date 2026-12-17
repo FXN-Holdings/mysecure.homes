@@ -19,10 +19,10 @@ export const ads = {
   /**
    * Master switch. While this is false no page loads AdSense at all — not the units below, and
    * not the anchor or any other Auto ads format switched on in the dashboard, since those need
-   * this script to appear. Turn it on once the first ad units exist and GA4 has recorded a
-   * baseline for the affiliate click-out rate, so the before-and-after is readable.
+   * this script to appear. Manual units still require their slot IDs; Auto ads also require
+   * their formats to be enabled in the AdSense account.
    */
-  enabled: false,
+  enabled: true,
 
   /** AdSense publisher ID, from the account's ad code. */
   client: "ca-pub-2867376862905050",

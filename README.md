@@ -156,8 +156,9 @@ Run `node --test tests/affiliate.test.mjs` with Node 24 to check exclusions.
 
 ## Ads and analytics
 
-Both are configured in `src/config/ads.ts`, and both are inert until filled in. Neither loads in
-`astro dev` or `astro preview`, only in a production build.
+Both are configured in `src/config/ads.ts`. AdSense is enabled on article pages in production;
+manual units remain inactive until their AdSense slot IDs are entered. Neither loads in `astro dev`
+or `astro preview`.
 
 **Ads go on articles only.** `BaseLayout` takes an `ads` prop, off by default, and
 `src/pages/articles/[slug].astro` is the one page that passes it. The product, brand and category
@@ -166,15 +167,14 @@ more per click than a display impression, and an ad beside the retailer offers w
 that click and sit against the buttons AdSense's accidental-click rules are written about. Keeping
 the script off them also keeps Auto ads off them, which no dashboard setting reliably does.
 
-Switching ads on, in order:
+Configuring manual units:
 
-1. Record a GA4 baseline first. Set `analytics.measurementId` and deploy. In GA4, mark
-   `affiliate_click` as a key event; it carries `page_type`, `link_domain` and `link_url`, so the
-   click-out rate per page type is readable before any ad exists. Give it two weeks.
+1. In GA4, mark `affiliate_click` as a key event; it carries `page_type`, `link_domain` and
+   `link_url`, so the effect of ads on affiliate click-outs can be monitored by page type.
 2. Create the ad units in AdSense (Ads → By ad unit) and paste each unit's `data-ad-slot` digits
    into `ads.slots`. Start with `articleInContent` and `articleSidebar`; leave `articleMidBody`
    empty until the first two have a measured effect on the click-out rate.
-3. Set `ads.enabled` to true. Nothing loads AdSense until this is on.
+3. `ads.enabled` is true. Set it to false to pause all AdSense loading.
 4. For the anchor format, enable Auto ads in the dashboard with **only** Anchor selected. It
    appears on article pages alone, because they are the only pages loading the script.
 5. Check that the consent message is live (AdSense → Privacy & messaging). The privacy policy
@@ -182,9 +182,8 @@ Switching ads on, in order:
    GA4. No consent default is set in code: one there would silently stop measurement if that
    message were ever turned off.
 
-Each slot reserves its height from first paint, and an unfilled unit collapses, so filling an ad
-shifts no layout — Core Web Vitals carry the rankings these pages live on. If a unit's usual fill
-is a different height, change its `minHeight` to match or the reserve is wasted.
+Each slot reserves its height from first paint. An unfilled unit collapses after AdSense reports
+that it has no ad. If a unit's usual fill is a different height, change its `minHeight` to match.
 
 ---
 

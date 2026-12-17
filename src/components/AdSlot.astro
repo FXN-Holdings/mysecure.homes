@@ -2,12 +2,12 @@
 import { ads } from "@/config/ads";
 
 /**
- * One AdSense unit, with its height reserved so filling it shifts nothing.
+ * One AdSense unit, with height reserved before it fills.
  *
  * Layout shift is the risk worth engineering against here: Core Web Vitals carry the rankings
  * these pages live on, so an ad that pushes the body down as it loads would cost more in search
- * than it earns. The height is held from first paint, and an unfilled unit collapses instead of
- * leaving a labelled gap.
+ * than it earns. The height is held from first paint. An unfilled unit collapses after AdSense
+ * reports it has no ad, instead of leaving a labelled gap.
  *
  * Renders nothing unless the slot has an ID in `src/config/ads.ts` and this is a production
  * build. The page must also load the AdSense script (`ads` on BaseLayout), or the unit would
