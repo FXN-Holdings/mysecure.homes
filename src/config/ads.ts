@@ -2,9 +2,8 @@
  * Analytics and advertising identifiers.
  *
  * Both are public values that end up in the page, so they live here rather than in the
- * environment. Each one is inert while it is empty: nothing is loaded and nothing is rendered,
- * so a half-configured slot can never reach readers. Neither loads in `astro dev` or `astro
- * preview`, only in a production build.
+ * environment. An empty GA4 ID prevents analytics loading. The AdSense publisher script is
+ * controlled by `ads.enabled` and loads only in production on pages that opt in.
  */
 
 export const analytics = {
@@ -17,32 +16,11 @@ export const analytics = {
 
 export const ads = {
   /**
-   * Master switch. While this is false no page loads AdSense at all — not the units below, and
-   * not the anchor or any other Auto ads format switched on in the dashboard, since those need
-   * this script to appear. Manual units still require their slot IDs; Auto ads also require
-   * their formats to be enabled in the AdSense account.
+   * Master switch for the publisher script. Auto ads formats and placements are configured in
+   * the AdSense account.
    */
   enabled: true,
 
   /** AdSense publisher ID, from the account's ad code. */
   client: "ca-pub-2867376862905050",
-
-  /**
-   * Ad unit IDs, the `data-ad-slot` digits of each unit created in AdSense (Ads → By ad unit).
-   * A slot whose ID is still empty renders nothing, so units can be switched on one at a time
-   * as they are created and measured. Articles are the only pages that carry ads today; the
-   * product, brand and category pages earn through affiliate click-outs instead, and do not
-   * load the ad script at all (see `ads` on BaseLayout).
-   */
-  slots: {
-    /** In the reading column, after the contents list and before the body. */
-    articleInContent: "",
-    /** Top of the article sidebar rail. Desktop-first: the rail stacks under the body on mobile. */
-    articleSidebar: "",
-    /**
-     * Between sections further down the body. Left empty on purpose: switch this on only once
-     * the first two units have a measured effect on the affiliate click-out rate.
-     */
-    articleMidBody: "",
-  },
 } as const;

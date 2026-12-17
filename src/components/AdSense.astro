@@ -4,14 +4,8 @@ import { ads } from "@/config/ads";
 /**
  * The AdSense library, loaded only on pages that opt in with `ads` on BaseLayout.
  *
- * Keeping it off the product, brand and category pages is deliberate: those earn through
- * affiliate click-outs, worth far more per click than a display impression, and an ad beside the
- * retailer offers would both undercut that click and sit against the buttons AdSense's
- * accidental-click rules are written about. It is also the only dependable way to keep Auto ads
- * off them, since Auto ads follow the script rather than any per-page markup.
- *
- * By the same token, the anchor format is switched on in the dashboard (Auto ads → Anchor) and
- * appears only where this component renders.
+ * Product, brand and category pages keep the publisher script off, so Auto ads apply only to
+ * article pages. Formats and placements are managed in the AdSense dashboard.
  */
 
 // Global Privacy Control is honoured, as the privacy policy says: ads are then not personalised.
