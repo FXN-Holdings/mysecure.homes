@@ -215,3 +215,7 @@ Images are served from the R2 bucket `mysecure-homes-media` at `https://media.my
 - Replacing an image under the same name can take a day to show (cache); use a new file name when it must show at once.
 - `scripts/r2-rewrite.mjs` (part of `npm run build`) points article covers and diagrams in the ready-made pages at R2.
 - Product photos on `m.media-amazon.com` stay on Amazon: the Associates agreement limits copying them.
+
+## Smart links script (18 Dec 2026)
+
+Every page loads `https://go.mysecure.homes/s.js` in its `<head>` (the FXN Affiliate Hub's smart links, served by a Cloudflare Worker). On a click it sends covered store links to the visitor's own country's store with the Hub's affiliate IDs and reports the click; it sets no cookie. Programmes are chosen on this website's record at https://affiliates.fxnstudio.com/admin, and clicks are under Clicks there. Removing the tag turns it off.
