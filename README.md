@@ -154,6 +154,14 @@ class protects Amazon, eBay, Walmart and non-sponsored links. Other retailers
 are eligible for conversion on click. Do not also wrap these URLs on the server.
 Run `node --test tests/affiliate.test.mjs` with Node 24 to check exclusions.
 
+## Takeads
+
+The site is approved in Takeads. Set `PUBLIC_TAKEADS_CONVERTLINK_URL` to this site's
+`https://convertlink.com/script/.../bundle.js` URL from Platforms → Configure and rebuild.
+The shared layout then loads Takeads instead of Sovrn, avoiding two scripts rewriting the same
+links. In Takeads, blacklist stores with separate programmes (Amazon, eBay and Walmart) and use
+Section Targeting for retailer links so editorial citations are not rewritten.
+
 ## Ads and analytics
 
 Analytics and the AdSense publisher ID are configured in `src/config/ads.ts`. AdSense loads on

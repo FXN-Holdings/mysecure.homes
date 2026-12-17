@@ -2,6 +2,7 @@
 import LegalPage from "@/components/LegalPage.astro";
 import { siteConfig } from "@/config/site";
 import { legal } from "@/config/legal";
+import { takeadsScriptUrl } from "@/config/affiliate";
 
 const email = siteConfig.email;
 ---
@@ -37,7 +38,11 @@ const email = siteConfig.email;
     </li>
     <li>the <strong>eBay Partner Network</strong>;</li>
     <li><strong>Walmart</strong> (through the Impact affiliate network);</li>
-    <li>other participating stores through <strong>Sovrn Commerce</strong>.</li>
+    <li>
+      other participating stores through <strong
+        >{takeadsScriptUrl ? "Takeads" : "Sovrn Commerce"}</strong
+      >.
+    </li>
   </ul>
   <p>
     Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. Certain content

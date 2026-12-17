@@ -1,6 +1,7 @@
 ---
 import LegalPage from "@/components/LegalPage.astro";
 import { siteConfig } from "@/config/site";
+import { takeadsScriptUrl } from "@/config/affiliate";
 
 const email = siteConfig.email;
 ---
@@ -94,13 +95,15 @@ const email = siteConfig.email;
   <h2 id="third-parties">3. Stores and other sites</h2>
   <ul>
     <li>
-      <strong>Sovrn Commerce.</strong> We load Sovrn’s script to identify eligible store links and track
-      referrals. Your browser contacts Sovrn when the page loads.
+      <strong>{takeadsScriptUrl ? "Takeads." : "Sovrn Commerce."}</strong> We load{" "}
+      {takeadsScriptUrl ? "Takeads’" : "Sovrn’s"} script to identify eligible store links and track
+      referrals. Your browser contacts {takeadsScriptUrl ? "Takeads" : "Sovrn"} when the page loads.
     </li>
     <li>
       <strong>Affiliate and store links.</strong> When you click a link to a store such as Amazon, eBay
       or Walmart, you leave our site. The store and its affiliate network (for example Amazon Associates,
-      the eBay Partner Network, Impact for Walmart or Sovrn Commerce) may set cookies on their own sites
+      the eBay Partner Network, Impact for Walmart or{" "}
+      {takeadsScriptUrl ? "Takeads" : "Sovrn Commerce"}) may set cookies on their own sites
       to record that you came from us. Those cookies fall under their cookie and privacy policies. See
       our <a href="/affiliate-disclosure">Affiliate Disclosure</a>.
     </li>
