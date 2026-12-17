@@ -113,8 +113,8 @@ const imageLoading = eager ? "eager" : "lazy";
 
 {
   variant === "related" && (
-    <a href={href} class="story-tile group block min-w-0 text-left">
-      <div class="story-frame aspect-[3/2]">
+    <a href={href} class="story-tile group flex min-w-0 flex-col text-left">
+      <div class="story-frame aspect-[3/2] w-full">
         <Image
           src={image.src} data-cover-heading={image.heading ? "" : undefined} position={image.heading ? "right" : undefined}
           alt={image.alt}
@@ -125,7 +125,7 @@ const imageLoading = eager ? "eager" : "lazy";
           class="h-full w-full object-cover"
         />
       </div>
-      <div class="pt-4 text-left">
+      <div class="w-full pt-4 text-left">
         <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-5 text-muted-foreground">
           <span class="font-semibold text-primary">{data.category}</span>
           <span aria-hidden="true">·</span>
