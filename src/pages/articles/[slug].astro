@@ -2,7 +2,7 @@
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { Image, getImage } from "astro:assets";
 import { getCollection } from "astro:content";
-import PostCard from "@/components/PostCard.astro";
+import LockupCard from "@/components/LockupCard.astro";
 import ShareButton from "@/components/ShareButton.astro";
 import ShareSheet from "@/components/ShareSheet.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
@@ -567,7 +567,7 @@ const tocFiltered = toc.filter(
       <div
         class="grid-cards col-rules-2-4 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
       >
-        {related.map((relatedPost) => <PostCard post={relatedPost} variant="related" />)}
+        {related.map((relatedPost) => <LockupCard post={relatedPost} />)}
       </div>
     </section>
   </main>
