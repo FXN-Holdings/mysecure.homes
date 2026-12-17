@@ -2009,6 +2009,11 @@ const tocFiltered = toc.filter(
   }
 
   /* ── Product boxes — field guide palette ── */
+  /* No Auto ads inside a product box: beside retailer links they invite accidental clicks. */
+  :global(.product-box .google-auto-placed) {
+    display: none !important;
+  }
+
   .article-body :global(.product-box) {
     margin: 2.5rem 0;
     border: 1px solid var(--fg-border, var(--border));
