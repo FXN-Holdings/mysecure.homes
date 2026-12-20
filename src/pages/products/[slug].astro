@@ -217,17 +217,23 @@ if (!product) {
 const variantTitles: Record<string, string> = {
   "dreo-smart-dehumidifier-2025-model": "DREO Smart Dehumidifier, 73-Pint Listing (2025)",
   "dreo-smart-dehumidifier-2025-model-631": "DREO Smart Dehumidifier, 75-Pint Listing (2025)",
-  "ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black": "Ring Indoor Cam 2nd Gen, 1080p HD (Black)",
+  "ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black":
+    "Ring Indoor Cam 2nd Gen, 1080p HD (Black)",
   "ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-color-night-vision-white":
     "Ring Indoor Cam 2nd Gen, 1080p HD (White)",
 };
-const title = variantTitles[product.slug] ?? (product.title.length <= 60
+const title =
+  variantTitles[product.slug] ??
+  (product.title.length <= 60
     ? product.title
     : product.title.slice(0, 59).replace(/[\s,;:.\-–—(]+\S*$/, "") + "…");
 // The full catalogue name stays in the heading. Add context to unbranded search titles.
-const searchTitle = title === product.title && title.length + siteConfig.name.length + 3 > 60
-  ? title.length <= 52 ? title + " | Specs" : title
-  : title;
+const searchTitle =
+  title === product.title && title.length + siteConfig.name.length + 3 > 60
+    ? title.length <= 52
+      ? title + " | Specs"
+      : title
+    : title;
 const description =
   product.description ??
   `Buy ${product.title} at the best price. Compare offers and find the best deal.`;
