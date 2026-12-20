@@ -1,7 +1,7 @@
 ---
 title: "Video Doorbell Features: What to Check Before You Buy"
 seo:
-  title: "Video Doorbell Features: What to Check Before You Buy"
+  title: "What to Look for in a Video Doorbell"
   description: "Check storage plans, wiring, battery life in the cold, mounting height, motion and privacy zones, and talk delay before you buy a video doorbell."
   canonical: "https://mysecure.homes/articles/video-doorbell-features-explained"
 excerpt: "Storage plans, transformer ratings, cold-weather battery limits, upload speed, mounting height and zone controls matter more than headline resolution. Here's what to check, using the makers' own guidance."

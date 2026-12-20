@@ -12,12 +12,12 @@
     {
       "label": "Company",
       "value": "Humilabs LLC",
-      "source": "https://data.energystar.gov/resource/mgiu-hu4z.json?$q=HUMILABS"
+      "source": "https://www.energystar.gov/productfinder/product/certified-dehumidifiers/details/4639175"
     },
     {
       "label": "Capacity, ENERGY STAR test",
       "value": "16 pints a day",
-      "source": "https://data.energystar.gov/resource/mgiu-hu4z.json?$q=HUMILABS"
+      "source": "https://www.energystar.gov/productfinder/product/certified-dehumidifiers/details/4639175"
     },
     {
       "label": "Capacity, seller's figure",
@@ -27,7 +27,7 @@
     {
       "label": "Refrigerant",
       "value": "R-290 (propane), 2.5 oz",
-      "source": "https://data.energystar.gov/resource/mgiu-hu4z.json?$q=HUMILABS"
+      "source": "https://www.energystar.gov/productfinder/product/certified-dehumidifiers/details/4639175"
     },
     {
       "label": "App",
@@ -71,10 +71,6 @@
     {
       "title": "ENERGY STAR listing for OL20-D068Q",
       "url": "https://www.energystar.gov/productfinder/product/certified-dehumidifiers/details/4639175"
-    },
-    {
-      "title": "ENERGY STAR data for HUMILABS",
-      "url": "https://data.energystar.gov/resource/mgiu-hu4z.json?$q=HUMILABS"
     },
     {
       "title": "HUMILABS dehumidifier on Amazon",

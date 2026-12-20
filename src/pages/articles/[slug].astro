@@ -250,7 +250,7 @@ const tocFiltered = toc.filter(
                 <a
                   href={authorHref(data.author.name)}
                   class="absolute inset-0"
-                  aria-label={`Author: ${data.author.name}`}></a>
+                  ><span class="sr-only">About {data.author.name}</span></a>
               </div>
               <div class="ms-auto">
                 <ShareButton />

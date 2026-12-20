@@ -1,7 +1,7 @@
 ---
 title: "How to Stop False Motion Alerts on a Video Doorbell"
 seo:
-  title: "How to Stop False Motion Alerts on a Video Doorbell"
+  title: "Reducing False Video Doorbell Alerts"
   description: "Cut false video doorbell alerts on Ring, Nest, SimpliSafe and eufy with motion zones, sensitivity and people filters, plus what needs a subscription."
   canonical: "https://mysecure.homes/articles/fix-motion-alerts-now"
 excerpt: "Trees, shadows, glare and passing cars can all trigger doorbell alerts. Here's what Ring, Nest, SimpliSafe and eufy say to change, and which fixes need a subscription."

@@ -1,7 +1,7 @@
 ---
 title: "How to Install a Home Security System, Step by Step"
 seo:
-  title: "How to Install a Home Security System, Step by Step"
+  title: "Home Security System Installation Guide"
   description: "Install order, base station placement, sensor gaps, motion detector and camera heights, Wi-Fi security and testing, based on SimpliSafe, Ring and NCSC guides."
   canonical: "https://mysecure.homes/articles/step-by-step-guide-how-to-install-your-home-security-system"
 excerpt: "Install the base station first, then entry sensors, motion detectors and cameras. Use the heights and gaps from the makers' guides, secure your Wi-Fi, then test everything."

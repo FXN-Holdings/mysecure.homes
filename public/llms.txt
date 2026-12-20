@@ -1,0 +1,13 @@
+# MySecure.Homes
+
+> Home security guides and product comparisons for cameras, smart locks, alarms and connected home equipment.
+
+## Browse
+
+- [Buying and setup guides](https://mysecure.homes/articles)
+- [Products](https://mysecure.homes/all-products)
+- [Categories](https://mysecure.homes/categories)
+- [Brands](https://mysecure.homes/brands)
+- [Site map](https://mysecure.homes/site-map)
+- [About](https://mysecure.homes/about)
+- [Contact](https://mysecure.homes/contact)

@@ -133,7 +133,15 @@ if (db && slug) {
       const link = links.get(retailer);
       // The prices in `offers` are Amazon's, repeated for every store.
       const amazon = retailer === "Amazon" ? offer : undefined;
-      const url = link?.url ?? offer!.affiliate_url;
+      let url = link?.url ?? offer!.affiliate_url;
+      // Preserve the marketplace seller's item ID, dropping stale shopping-feed parameters.
+      if (/^https:\/\/www\.newegg\.com\//i.test(url)) {
+        const listing = new URL(url);
+        const item = listing.searchParams.get("item") ?? listing.searchParams.get("Item");
+        listing.search = "";
+        if (item) listing.searchParams.set("Item", item);
+        url = listing.href;
+      }
       return {
         retailer,
         url,
@@ -206,10 +214,20 @@ if (!product) {
 // Supplier titles often run well past the ~60 characters search engines show in a result;
 // shorten only the <title>/og:title at a word or punctuation boundary. The on-page heading
 // below keeps the full product.title.
-const title =
-  product.title.length <= 60
+const variantTitles: Record<string, string> = {
+  "dreo-smart-dehumidifier-2025-model": "DREO Smart Dehumidifier, 73-Pint Listing (2025)",
+  "dreo-smart-dehumidifier-2025-model-631": "DREO Smart Dehumidifier, 75-Pint Listing (2025)",
+  "ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black": "Ring Indoor Cam 2nd Gen, 1080p HD (Black)",
+  "ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-color-night-vision-white":
+    "Ring Indoor Cam 2nd Gen, 1080p HD (White)",
+};
+const title = variantTitles[product.slug] ?? (product.title.length <= 60
     ? product.title
-    : product.title.slice(0, 59).replace(/[\s,;:.\-–—(]+\S*$/, "") + "…";
+    : product.title.slice(0, 59).replace(/[\s,;:.\-–—(]+\S*$/, "") + "…");
+// The full catalogue name stays in the heading. Add context to unbranded search titles.
+const searchTitle = title === product.title && title.length + siteConfig.name.length + 3 > 60
+  ? title.length <= 52 ? title + " | Specs" : title
+  : title;
 const description =
   product.description ??
   `Buy ${product.title} at the best price. Compare offers and find the best deal.`;
@@ -347,7 +365,7 @@ const productSchema = {
   /* Google requires offers, review or aggregateRating on a Product: without a price, the page keeps the site schema. */
 }
 <BaseLayout
-  title={title}
+  title={searchTitle}
   description={description}
   structuredData={productSchema.offers ? productSchema : undefined}
   noindex={product.noindex === 1}
@@ -400,6 +418,7 @@ const productSchema = {
           class="mt-1 text-balance font-display text-[1.75rem]! font-bold leading-tight tracking-tight"
         >
           {product.title}
+          {searchTitle === product.title && title.length > 52 && " overview"}
         </h1>
         {
           highlights.length > 0 && (

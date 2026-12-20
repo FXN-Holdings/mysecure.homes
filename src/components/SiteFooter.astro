@@ -77,7 +77,7 @@ const external = (href: string) => href.startsWith("http");
             </p>
           )
         }
-        <a href="mailto:contact@mysecure.homes" class="sf-mail">contact@mysecure.homes</a>
+        <a href="/contact" class="sf-mail">Contact the editors</a>
         <ul class="sf-socials" aria-label={`${siteConfig.name} on social media and feeds`}>
           {
             socials.map((s) => (
@@ -159,6 +159,7 @@ const external = (href: string) => href.startsWith("http");
       <nav aria-labelledby="sf-legal">
         <h2 id="sf-legal" class="sf-h">Legal</h2>
         <ul class="sf-list">
+          <li><a href="/sitemap.xml">XML sitemap</a></li>
           {legalPages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
         </ul>
       </nav>

@@ -1,7 +1,7 @@
 ---
 title: "How to Choose a Wireless Indoor Camera"
 seo:
-  title: "How to Choose a Wireless Indoor Camera"
+  title: "Choosing a Wireless Camera for Indoor Use"
   description: "Choose a wireless indoor camera by checking upload speed, Wi-Fi bands, field of view, night vision, local storage, privacy features and test scores."
   canonical: "https://mysecure.homes/articles/wireless-camera-selection-tips"
 excerpt: "Check your upload speed and Wi-Fi first, then compare field of view, night vision, local storage, privacy features and independent data security scores."

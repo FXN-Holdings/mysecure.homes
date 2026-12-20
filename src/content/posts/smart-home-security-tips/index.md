@@ -1,7 +1,7 @@
 ---
 title: "Smart Home Security Tips for First-Time Buyers"
 seo:
-  title: "Smart Home Security Tips for First-Time Buyers"
+  title: "A First-Time Buyer’s Guide to Smart Home Security"
   description: "Set up smart home security safely: change default passwords, turn on 2-step verification, check support dates and budget for subscriptions and monitoring."
   canonical: "https://mysecure.homes/articles/smart-home-security-tips"
 excerpt: "Start small and set it up securely. Change default passwords, turn on two-step verification and automatic updates, check support end dates, and budget for subscriptions and monitoring before you buy."

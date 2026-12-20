@@ -1,15 +1,12 @@
 import { siteConfig } from "@/config/site";
 
-// Sorted and filtered lists repeat the plain list in another order (about 1,300 addresses), so crawlers skip them.
+// Let crawlers read the canonical URLs on sorted and filtered listings.
 // Paged lists (?page=2) stay open: they are how crawlers reach every product.
 export function GET() {
   return new Response(
     `User-agent: *
 Allow: /
-Disallow: /*?*sort=
-Disallow: /*?*brand=
-Disallow: /*?*category=
-Disallow: /*?*topic=
+Disallow: /cdn-cgi/
 
 Sitemap: ${siteConfig.siteUrl}/sitemap-index.xml
 `,

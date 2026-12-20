@@ -10,7 +10,8 @@ import SiteHeader from "@/components/SiteHeader.astro";
 import { getChildCategories, productCategories } from "@/config/productCategories";
 import { siteConfig } from "@/config/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { db } from "@/lib/db";
+import { CATEGORY_PAGE_SIZE, descendantSlugs } from "@/lib/categories";
+import { db, getCatalog } from "@/lib/db";
 import { authorHref, categories, categorySlug, postHref, visiblePosts } from "@/lib/posts";
 import { legalPages, sitePages } from "@/lib/site-pages";
 
@@ -43,13 +44,24 @@ const { results: products } = await db
   .all<ProductRow>();
 const { results: brands } = await db
   .prepare(
-    `SELECT DISTINCT b.slug, b.name
+    `SELECT b.slug, b.name, COUNT(*) AS count
      FROM brands b
      JOIN products p ON p.brand_id = b.id
+     GROUP BY b.id
      ORDER BY b.name COLLATE NOCASE ASC`,
   )
-  .all<{ slug: string; name: string }>();
+  .all<{ slug: string; name: string; count: number }>();
 
+const catalog = getCatalog();
+function categoryPages(slug: string) {
+  const slugs = descendantSlugs(slug);
+  const ids = new Set(catalog.product_categories.filter((c) => slugs.includes(c.slug)).map((c) => c.id));
+  const count = catalog.products.filter((p) => p.category_id && ids.has(p.category_id)).length;
+  return extraPages(count, CATEGORY_PAGE_SIZE);
+}
+function extraPages(count: number, size: number) {
+  return Array.from({ length: Math.max(0, Math.ceil(count / size) - 1) }, (_, i) => i + 2);
+}
 const label = (title: string) => title.replace(/ and /g, " & ").replace(/(\w)\/(\w)/g, "$1 / $2");
 const productsIn = (slug: string) => products.filter((p) => p.category_slug === slug);
 const departments = productCategories
@@ -175,7 +187,9 @@ const structuredData = {
           departments.map((department) => (
             <div class="sm-topic">
               <h3>
-                <a href={`/categories/${department.slug}`}>{department.title}</a>
+                <a href={`/categories/${department.slug}`}>{department.title}</a>{categoryPages(department.slug).map((page) => (
+                    <a href={`/categories/${department.slug}?page=${page}`}> · Page {page}</a>
+                  ))}
               </h3>
               {department.products.length > 0 && (
                 <ul class="sm-columns">
@@ -189,7 +203,9 @@ const structuredData = {
               {department.children.map((child) => (
                 <div class="sm-child">
                   <h4>
-                    <a href={`/categories/${child.slug}`}>{child.title}</a>
+                    <a href={`/categories/${child.slug}`}>{child.title}</a>{categoryPages(child.slug).map((page) => (
+                    <a href={`/categories/${child.slug}?page=${page}`}> · Page {page}</a>
+                  ))}
                   </h4>
                   {child.products.length > 0 && (
                     <details>
@@ -230,7 +246,10 @@ const structuredData = {
       <section class="sm-section" id="brands" aria-labelledby="brands-title">
         <h2 id="brands-title">Brands</h2>
         <ul class="sm-columns is-narrow">
-          {brands.map((brand) => <li><a href={`/brands/${brand.slug}`}>{brand.name}</a></li>)}
+          {brands.map((brand) => <li><a href={`/brands/${brand.slug}`}>{brand.name}</a>
+          {extraPages(brand.count, 20).map((page) => (
+            <a href={`/brands/${brand.slug}?page=${page}`}> · Page {page}</a>
+          ))}</li>)}
         </ul>
       </section>
     </div>
