@@ -1,0 +1,16 @@
+---
+// Cloudflare rewrites plain mailto links to /cdn-cgi/l/email-protection, which
+// crawlers see as a broken page. The email_off comments opt the link out.
+interface Props {
+  address: string;
+  subject?: string;
+}
+
+const { address, subject } = Astro.props;
+const escape = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const href = `mailto:${address}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
+const html = `<!--email_off--><a href="${escape(href)}">${escape(address)}</a><!--/email_off-->`;
+---
+
+<Fragment set:html={html} />

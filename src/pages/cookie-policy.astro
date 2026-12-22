@@ -1,4 +1,5 @@
 ---
+import EmailLink from "@/components/EmailLink.astro";
 import pageCopy from "./../../data/editorial/cookie-policy.json";
 import LegalPage from "@/components/LegalPage.astro";
 import { siteConfig } from "@/config/site";
@@ -131,7 +132,7 @@ const email = siteConfig.email;
 
   <h2 id="contact">6. Contact</h2>
   <p>
-    Questions about cookies or privacy: <a href={`mailto:${email}?subject=Cookies`}>{email}</a>. See
+    Questions about cookies or privacy: <EmailLink address={email} subject="Cookies" />. See
     also our <a href="/privacy">Privacy Policy</a>.
   </p>
 </LegalPage>

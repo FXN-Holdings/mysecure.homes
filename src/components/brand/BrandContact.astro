@@ -75,6 +75,8 @@ const checked = new Date(`${profile.checked}T00:00:00Z`).toLocaleDateString("en-
               <div class="line">
                 <dt class="text-sm text-muted-foreground">{c.label}</dt>
                 <dd>
+                  {/* Keeps Cloudflare from rewriting the email link to a 404 address. */}
+                  {c.type === "email" && <Fragment set:html="<!--email_off-->" />}
                   {link ? (
                     <a
                       href={link}
@@ -88,6 +90,7 @@ const checked = new Date(`${profile.checked}T00:00:00Z`).toLocaleDateString("en-
                   ) : (
                     <span class="font-semibold">{c.value}</span>
                   )}
+                  {c.type === "email" && <Fragment set:html="<!--/email_off-->" />}
                   {c.note && <span class="note text-sm text-muted-foreground">{c.note}</span>}
                 </dd>
               </div>

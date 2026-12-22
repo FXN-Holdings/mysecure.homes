@@ -1,4 +1,5 @@
 ---
+import EmailLink from "@/components/EmailLink.astro";
 import pageCopy from "./../../data/editorial/privacy.json";
 import LegalPage from "@/components/LegalPage.astro";
 import { siteConfig } from "@/config/site";
@@ -30,7 +31,7 @@ const email = siteConfig.email;
     }.
   </p>
   <p>{pageCopy.text005}{legal.businessName}{pageCopy.text006}<strong>{pageCopy.text007}</strong>{pageCopy.text008}<em>{pageCopy.text009}</em>{pageCopy.text010}</p>
-  <p>{pageCopy.text011}<a href={`mailto:${email}?subject=Privacy`}>{email}</a>{pageCopy.text012}{legal.businessName}, {legal.postalAddress.join(", ")}.
+  <p>{pageCopy.text011}<EmailLink address={email} subject="Privacy" />{pageCopy.text012}{legal.businessName}, {legal.postalAddress.join(", ")}.
   </p>
 
   <h2 id="what-we-collect">{pageCopy.text013}</h2>
@@ -193,7 +194,7 @@ const email = siteConfig.email;
     <strong>{pageCopy.text114}</strong>{pageCopy.text115}</p>
 
   <h3>{pageCopy.text116}</h3>
-  <p>{pageCopy.text117}<a href={`mailto:${email}?subject=Privacy request`}>{email}</a>{pageCopy.text118}</p>
+  <p>{pageCopy.text117}<EmailLink address={email} subject="Privacy request" />{pageCopy.text118}</p>
 
   <h2 id="children">{pageCopy.text119}</h2>
   <p>
@@ -212,6 +213,6 @@ const email = siteConfig.email;
           <br />
         </>
       ))
-    }{pageCopy.text125}<a href={`mailto:${email}?subject=Privacy`}>{email}</a>
+    }{pageCopy.text125}<EmailLink address={email} subject="Privacy" />
   </address>
 </LegalPage>

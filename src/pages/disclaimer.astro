@@ -1,4 +1,5 @@
 ---
+import EmailLink from "@/components/EmailLink.astro";
 import pageCopy from "./../../data/editorial/disclaimer.json";
 import LegalPage from "@/components/LegalPage.astro";
 import { siteConfig } from "@/config/site";
@@ -44,9 +45,7 @@ const email = siteConfig.email;
   </p>
 
   <h2 id="corrections">{pageCopy.text017}</h2>
-  <p>{pageCopy.text018}<a href={`mailto:${email}?subject=Correction`}
-      >{email}</a
-    >{pageCopy.text019}</p>
+  <p>{pageCopy.text018}<EmailLink address={email} subject="Correction" />{pageCopy.text019}</p>
 
   <h2 id="liability">{pageCopy.text020}</h2>
   <p>{pageCopy.text021}<a href="/terms"

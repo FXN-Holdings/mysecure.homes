@@ -1,4 +1,5 @@
 ---
+import EmailLink from "@/components/EmailLink.astro";
 import pageCopy from "./../../data/editorial/affiliate-disclosure.json";
 import LegalPage from "@/components/LegalPage.astro";
 import { siteConfig } from "@/config/site";
@@ -50,8 +51,6 @@ const email = siteConfig.email;
   <p>{pageCopy.text028}</p>
 
   <h2 id="contact">{pageCopy.text029}</h2>
-  <p>{pageCopy.text030}<a
-      href={`mailto:${email}?subject=Affiliate disclosure`}>{email}</a
-    >.
+  <p>{pageCopy.text030}<EmailLink address={email} subject="Affiliate disclosure" />.
   </p>
 </LegalPage>
