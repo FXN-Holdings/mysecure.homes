@@ -1,25 +1,25 @@
 ---
-title: "Video Doorbell Features: What to Check Before You Buy"
 seo:
-  title: "What to Look for in a Video Doorbell"
-  description: "Check storage plans, wiring, battery life in the cold, mounting height, motion and privacy zones, and talk delay before you buy a video doorbell."
-  canonical: "https://mysecure.homes/articles/video-doorbell-features-explained"
-excerpt: "Storage plans, transformer ratings, cold-weather battery limits, upload speed, mounting height and zone controls matter more than headline resolution. Here's what to check, using the makers' own guidance."
-category: "Doorbell Cameras"
-date: 2026-08-03
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: What to Look for in a Video Doorbell
+  canonical: https://mysecure.homes/articles/video-doorbell-features-explained
+  description: Check storage plans, wiring, battery life in the cold, mounting height, motion and privacy zones, and talk delay before you buy a video doorbell.
+date: '2026-08-03'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Blink Wired Doorbell 2K+, an eufy video doorbell and a Tapo 180-degree doorbell with chime on an orange background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Blink Wired Doorbell 2K+, an eufy video doorbell and a Tapo 180-degree doorbell with chime on an orange background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/video-doorbell-features-explained"
-trending: false
+  creditUrl: https://mysecure.homes/articles/video-doorbell-features-explained
+  creditName: mysecure.homes
 draft: false
+title: 'Video Doorbell Features: What to Check Before You Buy'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Storage plans, transformer ratings, cold-weather battery limits, upload speed, mounting height and zone controls matter more than headline resolution. Here's what to check, using the makers' own guidance.
+category: Doorbell Cameras
+trending: false
 ---
 
 Check five things before you buy a video doorbell: how clips are stored and whether that needs a subscription, whether your wiring and transformer fit, how the battery copes with cold, how fast your upload connection is, and how much control you get over motion and privacy zones. Picture specs matter, but they come after these.

@@ -1,25 +1,25 @@
 ---
-title: "Wi-Fi vs Wired Home Automation: What Holds Up and What Doesn't"
 seo:
-  title: "Wi-Fi vs Wired Home Automation: What Holds Up"
-  description: "Wired or Wi-Fi smart home gear? What survives internet and power outages, PoE cable limits, hacking risk, and which setup suits renters or homeowners."
-  canonical: "https://mysecure.homes/articles/wifi-vs-wired-automation"
-excerpt: "A cable avoids Wi-Fi interference, but it won't keep your cameras online through an internet or power outage. Here's what each setup does and doesn't handle, PoE cable limits, hacking risk, and which option suits renters or homeowners."
-category: "Home Automation"
-date: 2024-05-28
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Wi-Fi vs Wired Home Automation: What Holds Up'
+  canonical: https://mysecure.homes/articles/wifi-vs-wired-automation
+  description: Wired or Wi-Fi smart home gear? What survives internet and power outages, PoE cable limits, hacking risk, and which setup suits renters or homeowners.
+date: '2024-05-28'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Leviton smart switch, a Zigbee hub and a Tapo indoor camera on a pale lavender gradient
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Leviton smart switch, a Zigbee hub and a Tapo indoor camera on a pale lavender gradient"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/wifi-vs-wired-automation"
-trending: false
+  creditUrl: https://mysecure.homes/articles/wifi-vs-wired-automation
+  creditName: mysecure.homes
 draft: false
+title: 'Wi-Fi vs Wired Home Automation: What Holds Up and What Doesn''t'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: A cable avoids Wi-Fi interference, but it won't keep your cameras online through an internet or power outage. Here's what each setup does and doesn't handle, PoE cable limits, hacking risk, and which option suits renters or homeowners.
+category: Home Automation
+trending: false
 ---
 
 A cable avoids Wi-Fi interference, but it won't keep you online through an outage. [SafeWise](https://www.safewise.com/home-security-faq/wired-vs-wireless-security-cameras/) notes that any internet-connected camera, wired or wireless, is only as stable as the internet connection. Wired cameras without a backup battery shut down when the power goes out. Many systems mix both: Hue's bridge is wired to the router, and its lights use Zigbee.

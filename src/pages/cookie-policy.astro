@@ -1,4 +1,5 @@
 ---
+import pageCopy from "./../../data/editorial/cookie-policy.json";
 import LegalPage from "@/components/LegalPage.astro";
 import { siteConfig } from "@/config/site";
 
@@ -18,83 +19,65 @@ const email = siteConfig.email;
     "Stores you click through to set their own cookies under their own policies.",
   ]}
 >
-  <h2 id="what-are-cookies">1. Cookies and similar technologies</h2>
-  <p>
-    Cookies are small files a website saves in your browser. Similar technologies include your
-    browser's local storage, tracking pixels and device fingerprinting. In the EU and the UK, the
-    ePrivacy rules (in the UK, the Privacy and Electronic Communications Regulations) require
-    consent before a site stores or reads anything on your device. The exception is what is strictly
-    necessary for a service you asked for.
-  </p>
+  <h2 id="what-are-cookies">{pageCopy.text001}</h2>
+  <p>{pageCopy.text002}</p>
 
-  <h2 id="what-we-use">2. What our site stores on your device</h2>
+  <h2 id="what-we-use">{pageCopy.text003}</h2>
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
-          <th scope="col">Name</th>
-          <th scope="col">Type</th>
-          <th scope="col">Purpose</th>
-          <th scope="col">Duration</th>
+          <th scope="col">{pageCopy.text004}</th>
+          <th scope="col">{pageCopy.text005}</th>
+          <th scope="col">{pageCopy.text006}</th>
+          <th scope="col">{pageCopy.text007}</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><code>semnal-theme</code></td>
-          <td>Local storage (first party)</td>
-          <td>
-            Remembers whether you chose the light or dark theme. It is saved only when you use the
-            theme switch, and it is never sent to us.
-          </td>
-          <td>Until you clear your browser's site data</td>
+          <td>{pageCopy.text008}</td>
+          <td>{pageCopy.text009}</td>
+          <td>{pageCopy.text010}</td>
         </tr>
         <tr>
           <td><code>__gads</code></td>
-          <td>Advertising cookie (Google)</td>
-          <td>Lets the site show Google ads.</td>
-          <td>13 months</td>
+          <td>{pageCopy.text011}</td>
+          <td>{pageCopy.text012}</td>
+          <td>{pageCopy.text013}</td>
         </tr>
         <tr>
           <td><code>IDE</code>, <code>id</code></td>
-          <td>Advertising cookies (Google, third party)</td>
-          <td>Show Google ads and, if you allow it, personalise them.</td>
-          <td>13 months in the EEA, the UK and Switzerland; 24 months elsewhere</td>
+          <td>{pageCopy.text014}</td>
+          <td>{pageCopy.text015}</td>
+          <td>{pageCopy.text016}</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p>
-    The theme setting is something you asked for, so it is strictly necessary and needs no consent.
-    The advertising cookies are not strictly necessary. These are the main ones: Google and its
-    partners may set others, and Google lists its own on <a
+  <p>{pageCopy.text017}<a
       href="https://policies.google.com/technologies/cookies"
       rel="noopener"
-      target="_blank">How Google uses cookies</a
-    >. We do not use analytics tools or social media pixels.
-  </p>
+      target="_blank">{pageCopy.text018}</a
+    >{pageCopy.text019}</p>
 
-  <h3 id="advertising">Advertising cookies</h3>
-  <p>
-    We use Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on
-    your prior visits to this website or other websites. In the EEA, the UK and Switzerland, we rely
-    on your consent for these cookies, asked for through Google's consent message. Wherever you are,
-    you can turn off personalised ads in <a
+  <h3 id="advertising">{pageCopy.text020}</h3>
+  <p>{pageCopy.text021}<a
       href="https://www.google.com/settings/ads"
       rel="noopener"
-      target="_blank">Google's Ads Settings</a
-    >, opt out of other vendors at <a
+      target="_blank">{pageCopy.text022}</a
+    >{pageCopy.text023}<a
       href="https://www.aboutads.info/choices/"
       rel="noopener"
-      target="_blank">aboutads.info</a
-    >, or switch on Global Privacy Control in your browser. Our <a href="/privacy#advertising"
-      >Privacy Policy</a
-    > has more detail.
-  </p>
+      target="_blank">{pageCopy.text024}</a
+    >{pageCopy.text025}<a href="/privacy#advertising"
+      >{pageCopy.text026}</a
+    >{pageCopy.text027}</p>
 
-  <h2 id="third-parties">3. Stores and other sites</h2>
+  <h2 id="third-parties">{pageCopy.text028}</h2>
   <ul>
     <li>
-      <strong>Sovrn Commerce.</strong> We load Sovrn’s script to identify eligible store links and track
+      <strong>{pageCopy.text029}</strong> We load Sovrn’s script to identify eligible store links and track
       referrals. Your browser contacts Sovrn when the page loads.
     </li>
     <li>

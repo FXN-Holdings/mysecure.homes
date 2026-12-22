@@ -1,25 +1,25 @@
 ---
-title: "Smart Home Security Systems Through the Years"
 seo:
-  title: "Smart Home Security Systems: A Decade in Review"
-  description: "Explore the evolution of smart home security systems, from basic alarms to advanced tech, and discover how they protect your home today."
-  canonical: "https://mysecure.homes/articles/evolving-smart-home-security"
-excerpt: "How Technology Has Evolved to Keep Your Home Safe"
-category: "Indoor Security"
-date: 2026-08-15
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Smart Home Security Systems: A Decade in Review'
+  canonical: https://mysecure.homes/articles/evolving-smart-home-security
+  description: Explore the evolution of smart home security systems, from basic alarms to advanced tech, and discover how they protect your home today.
+date: '2026-08-15'
 tags: []
 cover:
+  alt: A Kasa pan-tilt indoor camera, a Veise fingerprint keypad lock and two Ring contact sensors on a peach background
   src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Kasa pan-tilt indoor camera, a Veise fingerprint keypad lock and two Ring contact sensors on a peach background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/evolving-smart-home-security"
-trending: false
+  creditUrl: https://mysecure.homes/articles/evolving-smart-home-security
+  creditName: mysecure.homes
 draft: false
+title: Smart Home Security Systems Through the Years
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: How Technology Has Evolved to Keep Your Home Safe
+category: Indoor Security
+trending: false
 ---
 
 <p>Smart <a href="/categories/security-systems">Home Security Systems</a> have come a long way since their inception. In the early days, home security meant just a simple alarm system that would go off when a door or window was breached. It was basic and reliable, but it lacked the smart features that many homeowners crave today.</p>

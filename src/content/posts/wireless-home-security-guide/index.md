@@ -1,25 +1,25 @@
 ---
-title: "Wireless Home Security Systems: How They Work and How to Set One Up"
 seo:
-  title: "Wireless Home Security Systems: How They Work"
-  description: "How wireless alarms link sensors to a base station, what still works in a power cut, when cellular backup needs a plan, and how to place and secure your gear."
-  canonical: "https://mysecure.homes/articles/wireless-home-security-guide"
-excerpt: "How wireless alarm sensors, base stations and apps connect, what happens in a power or internet cut, when you need a paid plan, where to put the base station and how to lock down cameras."
-category: "Home Security Systems"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Wireless Home Security Systems: How They Work'
+  canonical: https://mysecure.homes/articles/wireless-home-security-guide
+  description: How wireless alarms link sensors to a base station, what still works in a power cut, when cellular backup needs a plan, and how to place and secure your gear.
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Ring Alarm keypad and a Tapo C100 indoor camera on a dusky indigo background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring Alarm keypad and a Tapo C100 indoor camera on a dusky indigo background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/wireless-home-security-guide"
-trending: false
+  creditUrl: https://mysecure.homes/articles/wireless-home-security-guide
+  creditName: mysecure.homes
 draft: false
+title: 'Wireless Home Security Systems: How They Work and How to Set One Up'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: How wireless alarm sensors, base stations and apps connect, what happens in a power or internet cut, when you need a paid plan, where to put the base station and how to lock down cameras.
+category: Home Security Systems
+trending: false
 ---
 
 A wireless security system uses radio to link door and window sensors to a base station, which connects to the internet and your phone app. When an armed sensor trips, the base station sounds a siren and alerts you. [Ring Alarm Pro](https://ring.com/support/articles/laku4/Using-Ring-Alarm-Pro-during-power-and-internet-outages) and [SimpliSafe](https://support.simplisafe.com/en_GB/articles/wifi-troubleshooting/will-my-simplisafe-system-still-work-if-i-lose-power-or-wifi-connection) base stations run up to 24 hours on battery during a power cut, with fewer features.

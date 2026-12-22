@@ -1,25 +1,25 @@
 ---
-title: "How to Stop False Motion Alerts on a Video Doorbell"
 seo:
-  title: "Reducing False Video Doorbell Alerts"
-  description: "Cut false video doorbell alerts on Ring, Nest, SimpliSafe and eufy with motion zones, sensitivity and people filters, plus what needs a subscription."
-  canonical: "https://mysecure.homes/articles/fix-motion-alerts-now"
-excerpt: "Trees, shadows, glare and passing cars can all trigger doorbell alerts. Here's what Ring, Nest, SimpliSafe and eufy say to change, and which fixes need a subscription."
-category: "Doorbell Cameras"
-date: 2026-08-03
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: Reducing False Video Doorbell Alerts
+  canonical: https://mysecure.homes/articles/fix-motion-alerts-now
+  description: Cut false video doorbell alerts on Ring, Nest, SimpliSafe and eufy with motion zones, sensitivity and people filters, plus what needs a subscription.
+date: '2026-08-03'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Ring Battery Doorbell Plus, a Google Nest Doorbell (battery) and an eufy video doorbell on a golden yellow background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring Battery Doorbell Plus, a Google Nest Doorbell (battery) and an eufy video doorbell on a golden yellow background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/fix-motion-alerts-now"
-trending: false
+  creditUrl: https://mysecure.homes/articles/fix-motion-alerts-now
+  creditName: mysecure.homes
 draft: false
+title: How to Stop False Motion Alerts on a Video Doorbell
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Trees, shadows, glare and passing cars can all trigger doorbell alerts. Here's what Ring, Nest, SimpliSafe and eufy say to change, and which fixes need a subscription.
+category: Doorbell Cameras
+trending: false
 ---
 
 Most false alerts come from movement that isn't a visitor. [Ring names](https://ring.com/support/articles/85pqb/Using-Camera-Motion-Zones) moving trees, sunlight, reflections and shadows, and says distant vehicles can trigger alerts too. Ring's blog says to [start with motion zones and Smart Alerts first](https://blog.ring.com/home-security/reduce-false-alerts-from-ring-app/). On [Ring](https://ring.com/support/articles/q986o/using-motion-detection) and [SimpliSafe](https://support.simplisafe.com/articles/video-doorbell-pro/video-doorbell-pro-motion-detection/664e31ab58dc7b70d83e6ac0), person-only filtering needs a subscription or monitoring plan.

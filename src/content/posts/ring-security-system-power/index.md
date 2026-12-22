@@ -1,25 +1,25 @@
 ---
-title: "Ring Home Security Setup: Base Station, Sensors and Wi-Fi"
 seo:
-  title: "Ring Alarm Setup: Base Station, Sensors and Wi-Fi"
-  description: "Set up Ring Alarm step by step: pair the Base Station, add sensors, check wifi signal strength and work out the internet speed your Ring devices need."
-  canonical: "https://mysecure.homes/articles/ring-security-system-power"
-excerpt: "How to pair the Ring Alarm Base Station, add sensors, check wifi signal strength and work out how much internet speed your Ring devices need, using Ring's own support pages."
-category: "Home Security Systems"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Ring Alarm Setup: Base Station, Sensors and Wi-Fi'
+  canonical: https://mysecure.homes/articles/ring-security-system-power
+  description: 'Set up Ring Alarm step by step: pair the Base Station, add sensors, check wifi signal strength and work out the internet speed your Ring devices need.'
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Ring Alarm keypad, a Ring Alarm base station and a Ring Battery Doorbell on an indigo background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring Alarm keypad, a Ring Alarm base station and a Ring Battery Doorbell on an indigo background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/ring-security-system-power"
-trending: false
+  creditUrl: https://mysecure.homes/articles/ring-security-system-power
+  creditName: mysecure.homes
 draft: false
+title: 'Ring Home Security Setup: Base Station, Sensors and Wi-Fi'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: How to pair the Ring Alarm Base Station, add sensors, check wifi signal strength and work out how much internet speed your Ring devices need, using Ring's own support pages.
+category: Home Security Systems
+trending: false
 ---
 
 You set up Ring Alarm in the Ring app. Turn on Bluetooth, press the pairing button on the back of the Base Station, then follow the prompts. If you bought an Alarm Kit, its sensors get added for you. One account holds up to 10 locations, with one Base Station each. Every Ring device needs at least 1 Mbps of internet speed.

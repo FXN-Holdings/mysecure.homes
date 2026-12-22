@@ -1,25 +1,25 @@
 ---
-title: "Smart Home Security Films: Could the Hacked-Camera Plot Happen to You?"
 seo:
-  title: "Could a Film-Style Smart Camera Hack Happen to You?"
-  description: "Smart camera hacks are rare, says the NCSC. Here's how default passwords, reused logins and router settings let people in, and the steps that cut the risk."
-  canonical: "https://mysecure.homes/articles/must-watch-security-films"
-excerpt: "Film plots make camera hacking look routine. The NCSC says it happens only in rare cases, often through a factory password nobody changed. This guide covers the camera and router settings that cut that risk."
-category: "Home Security Systems"
-date: 2026-08-22
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: Could a Film-Style Smart Camera Hack Happen to You?
+  canonical: https://mysecure.homes/articles/must-watch-security-films
+  description: Smart camera hacks are rare, says the NCSC. Here's how default passwords, reused logins and router settings let people in, and the steps that cut the risk.
+date: '2026-08-22'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Tapo indoor camera and an eufy solar camera on a teal background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Tapo indoor camera and an eufy solar camera on a teal background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/must-watch-security-films"
-trending: false
+  creditUrl: https://mysecure.homes/articles/must-watch-security-films
+  creditName: mysecure.homes
 draft: false
+title: 'Smart Home Security Films: Could the Hacked-Camera Plot Happen to You?'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Film plots make camera hacking look routine. The NCSC says it happens only in rare cases, often through a factory password nobody changed. This guide covers the camera and router settings that cut that risk.
+category: Home Security Systems
+trending: false
 ---
 
 On screen, camera hacking can look routine. In real life, the NCSC says strangers can get into smart camera feeds [only in rare cases](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home). When it does happen, a guessable factory password is one known way in. The NCSC and CISA both publish settings that cut that risk.

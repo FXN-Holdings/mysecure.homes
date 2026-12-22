@@ -1,25 +1,25 @@
 ---
-title: "Wired vs Battery Video Doorbells: Power, Wiring, Battery Life and Privacy Compared"
 seo:
-  title: "Wired vs Battery Video Doorbells: Which Fits Your Home?"
-  description: "Compare wired and battery video doorbells: power needs, transformer specs, battery life by brand, cold-weather limits, and chime compatibility."
-  canonical: "https://mysecure.homes/articles/wired-vs-battery-video-doorbells"
-excerpt: "A practical comparison of wired and battery video doorbells covering transformer specs, battery life, cold-weather performance, chime compatibility, and privacy controls — so you can pick the right setup for your home."
-category: "Doorbell Cameras"
-date: 2026-08-03
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Wired vs Battery Video Doorbells: Which Fits Your Home?'
+  canonical: https://mysecure.homes/articles/wired-vs-battery-video-doorbells
+  description: 'Compare wired and battery video doorbells: power needs, transformer specs, battery life by brand, cold-weather limits, and chime compatibility.'
+date: '2026-08-03'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: An eufy wired doorbell, a Google Nest Doorbell (battery) and a Ring Battery Doorbell Plus on an amber background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "An eufy wired doorbell, a Google Nest Doorbell (battery) and a Ring Battery Doorbell Plus on an amber background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/wired-vs-battery-video-doorbells"
-trending: false
+  creditUrl: https://mysecure.homes/articles/wired-vs-battery-video-doorbells
+  creditName: mysecure.homes
 draft: false
+title: 'Wired vs Battery Video Doorbells: Power, Wiring, Battery Life and Privacy Compared'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: A practical comparison of wired and battery video doorbells covering transformer specs, battery life, cold-weather performance, chime compatibility, and privacy controls — so you can pick the right setup for your home.
+category: Doorbell Cameras
+trending: false
 ---
 
 Pick wired if you already have working doorbell wiring and a transformer matching your model's power needs, especially for continuous recording. Pick battery if you have no wiring or want to skip electrical work; recharge intervals vary by brand and how often it records. A video doorbell only records and sends alerts; it doesn't stop anyone from ringing your bell.

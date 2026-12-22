@@ -1,25 +1,25 @@
 ---
-title: "Travel Security: Phone, Luggage, Room and Home Checks Before You Go"
 seo:
-  title: "Travel Security: Phone, Bag, Room and Home Checks"
-  description: "Set up Find Hub on your phone, track checked bags with an AirTag, sweep rentals for hidden cameras and secure your empty home before you travel."
-  canonical: "https://mysecure.homes/articles/travel-security-solutions-simplified"
-excerpt: "Set up remote lock and erase on your phone, put a tracker in checked bags, check rentals for hidden cameras and secure your empty home. Here's what each step does and where it falls short."
-category: "Outdoor Security"
-date: 2026-08-22
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Travel Security: Phone, Bag, Room and Home Checks'
+  canonical: https://mysecure.homes/articles/travel-security-solutions-simplified
+  description: Set up Find Hub on your phone, track checked bags with an AirTag, sweep rentals for hidden cameras and secure your empty home before you travel.
+date: '2026-08-22'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: An Apple AirTag on a keyring, a Ring Alarm keypad and a contact sensor on a magenta background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "An Apple AirTag on a keyring, a Ring Alarm keypad and a contact sensor on a magenta background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/travel-security-solutions-simplified"
-trending: false
+  creditUrl: https://mysecure.homes/articles/travel-security-solutions-simplified
+  creditName: mysecure.homes
 draft: false
+title: 'Travel Security: Phone, Luggage, Room and Home Checks Before You Go'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Set up remote lock and erase on your phone, put a tracker in checked bags, check rentals for hidden cameras and secure your empty home. Here's what each step does and where it falls short.
+category: Outdoor Security
+trending: false
 ---
 
 Set up remote lock and erase on your phone before you leave, put a tracker in any checked bag, check your room for hidden cameras when you arrive, and arm your home before you lock the door. None of this stops a thief or a snoop. These tools help you respond faster when something goes wrong.

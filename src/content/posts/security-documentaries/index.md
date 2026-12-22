@@ -1,25 +1,25 @@
 ---
-title: "Home Security Documentaries Worth Watching, and What to Do After"
 seo:
-  title: "Home Security Documentaries Worth Watching"
-  description: "Three documentaries on data, surveillance and hacking, plus police advice on burglary and UK guidance on securing smart cameras once the credits roll."
-  canonical: "https://mysecure.homes/articles/security-documentaries"
-excerpt: "The Great Hack, We Live in Public and We Are Legion cover data, surveillance and hacking. Here's what each one does and doesn't show, plus police advice on burglary and UK guidance on securing smart cameras."
-category: "Home Automation"
-date: 2026-09-23
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: Home Security Documentaries Worth Watching
+  canonical: https://mysecure.homes/articles/security-documentaries
+  description: Three documentaries on data, surveillance and hacking, plus police advice on burglary and UK guidance on securing smart cameras once the credits roll.
+date: '2026-09-23'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Ring Alarm keypad, a Tapo indoor camera and two colour smart bulbs on a deep violet gradient
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring Alarm keypad, a Tapo indoor camera and two colour smart bulbs on a deep violet gradient"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/security-documentaries"
-trending: false
+  creditUrl: https://mysecure.homes/articles/security-documentaries
+  creditName: mysecure.homes
 draft: false
+title: Home Security Documentaries Worth Watching, and What to Do After
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: The Great Hack, We Live in Public and We Are Legion cover data, surveillance and hacking. Here's what each one does and doesn't show, plus police advice on burglary and UK guidance on securing smart cameras.
+category: Home Automation
+trending: false
 ---
 
 Three documentaries are worth your time: The Great Hack, We Live in Public and We Are Legion. All three tell real stories. None of them is fiction. They're about data, surveillance and hacking, not break-ins. So watch them alongside police advice on locks and lighting, plus the UK's official guidance on securing smart cameras.

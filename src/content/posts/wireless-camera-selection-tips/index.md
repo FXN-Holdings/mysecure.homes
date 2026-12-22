@@ -1,25 +1,25 @@
 ---
-title: "How to Choose a Wireless Indoor Camera"
 seo:
-  title: "Choosing a Wireless Camera for Indoor Use"
-  description: "Choose a wireless indoor camera by checking upload speed, Wi-Fi bands, field of view, night vision, local storage, privacy features and test scores."
-  canonical: "https://mysecure.homes/articles/wireless-camera-selection-tips"
-excerpt: "Check your upload speed and Wi-Fi first, then compare field of view, night vision, local storage, privacy features and independent data security scores."
-category: "Indoor Security"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: Choosing a Wireless Camera for Indoor Use
+  canonical: https://mysecure.homes/articles/wireless-camera-selection-tips
+  description: Choose a wireless indoor camera by checking upload speed, Wi-Fi bands, field of view, night vision, local storage, privacy features and test scores.
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A eufy E30 indoor camera and a Ring Indoor Cam on a bright tangerine background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A eufy E30 indoor camera and a Ring Indoor Cam on a bright tangerine background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/wireless-camera-selection-tips"
-trending: false
+  creditUrl: https://mysecure.homes/articles/wireless-camera-selection-tips
+  creditName: mysecure.homes
 draft: false
+title: How to Choose a Wireless Indoor Camera
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Check your upload speed and Wi-Fi first, then compare field of view, night vision, local storage, privacy features and independent data security scores.
+category: Indoor Security
+trending: false
 ---
 
 Start with your home upload speed and Wi-Fi, because together they cap the resolution a camera can actually stream. Then compare field of view, using the same type of measurement for each camera, and check the night vision range. Look for free local storage and a physical shutter or privacy mode. Last, check independent data security and privacy scores.

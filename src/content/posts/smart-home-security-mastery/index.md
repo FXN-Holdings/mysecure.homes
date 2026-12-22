@@ -1,25 +1,25 @@
 ---
-title: "Smart Home Security Systems: What to Buy, What It Costs and How to Set It Up Safely"
 seo:
-  title: "Smart Home Security Systems: Costs, Parts and Safe Setup"
-  description: "What a smart home security system costs to monitor, which parts you need, how to secure cameras and your router, and what happens in a power cut."
-  canonical: "https://mysecure.homes/articles/smart-home-security-mastery"
-excerpt: "Professional monitoring ran $15 to $53 a month in a Consumer Reports survey, and self-monitoring is usually free. This guide covers part prices, Matter compatibility, locking down cameras and routers, power cuts and false alarm fines."
-category: "Home Security Systems"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Smart Home Security Systems: Costs, Parts and Safe Setup'
+  canonical: https://mysecure.homes/articles/smart-home-security-mastery
+  description: What a smart home security system costs to monitor, which parts you need, how to secure cameras and your router, and what happens in a power cut.
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A SwitchBot motion sensor and a Ring Alarm base station on a bright blue background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A SwitchBot motion sensor and a Ring Alarm base station on a bright blue background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/smart-home-security-mastery"
-trending: false
+  creditUrl: https://mysecure.homes/articles/smart-home-security-mastery
+  creditName: mysecure.homes
 draft: false
+title: 'Smart Home Security Systems: What to Buy, What It Costs and How to Set It Up Safely'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Professional monitoring ran $15 to $53 a month in a Consumer Reports survey, and self-monitoring is usually free. This guide covers part prices, Matter compatibility, locking down cameras and routers, power cuts and false alarm fines.
+category: Home Security Systems
+trending: false
 ---
 
 A smart home security system is a base station plus sensors, and two choices shape what it costs: the monitoring and the parts. Professional monitoring ran $15 to $53 a month in a [Consumer Reports survey](https://www.consumerreports.org/home-garden/home-security-systems/buying-guide/). Self-monitoring usually has no monthly fee. After that, lock down your passwords and router, then plan for power cuts.

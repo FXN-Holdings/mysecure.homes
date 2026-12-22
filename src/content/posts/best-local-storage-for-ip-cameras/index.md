@@ -1,25 +1,25 @@
 ---
-title: "Local Storage for Indoor IP Cameras: microSD Cards, Hubs and Base Stations"
 seo:
-  title: "Local Storage for Indoor IP Cameras: microSD, Hubs, Bases"
-  description: "How microSD cards, hubs and base stations store indoor camera footage: card sizes, speed ratings, loop recording, cloud costs and privacy steps."
-  canonical: "https://mysecure.homes/articles/best-local-storage-for-ip-cameras"
-excerpt: "Most indoor IP cameras store footage locally in one of two ways: on a microSD card in the camera or on a hub elsewhere in the home. This guide covers card sizes, speed ratings, loop recording, what happens during outages, privacy trade-offs and security settings."
-category: "Indoor Security"
-date: 2026-08-03
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Local Storage for Indoor IP Cameras: microSD, Hubs, Bases'
+  canonical: https://mysecure.homes/articles/best-local-storage-for-ip-cameras
+  description: 'How microSD cards, hubs and base stations store indoor camera footage: card sizes, speed ratings, loop recording, cloud costs and privacy steps.'
+date: '2026-08-03'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Tapo smart hub and a eufy E30 indoor camera on a coral background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Tapo smart hub and a eufy E30 indoor camera on a coral background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/best-local-storage-for-ip-cameras"
-trending: false
+  creditUrl: https://mysecure.homes/articles/best-local-storage-for-ip-cameras
+  creditName: mysecure.homes
 draft: false
+title: 'Local Storage for Indoor IP Cameras: microSD Cards, Hubs and Base Stations'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: 'Most indoor IP cameras store footage locally in one of two ways: on a microSD card in the camera or on a hub elsewhere in the home. This guide covers card sizes, speed ratings, loop recording, what happens during outages, privacy trade-offs and security settings.'
+category: Indoor Security
+trending: false
 ---
 
 Local storage for an indoor IP camera usually means one of two things. Footage goes to a microSD card inside the camera, or to a hub or base station somewhere else in your home. Check your camera's maximum card size, buy an endurance card if it records nonstop, and turn on loop recording. Arlo only uses local storage as a backup to the cloud.

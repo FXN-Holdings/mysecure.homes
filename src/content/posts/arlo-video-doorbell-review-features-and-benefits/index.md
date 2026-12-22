@@ -1,25 +1,25 @@
 ---
-title: "Arlo Video Doorbell Review: Models, Wiring, Battery and Subscription Costs"
 seo:
-  title: "Arlo Video Doorbell Review: Wiring, Battery and Costs"
-  description: "Arlo video doorbell models compared: wiring and transformer needs, battery life, Arlo Secure costs, local storage, smart home support and privacy scores."
-  canonical: "https://mysecure.homes/articles/arlo-video-doorbell-review-features-and-benefits"
-excerpt: "Arlo's 2nd Gen doorbell comes in HD and 2K versions, runs on a battery and can trickle-charge from doorbell wiring. Here's what each model needs, what Arlo Secure costs and where the sources say it falls short."
-category: "Doorbell Cameras"
-date: 2024-06-14
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Arlo Video Doorbell Review: Wiring, Battery and Costs'
+  canonical: https://mysecure.homes/articles/arlo-video-doorbell-review-features-and-benefits
+  description: 'Arlo video doorbell models compared: wiring and transformer needs, battery life, Arlo Secure costs, local storage, smart home support and privacy scores.'
+date: '2024-06-14'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: An Arlo video doorbell on a deep amber gradient
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "An Arlo video doorbell on a deep amber gradient"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/arlo-video-doorbell-review-features-and-benefits"
-trending: false
+  creditUrl: https://mysecure.homes/articles/arlo-video-doorbell-review-features-and-benefits
+  creditName: mysecure.homes
 draft: false
+title: 'Arlo Video Doorbell Review: Models, Wiring, Battery and Subscription Costs'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Arlo's 2nd Gen doorbell comes in HD and 2K versions, runs on a battery and can trickle-charge from doorbell wiring. Here's what each model needs, what Arlo Secure costs and where the sources say it falls short.
+category: Doorbell Cameras
+trending: false
 ---
 
 The current Arlo Video Doorbell (2nd Gen) comes in HD and 2K versions, which [launched at $79 and $129](https://www.tomsguide.com/reviews/arlo-video-doorbell-2k). It [runs on a battery](https://kb.arlo.com/000063193/Arlo-Video-Doorbell-2nd-Generation-FAQ), can trickle-charge from existing doorbell wiring, and works with Apple Home, Alexa and Google Home. Expect to pay [from $5 a month](https://www.tomsguide.com/reviews/arlo-video-doorbell-2k) for Arlo Secure to get saved video and smart alerts.

@@ -1,25 +1,25 @@
 ---
-title: "Indoor Security Camera Privacy Tips: Settings, Shutters and Security"
 seo:
-  title: "Indoor Security Camera Privacy Tips: Settings and Shutters"
-  description: "Keep an indoor camera private: change default passwords, turn on two-factor login, use off switches, schedules or shutters, and know privacy zone limits."
-  canonical: "https://mysecure.homes/articles/indoor-camera-privacy-tips"
-excerpt: "How to keep an indoor camera private: lock down passwords and two-factor login, control when it records, and know what privacy zones and encryption do and don't do."
-category: "Indoor Security"
-date: 2026-08-03
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Indoor Security Camera Privacy Tips: Settings and Shutters'
+  canonical: https://mysecure.homes/articles/indoor-camera-privacy-tips
+  description: 'Keep an indoor camera private: change default passwords, turn on two-factor login, use off switches, schedules or shutters, and know privacy zone limits.'
+date: '2026-08-03'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Blink Mini and a Ring Indoor Cam on a coral background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Blink Mini and a Ring Indoor Cam on a coral background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/indoor-camera-privacy-tips"
-trending: false
+  creditUrl: https://mysecure.homes/articles/indoor-camera-privacy-tips
+  creditName: mysecure.homes
 draft: false
+title: 'Indoor Security Camera Privacy Tips: Settings, Shutters and Security'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: 'How to keep an indoor camera private: lock down passwords and two-factor login, control when it records, and know what privacy zones and encryption do and don''t do.'
+category: Indoor Security
+trending: false
 ---
 
 To keep an indoor camera private, change any default password, turn on two-factor authentication yourself, keep updates automatic and switch off remote viewing if you don't use it. Then control when it records: an app off switch, Home/Away mode, a schedule or a physical shutter. Privacy zones help, but they don't fully block recording.

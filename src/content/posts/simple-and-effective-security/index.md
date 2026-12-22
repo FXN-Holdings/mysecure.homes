@@ -1,25 +1,25 @@
 ---
-title: "Smart Home Security Made Simple: What to Buy First and How to Secure It"
 seo:
-  title: "Smart Home Security: What to Buy First and How to Secure It"
-  description: "Start with a video doorbell and timer lights, then lock down passwords, updates and Wi-Fi. Practical steps drawn from NCSC, CISA, Ring and police advice."
-  canonical: "https://mysecure.homes/articles/simple-and-effective-security"
-excerpt: "Start with a video doorbell and timer lights. Then secure each device's password, updates and Wi-Fi, using advice from the NCSC, CISA, Ring and the police."
-category: "Home Security Systems"
-date: 2026-08-22
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Smart Home Security: What to Buy First and How to Secure It'
+  canonical: https://mysecure.homes/articles/simple-and-effective-security
+  description: Start with a video doorbell and timer lights, then lock down passwords, updates and Wi-Fi. Practical steps drawn from NCSC, CISA, Ring and police advice.
+date: '2026-08-22'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: An eufy video doorbell and two GE Cync colour smart bulbs on a purple background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "An eufy video doorbell and two GE Cync colour smart bulbs on a purple background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/simple-and-effective-security"
-trending: false
+  creditUrl: https://mysecure.homes/articles/simple-and-effective-security
+  creditName: mysecure.homes
 draft: false
+title: 'Smart Home Security Made Simple: What to Buy First and How to Secure It'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Start with a video doorbell and timer lights. Then secure each device's password, updates and Wi-Fi, using advice from the NCSC, CISA, Ring and the police.
+category: Home Security Systems
+trending: false
 ---
 
 Start with the front door and your lights. A [video doorbell](https://support.ring.com/hc/en-gb/articles/115004666066-Ring-Video-Doorbell-and-Security-Camera-FAQ) shows who's there and lets you talk to them from your phone. Lights on timers [make a home look occupied](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/lighting/), police say. Before you add more gear, secure every device's password, updates and Wi-Fi.

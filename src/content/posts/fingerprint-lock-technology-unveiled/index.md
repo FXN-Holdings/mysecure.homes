@@ -1,25 +1,25 @@
 ---
-title: "How Fingerprint Smart Locks Work: Matching, Storage, Spoofing and Fixes"
 seo:
-  title: "How Fingerprint Smart Locks Work: Storage, Spoofing, Fixes"
-  description: "How fingerprint smart locks match your finger, where prints are stored, whether fakes can fool them, and what to do in rain or when the batteries die."
-  canonical: "https://mysecure.homes/articles/fingerprint-lock-technology-unveiled"
-excerpt: "A fingerprint lock compares a new scan with your enrolled data and decides if it's close enough. Here's how storage, spoofing, failed attempts, rain and dead batteries work."
-category: "Indoor Security"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'How Fingerprint Smart Locks Work: Storage, Spoofing, Fixes'
+  canonical: https://mysecure.homes/articles/fingerprint-lock-technology-unveiled
+  description: How fingerprint smart locks match your finger, where prints are stored, whether fakes can fool them, and what to do in rain or when the batteries die.
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A eufy C220 smart lock, a Wyze Auto-Lock Bolt v2 and a Philips fingerprint lock on a bright tangerine background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A eufy C220 smart lock, a Wyze Auto-Lock Bolt v2 and a Philips fingerprint lock on a bright tangerine background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/fingerprint-lock-technology-unveiled"
-trending: false
+  creditUrl: https://mysecure.homes/articles/fingerprint-lock-technology-unveiled
+  creditName: mysecure.homes
 draft: false
+title: 'How Fingerprint Smart Locks Work: Matching, Storage, Spoofing and Fixes'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: A fingerprint lock compares a new scan with your enrolled data and decides if it's close enough. Here's how storage, spoofing, failed attempts, rain and dead batteries work.
+category: Indoor Security
+trending: false
 ---
 
 A fingerprint smart lock works like other biometric systems. It compares a new scan of your finger with the data stored when you enrolled, then decides whether the two are [close enough to be the same person](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics). It doesn't need an exact match. The NCSC says phones and computers normally store samples in a form that can't be reversed.

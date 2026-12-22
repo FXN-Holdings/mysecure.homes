@@ -1,25 +1,25 @@
 ---
-title: "Indoor IP Camera Tips: Placement, Security, Alerts and Privacy"
 seo:
-  title: "Indoor IP Camera Tips: Placement, Security and Privacy"
-  description: "Mount indoor cameras 7 to 8 feet up, change default passwords, turn on updates and use motion zones. What privacy zones do and don't do, plus UK CCTV rules."
-  canonical: "https://mysecure.homes/articles/indoor-ip-camera-tips"
-excerpt: "Where to mount an indoor camera, how to lock it down, when to switch off remote viewing, and how motion zones and privacy zones differ."
-category: "Indoor Security"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Indoor IP Camera Tips: Placement, Security and Privacy'
+  canonical: https://mysecure.homes/articles/indoor-ip-camera-tips
+  description: Mount indoor cameras 7 to 8 feet up, change default passwords, turn on updates and use motion zones. What privacy zones do and don't do, plus UK CCTV rules.
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Tapo C100 indoor camera, a eufy E30 indoor camera and a Ring Indoor Cam on a pale peach background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Tapo C100 indoor camera, a eufy E30 indoor camera and a Ring Indoor Cam on a pale peach background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/indoor-ip-camera-tips"
-trending: false
+  creditUrl: https://mysecure.homes/articles/indoor-ip-camera-tips
+  creditName: mysecure.homes
 draft: false
+title: 'Indoor IP Camera Tips: Placement, Security, Alerts and Privacy'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Where to mount an indoor camera, how to lock it down, when to switch off remote viewing, and how motion zones and privacy zones differ.
+category: Indoor Security
+trending: false
 ---
 
 Ring advises mounting an indoor camera [7 to 8 feet up, angled down](https://blog.ring.com/home-security/best-placement-for-indoor-security-camera/) and pointed across the room. Next, change any default password and turn on automatic updates. If you don't need remote viewing, the UK's [NCSC](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) says switch it off. Motion zones cut down alerts. Privacy zones only hide parts of the picture.

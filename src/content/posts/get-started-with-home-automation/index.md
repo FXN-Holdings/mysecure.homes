@@ -1,25 +1,25 @@
 ---
-title: "How to Start With Home Automation: Hubs, Routines, Savings and Security"
 seo:
-  title: "Home Automation for Beginners: Hubs, Routines, Security"
-  description: "Start home automation the right way: when you need a hub, how Matter and Thread fit, what smart thermostats save, and how to lock devices down."
-  canonical: "https://mysecure.homes/articles/get-started-with-home-automation"
-excerpt: "Pick your system, add a hub if it needs one, check Matter and Thread labels before buying, read thermostat savings claims closely, and lock down every device."
-category: "Home Automation"
-date: 2024-05-28
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Home Automation for Beginners: Hubs, Routines, Security'
+  canonical: https://mysecure.homes/articles/get-started-with-home-automation
+  description: 'Start home automation the right way: when you need a hub, how Matter and Thread fit, what smart thermostats save, and how to lock devices down.'
+date: '2024-05-28'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: An ecobee smart thermostat, two colour smart bulbs and an Aqara Hub M3 on a lavender gradient
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "An ecobee smart thermostat, two colour smart bulbs and an Aqara Hub M3 on a lavender gradient"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/get-started-with-home-automation"
-trending: false
+  creditUrl: https://mysecure.homes/articles/get-started-with-home-automation
+  creditName: mysecure.homes
 draft: false
+title: 'How to Start With Home Automation: Hubs, Routines, Savings and Security'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Pick your system, add a hub if it needs one, check Matter and Thread labels before buying, read thermostat savings claims closely, and lock down every device.
+category: Home Automation
+trending: false
 ---
 
 Start by picking the system that will run your devices. Then add a hub if that system needs one. In Apple Home, the hub is what gives you [remote control, shared access and automations](https://support.apple.com/en-us/102557). Smart thermostats come with [published savings figures](https://support.google.com/googlehome/answer/9249254?hl=en). Protect every device with a strong password and [two-step verification](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home).

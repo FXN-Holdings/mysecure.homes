@@ -1,25 +1,25 @@
 ---
-title: "Keyless Entry Smart Lock Options: Bluetooth, Wi-Fi or Matter?"
 seo:
-  title: "Smart Lock Options: Bluetooth, Wi-Fi or Matter?"
-  description: "Compare Bluetooth, Wi-Fi and Matter over Thread smart locks: remote control, hubs, guest codes, battery life and how strong they are on your door."
-  canonical: "https://mysecure.homes/articles/smart-lock-options-unlocked"
-excerpt: "How Bluetooth, Wi-Fi and Matter over Thread smart locks differ, what extra hardware each needs, and what to check on your door before you buy."
-category: "Indoor Security"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Smart Lock Options: Bluetooth, Wi-Fi or Matter?'
+  canonical: https://mysecure.homes/articles/smart-lock-options-unlocked
+  description: 'Compare Bluetooth, Wi-Fi and Matter over Thread smart locks: remote control, hubs, guest codes, battery life and how strong they are on your door.'
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Kucacci keypad lever lock and a eufy C220 smart lock on a deep rust background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Kucacci keypad lever lock and a eufy C220 smart lock on a deep rust background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/smart-lock-options-unlocked"
-trending: false
+  creditUrl: https://mysecure.homes/articles/smart-lock-options-unlocked
+  creditName: mysecure.homes
 draft: false
+title: 'Keyless Entry Smart Lock Options: Bluetooth, Wi-Fi or Matter?'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: How Bluetooth, Wi-Fi and Matter over Thread smart locks differ, what extra hardware each needs, and what to check on your door before you buy.
+category: Indoor Security
+trending: false
 ---
 
 Keyless smart locks differ mainly in how they connect. [Bluetooth-only locks](https://www.consumerreports.org/home-garden/door-locks/buying-guide/) work from your phone nearby, with [no remote control](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/). Wi-Fi locks such as the [August Wi-Fi Smart Lock](https://august.com/products/august-wifi-smart-lock) need no bridge. Matter over Thread locks join Alexa, Apple Home, Google Home or SmartThings remotely, but [need a Matter hub and Thread border router](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/).

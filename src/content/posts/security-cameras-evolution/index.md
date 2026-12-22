@@ -1,25 +1,25 @@
 ---
-title: "Smart Home Security Cameras Through the Years: From Dropcam to Nest and Ring"
 seo:
-  title: "Smart Home Cameras: From Dropcam to Nest and Ring"
-  description: "How home cameras moved from Dropcam to Nest and Ring, and what it means now: shutdowns, subscription plans, encryption and NCSC security steps."
-  canonical: "https://mysecure.homes/articles/security-cameras-evolution"
-excerpt: "Dropcam, Nest and Ring shaped today's home cameras. What their history shows about shutdowns, subscriptions, encryption and keeping your camera secure."
-category: "Smart Home Technology"
-date: 2026-09-23
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Smart Home Cameras: From Dropcam to Nest and Ring'
+  canonical: https://mysecure.homes/articles/security-cameras-evolution
+  description: 'How home cameras moved from Dropcam to Nest and Ring, and what it means now: shutdowns, subscription plans, encryption and NCSC security steps.'
+date: '2026-09-23'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Ring Indoor Cam and three Blink Outdoor 4 cameras with their Sync Module on a deep wine background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring Indoor Cam and three Blink Outdoor 4 cameras with their Sync Module on a deep wine background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/security-cameras-evolution"
-trending: false
+  creditUrl: https://mysecure.homes/articles/security-cameras-evolution
+  creditName: mysecure.homes
 draft: false
+title: 'Smart Home Security Cameras Through the Years: From Dropcam to Nest and Ring'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Dropcam, Nest and Ring shaped today's home cameras. What their history shows about shutdowns, subscriptions, encryption and keeping your camera secure.
+category: Smart Home Technology
+trending: false
 ---
 
 Dropcam [launched some of the first cloud-connected home cameras](https://www.engadget.com/nest-secure-and-dropcam-products-will-stop-working-in-april-2024-172925431.html), and Nest [bought it for $555 million in 2014](https://www.engadget.com/2014-06-20-nest-is-acquiring-dropcam-for-555-million.html). Ring [started as the Doorbot video doorbell](https://www.digitaltrends.com/home/history-of-ring-devices/), added cameras, and Amazon bought it in 2018. Since then, cameras have been switched off, subscriptions renamed, and encryption added as an option.

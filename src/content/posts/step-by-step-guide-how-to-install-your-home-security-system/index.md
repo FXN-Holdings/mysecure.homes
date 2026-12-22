@@ -1,25 +1,25 @@
 ---
-title: "How to Install a Home Security System, Step by Step"
 seo:
-  title: "Home Security System Installation Guide"
-  description: "Install order, base station placement, sensor gaps, motion detector and camera heights, Wi-Fi security and testing, based on SimpliSafe, Ring and NCSC guides."
-  canonical: "https://mysecure.homes/articles/step-by-step-guide-how-to-install-your-home-security-system"
-excerpt: "Install the base station first, then entry sensors, motion detectors and cameras. Use the heights and gaps from the makers' guides, secure your Wi-Fi, then test everything."
-category: "DIY Home Security Tips"
-date: 2024-06-14
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: Home Security System Installation Guide
+  canonical: https://mysecure.homes/articles/step-by-step-guide-how-to-install-your-home-security-system
+  description: Install order, base station placement, sensor gaps, motion detector and camera heights, Wi-Fi security and testing, based on SimpliSafe, Ring and NCSC guides.
+date: '2024-06-14'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Ring Alarm keypad, a SwitchBot motion sensor and a Wyze Cam v4 on a steel grey background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring Alarm keypad, a SwitchBot motion sensor and a Wyze Cam v4 on a steel grey background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/step-by-step-guide-how-to-install-your-home-security-system"
-trending: false
+  creditUrl: https://mysecure.homes/articles/step-by-step-guide-how-to-install-your-home-security-system
+  creditName: mysecure.homes
 draft: false
+title: How to Install a Home Security System, Step by Step
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Install the base station first, then entry sensors, motion detectors and cameras. Use the heights and gaps from the makers' guides, secure your Wi-Fi, then test everything.
+category: DIY Home Security Tips
+trending: false
 ---
 
 Set up the base station first, in a [central, open spot at least 3 feet off the floor](https://support.simplisafe.com/articles/base-station/base-station-gen-3-overview-and-installation-guide/6344927d77e4972f8fca9f30). Then pair and mount entry sensors so the [halves sit within 1.5 inches](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-overview-and-installation-guide/63447ec4eb3c8e382dd025fd) of each other when closed. Put motion detectors [7.5 feet up in a corner](https://ring.com/support/articles/8q7tt/Preventing-Motion-Detector-False-Alarms), cameras [8 to 10 feet up](https://www.security.org/security-cameras/placement-guide/), then secure your Wi-Fi and test.

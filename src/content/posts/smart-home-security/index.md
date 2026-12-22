@@ -1,25 +1,25 @@
 ---
-title: "Smart Home Security Integration: What Works Together and What It Costs"
 seo:
-  title: "Smart Home Security Integration: What Works and Costs"
-  description: "How Matter 1.5 links cameras and garage doors, which Ring features need a subscription, and the NCSC steps to secure every smart security device you own."
-  canonical: "https://mysecure.homes/articles/smart-home-security"
-excerpt: "Matter 1.5 now covers cameras and garage doors, but products come after the standard. Here's what works across brands, which features need a subscription, and how to lock down each device."
-category: "Home Automation"
-date: 2026-09-23
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Smart Home Security Integration: What Works and Costs'
+  canonical: https://mysecure.homes/articles/smart-home-security
+  description: How Matter 1.5 links cameras and garage doors, which Ring features need a subscription, and the NCSC steps to secure every smart security device you own.
+date: '2026-09-23'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Ring Alarm base station, a Blink Mini camera and a eufy solar security camera on an orchid gradient
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring Alarm base station, a Blink Mini camera and a eufy solar security camera on an orchid gradient"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/smart-home-security"
-trending: false
+  creditUrl: https://mysecure.homes/articles/smart-home-security
+  creditName: mysecure.homes
 draft: false
+title: 'Smart Home Security Integration: What Works Together and What It Costs'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Matter 1.5 now covers cameras and garage doors, but products come after the standard. Here's what works across brands, which features need a subscription, and how to lock down each device.
+category: Home Automation
+trending: false
 ---
 
 Linking security gear from different brands is getting easier, but it isn't automatic yet. Matter 1.5 added cameras and updated garage door support in November 2025, though it reached developers before shoppers. Before you buy, check three things: the device's support end date, which features need a subscription, and how to lock down its login.

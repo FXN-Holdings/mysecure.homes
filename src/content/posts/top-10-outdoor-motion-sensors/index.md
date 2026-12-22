@@ -1,25 +1,25 @@
 ---
-title: "Best Outdoor Smart Motion Sensors: Standalone Sensors vs Cameras"
 seo:
-  title: "Outdoor Smart Motion Sensors: Standalone vs Cameras"
-  description: "Compare the Hue outdoor sensor, Ring Motion Sensor and Nest camera detection: range, weather ratings, hubs, battery life, false alerts and privacy."
-  canonical: "https://mysecure.homes/articles/top-10-outdoor-motion-sensors"
-excerpt: "Compare the Philips Hue outdoor sensor, the Ring Motion Sensor and Nest camera detection on range, weather ratings, hubs, battery life, false alerts and privacy."
-category: "Outdoor Security"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Outdoor Smart Motion Sensors: Standalone vs Cameras'
+  canonical: https://mysecure.homes/articles/top-10-outdoor-motion-sensors
+  description: 'Compare the Hue outdoor sensor, Ring Motion Sensor and Nest camera detection: range, weather ratings, hubs, battery life, false alerts and privacy.'
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: An eufy solar camera, a Wyze Cam v4 and a Philips Hue motion sensor on a green background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "An eufy solar camera, a Wyze Cam v4 and a Philips Hue motion sensor on a green background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/top-10-outdoor-motion-sensors"
-trending: false
+  creditUrl: https://mysecure.homes/articles/top-10-outdoor-motion-sensors
+  creditName: mysecure.homes
 draft: false
+title: 'Best Outdoor Smart Motion Sensors: Standalone Sensors vs Cameras'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Compare the Philips Hue outdoor sensor, the Ring Motion Sensor and Nest camera detection on range, weather ratings, hubs, battery life, false alerts and privacy.
+category: Outdoor Security
+trending: false
 ---
 
 The best outdoor smart motion sensor is the one that fits your existing system. Standalone sensors such as the Philips Hue outdoor sensor and the Ring Motion Sensor each rely on their own bridge. A Nest camera analyzes its video for people, animals and moving vehicles. Use a sensor to trigger things. Use a camera to see what moved.

@@ -1,25 +1,25 @@
 ---
-title: "Smart Home Security Tips for First-Time Buyers"
 seo:
-  title: "A First-Time Buyer’s Guide to Smart Home Security"
-  description: "Set up smart home security safely: change default passwords, turn on 2-step verification, check support dates and budget for subscriptions and monitoring."
-  canonical: "https://mysecure.homes/articles/smart-home-security-tips"
-excerpt: "Start small and set it up securely. Change default passwords, turn on two-step verification and automatic updates, check support end dates, and budget for subscriptions and monitoring before you buy."
-category: "Home Automation"
-date: 2026-09-23
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: A First-Time Buyer’s Guide to Smart Home Security
+  canonical: https://mysecure.homes/articles/smart-home-security-tips
+  description: 'Set up smart home security safely: change default passwords, turn on 2-step verification, check support dates and budget for subscriptions and monitoring.'
+date: '2026-09-23'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A eufy alarm kit, a SwitchBot motion sensor and a Leviton smart switch on a pale lilac gradient
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A eufy alarm kit, a SwitchBot motion sensor and a Leviton smart switch on a pale lilac gradient"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/smart-home-security-tips"
-trending: false
+  creditUrl: https://mysecure.homes/articles/smart-home-security-tips
+  creditName: mysecure.homes
 draft: false
+title: Smart Home Security Tips for First-Time Buyers
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Start small and set it up securely. Change default passwords, turn on two-step verification and automatic updates, check support end dates, and budget for subscriptions and monitoring before you buy.
+category: Home Automation
+trending: false
 ---
 
 Start small and set it up securely. Change any default password. Turn on two-step verification and automatic updates, and check the support end date before you buy. Budget for subscriptions too: Ring needs one to replay recorded video, and professional monitoring cost [$15 to $53 a month in Consumer Reports' survey](https://www.consumerreports.org/home-garden/home-security-systems/buying-guide/).

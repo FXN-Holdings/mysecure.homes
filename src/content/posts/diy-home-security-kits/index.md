@@ -1,25 +1,25 @@
 ---
-title: "Building Your Own DIY Home Security System Kit"
 seo:
-  title: "DIY Home Security System Kit: Parts, Setup and Limits"
-  description: "What a DIY alarm kit needs, where sensors go, what happens in a power or internet cut, which systems resisted jamming, and what needs a subscription."
-  canonical: "https://mysecure.homes/articles/diy-home-security-kits"
-excerpt: "Which parts a DIY alarm kit needs, where to put sensors, what still works in a power cut or internet outage, what needs a subscription, and which systems resisted jamming in Consumer Reports' tests."
-category: "DIY Home Security Tips"
-date: 2026-08-22
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'DIY Home Security System Kit: Parts, Setup and Limits'
+  canonical: https://mysecure.homes/articles/diy-home-security-kits
+  description: What a DIY alarm kit needs, where sensors go, what happens in a power or internet cut, which systems resisted jamming, and what needs a subscription.
+date: '2026-08-22'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Ring Alarm keypad and SimpliSafe entry sensors on a dark slate background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring Alarm keypad and SimpliSafe entry sensors on a dark slate background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/diy-home-security-kits"
-trending: false
+  creditUrl: https://mysecure.homes/articles/diy-home-security-kits
+  creditName: mysecure.homes
 draft: false
+title: Building Your Own DIY Home Security System Kit
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Which parts a DIY alarm kit needs, where to put sensors, what still works in a power cut or internet outage, what needs a subscription, and which systems resisted jamming in Consumer Reports' tests.
+category: DIY Home Security Tips
+trending: false
 ---
 
 A basic DIY alarm kit is built around a base station, with contact sensors, a motion detector and a keypad linked to it. [Ring's 5-piece kit](https://www.consumerreports.org/home-garden/home-security-devices/ring-alarm-kit-5-piece/m396029/) adds a range extender. Know the limits before you buy. On Ring, [phone arming](https://ring.com/support/articles/ju1zx/Installing-and-using-Ring-Alarm-Contact-Sensor) and [cellular backup](https://ring.com/support/articles/zmqs4/What-to-Know-if-Your-Ring-Alarm-Goes-Offline) need a paid subscription.

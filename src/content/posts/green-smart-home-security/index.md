@@ -1,25 +1,25 @@
 ---
-title: "Eco-Friendly Smart Home Security: What Solar, Sensors and Recycled Plastic Actually Do"
 seo:
-  title: "Eco-Friendly Home Security: Solar, Sensors, Recycled"
-  description: "How much sun solar security cameras need, why cold and 24/7 recording drain them, and how to read recycled-plastic claims on smart cameras and sensors."
-  canonical: "https://mysecure.homes/articles/green-smart-home-security"
-excerpt: "Solar cameras need 3 to 4 hours of direct sun a day, and cold or cloud limits charging. Here's what solar panels, motion sensors and recycled-plastic claims really deliver."
-category: "Home Security Systems"
-date: 2026-08-22
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Eco-Friendly Home Security: Solar, Sensors, Recycled'
+  canonical: https://mysecure.homes/articles/green-smart-home-security
+  description: How much sun solar security cameras need, why cold and 24/7 recording drain them, and how to read recycled-plastic claims on smart cameras and sensors.
+date: '2026-08-22'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: An eufy solar security camera and a Philips Hue motion sensor on a green background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "An eufy solar security camera and a Philips Hue motion sensor on a green background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/green-smart-home-security"
-trending: false
+  creditUrl: https://mysecure.homes/articles/green-smart-home-security
+  creditName: mysecure.homes
 draft: false
+title: 'Eco-Friendly Smart Home Security: What Solar, Sensors and Recycled Plastic Actually Do'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Solar cameras need 3 to 4 hours of direct sun a day, and cold or cloud limits charging. Here's what solar panels, motion sensors and recycled-plastic claims really deliver.
+category: Home Security Systems
+trending: false
 ---
 
 Greener home security comes down to three things: solar-powered cameras that need less charging, motion sensors that turn lights off when nobody's around, and devices with some recycled plastic. Solar needs about three to four hours of direct sun a day, according to [Ring](https://ring.com/support/articles/1h6ko/Solar-Panel-for-Ring-Video-Doorbell-Information) and [Arlo](https://kb.arlo.com/000045870/How-to-troubleshoot-Arlo-Solar-Panel-charging-issues). A panel makes the battery last longer, but you may still have to charge it sometimes.

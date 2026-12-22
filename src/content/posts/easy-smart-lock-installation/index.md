@@ -1,25 +1,25 @@
 ---
-title: "DIY Smart Lock Installation: Fit, Tools, Testing and Setup"
 seo:
-  title: "DIY Smart Lock Installation: Fit, Tools and Testing"
-  description: "How to fit a smart lock yourself: check door thickness and backset, use a screwdriver not a drill, test the bolt, then set up codes and smart home control."
-  canonical: "https://mysecure.homes/articles/easy-smart-lock-installation"
-excerpt: "Check door thickness and backset, skip the electric drill, test the bolt with the door open and closed, then set up codes. Plus what a smart lock does and doesn't add to security."
-category: "Indoor Security"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'DIY Smart Lock Installation: Fit, Tools and Testing'
+  canonical: https://mysecure.homes/articles/easy-smart-lock-installation
+  description: 'How to fit a smart lock yourself: check door thickness and backset, use a screwdriver not a drill, test the bolt, then set up codes and smart home control.'
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A eufy C220 smart lock and a Kucacci keypad lever lock on a deep rust background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A eufy C220 smart lock and a Kucacci keypad lever lock on a deep rust background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/easy-smart-lock-installation"
-trending: false
+  creditUrl: https://mysecure.homes/articles/easy-smart-lock-installation
+  creditName: mysecure.homes
 draft: false
+title: 'DIY Smart Lock Installation: Fit, Tools, Testing and Setup'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Check door thickness and backset, skip the electric drill, test the bolt with the door open and closed, then set up codes. Plus what a smart lock does and doesn't add to security.
+category: Indoor Security
+trending: false
 ---
 
 Fitting a smart lock can be a screwdriver job, provided your door and deadbolt match the lock's specs. [Yale](https://us.yalehome.com/en/yalehome-products/yale-assure-lock-and-levers1/assure-lock/yrl-assurelock-sl/) says its Assure Lock SL installs in minutes on doors 1-3/8 to 2-1/4 inches thick. Measure the backset first, leave the [electric drill](https://www.schlage.com/en/blog/product_updates/how-to-install-a-deadbolt-lock.html) out of it, and test the bolt with the door open before you close it.

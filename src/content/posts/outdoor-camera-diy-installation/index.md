@@ -1,25 +1,25 @@
 ---
-title: "How to Install an Outdoor Security Camera Yourself in 8 Steps"
 seo:
-  title: "Install an Outdoor Security Camera Yourself: 8 Steps"
-  description: "Pair the app first, test Wi-Fi at the spot, mount at head height angled down, and check permit rules before any hardwired outdoor camera install."
-  canonical: "https://mysecure.homes/articles/outdoor-camera-diy-installation"
-excerpt: "Pair the camera with its app first, test Wi-Fi at the exact spot, then mount at head height angled down. Here's what each step involves, from drill bits to hardwiring rules and UK privacy law."
-category: "Outdoor Security"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Install an Outdoor Security Camera Yourself: 8 Steps'
+  canonical: https://mysecure.homes/articles/outdoor-camera-diy-installation
+  description: Pair the app first, test Wi-Fi at the spot, mount at head height angled down, and check permit rules before any hardwired outdoor camera install.
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Tapo C500 pan/tilt camera and a eufy SoloCam S340 on a pale sage background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Tapo C500 pan/tilt camera and a eufy SoloCam S340 on a pale sage background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/outdoor-camera-diy-installation"
-trending: false
+  creditUrl: https://mysecure.homes/articles/outdoor-camera-diy-installation
+  creditName: mysecure.homes
 draft: false
+title: How to Install an Outdoor Security Camera Yourself in 8 Steps
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Pair the camera with its app first, test Wi-Fi at the exact spot, then mount at head height angled down. Here's what each step involves, from drill bits to hardwiring rules and UK privacy law.
+category: Outdoor Security
+trending: false
 ---
 
 [Add the camera to its app](https://support.google.com/googlehome/answer/10919314?hl=en) before you mount it, then check the Wi-Fi signal at the exact spot. Mount it [at head level or a little higher, angled slightly down](https://support.google.com/googlenest/answer/9208999?hl=en), out of direct sun and backlight. Battery models need a screwdriver and usually a drill. [Hardwired ones may need an electrician and a permit](https://ring.com/support/articles/03vq7/doorbell-security-camera-faq).

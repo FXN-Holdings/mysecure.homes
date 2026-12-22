@@ -1,25 +1,25 @@
 ---
-title: "Do-It-Yourself: Installing Your Security System"
 seo:
-  title: "DIY Security System Installation: Placement and Testing"
-  description: "Install a wireless alarm yourself: base station first, entry sensors within 1.5 inches, cameras 7 feet up, pet settings, testing and monitoring rules."
-  canonical: "https://mysecure.homes/articles/do-it-yourself-installing-your-security-system"
-excerpt: "You can fit a wireless alarm kit yourself with adhesive strips or a screwdriver. The real work is placement and testing: base station first, sensors close to their magnets, cameras high, and tests with the alarm disarmed."
-category: "DIY Home Security Tips"
-date: 2024-06-14
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'DIY Security System Installation: Placement and Testing'
+  canonical: https://mysecure.homes/articles/do-it-yourself-installing-your-security-system
+  description: 'Install a wireless alarm yourself: base station first, entry sensors within 1.5 inches, cameras 7 feet up, pet settings, testing and monitoring rules.'
+date: '2024-06-14'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Ring Alarm keypad and a Wyze Cam v4 on a steel grey background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring Alarm keypad and a Wyze Cam v4 on a steel grey background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/do-it-yourself-installing-your-security-system"
-trending: false
+  creditUrl: https://mysecure.homes/articles/do-it-yourself-installing-your-security-system
+  creditName: mysecure.homes
 draft: false
+title: 'Do-It-Yourself: Installing Your Security System'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: 'You can fit a wireless alarm kit yourself with adhesive strips or a screwdriver. The real work is placement and testing: base station first, sensors close to their magnets, cameras high, and tests with the alarm disarmed.'
+category: DIY Home Security Tips
+trending: false
 ---
 
 Yes, for a wireless kit. SimpliSafe's entry sensors go up with adhesive strips or a [Phillips head screwdriver and the supplied screws](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-overview-and-installation-guide/63447ec4eb3c8e382dd025fd). The skill is in placement and testing. Install the [base station first](https://support.simplisafe.com/en_GB/articles/entry-sensor/entry-sensor-installation-guide), keep each sensor close to its magnet, [mount cameras high](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips), and [test with the alarm disarmed](https://ring.com/support/articles/woq56/How-to-Test-Your-Ring-Alarm-Motion-Detector).

@@ -1,25 +1,25 @@
 ---
-title: "Smart Home Gadgets Guide: Hubs, Hue Lights, Nest Thermostats and Ring Doorbells"
 seo:
-  title: "Smart Home Gadgets: Hue Bridge, Nest and Ring Explained"
-  description: "What Hue lights do without a Bridge, what Ring offers without a subscription, how Nest filter reminders work, and how to secure smart devices."
-  canonical: "https://mysecure.homes/articles/smart-home-gadgets-guide"
-excerpt: "What Hue lights can do without a Bridge, what Ring doorbells do without a subscription, how Nest filter reminders work, and the NCSC's steps for securing smart devices."
-category: "DIY Home Security Tips"
-date: 2024-05-28
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Smart Home Gadgets: Hue Bridge, Nest and Ring Explained'
+  canonical: https://mysecure.homes/articles/smart-home-gadgets-guide
+  description: What Hue lights do without a Bridge, what Ring offers without a subscription, how Nest filter reminders work, and how to secure smart devices.
+date: '2024-05-28'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: An Aqara Hub M3, a Google Nest Learning Thermostat and a Ring Battery Doorbell Plus on a dark slate background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "An Aqara Hub M3, a Google Nest Learning Thermostat and a Ring Battery Doorbell Plus on a dark slate background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/smart-home-gadgets-guide"
-trending: false
+  creditUrl: https://mysecure.homes/articles/smart-home-gadgets-guide
+  creditName: mysecure.homes
 draft: false
+title: 'Smart Home Gadgets Guide: Hubs, Hue Lights, Nest Thermostats and Ring Doorbells'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: What Hue lights can do without a Bridge, what Ring doorbells do without a subscription, how Nest filter reminders work, and the NCSC's steps for securing smart devices.
+category: DIY Home Security Tips
+trending: false
 ---
 
 Alexa, Google Home and Apple Home don't replace every device's own hub. Philips Hue lights need a [Hue Bridge](https://www.philips-hue.com/en-us/explore-hue/faq/controls/what-is-the-hue-bridge) for automations, remote control and links to those platforms. Ring's [Live View](https://ring.com/support/articles/sjo2f/live-view-for-doorbells-and-cameras) works without a subscription, but recorded video needs one. Nest [filter reminders](https://support.google.com/googlenest/answer/9240203) start switched off.

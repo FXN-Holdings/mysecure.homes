@@ -1,25 +1,25 @@
 ---
-title: "Security Camera Keeps Going Offline? How to Fix Ring, Wyze and Blink Wi-Fi Drops"
 seo:
-  title: "Security Camera Keeps Going Offline? Fix Ring, Wyze, Blink"
-  description: "Fix a Ring, Wyze or Blink camera that keeps going offline: outage checks, power, 2.4 GHz Wi-Fi, signal strength, upload speed, Sync Modules and resets."
-  canonical: "https://mysecure.homes/articles/security-camera-offline-fix"
-excerpt: "A camera that drops offline can't record or alert you. Work through these checks in order, from a service outage to a factory reset, using Ring, Wyze and Blink's own guidance."
-category: "DIY Home Security Tips"
-date: 2026-12-11
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: Security Camera Keeps Going Offline? Fix Ring, Wyze, Blink
+  canonical: https://mysecure.homes/articles/security-camera-offline-fix
+  description: 'Fix a Ring, Wyze or Blink camera that keeps going offline: outage checks, power, 2.4 GHz Wi-Fi, signal strength, upload speed, Sync Modules and resets.'
+date: '2026-12-11'
 tags: []
 cover:
-  src: "./cover.jpg"
-  alt: "A Ring Indoor Cam, a Wyze Cam v4 and a Blink Mini on a dark slate-blue background"
+  alt: A Ring Indoor Cam, a Wyze Cam v4 and a Blink Mini on a dark slate-blue background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/security-camera-offline-fix"
-trending: true
+  creditUrl: https://mysecure.homes/articles/security-camera-offline-fix
+  creditName: mysecure.homes
 draft: false
+title: Security Camera Keeps Going Offline? How to Fix Ring, Wyze and Blink Wi-Fi Drops
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: A camera that drops offline can't record or alert you. Work through these checks in order, from a service outage to a factory reset, using Ring, Wyze and Blink's own guidance.
+category: DIY Home Security Tips
+trending: true
 ---
 
 An offline camera is worse than no camera, because you think it's watching. Ring says plainly that when a device falls offline, [you can't view live video, get alerts or record events](https://ring.com/support/articles/uii72/fixing-offline-devices). Most drops come from one of four things: power, a weak Wi-Fi signal, a network change such as a new router or password, or an outage on the company's side. Work through the checks below in order. The early ones take a minute each, and the factory reset comes last for a reason.

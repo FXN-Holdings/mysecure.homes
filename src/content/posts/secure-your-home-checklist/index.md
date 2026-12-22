@@ -1,25 +1,25 @@
 ---
-title: "Home Security Checklist: Doors, Windows, Alarms and Cameras"
 seo:
-  title: "Home Security Checklist: Doors, Alarms and Cameras"
-  description: "A practical home security checklist covering box strikes, lock grades, window deadlocks, alarm sensor tests and camera passwords, with sources for each step."
-  canonical: "https://mysecure.homes/articles/secure-your-home-checklist"
-excerpt: "Start with a $5 box strike and 3-inch screws on the front door. Then add deadlocks, test your alarm one sensor at a time, and lock down camera passwords."
-category: "Home Security Systems"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Home Security Checklist: Doors, Alarms and Cameras'
+  canonical: https://mysecure.homes/articles/secure-your-home-checklist
+  description: A practical home security checklist covering box strikes, lock grades, window deadlocks, alarm sensor tests and camera passwords, with sources for each step.
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Ring Alarm keypad, a eufy 2K video doorbell and GE Cync colour bulbs on a deep navy-indigo background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring Alarm keypad, a eufy 2K video doorbell and GE Cync colour bulbs on a deep navy-indigo background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/secure-your-home-checklist"
-trending: false
+  creditUrl: https://mysecure.homes/articles/secure-your-home-checklist
+  creditName: mysecure.homes
 draft: false
+title: 'Home Security Checklist: Doors, Windows, Alarms and Cameras'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Start with a $5 box strike and 3-inch screws on the front door. Then add deadlocks, test your alarm one sensor at a time, and lock down camera passwords.
+category: Home Security Systems
+trending: false
 ---
 
 This checklist starts with a cheap fix that has test results behind it: a [heavy-duty box strike with 3-inch screws](https://www.consumerreports.org/home-garden/door-locks/buying-guide/) on the front door. Then add [deadlocks on external doors and windows](https://www.police.vic.gov.au/preventing-home-burglaries), a monitored alarm you test sensor by sensor, and [strong passwords with two-step verification](https://ncsc.gov.uk/guidance/smart-devices-in-the-home) on cameras. None of it guarantees a burglar stays out.

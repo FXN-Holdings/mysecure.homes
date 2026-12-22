@@ -1,25 +1,25 @@
 ---
-title: "Security System Installation Basics: Placement, Testing and Setup"
 seo:
-  title: "Security System Installation: Placement, Testing, Setup"
-  description: "Mounting heights for sensors, doorbells and cameras, how to test your alarm safely, and the password, router and update steps to do during setup."
-  canonical: "https://mysecure.homes/articles/understanding-the-basics-of-security-system-installation"
-excerpt: "Where entry sensors, motion sensors, doorbells and cameras go, how to test without a false call-out, and the password and update settings to change first."
-category: "DIY Home Security Tips"
-date: 2024-06-14
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Security System Installation: Placement, Testing, Setup'
+  canonical: https://mysecure.homes/articles/understanding-the-basics-of-security-system-installation
+  description: Mounting heights for sensors, doorbells and cameras, how to test your alarm safely, and the password, router and update steps to do during setup.
+date: '2024-06-14'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: Ecobee door and window sensors and a Ring Battery Doorbell Plus on a pale stone background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "Ecobee door and window sensors and a Ring Battery Doorbell Plus on a pale stone background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/understanding-the-basics-of-security-system-installation"
-trending: false
+  creditUrl: https://mysecure.homes/articles/understanding-the-basics-of-security-system-installation
+  creditName: mysecure.homes
 draft: false
+title: 'Security System Installation Basics: Placement, Testing and Setup'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Where entry sensors, motion sensors, doorbells and cameras go, how to test without a false call-out, and the password and update settings to change first.
+category: DIY Home Security Tips
+trending: false
 ---
 
 Installing a security system mostly comes down to placement and setup. Fit entry sensors so the two pieces sit [no more than 1.5 inches apart](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-installation-guide). Put motion sensors [6 feet up](https://support.simplisafe.com/articles/motion-sensor-gen-2/motion-sensor-gen-2-installation-guide), ideally in a corner. Mount outdoor cameras [2.5 to 3 metres high](https://ring.com/gb/en/support/articles/88ix9/Positioning-doorbells-and-security-cameras) and doorbells at 1.2 metres. Then test safely and lock down passwords and updates.

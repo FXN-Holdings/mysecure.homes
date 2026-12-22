@@ -1,25 +1,25 @@
 ---
-title: "Smart Home Security Setup: Cameras, Lights, Passwords and Locks"
 seo:
-  title: "Smart Home Security Setup: Cameras, Lights and Passwords"
-  description: "Set up smart home security the safe way: change camera passwords, turn on 2-step verification, place outdoor lights well and keep doors locked."
-  canonical: "https://mysecure.homes/articles/boost-security-today"
-excerpt: "How to set up smart home security: secure your camera, put outdoor lights in the right places and keep doors and windows locked, using NCSC, police and Secured by Design advice."
-category: "DIY Home Security Tips"
-date: 2026-10-04
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Smart Home Security Setup: Cameras, Lights and Passwords'
+  canonical: https://mysecure.homes/articles/boost-security-today
+  description: 'Set up smart home security the safe way: change camera passwords, turn on 2-step verification, place outdoor lights well and keep doors locked.'
+date: '2026-10-04'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Wyze Cam v4 and a Kasa 2K outdoor camera on a slate background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Wyze Cam v4 and a Kasa 2K outdoor camera on a slate background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/boost-security-today"
-trending: false
+  creditUrl: https://mysecure.homes/articles/boost-security-today
+  creditName: mysecure.homes
 draft: false
+title: 'Smart Home Security Setup: Cameras, Lights, Passwords and Locks'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: 'How to set up smart home security: secure your camera, put outdoor lights in the right places and keep doors and windows locked, using NCSC, police and Secured by Design advice.'
+category: DIY Home Security Tips
+trending: false
 ---
 
 A good smart home security setup needs three things: a camera you've secured, outdoor lights in the right places, and doors and windows that stay locked. [Change any default camera password](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home), turn on [2-step verification](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home) and fit a [dusk-to-dawn light at the front](https://www.securedbydesign.com/about-us/news/keeping-your-home-safe-and-secure). Gadgets work alongside locks. They don't replace them.

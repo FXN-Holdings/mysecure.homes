@@ -1,25 +1,25 @@
 ---
-title: "Upgrade Your Smart Home Security Experience Today"
 seo:
-  title: "Enhance Your Home Security Today"
-  description: "Discover smart home security solutions that provide safety, convenience, and peace of mind for you and your family, without a complicated setup."
-  canonical: "https://mysecure.homes/articles/upgrade-your-security"
-excerpt: "Enhance your home protection with smart tech."
-category: "Smart Home Technology"
-date: 2026-09-23
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: Enhance Your Home Security Today
+  canonical: https://mysecure.homes/articles/upgrade-your-security
+  description: Discover smart home security solutions that provide safety, convenience, and peace of mind for you and your family, without a complicated setup.
+date: '2026-09-23'
 tags: []
 cover:
+  alt: A Wyze Cam v4, a Schlage keypad deadbolt and a Ring Alarm keypad on a coral-pink background
   src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Wyze Cam v4, a Schlage keypad deadbolt and a Ring Alarm keypad on a coral-pink background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/upgrade-your-security"
-trending: false
+  creditUrl: https://mysecure.homes/articles/upgrade-your-security
+  creditName: mysecure.homes
 draft: false
+title: Upgrade Your Smart Home Security Experience Today
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Enhance your home protection with smart tech.
+category: Smart Home Technology
+trending: false
 ---
 
 <p>Looking to take your home security up a notch? You're in the right place! Smart home security products offer convenience and peace of mind like never before. Imagine being able to check on your home anytime, anywhere, from your smartphone. With a few simple upgrades, you can transform the way you protect your space.</p>

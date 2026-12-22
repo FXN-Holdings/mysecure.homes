@@ -1,4 +1,5 @@
 ---
+import pageCopy from "./../../data/editorial/about.json";
 // Rendered per request, like /all-products/: the counts, the price-check date and the example
 // comparison come from the live catalog, which changes daily without a rebuild.
 export const prerender = false;
@@ -176,15 +177,10 @@ const structuredData = [
     >
       <div class="ph-grid">
         <div>
-          <h1 id="about-title" class="ph-h1">
-            Smart home security, explained.
-            <span>Then priced.</span>
+          <h1 id="about-title" class="ph-h1">{pageCopy.text001}<span>{pageCopy.text002}</span>
           </h1>
           <p class="ph-dek">
-            {siteConfig.name} helps you work out which cameras, doorbells, locks, sensors and alarms suit
-            your home, then shows what each one costs at different stores. It is free to read and you
-            don't need an account.
-          </p>
+            {siteConfig.name}{pageCopy.text003}</p>
           {
             checkedLabel && (
               <p class="ph-checked">
@@ -194,16 +190,16 @@ const structuredData = [
             )
           }
           <div class="ph-actions">
-            <a href="/articles" class="ph-btn is-primary">Read the guides</a>
-            <a href="/contact" class="ph-btn">Contact us</a>
+            <a href="/articles" class="ph-btn is-primary">{pageCopy.text004}</a>
+            <a href="/contact" class="ph-btn">{pageCopy.text005}</a>
           </div>
         </div>
 
         <ul class="ab-bento" aria-label={`What is on ${siteConfig.name}`}>
           <li class="ab-tile ab-guides">
             <a href="/articles">
-              <span class="ab-name">{allPosts.length} guides</span>
-              <span class="ab-note">across {topics.length} topics</span>
+              <span class="ab-name">{allPosts.length}{pageCopy.text006}</span>
+              <span class="ab-note">{pageCopy.text007}{topics.length}{pageCopy.text008}</span>
               <span class="ab-covers" aria-hidden="true">
                 {
                   covers.map((post) => (
@@ -221,8 +217,8 @@ const structuredData = [
           </li>
           <li class="ab-tile ab-products">
             <a href="/all-products">
-              <span class="ab-name">{totals.products} products</span>
-              <span class="ab-note">with their specs</span>
+              <span class="ab-name">{totals.products}{pageCopy.text009}</span>
+              <span class="ab-note">{pageCopy.text010}</span>
               <span class="ab-photos" aria-hidden="true">
                 {
                   photos.map((product) => (
@@ -234,8 +230,8 @@ const structuredData = [
           </li>
           <li class="ab-tile ab-brands">
             <a href="/brands">
-              <span class="ab-name">{totals.brands} brands</span>
-              <span class="ab-note">listed A to Z</span>
+              <span class="ab-name">{totals.brands}{pageCopy.text011}</span>
+              <span class="ab-note">{pageCopy.text012}</span>
               <span class="ab-marks" aria-hidden="true">
                 {
                   brandMarks.map(({ logo }) => (
@@ -254,8 +250,8 @@ const structuredData = [
           </li>
           <li class="ab-tile ab-stores">
             <a href={example ? "#prices" : "/all-products"}>
-              <span class="ab-name">{stores.length} stores compared</span>
-              <span class="ab-note">See how a comparison works</span>
+              <span class="ab-name">{stores.length}{pageCopy.text013}</span>
+              <span class="ab-note">{pageCopy.text014}</span>
               <span class="ab-marks" aria-hidden="true">
                 {
                   storeMarks.map(({ logo }) => (
@@ -276,7 +272,7 @@ const structuredData = [
     </section>
 
     <section class="mx-auto max-w-site px-5 pt-16 sm:px-6 lg:px-10" aria-labelledby="method-title">
-      <h2 id="method-title" class="ab-title">How a guide gets made</h2>
+      <h2 id="method-title" class="ab-title">{pageCopy.text015}</h2>
       <ol class="ab-steps">
         {
           steps.map((step, i) => (
@@ -296,15 +292,11 @@ const structuredData = [
         }
       </ol>
       <div class="ab-plain">
-        <p class="ab-plain-lead">We don't test products ourselves.</p>
-        <p>
-          When a guide reports test results, they come from the testing organisation it cites,
-          unless the guide says otherwise. Some cover and illustration images are made with AI. Our{
+        <p class="ab-plain-lead">{pageCopy.text016}</p>
+        <p>{pageCopy.text017}{
             " "
           }
-          <a href="/disclaimer" class="ab-link">Disclaimer</a> covers sources, AI and the limits of our
-          advice in full.
-        </p>
+          <a href="/disclaimer" class="ab-link">{pageCopy.text018}</a>{pageCopy.text019}</p>
       </div>
     </section>
 
@@ -360,33 +352,22 @@ const structuredData = [
         }
         <div class="ab-money-copy">
           <div>
-            <h2 id="prices-title" class="ab-title">How we compare prices</h2>
-            <p>
-              Each product page puts the prices we found side by side, with a link to every store.
-              Prices and stock change, so the price the store shows at checkout is the one that
-              counts. We don't sell anything ourselves.
-            </p>
-            <a href="/all-products" class="ab-link">Compare product prices</a>
+            <h2 id="prices-title" class="ab-title">{pageCopy.text020}</h2>
+            <p>{pageCopy.text021}</p>
+            <a href="/all-products" class="ab-link">{pageCopy.text022}</a>
           </div>
           <div>
-            <h2 class="ab-title">How we earn money</h2>
-            <p>
-              Many links to stores are affiliate links. If you buy after clicking one, the store may
-              pay us a commission, and you pay the same price either way. As an Amazon Associate we
-              earn from qualifying purchases.
-            </p>
-            <p>
-              Brands and stores cannot pay to change what a guide says about their product, or to
-              remove criticism.
-            </p>
-            <a href="/affiliate-disclosure" class="ab-link">Read the affiliate disclosure</a>
+            <h2 class="ab-title">{pageCopy.text023}</h2>
+            <p>{pageCopy.text024}</p>
+            <p>{pageCopy.text025}</p>
+            <a href="/affiliate-disclosure" class="ab-link">{pageCopy.text026}</a>
           </div>
         </div>
       </div>
     </section>
 
     <section class="mx-auto max-w-site px-5 pt-16 sm:px-6 lg:px-10" aria-labelledby="people-title">
-      <h2 id="people-title" class="ab-title">Who is behind it</h2>
+      <h2 id="people-title" class="ab-title">{pageCopy.text027}</h2>
       <div class="ab-people">
         {
           authors.map((author) => (
@@ -412,13 +393,12 @@ const structuredData = [
         }
         <div class="ab-company">
           <h3 class="ab-person-name">{legal.businessName}</h3>
-          <p>
-            The Australian business that operates {siteConfig.name}.{" "}
-            <span class="whitespace-nowrap">ABN {legal.abn}</span>, {
+          <p>{pageCopy.text028}{siteConfig.name}.{" "}
+            <span class="whitespace-nowrap">{pageCopy.text029}{legal.abn}</span>, {
               legal.postalAddress.slice(0, 2).join(", ")
             }.
           </p>
-          <a href="/contact#business" class="ab-link">Business details</a>
+          <a href="/contact#business" class="ab-link">{pageCopy.text030}</a>
         </div>
       </div>
     </section>
@@ -427,7 +407,7 @@ const structuredData = [
       class="mx-auto max-w-site px-5 pt-16 pb-20 sm:px-6 lg:px-10"
       aria-labelledby="topics-title"
     >
-      <h2 id="topics-title" class="ab-title mb-6">Find your topic</h2>
+      <h2 id="topics-title" class="ab-title mb-6">{pageCopy.text031}</h2>
       <TopicTiles topics={topics} label="Guide topics" />
     </section>
   </main>

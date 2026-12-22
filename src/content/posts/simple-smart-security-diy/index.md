@@ -1,25 +1,25 @@
 ---
-title: "Easy DIY Smart Security for Beginners: What You Need and How to Set It Up Safely"
 seo:
-  title: "DIY Smart Security for Beginners: Setup and Safety"
-  description: "What you need to set up a video doorbell or smart camera yourself, from upload speed and transformers to passwords, updates and router settings."
-  canonical: "https://mysecure.homes/articles/simple-smart-security-diy"
-excerpt: "What a beginner needs to set up a video doorbell or smart camera: a compatible phone, enough upload speed and the right power supply. Then the steps that keep it secure: passwords, two-step verification, updates and router settings."
-category: "DIY Home Security Tips"
-date: 2026-08-15
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'DIY Smart Security for Beginners: Setup and Safety'
+  canonical: https://mysecure.homes/articles/simple-smart-security-diy
+  description: What you need to set up a video doorbell or smart camera yourself, from upload speed and transformers to passwords, updates and router settings.
+date: '2026-08-15'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Google Nest doorbell, a Ring Wired Doorbell Plus and a Wyze Cam v4 on a slate background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Google Nest doorbell, a Ring Wired Doorbell Plus and a Wyze Cam v4 on a slate background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/simple-smart-security-diy"
-trending: false
+  creditUrl: https://mysecure.homes/articles/simple-smart-security-diy
+  creditName: mysecure.homes
 draft: false
+title: 'Easy DIY Smart Security for Beginners: What You Need and How to Set It Up Safely'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: 'What a beginner needs to set up a video doorbell or smart camera: a compatible phone, enough upload speed and the right power supply. Then the steps that keep it secure: passwords, two-step verification, updates and router settings.'
+category: DIY Home Security Tips
+trending: false
 ---
 
 For a wire-free Nest Doorbell (battery), Google lists a [compatible phone to connect it to Wi-Fi and use the Home app](https://support.google.com/googlehome/answer/10732535?hl=en), plus broadband with at least 2 Mbps upload. Ring's Video Doorbell Wired [asks for the same upload speed](https://ring.com/gb/en/support/articles/w2rpc/Video-Doorbell-Wired-Information). Then lock it down: [change any default password](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home), turn on two-step verification and keep updates switched on.

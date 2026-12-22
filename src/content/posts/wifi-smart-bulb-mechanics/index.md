@@ -1,25 +1,25 @@
 ---
-title: "How Wi-Fi Smart Bulbs Work: Setup, Resets, Range and Security"
 seo:
-  title: "How Wi-Fi Smart Bulbs Work: Setup, Resets and Security"
-  description: "How Wi-Fi smart bulbs connect, why setup needs 2.4GHz, how to reset Tapo bulbs, and how Wi-Fi compares with Bluetooth and Zigbee for range and security."
-  canonical: "https://mysecure.homes/articles/wifi-smart-bulb-mechanics"
-excerpt: "Wi-Fi smart bulbs are set up through the maker's app on a 2.4GHz network. Here's how setup and resets work, how Wi-Fi compares with Bluetooth and Zigbee, and how to keep bulbs from weakening your network's security."
-category: "Smart Home Technology"
-date: 2024-05-28
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'How Wi-Fi Smart Bulbs Work: Setup, Resets and Security'
+  canonical: https://mysecure.homes/articles/wifi-smart-bulb-mechanics
+  description: How Wi-Fi smart bulbs connect, why setup needs 2.4GHz, how to reset Tapo bulbs, and how Wi-Fi compares with Bluetooth and Zigbee for range and security.
+date: '2024-05-28'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Kasa KL110 smart bulb, an Amazon Basics colour smart bulb and two GE Cync colour bulbs on a magenta background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Kasa KL110 smart bulb, an Amazon Basics colour smart bulb and two GE Cync colour bulbs on a magenta background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/wifi-smart-bulb-mechanics"
-trending: false
+  creditUrl: https://mysecure.homes/articles/wifi-smart-bulb-mechanics
+  creditName: mysecure.homes
 draft: false
+title: 'How Wi-Fi Smart Bulbs Work: Setup, Resets, Range and Security'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Wi-Fi smart bulbs are set up through the maker's app on a 2.4GHz network. Here's how setup and resets work, how Wi-Fi compares with Bluetooth and Zigbee, and how to keep bulbs from weakening your network's security.
+category: Smart Home Technology
+trending: false
 ---
 
 A Wi-Fi smart bulb like TP-Link's Kasa is set up and controlled through the maker's phone app. [TP-Link's guide](https://www.tp-link.com/us/user-guides/kl1xx_v2/set-up-your-smart-bulb) has you connect your phone to a 2.4GHz Wi-Fi network, add the bulb in the app and follow its prompts. No bridge appears in those steps. Bluetooth and Zigbee bulbs work differently, and that changes range and limits.

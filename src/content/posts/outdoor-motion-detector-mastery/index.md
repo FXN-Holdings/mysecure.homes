@@ -1,25 +1,25 @@
 ---
-title: "Wireless Outdoor Motion Detectors: Mounting, Range and False Alarms"
 seo:
-  title: "Wireless Outdoor Motion Detectors: Mounting and Range"
-  description: "Where to mount a wireless outdoor motion detector, how far it detects, and how to cut false alarms from sun, heat, pets and wind, using maker guidance."
-  canonical: "https://mysecure.homes/articles/outdoor-motion-detector-mastery"
-excerpt: "Where to mount a wireless outdoor motion detector, how far it really sees, and how to cut false alarms from sun, heat, pets and wind, based on what Ring, eufy, SimpliSafe and the police publish."
-category: "Outdoor Security"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Wireless Outdoor Motion Detectors: Mounting and Range'
+  canonical: https://mysecure.homes/articles/outdoor-motion-detector-mastery
+  description: Where to mount a wireless outdoor motion detector, how far it detects, and how to cut false alarms from sun, heat, pets and wind, using maker guidance.
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A LEPOWER motion sensor light on a dusky green background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A LEPOWER motion sensor light on a dusky green background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/outdoor-motion-detector-mastery"
-trending: false
+  creditUrl: https://mysecure.homes/articles/outdoor-motion-detector-mastery
+  creditName: mysecure.homes
 draft: false
+title: 'Wireless Outdoor Motion Detectors: Mounting, Range and False Alarms'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Where to mount a wireless outdoor motion detector, how far it really sees, and how to cut false alarms from sun, heat, pets and wind, based on what Ring, eufy, SimpliSafe and the police publish.
+category: Outdoor Security
+trending: false
 ---
 
 A wireless motion detector [sends an alert](https://support.ring.com/hc/en-us/articles/115005073406-Pets-and-the-Ring-Alarm-Motion-Detectors), sets off an alarm or [switches on a light](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/lighting/) when something moves in front of it. How far it reaches [depends on sensitivity, mounting height and angle](https://service.eufy.com/article-description/What-is-the-farthest-distance-where-motion-can-activate-the-eufyCam). Mount it about 2 to 3 metres up, tilt it slightly down, keep it out of direct sun and test it before you arm it.

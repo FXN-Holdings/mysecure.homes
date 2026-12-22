@@ -1,25 +1,25 @@
 ---
-title: "Smart Security Integration: Can Cameras, Locks and Lights Share One App?"
 seo:
-  title: "Can Cameras, Locks and Lights Share One App?"
-  description: "Matter covers locks, lights and sensors, but camera support is new. See which apps link which devices, where subscriptions apply and how to stay secure."
-  canonical: "https://mysecure.homes/articles/security-integration-tips"
-excerpt: "Locks, lights and sensors can share one app through Matter or a platform's own integrations. Cameras are the gap: Matter only added them in version 1.5, and app support is still thin."
-category: "DIY Home Security Tips"
-date: 2026-10-04
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: Can Cameras, Locks and Lights Share One App?
+  canonical: https://mysecure.homes/articles/security-integration-tips
+  description: Matter covers locks, lights and sensors, but camera support is new. See which apps link which devices, where subscriptions apply and how to stay secure.
+date: '2026-10-04'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: GE Cync colour bulbs and a Leviton Decora smart switch on a dusky slate background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "GE Cync colour bulbs and a Leviton Decora smart switch on a dusky slate background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/security-integration-tips"
-trending: false
+  creditUrl: https://mysecure.homes/articles/security-integration-tips
+  creditName: mysecure.homes
 draft: false
+title: 'Smart Security Integration: Can Cameras, Locks and Lights Share One App?'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: 'Locks, lights and sensors can share one app through Matter or a platform''s own integrations. Cameras are the gap: Matter only added them in version 1.5, and app support is still thin.'
+category: DIY Home Security Tips
+trending: false
 ---
 
 Yes for locks, lights and sensors, if each device supports [Matter](https://csa-iot.org/newsroom/all-about-choice-multi-admin-in-matter-gives-users-more-flexibility-and-unlocks-smart-home-innovation/) or the app you pick. Cameras are the gap. [Apple Home's Matter list](https://support.apple.com/en-us/102135) leaves them out, and Matter only added cameras in [version 1.5](https://csa-iot.org/newsroom/matter-1-5-introduces-cameras-closures-and-enhanced-energy-management-capabilities/). [SmartThings](https://news.samsung.com/global/samsung-smartthings-becomes-the-industrys-first-to-support-matter-cameras) says it's the first platform to support them. Everything else depends on brand-by-brand integrations and, sometimes, a subscription.

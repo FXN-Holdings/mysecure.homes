@@ -1,25 +1,25 @@
 ---
-title: "Peephole Cameras and Video Doorbells for Apartments: No-Drill Options and What Your Landlord Allows"
 seo:
-  title: "Apartment Doorbell Cameras: Peephole and No-Drill Options"
-  description: "Renter options for seeing who's at your apartment door: peephole cameras, no-drill doorbell mounts, indoor cameras and door sensors, plus landlord and privacy rules."
-  canonical: "https://mysecure.homes/articles/apartment-doorbell-camera-options"
-excerpt: "You can watch your apartment door without drilling. Compare peephole cameras, adhesive doorbell mounts, indoor cameras and door sensors, and learn what to ask your landlord first."
-category: "Doorbell Cameras"
-date: 2026-12-11
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Apartment Doorbell Cameras: Peephole and No-Drill Options'
+  canonical: https://mysecure.homes/articles/apartment-doorbell-camera-options
+  description: 'Renter options for seeing who''s at your apartment door: peephole cameras, no-drill doorbell mounts, indoor cameras and door sensors, plus landlord and privacy rules.'
+date: '2026-12-11'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Ring Battery Doorbell Plus and a Ring Indoor Cam on a dark amber background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring Battery Doorbell Plus and a Ring Indoor Cam on a dark amber background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/apartment-doorbell-camera-options"
-trending: true
+  creditUrl: https://mysecure.homes/articles/apartment-doorbell-camera-options
+  creditName: mysecure.homes
 draft: false
+title: 'Peephole Cameras and Video Doorbells for Apartments: No-Drill Options and What Your Landlord Allows'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: You can watch your apartment door without drilling. Compare peephole cameras, adhesive doorbell mounts, indoor cameras and door sensors, and learn what to ask your landlord first.
+category: Doorbell Cameras
+trending: true
 ---
 
 Renters have four ways to see who's at the door without drilling: a peephole camera, a battery doorbell on an adhesive mount, an indoor camera facing the door, or a door sensor. The peephole camera and the indoor camera sit inside your own unit. The doorbell on an adhesive mount sits outside, on the building, and that's the one most likely to need your landlord's say-so. Whatever you choose, check your lease first and get any permission in writing.

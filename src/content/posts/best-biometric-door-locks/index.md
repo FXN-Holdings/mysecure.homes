@@ -1,25 +1,25 @@
 ---
-title: "How to Choose a Biometric Door Lock: Lab Tests, Grades, Backups and Fit"
 seo:
-  title: "How to Choose a Biometric Door Lock: Tests, Grades, Fit"
-  description: "Biometric locks are no harder to force than standard deadbolts. Compare lab test results, grades, backup PINs, battery life and door fit before you buy."
-  canonical: "https://mysecure.homes/articles/best-biometric-door-locks"
-excerpt: "A fingerprint, face or palm lock is just as open to forced entry as a standard lock. Here's how to compare lab results, grades, backup PINs, battery life and door fit before you buy."
-category: "Smart Locks & Entry"
-date: 2026-08-03
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'How to Choose a Biometric Door Lock: Tests, Grades, Fit'
+  canonical: https://mysecure.homes/articles/best-biometric-door-locks
+  description: Biometric locks are no harder to force than standard deadbolts. Compare lab test results, grades, backup PINs, battery life and door fit before you buy.
+date: '2026-08-03'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A eufy C220 smart lock, a Wyze Palm Lock and a TEEHO fingerprint deadbolt on a teal background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A eufy C220 smart lock, a Wyze Palm Lock and a TEEHO fingerprint deadbolt on a teal background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/best-biometric-door-locks"
-trending: false
+  creditUrl: https://mysecure.homes/articles/best-biometric-door-locks
+  creditName: mysecure.homes
 draft: false
+title: 'How to Choose a Biometric Door Lock: Lab Tests, Grades, Backups and Fit'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: A fingerprint, face or palm lock is just as open to forced entry as a standard lock. Here's how to compare lab results, grades, backup PINs, battery life and door fit before you buy.
+category: Smart Locks & Entry
+trending: false
 ---
 
 A fingerprint, face or palm lock isn't automatically more secure than a standard deadbolt. [Consumer Reports says smart locks are just as susceptible to forced entry](https://www.consumerreports.org/home-garden/door-locks/buying-guide/) as ordinary locks and may be open to digital hacks. Pick one with strong kick-in, picking and drilling results, a strong backup PIN or key, and specs that match your door.

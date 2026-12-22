@@ -1,25 +1,25 @@
 ---
-title: "Top Smart Home Security Tips for Buyers"
 seo:
-  title: "Essential Smart Home Security Tips"
-  description: "Discover practical security tips for smart home buyers to enhance safety and peace of mind, from choosing the right devices to setting them up well."
-  canonical: "https://mysecure.homes/articles/smart-security-tips"
-excerpt: "Simple advice to keep your home safe."
-category: "Home Automation"
-date: 2026-09-23
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: Essential Smart Home Security Tips
+  canonical: https://mysecure.homes/articles/smart-security-tips
+  description: Discover practical security tips for smart home buyers to enhance safety and peace of mind, from choosing the right devices to setting them up well.
+date: '2026-09-23'
 tags: []
 cover:
+  alt: A Ring indoor camera, a eufy video doorbell and a keypad smart deadbolt on a periwinkle gradient
   src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring indoor camera, a eufy video doorbell and a keypad smart deadbolt on a periwinkle gradient"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/smart-security-tips"
-trending: false
+  creditUrl: https://mysecure.homes/articles/smart-security-tips
+  creditName: mysecure.homes
 draft: false
+title: Top Smart Home Security Tips for Buyers
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Simple advice to keep your home safe.
+category: Home Automation
+trending: false
 ---
 
 <p>When you're diving into the world of smart home security, knowing the right tips can make all the difference. Here are some key smart home security tips to consider.</p>

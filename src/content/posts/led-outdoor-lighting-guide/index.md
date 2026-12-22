@@ -1,25 +1,25 @@
 ---
-title: "Outdoor LED Lights: What They Save, How Long They Last and What to Pick"
 seo:
-  title: "Outdoor LED Lights: Savings, Lifespan and What to Pick"
-  description: "Outdoor LEDs use about 80% less electricity than incandescents. See lifespan claims, lumens, colour temperature and where to put sensor lights."
-  canonical: "https://mysecure.homes/articles/led-outdoor-lighting-guide"
-excerpt: "Outdoor LEDs use about 80% less electricity than incandescent bulbs at the same brightness. Here's what their lifespan claims mean, how many lumens to look for, which colour temperature to pick and where sensor lights go."
-category: "Outdoor Security"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Outdoor LED Lights: Savings, Lifespan and What to Pick'
+  canonical: https://mysecure.homes/articles/led-outdoor-lighting-guide
+  description: Outdoor LEDs use about 80% less electricity than incandescents. See lifespan claims, lumens, colour temperature and where to put sensor lights.
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A LUTEC motion security light on a deep pine green background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A LUTEC motion security light on a deep pine green background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/led-outdoor-lighting-guide"
-trending: false
+  creditUrl: https://mysecure.homes/articles/led-outdoor-lighting-guide
+  creditName: mysecure.homes
 draft: false
+title: 'Outdoor LED Lights: What They Save, How Long They Last and What to Pick'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Outdoor LEDs use about 80% less electricity than incandescent bulbs at the same brightness. Here's what their lifespan claims mean, how many lumens to look for, which colour temperature to pick and where sensor lights go.
+category: Outdoor Security
+trending: false
 ---
 
 Outdoor LED lights use [about 80% less electricity](https://www.consumerreports.org/lightbulbs/why-an-led-uses-so-little-energy-) than incandescent bulbs at the same brightness. Most are claimed to last 20,000 to 50,000 hours. They fade rather than fail, and poor heat handling shortens their useful life. Pick lumens and colour temperature for the job. Use [dusk sensors at the front, motion sensors at the rear](https://www.securedbydesign.com/the-secured-garden/the-secured-garden-security-features).

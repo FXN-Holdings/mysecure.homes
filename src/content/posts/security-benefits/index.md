@@ -1,25 +1,25 @@
 ---
-title: "Smart Home Security Benefits: What You Get, What It Costs, What to Watch"
 seo:
-  title: "Smart Home Security: Costs, Limits and Privacy"
-  description: "What a DIY smart alarm costs upfront and monthly, what works without a plan or during outages, and where monitoring, permits and privacy limits apply."
-  canonical: "https://mysecure.homes/articles/security-benefits"
-excerpt: "A DIY smart alarm costs less to buy than ADT or Vivint, and you can fit it yourself. This guide covers monthly plans, what happens during outages, where monitoring and permits apply, and the privacy trade-offs."
-category: "DIY Home Security Tips"
-date: 2026-10-04
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Smart Home Security: Costs, Limits and Privacy'
+  canonical: https://mysecure.homes/articles/security-benefits
+  description: What a DIY smart alarm costs upfront and monthly, what works without a plan or during outages, and where monitoring, permits and privacy limits apply.
+date: '2026-10-04'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Ring Alarm keypad and a Risinglink power outage alarm on a pale stone background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring Alarm keypad and a Risinglink power outage alarm on a pale stone background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/security-benefits"
-trending: false
+  creditUrl: https://mysecure.homes/articles/security-benefits
+  creditName: mysecure.homes
 draft: false
+title: 'Smart Home Security Benefits: What You Get, What It Costs, What to Watch'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: A DIY smart alarm costs less to buy than ADT or Vivint, and you can fit it yourself. This guide covers monthly plans, what happens during outages, where monitoring and permits apply, and the privacy trade-offs.
+category: DIY Home Security Tips
+trending: false
 ---
 
 A DIY smart alarm such as Ring Alarm costs less than the big alarm companies. [Security.org](https://www.security.org/home-security-systems/ring-alarm/) lists Ring Alarm bundles from $245 and professional monitoring from $19.99 a month. It says ADT and Vivint pricing runs almost double. You can install it yourself. Monitoring, cellular backup and app arming need a [paid Ring plan](https://ring.com/support/articles/y9e0e/Ring-Alarm-System-Unavailable-in-Quebec).

@@ -1,25 +1,25 @@
 ---
-title: "Best Value Home Security: What Monitoring Costs and What You Get"
 seo:
-  title: "Home Security Monitoring Costs: What You Get"
-  description: "Compare SimpliSafe and Ring monitoring costs per day, what works without a subscription, extra local fees and cancellation catches before you sign up."
-  canonical: "https://mysecure.homes/articles/value-home-security-benefits"
-excerpt: "Compare what SimpliSafe and Ring charge for monitoring, what stops working without a subscription, which local fees can be added and how to cancel cleanly."
-category: "Home Security Systems"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Home Security Monitoring Costs: What You Get'
+  canonical: https://mysecure.homes/articles/value-home-security-benefits
+  description: Compare SimpliSafe and Ring monitoring costs per day, what works without a subscription, extra local fees and cancellation catches before you sign up.
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Ring Alarm keypad and a SwitchBot motion sensor on a pale periwinkle background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring Alarm keypad and a SwitchBot motion sensor on a pale periwinkle background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/value-home-security-benefits"
-trending: false
+  creditUrl: https://mysecure.homes/articles/value-home-security-benefits
+  creditName: mysecure.homes
 draft: false
+title: 'Best Value Home Security: What Monitoring Costs and What You Get'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Compare what SimpliSafe and Ring charge for monitoring, what stops working without a subscription, which local fees can be added and how to cancel cleanly.
+category: Home Security Systems
+trending: false
 ---
 
 Best value home security means paying for the level of monitoring you'll use and no more. SimpliSafe charges [33 cents a day for self-monitoring with camera recordings](https://simplisafe.com/features-alarm-monitoring), 76 cents for police-dispatch monitoring without video and $1.10 to $2.66 a day for its Core, Pro and Pro Plus plans. Skip the subscription and features drop away: on Ring, [recorded video needs a plan](https://ring.com/support/articles/lw54x/comparing-ring-home-plans).

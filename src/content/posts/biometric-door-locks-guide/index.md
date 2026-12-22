@@ -1,25 +1,25 @@
 ---
-title: "Biometric Door Lock Safety: What a Fingerprint Lock Does and Doesn't Protect"
 seo:
-  title: "Biometric Door Lock Safety: What Fingerprint Locks Protect"
-  description: "Fingerprint locks resist kicks and drills no better than deadbolts by default. See CR lab results, lockout rules, data storage and battery backups."
-  canonical: "https://mysecure.homes/articles/biometric-door-locks-guide"
-excerpt: "Consumer Reports says smart locks are just as susceptible to forced entry as ordinary locks. Here's what a fingerprint lock does change, from data storage to lockouts and dead batteries."
-category: "Smart Locks & Entry"
-date: 2026-08-03
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Biometric Door Lock Safety: What Fingerprint Locks Protect'
+  canonical: https://mysecure.homes/articles/biometric-door-locks-guide
+  description: Fingerprint locks resist kicks and drills no better than deadbolts by default. See CR lab results, lockout rules, data storage and battery backups.
+date: '2026-08-03'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Philips fingerprint lock and a Veise fingerprint lock on a deep teal background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Philips fingerprint lock and a Veise fingerprint lock on a deep teal background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/biometric-door-locks-guide"
-trending: false
+  creditUrl: https://mysecure.homes/articles/biometric-door-locks-guide
+  creditName: mysecure.homes
 draft: false
+title: 'Biometric Door Lock Safety: What a Fingerprint Lock Does and Doesn''t Protect'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Consumer Reports says smart locks are just as susceptible to forced entry as ordinary locks. Here's what a fingerprint lock does change, from data storage to lockouts and dead batteries.
+category: Smart Locks & Entry
+trending: false
 ---
 
 A fingerprint lock isn't automatically safer than a deadbolt. Consumer Reports says smart locks are [just as susceptible to forced entry](https://www.consumerreports.org/home-garden/door-locks/buying-guide/) as ordinary locks, and they're potentially open to digital hacks as well. The scanner only changes how you unlock. Resistance to kicking, drilling and picking comes from the lock hardware and the strike plate.

@@ -1,25 +1,25 @@
 ---
-title: "Step-by-Step Guide to Installing Your Video Doorbell"
 seo:
-  title: "Easy Installation Guide for Video Doorbell Installation"
-  description: "Learn how to install your video doorbell with this comprehensive step-by-step guide. Upgrade your home security effortlessly with our easy tutorial."
-  canonical: "https://mysecure.homes/articles/step-by-step-guide-to-installing-your-video-doorbell"
-excerpt: "A Simple Guide for Setting Up Your Video Doorbell"
-category: "Doorbell Cameras"
-date: 2024-06-14
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: Easy Installation Guide for Video Doorbell Installation
+  canonical: https://mysecure.homes/articles/step-by-step-guide-to-installing-your-video-doorbell
+  description: Learn how to install your video doorbell with this comprehensive step-by-step guide. Upgrade your home security effortlessly with our easy tutorial.
+date: '2024-06-14'
 tags: []
 cover:
+  alt: A Tapo video doorbell and its plug-in chime on a pale amber gradient
   src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Tapo video doorbell and its plug-in chime on a pale amber gradient"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/step-by-step-guide-to-installing-your-video-doorbell"
-trending: false
+  creditUrl: https://mysecure.homes/articles/step-by-step-guide-to-installing-your-video-doorbell
+  creditName: mysecure.homes
 draft: false
+title: Step-by-Step Guide to Installing Your Video Doorbell
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: A Simple Guide for Setting Up Your Video Doorbell
+category: Doorbell Cameras
+trending: false
 ---
 
 <h2>Introduction to Installing a Video Doorbell</h2>

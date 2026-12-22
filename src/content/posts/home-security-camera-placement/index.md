@@ -1,25 +1,25 @@
 ---
-title: "Home Security Camera Placement: Heights, Angles, Wi-Fi and Privacy"
 seo:
-  title: "Security Camera Placement: Heights, Angles and Privacy"
-  description: "Where to mount a video doorbell, outdoor and indoor cameras: maker-recommended heights, angles, Wi-Fi signal tips and UK privacy rules for home CCTV."
-  canonical: "https://mysecure.homes/articles/home-security-camera-placement"
-excerpt: "Recommended mounting heights for video doorbells, outdoor and indoor cameras from Ring, Arlo and Google. Also covers how to aim for fewer false alerts, how to avoid glare, Wi-Fi signal checks and the UK rules if your camera records beyond your property."
-category: "Home Security Systems"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Security Camera Placement: Heights, Angles and Privacy'
+  canonical: https://mysecure.homes/articles/home-security-camera-placement
+  description: 'Where to mount a video doorbell, outdoor and indoor cameras: maker-recommended heights, angles, Wi-Fi signal tips and UK privacy rules for home CCTV.'
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Ring video doorbell, a Tapo indoor camera and an eufy solar outdoor camera on an amber background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring video doorbell, a Tapo indoor camera and an eufy solar outdoor camera on an amber background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/home-security-camera-placement"
-trending: false
+  creditUrl: https://mysecure.homes/articles/home-security-camera-placement
+  creditName: mysecure.homes
 draft: false
+title: 'Home Security Camera Placement: Heights, Angles, Wi-Fi and Privacy'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Recommended mounting heights for video doorbells, outdoor and indoor cameras from Ring, Arlo and Google. Also covers how to aim for fewer false alerts, how to avoid glare, Wi-Fi signal checks and the UK rules if your camera records beyond your property.
+category: Home Security Systems
+trending: false
 ---
 
 Mount a video doorbell [about 1.2 metres off the ground](https://ring.com/gb/en/support/articles/88ix9/Positioning-doorbells-and-security-cameras) and outdoor cameras 2.5 to 3 metres up with a 20-degree downward tilt, Ring advises. Point them at doors and the [driveway or yard](https://support.google.com/googlehome/answer/9223210?hl=en). Keep the street out of frame to [cut false alerts](https://support.ring.com/hc/en-us/articles/360035469251-Proper-Positioning-for-your-Stick-Up-Cam-Wired), and aim at your own property where you can.

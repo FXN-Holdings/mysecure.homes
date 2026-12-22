@@ -1,25 +1,25 @@
 ---
-title: "Smart Home Security Devices: Which to Buy First and What They Cost to Run"
 seo:
-  title: "Smart Home Security Devices: What to Buy and Running Costs"
-  description: "Which smart security device to buy first, what cloud storage costs per year, and how to check doorbell wiring, chimes and privacy settings."
-  canonical: "https://mysecure.homes/articles/must-have-smart-security-devices"
-excerpt: "A video doorbell can cover the front door on its own, and professional monitoring is optional for most camera buyers. Here's what storage plans, local recording, doorbell wiring and privacy settings involve before you buy."
-category: "Smart Home Technology"
-date: 2026-08-22
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Smart Home Security Devices: What to Buy and Running Costs'
+  canonical: https://mysecure.homes/articles/must-have-smart-security-devices
+  description: Which smart security device to buy first, what cloud storage costs per year, and how to check doorbell wiring, chimes and privacy settings.
+date: '2026-08-22'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A eufy 2K video doorbell, a Tapo C100 indoor camera and a Wyze Cam v4 on a soft pink background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A eufy 2K video doorbell, a Tapo C100 indoor camera and a Wyze Cam v4 on a soft pink background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/must-have-smart-security-devices"
-trending: false
+  creditUrl: https://mysecure.homes/articles/must-have-smart-security-devices
+  creditName: mysecure.homes
 draft: false
+title: 'Smart Home Security Devices: Which to Buy First and What They Cost to Run'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: A video doorbell can cover the front door on its own, and professional monitoring is optional for most camera buyers. Here's what storage plans, local recording, doorbell wiring and privacy settings involve before you buy.
+category: Smart Home Technology
+trending: false
 ---
 
 Buy the device that covers the spot you most want to watch. If that's the front door, [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) says a video doorbell does a camera's job there too, so you probably don't need both. [Security.org](https://www.security.org/security-cameras/cost/) calls professional monitoring optional for most camera buyers. Check yearly storage fees and your wiring first.

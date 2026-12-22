@@ -1,25 +1,25 @@
 ---
-title: "Video Doorbell Comparison: Which One Fits Your Door, Wiring and Budget?"
 seo:
-  title: "Video Doorbell Comparison: Wiring, Fees and Top Picks"
-  description: "Compare video doorbells by wiring, battery life, subscription costs and local storage, with reviewer picks from Nest, Philips, Blink, Ring and Arlo."
-  canonical: "https://mysecure.homes/articles/video-doorbell-comparison-find-your-perfect-match"
-excerpt: "Reviewer picks, wiring needs, battery life, subscription costs and privacy settings for Nest, Philips, Blink, Ring, Arlo, Eufy and Ecobee video doorbells."
-category: "Doorbell Cameras"
-date: 2024-06-14
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Video Doorbell Comparison: Wiring, Fees and Top Picks'
+  canonical: https://mysecure.homes/articles/video-doorbell-comparison-find-your-perfect-match
+  description: Compare video doorbells by wiring, battery life, subscription costs and local storage, with reviewer picks from Nest, Philips, Blink, Ring and Arlo.
+date: '2024-06-14'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: Nest, Arlo and Ring video doorbells side by side on a golden amber gradient
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "Nest, Arlo and Ring video doorbells side by side on a golden amber gradient"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/video-doorbell-comparison-find-your-perfect-match"
-trending: false
+  creditUrl: https://mysecure.homes/articles/video-doorbell-comparison-find-your-perfect-match
+  creditName: mysecure.homes
 draft: false
+title: 'Video Doorbell Comparison: Which One Fits Your Door, Wiring and Budget?'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Reviewer picks, wiring needs, battery life, subscription costs and privacy settings for Nest, Philips, Blink, Ring, Arlo, Eufy and Ecobee video doorbells.
+category: Doorbell Cameras
+trending: false
 ---
 
 [Tom's Guide](https://www.tomsguide.com/us/best-video-doorbells,review-4468.html) rates the Nest Doorbell (3rd gen) best overall, citing good footage and six hours of free storage. [TechRadar's](https://www.techradar.com/best/best-video-doorbells) top pick is the Philips 7000 Series. On a budget, Tom's Guide picks the Blink Battery Doorbell 2K+, which records to a microSD card without a subscription. Your wiring and tolerance for fees decide the rest.

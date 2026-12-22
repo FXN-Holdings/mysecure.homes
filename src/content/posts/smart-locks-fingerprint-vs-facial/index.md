@@ -1,25 +1,25 @@
 ---
-title: "Fingerprint or Face Recognition Smart Lock: Which Is More Secure?"
 seo:
-  title: "Fingerprint or Face Smart Lock: Which Is More Secure?"
-  description: "Fingerprint vs face recognition smart locks: what sources say about spoofing, daily accuracy, lockouts, backup entry, drill and kick tests, and cost."
-  canonical: "https://mysecure.homes/articles/smart-locks-fingerprint-vs-facial"
-excerpt: "No source tests fingerprint and face locks head to head. What the sources do show is how each type handles spoofing, daily use, lockouts and backup entry, and why kick and drill resistance matters more."
-category: "Smart Locks & Entry"
-date: 2026-08-03
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Fingerprint or Face Smart Lock: Which Is More Secure?'
+  canonical: https://mysecure.homes/articles/smart-locks-fingerprint-vs-facial
+  description: 'Fingerprint vs face recognition smart locks: what sources say about spoofing, daily accuracy, lockouts, backup entry, drill and kick tests, and cost.'
+date: '2026-08-03'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Veise fingerprint lock and a Philips fingerprint lock on a pale aqua background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Veise fingerprint lock and a Philips fingerprint lock on a pale aqua background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/smart-locks-fingerprint-vs-facial"
-trending: false
+  creditUrl: https://mysecure.homes/articles/smart-locks-fingerprint-vs-facial
+  creditName: mysecure.homes
 draft: false
+title: 'Fingerprint or Face Recognition Smart Lock: Which Is More Secure?'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: No source tests fingerprint and face locks head to head. What the sources do show is how each type handles spoofing, daily use, lockouts and backup entry, and why kick and drill resistance matters more.
+category: Smart Locks & Entry
+trending: false
 ---
 
 No source tests fingerprint and face locks head to head, so neither has a proven edge. A [reviewer couldn't fool a Lockly Visage face scanner with photos](https://www.tomsguide.com/home/smart-home/lockly-visage-smart-lock-review-facial-and-fingerprint-recognition-at-a-cost). Eufy claims its [fingerprint reader wrongly accepts 1 print in 10 million](https://service.eufy.com/article-description/Specifications-of-the-Smart-Lock-R20), but that's its own figure. The bigger worry is physical: [at least half of locks fail Consumer Reports' kick-in test](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/).

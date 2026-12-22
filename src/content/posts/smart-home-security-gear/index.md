@@ -1,25 +1,25 @@
 ---
-title: "Doorbell, Floodlight or Small Camera: Which One Goes Where?"
 seo:
-  title: "Doorbell, Floodlight or Small Camera: Which Goes Where"
-  description: "Where to put a video doorbell, floodlight camera or small camera: mounting heights, upload speeds, wifi checks, battery recording limits and UK privacy rules."
-  canonical: "https://mysecure.homes/articles/smart-home-security-gear"
-excerpt: "Where to put a video doorbell, a floodlight camera and a small camera. Covers mounting heights, upload speed, wifi checks, battery recording limits and UK privacy rules."
-category: "Smart Locks & Entry"
-date: 2026-12-02
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Doorbell, Floodlight or Small Camera: Which Goes Where'
+  canonical: https://mysecure.homes/articles/smart-home-security-gear
+  description: 'Where to put a video doorbell, floodlight camera or small camera: mounting heights, upload speeds, wifi checks, battery recording limits and UK privacy rules.'
+date: '2026-12-02'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Wyze Cam v4, a Ring Battery Doorbell Plus and a eufy C31 video doorbell on a bright aqua background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Wyze Cam v4, a Ring Battery Doorbell Plus and a eufy C31 video doorbell on a bright aqua background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/smart-home-security-gear"
-trending: false
+  creditUrl: https://mysecure.homes/articles/smart-home-security-gear
+  creditName: mysecure.homes
 draft: false
+title: 'Doorbell, Floodlight or Small Camera: Which One Goes Where?'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Where to put a video doorbell, a floodlight camera and a small camera. Covers mounting heights, upload speed, wifi checks, battery recording limits and UK privacy rules.
+category: Smart Locks & Entry
+trending: false
 ---
 
 Put a video doorbell at the front door. A floodlight camera goes where a [wired floodlight already lights the driveway or yard](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/), and a [small battery or plug-in camera](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/) suits spots where bright light is unwelcome. Before you buy, check upload speed and wifi at each mounting spot. Also check whether a battery model can record the way you need.

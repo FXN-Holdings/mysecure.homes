@@ -1,23 +1,23 @@
 ---
-title: "Boost Security with Solar Lights!"
 seo:
-  title: "Illuminate Your Home Security With Solar Lights!"
-  description: "Increase your home security with solar lights! Our Home Automation store offers a variety of options to keep your residence safe and well-lit."
-  canonical: "https://mysecure.homes/articles/solar-security-boost-lights"
-excerpt: "Illuminate Your Home with Solar Lights for Increased Security"
-category: "Outdoor Security"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: Illuminate Your Home Security With Solar Lights!
+  canonical: https://mysecure.homes/articles/solar-security-boost-lights
+  description: Increase your home security with solar lights! Our Home Automation store offers a variety of options to keep your residence safe and well-lit.
+date: '2024-06-21'
 tags: []
 cover:
+  alt: Boost Security with Solar Lights!
   src: ./cover.jpg
-  alt: "Boost Security with Solar Lights!"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/solar-security-boost-lights"
-trending: false
+  creditUrl: https://mysecure.homes/articles/solar-security-boost-lights
+  creditName: mysecure.homes
 draft: false
+title: Boost Security with Solar Lights!
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Illuminate Your Home with Solar Lights for Increased Security
+category: Outdoor Security
+trending: false
 ---
 
 <p>Are you looking to enhance the security of your property while also adding a touch of style? Look no further than solar lights! Not only do solar lights illuminate your pathways, they also serve as a cost-effective and eco-friendly solution to traditional outdoor lighting.</p>

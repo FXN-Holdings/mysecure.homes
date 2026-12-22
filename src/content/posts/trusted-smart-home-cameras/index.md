@@ -1,25 +1,25 @@
 ---
-title: "Smart Home Security Cameras You Can Trust: What to Check Before You Buy"
 seo:
-  title: "Smart Security Cameras You Can Trust: What to Check"
-  description: "Check update promises, default passwords and two-step verification before you buy a smart camera. Ring Outdoor Cam and Wyze Cam v3 compared."
-  canonical: "https://mysecure.homes/articles/trusted-smart-home-cameras"
-excerpt: "Look for three things in a camera you can trust: a stated period of security updates, no default password, and two-step verification. This guide compares the Ring Outdoor Cam with the discontinued Wyze Cam v3."
-category: "Indoor Security"
-date: 2026-08-15
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Smart Security Cameras You Can Trust: What to Check'
+  canonical: https://mysecure.homes/articles/trusted-smart-home-cameras
+  description: Check update promises, default passwords and two-step verification before you buy a smart camera. Ring Outdoor Cam and Wyze Cam v3 compared.
+date: '2026-08-15'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: An eufy solar security camera, a Tapo pan-tilt outdoor camera and a Wyze Cam v4 on an apricot background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "An eufy solar security camera, a Tapo pan-tilt outdoor camera and a Wyze Cam v4 on an apricot background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/trusted-smart-home-cameras"
-trending: false
+  creditUrl: https://mysecure.homes/articles/trusted-smart-home-cameras
+  creditName: mysecure.homes
 draft: false
+title: 'Smart Home Security Cameras You Can Trust: What to Check Before You Buy'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: 'Look for three things in a camera you can trust: a stated period of security updates, no default password, and two-step verification. This guide compares the Ring Outdoor Cam with the discontinued Wyze Cam v3.'
+category: Indoor Security
+trending: false
 ---
 
 To keep your footage private, choose a camera whose maker states how long it will get security updates, doesn't ship a default password and offers two-step verification. UK law now requires the first two. For video, Ring's Outdoor Cam records 1080p with color night vision. The Wyze Cam v3 has been discontinued, and Wyze says it won't return.

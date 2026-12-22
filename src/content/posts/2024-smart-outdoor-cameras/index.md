@@ -1,25 +1,25 @@
 ---
-title: "Best Outdoor Smart Security Cameras: What to Check Before You Buy"
 seo:
-  title: "Best Outdoor Security Cameras: What to Check First"
-  description: "IP ratings, motion range, cold-weather battery limits, subscription costs and UK CCTV rules: what to check before buying an outdoor smart camera."
-  canonical: "https://mysecure.homes/articles/2024-smart-outdoor-cameras"
-excerpt: "IP ratings, real motion range, cold-weather battery limits, subscription costs and UK CCTV rules: the checks to make before you buy an outdoor smart camera."
-category: "Outdoor Security"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Best Outdoor Security Cameras: What to Check First'
+  canonical: https://mysecure.homes/articles/2024-smart-outdoor-cameras
+  description: 'IP ratings, motion range, cold-weather battery limits, subscription costs and UK CCTV rules: what to check before buying an outdoor smart camera.'
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A eufy SoloCam S340 and a Tapo C500 pan/tilt camera on a forest green background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A eufy SoloCam S340 and a Tapo C500 pan/tilt camera on a forest green background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/2024-smart-outdoor-cameras"
-trending: false
+  creditUrl: https://mysecure.homes/articles/2024-smart-outdoor-cameras
+  creditName: mysecure.homes
 draft: false
+title: 'Best Outdoor Smart Security Cameras: What to Check Before You Buy'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: 'IP ratings, real motion range, cold-weather battery limits, subscription costs and UK CCTV rules: the checks to make before you buy an outdoor smart camera.'
+category: Outdoor Security
+trending: false
 ---
 
 For most homes, an outdoor camera rated [IP65 or higher](https://support.reolink.com/hc/en-us/articles/360006037974-Introduction-to-Reolink-Security-Cameras-IP-Waterproof-Rating/) can cope with rain, and listed motion ranges sit around [23 to 30 feet](https://kb.arlo.com/000062617/How-far-away-can-Arlo-Cameras-and-Arlo-Video-Doorbells-detect-motion). [Tom's Guide](https://www.tomsguide.com/best-picks/best-outdoor-security-cameras) picks the Google Nest Cam (battery) for most people. In [Consumer Reports' tests](https://www.consumerreports.org/home-garden/home-security-cameras/best-outdoor-security-cameras-of-the-year-a2913488128/), the Eufy SoloCam S340 and Wyze Cam v3 Pro score well. Check what works without a subscription before you buy.

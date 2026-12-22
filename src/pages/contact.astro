@@ -1,4 +1,5 @@
 ---
+import pageCopy from "./../../data/editorial/contact.json";
 // Rendered per request: the form posts back to this page, and works without JavaScript.
 export const prerender = false;
 
@@ -197,9 +198,7 @@ const structuredData = [
     >
       <div class="ph-grid">
         <div>
-          <h1 id="contact-title" class="ph-h1">
-            Get in touch.
-            <span>Pick the right subject.</span>
+          <h1 id="contact-title" class="ph-h1">{pageCopy.text001}<span>{pageCopy.text002}</span>
           </h1>
           <p class="ph-dek">
             {
@@ -210,7 +209,7 @@ const structuredData = [
           </p>
           <p class="ct-address">
             <a href={`mailto:${email}`}>{email}</a>
-            <button type="button" class="ph-btn" data-copy={email} hidden>Copy address</button>
+            <button type="button" class="ph-btn" data-copy={email} hidden>{pageCopy.text003}</button>
             <span class="sr-only" role="status" data-copy-status></span>
           </p>
         </div>
@@ -399,11 +398,8 @@ const structuredData = [
     <section id="corrections" class="ct-band" aria-labelledby="corrections-title">
       <div class="ct-correction mx-auto max-w-site px-5 sm:px-6 lg:px-10">
         <div>
-          <h2 id="corrections-title" class="ct-title">Found a mistake?</h2>
-          <p>
-            Tell us where it is and what is wrong. We review every report and correct errors
-            promptly. Three details let us check it without writing back to you first.
-          </p>
+          <h2 id="corrections-title" class="ct-title">{pageCopy.text004}</h2>
+          <p>{pageCopy.text005}</p>
           <a
             href={settings ? "/contact?topic=correction#write" : correctionHref}
             class="ph-btn is-primary">{settings ? "Report a mistake" : "Email a correction"}</a
@@ -418,7 +414,7 @@ const structuredData = [
               </div>
             )
           }
-          <div><dt>Subject</dt><dd>Correction</dd></div>
+          <div><dt>{pageCopy.text006}</dt><dd>{pageCopy.text007}</dd></div>
           {
             correctionFields.map((field) => (
               <div class="is-field">
@@ -434,10 +430,8 @@ const structuredData = [
     <section class="mx-auto max-w-site px-5 pt-16 sm:px-6 lg:px-10" aria-labelledby="faq-heading">
       <div class="grid grid-cols-1 gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.75fr)]">
         <div class="faq-intro lg:self-start">
-          <h2 id="faq-heading" class="ct-title">Before you write</h2>
-          <p class="mt-3 max-w-[24rem] text-pretty leading-relaxed text-muted-foreground">
-            Quick answers to questions about orders, prices and how the site works.
-          </p>
+          <h2 id="faq-heading" class="ct-title">{pageCopy.text008}</h2>
+          <p class="mt-3 max-w-[24rem] text-pretty leading-relaxed text-muted-foreground">{pageCopy.text009}</p>
         </div>
         <div class="faq-list divide-y divide-border border-b border-border">
           {
@@ -480,21 +474,21 @@ const structuredData = [
       class="ct-business mx-auto max-w-site px-5 pt-16 pb-20 sm:px-6 lg:px-10"
       aria-labelledby="business-title"
     >
-      <h2 id="business-title" class="ct-title">Business details</h2>
+      <h2 id="business-title" class="ct-title">{pageCopy.text010}</h2>
       <dl class="ct-details">
-        <div><dt>Operated by</dt><dd>{legal.businessName}</dd></div>
-        <div><dt>ABN</dt><dd class="tabular-nums">{legal.abn}</dd></div>
+        <div><dt>{pageCopy.text011}</dt><dd>{legal.businessName}</dd></div>
+        <div><dt>{pageCopy.text012}</dt><dd class="tabular-nums">{legal.abn}</dd></div>
         <div>
-          <dt>Postal address</dt>
+          <dt>{pageCopy.text013}</dt>
           <dd>
             <address>{legal.postalAddress.map((line) => <span>{line}</span>)}</address>
           </dd>
         </div>
         <div>
-          <dt>Policies</dt>
+          <dt>{pageCopy.text014}</dt>
           <dd>
-            <a href="/privacy" class="ct-link">Privacy Policy</a>
-            <a href="/terms" class="ct-link">Terms of Use</a>
+            <a href="/privacy" class="ct-link">{pageCopy.text015}</a>
+            <a href="/terms" class="ct-link">{pageCopy.text016}</a>
           </dd>
         </div>
       </dl>

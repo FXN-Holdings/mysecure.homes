@@ -1,25 +1,25 @@
 ---
-title: "Nest Doorbell (Battery) Review: Specs, Battery Life, Subscription and Privacy"
 seo:
-  title: "Nest Doorbell (Battery) Review: Battery, Storage, Privacy"
-  description: "Nest Doorbell (battery): free 3-hour event history, battery life at busy doors, subscription costs, no 24/7 recording, and UK privacy rules for doorbells."
-  canonical: "https://mysecure.homes/articles/nest-video-doorbell-review-a-comprehensive-look"
-excerpt: "The Nest Doorbell (battery) keeps 3 hours of event video for free, which Arlo and Ring don't offer. It can't record 24/7, has no pre-event capture and doesn't offer end-to-end encryption. Here's what that means for you."
-category: "Doorbell Cameras"
-date: 2024-06-14
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Nest Doorbell (Battery) Review: Battery, Storage, Privacy'
+  canonical: https://mysecure.homes/articles/nest-video-doorbell-review-a-comprehensive-look
+  description: 'Nest Doorbell (battery): free 3-hour event history, battery life at busy doors, subscription costs, no 24/7 recording, and UK privacy rules for doorbells.'
+date: '2024-06-14'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A white Google Nest Doorbell (battery) on an amber gradient
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A white Google Nest Doorbell (battery) on an amber gradient"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/nest-video-doorbell-review-a-comprehensive-look"
-trending: false
+  creditUrl: https://mysecure.homes/articles/nest-video-doorbell-review-a-comprehensive-look
+  creditName: mysecure.homes
 draft: false
+title: 'Nest Doorbell (Battery) Review: Specs, Battery Life, Subscription and Privacy'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: The Nest Doorbell (battery) keeps 3 hours of event video for free, which Arlo and Ring don't offer. It can't record 24/7, has no pre-event capture and doesn't offer end-to-end encryption. Here's what that means for you.
+category: Doorbell Cameras
+trending: false
 ---
 
 The Nest Doorbell (battery) suits people who want free basic recording. With no subscription it keeps [3 hours of event video](https://store.google.com/gb/product/nest_doorbell_battery_specs?hl=en-GB), and [Arlo and Ring don't offer that](https://www.consumerreports.org/video-doorbells/google-nest-doorbell-battery-review-a6223805064/). It's a poor fit if you need 24/7 recording, pre-event video, end-to-end encryption or an Alexa home. Video is HD at 960 x 1280 pixels.

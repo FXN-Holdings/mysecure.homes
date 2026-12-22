@@ -1,25 +1,25 @@
 ---
-title: "Smart Home Security and Mental Health: Setting Up a System That Doesn't Add Stress"
 seo:
-  title: "Smart Home Security and Anxiety: Set Up Without Stress"
-  description: "How to set up cameras, smart locks and lights so alerts stay useful: motion zones, schedules, camera passwords and what subscriptions cost."
-  canonical: "https://mysecure.homes/articles/smart-security-benefits"
-excerpt: "Sellers say security gear helps you rest easier. Here's what the sources actually support, and how to set up cameras, locks and lights so alerts stay useful instead of stressful."
-category: "Home Automation"
-date: 2026-09-23
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Smart Home Security and Anxiety: Set Up Without Stress'
+  canonical: https://mysecure.homes/articles/smart-security-benefits
+  description: 'How to set up cameras, smart locks and lights so alerts stay useful: motion zones, schedules, camera passwords and what subscriptions cost.'
+date: '2026-09-23'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Wyze camera, a Schlage keypad deadbolt and four colour smart bulbs on a pink-violet gradient
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Wyze camera, a Schlage keypad deadbolt and four colour smart bulbs on a pink-violet gradient"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/smart-security-benefits"
-trending: false
+  creditUrl: https://mysecure.homes/articles/smart-security-benefits
+  creditName: mysecure.homes
 draft: false
+title: 'Smart Home Security and Mental Health: Setting Up a System That Doesn''t Add Stress'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Sellers say security gear helps you rest easier. Here's what the sources actually support, and how to set up cameras, locks and lights so alerts stay useful instead of stressful.
+category: Home Automation
+trending: false
 ---
 
 A security system can give you quick ways to check on home. Whether it eases anxiety or improves sleep is a claim made by sellers such as ADT, whose [newsroom says its products help remove night-time “what ifs”](https://newsroom.adt.com/smart-home/reducing-nighttime-worries-adt-technology-that-helps-you-feel-safe-at-night). That's a company piece, not a study. Set up badly, the same system can flood you with alerts.

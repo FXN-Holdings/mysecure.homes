@@ -1,25 +1,25 @@
 ---
-title: "Is Smart Home Security Worth It? What It Does and What It Doesn't"
 seo:
-  title: "Is Smart Home Security Worth It? Pros, Limits, Risks"
-  description: "What smart cameras and alarms do and don't do, what happens in a power cut, extra monitoring fees, and the setup steps that keep hackers out."
-  canonical: "https://mysecure.homes/articles/smart-home-security-64"
-excerpt: "Smart cameras and alarms send alerts and, on a paid plan, can request emergency dispatch. They also have limits in outages and add a hacking risk. Here's what to check before you buy."
-category: "Smart Home Technology"
-date: 2026-09-23
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: Is Smart Home Security Worth It? Pros, Limits, Risks
+  canonical: https://mysecure.homes/articles/smart-home-security-64
+  description: What smart cameras and alarms do and don't do, what happens in a power cut, extra monitoring fees, and the setup steps that keep hackers out.
+date: '2026-09-23'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Ring Alarm keypad and a eufy 5-piece home alarm kit on a raspberry-pink background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Ring Alarm keypad and a eufy 5-piece home alarm kit on a raspberry-pink background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/smart-home-security-64"
-trending: false
+  creditUrl: https://mysecure.homes/articles/smart-home-security-64
+  creditName: mysecure.homes
 draft: false
+title: Is Smart Home Security Worth It? What It Does and What It Doesn't
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Smart cameras and alarms send alerts and, on a paid plan, can request emergency dispatch. They also have limits in outages and add a hacking risk. Here's what to check before you buy.
+category: Smart Home Technology
+trending: false
 ---
 
 A smart security system sends you [motion alerts](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) and, on a paid plan, can [signal a monitoring center to request emergency dispatch](https://ring.com/support/articles/d0l8m/Using-Ring-Alarm-Pro-During-Power-and-Internet-Outages). It doesn't run normally through every power cut, and a [poorly secured camera can expose live feeds](https://www.cisa.gov/news-events/alerts/2020/03/05/ncsc-releases-advisory-securing-internet-connected-cameras) to strangers. Whether it's worth buying depends on your plan and your setup habits.

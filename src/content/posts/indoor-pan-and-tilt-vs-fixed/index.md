@@ -1,25 +1,25 @@
 ---
-title: "Pan-and-Tilt vs Fixed Indoor Cameras: Which One Fits Your Room?"
 seo:
-  title: "Pan-and-Tilt vs Fixed Indoor Cameras: Which to Choose"
-  description: "Pan-tilt indoor cameras turn 360° but see one slice at a time. Fixed cameras watch one angle constantly. Compare coverage, tracking, power and privacy."
-  canonical: "https://mysecure.homes/articles/indoor-pan-and-tilt-vs-fixed"
-excerpt: "A pan-and-tilt camera can face any part of a room, but its lens only sees one slice at a time. A fixed camera never moves and watches the same angle all the time. Here's how coverage, tracking, power, privacy and security compare, using the makers' own spec pages."
-category: "Indoor Security"
-date: 2026-08-03
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Pan-and-Tilt vs Fixed Indoor Cameras: Which to Choose'
+  canonical: https://mysecure.homes/articles/indoor-pan-and-tilt-vs-fixed
+  description: Pan-tilt indoor cameras turn 360° but see one slice at a time. Fixed cameras watch one angle constantly. Compare coverage, tracking, power and privacy.
+date: '2026-08-03'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A Tapo C101 indoor camera and a black Ring Indoor Cam on a dusky terracotta background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A Tapo C101 indoor camera and a black Ring Indoor Cam on a dusky terracotta background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/indoor-pan-and-tilt-vs-fixed"
-trending: false
+  creditUrl: https://mysecure.homes/articles/indoor-pan-and-tilt-vs-fixed
+  creditName: mysecure.homes
 draft: false
+title: 'Pan-and-Tilt vs Fixed Indoor Cameras: Which One Fits Your Room?'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: A pan-and-tilt camera can face any part of a room, but its lens only sees one slice at a time. A fixed camera never moves and watches the same angle all the time. Here's how coverage, tracking, power, privacy and security compare, using the makers' own spec pages.
+category: Indoor Security
+trending: false
 ---
 
 A pan-and-tilt indoor camera can turn side to side and tilt up and down, so one camera can face any part of a room. Its lens still sees only one slice at a time. A fixed camera never moves and watches the same angle constantly. Choose pan-tilt to look around a room; choose fixed to watch one area without gaps.

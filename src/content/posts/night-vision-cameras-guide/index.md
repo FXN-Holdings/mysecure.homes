@@ -1,25 +1,25 @@
 ---
-title: "Night Vision IP Cameras: How They Work, How Far They See and How to Set Them Up"
 seo:
-  title: "Night Vision IP Cameras: How They Work and Setup Tips"
-  description: "How infrared, colour and thermal night vision cameras differ, how far they see, why footage goes grey or glary, and how to secure and position your camera."
-  canonical: "https://mysecure.homes/articles/night-vision-cameras-guide"
-excerpt: "Infrared, colour night vision or thermal? Here's how each type sees in the dark, what range to expect, how to fix glare and grey footage, and how to set up your camera securely."
-category: "Indoor Security"
-date: 2024-06-21
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Night Vision IP Cameras: How They Work and Setup Tips'
+  canonical: https://mysecure.homes/articles/night-vision-cameras-guide
+  description: How infrared, colour and thermal night vision cameras differ, how far they see, why footage goes grey or glary, and how to secure and position your camera.
+date: '2024-06-21'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A wireless outdoor camera and a Wyze Cam v4 on a coral background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A wireless outdoor camera and a Wyze Cam v4 on a coral background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/night-vision-cameras-guide"
-trending: false
+  creditUrl: https://mysecure.homes/articles/night-vision-cameras-guide
+  creditName: mysecure.homes
 draft: false
+title: 'Night Vision IP Cameras: How They Work, How Far They See and How to Set Them Up'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Infrared, colour night vision or thermal? Here's how each type sees in the dark, what range to expect, how to fix glare and grey footage, and how to set up your camera securely.
+category: Indoor Security
+trending: false
 ---
 
 Standard night vision IP cameras light the scene with their own [infrared LEDs](https://support.google.com/googlehome/answer/9249162?hl=en), so they can record in darkness. The catch is that footage turns black and white while that mode is on. Colour night vision adds a spotlight. Thermal cameras show heat instead. Range depends on the light and the model.

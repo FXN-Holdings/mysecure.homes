@@ -1,25 +1,25 @@
 ---
-title: "Wireless Home Security Cameras: What to Check Before You Buy"
 seo:
-  title: "Wireless Security Cameras: What to Check Before Buying"
-  description: "Check power, night vision, weather ratings, upload speed, subscription costs and update support before you buy a wireless security camera. Arlo and Ring compared."
-  canonical: "https://mysecure.homes/articles/must-have-wireless-security-cameras"
-excerpt: "Power, night vision, weather ratings, Wi-Fi needs, subscription costs and update support: what Arlo, Ring and the NCSC say you should check before buying a wireless camera."
-category: "Outdoor Security"
-date: 2026-08-22
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Wireless Security Cameras: What to Check Before Buying'
+  canonical: https://mysecure.homes/articles/must-have-wireless-security-cameras
+  description: Check power, night vision, weather ratings, upload speed, subscription costs and update support before you buy a wireless security camera. Arlo and Ring compared.
+date: '2026-08-22'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A eufy SoloCam S340, a Wyze Cam v4 and a wireless outdoor camera on a leaf green background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A eufy SoloCam S340, a Wyze Cam v4 and a wireless outdoor camera on a leaf green background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/must-have-wireless-security-cameras"
-trending: false
+  creditUrl: https://mysecure.homes/articles/must-have-wireless-security-cameras
+  creditName: mysecure.homes
 draft: false
+title: 'Wireless Home Security Cameras: What to Check Before You Buy'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: 'Power, night vision, weather ratings, Wi-Fi needs, subscription costs and update support: what Arlo, Ring and the NCSC say you should check before buying a wireless camera.'
+category: Outdoor Security
+trending: false
 ---
 
 A good wireless camera depends on four things: how it gets power, how well it sees, what recordings cost and how long the maker will update it. Arlo's Pro 4 is [no longer sold new](https://kb.arlo.com/000063734/Arlo-Pro-4-Spec-Sheet-VMC4041P-VMC4050P), but it still gets firmware updates. Ring's Outdoor Cam comes in [battery, plug-in and solar versions](https://ring.com/support/articles/v8qaw/Stick-Up-Cam-Battery-Solar-3rd-Generation-Information).

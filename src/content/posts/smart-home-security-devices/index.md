@@ -1,25 +1,25 @@
 ---
-title: "How to Secure Your Home's Smart Devices: Doorbells, Cameras and Locks"
 seo:
-  title: "Secure Your Smart Home Devices: Passwords, Updates, Video"
-  description: "Set up smart doorbells, cameras and locks safely: change default passwords, turn on 2SV, update firmware, cut remote access and check video encryption."
-  canonical: "https://mysecure.homes/articles/smart-home-security-devices"
-excerpt: "Smart doorbells, cameras and locks are only as safe as their settings. Here's what to change on day one, what to switch off, how video encryption works, and what to check before you buy."
-category: "Smart Home Technology"
-date: 2024-05-28
-author:
-  name: "Kritin Curtis"
-  role: "Editor"
+  title: 'Secure Your Smart Home Devices: Passwords, Updates, Video'
+  canonical: https://mysecure.homes/articles/smart-home-security-devices
+  description: 'Set up smart doorbells, cameras and locks safely: change default passwords, turn on 2SV, update firmware, cut remote access and check video encryption.'
+date: '2024-05-28'
 tags: []
 cover:
-  src: "./cover.jpg"
+  alt: A eufy E340 video doorbell, a Tapo C100 indoor camera and a Schlage keypad deadbolt on a deep berry background
+  src: ./cover.jpg
+  social: ./social.jpg
   heading: true
-  social: "./social.jpg"
-  alt: "A eufy E340 video doorbell, a Tapo C100 indoor camera and a Schlage keypad deadbolt on a deep berry background"
-  creditName: "mysecure.homes"
-  creditUrl: "https://mysecure.homes/articles/smart-home-security-devices"
-trending: false
+  creditUrl: https://mysecure.homes/articles/smart-home-security-devices
+  creditName: mysecure.homes
 draft: false
+title: 'How to Secure Your Home''s Smart Devices: Doorbells, Cameras and Locks'
+author:
+  name: Kritin Curtis
+  role: Editor
+excerpt: Smart doorbells, cameras and locks are only as safe as their settings. Here's what to change on day one, what to switch off, how video encryption works, and what to check before you buy.
+category: Smart Home Technology
+trending: false
 ---
 
 Video doorbells, cameras, smart locks and sensors are only as safe as their settings. Change any default password, [turn on 2-step verification](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home) where offered, and switch on automatic updates. Turn off remote access you don't use. Before buying, check the support end date and treat it as a ['use by' date](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home).
