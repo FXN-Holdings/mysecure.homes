@@ -3,6 +3,7 @@ import EmailLink from "@/components/EmailLink.astro";
 import pageCopy from "./../../data/editorial/privacy.json";
 import LegalPage from "@/components/LegalPage.astro";
 import { siteConfig } from "@/config/site";
+import BusinessDetails from "@/components/BusinessDetails.astro";
 import { legal } from "@/config/legal";
 
 const email = siteConfig.email;
@@ -26,12 +27,12 @@ const email = siteConfig.email;
   <p>
     {siteConfig.name} ({siteConfig.siteUrl.replace("https://", "")}{pageCopy.text002}<strong
       >{legal.businessName}</strong
-    >{pageCopy.text003}{legal.abn}{pageCopy.text004}{
+    >{pageCopy.text003}{legal.status}{pageCopy.text004}{
       legal.businessName
     }.
   </p>
   <p>{pageCopy.text005}{legal.businessName}{pageCopy.text006}<strong>{pageCopy.text007}</strong>{pageCopy.text008}<em>{pageCopy.text009}</em>{pageCopy.text010}</p>
-  <p>{pageCopy.text011}<EmailLink address={email} subject="Privacy" />{pageCopy.text012}{legal.businessName}, {legal.postalAddress.join(", ")}.
+  <p>{pageCopy.text011}<EmailLink address={email} subject="Privacy" />{pageCopy.text012}{legal.businessName} at the mailing address on this page.
   </p>
 
   <h2 id="what-we-collect">{pageCopy.text013}</h2>
@@ -204,15 +205,6 @@ const email = siteConfig.email;
   <p>{pageCopy.text122}</p>
 
   <h2 id="contact">{pageCopy.text123}</h2>
-  <address>
-    {legal.businessName}{pageCopy.text124}{legal.abn})<br />
-    {
-      legal.postalAddress.map((line) => (
-        <>
-          {line}
-          <br />
-        </>
-      ))
-    }{pageCopy.text125}<EmailLink address={email} subject="Privacy" />
-  </address>
+  <BusinessDetails />
+  <p>{pageCopy.text125}<EmailLink address={email} subject="Privacy" /></p>
 </LegalPage>

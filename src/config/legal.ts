@@ -5,9 +5,10 @@
 export const legal = {
   businessName: "FXN Holdings",
   abn: "53 274 423 748",
-  postalAddress: ["PO Box 500", "West Perth WA 6872", "Australia"],
+  status: "a business registered in Australia",
+  postalAddress: ["PO Box 500", "WEST PERTH WA 6872"],
   // Date the current versions of the legal pages took effect. Update it whenever a legal page changes in substance.
-  effectiveDate: "17 December 2026",
+  effectiveDate: "22 December 2026",
   // How long the web server keeps its access logs (nginx logrotate: 14 daily files).
   serverLogDays: 14,
 };

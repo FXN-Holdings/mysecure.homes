@@ -13,6 +13,7 @@ import SiteHeader from "@/components/SiteHeader.astro";
 import TopicTiles from "@/components/TopicTiles.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { brandLogos, logoSize } from "@/config/brandLogos";
+import BusinessDetails from "@/components/BusinessDetails.astro";
 import { legal } from "@/config/legal";
 import { siteConfig } from "@/config/site";
 import { storeLogos } from "@/config/storeLogos";
@@ -393,11 +394,8 @@ const structuredData = [
         }
         <div class="ab-company">
           <h3 class="ab-person-name">{legal.businessName}</h3>
-          <p>{pageCopy.text028}{siteConfig.name}.{" "}
-            <span class="whitespace-nowrap">{pageCopy.text029}{legal.abn}</span>, {
-              legal.postalAddress.slice(0, 2).join(", ")
-            }.
-          </p>
+          <p>{pageCopy.text028}{siteConfig.name}.</p>
+          <BusinessDetails class="my-3" />
           <a href="/contact#business" class="ab-link">{pageCopy.text030}</a>
         </div>
       </div>

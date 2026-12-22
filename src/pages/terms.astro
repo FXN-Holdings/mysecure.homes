@@ -3,6 +3,7 @@ import EmailLink from "@/components/EmailLink.astro";
 import pageCopy from "./../../data/editorial/terms.json";
 import LegalPage from "@/components/LegalPage.astro";
 import { siteConfig } from "@/config/site";
+import BusinessDetails from "@/components/BusinessDetails.astro";
 import { legal } from "@/config/legal";
 
 const email = siteConfig.email;
@@ -24,7 +25,7 @@ const email = siteConfig.email;
   <p>
     {siteConfig.name} ({siteConfig.siteUrl.replace("https://", "")}{pageCopy.text002}<strong
       >{legal.businessName}</strong
-    >{pageCopy.text003}{legal.abn}), {legal.postalAddress.join(", ")}{pageCopy.text004}<a href="/privacy">{pageCopy.text005}</a>, <a
+    >{pageCopy.text003}{legal.status}{pageCopy.text004}<a href="/privacy">{pageCopy.text005}</a>, <a
       href="/cookie-policy">{pageCopy.text006}</a
     >, <a href="/affiliate-disclosure">{pageCopy.text007}</a>{pageCopy.text008}<a href="/disclaimer"
       >{pageCopy.text009}</a
@@ -87,15 +88,6 @@ const email = siteConfig.email;
   <p>{pageCopy.text049}</p>
 
   <h2 id="contact">{pageCopy.text050}</h2>
-  <address>
-    {legal.businessName}{pageCopy.text051}{legal.abn})<br />
-    {
-      legal.postalAddress.map((line) => (
-        <>
-          {line}
-          <br />
-        </>
-      ))
-    }{pageCopy.text052}<EmailLink address={email} />
-  </address>
+  <BusinessDetails />
+  <p>{pageCopy.text052}<EmailLink address={email} /></p>
 </LegalPage>

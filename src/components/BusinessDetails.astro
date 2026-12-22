@@ -1,0 +1,29 @@
+---
+/** Business name, ABN and mailing address, each on its own line (owner, 22 Dec 2026). Values: src/config/legal.ts. */
+import { legal } from "@/config/legal";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<address class:list={["business-details", className]}>
+  <strong>{legal.businessName}</strong><br />
+  ABN {legal.abn}
+  <span class="business-mail">Mailing Address:</span>
+  {legal.postalAddress.map((line) => <span>{line}</span>)}
+</address>
+
+<style>
+  .business-details {
+    font-style: normal;
+  }
+  .business-details span {
+    display: block;
+  }
+  .business-details .business-mail {
+    margin-top: 0.75em;
+  }
+</style>
