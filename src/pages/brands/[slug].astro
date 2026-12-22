@@ -302,6 +302,7 @@ const faqTitle = profile
   : `Common questions about ${brand.name}`;
 const manualsTitle = profile?.manualsTitle ?? `${brand.name} manuals and setup guides`;
 
+const entries = products.map(p => ({name: p.title, path: `/products/${p.slug}`}));
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -363,7 +364,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
   title={title}
   description={description}
   seoCanonical={pageLabel ? `${brandUrl}?page=${page}` : undefined}
-  structuredData={structuredData}
+  structuredData={entries.length ? [structuredData, { "@context": "https://schema.org", "@type": "ItemList", itemListElement: entries.map((entry, i) => ({ "@type": "ListItem", position: i + 1, name: entry.name, url: new URL(entry.path, siteConfig.siteUrl).href })) }] : structuredData}
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">

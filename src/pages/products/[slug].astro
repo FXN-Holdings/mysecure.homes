@@ -374,7 +374,7 @@ const productSchema = {
   title={searchTitle}
   description={description}
   structuredData={productSchema.offers ? productSchema : undefined}
-  noindex={product.noindex === 1}
+  noindex={product.noindex === 1 ? "follow" : false}
 >
   <SiteHeader posts={allPosts} />
 

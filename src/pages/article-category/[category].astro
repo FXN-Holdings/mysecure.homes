@@ -130,6 +130,7 @@ const categoryUrl = new URL(
   `/article-category/${categorySlug(cat)}`,
   siteConfig.siteUrl,
 ).toString();
+const entries = guides.map(g => ({name: g.post.data.title, path: `/articles/${postSlug(g.post)}`}));
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -151,7 +152,7 @@ const closestTopic = hub.closest?.topic;
   title={title}
   exactTitle={Boolean(categorySeo[cat]?.title)}
   description={description}
-  structuredData={structuredData}
+  structuredData={entries.length ? [structuredData, { "@context": "https://schema.org", "@type": "ItemList", itemListElement: entries.map((entry, i) => ({ "@type": "ListItem", position: i + 1, name: entry.name, url: new URL(entry.path, siteConfig.siteUrl).href })) }] : structuredData}
   noindex={isEmpty ? "follow" : false}
 >
   <SiteHeader posts={allPosts} />

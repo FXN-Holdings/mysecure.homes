@@ -117,6 +117,7 @@ const tasks = categoryTasks.flatMap(({ task, slug }) => {
     : [];
 });
 
+const entries = groups.map(g => ({name: g.title, path: `/categories/${g.slug}`}));
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -135,7 +136,7 @@ const structuredData = {
 <BaseLayout
   title="Product Categories"
   description={`Every smart home security category on ${siteConfig.name}: cameras, video doorbells, smart locks, alarms, sensors, lighting and more, with prices compared across stores.`}
-  structuredData={structuredData}
+  structuredData={entries.length ? [structuredData, { "@context": "https://schema.org", "@type": "ItemList", itemListElement: entries.map((entry, i) => ({ "@type": "ListItem", position: i + 1, name: entry.name, url: new URL(entry.path, siteConfig.siteUrl).href })) }] : structuredData}
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">

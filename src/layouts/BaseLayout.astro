@@ -60,11 +60,14 @@ const defaultStructuredData = {
     url: siteConfig.siteUrl,
     logo: {
       "@type": "ImageObject",
-      url: new URL(siteConfig.socialImage, siteConfig.siteUrl).toString(),
+      url: new URL("/logo.png", siteConfig.siteUrl).toString(),
     },
   },
 };
-const schema = structuredData ?? defaultStructuredData;
+const schema = structuredData ?? (Astro.url.pathname === "/" ? [
+  { ...defaultStructuredData, publisher: { "@id": siteConfig.siteUrl + "/#organization" } },
+  { "@context": "https://schema.org", ...defaultStructuredData.publisher, "@id": siteConfig.siteUrl + "/#organization", email: siteConfig.email },
+] : defaultStructuredData);
 
 // Optional: renders nothing once the file is deleted.
 const BuyButton = Object.values(
