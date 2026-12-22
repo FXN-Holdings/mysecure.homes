@@ -26,6 +26,8 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "content:sync": "if [ -f /opt/projects/strapi.fxnstudio.com/scripts/hubs/build-sync.sh ]; then bash /opt/projects/strapi.fxnstudio.com/scripts/hubs/build-sync.sh; else echo Using checked-in editorial snapshot; fi",
+    "prebuild": "npm run content:sync",
     "build": "astro build && node scripts/r2-rewrite.mjs",
     "media:upload": "node scripts/r2/upload.mjs",
     "check": "astro check",
