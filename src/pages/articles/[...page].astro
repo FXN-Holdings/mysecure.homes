@@ -15,6 +15,7 @@ import {
   categoryAccent,
   categoryDescriptions,
   formatDate,
+  getReadMinutes,
   postHref,
   postSlug,
   visiblePosts,
@@ -480,8 +481,25 @@ const structuredData: Record<string, unknown>[] = [
         }
       </div>
       <div class="grid-cards grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-        {page.data.map((post, index) => <LockupCard post={post} eager={!isFirst && index < 4} />)}
+        {page.data.map((post, index) => <LockupCard post={post} priority={!isFirst && index === 0} eager={!isFirst && index < 4} />)}
       </div>
+      {!isFirst && page.data.length > 0 && (
+        <div class="mt-10 max-w-3xl">
+          <h3 class="font-display text-xl font-bold">Which guide can I read first?</h3>
+          {[...page.data].sort((a,b) => getReadMinutes(a)-getReadMinutes(b)).slice(0,1).map((post) => (
+            <p class="mt-3 leading-relaxed">
+              The shortest read on this page is <a class="underline" href={postHref(post)}>{post.data.title}</a> ({getReadMinutes(post)} min). {post.data.excerpt}
+            </p>
+          ))}
+          <h3 class="mt-4 font-display text-lg font-bold">Where can I find related guides?</h3>
+          <ul class="mt-2 flex flex-wrap gap-4">
+            {[...new Set(page.data.map((post) => post.data.category))].map((topic) => (
+              <li><a class="story-link" href={`/article-category/${categorySlugs[topic]}`}>{topic}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+
 
       <div
         class="mt-10 flex items-center justify-between gap-4 border-t border-border pt-6 text-[13px] text-muted-foreground"

@@ -8,9 +8,10 @@ interface Props {
   variant?: "hero" | "lead" | "medium" | "horizontal" | "feedRow" | "ranked" | "editor";
   rank?: number;
   eager?: boolean;
+  priority?: boolean;
 }
 
-const { post, variant = "medium", rank, eager = false } = Astro.props;
+const { post, variant = "medium", rank, eager = false, priority = false } = Astro.props;
 const href = postHref(post);
 const data = post.data;
 const image = data.cover;
@@ -92,6 +93,7 @@ const imageLoading = eager ? "eager" : "lazy";
           alt={image.alt}
           widths={[360, 480, 720, 960]}
           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          fetchpriority={priority ? "high" : undefined}
           loading={imageLoading}
           decoding="async"
           class="h-full w-full object-cover"

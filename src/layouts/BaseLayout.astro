@@ -89,6 +89,9 @@ const BuyButton = Object.values(
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonical} />
+    {(/^\/(articles\/\d+|authors\/[^/]+)\/?$/.test(Astro.url.pathname)) && (
+      <link rel="preconnect" href="https://media.mysecure.homes" />
+    )}
     <Analytics />
     {ads && <AdSense />}
     <link

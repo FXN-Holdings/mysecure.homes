@@ -4,6 +4,7 @@ export const prerender = false;
 import { db } from "@/lib/db";
 import { productImage, productSrcset } from "@/lib/product-image";
 import { getCollection } from "astro:content";
+import CatalogComparison from "@/components/CatalogComparison.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -175,8 +176,6 @@ const withParams = (edit: (p: URLSearchParams) => void) => {
   edit(p);
   return listHref(p);
 };
-const sortHref = (value: string) =>
-  withParams((p) => (value === "title" ? p.delete("sort") : p.set("sort", value)));
 const removeHref = (key: string, value: string) =>
   withParams((p) => {
     const kept = p.getAll(key).filter((v) => v !== value);
@@ -752,13 +751,15 @@ const structuredData: Record<string, unknown>[] = [
               >
             </summary>
             <div class="tb-panel sm:w-60">
+              <form method="get" action="/all-products#products">
+              {categorySlugs.map((value) => <input type="hidden" name="category" value={value} />)}
+              {brandSlugs.map((value) => <input type="hidden" name="brand" value={value} />)}
               <ul class="tb-list">
                 {
                   sortOptions.map((opt) => (
                     <li>
-                      <a
-                        href={sortHref(opt.value)}
-                        class="tb-option"
+                      <button type="submit" name="sort" value={opt.value}
+                        class="tb-option w-full text-left"
                         aria-current={opt.value === currentSort.value ? "true" : undefined}
                       >
                         <span class="min-w-0 flex-1">{opt.label}</span>
@@ -777,11 +778,12 @@ const structuredData: Record<string, unknown>[] = [
                             <path d="M3.5 8.5l3 3 6-7" />
                           </svg>
                         )}
-                      </a>
+                      </button>
                     </li>
                   ))
                 }
               </ul>
+              </form>
             </div>
           </details>
 
@@ -1178,6 +1180,7 @@ const structuredData: Record<string, unknown>[] = [
         </section>
       )
     }
+    {page === totalPages && products.length < 10 && <CatalogComparison products={products} />}
   </main>
   <SiteFooter />
 </BaseLayout>

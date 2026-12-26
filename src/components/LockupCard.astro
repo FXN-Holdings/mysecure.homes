@@ -17,8 +17,9 @@ import {
 interface Props {
   post: Post;
   eager?: boolean;
+  priority?: boolean;
 }
-const { post, eager = false } = Astro.props;
+const { post, eager = false, priority = false } = Astro.props;
 const { lockup, lockupWidth, tone } = cardLockup(post);
 const frame = coverFrameStyle(post, 3 / 2, 0.5, 0.46);
 const teaser = post.data.cover.heading ? getGuideHeadings(post, 1)[0] : undefined;
@@ -32,7 +33,7 @@ const loading = eager ? "eager" : "lazy";
       lockup ? (
         <>
           <Image src={post.data.cover.src} data-cover-heading="" position="right" alt={post.data.cover.alt}
-            width={800} height={533} class="h-full w-full object-cover" loading={loading} />
+            width={800} height={533} class="h-full w-full object-cover" loading={loading} fetchpriority={priority ? "high" : undefined} />
           <div class="nh-lockup" data-tone={tone} style={`--lockup-w:${lockupWidth}%`} aria-hidden="true">
             <p class="nh-lockup-lead">{lockup.lead}</p>
             <p class="nh-lockup-head"><span>{lockup.light}</span> <strong>{lockup.bold}</strong></p>
@@ -41,10 +42,10 @@ const loading = eager ? "eager" : "lazy";
         </>
       ) : frame ? (
         <Image src={post.data.cover.src} alt={post.data.cover.alt} style={frame}
-          widths={[480, 800]} sizes="(min-width: 1024px) 19rem, (min-width: 640px) 50vw, 100vw" class="lc-framed" loading={loading} />
+          widths={[480, 800]} sizes="(min-width: 1024px) 19rem, (min-width: 640px) 50vw, 100vw" class="lc-framed" loading={loading} fetchpriority={priority ? "high" : undefined} />
       ) : (
         <Image src={post.data.cover.src} alt={post.data.cover.alt}
-          width={480} height={320} class="h-full w-full object-cover" loading={loading} />
+          width={480} height={320} class="h-full w-full object-cover" loading={loading} fetchpriority={priority ? "high" : undefined} />
       )
     }
     {!lockup && <span class="lc-pill">{post.data.category}</span>}

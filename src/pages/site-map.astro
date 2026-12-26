@@ -24,8 +24,8 @@ const topics = categories
     posts: allPosts
       .filter((post) => post.data.category === category)
       .sort((a, b) => a.data.title.localeCompare(b.data.title)),
-  }))
-  .filter((topic) => topic.posts.length > 0);
+  }));
+const relatedTopics = topics.filter((topic) => !topic.posts.length);
 
 interface ProductRow {
   slug: string;
@@ -141,7 +141,7 @@ const structuredData = {
         <h2 id="pages-title">Pages</h2>
         <div class="sm-groups">
           <div>
-            <h3>Main pages</h3>
+            <h3>Where should I start?</h3>
             <ul>
               {mainPages.map((page) => <li><a href={page.href}>{page.label}</a></li>)}
             </ul>
@@ -163,8 +163,16 @@ const structuredData = {
 
       <section class="sm-section" id="guides" aria-labelledby="guides-title">
         <h2 id="guides-title">Guides</h2>
+        {relatedTopics.length > 0 && (
+          <div class="sm-topic">
+            <h3>Looking for related guides?</h3>
+            <ul class="sm-columns">
+              {relatedTopics.map((topic) => <li><a href={topic.href}>{topic.title}</a></li>)}
+            </ul>
+          </div>
+        )}
         {
-          topics.map((topic) => (
+          topics.filter((topic) => topic.posts.length).map((topic) => (
             <div class="sm-topic">
               <h3>
                 <a href={topic.href}>{topic.title}</a>
@@ -183,6 +191,10 @@ const structuredData = {
 
       <section class="sm-section" id="products" aria-labelledby="products-title">
         <h2 id="products-title">Products</h2>
+        <p class="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
+          Browse {products.length} product listings by category. If you have a model number,
+          use Find in your browser to locate it on this page or open a brand to compare its range.
+        </p>
         {
           departments.map((department) => (
             <div class="sm-topic">

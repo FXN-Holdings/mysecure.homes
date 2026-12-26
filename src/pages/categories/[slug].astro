@@ -3,6 +3,7 @@ export const prerender = false;
 
 import { db } from "@/lib/db";
 import { getCollection } from "astro:content";
+import CatalogComparison from "@/components/CatalogComparison.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -135,14 +136,6 @@ if (totalPages > 0 && page > totalPages) {
   return Astro.redirect(`/categories/${category.slug}${qs ? `?${qs}` : ""}`, 301);
 }
 
-const filterHref = (key: string, value: string) => {
-  const p = new URLSearchParams(url.searchParams);
-  if (value) p.set(key, value);
-  else p.delete(key);
-  p.delete("page");
-  const qs = p.toString();
-  return `/categories/${category.slug}${qs ? `?${qs}` : ""}`;
-};
 const pageHref = (n: number) => {
   const p = new URLSearchParams(url.searchParams);
   if (n > 1) p.set("page", String(n));
@@ -323,6 +316,8 @@ const structuredData = {
 
         <div class="mt-8">
           <h2 class="eyebrow mb-3 text-muted-foreground">Sort by</h2>
+          <form method="get" action={`/categories/${category.slug}`}>
+          {brandSlugs.map((value) => <input type="hidden" name="brand" value={value} />)}
           <ul class="space-y-0.5 text-sm">
             {
               [
@@ -332,8 +327,7 @@ const structuredData = {
                 { value: "newest", label: "Newest first" },
               ].map((opt) => (
                 <li>
-                  <a
-                    href={filterHref("sort", opt.value)}
+                  <button type="submit" name="sort" value={opt.value}
                     class:list={[
                       "block border-l-2 py-1.5 pl-3 transition-colors",
                       sort === opt.value
@@ -343,11 +337,12 @@ const structuredData = {
                     aria-current={sort === opt.value ? "page" : undefined}
                   >
                     {opt.label}
-                  </a>
+                  </button>
                 </li>
               ))
             }
           </ul>
+          </form>
         </div>
       </aside>
 
@@ -404,6 +399,7 @@ const structuredData = {
         }
       </div>
     </div>
+    <CatalogComparison products={products} category={category.slug} />
   </main>
   <SiteFooter />
 </BaseLayout>

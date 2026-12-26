@@ -7,6 +7,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { siteConfig } from "@/config/site";
 import {
   authorHref,
+  categorySlug,
   getAuthorBySlug,
   getAuthors,
   visiblePosts,
@@ -101,8 +102,15 @@ const structuredData = {
         >
       </div>
       <div class="grid-cards col-rules-3 grid gap-x-8 gap-y-10 md:grid-cols-3">
-        {author.posts.map((post, index) => <PostCard post={post} eager={index < 6} />)}
+        {author.posts.map((post, index) => <PostCard post={post} priority={index === 0} eager={index < 3} />)}
       </div>
+      <h3 class="mt-10 mb-3 font-display text-lg font-bold">Which topics does {author.name} cover?</h3>
+      <ul class="mb-8 flex flex-wrap gap-4">
+        {[...new Set(author.posts.map((post) => post.data.category))].map((topic) => (
+          <li><a class="story-link" href={`/article-category/${categorySlug(topic)}`}>{topic} ({author.posts.filter((post) => post.data.category === topic).length})</a></li>
+        ))}
+      </ul>
+
     </section>
   </main>
   <SiteFooter />

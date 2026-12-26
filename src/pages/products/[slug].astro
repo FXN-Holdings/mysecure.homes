@@ -234,9 +234,12 @@ const searchTitle =
       ? title + " | Specs"
       : title
     : title;
-const description =
+const summary =
   product.description ??
   `Buy ${product.title} at the best price. Compare offers and find the best deal.`;
+const description = summary.length < 120 && summary.length >= 86
+  ? summary + " Compare specs and retailer prices."
+  : summary;
 // brand_id is unset for some catalog items; only use a brand name already recognized in our
 // own brands table, matched against the product's own title, never a brand invented here.
 const brandName =
@@ -368,12 +371,12 @@ const productSchema = {
 ---
 
 {
-  /* Google requires offers, review or aggregateRating on a Product: without a price, the page keeps the site schema. */
+  /* Unconfirmed catalog entries link to store searches. They have no verified product offer. */
 }
 <BaseLayout
   title={searchTitle}
   description={description}
-  structuredData={productSchema.offers ? productSchema : undefined}
+  structuredData={product.noindex !== 1 && productSchema.offers ? productSchema : undefined}
   noindex={product.noindex === 1 ? "follow" : false}
 >
   <SiteHeader posts={allPosts} />

@@ -3,6 +3,7 @@ export const prerender = false;
 
 import { db } from "@/lib/db";
 import { getCollection } from "astro:content";
+import CatalogComparison from "@/components/CatalogComparison.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -711,6 +712,7 @@ const allPosts = visiblePosts(await getCollection("posts"));
         </section>
       )
     }
+    {page > 1 && <CatalogComparison products={products} />}
   </main>
   <SiteFooter />
 </BaseLayout>
