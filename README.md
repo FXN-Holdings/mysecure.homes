@@ -27,7 +27,7 @@ export data at all.
 | Framework | **Astro 7 + Tailwind 4** — the `semnal` theme from [`FXN-Holdings/XOCO-Themes`](https://github.com/FXN-Holdings/XOCO-Themes/tree/main/themes/semnal) |
 | Output | Articles and pages built ahead; product, brand and category pages rendered by the Node server |
 | Hosting | **Our own server** (see below), not Cloudflare Pages |
-| Product data | **Directus** (`directus.fxnstudio.com`), exported to `data/catalog.json`; the former AtroPIM copy is frozen |
+| Product data | **Strapi** publishes approved exports to `data/catalog.live.json`. The bundled catalog seeds new installations. |
 | Forms | Pages Function + Resend |
 
 ---
@@ -48,7 +48,7 @@ host answers it locally, but the subdomain is effectively retired now that the m
   disabled and `/opt/sites/mysecure.homes` is left on disk as a cold copy. `.env.local`, `data/` (including
   `catalog.live.json`) and `/opt/media/mysecure.homes` came across; `node_modules` and the build directories did not.
 - Deploy: commit, then `./deploy.sh` (builds aside, swaps, rolls back if the site does not answer). Pushing does not deploy.
-- Offers and prices: Crontab UI runs `prices-mysecure-daily.sh --run` daily at 05:00 UTC for eBay and Walmart through the eBay Browse and Impact APIs. It runs `prices-mysecure.sh --run` on Tuesdays at 06:00 UTC for other supported retailer pages. Both leave Amazon unchanged, guard large changes, save approved offers to Strapi, re-export the MySecure channel, commit and push `data/catalog.json`, then publish `data/catalog.live.json` without rebuilding. Use `--plan` for offline counts or `--preview` as root to check prices without publishing. A third job, `prices-mysecure-sync.sh --run`, publishes mapped Strapi product and offer edits every ten minutes. All three scripts and their README are in `/opt/projects/crontab.fxnstudio.com/scripts/`. Never edit the catalog by hand.
+- Offers and prices: Crontab UI runs `prices-mysecure-daily.sh --run` daily at 05:00 UTC for eBay and Walmart through the eBay Browse and Impact APIs. It runs `prices-mysecure.sh --run` on Tuesdays at 06:00 UTC for other supported retailer pages. Both leave Amazon unchanged, guard large changes, save approved offers to Strapi, re-export the MySecure channel, publish `data/catalog.live.json` without rebuilding. Deploys preserve live data. Back up the live catalog and its .history file together. Charts refresh on the next build. Use `--plan` for offline counts or `--preview` as root to check prices without publishing. A third job, `prices-mysecure-sync.sh --run`, publishes mapped Strapi product and offer edits every ten minutes. All three scripts and their README are in `/opt/projects/crontab.fxnstudio.com/scripts/`. Never edit the catalog by hand.
 - Merged and hidden product pages (9 Dec 2026): duplicates of one product get a 301 to the page kept, and products nobody could confirm are `noindex` and left out of the sitemap. Both lists live in `/opt/projects/pim.fxnstudio.com/sync/config/mysecure-pages.json`; remove a line there and re-export to undo it.
 - `src/lib/db.ts` loads that file into an in-memory SQLite database with the same calls as D1, so page queries work unchanged.
 - Article covers are at most 1600px wide (JPG for photos): Astro serves the original as the `<img src>` fallback, so a larger cover is sent whole. Titles get " | MySecure.Homes" only when they fit in 60 characters; titles kept from the old site (`seo.title`, category SEO titles, the home page) are used as they are.

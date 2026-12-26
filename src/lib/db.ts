@@ -1,14 +1,11 @@
 /**
  * The product tables (schema.sql), held in memory.
- * data/catalog.json is written from Directus by pim.fxnstudio.com sync/bin/export-mysecure.mjs --from-directus (since 10 Dec 2026). Do not edit it by hand.
+ * Strapi publishes guarded updates to the live catalog. Deployments seed missing data only.
  * `db` has the same prepare().bind().first()/all() calls as Cloudflare D1, so the pages' queries did not change.
  *
  * Live catalog (11 Dec 2026): new prices and offers go live without a rebuild. The build bundles data/catalog.json as a
  * fallback; at runtime the server uses data/catalog.live.json when it exists (CATALOG_LIVE_FILE overrides the path),
- * checks it at most every RECHECK_MS and rebuilds the tables when it changes. Only the published copy is read, never
- * data/catalog.json itself: the weekly Crontab UI price job writes catalog.live.json after the
- * price guard passed and the export is committed, and deploy.sh writes it with each deploy. A file that does not parse
- * is ignored and the last good catalog stays.
+ * checks it at most every RECHECK_MS and rebuilds the tables when it changes. Invalid files leave the last good copy in use.
  */
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { readFileSync, statSync } from "node:fs";
@@ -64,7 +61,10 @@ function buildTables(catalog: Catalog) {
       table
     ]) {
       if (table === "products" && typeof row.slug === "string" && overriddenImageUrl[row.slug]) {
-        row = { ...row, image_url: `https://media.mysecure.homes${overriddenImageUrl[row.slug].path}` };
+        row = {
+          ...row,
+          image_url: `https://media.mysecure.homes${overriddenImageUrl[row.slug].path}`,
+        };
       }
       insert.run(...columns.map((c) => row[c] ?? null));
     }

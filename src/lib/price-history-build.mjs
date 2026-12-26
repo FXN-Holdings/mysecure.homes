@@ -1,14 +1,12 @@
 // @ts-check
-// Runs at build time (astro.config.mjs). Price history from this repo's own published data/catalog.json versions:
+// Accumulate approved live prices for the chart bundled by Astro.
 // - A point is the lowest price listed on a day that a store price was really checked (`checked_at`), not the commit day.
 // - Amazon is left out: its affiliate terms restrict showing price history, and the price check never updates its prices.
-import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 /** @typedef {{ date: string, price: number, store: string }} PricePoint */
 /** @typedef {{ product_id: number, retailer: string, price: number | null, checked_at: string }} Link */
 
-const FILE = "data/catalog.json";
 const DAYS = 90;
 const DAY = 864e5;
 // Past prices that came from a wrong store link: product slug -> last day to leave out of the chart.
@@ -20,21 +18,15 @@ const WRONG_UNTIL = {
 
 /** @param {URL} root @returns {Record<string, PricePoint[]>} product slug -> points, oldest first */
 export function buildPriceHistory(root) {
-  /** @param {string[]} args */
-  const git = (...args) =>
-    execFileSync("git", args, { cwd: root, maxBuffer: 2 ** 28, encoding: "utf8" });
-  /** @type {string[]} */
-  let versions = [];
-  try {
-    versions = git("log", "--reverse", `--since=${DAYS}.days`, "--format=%H", "--", FILE)
-      .split("\n")
-      .filter(Boolean);
-  } catch {
-    console.warn("[price-history] no Git history here: only today's prices are used");
-  }
-
-  /** @type {Map<string, Map<string, PricePoint>>} */
-  const bySlug = new Map();
+  const history = new URL("data/catalog.live.json.history", root);
+  /** @type {Record<string, PricePoint[]>} */
+  const previous = existsSync(history) ? JSON.parse(readFileSync(history, "utf8")) : {};
+  const bySlug = new Map(
+    Object.entries(previous).map(([slug, points]) => [
+      slug,
+      new Map(points.map((p) => [p.date, p])),
+    ]),
+  );
   /** @param {string} text */
   const add = (text) => {
     /** @type {{ products: { id: number, slug: string }[], direct_links: Link[] }} */
@@ -49,7 +41,11 @@ export function buildPriceHistory(root) {
       groups.set(slug, [...(groups.get(slug) ?? []), link]);
     }
     for (const [slug, links] of groups) {
-      const date = links.map((l) => l.checked_at).sort().at(-1) ?? "";
+      const date =
+        links
+          .map((l) => l.checked_at)
+          .sort()
+          .at(-1) ?? "";
       // The product page also drops prices after 30 days.
       const low = links
         .filter((l) => Date.parse(date) - Date.parse(l.checked_at) <= 30 * DAY)
@@ -59,8 +55,8 @@ export function buildPriceHistory(root) {
       bySlug.set(slug, days);
     }
   };
-  for (const sha of versions) add(git("show", `${sha}:${FILE}`));
-  add(readFileSync(new URL(FILE, root), "utf8"));
+  const live = new URL("data/catalog.live.json", root);
+  add(readFileSync(existsSync(live) ? live : new URL("data/catalog.json", root), "utf8"));
 
   const since = new Date(Date.now() - DAYS * DAY).toISOString().slice(0, 10);
   return Object.fromEntries(

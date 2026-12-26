@@ -1,13 +1,34 @@
 #!/usr/bin/env bash
-# Publish data/catalog.json to data/catalog.live.json, the copy the running server reads (src/lib/db.ts reloads it
-# within ~15 s, no rebuild). Atomic: the server never sees a half-written file. Run only after the price guard passed:
-# by deploy.sh with each deploy, and by the weekly Crontab UI price job after it commits the export.
-#   --keep-prev   also keep the replaced copy as data/catalog.live.json.prev (deploy.sh rolls back to it)
+# Deployments only seed a missing catalog. The Strapi runner supplies a guarded export.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-node -e 'const c=JSON.parse(require("fs").readFileSync("data/catalog.json","utf8")); if(!c.products?.length) process.exit(1)' \
-  || { echo "data/catalog.json does not parse or has no products: not published" >&2; exit 1; }
-[ "${1:-}" = "--keep-prev" ] && [ -f data/catalog.live.json ] && cp -p data/catalog.live.json data/catalog.live.json.prev
-cp data/catalog.json data/catalog.live.json.tmp
-mv -f data/catalog.live.json.tmp data/catalog.live.json
-echo "published data/catalog.live.json ($(git log -1 --format=%h -- data/catalog.json 2>/dev/null || echo uncommitted))"
+live=data/catalog.live.json
+source=data/catalog.json
+if (( $# == 0 )); then
+  [[ ! -f $live ]] || exit 0
+elif [[ $# == 2 && $1 == --from ]]; then
+  source=$2
+else
+  exit 2
+fi
+tmp=$(mktemp "$live.stage-XXXXXXXX")
+trap 'rm -f "$tmp" "$tmp.history"' EXIT
+install -m 644 "$source" "$tmp"
+node -e 'const c=JSON.parse(require("fs").readFileSync(process.argv[1])); if(!c.products?.length || !Array.isArray(c.direct_links)) process.exit(1)' "$tmp"
+if [[ ! -f $live ]]; then
+  ln "$tmp" "$live"
+  exit 0
+fi
+cp -p "$live" "$live.prev"
+mv -f "$tmp" "$live"
+if ! (cmp "$source" "$live" &&
+  node --input-type=module -e '
+    import {buildPriceHistory} from "./src/lib/price-history-build.mjs"
+    console.log(JSON.stringify(buildPriceHistory(new URL(".", import.meta.url))))
+  ' > "$tmp.history" &&
+  curl -fsS --max-time 20 -o /dev/null http://127.0.0.1:3015/all-products &&
+  mv -f "$tmp.history" "$live.history"); then
+  mv -f "$live.prev" "$live"
+  echo 'Publication failed. Restored previous live catalog.' >&2
+  exit 1
+fi

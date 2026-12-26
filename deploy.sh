@@ -57,8 +57,8 @@ fi
 rm -rf dist-prev
 [ -d dist ] && mv dist dist-prev
 mv dist-new dist
-# The running server reads data/catalog.live.json (src/lib/db.ts): publish the catalog this build was made from.
-scripts/publish-live-catalog.sh --keep-prev
+# Preserve Strapi updates across releases.
+scripts/publish-live-catalog.sh
 systemctl restart mysecure-homes.service
 
 for _ in $(seq 1 20); do
@@ -71,7 +71,6 @@ done
 echo "site did not return 200 after restart -- rolling back to the previous build" >&2
 if [ -d dist-prev ]; then
   rm -rf dist-failed; mv dist dist-failed; mv dist-prev dist
-  [ -f data/catalog.live.json.prev ] && mv -f data/catalog.live.json.prev data/catalog.live.json
   systemctl restart mysecure-homes.service
   echo "rolled back; the failed build is in dist-failed. Check: journalctl -u mysecure-homes -n 50 / /var/log/mysecure-homes.log" >&2
 fi
