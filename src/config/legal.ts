@@ -1,5 +1,5 @@
 /**
- * The business behind the site, as shown on the legal pages, the contact page and the footer.
+ * The business behind the site, as shown on the legal, contact and about pages.
  * Change it here only: every page reads these values.
  */
 export const legal = {

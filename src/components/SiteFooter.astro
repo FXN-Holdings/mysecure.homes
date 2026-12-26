@@ -1,8 +1,6 @@
 ---
 import { getCollection } from "astro:content";
 import { siteConfig } from "@/config/site";
-import BusinessDetails from "@/components/BusinessDetails.astro";
-import { legal } from "@/config/legal";
 import { productCategories } from "@/config/productCategories";
 import {
   byNewest,
@@ -172,10 +170,7 @@ const external = (href: string) => href.startsWith("http");
         labelled and never decide what we write. Our guides are general information, not electrical or legal advice.
       </p>
       <div class="sf-legalline">
-        <div>
-          <BusinessDetails class="sf-business" />
-          <p>© {new Date().getFullYear()} {siteConfig.name}. Operated by {legal.businessName}, {legal.status}.</p>
-        </div>
+        <p>© {new Date().getFullYear()} {siteConfig.name}.</p>
         <a href="#top" class="sf-top-link">
           Back to top
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
@@ -473,10 +468,6 @@ const external = (href: string) => href.startsWith("http");
       justify-content: space-between;
       gap: 2rem;
     }
-  }
-
-  .sf-legalline :global(.sf-business) {
-    margin-bottom: 1rem;
   }
 
   .sf-top-link {
