@@ -5,7 +5,7 @@ import SiteHeader from "@/components/SiteHeader.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { visiblePosts } from "@/lib/posts";
-import checklistCover from "@/content/posts/secure-your-home-checklist/cover.jpg";
+import entryPhoto from "@/assets/preview-entry.webp";
 import cameraCover from "@/content/posts/home-security-camera-placement/cover.jpg";
 import doorbellCover from "@/content/posts/wired-vs-battery-video-doorbells/cover.jpg";
 import storageCover from "@/content/posts/best-local-storage-for-ip-cameras/cover.jpg";
@@ -27,11 +27,29 @@ const categories = [
   <SiteHeader posts={posts} />
   <main id="content" class="home">
     <section class="hero">
-      <Image src={checklistCover} alt="" widths={[640, 960, 1440]} sizes="(max-width: 1260px) 100vw, 1216px" format="webp" loading="eager" fetchpriority="high" class="hero-image" />
       <div class="hero-copy">
-        <h1>Smart home security starts at your front door.</h1>
-        <p>Walk through your home before you buy another device. Our checklist helps you spot a loose door strike, an unprotected window or an alarm sensor you’ve never tested.</p>
+        <h1>A field guide to home security.</h1>
+        <p>Check your doors, windows and sensors before buying another device.</p>
         <a class="primary" href="/articles/secure-your-home-checklist">Open the home security checklist</a>
+      </div>
+      <Image src={entryPhoto} alt="Video doorbell mounted beside a sunlit terracotta front door" widths={[480, 800, 1200]} sizes="(min-width: 760px) 54vw, 94vw" format="webp" loading="eager" fetchpriority="high" class="hero-image" />
+    </section>
+    <nav class="contents" aria-label="On this page">
+      <a href="#plan-heading">Buying guides</a>
+      <a href="#compare-heading">Equipment comparisons</a>
+      <a href="#fix-heading">Troubleshooting</a>
+    </nav>
+
+    <section class="mission" aria-labelledby="mission-heading">
+      <div>
+        <h2 id="mission-heading">About MySecure.Homes</h2>
+        <p>We help homeowners and renters decide what their home needs before spending money on security equipment. Sometimes a better camera angle solves the problem. Sometimes the deciding factor is whether a doorbell fits the wiring you already have.</p>
+      </div>
+      <div class="services">
+        <h3>Practical setup guides</h3>
+        <p>Use our <a href="/articles">home security guides</a> to plan camera placement, choose how to store recordings and work through problems such as missed alerts.</p>
+        <h3>Retailer price comparisons</h3>
+        <p>Find a model in our <a href="/all-products">product catalog</a> to see its features and available retailer offers. Check the bundle and final price at the store, where you complete your purchase.</p>
       </div>
     </section>
 
@@ -55,53 +73,84 @@ const categories = [
     </section>
 
     <section class="block help" aria-labelledby="fix-heading">
-      <h2 id="fix-heading">Get more from the system you own</h2>
-      <dl>
-        <dt><a href="/articles/fix-motion-alerts-now">My doorbell flags every passing car</a></dt>
-        <dd>Compare the motion zone with the pavement and road in the live view. The guide walks through adjusting zones and sensitivity, then testing with someone approaching the door.</dd>
-        <dt><a href="/articles/security-camera-offline-fix">My security camera keeps going offline</a></dt>
-        <dd>Check whether one camera dropped or every device lost its connection. That distinction helps you decide whether to start at the camera, its power supply or your router.</dd>
-        <dt><a href="/articles/indoor-camera-privacy-tips">Who can see my indoor camera?</a></dt>
-        <dd>Review shared accounts, recording schedules and where the lens points. The privacy guide covers the choices that matter when family or guests are at home.</dd>
-      </dl>
+      <h2 id="fix-heading">Troubleshoot your setup</h2>
+      <div class="answers">
+        <details><summary>My doorbell flags every passing car</summary><p>Compare the motion zone with the pavement and road in the live view. The guide walks through adjusting zones and sensitivity, then testing with someone approaching the door.</p><a href="/articles/fix-motion-alerts-now">Adjust doorbell motion alerts</a></details>
+        <details><summary>My security camera keeps going offline</summary><p>Check whether one camera dropped or every device lost its connection. That distinction helps you decide whether to start at the camera, its power supply or your router.</p><a href="/articles/security-camera-offline-fix">Diagnose a camera connection</a></details>
+        <details><summary>Who can see my indoor camera?</summary><p>Review shared accounts, recording schedules and where the lens points. The privacy guide covers the choices that matter when family or guests are at home.</p><a href="/articles/indoor-camera-privacy-tips">Review camera privacy settings</a></details>
+      </div>
       <a href="/articles">Explore all home security guides</a>
     </section>
-    <aside class="desk"><h2>About our guides and prices</h2><p>MySecure.Homes publishes setup guides and compares retailer offers. Prices and bundle contents can change. Check the retailer’s listing before ordering. We may earn a commission when you buy through a link.</p><a href="/about">How we research products</a> <a href="/affiliate-disclosure">Affiliate disclosure</a></aside>
+    <aside class="desk"><h2>How this site is funded</h2><p>We may earn a commission when you buy through a link.</p><a href="/about">How we research products</a> <a href="/affiliate-disclosure">Affiliate disclosure</a></aside>
   </main>
   <SiteFooter />
 </BaseLayout>
 <style>
-  .home {width:min(calc(100% - 2rem),76rem);margin:1.5rem auto 4rem;color:var(--foreground)}
-  .hero {position:relative;isolation:isolate;overflow:hidden;border-radius:1.1rem;background:#202c5a;color:white;display:flex;align-items:center;min-height:clamp(23rem,37vw,30rem)}
-  .hero-image {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-  .hero-copy {width:56%;padding:clamp(1.5rem,4vw,4rem)}
-  h1,h2,h3 {font-family:var(--font-display),sans-serif;font-weight:700;text-wrap:balance;letter-spacing:-.035em}
-  h1 {font-size:clamp(2.4rem,4.5vw,4rem);line-height:1.02}
-  h2 {font-size:clamp(1.7rem,3vw,2.65rem);line-height:1.15}
-  h3 {margin-top:1.15rem;font-size:1.45rem;line-height:1.2}
-  p,dd {line-height:1.65;max-width:66ch}
-  .home p {margin:.85rem 0 1.15rem}
-  .home a {font-weight:650;text-decoration:underline;text-underline-offset:.24em}
-  .home a:hover {text-decoration-thickness:2px}
-  .home a:focus-visible {outline:3px solid currentColor;outline-offset:4px}
-  .hero .primary {display:inline-block;padding:.7rem 1rem;border-radius:.4rem;background:white;color:#1c2956;text-decoration:none}
-  .block {margin:clamp(2.8rem,6vw,5rem) 0}
-  .guides {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,3rem);margin-top:1.6rem}
-  .guides img {width:100%;aspect-ratio:2.1;object-fit:cover;object-position:right center;border-radius:.55rem}
-  .compare,.help {display:grid;grid-template-columns:1fr 1.35fr;gap:1.5rem clamp(2rem,8vw,7rem)}
-  .compare {background:var(--muted);border-radius:.8rem;padding:clamp(1.4rem,4vw,3.25rem)}
-  .compare li {display:grid;gap:.2rem;padding:.85rem 0;border-bottom:1px solid var(--border)}
-  .compare li:first-child {padding-top:0}
-  .compare li:last-child {border:0}
-  .compare span {font-size:.92rem;color:var(--muted-foreground)}
-  .help dl {grid-row:span 2}
-  dt {font-size:1.13rem} dd {margin:.45rem 0 1.5rem}
-  .desk {border-top:1px solid var(--border);padding-top:1.8rem}
-  .desk h2 {font-size:1.4rem}.desk a {display:inline-block;margin-right:1.25rem}
-  @media(max-width:759px){
-    .home {margin-top:.75rem}.hero {display:flex;flex-direction:column;align-items:stretch}
-    .hero-image {position:static;order:2;height:auto;aspect-ratio:2.9;object-position:right 56%}
-    .hero-copy {width:100%;padding:1.65rem 1.4rem}.guides,.compare,.help {grid-template-columns:1fr}
-    .guides {gap:2.2rem}.help dl {grid-row:auto}.help dd:last-child {margin-bottom:0}
+  :global(:root) { --header-height: 4rem; }
+  :global(.site-header-main) { height: var(--header-height); }
+  .home {
+    width: min(100% - 2rem, 77rem);
+    margin: 1rem auto 4rem;
+    color: var(--foreground);
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    background: #e6eccd;
+    color: #223a2e;
+  }
+  .hero-copy { align-self: center; padding: clamp(1.5rem, 3vw, 2.75rem); }
+  .hero-image { align-self: stretch; width: 100%; height: 0; min-height: 100%; object-fit: cover; object-position: 60% 48%; }
+  h1,h2,h3 { letter-spacing: -.035em; text-wrap: balance; }
+  h1,h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+  h1 { font-size: clamp(2.55rem, 4.5vw, 4.3rem); line-height: 1; max-width: 15ch; }
+  h2 { font-size: clamp(2.2rem, 3.7vw, 3.7rem); line-height: 1.04; }
+  h3 { font-size: 1.55rem; line-height: 1.13; font-weight: 650; }
+  .home p { max-width: 62ch; line-height: 1.62; margin: .9rem 0 1.15rem; }
+  .hero-copy p { max-width: 36ch; margin: .85rem 0 1rem; }
+  .home a { font-weight: 650; text-decoration: underline; text-underline-offset: .24em; }
+  .home a:hover { text-decoration-thickness: 2px; }
+  .home :is(a,summary):focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  .hero .primary { display: inline-block; padding: .86rem 1.2rem; background: #203b30; color: white; text-decoration: none; border-radius: .25rem; }
+  .hero h1,.compare h2 { color: inherit; }
+  .hero .primary:focus-visible { outline-color: #223a2e; }
+  .hero .primary:hover { background: #324e40; }
+  .contents { display: flex; flex-wrap: wrap; gap: .4rem 2.1rem; padding: .85rem 0; border-bottom: 1px solid var(--border); }
+  .contents a { padding: .4rem 0; font-size: .95rem; }
+  .mission { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem clamp(2rem, 6vw, 5.5rem); padding: clamp(2rem, 4vw, 3.5rem) 0; border-bottom: 1px solid var(--border); }
+  .mission h2 { font-size: clamp(2rem, 3.2vw, 3rem); }
+  .services h3 { font-size: 1.18rem; }
+  .services p { margin: .4rem 0 1.25rem; }
+  .mission p:last-child { margin-bottom: 0; }
+  .block { margin: clamp(3.4rem, 7vw, 6rem) 0; }
+  h2[id] { scroll-margin-top: 6rem; }
+  .guides { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: clamp(1.5rem, 4vw, 4rem); margin-top: 1.8rem; }
+  .guides article:first-child { grid-row: span 2; }
+  .guides img { width: 100%; object-fit: cover; object-position: right; }
+  .guides article:first-child img { aspect-ratio: 2.4; margin-bottom: 1.1rem; }
+  .guides article:not(:first-child) { display: flow-root; border-top: 1px solid var(--border); padding: 1.15rem 0; }
+  .guides article:not(:first-child) img { float: right; width: 32%; aspect-ratio: 1.1; margin: 0 0 .7rem 1.25rem; }
+  .compare,.help { display: grid; grid-template-columns: .9fr 1.1fr; gap: 1rem clamp(2rem,6vw,5rem); }
+  .compare { background: #213b30; color: #f1f4e7; padding: clamp(1.5rem,4vw,3.8rem); }
+  .compare ul { list-style: none; }
+  .compare li { display: grid; padding: .85rem 0; border-bottom: 1px solid #607568; gap: .24rem; }
+  .compare li:first-child { padding-top: 0; }
+  .compare span { color: #d2dece; font-size: .94rem; }
+  .help { align-items: start; }
+  .answers { grid-row: span 2; }
+  details { border-top: 1px solid var(--border); padding: 1rem 0; }
+  summary { cursor: pointer; font-weight: 650; font-size: 1.13rem; padding: .25rem 0; }
+  .desk { border-top: 1px solid var(--border); padding-top: 1.6rem; }
+  .desk h2 { font-size: 1.7rem; }
+  .desk a { display: inline-block; margin-right: 1.5rem; }
+  @media(max-width:759px) {
+    .home { margin-top: .75rem; }
+    .hero,.mission,.guides,.compare,.help { grid-template-columns: 1fr; }
+    .hero-copy { padding: 1.25rem; }
+    .hero-image { height: clamp(6rem,26vw,10rem); min-height: 0; }
+    .contents { gap: .2rem 1rem; }
+    .contents a { font-size: .86rem; }
+    .guides article:first-child { grid-row: auto; margin-bottom: 1.6rem; }
+    .answers { grid-row: auto; }
   }
 </style>
