@@ -94,6 +94,7 @@ const categories = [
     color: var(--foreground);
   }
   .hero {
+    min-height: 600px;
     display: grid;
     grid-template-columns: 0.95fr 1.05fr;
     background: #e6eccd;
@@ -146,8 +147,9 @@ const categories = [
   @media(max-width:759px) {
     .home { margin-top: .75rem; }
     .hero,.mission,.guides,.compare,.help { grid-template-columns: 1fr; }
+    .hero { grid-template-rows: auto minmax(0, 1fr); }
     .hero-copy { padding: 1.25rem; }
-    .hero-image { height: clamp(6rem,26vw,10rem); min-height: 0; }
+    .hero-image { height: 0; min-height: 100%; }
     .contents { gap: .2rem 1rem; }
     .contents a { font-size: .86rem; }
     .guides article:first-child { grid-row: auto; margin-bottom: 1.6rem; }
