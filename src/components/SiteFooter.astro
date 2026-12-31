@@ -63,7 +63,7 @@ const external = (href: string) => href.startsWith("http");
     <div class="sf-top">
       <div class="sf-brand">
         <a href="/" class="inline-flex self-start" aria-label={`${siteConfig.name} home`}>
-          <img src="/logo-dark.png" alt={siteConfig.name} width="290" height="100" class="h-10 w-auto" loading="lazy" />
+          <img src="/logo.png" alt={siteConfig.name} width="290" height="100" class="h-10 w-auto" loading="lazy" />
         </a>
         <p class="sf-statement">{siteConfig.tagline}.</p>
         <p class="sf-about">{siteConfig.name} {siteConfig.footerDescription}</p>
@@ -181,21 +181,15 @@ const external = (href: string) => href.startsWith("http");
 </footer>
 
 <style>
-  /* One deep navy panel in both themes, drawn from the site's 257 hue. */
   .sf {
-    --sf-bg: oklch(0.215 0.045 257);
-    --sf-ink: oklch(0.965 0.008 257);
-    --sf-muted: oklch(0.78 0.03 257);
-    --sf-line: oklch(1 0 0 / 0.12);
-    --sf-hover: oklch(0.82 0.1 257);
+    --sf-ink: #172f4c;
+    --sf-muted: #47596d;
+    --sf-line: #c1ceda;
+    --sf-hover: #164e84;
     margin-top: 6rem;
-    background: var(--sf-bg);
+    background: linear-gradient(118deg, #e4effa, #f2f6fa 52%, #fbefe5);
     color: var(--sf-ink);
     font-size: 1rem;
-  }
-
-  :global(:root[data-theme="dark"]) .sf {
-    --sf-bg: oklch(0.155 0.025 257);
   }
 
   .sf ::selection {
@@ -351,14 +345,14 @@ const external = (href: string) => href.startsWith("http");
     gap: 0.35rem;
     min-height: 7.5rem;
     padding: 1rem;
-    background: var(--sf-bg);
+    background: #f6f9fc;
   }
 
   .sf-key-icon {
     width: 1.375rem;
     height: 1.375rem;
     margin-bottom: auto;
-    color: oklch(0.8 var(--tc) var(--th));
+    color: oklch(0.47 var(--tc) var(--th));
   }
 
   .sf-key-name {
@@ -375,11 +369,11 @@ const external = (href: string) => href.startsWith("http");
   }
 
   .sf-key:hover {
-    background: oklch(0.3 calc(var(--tc) * 0.5) var(--th));
+    background: oklch(0.94 calc(var(--tc) * 0.25) var(--th));
   }
 
   .sf-key:hover .sf-key-icon {
-    color: oklch(0.88 var(--tc) var(--th));
+    color: oklch(0.4 var(--tc) var(--th));
   }
 
   .sf-menus {
@@ -423,7 +417,7 @@ const external = (href: string) => href.startsWith("http");
   .sf-meta {
     display: block;
     margin-top: 0.1rem;
-    color: oklch(0.66 0.03 257);
+    color: var(--sf-muted);
     font-size: 0.8125rem;
   }
 
