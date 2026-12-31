@@ -63,8 +63,7 @@ const external = (href: string) => href.startsWith("http");
     <div class="sf-top">
       <div class="sf-brand">
         <a href="/" class="inline-flex self-start" aria-label={`${siteConfig.name} home`}>
-          <img src="/logo.png" alt={siteConfig.name} width="290" height="100" class="logo-light h-10 w-auto" loading="lazy" />
-          <img src="/logo-dark.png" alt={siteConfig.name} width="290" height="100" class="logo-dark h-10 w-auto" loading="lazy" />
+          <img src="/logo-dark.png" alt={siteConfig.name} width="290" height="100" class="h-10 w-auto" loading="lazy" />
         </a>
         <p class="sf-statement">{siteConfig.tagline}.</p>
         <p class="sf-about">{siteConfig.name} {siteConfig.footerDescription}</p>
@@ -188,13 +187,15 @@ const external = (href: string) => href.startsWith("http");
     --sf-line: var(--border-strong);
     --sf-hover: var(--primary);
     margin-top: 6rem;
-    background: linear-gradient(118deg, var(--footer), var(--background-wash) 52%, light-dark(#f6eadb, #243535));
+    /* Deep enamel blue in both themes: the dark pairs of every token apply inside. */
+    color-scheme: dark;
+    background: var(--footer);
     color: var(--sf-ink);
     font-size: 1rem;
   }
 
   .sf ::selection {
-    background: oklch(0.565 0.2 33);
+    background: var(--signal);
     color: oklch(1 0 0);
   }
 
@@ -269,7 +270,7 @@ const external = (href: string) => href.startsWith("http");
     margin-right: 0.5rem;
     vertical-align: 0.05em;
     height: 0.5rem;
-    background: oklch(0.68 0.19 33);
+    background: var(--door);
     animation: sf-pulse 2.4s ease-in-out infinite;
   }
 
@@ -320,7 +321,7 @@ const external = (href: string) => href.startsWith("http");
     font-weight: 700;
   }
 
-  /* Topics as an alarm keypad: square keys on hairlines, each lit in its category's hue. */
+  /* Topics as an alarm keypad: square keys on hairlines, lit in the logo's blue. */
   .sf-keypad {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -346,7 +347,7 @@ const external = (href: string) => href.startsWith("http");
     gap: 0.35rem;
     min-height: 7.5rem;
     padding: 1rem;
-    background: var(--surface);
+    background: var(--footer);
   }
 
   .sf-key-icon {

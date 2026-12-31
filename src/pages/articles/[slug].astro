@@ -1203,7 +1203,7 @@ const tocFiltered = toc.filter(
   /* ── Article body ── */
   .article-fg-body {
     --fg-bg: var(--background);
-    --product-photo-bg: #e4ecf2;
+    --product-photo-bg: var(--photo-plate);
     --fg-text: var(--foreground);
     --fg-text-muted: var(--muted-foreground);
     --fg-heading: var(--foreground);
@@ -1266,9 +1266,9 @@ const tocFiltered = toc.filter(
     gap: 0.35rem;
     min-height: 1.75rem;
     padding: 0.25rem 0.55rem;
-    border: 1px solid oklch(0.9 calc(var(--tc) * 0.45) var(--th));
+    border: 1px solid var(--border);
     border-radius: 0;
-    background: oklch(0.965 calc(var(--tc) * 0.22) var(--th));
+    background: var(--background-wash);
     color: oklch(0.4 0.02 var(--th));
     font-size: 0.6875rem;
     font-weight: 500;
@@ -1283,7 +1283,7 @@ const tocFiltered = toc.filter(
 
   .topic-pill:hover {
     border-color: oklch(0.82 calc(var(--tc) * 0.65) var(--th));
-    background: oklch(0.94 calc(var(--tc) * 0.35) var(--th));
+    background: var(--primary-soft);
   }
 
   .topic-pill:focus-visible {
@@ -1351,7 +1351,7 @@ const tocFiltered = toc.filter(
     height: 190px;
     /* The site card token changes with the theme. A blue-grey base keeps
        dark hardware legible and softens white catalog photo backgrounds. */
-    background-color: color-mix(in srgb, var(--card) 48%, #c1d3e1);
+    background-color: color-mix(in srgb, var(--card) 48%, #c4d7f0);
     background-image: radial-gradient(ellipse at center, rgb(255 255 255 / 36%), transparent 78%);
     isolation: isolate;
   }
@@ -1484,7 +1484,7 @@ const tocFiltered = toc.filter(
     padding: 1rem 1.25rem;
     border: 1px solid var(--fg-border);
     border-radius: 0;
-    background: #f7f8f9;
+    background: var(--background-wash);
   }
 
   :root[data-theme="dark"] .fg-disclosure {
@@ -1534,8 +1534,8 @@ const tocFiltered = toc.filter(
   .article-body :global(.table-wrap) {
     --tbl-head-bg: var(--foreground);
     --tbl-head-ink: var(--background);
-    --tbl-stripe: #f7f8f9;
-    --tbl-hover: oklch(0.962 0.018 272);
+    --tbl-stripe: var(--background-wash);
+    --tbl-hover: var(--primary-soft);
     --tbl-rule: var(--border);
     margin: 2rem 0;
     overflow-x: auto;
@@ -1545,18 +1545,18 @@ const tocFiltered = toc.filter(
   }
 
   :global(:root[data-theme="dark"]) .article-body :global(.table-wrap) {
-    --tbl-head-bg: oklch(0.3 0.05 270);
-    --tbl-head-ink: oklch(0.968 0.007 248);
+    --tbl-head-bg: var(--primary-soft);
+    --tbl-head-ink: var(--heading);
     --tbl-stripe: oklch(1 0 0 / 0.03);
-    --tbl-hover: oklch(0.26 0.05 270 / 0.6);
+    --tbl-hover: var(--muted);
   }
 
   @media (prefers-color-scheme: dark) {
     :global(:root:not([data-theme="light"])) .article-body :global(.table-wrap) {
-      --tbl-head-bg: oklch(0.3 0.05 270);
-      --tbl-head-ink: oklch(0.968 0.007 248);
+      --tbl-head-bg: var(--primary-soft);
+      --tbl-head-ink: var(--heading);
       --tbl-stripe: oklch(1 0 0 / 0.03);
-      --tbl-hover: oklch(0.26 0.05 270 / 0.6);
+      --tbl-hover: var(--muted);
     }
   }
 
@@ -1671,32 +1671,19 @@ const tocFiltered = toc.filter(
     border-top-color: var(--fg-border);
   }
 
-  /* ── Contents panel: pale indigo panel, bold "Contents" title, and a
-     plain list of underlined semibold section links. Dark mode swaps to a
-     deep navy panel with light text. ── */
+  /* ── Contents panel: pale blue panel, bold "Contents" title, and a
+     plain list of underlined semibold section links. The tokens carry dark mode. ── */
   .article-fg-toc {
-    --toc-bg: oklch(0.962 0.018 272);
-    --toc-ink: oklch(0.15 0.002 286);
-    --toc-ink-hover: oklch(0.5 0.007 248);
+    --toc-bg: var(--background-wash);
+    --toc-ink: var(--heading);
+    --toc-ink-hover: var(--primary);
     margin: 2rem 0 2.5rem;
     padding: 1.5rem 1.75rem 1.375rem;
     border-radius: 0;
     background: var(--toc-bg);
   }
 
-  :root[data-theme="dark"] .article-fg-toc {
-    --toc-bg: oklch(0.26 0.05 270);
-    --toc-ink: oklch(0.968 0.007 248);
-    --toc-ink-hover: oklch(0.869 0.022 253);
-  }
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .article-fg-toc {
-      --toc-bg: oklch(0.26 0.05 270);
-      --toc-ink: oklch(0.968 0.007 248);
-      --toc-ink-hover: oklch(0.869 0.022 253);
-    }
-  }
 
   .fg-toc-label {
     margin: 0 0 0.875rem;

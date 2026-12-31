@@ -341,7 +341,7 @@ const structuredData = {
   /* Light product plates in both themes, so the white-ground store photos sit on them (multiply). */
   .pc-task-photo,
   .pc-tile {
-    background: linear-gradient(160deg, oklch(0.965 0.02 257), oklch(0.9 0.055 257));
+    background: linear-gradient(160deg, var(--tile-from), var(--tile-to));
     isolation: isolate;
   }
 
@@ -446,7 +446,7 @@ const structuredData = {
   }
 
   .pc-group:nth-of-type(even) .pc-tile {
-    background: linear-gradient(160deg, oklch(0.97 0.012 230), oklch(0.91 0.04 230));
+    background: linear-gradient(160deg, var(--tile-to), var(--tile-from));
   }
 
   .pc-tile-name {
@@ -458,7 +458,7 @@ const structuredData = {
   }
 
   .pc-tile:hover .pc-tile-name {
-    color: oklch(0.5 0.14 257);
+    color: var(--tile-link);
   }
 
   .pc-tile-note {

@@ -315,7 +315,7 @@ const structuredData: Record<string, unknown>[] = [
               <ol class="ph-steps" style={`--ph-steps: ${stages.length}`} aria-label="Reading stages">
                 {stages.map((stage, i) => (
                   <li>
-                    <span class="ph-step-no" aria-hidden="true">{i + 1}</span>
+                    <span class="ph-step-no plate" aria-hidden="true">{i + 1}</span>
                     <a href={`#stage-${stage.id}`} class="ph-step-link"><strong>{stage.name}</strong></a>
                     <span>{stage.hint}</span>
                   </li>

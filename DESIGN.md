@@ -1,198 +1,196 @@
 ---
 name: "MySecure.Homes"
-description: "Locksmith's keyway chart for home security equipment"
+description: "House numbers: a numbered walk around the home, in the logo's blue and orange-red"
 colors:
-  card-stock: "#f5f0e8"
-  black-type: "#1a1a1a"
-  brass: "#b08d57"
-  brass-text: "#6b5829"
-  diagram-panel: "#ece6d8"
-  rule-light: "#d4cbbe"
-  dark-ground: "#101f23"
-  dark-type: "#e5efea"
-  dark-heading: "#f6f6ec"
-  dark-brass: "#c9a86c"
-  dark-panel: "#1e1a14"
-  dark-rule: "#a09484"
-  dark-rule-light: "#3d3429"
-  site-background: "#faf7f1"
-  site-foreground: "#243835"
-  site-primary: "#006758"
-  brand-green: "#095e53"
-  signal: "oklch(0.565 0.2 33)"
+  background: "#ffffff"
+  background-wash: "#eef4fc"
+  foreground: "#22304a"
+  heading: "#0f1f3d"
+  muted: "#e4ecf8"
+  muted-foreground: "#50607c"
+  border: "#cfdcee"
+  border-strong: "#7f93b5"
+  primary: "#2459a6"
+  primary-soft: "#dce8f9"
+  brand: "#3871c1"
+  brand-hover: "#2a5aa3"
+  door: "#f14624"
+  signal: "#d23413"
+  signal-ink: "#c02e0f"
+  footer: "#122a52"
+  ink: "#0f1f3d"
+  white: "#ffffff"
+  dark-background: "#0c1729"
+  dark-surface: "#12203a"
+  dark-card: "#1a2b49"
+  dark-foreground: "#dbe5f5"
+  dark-heading: "#f4f8ff"
+  dark-muted: "#223757"
+  dark-muted-foreground: "#a5b7d4"
+  dark-border: "#2b3f61"
+  dark-border-strong: "#5f79a6"
+  dark-primary: "#8fbaf7"
+  dark-primary-soft: "#1d3963"
+  dark-signal-ink: "#ff8d70"
+  dark-wall: "#1b3b70"
 typography:
   display:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "clamp(2.25rem, 4.5vw, 3.25rem)"
+    fontSize: "clamp(2.6rem, 1.3rem + 3.1vw, 4.25rem)"
     fontWeight: 800
-    lineHeight: 1.05
-    letterSpacing: "-0.03em"
-  section-heading:
+    lineHeight: 0.98
+    letterSpacing: "-0.04em"
+  headline:
     fontFamily: "Inter"
-    fontSize: "clamp(1.75rem, 3vw, 2.5rem)"
-    fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: "-0.025em"
-  chart-label:
+    fontSize: "clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem)"
+    fontWeight: 800
+  page-title:
     fontFamily: "Inter"
-    fontSize: "0.72rem"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "0.08em"
-  link:
+    fontSize: "clamp(1.75rem, 1.55rem + 1vw, 2.25rem)"
+    lineHeight: 1.15
+  title:
     fontFamily: "Inter"
-    fontWeight: 650
-    fontSize: "0.92rem"
+    fontSize: "clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem)"
+    lineHeight: 1.25
   body:
     fontFamily: "Inter"
-    fontSize: "0.94rem"
+    fontSize: "clamp(1rem, 0.964rem + 0.18vw, 1.0625rem)"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.65
 rounded:
   all: "0"
-spacing:
-  section-margin: "clamp(3rem, 6vw, 5rem)"
-  hero-gap: "clamp(2rem, 4vw, 4rem)"
-  hero-padding: "clamp(2.5rem, 5vw, 4.5rem)"
-  grid-gap: "clamp(1.5rem, 3vw, 2.5rem)"
 components:
-  cta-button:
-    backgroundColor: "{colors.site-foreground}"
-    textColor: "{colors.site-background}"
-    padding: "0.85rem 1.4rem"
+  button-wall:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    padding: "0.95rem 1.5rem"
     rounded: "{rounded.all}"
-  cta-button-hover:
-    backgroundColor: "{colors.site-foreground}"
+  button-wall-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.white}"
+  plate:
+    backgroundColor: "{colors.brand}"
+    textColor: "{colors.white}"
+    width: "3.5rem"
+  plate-here:
+    backgroundColor: "{colors.door}"
+    textColor: "{colors.white}"
 ---
 
 # Design System: MySecure.Homes
 
 ## Overview
 
-**Creative North Star: "The Locksmith's Keyway Chart"**
+**Creative North Star: "House Numbers"**
 
-This homepage is a compatibility reference, not a magazine cover, product grid, or editorial splash. It answers "what does your entry need?" the way a locksmith's keyway chart answers "what key fits this lock": dense, typographic, brass-accented on warm card stock, with heavy rules dividing chart sections the way keyway charts divide brand series. Every section reads like turning to the next plate of a reference manual.
+The site is a walk around a home. Blue enamel street-number plates mark six stops, from the front door to the whole-home alarm, and an orange-red front door opens the page. Both colours come straight from the logo. Around them the site stays quiet: white or midnight ground, plain Inter, hairline rules, and real photographs of devices.
 
-The world is scoped to the `.keyway` class on the homepage main element, sitting inside the site's existing global token system (linen/petrol palette, teal primary, Inter sitewide). The keyway world overrides the ground color, type color, and accent to its own warm-stock brass palette while inheriting the global font stack and square-corner enforcement.
+Reading comes first. Each stop pairs one large device photo with a short explanation, two or three guides and one link to compare products.
 
 **Key Characteristics:**
-- Warm card-stock ground with black type and a single brass accent
-- Heavy 2px black rules as section dividers, light 1px rules as column/row dividers
-- Dense condensed uppercase labels with wide tracking for chart regions
-- SVG cross-section line diagram with brass-annotated product positions
-- Tabular, reference-card density in comparison grids
-- One authored motion moment (diagram reveal), respecting reduced motion
-- No photographs in the hero; the mechanism itself (the compatibility check) is the opening
+
+- Logo blue and logo orange-red, on cool white or midnight blue
+- Numbered plates for places and position, never as decoration
+- Real device cut-outs on flat pale-blue (light) or deep-blue (dark) fields
+- One typeface, square corners, hairline rules
+- One dark "after sunset" stop on the homepage, in both themes
 
 ## Colors
 
-The homepage palette is warm reference-card stock. Brass is the single accent color, used sparingly for active markers, decorative dots, leader lines, focus rings, selection highlights, and functional links.
+Every colour is a token in `src/styles/global.css`, written as a `light-dark()` pair. The theme sets `color-scheme` on the root. A region that is always dark sets `color-scheme: dark` on itself and gets the dark pairs; the footer and the yard stop do this.
 
 ### Primary
-- **Card Stock** (#f5f0e8): The homepage ground, warmer than the site's default linen (#faf7f1). Scoped to `.keyway`.
-- **Black Type** (#1a1a1a): All body copy, headings, and heavy rules on the homepage.
-- **Brass** (#b08d57): Decorative dots, SVG leader-line endpoints, details markers, guide ordinals, focus rings, and `::selection` tint. Never used for body text.
-- **Brass Text** (#6b5829): Darkened brass for text links and SVG labels, meeting 5:1 contrast on the card-stock ground.
+
+- **Enamel Blue** (#3871c1, `--brand`): The homepage wall, plates and solid buttons. White text passes AA on it.
+- **Link Blue** (#2459a6 light, #8fbaf7 dark, `--primary`): Links, active navigation, focus rings and icons.
+- **Pale Enamel** (#dce8f9 light, #1d3963 dark, `--primary-soft`): Photo fields, icon marks and highlighted rows.
+
+### Secondary
+
+- **Front Door** (#f14624, `--door`): The logo's exact orange-red, for the door and the current plate. White on it is 3.7:1, so it carries large numerals only.
+- **Signal** (#d23413, `--signal`): A deeper orange-red for small white text.
+- **Signal Ink** (#c02e0f light, #ff8d70 dark, `--signal-ink`): Orange-red as text.
 
 ### Neutral
-- **Diagram Panel** (#ece6d8): Tinted inset background for the SVG figure and equipment row hover states.
-- **Heavy Rule** (#1a1a1a): 2px solid rules at the top of sections (chart index, compatibility grid, section headings, funding).
-- **Light Rule** (#d4cbbe): 1px solid rules between columns, rows, and accordion items.
 
-### Dark Mode
-- **Type** (#e5efea): Body text in dark mode.
-- **Headings** (#f6f6ec): Headline color in dark mode.
-- **Dark Brass** (#c9a86c): Brass accent and brass-text merge to a single value in dark mode.
-- **Dark Panel** (#1e1a14): Diagram panel background in dark mode.
-- **Dark Rules** (#a09484 heavy, #3d3429 light): Rule colors in dark mode.
+- **Ground** (#ffffff / #0c1729) and **Wash** (#eef4fc / #12203a, `--background-wash`): Page and alternate bands.
+- **Text** (#22304a / #dbe5f5), **Heading** (#0f1f3d / #f4f8ff), **Quiet Text** (#50607c / #a5b7d4).
+- **Hairline** (#cfdcee / #2b3f61) and **Control Border** (#7f93b5 / #5f79a6).
+- **Footer** (#122a52): The same in both themes.
+- **Photo grounds** (`--tile-from`, `--tile-to`, `--photo-plate`): Store photos sit on white and multiply into these, so they stay light in both themes and only dim in dark. Text on them uses fixed dark inks.
 
 ### Named Rules
-**The Single Accent Rule.** One accent color (brass) across the entire homepage. No secondary accent, no gradient fills, no teal primary leak from the site's global tokens into the keyway world.
 
-**The Brass-for-Function Rule.** Brass marks interactive or annotative elements only: dots, leader lines, focus rings, link text, SVG labels, details markers, `::selection`, and CTA arrows. It never fills a background area or colors body text.
+**The You-Are-Here Rule.** Orange-red means the front door or the visitor's current place. It is not a general accent.
+
+**The One Blue Rule.** Topics do not have their own colours; the icon tells them apart. Article covers are pictures and keep the colours made for them.
 
 ## Typography
 
-**Display / Body / Label Font:** Inter (self-hosted variable, woff2), the sole typeface for headings, body, labels, the wordmark, and SVG annotations.
+**Font:** Inter, self-hosted and variable, for everything.
 
 ### Hierarchy
-- **Display** (800, clamp 2.25-3.25rem, line-height 1.05, tracking -0.03em): The homepage h1 only, capped at 16ch. Text-wrap balanced.
-- **Section Heading** (700, clamp 1.75-2.5rem, line-height 1.1, tracking -0.025em): Section h2 elements, each preceded by a 2px heavy rule. Text-wrap balanced.
-- **Guide Title** (700, 1.35rem, line-height 1.15, tracking -0.02em): Buying guide h3 headings.
-- **Chart Label** (700, 0.72rem, uppercase, tracking 0.08em): Compatibility column labels, chart-index navigation links, diagram stamp caption. The reference-card texture depends on these staying small, uppercase, and widely tracked.
-- **SVG Label** (700, 10px, uppercase, tracking 0.1em): Annotated product-position labels in the cross-section diagram (CAMERA, DOORBELL, LOCK, SENSOR).
-- **Link** (650, 0.84-0.92rem): All brass-text links. Underlined with 0.22em offset; hover thickens underline to 2px.
-- **Body** (400, 0.88-0.94rem, line-height 1.6): Paragraphs and findings, capped at 36-62ch depending on context.
-- **Guide Ordinal** (700, 0.78rem, tabular-nums): Numbered guide prefixes in brass.
 
-### Named Rules
-**The Chart-Label Rule.** Anywhere a region label or category name appears at the top of a column, row, or section, it is set in uppercase Inter 700 at 0.72-0.78rem with 0.08em tracking. This is the reference-card texture; breaking it breaks the world.
+- **Display** (800, clamp 2.6rem to 4.25rem, 0.98, -0.04em): The homepage H1 only.
+- **Headline** (800, clamp 1.75rem to 2.75rem): Homepage section headings.
+- **Page Title** (`--text-h1`) and **Title** (`--text-h2`): Every other page.
+- **Lead** (500, clamp 1.25rem to 1.75rem, 34ch): The sentence that says what the site is for.
+- **Body** (400, `--text-body`, 1.55 to 1.65): Capped at 44 to 62 characters.
 
 ## Layout
 
-The homepage container is `min(100% - 2rem, 77rem)` centered with 1rem top margin and 4rem bottom margin.
+The container is `--container-site` (83rem). The homepage stops run full width with photo and text side by side; stops 2 and 3 share a row, and the photo changes side to keep the walk moving. Below 900px everything is one column, photo above text.
 
-- **Hero:** Two equal columns (1fr 1fr) with a fluid gap (clamp 2-4rem) and fluid vertical padding (clamp 2.5-4.5rem). Left: headline, subtitle, CTA. Right: SVG diagram in a tinted panel. On mobile (below 760px): single column, diagram moves above copy.
-- **Compatibility Grid:** Four equal columns with a 2px heavy top rule. Each column separated by 1px light vertical rules. Collapses to 2 columns below 760px, 1 column below 440px.
-- **Buying Guides:** Three equal columns with a fluid gap (clamp 1.5-2.5rem). Collapses to single column below 760px.
-- **Equipment Rows:** Tabular rows with a fixed 14rem name column, flexible detail column, and auto arrow column. Detail column hidden below 760px.
-- **About:** Two equal columns with a fluid gap (clamp 2-4.5rem). Single column below 760px.
-- **Spec Notes (Accordion):** Max-width 54rem, full-width details elements divided by light rules.
-
-Breakpoints: 760px (mobile collapse for all major grids), 440px (compatibility grid final collapse).
+The street strip of six plates sticks below the header on the homepage and marks the current stop. Any anchor target leaves room for the header and the strip.
 
 ## Elevation & Depth
 
-No shadows on the homepage. Depth is communicated entirely through tonal layering: the diagram panel (#ece6d8) sits visually inset on the card-stock ground (#f5f0e8), and equipment rows gain the panel background color on hover. The heavy/light rule system creates visual hierarchy without elevation.
+Surfaces are flat. Device cut-outs carry a soft drop shadow so they sit on their field. Menus, dialogs and the sticky header use `--elev-sm`, `--elev-md` and `--elev-lg`.
 
 ## Shapes
 
-Square corners enforced sitewide with `*, *::before, *::after, ::backdrop { border-radius: 0 !important; }`. All Tailwind radius tokens are set to 0. No rounded elements appear anywhere on the homepage or the site. The reference-card world requires this: rounded corners would contradict the chart/manual metaphor.
-
-Brass dots (7px circles on the compatibility grid) are the sole rounded shape, and they are decorative markers, not containers.
+Square corners everywhere, enforced site-wide with `border-radius: 0 !important`. The plate is slightly taller than wide (1 : 1.12), with a white line inside the edge and a fixing screw at top and bottom.
 
 ## Components
 
-### CTA Button
-Solid dark rectangle (foreground color on background color). Inter 700 at 1rem, padding 0.85rem by 1.4rem, no border-radius. Brass-colored arrow character. Hover reduces opacity to 0.88. Focus-visible: 3px brass outline with 3px offset.
+### House-number plate
 
-### Chart Index Navigation
-Horizontal flex bar of uppercase links (Inter 700, 0.78rem, 0.08em tracking). Bordered top by a 2px heavy rule and bottom by a 1px light rule. Links are foreground-colored at 70% opacity; hover raises to full opacity. No underlines, no pills, no background highlights.
+`.plate` with `--plate` for its size. White tabular numeral, weight 800. Inside a `.is-here` parent it turns orange-red. The number is `aria-hidden`; the heading or link beside it carries the meaning. Numbered steps on other pages use the same plate at 2.25rem.
 
-### Compatibility Column
-Stacked vertically within a grid cell: brass dot (7px), uppercase label, body-sized finding (capped at 26ch), and a brass-text underlined link. Columns separated by 1px vertical light rules. The first column has no left rule.
+### Front door
 
-### Equipment Row
-Three-column grid row (14rem / 1fr / auto). Name in Inter 700 at 1.05rem, detail at 0.9rem and 70% opacity, arrow in brass and hidden by default. Hover: panel background slides in, arrow fades to visible. Rows separated by light rules. No underline on the row link.
+An SVG door on the blue wall with a floodlight, doorbell and lever lock. Each device wears its stop number and links to that stop. In dark mode the porch light is on.
 
-### Spec-Note Accordion
-Native `<details>` / `<summary>` elements. Summary in Inter 700 at 1.08rem. Marker color overridden to brass. Body text at 0.94rem, max 58ch. Followed by a brass-text underlined link. Items separated by light rules.
+### Buttons
 
-### Text Link (Brass)
-Inter 650 at 0.84-0.92rem, colored in brass-text (#6b5829), underlined with 0.22em text-underline-offset. Hover thickens underline to 2px. Used consistently across compatibility columns, buying guides, equipment catalog link, troubleshooting links, about section links, and funding links.
+- **On the wall:** White with ink text; hover swaps to ink with white text.
+- **Elsewhere:** Enamel Blue fill with white text; the second choice is a hairline outline.
+- **Focus:** A 2 to 3px outline, Link Blue on the page and white on the wall.
 
-### SVG Diagram (Entry-Point Reference)
-Front door elevation drawn in currentColor strokes. Four product positions annotated with brass-filled circles, dashed brass leader lines (stroke-dasharray 4 3), and uppercase brass-text labels. The figure sits inside a tinted panel (#ece6d8) with a stamped uppercase caption. Diagram enters with a reveal animation (opacity + translateY + blur clearing, 0.7s ease-out, 0.15s delay). Reduced motion disables the animation entirely.
+### Guide lists
 
-### Browser Surfaces
-- `::selection` within `.keyway`: brass-tinted at 30% opacity (oklch 0.72 0.1 70)
-- `:focus-visible` on links, summaries, and details: 3px brass outline with 3px offset
-- Guide ordinals: `tabular-nums` font-variant-numeric
-- Details marker: brass-colored
+Semibold titles between hairlines. Hover turns them Link Blue with an underline.
+
+### Topic tiles
+
+Shared hairlines, an icon on Pale Enamel, name and guide count. The current topic is a solid blue tile.
+
+### Tables and contents panel
+
+Article tables have an ink header bar (Pale Enamel's dark pair in dark mode), wash stripes and a soft-blue row hover. The contents panel is a flat wash block.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use the brass accent (#b08d57 light, #c9a86c dark) exclusively for functional and annotative markers (dots, leader lines, focus rings, link text, SVG labels, `::selection`), never as a background fill.
-- **Do** set every region label and category name in uppercase Inter 700 at 0.72-0.78rem with 0.08em tracking.
-- **Do** divide major sections with a 2px heavy rule (#1a1a1a) at the top; divide columns, rows, and items with a 1px light rule (#d4cbbe).
-- **Do** keep body text capped between 36ch and 62ch, depending on the section's reading width.
-- **Do** respect `prefers-reduced-motion` by disabling all animation, including the diagram reveal.
-- **Do** keep the homepage world scoped to `.keyway` on the main element so it does not leak into the global site tokens.
+
+- **Do** use a token for every colour, so both themes follow.
+- **Do** use plates only where the number is a real place in an order.
+- **Do** pair each explanation with a photo of the actual device.
+- **Do** honour `prefers-reduced-motion`.
 
 ### Don't:
-- **Don't** introduce a second accent color, gradient, or background fill beyond the brass/card-stock/panel palette.
-- **Don't** use rounded corners anywhere; the sitewide square-corner enforcement is a design invariant, not a default to override.
-- **Don't** add photographs to the hero or any section header; the cross-section diagram is the visual anchor, not a mood photograph.
-- **Don't** use the site's teal primary (#006758) or brand green (#095e53) inside the keyway world; the brass palette replaces them on this surface.
-- **Don't** add box shadows or elevation; the homepage uses tonal layering and rules for all visual hierarchy.
+
+- **Don't** set small text in white on Front Door (#f14624); use Signal (#d23413).
+- **Don't** round corners or add a second typeface.
+- **Don't** give a topic its own colour.
+- **Don't** add moving tickers or auto-playing strips.

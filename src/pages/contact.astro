@@ -47,7 +47,7 @@ const correctionHref = mailto(
 // The same headings as a start for the form's message box.
 const correctionTemplate = correctionFields.map((field) => `${field.label}:\n`).join("\n");
 
-// Subjects match the ones the legal pages ask for. `tone` is a hue and chroma from the topic palette.
+// Subjects match the ones the legal pages ask for.
 const reasons = [
   {
     id: "correction",
@@ -55,7 +55,6 @@ const reasons = [
     text: "Something in a guide, spec or price is wrong.",
     subject: "Correction",
     href: correctionHref,
-    tone: [38, 0.15],
     icon: "M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z",
   },
   {
@@ -64,7 +63,6 @@ const reasons = [
     text: "About a guide, a product page or the site.",
     subject: "Question",
     href: mailto("Question"),
-    tone: [262, 0.13],
     icon: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z",
   },
   {
@@ -73,7 +71,6 @@ const reasons = [
     text: "For stores, brands and affiliate programs.",
     subject: "Advertising inquiry",
     href: mailto("Advertising inquiry"),
-    tone: [152, 0.13],
     icon: "M3 9h18l-1.5-5h-15ZM5 9v11h14V9M9 20v-6h6v6",
   },
   {
@@ -82,7 +79,6 @@ const reasons = [
     text: "We usually reply to these within 30 days.",
     subject: "Privacy request",
     href: mailto("Privacy request"),
-    tone: [200, 0.1],
     icon: "M6 11h12v10H6ZM8 11V7a4 4 0 0 1 8 0v4",
   },
 ];
@@ -242,7 +238,7 @@ const structuredData = [
                       {reasons.map((reason) => (
                         <label
                           class="ct-topic"
-                          style={`--th: ${reason.tone[0]}; --tc: ${reason.tone[1]};`}
+                         
                         >
                           <input
                             type="radio"
@@ -371,7 +367,7 @@ const structuredData = [
             <ul class="ct-reasons" aria-label="Reasons to email us">
               {reasons.map((reason) => (
                 <li>
-                  <a href={reason.href} style={`--th: ${reason.tone[0]}; --tc: ${reason.tone[1]};`}>
+                  <a href={reason.href}>
                     <span class="ct-mark" aria-hidden="true">
                       <svg
                         viewBox="0 0 24 24"
@@ -641,7 +637,7 @@ const structuredData = [
   }
 
   .ct-reasons a:hover {
-    background: oklch(0.97 calc(var(--tc) * 0.2) var(--th));
+    background: var(--background-wash);
   }
 
   .ct-reasons a:focus-visible {
@@ -656,8 +652,8 @@ const structuredData = [
     place-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    background: oklch(0.94 calc(var(--tc) * 0.4) var(--th));
-    color: oklch(0.5 var(--tc) var(--th));
+    background: var(--primary-soft);
+    color: var(--primary);
   }
 
   .ct-mark svg {
@@ -687,12 +683,12 @@ const structuredData = [
   }
 
   :global(:root[data-theme="dark"]) .ct-reasons a:hover {
-    background: oklch(0.25 calc(var(--tc) * 0.3) var(--th));
+    background: var(--background-wash);
   }
 
   :global(:root[data-theme="dark"]) .ct-mark {
-    background: oklch(0.3 calc(var(--tc) * 0.45) var(--th));
-    color: oklch(0.8 var(--tc) var(--th));
+    background: var(--primary-soft);
+    color: var(--primary);
   }
 
   @media (min-width: 560px) {

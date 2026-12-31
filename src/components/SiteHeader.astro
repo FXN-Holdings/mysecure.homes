@@ -209,33 +209,6 @@ const directLinks = [
   </div>
 </header>
 
-<div class="border-b border-border bg-background-wash">
-  <div
-    class="mx-auto flex h-10 max-w-site items-center gap-4 overflow-hidden px-5 sm:px-6 lg:px-10"
-  >
-    <span class="shrink-0 border-r border-border-strong pr-4 text-sm font-semibold text-primary">
-      Trending
-    </span>
-    <div class="flex-1 overflow-hidden">
-      <div class="animate-marquee flex gap-10 whitespace-nowrap text-sm">
-        {
-          [...trending, ...trending].map((post, index) => (
-            <a
-              href={postHref(post)}
-              class="shrink-0 text-muted-foreground transition-colors hover:text-primary"
-            >
-              <span class="mr-2 text-xs font-semibold text-primary">
-                {String((index % trending.length) + 1).padStart(2, "0")}
-              </span>
-              {post.data.title}
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </div>
-</div>
-
 <div class="site-search-overlay" data-site-search-overlay hidden>
   <button
     type="button"

@@ -115,39 +115,49 @@
 :root {
   color-scheme: light;
 
-  /* Warm linen and deep petrol. The root color scheme selects each pair. */
-  --background: light-dark(#faf7f1, #101f23);
-  --background-wash: light-dark(#f1eee5, #14282c);
-  --surface: light-dark(#fffcf7, #182d31);
-  --card: light-dark(#ffffff, #20363a);
-  --foreground: light-dark(#243835, #e5efea);
-  --heading: light-dark(#142e2b, #f6f6ec);
-  --muted: light-dark(#e9eee7, #283f41);
-  --muted-foreground: light-dark(#50635c, #b1c7bd);
-  --border: light-dark(#ccd6cb, #3b5456);
-  --border-strong: light-dark(#84978c, #688381);
-  --footer: light-dark(#e2eae1, #14272c);
-  --primary: light-dark(#006758, #85ddc5);
-  --primary-soft: light-dark(#daeee4, #223f3e);
+  /* House numbers: the logo's enamel blue (#3871c1) and orange-red (#f14624) on cool white,
+     or on midnight blue in dark mode. The root color scheme selects each pair, and a region can
+     set `color-scheme: dark` to get the dark pairs in light mode (the footer does). */
+  --background: light-dark(#ffffff, #0c1729);
+  --background-wash: light-dark(#eef4fc, #12203a);
+  --surface: light-dark(#ffffff, #12203a);
+  --card: light-dark(#ffffff, #1a2b49);
+  --foreground: light-dark(#22304a, #dbe5f5);
+  --heading: light-dark(#0f1f3d, #f4f8ff);
+  --muted: light-dark(#e4ecf8, #223757);
+  --muted-foreground: light-dark(#50607c, #a5b7d4);
+  --border: light-dark(#cfdcee, #2b3f61);
+  --border-strong: light-dark(#7f93b5, #5f79a6);
+  --footer: #122a52;
+  --primary: light-dark(#2459a6, #8fbaf7);
+  --primary-soft: light-dark(#dce8f9, #1d3963);
   --rule: var(--border);
-  --brand: #095e53;
-  --brand-hover: #064b43;
+  /* Photo grounds. Store photos sit on white and multiply into these, so they stay
+     light in both themes and only dim in dark. Ink on them is fixed for the same reason. */
+  --tile-from: light-dark(#f3f7fd, #d9e5f6);
+  --tile-to: light-dark(#d5e3f7, #bfd3f0);
+  --tile-link: #1d4a8c;
+  --photo-plate: light-dark(#eef4fc, #dce7f6);
+  --photo-plate-ink: #43536f;
+  --brand: #3871c1;
+  --brand-hover: #2a5aa3;
   --primary-foreground: #fff;
-  --feature: light-dark(#dbe9d9, #1b3939);
-  --feature-ink: light-dark(#183c33, #ecf5e5);
+  --feature: light-dark(#dce8f9, #1d3963);
+  --feature-ink: light-dark(#0f1f3d, #f4f8ff);
 
-  /* Signal: the logo's orange-red. `--signal` is a fill behind white text,
-     `--signal-ink` is the same colour as text on the page. */
-  --signal: oklch(0.565 0.2 33);
-  --signal-ink: oklch(0.535 0.19 33);
+  /* The front door. `--door` is the logo's exact orange-red, for shapes and large numerals;
+     `--signal` is a shade deeper so small white text passes AA on it; `--signal-ink` is text. */
+  --door: #f14624;
+  --signal: #d23413;
+  --signal-ink: light-dark(#c02e0f, #ff8d70);
   --accent: var(--signal);
 
   /* Status inks: pros and checks, cons and caveats. */
-  --success-ink: oklch(0.5 0.12 150);
-  --warning-ink: oklch(0.5 0.12 60);
+  --success-ink: light-dark(oklch(0.5 0.12 150), oklch(0.78 0.14 150));
+  --warning-ink: light-dark(oklch(0.5 0.12 60), oklch(0.8 0.12 75));
 
   /* Fixed ink for chips and overlays that sit on photographs. */
-  --ink: oklch(0.235 0.035 257);
+  --ink: #0f1f3d;
 
   --elev-sm: 0 1px 2px oklch(0.235 0.035 257 / 6%);
   --elev-md: 0 6px 20px oklch(0.3 0.06 257 / 10%);
@@ -172,9 +182,6 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --signal-ink: oklch(0.73 0.15 38);
-  --success-ink: oklch(0.78 0.14 150);
-  --warning-ink: oklch(0.8 0.12 75);
   --elev-sm: 0 1px 2px oklch(0.1 0.02 257 / 40%);
   --elev-md: 0 6px 20px oklch(0.1 0.02 257 / 45%);
   --elev-lg: 0 10px 30px oklch(0.1 0.02 257 / 60%);
@@ -183,9 +190,6 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --signal-ink: oklch(0.73 0.15 38);
-    --success-ink: oklch(0.78 0.14 150);
-    --warning-ink: oklch(0.8 0.12 75);
     --elev-sm: 0 1px 2px oklch(0.1 0.02 257 / 40%);
     --elev-md: 0 6px 20px oklch(0.1 0.02 257 / 45%);
     --elev-lg: 0 10px 30px oklch(0.1 0.02 257 / 60%);
@@ -330,6 +334,34 @@ video {
 
 .text-pretty {
   text-wrap: pretty;
+}
+
+/* Enamel house-number plate: logo blue, a white line inside the edge and two fixing screws.
+   `--plate` sets the size; `.is-here` is the orange-red "you are here" plate. */
+.plate {
+  --plate: 3.5rem;
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--plate);
+  aspect-ratio: 1 / 1.12;
+  background:
+    radial-gradient(circle at 50% 13%, #fff 0 3%, transparent 3.6%),
+    radial-gradient(circle at 50% 87%, #fff 0 3%, transparent 3.6%),
+    var(--brand);
+  box-shadow: inset 0 0 0 calc(var(--plate) * 0.045) var(--brand), inset 0 0 0 calc(var(--plate) * 0.075) #fff;
+  color: #fff;
+  font-size: calc(var(--plate) * 0.56);
+  font-weight: 800;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.is-here > .plate {
+  background-color: var(--door);
+  box-shadow: inset 0 0 0 calc(var(--plate) * 0.045) var(--door), inset 0 0 0 calc(var(--plate) * 0.075) #fff;
 }
 
 /* ==========================================================================
@@ -872,7 +904,7 @@ html.has-open-search .site-topbar {
 
 .mega-topic:hover,
 .mm-topic:hover {
-  background: oklch(0.96 calc(var(--tc) * 0.25) var(--th));
+  background: var(--background-wash);
 }
 
 :root[data-theme="dark"] :is(.mega-topic, .mm-topic):hover {
@@ -885,7 +917,7 @@ html.has-open-search .site-topbar {
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  background: oklch(0.94 calc(var(--tc) * 0.4) var(--th));
+  background: var(--primary-soft);
   color: oklch(0.5 var(--tc) var(--th));
 }
 
@@ -1559,31 +1591,6 @@ html.has-open-menu .mobile-menu-label-close {
    Motion
    ========================================================================== */
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 34s linear infinite;
-}
-
-/* Pausing on hover lets a reader click a headline they spotted. */
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-@media (max-width: 1023px) {
-  .animate-marquee {
-    animation-duration: 22s;
-  }
-}
-
 @keyframes pulse-dot {
   0%,
   100% {
@@ -1870,32 +1877,16 @@ img[data-cover-heading] {
 
 .ph-steps li:not(:last-child)::after {
   position: absolute;
-  top: 0.875rem;
-  left: 2.25rem;
+  top: 1.25rem;
+  left: 2.75rem;
   right: -0.75rem;
   border-top: 1px dashed color-mix(in oklch, var(--primary) 55%, transparent);
   content: "";
 }
 
 .ph-step-no {
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  --plate: 2.25rem;
   margin-bottom: 0.6rem;
-  background: var(--primary);
-  color: var(--primary-foreground, #fff);
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-
-:root[data-theme="dark"] .ph-step-no {
-  color: oklch(0.18 0.02 257);
-}
-
-.ph-steps li:first-child .ph-step-no {
-  background: var(--foreground);
-  color: var(--background);
 }
 
 .ph-steps strong {
@@ -1934,14 +1925,14 @@ img[data-cover-heading] {
 }
 
 .ph-btn.is-primary {
-  border-color: var(--foreground);
-  background: var(--foreground);
-  color: var(--background);
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
 }
 
 .ph-btn.is-primary:hover {
-  border-color: var(--primary);
-  background: var(--primary);
+  border-color: var(--brand-hover);
+  background: var(--brand-hover);
   color: #fff;
 }
 

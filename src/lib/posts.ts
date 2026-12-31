@@ -42,28 +42,14 @@ export const categoryAccent: Record<Category, string> = {
 };
 
 /**
- * Colour family per category, shared with the post covers: an OKLCH hue and
- * chroma that tinted UI (topic pills) derives its lighter and darker tones
- * from. Sub-categories borrow their parent topic's family.
+ * Hue and chroma that tinted topic UI (pills, tiles, menu marks) derives its lighter and darker
+ * tones from. Every topic uses the logo's blue; the icon tells topics apart. The post covers keep
+ * their own colour family per category, which is baked into the images.
  */
-export const categoryTone: Record<Category, { hue: number; chroma: number }> = {
-  "Home Security Systems": { hue: 262, chroma: 0.13 },
-  "Alarm Systems": { hue: 262, chroma: 0.13 },
-  "Security System Installation": { hue: 262, chroma: 0.13 },
-  "Indoor Security": { hue: 38, chroma: 0.15 },
-  "IP Cameras": { hue: 38, chroma: 0.15 },
-  "Outdoor Security": { hue: 152, chroma: 0.13 },
-  "Security Lighting": { hue: 152, chroma: 0.13 },
-  "Smart Motion Sensors": { hue: 152, chroma: 0.13 },
-  "Smart Surveillance Cameras": { hue: 152, chroma: 0.13 },
-  "Doorbell Cameras": { hue: 72, chroma: 0.15 },
-  "Smart Locks & Entry": { hue: 200, chroma: 0.1 },
-  "Smart Locks": { hue: 200, chroma: 0.1 },
-  "Biometric Locks": { hue: 200, chroma: 0.1 },
-  "Home Automation": { hue: 300, chroma: 0.13 },
-  "Smart Home Technology": { hue: 345, chroma: 0.15 },
-  "DIY Home Security Tips": { hue: 250, chroma: 0.04 },
-};
+const brandTone = { hue: 257, chroma: 0.13 };
+export const categoryTone = Object.fromEntries(
+  categories.map((category) => [category, brandTone]),
+) as Record<Category, { hue: number; chroma: number }>;
 
 /** Small stroke icons (24px grid) for the topic pills and category chips. */
 const categoryIconPaths = {

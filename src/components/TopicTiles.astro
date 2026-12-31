@@ -129,7 +129,7 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 }
 
 .hub-topic:hover {
-  background: oklch(0.97 calc(var(--tc) * 0.2) var(--th));
+  background: var(--background-wash);
 }
 
 .hub-topic:focus-visible {
@@ -145,13 +145,13 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  background: oklch(0.94 calc(var(--tc) * 0.4) var(--th));
+  background: var(--primary-soft);
   color: oklch(0.5 var(--tc) var(--th));
   transition: background-color 150ms;
 }
 
 .hub-topic:hover .hub-topic-mark {
-  background: oklch(0.9 calc(var(--tc) * 0.55) var(--th));
+  background: color-mix(in srgb, var(--primary) 22%, var(--background));
 }
 
 .hub-topic-icon {
