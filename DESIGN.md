@@ -35,25 +35,25 @@ colors:
   dark-wall: "#1b3b70"
 typography:
   display:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "Overpass, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
     fontSize: "clamp(2.6rem, 1.3rem + 3.1vw, 4.25rem)"
     fontWeight: 800
     lineHeight: 0.98
     letterSpacing: "-0.04em"
   headline:
-    fontFamily: "Inter"
+    fontFamily: "Overpass"
     fontSize: "clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem)"
     fontWeight: 800
   page-title:
-    fontFamily: "Inter"
+    fontFamily: "Overpass"
     fontSize: "clamp(1.75rem, 1.55rem + 1vw, 2.25rem)"
     lineHeight: 1.15
   title:
-    fontFamily: "Inter"
+    fontFamily: "Overpass"
     fontSize: "clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem)"
     lineHeight: 1.25
   body:
-    fontFamily: "Inter"
+    fontFamily: "Overpass"
     fontSize: "clamp(1rem, 0.964rem + 0.18vw, 1.0625rem)"
     fontWeight: 400
     lineHeight: 1.65
@@ -83,7 +83,7 @@ components:
 
 **Creative North Star: "House Numbers"**
 
-The site is a walk around a home. Blue enamel street-number plates mark six stops, from the front door to the whole-home alarm, and an orange-red front door opens the page. Both colours come straight from the logo. Around them the site stays quiet: white or midnight ground, plain Inter, hairline rules, and real photographs of devices.
+The site is a walk around a home. Blue enamel street-number plates mark six stops, from the front door to the whole-home alarm, and an orange-red front door opens the page. Both colours come straight from the logo. Around them the site stays quiet: white or midnight ground, plain Overpass, hairline rules, and real photographs of devices.
 
 Reading comes first. Each stop pairs one large device photo with a short explanation, two or three guides and one link to compare products.
 
@@ -127,7 +127,7 @@ Every colour is a token in `src/styles/global.css`, written as a `light-dark()` 
 
 ## Typography
 
-**Font:** Inter, self-hosted and variable, for everything.
+**Font:** Overpass, self-hosted and variable, for everything.
 
 ### Hierarchy
 

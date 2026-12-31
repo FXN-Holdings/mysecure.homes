@@ -36,7 +36,7 @@ Most competing content in this space is single-retailer affiliate blogging. MySe
 ## Brand Commitments
 
 - Name: MySecure.Homes. Tagline: "Smart home security, explained."
-- Typeface is Inter sitewide (self-hosted, explicitly confirmed — not to be flagged as an "overused font" issue). Display and mono faces are also Inter in the current system.
+- Typeface is Overpass sitewide since 1 Jan 2027 (self-hosted; replaced Inter at the owner's request). Display and mono faces are also Overpass.
 - Light/dark theme support via `data-theme` and `prefers-color-scheme`, with a full oklch token set already defined in `src/styles/global.css` for background/surface/foreground/muted/primary/border tiers plus category accent colors (hot, lime, violet-glow, global, ai, market, ev, science, startup).
 - Editorial visual language already established: eyebrow labels (uppercase mono, wide tracking), hairline section rules, boxless "story" tiles (no card chrome — image + hairline do the framing), pill-shaped filter/category chips, `button-primary`/`button-quiet` styles, and a reveal-on-scroll motion system that respects `prefers-reduced-motion`.
 

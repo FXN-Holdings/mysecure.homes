@@ -36,8 +36,8 @@ const free = (frame: number) => {
 // Characters that have to fit on one line: a short phrase stays whole, a longer one wraps between words.
 const fit = (text: string) =>
   text.length <= 10 ? text.length : Math.max(...text.split(/\s+/).map((word) => word.length));
-// Inter capitals run about 0.74em wide at weight 800 and 0.7em at 300.
-const boldEm = Math.max(fit(copy.bold), 6) * 0.74;
+// Overpass capitals run up to about 0.7em wide at weight 800 and 0.68em at 300.
+const boldEm = Math.max(fit(copy.bold), 6) * 0.72;
 const lightEm = Math.max(fit(copy.light), 6) * 0.7;
 ---
 
