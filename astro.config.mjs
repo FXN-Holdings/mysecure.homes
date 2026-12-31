@@ -10,6 +10,7 @@ import { siteConfig } from "./src/config/site.ts";
 import { authorProfiles } from "./src/config/authors.ts";
 import { categorySlugs } from "./src/config/categories.ts";
 import { productCategories, categoryRedirects } from "./src/config/productCategories.ts";
+import { isIndexableProduct } from "./src/config/productIndexing.ts";
 import { priceHistoryPlugin } from "./src/lib/price-history-build.mjs";
 
 import node from "@astrojs/node";
@@ -82,7 +83,7 @@ export default defineConfig({
       // Product pages are rendered by the server, so the sitemap cannot find them by itself.
       customPages: [
         // Pages hidden from search engines (noindex) stay out of the sitemap.
-        ...catalog.products.filter((p) => !p.noindex).map((p) => `/products/${p.slug}`),
+        ...catalog.products.filter(isIndexableProduct).map((p) => `/products/${p.slug}`),
         ...catalog.brands.map((b) => `/brands/${b.slug}`),
         ...productCategories.map((c) => `/categories/${c.slug}`),
         ...pagedLists,

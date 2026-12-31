@@ -11,6 +11,7 @@ import SiteHeader from "@/components/SiteHeader.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import { siteConfig } from "@/config/site";
 import { getProductCategory, productCategories } from "@/config/productCategories";
+import { isIndexableProduct } from "@/config/productIndexing";
 import { storeLogos } from "@/config/storeLogos";
 import { excludeFromSovrn } from "@/lib/affiliate";
 import { barcodePath } from "@/lib/barcode";
@@ -388,7 +389,7 @@ const productSchema = {
   title={searchTitle}
   description={description}
   structuredData={product.noindex !== 1 && productSchema.offers ? productSchema : undefined}
-  noindex={product.noindex === 1 ? "follow" : false}
+  noindex={isIndexableProduct(product) ? false : "follow"}
 >
   <SiteHeader posts={allPosts} />
 
