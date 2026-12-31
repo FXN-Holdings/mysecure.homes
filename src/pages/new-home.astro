@@ -1,609 +1,107 @@
 ---
 import { Image } from "astro:assets";
-import SiteFooter from "@/components/SiteFooter.astro";
-import SiteHeader from "@/components/SiteHeader.astro";
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import { siteConfig } from "@/config/site";
 import { getCollection } from "astro:content";
-import { visiblePosts, postHref, formatDate } from "@/lib/posts";
-import { categorySlugs, categoryDescriptions, type Category } from "@/config/categories";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { visiblePosts } from "@/lib/posts";
+import checklistCover from "@/content/posts/secure-your-home-checklist/cover.jpg";
+import cameraCover from "@/content/posts/home-security-camera-placement/cover.jpg";
+import doorbellCover from "@/content/posts/wired-vs-battery-video-doorbells/cover.jpg";
+import storageCover from "@/content/posts/best-local-storage-for-ip-cameras/cover.jpg";
 
-const allPosts = visiblePosts(await getCollection("posts"));
-const sorted = [...allPosts].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-
-// Top section
-const hero = sorted[0];
-const latest = sorted.slice(1, 6);
-const fourCards = sorted.slice(6, 10);
-
-// Category filters
-const byCat = (cat: Category) => sorted.filter(p => p.data.category === cat);
-const homeSecPosts   = byCat("Home Security Systems");
-const smartHomePosts = byCat("Smart Home Technology");
-const doorbellPosts  = byCat("Doorbell Cameras");
-const outdoorPosts   = byCat("Outdoor Security");
-const indoorPosts    = byCat("Indoor Security");
-const locksPosts     = byCat("Smart Locks & Entry");
-
-// Most Read: one from each main category
-const mainCats: Category[] = [
-  "Home Security Systems","Smart Home Technology","Doorbell Cameras",
-  "Outdoor Security","Indoor Security","Smart Locks & Entry",
+const posts = visiblePosts(await getCollection("posts"));
+const guides = [
+  { title: "Where should the camera go?", image: cameraCover, slug: "home-security-camera-placement", link: "Plan your camera placement", text: "Pick the view you need before you pick a camera. A wide shot can show someone crossing the driveway while a closer view can help you see who is at the door. Check both views after dark." },
+  { title: "Wired or battery doorbell?", image: doorbellCover, slug: "wired-vs-battery-video-doorbells", link: "Compare doorbell power options", text: "Existing doorbell wires are only the first clue. Check the model’s power and chime requirements. For a battery doorbell, think about how often you pass the front door and how easily you can reach the battery to recharge it." },
+  { title: "Where will the footage go?", image: storageCover, slug: "best-local-storage-for-ip-cameras", link: "Compare camera storage options", text: "A card in the camera, a hub indoors and a cloud plan each put your clips somewhere different. Decide who needs playback access, how long you need recordings and what you could retrieve if the camera went missing." },
 ];
-const mostRead = mainCats
-  .map(cat => sorted.find(p => p.data.category === cat))
-  .filter(Boolean) as typeof sorted;
-
-// Desk index
-const deskDefs: { cat: Category; cls: string }[] = [
-  { cat: "Home Security Systems",  cls: "nh-global"  },
-  { cat: "Smart Home Technology",  cls: "nh-ai"      },
-  { cat: "Doorbell Cameras",       cls: "nh-market"  },
-  { cat: "Outdoor Security",       cls: "nh-ev"      },
-  { cat: "Indoor Security",        cls: "nh-science" },
-  { cat: "Smart Locks & Entry",    cls: "nh-startup" },
+const categories = [
+  ["Video doorbells", "smart-doorbells-9", "Power supply, chime and recording plan"],
+  ["Outdoor cameras", "outdoor-cameras", "Mounting position, night view and storage"],
+  ["Smart locks", "smart-locks-and-entry", "Door fit, guest codes and backup entry"],
+  ["Door and window sensors", "door-window-sensors", "Frame clearance, hub and alert delivery"],
 ];
-const deskIndex = deskDefs.map(d => ({
-  ...d,
-  desc: categoryDescriptions[d.cat],
-  href: `/article-category/${categorySlugs[d.cat]}`,
-  lead: sorted.find(p => p.data.category === d.cat),
-}));
-
-// More from newsroom — posts not yet shown
-const usedIds = new Set([
-  hero?.id,
-  ...latest.map(p => p.id),
-  ...fourCards.map(p => p.id),
-  ...homeSecPosts.slice(0, 5).map(p => p.id),
-  ...smartHomePosts.slice(0, 4).map(p => p.id),
-  ...doorbellPosts.slice(0, 6).map(p => p.id),
-  ...outdoorPosts.slice(0, 4).map(p => p.id),
-  ...indoorPosts.slice(0, 5).map(p => p.id),
-  ...locksPosts.slice(0, 3).map(p => p.id),
-]);
-const newsroom = sorted.filter(p => !usedIds.has(p.id)).slice(0, 8);
-
-// Tags
-const allTags = [...new Set(sorted.flatMap(p => p.data.tags))].slice(0, 16);
-
-// Category color utility
-const catCls = (cat: string): string =>
-  ({ "Home Security Systems":"nh-global","Smart Home Technology":"nh-ai",
-     "Home Automation":"nh-ai","Doorbell Cameras":"nh-market",
-     "Outdoor Security":"nh-ev","Indoor Security":"nh-science",
-     "Smart Locks & Entry":"nh-startup","DIY Home Security Tips":"nh-global" } as Record<string,string>)[cat]
-  ?? "nh-global";
 ---
-
-<style>
-  .nh-shell { width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
-  @media (min-width: 640px) { .nh-shell { width: min(100% - 3rem, 78rem); } }
-
-  .nh-title {
-    letter-spacing: -0.025em;
-    font-size: var(--text-h1);
-    font-weight: 600;
-    line-height: 1.05;
-  }
-
-  .nh-meta { font-size: 0.8125rem; color: var(--muted-foreground); line-height: 1.4; }
-  .nh-sep::before {
-    content: "";
-    display: inline-block;
-    width: 3px; height: 3px;
-    border-radius: 999px;
-    background: currentColor;
-    opacity: 0.55;
-    margin: 0 0.5rem 0.15em;
-    vertical-align: middle;
-  }
-
-  .nh-media { overflow: hidden; background: var(--muted); border-radius: 8px; isolation: isolate; }
-  .nh-media img { transition: transform 0.7s var(--ease-out); }
-  .group:hover .nh-media img { transform: scale(1.04); }
-
-  .nh-thumb { overflow: hidden; background: var(--muted); border-radius: 8px; }
-
-  .nh-scrim {
-    position: absolute; inset: 0;
-    background: linear-gradient(
-      to bottom,
-      transparent 0%,
-      oklch(0.2 0.035 257 / 15%) 35%,
-      oklch(0.2 0.035 257 / 65%) 68%,
-      oklch(0.2 0.035 257 / 88%) 100%
-    );
-  }
-
-  .nh-pill {
-    display: inline-flex; align-items: center;
-    border-radius: 8px;
-    padding: 0.125rem 0.5rem;
-    font-size: 0.75rem; font-weight: 600; line-height: 1.5;
-    white-space: nowrap;
-    color: var(--background);
-    background: var(--foreground);
-  }
-
-  .nh-chip {
-    display: inline-flex; align-items: center;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0 0.875rem;
-    min-height: 2.75rem;
-    font-size: 0.875rem; font-weight: 400;
-    color: var(--muted-foreground);
-    transition: border-color .2s, color .2s;
-  }
-  .nh-chip:hover { border-color: var(--primary); color: var(--foreground); }
-
-  .nh-more {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    font-size: 1rem; font-weight: 600; white-space: nowrap;
-    color: var(--primary);
-    transition: color .2s var(--ease-out);
-  }
-  .nh-more:hover { color: var(--brand-hover); }
-  :root[data-theme="dark"] .nh-more:hover { color: var(--foreground); }
-  .nh-more::after {
-    content: "";
-    width: 1rem; height: 1rem; flex: none;
-    background: currentColor;
-    -webkit-mask: url(/icons/arrow-right.svg) 50%/contain no-repeat;
-    mask: url(/icons/arrow-right.svg) 50%/contain no-repeat;
-    transition: transform .2s var(--ease-out);
-  }
-  .nh-more:hover::after { transform: translateX(0.2rem); }
-
-  .nh-newsletter { background: var(--brand); color: var(--primary-foreground); border-radius: 8px; }
-  .nh-nl-input {
-    border-radius: var(--radius-sm);
-    background: rgb(255 255 255 / 10%);
-    width: 100%; min-width: 0; min-height: 3rem;
-    color: var(--primary-foreground);
-    border: 1px solid rgb(255 255 255 / 20%);
-    outline: none; flex: 1;
-    padding: 0 1rem; font-size: 1rem;
-  }
-  .nh-nl-input::placeholder { color: rgb(255 255 255 / 60%); }
-  .nh-nl-input:focus { box-shadow: 0 0 0 3px rgb(255 255 255 / 30%); }
-  .nh-nl-btn {
-    border-radius: var(--radius-sm); min-height: 3rem;
-    border: 0; flex: none; padding: 0 1.4rem; font-weight: 600; cursor: pointer;
-    background: var(--background); color: var(--foreground);
-    transition: background-color .2s;
-  }
-  .nh-nl-btn:hover { background: var(--muted); }
-
-  :is(.nh-global, .nh-ai, .nh-market, .nh-ev, .nh-science, .nh-startup) { color: var(--primary); }
-
-  .nh-link { transition: color .2s }
-  .group:hover .nh-link { color: var(--primary) }
-</style>
-
-<BaseLayout title={`${siteConfig.name} — ${siteConfig.tagline}`} noindex>
-  <SiteHeader posts={allPosts} />
-  <main id="content" class="min-h-screen">
-    <h1 class="sr-only">{siteConfig.name} — {siteConfig.tagline}</h1>
-
-    <!-- Hero + Latest sidebar + 4-card grid -->
-    {hero && (
-    <section class="nh-shell pt-8 md:pt-12">
-      <div class="grid gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-
-        <!-- Hero -->
-        <div>
-          <a href={postHref(hero)} class="group block">
-            <div class="nh-media relative aspect-[4/3] sm:aspect-[16/10]">
-              <Image src={hero.data.cover.src} data-cover-heading={hero.data.cover.heading ? "" : undefined} position={hero.data.cover.heading ? "right" : undefined} alt={hero.data.cover.alt}
-                widths={[640, 960, 1280]} sizes="(max-width: 1024px) 100vw, 60vw"
-                class="h-full w-full object-cover" loading="eager" fetchpriority="high" />
-              <span class="nh-pill absolute top-4 left-4">{hero.data.category}</span>
-            </div>
-            <h2 class="mt-6 font-display text-h1 font-bold tracking-tight">
-              <span class="nh-link">{hero.data.title}</span>
-            </h2>
-            <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{hero.data.excerpt}</p>
-            <p class="mt-5 flex flex-wrap items-center gap-x-1 gap-y-1 text-sm">
-              <span class="font-medium">{hero.data.author.name}</span>
-              <span class="nh-sep text-muted-foreground">{formatDate(hero.data.date)}</span>
-            </p>
-          </a>
-        </div>
-
-        <!-- Latest sidebar -->
-        <aside aria-labelledby="latest-heading">
-          <div class="mb-5 flex items-center justify-between gap-4">
-            <h2 id="latest-heading" class="font-display text-2xl font-bold tracking-tight">Latest</h2>
-            <a href="/articles" class="nh-more text-sm">All articles</a>
-          </div>
-          <ul class="grid gap-5">
-            {latest.map((post, i) => (
-              <li class:list={[i > 0 && "border-t border-border pt-5"]}>
-                <a href={postHref(post)} class="group grid grid-cols-[minmax(0,1fr)_6rem] sm:grid-cols-[minmax(0,1fr)_7.5rem] items-start gap-4">
-                  <div class="min-w-0">
-                    <p class="nh-meta">
-                      <span class:list={["font-semibold", catCls(post.data.category)]}>{post.data.category}</span>
-                      <span class="nh-sep">{formatDate(post.data.date)}</span>
-                    </p>
-                    <h3 class="mt-1.5 font-display text-[1.0625rem] leading-snug font-bold tracking-tight">
-                      <span class="nh-link">{post.data.title}</span>
-                    </h3>
-                  </div>
-                  <div class="nh-thumb aspect-[4/3]">
-                    <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
-                      width={120} height={90} class="h-full w-full object-cover" loading="lazy" />
-                  </div>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      </div>
-
-      <!-- 4-card grid -->
-      <div class="mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-        {fourCards.map((post) => (
-          <a href={postHref(post)} class="group flex h-full flex-col">
-            <div class="nh-media aspect-[3/2]">
-              <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
-                width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
-            </div>
-            <p class="nh-meta mt-4">
-              <span class:list={["font-semibold", catCls(post.data.category)]}>{post.data.category}</span>
-              <span class="nh-sep">{formatDate(post.data.date)}</span>
-            </p>
-            <h3 class="mt-1.5 font-display text-lg leading-snug font-bold tracking-tight">
-              <span class="nh-link">{post.data.title}</span>
-            </h3>
-          </a>
-        ))}
-      </div>
-    </section>
-    )}
-
-    <!-- Most read -->
-    <section class="mt-16 bg-surface py-16 md:mt-24 md:py-24" aria-labelledby="popular-heading">
-      <div class="nh-shell">
-        <div class="mb-9 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-11">
-          <div class="max-w-2xl">
-            <h2 id="popular-heading" class="nh-title">Most read</h2>
-            <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">Our most-visited guides and reviews.</p>
-          </div>
-        </div>
-        <ol class="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-          {mostRead.map((post, i) => (
-            <li>
-              <a href={postHref(post)} class="group grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4">
-                <span class="font-display text-[2rem] leading-tight font-semibold tracking-tight text-primary/30 transition-colors group-hover:text-primary">{i + 1}</span>
-                <span class="min-w-0">
-                  <span class="block font-display text-[1.2rem] leading-snug font-semibold tracking-tight">
-                    <span class="nh-link">{post.data.title}</span>
-                  </span>
-                  <span class="nh-meta mt-2 block">
-                    <span class:list={["font-semibold", catCls(post.data.category)]}>{post.data.category}</span>
-                    <span class="nh-sep">{formatDate(post.data.date)}</span>
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ol>
+<BaseLayout title="Smart Home Security Guides & Product Comparisons" description="Plan your home security setup, compare cameras, doorbells and locks, and troubleshoot motion alerts, camera storage and Wi-Fi before you buy." noindex>
+  <SiteHeader posts={posts} />
+  <main id="content" class="home">
+    <section class="hero">
+      <Image src={checklistCover} alt="" widths={[640, 960, 1440]} sizes="(max-width: 1260px) 100vw, 1216px" format="webp" loading="eager" fetchpriority="high" class="hero-image" />
+      <div class="hero-copy">
+        <h1>Smart home security starts at your front door.</h1>
+        <p>Walk through your home before you buy another device. Our checklist helps you spot a loose door strike, an unprotected window or an alarm sensor you’ve never tested.</p>
+        <a class="primary" href="/articles/secure-your-home-checklist">Open the home security checklist</a>
       </div>
     </section>
 
-    <!-- Home Security Systems -->
-    {homeSecPosts.length > 0 && (
-    <section class="pt-16 md:pt-24" aria-labelledby="homesec-heading">
-      <div class="nh-shell">
-        <div class="mb-9 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-11">
-          <div class="max-w-2xl">
-            <h2 id="homesec-heading" class="nh-title">Home Security Systems</h2>
-            <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">{categoryDescriptions["Home Security Systems"]}</p>
-          </div>
-          <a href={`/article-category/${categorySlugs["Home Security Systems"]}`} class="nh-more mb-1">More articles</a>
-        </div>
-        <div class="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-          <div>
-            <a href={postHref(homeSecPosts[0])} class="group block">
-              <div class="nh-media aspect-[16/10]">
-                <Image src={homeSecPosts[0].data.cover.src} data-cover-heading={homeSecPosts[0].data.cover.heading ? "" : undefined} position={homeSecPosts[0].data.cover.heading ? "right" : undefined} alt={homeSecPosts[0].data.cover.alt}
-                  widths={[640, 960]} sizes="(max-width: 1024px) 100vw, 50vw"
-                  class="h-full w-full object-cover" loading="lazy" />
-              </div>
-              <p class="nh-meta mt-5"><span class="font-semibold nh-global">Home Security Systems</span><span class="nh-sep">{formatDate(homeSecPosts[0].data.date)}</span></p>
-              <h3 class="mt-2 font-display text-h2 font-bold tracking-tight">
-                <span class="nh-link">{homeSecPosts[0].data.title}</span>
-              </h3>
-              <p class="mt-3 max-w-xl leading-relaxed text-muted-foreground">{homeSecPosts[0].data.excerpt}</p>
-              <p class="mt-4 text-sm text-muted-foreground font-medium">{homeSecPosts[0].data.author.name}</p>
-            </a>
-          </div>
-          <ul class="grid content-start gap-6">
-            {homeSecPosts.slice(1, 5).map((post, i) => (
-              <li class:list={[i > 0 && "border-t border-border pt-6"]}>
-                <a href={postHref(post)} class="group grid grid-cols-[minmax(0,1fr)_6rem] sm:grid-cols-[minmax(0,1fr)_7.5rem] items-start gap-4">
-                  <div class="min-w-0">
-                    <p class="nh-meta"><span class="font-semibold nh-global">Home Security Systems</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
-                    <h3 class="mt-1.5 font-display text-[1.0625rem] leading-snug font-bold tracking-tight">
-                      <span class="nh-link">{post.data.title}</span>
-                    </h3>
-                  </div>
-                  <div class="nh-thumb aspect-[4/3]">
-                    <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
-                      width={120} height={90} class="h-full w-full object-cover" loading="lazy" />
-                  </div>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-    )}
-
-    <!-- Smart Home Technology — portrait cards -->
-    {smartHomePosts.length > 0 && (
-    <section class="pt-16 md:pt-24" aria-labelledby="smarthome-heading">
-      <div class="nh-shell">
-        <div class="mb-9 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-11">
-          <div class="max-w-2xl">
-            <h2 id="smarthome-heading" class="nh-title">Smart Home Technology</h2>
-            <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">{categoryDescriptions["Smart Home Technology"]}</p>
-          </div>
-          <a href={`/article-category/${categorySlugs["Smart Home Technology"]}`} class="nh-more mb-1">More articles</a>
-        </div>
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {smartHomePosts.slice(0, 4).map((post) => (
-            <a href={postHref(post)} class="group block">
-              <div class="nh-media relative aspect-[4/5]">
-                <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
-                  width={360} height={450}
-                  class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-                <div class="nh-scrim" aria-hidden="true"></div>
-                <div class="absolute inset-x-0 bottom-0 p-5">
-                  <span class="nh-pill">Smart Home Technology</span>
-                  <h3 class="mt-3 font-display text-xl leading-snug font-bold tracking-tight text-white">{post.data.title}</h3>
-                  <p class="mt-2 text-sm text-white/75">{formatDate(post.data.date)}</p>
-                </div>
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-    )}
-
-    <!-- Every topic, one front page -->
-    <section class="mt-16 bg-surface py-16 md:mt-24 md:py-24" aria-labelledby="desks-heading">
-      <div class="nh-shell">
-        <div class="mb-9 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-11">
-          <div class="max-w-2xl">
-            <h2 id="desks-heading" class="nh-title">Every topic, one front page</h2>
-            <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">Six topics covered every week — here is what each is leading with.</p>
-          </div>
-          <a href="/articles" class="nh-more mb-1">Browse all articles</a>
-        </div>
-        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {deskIndex.map(desk => desk.lead && (
-            <li>
-              <a href={desk.href} class="group flex items-center gap-4">
-                <span class="nh-thumb h-16 w-16 flex-none">
-                  <Image src={desk.lead.data.cover.src} data-cover-heading={desk.lead.data.cover.heading ? "" : undefined} position={desk.lead.data.cover.heading ? "right" : undefined} alt="" width={64} height={64}
-                    class="h-full w-full object-cover" loading="lazy" />
-                </span>
-                <span class="min-w-0">
-                  <span class:list={["block font-display text-xl font-semibold tracking-tight", desk.cls]}>{desk.cat}</span>
-                  <span class="mt-0.5 block text-sm leading-snug text-muted-foreground line-clamp-2">{desk.desc}</span>
-                </span>
-              </a>
-              <a href={postHref(desk.lead)} class="group mt-5 block border-t border-border pt-4">
-                <span class="text-[0.8125rem] text-muted-foreground">Leading with</span>
-                <span class="mt-1 block font-display text-[1.0625rem] leading-snug font-semibold tracking-tight">
-                  <span class="nh-link">{desk.lead.data.title}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+    <section class="block" aria-labelledby="plan-heading">
+      <h2 id="plan-heading">Before you buy a camera or doorbell</h2>
+      <div class="guides">
+        {guides.map(guide => <article>
+          <Image src={guide.image} alt="" widths={[360, 560, 800]} sizes="(min-width: 760px) 33vw, 94vw" format="webp" loading="lazy" />
+          <h3>{guide.title}</h3><p>{guide.text}</p>
+          <a href={`/articles/${guide.slug}`}>{guide.link}</a>
+        </article>)}
       </div>
     </section>
 
-    <!-- Doorbell Cameras -->
-    {doorbellPosts.length > 0 && (
-    <section class="pt-16 md:pt-24" aria-labelledby="doorbell-heading">
-      <div class="nh-shell">
-        <div class="mb-9 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-11">
-          <div class="max-w-2xl">
-            <h2 id="doorbell-heading" class="nh-title">Doorbell Cameras</h2>
-            <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">{categoryDescriptions["Doorbell Cameras"]}</p>
-          </div>
-          <a href={`/article-category/${categorySlugs["Doorbell Cameras"]}`} class="nh-more mb-1">More articles</a>
-        </div>
-        <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {doorbellPosts.slice(0, 6).map((post) => (
-            <a href={postHref(post)} class="group flex h-full flex-col">
-              <div class="nh-media aspect-[3/2]">
-                <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
-                  width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
-              </div>
-              <p class="nh-meta mt-4"><span class="font-semibold nh-market">Doorbell Cameras</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
-              <h3 class="mt-1.5 font-display text-lg leading-snug font-bold tracking-tight">
-                <span class="nh-link">{post.data.title}</span>
-              </h3>
-            </a>
-          ))}
-        </div>
+    <section class="block compare" aria-labelledby="compare-heading">
+      <div><h2 id="compare-heading">Compare security equipment</h2>
+        <p>Start with the feature your home needs. When two models look alike, check what comes in the box and whether recording or remote access carries a recurring fee.</p>
+        <a href="/all-products">Browse the product catalog</a>
       </div>
+      <ul>{categories.map(([name, slug, detail]) => <li><a href={`/categories/${slug}`}>{name}</a><span>{detail}</span></li>)}</ul>
     </section>
-    )}
 
-    <!-- Outdoor Security -->
-    {outdoorPosts.length > 0 && (
-    <section class="pt-16 md:pt-24" aria-labelledby="outdoor-heading">
-      <div class="nh-shell">
-        <div class="mb-9 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-11">
-          <div class="max-w-2xl">
-            <h2 id="outdoor-heading" class="nh-title">Outdoor Security</h2>
-            <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">{categoryDescriptions["Outdoor Security"]}</p>
-          </div>
-          <a href={`/article-category/${categorySlugs["Outdoor Security"]}`} class="nh-more mb-1">More articles</a>
-        </div>
-        <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {outdoorPosts.slice(0, 4).map((post) => (
-            <a href={postHref(post)} class="group flex h-full flex-col">
-              <div class="nh-media aspect-[3/2]">
-                <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
-                  width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
-              </div>
-              <p class="nh-meta mt-4"><span class="font-semibold nh-ev">Outdoor Security</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
-              <h3 class="mt-1.5 font-display text-lg leading-snug font-bold tracking-tight">
-                <span class="nh-link">{post.data.title}</span>
-              </h3>
-            </a>
-          ))}
-        </div>
-      </div>
+    <section class="block help" aria-labelledby="fix-heading">
+      <h2 id="fix-heading">Get more from the system you own</h2>
+      <dl>
+        <dt><a href="/articles/fix-motion-alerts-now">My doorbell flags every passing car</a></dt>
+        <dd>Compare the motion zone with the pavement and road in the live view. The guide walks through adjusting zones and sensitivity, then testing with someone approaching the door.</dd>
+        <dt><a href="/articles/security-camera-offline-fix">My security camera keeps going offline</a></dt>
+        <dd>Check whether one camera dropped or every device lost its connection. That distinction helps you decide whether to start at the camera, its power supply or your router.</dd>
+        <dt><a href="/articles/indoor-camera-privacy-tips">Who can see my indoor camera?</a></dt>
+        <dd>Review shared accounts, recording schedules and where the lens points. The privacy guide covers the choices that matter when family or guests are at home.</dd>
+      </dl>
+      <a href="/articles">Explore all home security guides</a>
     </section>
-    )}
-
-    <!-- Newsletter band -->
-    <div class="mt-16 md:mt-24">
-      <section id="newsletter" class="nh-newsletter" aria-labelledby="nl-heading">
-        <div class="nh-shell grid items-center gap-x-16 gap-y-8 py-16 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
-          <div>
-            <h2 id="nl-heading" class="font-display text-h1 font-bold tracking-tight">
-              {siteConfig.newsletter.title}
-            </h2>
-            <p class="mt-3 max-w-xl leading-relaxed opacity-80 md:text-lg">{siteConfig.newsletter.description}</p>
-          </div>
-          <div>
-            <form class="flex flex-col gap-2.5 sm:flex-row" method={siteConfig.newsletter.method} action={siteConfig.newsletter.action}>
-              <label class="sr-only" for="nh-email">Email address</label>
-              <input id="nh-email" required type="email" name={siteConfig.newsletter.emailFieldName}
-                autocomplete="email" placeholder="you@example.com" class="nh-nl-input" />
-              <button type="submit" class="nh-nl-btn">{siteConfig.newsletter.buttonLabel}</button>
-            </form>
-            <p class="mt-3 text-sm opacity-70">{siteConfig.newsletter.note}</p>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- Indoor Security -->
-    {indoorPosts.length > 0 && (
-    <section class="bg-surface py-16 md:py-24" aria-labelledby="indoor-heading">
-      <div class="nh-shell">
-        <div class="mb-9 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-11">
-          <div class="max-w-2xl">
-            <h2 id="indoor-heading" class="nh-title">Indoor Security</h2>
-            <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">{categoryDescriptions["Indoor Security"]}</p>
-          </div>
-          <a href={`/article-category/${categorySlugs["Indoor Security"]}`} class="nh-more mb-1">More articles</a>
-        </div>
-        <div class="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-          <div>
-            <a href={postHref(indoorPosts[0])} class="group block">
-              <div class="nh-media aspect-[16/10]">
-                <Image src={indoorPosts[0].data.cover.src} data-cover-heading={indoorPosts[0].data.cover.heading ? "" : undefined} position={indoorPosts[0].data.cover.heading ? "right" : undefined} alt={indoorPosts[0].data.cover.alt}
-                  widths={[640, 960]} sizes="(max-width: 1024px) 100vw, 50vw"
-                  class="h-full w-full object-cover" loading="lazy" />
-              </div>
-              <p class="nh-meta mt-5"><span class="font-semibold nh-science">Indoor Security</span><span class="nh-sep">{formatDate(indoorPosts[0].data.date)}</span></p>
-              <h3 class="mt-2 font-display text-h2 font-bold tracking-tight">
-                <span class="nh-link">{indoorPosts[0].data.title}</span>
-              </h3>
-              <p class="mt-3 max-w-xl leading-relaxed text-muted-foreground">{indoorPosts[0].data.excerpt}</p>
-              <p class="mt-4 text-sm text-muted-foreground font-medium">{indoorPosts[0].data.author.name}</p>
-            </a>
-          </div>
-          <ul class="grid content-start gap-6">
-            {indoorPosts.slice(1, 5).map((post, i) => (
-              <li class:list={[i > 0 && "border-t border-border pt-6"]}>
-                <a href={postHref(post)} class="group grid grid-cols-[minmax(0,1fr)_6rem] sm:grid-cols-[minmax(0,1fr)_7.5rem] items-start gap-4">
-                  <div class="min-w-0">
-                    <p class="nh-meta"><span class="font-semibold nh-science">Indoor Security</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
-                    <h3 class="mt-1.5 font-display text-[1.0625rem] leading-snug font-bold tracking-tight">
-                      <span class="nh-link">{post.data.title}</span>
-                    </h3>
-                  </div>
-                  <div class="nh-thumb aspect-[4/3]">
-                    <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
-                      width={120} height={90} class="h-full w-full object-cover" loading="lazy" />
-                  </div>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-    )}
-
-    <!-- Smart Locks & Entry -->
-    {locksPosts.length > 0 && (
-    <section class="pt-16 md:pt-24" aria-labelledby="locks-heading">
-      <div class="nh-shell">
-        <div class="mb-9 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-11">
-          <div class="max-w-2xl">
-            <h2 id="locks-heading" class="nh-title">Smart Locks &amp; Entry</h2>
-            <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">{categoryDescriptions["Smart Locks & Entry"]}</p>
-          </div>
-          <a href={`/article-category/${categorySlugs["Smart Locks & Entry"]}`} class="nh-more mb-1">More articles</a>
-        </div>
-        <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {locksPosts.slice(0, 3).map((post) => (
-            <a href={postHref(post)} class="group flex h-full flex-col">
-              <div class="nh-media aspect-[3/2]">
-                <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
-                  width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
-              </div>
-              <p class="nh-meta mt-4"><span class="font-semibold nh-startup">Smart Locks &amp; Entry</span><span class="nh-sep">{formatDate(post.data.date)}</span></p>
-              <h3 class="mt-1.5 font-display text-lg leading-snug font-bold tracking-tight">
-                <span class="nh-link">{post.data.title}</span>
-              </h3>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-    )}
-
-    <!-- More from the newsroom -->
-    <section class="nh-shell pt-16 pb-24 md:pt-24" aria-labelledby="more-heading">
-      <div class="mb-9 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 md:mb-11">
-        <div class="max-w-2xl">
-          <h2 id="more-heading" class="nh-title">More from the newsroom</h2>
-          <p class="mt-3 text-muted-foreground md:text-[1.0625rem]">More guides and tips, newest first.</p>
-        </div>
-        <a href="/articles" class="nh-more mb-1">All articles</a>
-      </div>
-      {allTags.length > 0 && (
-        <ul class="mb-11 flex flex-wrap gap-2" aria-label="Topics">
-          {allTags.map(tag => (
-            <li><a href={`/tag/${tag.toLowerCase().replace(/\s+/g, "-")}`} class="nh-chip">{tag}</a></li>
-          ))}
-        </ul>
-      )}
-      <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-        {newsroom.map((post) => (
-          <a href={postHref(post)} class="group flex h-full flex-col">
-            <div class="nh-media aspect-[3/2]">
-              <Image src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined} alt={post.data.cover.alt}
-                width={480} height={320} class="h-full w-full object-cover" loading="lazy" />
-            </div>
-            <p class="nh-meta mt-4">
-              <span class:list={["font-semibold", catCls(post.data.category)]}>{post.data.category}</span>
-              <span class="nh-sep">{formatDate(post.data.date)}</span>
-            </p>
-            <h3 class="mt-1.5 font-display text-lg leading-snug font-bold tracking-tight">
-              <span class="nh-link">{post.data.title}</span>
-            </h3>
-          </a>
-        ))}
-      </div>
-    </section>
+    <aside class="desk"><h2>About our guides and prices</h2><p>MySecure.Homes publishes setup guides and compares retailer offers. Prices and bundle contents can change. Check the retailer’s listing before ordering. We may earn a commission when you buy through a link.</p><a href="/about">How we research products</a> <a href="/affiliate-disclosure">Affiliate disclosure</a></aside>
   </main>
   <SiteFooter />
 </BaseLayout>
+<style>
+  .home {width:min(calc(100% - 2rem),76rem);margin:1.5rem auto 4rem;color:var(--foreground)}
+  .hero {position:relative;isolation:isolate;overflow:hidden;border-radius:1.1rem;background:#202c5a;color:white;display:flex;align-items:center;min-height:clamp(23rem,37vw,30rem)}
+  .hero-image {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+  .hero-copy {width:56%;padding:clamp(1.5rem,4vw,4rem)}
+  h1,h2,h3 {font-family:var(--font-display),sans-serif;font-weight:700;text-wrap:balance;letter-spacing:-.035em}
+  h1 {font-size:clamp(2.4rem,4.5vw,4rem);line-height:1.02}
+  h2 {font-size:clamp(1.7rem,3vw,2.65rem);line-height:1.15}
+  h3 {margin-top:1.15rem;font-size:1.45rem;line-height:1.2}
+  p,dd {line-height:1.65;max-width:66ch}
+  .home p {margin:.85rem 0 1.15rem}
+  .home a {font-weight:650;text-decoration:underline;text-underline-offset:.24em}
+  .home a:hover {text-decoration-thickness:2px}
+  .home a:focus-visible {outline:3px solid currentColor;outline-offset:4px}
+  .hero .primary {display:inline-block;padding:.7rem 1rem;border-radius:.4rem;background:white;color:#1c2956;text-decoration:none}
+  .block {margin:clamp(2.8rem,6vw,5rem) 0}
+  .guides {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,3rem);margin-top:1.6rem}
+  .guides img {width:100%;aspect-ratio:2.1;object-fit:cover;object-position:right center;border-radius:.55rem}
+  .compare,.help {display:grid;grid-template-columns:1fr 1.35fr;gap:1.5rem clamp(2rem,8vw,7rem)}
+  .compare {background:var(--muted);border-radius:.8rem;padding:clamp(1.4rem,4vw,3.25rem)}
+  .compare li {display:grid;gap:.2rem;padding:.85rem 0;border-bottom:1px solid var(--border)}
+  .compare li:first-child {padding-top:0}
+  .compare li:last-child {border:0}
+  .compare span {font-size:.92rem;color:var(--muted-foreground)}
+  .help dl {grid-row:span 2}
+  dt {font-size:1.13rem} dd {margin:.45rem 0 1.5rem}
+  .desk {border-top:1px solid var(--border);padding-top:1.8rem}
+  .desk h2 {font-size:1.4rem}.desk a {display:inline-block;margin-right:1.25rem}
+  @media(max-width:759px){
+    .home {margin-top:.75rem}.hero {display:flex;flex-direction:column;align-items:stretch}
+    .hero-image {position:static;order:2;height:auto;aspect-ratio:2.9;object-position:right 56%}
+    .hero-copy {width:100%;padding:1.65rem 1.4rem}.guides,.compare,.help {grid-template-columns:1fr}
+    .guides {gap:2.2rem}.help dl {grid-row:auto}.help dd:last-child {margin-bottom:0}
+  }
+</style>
