@@ -1,4 +1,5 @@
 ---
+import type { MarkdownInstance } from "astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { productImage, productSrcset } from "@/lib/product-image";
 export const prerender = false;
@@ -211,9 +212,19 @@ if (!product) {
   return new Response(null, { status: 404 });
 }
 
-// Supplier titles often run well past the ~60 characters search engines show in a result;
-// shorten only the <title>/og:title at a word or punctuation boundary. The on-page heading
-// below keeps the full product.title.
+interface ProductGuide {
+  title: string;
+  description: string;
+  highlights: string[];
+  specs: [string, string][];
+  faqs: [string, string][];
+}
+
+const guides = import.meta.glob<MarkdownInstance<ProductGuide>>("../../data/product-guides/*.md");
+const guide = await guides[`../../data/product-guides/${product.slug}.md`]?.();
+const editorial = guide?.frontmatter;
+const GuideContent = guide?.Content;
+// Shorter search titles for long catalog names.
 const variantTitles: Record<string, string> = {
   "dreo-smart-dehumidifier-2025-model": "DREO Smart Dehumidifier, 73-Pint Listing (2025)",
   "dreo-smart-dehumidifier-2025-model-631": "DREO Smart Dehumidifier, 75-Pint Listing (2025)",
@@ -223,7 +234,7 @@ const variantTitles: Record<string, string> = {
     "Ring Indoor Cam 2nd Gen, 1080p HD (White)",
 };
 const title =
-  variantTitles[product.slug] ??
+  editorial?.title ?? variantTitles[product.slug] ??
   (product.title.length <= 60
     ? product.title
     : product.title.slice(0, 59).replace(/[\s,;:.\-–—(]+\S*$/, "") + "…");
@@ -235,7 +246,7 @@ const searchTitle =
       : title
     : title;
 const summary =
-  product.description ??
+  editorial?.description ?? product.description ??
   `Buy ${product.title} at the best price. Compare offers and find the best deal.`;
 const description = summary.length < 120 && summary.length >= 86
   ? summary + " Compare specs and retailer prices."
@@ -279,9 +290,9 @@ const savingsPct =
     ? Math.round((1 - main.price / main.was) * 100)
     : null;
 
-const highlights: string[] = product.highlights ? JSON.parse(product.highlights) : [];
-const specs: [string, string][] = product.specs ? JSON.parse(product.specs) : [];
-const faqs: [string, string][] = product.faqs ? JSON.parse(product.faqs) : [];
+const highlights: string[] = editorial?.highlights ?? (product.highlights ? JSON.parse(product.highlights) : []);
+const specs: [string, string][] = editorial?.specs ?? (product.specs ? JSON.parse(product.specs) : []);
+const faqs: [string, string][] = editorial?.faqs ?? (product.faqs ? JSON.parse(product.faqs) : []);
 
 // Breadcrumb category trail: the static config (same source as /categories/[slug]) carries the
 // parent/child nesting the DB's single flat category_id does not, so a child category shows both
@@ -341,7 +352,7 @@ const productSchema = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: product.title,
-  description: product.description ?? undefined,
+  description: editorial?.description ?? product.description ?? undefined,
   image: product.image_url ?? undefined,
   brand: brandName ? { "@type": "Brand", name: brandName } : undefined,
   mpn: product.mpn ?? undefined,
@@ -426,8 +437,8 @@ const productSchema = {
         <h1
           class="mt-1 text-balance font-display text-[1.75rem]! font-bold leading-tight tracking-tight"
         >
-          {product.title}
-          {searchTitle === product.title && title.length > 52 && " overview"}
+          {editorial?.title ?? product.title}
+          {!editorial && searchTitle === product.title && title.length > 52 && " overview"}
         </h1>
         {
           highlights.length > 0 && (
@@ -656,8 +667,9 @@ const productSchema = {
             </h2>
             <div
               class="space-y-4 text-pretty leading-relaxed [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-5"
-              set:html={product.content ?? product.description ?? ""}
-            />
+            >
+              {GuideContent ? <GuideContent /> : <Fragment set:html={product.content ?? product.description ?? ""} />}
+            </div>
           </section>
 
           <section
