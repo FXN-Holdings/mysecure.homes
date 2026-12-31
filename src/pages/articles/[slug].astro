@@ -1,6 +1,7 @@
 ---
 import ArticleAmazonCard from "@/components/ArticleAmazonCard.astro";
-import { placeArticleProduct, productSlot } from "@/lib/article-products";
+import { placeArticleProduct, productSlot, relatedArticleProducts } from "@/lib/article-products";
+import { productImage, productSrcset } from "@/lib/product-image";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { Image, getImage } from "astro:assets";
 import { getCollection } from "astro:content";
@@ -85,11 +86,11 @@ const latestGuides = visiblePosts(allPosts)
   .sort(byNewest)
   .slice(0, 3);
 const topics = categories.filter((category) => getByCategory(allPosts, category).length > 0);
-// Only posts marked `trending: true` are featured, including on their own page;
-// the block is hidden when none are.
-const featuredPosts = visiblePosts(allPosts)
-  .filter((item) => item.data.trending)
-  .slice(0, 3);
+const sidebarProducts = await relatedArticleProducts(
+  post.data.category,
+  [post.data.title, post.data.excerpt, ...post.data.tags].join(" "),
+  product,
+);
 const currentIndex = allPosts.findIndex((item) => item.id === post.id);
 const previousPost = currentIndex > 0 ? allPosts[currentIndex - 1] : undefined;
 const nextPost =
@@ -504,47 +505,49 @@ const tocFiltered = toc.filter(
                   )
                 }
 
-                {/* Featured posts */}
+                {/* Related products */}
                 {
-                  featuredPosts.length > 0 && (
-                    <nav aria-label="Featured posts" class="article-featured-sticky">
+                  sidebarProducts.length > 0 && (
+                    <nav aria-label="Related products" class="article-featured-sticky">
                       <div class="mb-4 flex items-center gap-2">
                         <svg class="sidebar-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                           <polygon points="10,2 12.9,7.6 19,8.5 14.5,12.9 15.6,19 10,16 4.4,19 5.5,12.9 1,8.5 7.1,7.6"/>
                         </svg>
                         <h2 class="text-[1.1rem] leading-tight font-bold text-foreground">
-                          Featured Posts
+                          Related Products
                         </h2>
                       </div>
                       <div class="fp-slider">
                         <ul
-                          id="featured-posts-track"
+                          id="related-products-track"
                           data-slider-track
                           role="list"
                           class="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none]"
                         >
-                          {featuredPosts.map((featured, i) => (
+                          {sidebarProducts.map((item, i) => (
                             <li
                               class="fp-slide min-w-0 shrink-0 grow-0 basis-full snap-start"
-                              aria-label={`${i + 1} of ${featuredPosts.length}`}
+                              aria-label={`${i + 1} of ${sidebarProducts.length}`}
                             >
                               <article class="fp-card">
                                 <div class="fp-media">
-                                  <Image
-                                    src={featured.data.cover.src} data-cover-heading={featured.data.cover.heading ? "" : undefined} position={featured.data.cover.heading ? "right" : undefined}
-                                    alt=""
-                                    widths={[360, 480, 640]}
+                                  <img
+                                    src={productImage(item.image_url, 480)}
+                                    srcset={productSrcset(item.image_url, [360, 480, 640])}
                                     sizes="(min-width: 1024px) 336px, calc(100vw - 3rem)"
+                                    alt=""
+                                    width="480"
+                                    height="480"
                                     loading="lazy"
                                     decoding="async"
                                     class="fp-img"
                                   />
-                                  <span class="fp-cat">{featured.data.category}</span>
+                                  <span class="fp-cat">{item.category_name}</span>
                                 </div>
                                 <div class="fp-body">
                                   <h3 class="fp-title">
-                                    <a href={`/articles/${postSlug(featured)}`} class="fp-link">
-                                      <span>{featured.data.title}</span>
+                                    <a href={`/products/${item.slug}`} class="fp-link">
+                                      <span>{item.title}</span>
                                     </a>
                                   </h3>
                                 </div>
@@ -552,12 +555,12 @@ const tocFiltered = toc.filter(
                             </li>
                           ))}
                         </ul>
-                        {featuredPosts.length > 1 && (
+                        {sidebarProducts.length > 1 && (
                           <>
-                            <button type="button" class="fp-arrow fp-prev" data-fp-dir="-1" aria-label="Previous featured post" aria-controls="featured-posts-track">
+                            <button type="button" class="fp-arrow fp-prev" data-fp-dir="-1" aria-label="Previous related product" aria-controls="related-products-track">
                               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 6.5 10l5.5 5.5" /></svg>
                             </button>
-                            <button type="button" class="fp-arrow fp-next" data-fp-dir="1" aria-label="Next featured post" aria-controls="featured-posts-track">
+                            <button type="button" class="fp-arrow fp-next" data-fp-dir="1" aria-label="Next related product" aria-controls="related-products-track">
                               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4.5 5.5 5.5L8 15.5" /></svg>
                             </button>
                           </>
@@ -618,8 +621,8 @@ const tocFiltered = toc.filter(
       update();
     }
 
-    // Featured posts: prev/next arrows page through the slides, wrapping at the ends.
-    const track = document.getElementById("featured-posts-track");
+    // Related products: prev/next arrows page through the slides, wrapping at the ends.
+    const track = document.getElementById("related-products-track");
     const arrows = document.querySelectorAll<HTMLButtonElement>(".fp-arrow");
     if (!track || !arrows.length) return;
     const count = track.children.length;
@@ -1251,8 +1254,8 @@ const tocFiltered = toc.filter(
     }
   }
 
-  /* Featured posts card: image with category badge, title on ink blocks
-     overlapping the image's lower edge, centred byline. The ink blocks use
+  /* Related products card: image with category badge, title on ink blocks
+     overlapping the image's lower edge. The ink blocks use
      foreground/background so they invert between light and dark mode. */
   /* Sidebar topic pills: a pale tint of each category's colour family with
      a slightly deeper border and a coloured icon (--th hue, --tc chroma). */
@@ -1367,7 +1370,8 @@ const tocFiltered = toc.filter(
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    padding: 1.9rem 1rem 1.5rem;
   }
 
   .fp-cat {
@@ -1414,7 +1418,7 @@ const tocFiltered = toc.filter(
     text-decoration: none;
   }
 
-  /* The title link covers the whole card; the author link sits above it. */
+  /* The title link covers the whole product card. */
   .fp-link::after {
     content: "";
     position: absolute;
@@ -1492,7 +1496,7 @@ const tocFiltered = toc.filter(
     }
   }
 
-  /* Featured posts stay in view while the article scrolls. The sidebar is
+  /* Related products stay in view while the article scrolls. The sidebar is
      stretched to the reading column's height so the sticky block has room to
      travel. It sits just under the site header, and moves up to the top of
      the viewport while the header is hidden (scrolling down), then back down

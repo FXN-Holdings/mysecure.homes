@@ -1,5 +1,8 @@
 import { parseFragment, type DefaultTreeAdapterTypes } from "parse5";
-import { db, getCatalog } from "./db";
+import { topicHubs } from "@/config/topicHubs";
+import type { Category } from "@/config/categories";
+import { descendantSlugs } from "@/lib/categories";
+import { db, getCatalog, productRedirects } from "./db";
 
 // One catalog example per guide. Require the reviewed passage as well as the article
 // identifier so an editorial rewrite cannot leave a recommendation in the wrong place.
@@ -199,6 +202,7 @@ const placements: Record<string, [string, string]> = {
 };
 
 export interface ArticleProduct {
+  category_id: number;
   title: string;
   image_url: string | null;
   highlights: string | null;
@@ -253,7 +257,7 @@ export async function placeArticleProduct(article: string, html: string) {
       if (!` ${text} `.includes(` ${normalize(phrase)} `)) continue;
       const product = await db
         .prepare(
-          `SELECT p.title, p.image_url, p.highlights, p.asin, l.url
+          `SELECT p.category_id, p.title, p.image_url, p.highlights, p.asin, l.url
          FROM products p JOIN direct_links l ON l.product_id = p.id
          WHERE p.slug = ? AND l.retailer = 'Amazon' AND COALESCE(p.noindex, 0) NOT IN (1, '1')`,
         )
@@ -274,4 +278,76 @@ export async function placeArticleProduct(article: string, html: string) {
     }
   }
   return { html };
+}
+
+interface SidebarProduct {
+  slug: string;
+  title: string;
+  image_url: string;
+  category_name: string;
+  brand: string | null;
+  category_id: number;
+}
+
+export async function relatedArticleProducts(
+  category: Category,
+  subject: string,
+  featured?: ArticleProduct,
+) {
+  // Broad editorial topics (such as Home Automation) also contain guides
+  // specifically about cameras, locks or doorbells.
+  const shops = new Set(topicHubs[category].shop);
+  if (!featured) {
+    if (/\bdoorbells?\b/i.test(subject)) shops.add("smart-doorbells-9");
+    if (/\b(?:smart |security |indoor |outdoor |home |hacked-)cameras?\b/i.test(subject)) {
+      shops.add("indoor-cameras-69");
+      shops.add("smart-surveillance-cameras");
+    }
+    if (/\b(?:smart |keypad |biometric )locks?\b/i.test(subject)) shops.add("biometric-locks");
+  }
+  const categories = [...shops].flatMap(descendantSlugs);
+  const { results } = await db
+    .prepare(
+      `SELECT p.slug, p.title, p.image_url, p.category_id, c.name AS category_name, b.name AS brand
+     FROM products p JOIN product_categories c ON c.id = p.category_id
+     LEFT JOIN brands b ON b.id = p.brand_id
+     WHERE (p.category_id = ? OR c.slug IN (${categories.map(() => "?").join(", ")}))
+       AND COALESCE(p.noindex, 0) NOT IN (1, '1') AND p.image_url IS NOT NULL AND p.image_url != ''
+     ORDER BY p.id`,
+    )
+    .bind(featured?.category_id ?? null, ...categories)
+    .all<SidebarProduct>();
+
+  // Prefer alternatives in the reviewed product's category, then match models and
+  // features mentioned in the article title, excerpt and tags within those groups.
+  const words = (s: string) =>
+    normalize(s)
+      .split(" ")
+      .map((w) => w.replace(/s$/, ""));
+  const terms = new Set(
+    words(subject).filter(
+      (w) =>
+        w.length > 2 &&
+        !/^(and|for|the|with|your|that|from|smart|home|you|are|can|how|one|what|security)$/.test(w),
+    ),
+  );
+  const ranked = results
+    .filter((p) => !productRedirects.get(p.slug))
+    .map((p) => ({
+      product: p,
+      sameCategory: Number(p.category_id === featured?.category_id),
+      brandMatch: Number(p.brand && terms.has(normalize(p.brand))),
+      matches: [...new Set(words(p.title))].filter((w) => terms.has(w)).length,
+    }))
+    .sort(
+      (a, b) =>
+        b.sameCategory - a.sameCategory || b.brandMatch - a.brandMatch || b.matches - a.matches,
+    );
+
+  const selected = new Map<string, SidebarProduct>();
+  for (const { product } of ranked) {
+    if (product.title !== featured?.title) selected.set(product.slug, product);
+    if (selected.size === 3) break;
+  }
+  return [...selected.values()];
 }
