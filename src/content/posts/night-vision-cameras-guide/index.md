@@ -50,8 +50,6 @@ The three types solve different problems. Here's how they compare, using only wh
 
 Makers tie colour night vision to a spotlight. Reolink says its colour night vision [works with the spotlight](https://reolink.com/blog/how-do-night-vision-cameras-work/) as an extra light source, and Arlo cameras switch on [infrared LEDs, or the spotlight for Color Night Vision](https://kb.arlo.com/1124555/How-do-I-turn-Arlo-Camera-Night-Vision-on-or-off-in-the-Arlo-Secure-App) when light is low.
 
-::product:wireless-outdoor-security-camera-with-color-night-vision::
-
 Colour doesn't always last all night. Ring says that when the scene goes fully dark, its camera [automatically switches to black and white infrared](https://support.ring.com/hc/en-gb/articles/360038559351-Understanding-colour-night-vision-).
 
 Thermal is the odd one out. It [doesn't need any light source](https://reolink.com/blog/night-vision-vs-thermal/) and shows heat as a heat map. That makes it a poor fit if you want footage that shows who was at your door. Thermal cameras also [cost more than night vision cameras](https://reolink.com/blog/night-vision-vs-thermal/) because of the materials needed to detect heat.
@@ -90,8 +88,6 @@ The independent source here is Consumer Reports. The picks below rest on overall
 - **Arlo Go 2 LTE WiFi:** this battery-powered camera [delivers outstanding video quality in CR's tests](https://www.consumerreports.org/home-garden/home-security-cameras/best-outdoor-security-cameras-of-the-year-a2913488128/). That's an overall video rating, not a night-only one.
 - **Wyze Cam v3 Pro:** it has colour night vision. CR calls it one of the best and most affordable cameras in its ratings, beating models that cost more than twice as much.
 - **TP-Link Tapo C325WB:** a wired camera with low-light colour night vision. The claim that it beats rivals [comes from TP-Link](https://www.consumerreports.org/home-garden/home-security-cameras/best-outdoor-security-cameras-of-the-year-a2913488128/), not from CR's testing.
-
-::product:wyze-cam-v4-2-5k-indoor-outdoor-security-camera::
 
 CR also notes it [may earn affiliate commissions](https://www.consumerreports.org/home-garden/home-security-cameras/best-outdoor-security-cameras-of-the-year-a2913488128/) from retailer links on its site.
 

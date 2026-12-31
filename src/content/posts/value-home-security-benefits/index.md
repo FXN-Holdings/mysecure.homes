@@ -57,8 +57,6 @@ Self-monitoring is a poor fit if you often can't answer your phone. It also fits
 
 Hardware matters too. Ring's 24/7 Professional Monitoring [needs a Ring Alarm or Alarm Pro base station plus a Ring Pro or Virtual Security Guard subscription](https://ring.com/support/articles/ls86j/Sign-Up-for-Professional-Monitoring?hasLangChanged=true). Cameras alone won't get you there. If you're building a kit from scratch, our guide to [DIY home security kits](/articles/diy-home-security-kits) walks through what a starter set usually includes.
 
-::product:ring-alarm-8-piece-kit-home-security-system::
-
 ## Which features stop working if you don't pay a subscription?
 
 Recordings are the big one. Ring says a [subscription is required to review recorded video on cameras and doorbells](https://ring.com/support/articles/lw54x/comparing-ring-home-plans). It also says [events are only recorded after you subscribe](https://ring.com/support/articles/lw54x/comparing-ring-home-plans). Anything that happened before you signed up is gone.
@@ -66,8 +64,6 @@ Recordings are the big one. Ring says a [subscription is required to review reco
 That changes the order of setup. Decide on a plan before you mount the cameras, not after something goes wrong.
 
 How long footage stays available differs by brand. Ring keeps [motion event videos in the cloud for up to 180 days from the recording date](https://ring.com/support/articles/lw54x/comparing-ring-home-plans). SimpliSafe's camera-recording plan includes [30-day cloud storage](https://simplisafe.com/features-alarm-monitoring). If you want to avoid cloud fees entirely, look at cameras that record to a card or hub; our page on [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) covers the options.
-
-::product:reolink-rlk8-520d4-5mp-8-channel-poe-security-camera-system::
 
 Warranty cover can depend on a subscription too. SimpliSafe will [replace malfunctioning equipment and cover shipping only while you have an active monitoring subscription](https://simplisafe.com/features-alarm-monitoring). Drop the plan and that replacement promise goes with it. Factor that in if you're tempted to cancel and run the system unmonitored.
 
@@ -98,8 +94,6 @@ You also decide what the camera sees in the first place. Keep indoor cameras out
 Yes, and on Ring the cost of adding a device can be zero on the subscription side. Ring says a device you activate [at a location with an active free trial or a Ring Multi, Ring Pro or Virtual Security Guard subscription will be covered](https://ring.com/support/articles/lw54x/comparing-ring-home-plans).
 
 That makes a small start sensible. Cover the main entry doors first, live with the system for a few weeks, then fill gaps you notice. Keep every device on the same account and location so the plan picks it up.
-
-::product:switchbot-motion-door-sensor-wireless-home-security-system::
 
 ## Frequently Asked Questions
 

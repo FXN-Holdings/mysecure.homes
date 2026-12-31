@@ -43,8 +43,6 @@ You have four main options, and each one leaves a gap.
 
 **A physical shutter.** The Arlo Essential Indoor Camera has a Privacy Shield that [covers the lens when the camera is disarmed](https://kb.arlo.com/000062930/How-do-I-use-the-Privacy-Shield-on-my-Arlo-Essential-Indoor-Camera-Arlo-Secure-4-0). While it's closed, motion detection, audio detection and the microphone are off. There's a catch. If 24/7 recording is on, the shield [stays open and the camera keeps recording](https://kb.arlo.com/000062930/How-do-I-use-the-Privacy-Shield-on-my-Arlo-Essential-Indoor-Camera-Arlo-Secure-4-0). Arlo's advice for people who want the shield shut while they're home is to [enable recording only in Arm Away mode](https://kb.arlo.com/000062930/How-do-I-use-the-Privacy-Shield-on-my-Arlo-Essential-Indoor-Camera-Arlo-Secure-4-0).
 
-::product:ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-color-night-vision-white::
-
 If you're getting too many alerts once the modes are set, see our guide to [fixing motion alerts](/articles/fix-motion-alerts-now).
 
 ## Do privacy zones fully block what the camera sees?
@@ -52,8 +50,6 @@ If you're getting too many alerts once the modes are set, see our guide to [fixi
 No. Take Ring as an example. A Privacy Zone is an area [your camera won't show or record](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app). That part is blacked out in the picture. But motion [can still be detected behind areas blocked by Privacy Zones, resulting in recordings](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app). Someone walking behind the masked area can still trigger a clip of the rest of the room.
 
 Not every model has the feature either. Ring's Pan-Tilt Indoor Cam [doesn't offer Privacy Zones](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app), and neither do the Stick Up Cam with Pan-Tilt Mount, the first-gen Stick Up Cam or the first-gen Video Doorbell. If masking part of a room matters to you, check this before you buy. Our comparison of [pan-and-tilt and fixed indoor cameras](/articles/indoor-pan-and-tilt-vs-fixed) covers the other trade-offs.
-
-::product:blink-mini-2k-indoor-security-camera-bundle::
 
 Treat a privacy zone as a way to tidy the picture. For real privacy, turn the camera off or cover the lens.
 

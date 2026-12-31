@@ -36,8 +36,6 @@ A basic DIY alarm kit is built around a base station, with contact sensors, a mo
 
 Ring says its [Alarm Kits can come with four types of devices](https://support.ring.com/hc/en-us/articles/360040525211-Ring-Alarm-Base-Station): contact sensor, motion detector, keypad and range extender. All of them connect to a base station. The [5-piece kit listed by Consumer Reports](https://www.consumerreports.org/home-garden/home-security-devices/ring-alarm-kit-5-piece/m396029/) holds one of each, plus the base station. Kit contents vary, so read the box list.
 
-::product:ring-alarm-8-piece-kit-home-security-system::
-
 What each part does:
 
 - **Base station.** The hub. It uses a wireless system called [Z-Wave to connect with the other devices](https://support.ring.com/hc/en-us/articles/360040525211-Ring-Alarm-Base-Station).
@@ -81,8 +79,6 @@ That changes the running cost. If you plan to arm the house from the car or the 
 
 SimpliSafe's entry sensor takes a [single CR-2032 lithium 3V battery with a life expectancy of up to 5 years](https://support.simplisafe.com/articles/entry-sensor/testing-the-entry-sensor/65c4ee23fb78e01091edf13e). That figure depends on placement and usage. Treat 5 years as a ceiling.
 
-::product:simplisafe-entry-sensor-4-pack::
-
 SimpliSafe recommends putting the system into Test Mode from time to time. It checks that each device still communicates with the base station. The steps:
 
 1. Put the system into [Test Mode](https://support.simplisafe.com/articles/entry-sensor/testing-the-entry-sensor/65c4ee23fb78e01091edf13e).
@@ -103,8 +99,6 @@ Some systems can be jammed. Consumer Reports tested 10 DIY systems. Its testers 
 - SimpliSafe The Essentials SS3-01
 
 The other five, named in the decision block above, resisted jamming and replay attacks.
-
-::product:ecobee-smart-sensor-for-doors-windows::
 
 A system that can be jammed may still catch the attempt. SimpliSafe [rates Very Good because it detects jamming after just a few seconds](https://www.consumerreports.org/home-garden/home-security-systems/diy-home-security-systems-vulnerable-to-hacking-a7530099647/). Abode earns Good. It detects jamming after about a minute.
 

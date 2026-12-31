@@ -41,8 +41,6 @@ Ring takes a different approach. Its own blog lists Alexa integration among the 
 
 So the practical step is simple. Before you buy a gadget, check the maker's support pages to see whether it needs its own bridge to work with your assistant. If you're starting from scratch, our guide to [getting started with home automation](/articles/get-started-with-home-automation) walks through the basics.
 
-::product:aqara-smart-home-hub-m3::
-
 ## What can Philips Hue lights do without a Hue Bridge?
 
 Not much beyond basic phone control. Without a Bridge you can control up to 10 bulbs locally over Bluetooth ([Philips](https://www.philips-hue.com/en-us/explore-hue/faq/controls/what-is-the-hue-bridge)). Philips names three things you lose:
@@ -60,8 +58,6 @@ Bluetooth-only Hue is the wrong choice if you want to switch lights from work or
 Filter Reminders aren't on when you set the thermostat up. You can turn them on in the Nest app, the Google Home app or on the thermostat itself ([Google Nest Help](https://support.google.com/googlenest/answer/9240203)).
 
 The timing isn't a fixed calendar. Nest estimates when you need a reminder from how often your heating or cooling runs. Use the system lightly in summer and you may go months without one. Run the heating hard through a cold winter and reminders come more often ([Google Nest Help](https://support.google.com/googlenest/answer/9240203)).
-
-::product:google-nest-learning-thermostat-3rd-gen-works-with-alexa::
 
 Two habits make the reminders useful:
 
@@ -81,8 +77,6 @@ Quite a lot for live use. Ring app users can open Live View without a subscripti
 What you can't do for free is watch anything after the fact. Reviewing recorded video on Ring cameras and doorbells requires a subscription ([Ring Help](https://ring.com/support/articles/sjo2f/live-view-for-doorbells-and-cameras)). Ring Protect adds cloud video history, photo capture, person detection and an extended warranty ([Ring blog](https://blog.ring.com/home-security/ring-cameras-without-subscription/)).
 
 The free tier is wrong for you if you're often away when visitors call or when a parcel arrives. In that case you'd get the alert but have no footage to check later. Ring itself frames Protect as being for customers who want to review past events, not only see them live.
-
-::product:ring-battery-doorbell-plus-2k-latest-model::
 
 ## How do Ring motion alerts, Live View and two-way talk work from your phone?
 

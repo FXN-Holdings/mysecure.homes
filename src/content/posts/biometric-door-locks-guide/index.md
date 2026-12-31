@@ -86,8 +86,6 @@ If the battery dies completely and you have no key, both Eufy and Tapo describe 
 
 Keep a charged power bank and the right cable somewhere you can reach from outside, such as your car. A physical key is the simplest backup. That's why the keyed vs key-free choice on models like the Yale Assure Lock 2 Touch matters.
 
-::product:philips-fingerprint-door-lock-with-keys-biometric-entry::
-
 ## How many fingerprints can I enroll, and can guests get temporary access?
 
 Capacity varies a lot:
@@ -96,8 +94,6 @@ Capacity varies a lot:
 - **Yale Assure Lock 2 Touch:** Yale's press release says it can [register up to 20 different fingerprints](https://www.yalehome.com/us/en/stories/news/yale-home-expands-best-selling-smart-lock-collection).
 
 Enroll more than one finger for each person. If one is cut or bandaged, they can use another.
-
-::product:veise-ve017-fingerprint-smart-door-lock::
 
 ## What should I look for when choosing a biometric lock?
 

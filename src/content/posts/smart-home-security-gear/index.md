@@ -40,23 +40,17 @@ A floodlight camera combines a camera with a bright light. Consumer Reports poin
 
 A floodlight camera is the wrong pick where you don't want a powerful light coming on every time a person or car passes. Consumer Reports suggests [smaller battery or plug-in cameras](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/) there. They're also simpler to set up. You plug one in or charge the battery, connect it to wifi, and it's ready.
 
-::product:wyze-cam-v4-2-5k-indoor-outdoor-security-camera::
-
 ## If I have a video doorbell, do I also need a camera on the front door?
 
 That depends on what the doorbell misses. Consumer Reports says to add [wireless security cameras if you also want to monitor other areas](https://www.consumerreports.org/home-security/wireless-security-camera-vs-video-doorbell-which-is-better/) inside or outside the home. That advice is about the rest of the property, not the doorstep itself.
 
 At the door, the main gap is that [16:9 framing](https://www.consumerreports.org/home-garden/home-security-cameras/ring-doorbell-review-a1607205040/), which can crop out parcels on the step. Seeing deliveries may be your main reason for a camera. If so, check how a doorbell frames the ground before you decide it's enough on its own.
 
-::product:ring-battery-doorbell-plus-2k-latest-model::
-
 ## Can I fit a floodlight camera or doorbell without existing wiring?
 
 A standard floodlight camera swap means [shutting off power at the breaker, climbing a ladder, removing the old light and wiring in the new fixture](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/). You can pay an electrician to do it instead. If there's no wired light where you want one, battery floodlight kits exist. Consumer Reports says the [Blink Outdoor 4 Floodlight](https://www.consumerreports.org/home-garden/home-security-cameras/best-floodlight-security-cameras-a1033966847/) runs entirely on batteries and can go just about anywhere outside.
 
 Doorbell wiring is common but far from universal. About half of Americans have it, according to a [Consumer Reports survey of 2,070 US adults in November 2023](https://www.consumerreports.org/home-garden/home-security-cameras/ring-doorbell-review-a1607205040/). Battery doorbells cover the rest. eufy says its battery-only C30 [suits homes without doorbell wiring](https://www.eufy.com/products/t8223111).
-
-::product:eufy-c31-2k-fhd-video-doorbell-camera::
 
 Here's what battery power costs you in features:
 
@@ -101,8 +95,6 @@ For weak reach, Ring suggests [moving the device closer to the router or adding 
 Not the battery models in these sources. Google says the [Nest Doorbell (battery) can't keep 24/7 history even with optional wired installation](https://support.google.com/googlehome/answer/16593318?hl=en). The Nest Cam (battery) gets 24/7 history [only when connected to a power source](https://support.google.com/googlehome/answer/16593318?hl=en).
 
 eufy's C31 doorbell records 24/7 with 5 seconds of pre-roll only when [hardwired with the existing chime bypassed](https://www.eufy.com/products/t8223111). On battery it records motion events. Keep your old indoor chime ringing and the doorbell gets [only a low charging current](https://www.eufy.com/products/t8223111), so 24/7 recording and pre-roll switch off. If continuous recording matters, plan for wired power from the start.
-
-::product:blink-wired-doorbell-2k-with-continuous-power::
 
 Storage is a running cost. Viewing recordings on a Ring doorbell takes a [Ring Protect plan from $5 a month or $50 a year](https://www.consumerreports.org/home-garden/home-security-cameras/ring-doorbell-review-a1607205040/). The newer battery Nest Cam and Nest Doorbell keep [up to 3 hours of event video without a subscription](https://support.google.com/googlehome/answer/16593318?hl=en). eufy's C31 [records locally with no monthly fee](https://www.eufy.com/products/t8223111). Our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) compares setups like that.
 

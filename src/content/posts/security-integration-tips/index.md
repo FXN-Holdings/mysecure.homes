@@ -38,8 +38,6 @@ It depends on the devices and the app. Without a shared standard, each platform 
 
 Even when a device shows up in an app, control can be partial. [Google](https://support.google.com/googlehome/answer/15684394?hl=en) says compatibility for third-party devices may vary. Its example is a smart light that turns on and off by voice but won't change brightness or color.
 
-::product:ge-cync-color-changing-smart-led-light-bulbs-with-matter-compatibility-bluetooth-wi-fi-alexa-google-home-4-pk::
-
 [Samsung](https://news.samsung.com/global/samsung-smartthings-becomes-the-industrys-first-to-support-matter-cameras) says SmartThings supports more than 4,700 device models from over 390 partner brands. Outside of Matter, it also works with cameras from partners including Aqara, Arlo, Hue and Ring. Before you buy, check that each device lists the app you plan to use, and what it can actually do there.
 
 ## What is Matter, and can one device sit in Apple Home, Google Home, Alexa and SmartThings at once?
@@ -47,8 +45,6 @@ Even when a device shows up in an app, control can be partial. [Google](https://
 Matter is a common language for smart home devices. It doesn't replace the existing platforms. The [Connectivity Standards Alliance](https://csa-iot.org/newsroom/all-about-choice-multi-admin-in-matter-gives-users-more-flexibility-and-unlocks-smart-home-innovation/) describes it as a way for devices to talk to each other locally and securely while those platforms stay in place.
 
 The feature that answers the 'at the same time' question is Multi-Admin. It lets a Matter device work with several apps or platforms at once. You don't have to pick a single controller. A Matter lock could sit in your app and in a housemate's app on a different platform.
-
-::product:leviton-decora-smart-switch-wi-fi-2nd-gen-works-with-matter-my-leviton-alexa-google-assistant-apple-home-wired-or-wireless-3-way-white::
 
 There's a limit. Multi-Admin only helps when each platform supports that device type over Matter. Cameras show why that matters.
 
@@ -92,8 +88,6 @@ The same page sets four limits:
 
 A camera-triggered porch light works as a convenience. Don't make it your only outdoor light. Position affects detection, so read our [camera placement guide](/articles/home-security-camera-placement) before you build rules. If triggers misfire, [fixing motion alerts](/articles/fix-motion-alerts-now) walks through the usual causes.
 
-::product:lutec-72w-led-security-lights-motion-sensor-outdoor::
-
 This setup is wrong for anyone who wants motion to lock a PIN-code lock through Google Home.
 
 ## How do Ring devices fit, and which features need a subscription?
@@ -101,8 +95,6 @@ This setup is wrong for anyone who wants motion to lock a PIN-code lock through 
 You can arm and disarm Ring devices by voice through Alexa. That uses Ring Modes, and Modes require a Ring subscription ([Ring](https://support.ring.com/hc/en-us/articles/360020893671-Arming-and-Disarming-Your-Ring-Devices-with-Alexa)). Disarming by voice also needs a four-digit passcode.
 
 Modes can drive a smart lock too. Ring's [Modes page](https://ring.com/support/articles/p0klz/Controlling-Your-Ring-Devices-with-Modes) lists a lock or unlock action for the Disarmed, Home and Away modes. So switching to Away can lock the door as part of the same step.
-
-::product:ring-alarm-8-piece-kit-home-security-system::
 
 Ring without a subscription is the wrong pick if voice arming through Alexa is the reason you're buying it. Google Home Premium, the other paid tier mentioned here, is covered in the automation section above.
 

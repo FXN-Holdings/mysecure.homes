@@ -65,8 +65,6 @@ SimpliSafe uses named levels. Its page says [High sensitivity detects any motion
 
 On the eufy Video Doorbell Dual, the setting to change is distance. eufy says to [shorten the detection distance](https://service.eufy.com/article-description/Too-Many-False-Detection-Being-Triggered-by-the-Video-Doorbell-Dual) for both Motion Detection and Linger Detection.
 
-::product:eufy-wired-video-doorbell-with-dual-cam::
-
 Low sensitivity is wrong for one group: people who rely on Ring's package alerts. That trade-off is covered further down.
 
 ## Can I get alerts only for people, and do I need a subscription?
@@ -88,8 +86,6 @@ It decides which brand advice applies. The makers describe their detection diffe
 - SimpliSafe says [all its video doorbells use both video analytics and passive infrared (PIR)](https://support.simplisafe.com/articles/video-doorbell-pro/video-doorbell-pro-motion-detection/664e31ab58dc7b70d83e6ac0).
 - Google describes Nest detection as software watching for changes in color and lighting.
 
-::product:google-nest-battery-doorbell-ivy-color::
-
 Check your model's support page, then follow that brand's own fix. For a eufy battery doorbell, eufy's listed fix is switching to Human only. For Nest, Google's suggestions are the outside-the-zone setup and turning off general motion. Our [video doorbell features guide](/articles/video-doorbell-features-explained) explains what the detection settings mean.
 
 ## Will changing these settings affect package alerts or battery life?
@@ -101,8 +97,6 @@ Nest is different. Google notes that [package alerts can work better with person
 Battery-powered Ring doorbells have one more lever: Motion Frequency. If too much motion is being detected, Ring suggests [changing it to Regularly or Periodically](https://ring.com/gb/en/support/articles/q986o/using-motion-detection). Regularly gives medium battery life, and detection takes a short break after each alert. Periodically gives maximum battery life, with a longer break. During those breaks, motion detection is paused.
 
 If you're still choosing hardware, our [wired vs battery video doorbells guide](/articles/wired-vs-battery-video-doorbells) covers other differences between the two.
-
-::product:ring-battery-doorbell-plus-2k-latest-model::
 
 ## Does re-angling or moving the doorbell help?
 

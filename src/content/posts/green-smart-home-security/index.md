@@ -37,8 +37,6 @@ Ring says its solar devices [need three to four hours of direct sunlight a day](
 
 Some makers quote lower numbers. Arlo says one of its solar cameras [runs on as little as 2 hours of direct sun a day](https://kb.arlo.com/000063773/Arlo-Essential-Solar-Security-Camera-Spec-Sheet), but that depends on settings, use, activity and environment. eufy says [2 hours of direct sun keeps the SoloCam S340 running](https://www.eufy.com/solocam-s340). It also says its panel collects 800 to 1,200 mAh a day in optimal sunlight, while the camera uses 100 to 200 mAh a day with average use. Even the low end of collection (800 mAh) is four times the high end of use (200 mAh), but only in optimal sun. eufy's other claim is that the panel converts up to 25% of sunlight, which it calls 51% better than competitors. That claim is [based on its own laboratory data](https://www.eufy.com/solocam-s340).
 
-::product:anyfree-wireless-solar-doorbell-camera-with-ai-detection::
-
 In TechRadar's review of the Ring Spotlight Cam Pro Solar, the reviewer said the panel [needs direct sun for at least a couple of hours](https://www.techradar.com/homes/smart-home/home-security/ring-spotlight-cam-pro-solar-review). Our [camera placement guide](/articles/home-security-camera-placement) covers how to pick a spot that also gives you a useful view.
 
 ## Does solar charging work in winter or cloudy weather?
@@ -74,8 +72,6 @@ More fixes are in our guide to [stopping unwanted motion alerts](/articles/fix-m
 They can, if the settings suit your space. Philips says Hue motion sensors have daylight sensors you can set to [stop lights switching on when there's already enough light](https://www.philips-hue.com/en-us/p/hue-outdoor-sensor/046677570989). You can also set the sensors to act, such as turning lights off, after a set time with no motion.
 
 They aren't foolproof. One customer review on the Hue product page says the sensor [turned the light on more than half the time with no motion](https://www.philips-hue.com/en-us/p/hue-outdoor-sensor/046677570989) and called it a waste of electricity. That's one person's report, but it shows why the sensitivity and timeout settings are worth checking after you install a sensor.
-
-::product:philips-hue-motion-sensor-works-with-hue-smart-lights::
 
 Battery life is harder to judge. The Hue outdoor sensor runs on 2 AA batteries, which come in the box. Its spec sheet lists a "total battery lifetime" of 2 but [gives no unit](https://www.philips-hue.com/en-us/p/hue-outdoor-sensor/046677570989), so don't read it as a promise.
 

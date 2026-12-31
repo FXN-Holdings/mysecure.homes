@@ -65,8 +65,6 @@ The sensitivity setting decides how much movement it takes to set the device off
 
 The trade-off is plain. Turn sensitivity up and you catch more, including things you don't care about. Turn it down and small or distant movement may slip through.
 
-::product:wireless-driveway-alarm-with-4-sensors-and-1-receiver::
-
 ## How do you stop false alarms from pets, wildlife, sun, heat and plants?
 
 Start with what the sensor can see. eufy says to keep its sensor away from [direct heat or sunshine, curtains, plants and pets](https://service.eufy.com/article-description/Mounting-Your-eufy-Motion-Sensor). Outdoors, that list maps onto real causes:
@@ -85,8 +83,6 @@ No light guarantees a burglary won't happen. Avon and Somerset Police say securi
 The police also flag the weak spot of motion lights. Animals and visitors trip them, which can cause needless alarm. Their suggestion is to consider dusk-till-dawn lights, which come on automatically and give a constant low white light.
 
 Some homes use both. A low steady light covers the general area, and a motion light or sensor covers the path to the door. Our [LED outdoor lighting guide](/articles/led-outdoor-lighting-guide) covers fittings.
-
-::product:lepower-led-motion-sensor-outdoor-security-light-38w::
 
 ## How do you test and adjust it before relying on it?
 
@@ -115,8 +111,6 @@ Check these in order:
 - **Field of view.** 90 degrees is one published figure. Compare it with the width of the area you need covered.
 - **Pet weight limit.** Ring's low setting is for pets up to 50 pounds. SimpliSafe quotes under 60 pounds. Neither is a promise for every animal.
 - **Recommended mounting height.** Make sure you have a wall or post that can put it there.
-
-::product:blink-outdoor-4-wireless-smart-security-cameras-3-pack::
 
 For model comparisons, see our [outdoor motion sensor roundup](/articles/top-10-outdoor-motion-sensors).
 

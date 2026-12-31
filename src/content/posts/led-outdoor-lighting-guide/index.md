@@ -67,8 +67,6 @@ Real products show the spread:
 
 These are product figures, not targets. Use them as reference points when you read the box in the shop.
 
-::product:lutec-72w-led-security-lights-motion-sensor-outdoor::
-
 ## Which colour temperature should you pick?
 
 Colour temperature is measured in kelvins (K). Around 2700K gives a warm yellow light, similar to an old incandescent. About 3000K gives white light ([Consumer Reports](https://www.consumerreports.org/lightbulbs/bright-outlook-for-energy-saving-lightbulbs/)).
@@ -81,15 +79,11 @@ It can help. No light guarantees anything. [Secured by Design](https://www.secur
 
 That's the split it suggests between dusk-to-dawn and motion lights. The front gets steady light from dusk. The back gets light that switches on when something moves. For help choosing and siting sensors, see our guide to [outdoor motion detectors](/articles/outdoor-motion-detector-mastery).
 
-::product:juyace-150w-dusk-to-dawn-led-flood-light::
-
 ## Plug-in low-voltage or mains-wired: can you fit it yourself?
 
 Some garden systems run at low voltage from an ordinary socket. The Philips Hue Lily and Lily XL use Hue's LowVolt technology, and their power supply plugs into a normal wall socket ([Philips Hue](https://www.philips-hue.com/en-us/p/hue-white-and-color-ambiance-lily-outdoor-spot-light/1746730V7)).
 
 Mains-powered lights are a different job. Ring's Floodlight Cam Wired Pro runs on AC power (100-240 VAC), and Ring recommends professional installation ([Ring](https://support.ring.com/hc/en-gb/articles/360059101391-Ring-Floodlight-Cam-Wired-Pro-Information)). If a light or floodlight camera connects to your home's mains, follow the maker's advice. Book an electrician unless you're qualified to do the work.
-
-::product:lepower-40w-hardwired-motion-sensor-security-light::
 
 For the parts of a security setup you can handle yourself, our [DIY installation guide](/articles/do-it-yourself-installing-your-security-system) walks through the steps.
 

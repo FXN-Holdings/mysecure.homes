@@ -58,8 +58,6 @@ A camera with no power shows as offline. It sounds obvious, but it's the most co
 - **Check the battery.** Low batteries can make a Blink camera go offline. If the app says **Needs Replacement**, Blink says to fit [new 1.5V lithium AA batteries](https://support.blinkforhome.com/issues-with-your-camera/camera-offline-message).
 - **Check the wiring on a hardwired Ring device.** Ring says to confirm each one is [connected to the correct transformer or power source](https://ring.com/support/articles/uii72/fixing-offline-devices).
 
-::product:wyze-cam-v4-2-5k-indoor-outdoor-security-camera::
-
 ## My Ring doorbell won't turn on after the battery died. What now?
 
 This is a known Ring problem. When the battery gets too low, the doorbell can have trouble starting up again. Ring's fix has two steps. First, [charge it from a USB wall charger plugged into a wall outlet for 30 minutes](https://ring.com/support/articles/uii72/fixing-offline-devices). If that doesn't work, unplug it from the charger and hold the front doorbell button while you factory reset it for 30 seconds.
@@ -120,8 +118,6 @@ Often, yes. Most routers broadcast two bands. 5 GHz is faster but reaches less f
 - **Ring** suggests [connecting to a 2.4 GHz network instead of 5 GHz](https://ring.com/support/articles/uii72/fixing-offline-devices) when a device keeps disconnecting.
 
 If your router merges both bands under one network name and a camera struggles, check your router's settings. Many let you give the 2.4 GHz band its own name, so you can point the camera at it directly. Ring also suggests [trying a guest network](https://ring.com/support/articles/uii72/fixing-offline-devices) to test whether your main network's settings are the problem.
-
-::product:blink-mini-2k-indoor-security-camera-bundle::
 
 ## Is my internet upload speed fast enough?
 
@@ -187,8 +183,6 @@ Before you reset:
 - **Have your Wi-Fi password ready.** You'll need it to set the camera up again.
 
 If the camera still won't stay online after a reset, contact the company's support. Mention the error code if the app shows one. Ring, for example, shows a code such as ["P1-65"](https://ring.com/support/articles/uii72/fixing-offline-devices) when you tap the offline icon.
-
-::product:ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black::
 
 ## Frequently Asked Questions
 

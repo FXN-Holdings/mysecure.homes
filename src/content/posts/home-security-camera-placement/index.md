@@ -37,8 +37,6 @@ Brands give slightly different figures for their own models, so check the manual
 
 Ring says doorbells should sit [1.2 metres from the ground](https://ring.com/gb/en/support/articles/88ix9/Positioning-doorbells-and-security-cameras) for the best motion detection. Its outdoor cameras are designed for 2.5 to 3 metres, with a 20-degree tilt. For the wired Stick Up Cam, Ring suggests [about 9 feet outdoors](https://support.ring.com/hc/en-us/articles/360035469251-Proper-Positioning-for-your-Stick-Up-Cam-Wired).
 
-::product:ring-battery-video-doorbell-hd-wireless-camera::
-
 Google puts the Nest Cam IQ Outdoor at [7 to 10 feet (2 to 3 metres)](https://support.google.com/googlehome/answer/9223210?hl=en). That's high enough to see faces. It's also close enough to talk to people through the camera's speaker and microphone.
 
 Arlo's figure for watching front-door visitors is [at least 7 feet (2 metres)](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips). If you're fitting a doorbell yourself, our [video doorbell installation guide](/articles/step-by-step-guide-to-installing-your-video-doorbell) walks through the wiring and mounting.
@@ -48,8 +46,6 @@ Arlo's figure for watching front-door visitors is [at least 7 feet (2 metres)](h
 Start with the places people actually walk in. Google says an outdoor camera can [look over a large area like the driveway or yard](https://support.google.com/googlehome/answer/9223210?hl=en), or sit near a front, back or side door.
 
 Before you drill, stand where the camera will go and look around. Ring says to spot anything that could [block the view or set off false alerts](https://ring.com/gb/en/support/articles/88ix9/Positioning-doorbells-and-security-cameras): swaying trees, flags, bright lights or buildings. Moving a camera a metre now is easier than patching holes later. For the fixing itself, see our [outdoor camera DIY installation guide](/articles/outdoor-camera-diy-installation).
-
-::product:eufy-solocam-s340-dual-lens-solar-security-camera::
 
 ## Which way should a camera face for clear faces and fewer false alerts?
 
@@ -64,8 +60,6 @@ A downward angle also helps with the sun. Google says angling down [stops the su
 ## Where should indoor cameras go, and how high?
 
 Go for a corner. Ring says a corner mount gives [the largest amount of coverage](https://ring.com/gb/en/support/articles/88ix9/Positioning-doorbells-and-security-cameras) in a room.
-
-::product:tapo-c101-1080p-indoor-security-camera::
 
 Height depends on the model. Ring says most indoor cameras can go up to 2.5 metres, and its Indoor Cam 4K is recommended at about 3 metres on a wall or ceiling. For the wired Stick Up Cam indoors, Ring suggests [5 to 8 feet](https://support.ring.com/hc/en-us/articles/360035469251-Proper-Positioning-for-your-Stick-Up-Cam-Wired).
 

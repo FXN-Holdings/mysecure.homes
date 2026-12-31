@@ -50,8 +50,6 @@ An entry sensor has two parts: a sensor and a magnet. [One piece goes on the doo
 
 The gap matters. SimpliSafe says the system reads the door as closed when the pieces are [within two inches of each other, and as open once they move more than 1.5 inches apart](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-installation-guide). To stay clear of that grey zone, its install guide says the two pieces should be no more than 1.5 inches apart with the door or window shut. Measure with the door closed, not open.
 
-::product:ecobee-smart-sensor-for-doors-windows::
-
 Prepare the surface first. [Clean it with an alcohol-based cleaner and let it dry completely](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-installation-guide) before you use the adhesive strips.
 
 Entry sensors are a poor fit for metal. SimpliSafe warns that [placing the sensor on metal doors and surfaces may cause interference, false alarms or false "open" readings](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-installation-guide).
@@ -70,8 +68,6 @@ If you have pets, check the settings. SimpliSafe's Pet Mode lets [pets up to 60 
 
 **Video doorbells.** Ring says doorbells [should be mounted 1.2 metres from the ground for optimal motion detection](https://ring.com/gb/en/support/articles/88ix9/Positioning-doorbells-and-security-cameras). Reolink recommends the same height, [1.2 m (48 inches)](https://support.reolink.com/hc/en-us/articles/360006379253-Reolink-Camera-Installation-Tips/), for its video doorbells. Go too high or too low and Ring warns you may get [inconsistent motion detection or unwanted motion events](https://ring.com/gb/en/support/articles/88ix9/Positioning-doorbells-and-security-cameras). Our [video doorbell installation guide](/articles/step-by-step-guide-to-installing-your-video-doorbell) walks through the fitting itself.
 
-::product:ring-battery-doorbell-plus-2k-latest-model::
-
 **Outdoor cameras.** Ring designs its outdoor cameras to go [2.5 to 3 metres from the ground with a 20-degree tilt](https://ring.com/gb/en/support/articles/88ix9/Positioning-doorbells-and-security-cameras). Reolink suggests [2 to 3 metres](https://support.reolink.com/hc/en-us/articles/360006379253-Reolink-Camera-Installation-Tips/) for its battery cameras and says not to place them too far from the area you want to watch. Higher is not always better.
 
 **Indoor cameras.** Ring says most indoor cameras [can be mounted up to 2.5 metres from the ground](https://ring.com/gb/en/support/articles/88ix9/Positioning-doorbells-and-security-cameras). A corner gives the largest coverage. Don't aim the camera at a window, screen or other see-through barrier, as that can cause problems with motion detection and video quality. Reolink adds that cameras should stay away from [air conditioner vents, humidifier outlets and projector heat vents](https://support.reolink.com/hc/en-us/articles/360006379253-Reolink-Camera-Installation-Tips/) to cut false alarms.
@@ -81,8 +77,6 @@ If you have pets, check the settings. SimpliSafe's Pet Mode lets [pets up to 60 
 SimpliSafe's entry sensors attach with [adhesive strips](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-installation-guide) once the surface is clean and dry.
 
 Where you may want help is any step your device's manual says needs wiring you aren't comfortable doing. The manual for your specific model is the guide to follow there. If you're going the self-install route, our [DIY security system installation guide](/articles/do-it-yourself-installing-your-security-system) has a fuller walkthrough.
-
-::product:eufy-security-5-piece-home-alarm-kit::
 
 ## How do you test the alarm without calling out the monitoring centre?
 

@@ -40,8 +40,6 @@ Your internet connection limits what you'll actually see. Google recommends [at 
 
 The resolution on the box doesn't tell you how good the picture will look. Consumer Reports scores video quality separately. In its tests, the 2K [Eufy Indoor Cam C120 earned praise for video quality](https://www.consumerreports.org/home-garden/home-security-cameras/best-wireless-home-security-cameras-of-the-year-a1535263710/), and the inexpensive Reolink E1 Pro scored excellent. So check the test score, not just the number of pixels.
 
-::product:eufy-4k-indoor-security-camera-e30-pet-friendly::
-
 ## How wide should the field of view be, and what's diagonal vs horizontal?
 
 Brands measure field of view in different ways, so read the small print. Google gives the Nest Cam Indoor a [152° diagonal field of view](https://support.google.com/googlehome/answer/9259110?hl=en). Ring gives its Indoor Cam (2nd Gen) [115° horizontal and 60° vertical](https://ring.com/support/products/cameras/indoor-cam-gen-2?page=1).
@@ -50,15 +48,11 @@ A diagonal figure is measured from one corner of the image to the opposite corne
 
 If one fixed view can't cover the room, a pan-and-tilt model is the other option. Both the Reolink E1 Pro and the Tapo C260 move on two axes. Our guide to [pan-and-tilt vs fixed indoor cameras](/articles/indoor-pan-and-tilt-vs-fixed) covers the trade-offs, and [camera placement tips](/articles/home-security-camera-placement) help you choose a spot.
 
-::product:tapo-c210p2-2k-pan-tilt-indoor-camera-2-pack::
-
 ## How far does indoor night vision see, and is color worth it?
 
 Night vision ranges are short indoors. The Nest Cam Indoor's infrared lights up a scene to [about 15 feet (4.5 m)](https://support.google.com/googlehome/answer/9259110?hl=en). Pace out the room before you mount anything. Anything farther than the rated range will look dim.
 
 Some cameras offer color night vision, including the [Ring Indoor Cam (2nd Gen)](https://ring.com/support/products/cameras/indoor-cam-gen-2?page=1). None of the sources here compare color night video with infrared, so don't count on color being clearer. Look at test scores instead. Consumer Reports rated the [TP-Link Tapo C225 excellent for nighttime video quality](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/).
-
-::product:ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-color-night-vision-white::
 
 ## What Wi-Fi setup does a wireless indoor camera need?
 

@@ -56,8 +56,6 @@ Face scanners have their own quirks:
 
 Expect the odd failed read with either type. Plan your backup entry with that in mind.
 
-::product:veise-ve017-fingerprint-smart-door-lock::
-
 ## What happens after repeated failed scans?
 
 The eufy rules are the clearest example. By default, eufy locks shut down after [five wrong passcode or fingerprint tries, for three minutes](https://service.eufy.com/article-description/How-Does-Wrong-Try-Protection-Work-on-eufy-Smart-Lock). The two limits work differently:
@@ -70,8 +68,6 @@ You switch this on in the eufy app under Lock Settings > Wrong-Try Protection. O
 ## What are the backup ways in if the scanner or battery fails?
 
 Look for at least one entry method that doesn't need the scanner. The eufy locks covered here offer a passcode, a key or both, and the Veno Solar has a key.
-
-::product:philips-fingerprint-door-lock-with-keys-biometric-entry::
 
 The Veno Solar has a [physical key slot](https://www.tomsguide.com/home/smart-home/lockin-veno-solar-review) for when something stops working or a guest needs in. The Eufy Smart Lock Touch & WiFi has a key too. But there's a catch: [while its rechargeable battery charges, only the physical key works](https://www.consumerreports.org/home-garden/door-locks/eufy-smart-lock-touch-and-wifi-review-a7775760064/). That makes it a poor fit if nobody in the house wants to carry a key.
 
@@ -108,8 +104,6 @@ Storage limits are generous on most models. Here's what the sources list:
 | Lockly Visage | [Up to 99](https://www.tomsguide.com/home/smart-home/lockly-visage-smart-lock-review-facial-and-fingerprint-recognition-at-a-cost) | Up to 100 profiles |
 
 Watch the app limit as well. The R20 can be [shared with up to 5 users in the app](https://service.eufy.com/article-description/Specifications-of-the-Smart-Lock-R20), far fewer than its 50 fingerprints.
-
-::product:ghome-smart-fingerprint-door-lock::
 
 Some scanners lock as well as unlock. The Kwikset Halo Touch fingerprint scanner offers [one-touch locking and unlocking](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/), plus an access log of who comes and goes.
 

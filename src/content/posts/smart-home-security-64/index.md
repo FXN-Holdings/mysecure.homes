@@ -38,8 +38,6 @@ An alarm with professional monitoring goes a step further. If it's triggered, Ri
 
 Here's what it won't do. It won't guarantee nobody gets in. Treat it as a way to find out what's happening and get help sent. It also won't keep every feature running in an outage. And because it's online, it's another device someone could try to break into.
 
-::product:eufy-security-5-piece-home-alarm-kit::
-
 If you're comparing alarm kits, our guide to [smart home alarms](/articles/best-smart-home-alarms) covers the options side by side.
 
 ## Do you need a paid professional monitoring plan?
@@ -47,8 +45,6 @@ If you're comparing alarm kits, our guide to [smart home alarms](/articles/best-
 With self-monitoring, alerts come to your phone and you decide what to do. If you're asleep, out of signal or your phone is off, nobody acts on them.
 
 Professional monitoring hands that job to a monitoring center. On Ring's system, an enrolled alarm with a compatible subscription will [request emergency dispatch when triggered](https://ring.com/support/articles/d0l8m/Using-Ring-Alarm-Pro-During-Power-and-Internet-Outages), even on battery power.
-
-::product:ring-alarm-8-piece-kit-home-security-system::
 
 Budget for more than the monthly plan. Ring warns that [additional fees may apply for permits, false alarms or Alarm Verified Guard Response](https://ring.com/support/articles/d0l8m/Using-Ring-Alarm-Pro-During-Power-and-Internet-Outages), depending on your local jurisdiction. Before you sign up, check with your local authority whether an alarm permit is needed. Ask what a false alarm costs where you live, too.
 
@@ -77,8 +73,6 @@ The risk is specific. An attacker who gets into an unsecured or poorly secured c
 3. **Switch off remote access if you don't use it.** CISA lists [disabling the remote access feature, if unused](https://www.cisa.gov/news-events/alerts/2020/03/05/ncsc-releases-advisory-securing-internet-connected-cameras), as one way to secure a camera. There's a trade-off. The NCSC notes this [may also stop you receiving alerts when movement is detected](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home).
 
 Indoor cameras raise their own questions about who sees what. Our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips) cover those.
-
-::product:tp-link-tapo-1080p-indoor-security-camera-for-home::
 
 ## How long will the manufacturer keep sending security updates?
 

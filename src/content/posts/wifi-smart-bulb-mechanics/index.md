@@ -34,8 +34,6 @@ A Wi-Fi smart bulb like TP-Link's Kasa is set up and controlled through the make
 
 A Wi-Fi bulb joins your home network during setup in the brand's app. In [TP-Link's Kasa setup guide](https://www.tp-link.com/us/user-guides/kl1xx_v2/set-up-your-smart-bulb), you need three things: the Kasa Smart app, a phone on 2.4GHz Wi-Fi, and the bulb itself. The guide never asks for a hub or bridge.
 
-::product:kasa-kl110-dimmable-wi-fi-smart-light-bulb::
-
 Other bulb types do things differently. A Hue Bridge talks to its lights over [Zigbee, a mesh network that Philips says extends coverage across the home](https://www.philips-hue.com/en-us/explore-hue/faq/controls/do-i-need-a-hue-bridge). Bluetooth bulbs take commands from your phone over [short-range radio, about 30 ft (10 m)](https://www.philips-hue.com/en-us/explore-hue/blog/bluetooth-led-lights).
 
 ## Which Wi-Fi band does a smart bulb need for setup?
@@ -79,8 +77,6 @@ Each type suits a different home.
 
 **Bluetooth bulbs** are controlled locally. Philips says responses are fast and that [your lights still work even if the internet goes down](https://www.philips-hue.com/en-us/explore-hue/blog/bluetooth-led-lights). Philips positions Bluetooth for apartments, dorms or anyone starting small. The range is about 30 ft, and the Hue Bluetooth app [controls up to 10 lights](https://www.philips-hue.com/en-us/explore-hue/faq/controls/do-i-need-a-hue-bridge).
 
-::product:ge-cync-color-changing-smart-led-light-bulbs-with-matter-compatibility-bluetooth-wi-fi-alexa-google-home-4-pk::
-
 **Zigbee bulbs with a bridge** need one more box, the Hue Bridge. In return, you get a mesh network that Philips says covers the whole home. Philips also confirms you [don't need a Bridge to get started](https://www.philips-hue.com/en-us/explore-hue/faq/controls/do-i-need-a-hue-bridge). You can begin on Bluetooth and add one later.
 
 Weighing Wi-Fi gear against wired options more broadly? See [Wi-Fi vs wired automation](/articles/wifi-vs-wired-automation).
@@ -88,8 +84,6 @@ Weighing Wi-Fi gear against wired options more broadly? See [Wi-Fi vs wired auto
 ## Can you control bulbs away from home or by voice?
 
 With Hue, Philips lists both as bridge benefits. The Bridge page names [voice assistant integration with Alexa, Google Assistant and Siri](https://www.philips-hue.com/en-us/explore-hue/faq/controls/do-i-need-a-hue-bridge), and it also lists remote access from anywhere. For other brands, check what the app and the bulb's packaging say they support.
-
-::product:amazon-basics-smart-wi-fi-led-bulb-alexa-compatible::
 
 Remote access is optional, so think about whether you'll use it. The NCSC's advice is plain. If you don't need to control a device away from your home Wi-Fi, [switch off the remote access feature](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home).
 

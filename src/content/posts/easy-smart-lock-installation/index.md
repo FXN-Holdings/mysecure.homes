@@ -37,8 +37,6 @@ Fit comes down to measurements, and each lock lists its own. Take a tape measure
 
 For the Yale Assure Lock SL, the [product page](https://us.yalehome.com/en/yalehome-products/yale-assure-lock-and-levers1/assure-lock/yrl-assurelock-sl/) gives a door thickness range of 1-3/8 to 2-1/4 inches. Its spec sheet lists two supported backsets: 2 3/8 or 2 3/4 inches. If your door falls outside those numbers, that model is the wrong lock for it. Find one whose spec sheet covers your door instead of forcing a fit.
 
-::product:eufy-smart-lock-c220-fingerprint-deadbolt::
-
 Some locks adjust to the backset you have. In [Schlage's deadbolt guide](https://www.schlage.com/en/blog/product_updates/how-to-install-a-deadbolt-lock.html), a 2 3/4 inch backset is handled by twisting the faceplate on the bolt. You'll see and hear the bolt snap into place. Follow the method printed in your own lock's instructions.
 
 Crossbore size matters on some deadbolts too. The FAQ below covers what Schlage says to do with the smaller size.
@@ -81,8 +79,6 @@ Work through these checks in order.
 - **App can't reach the lock.** According to [Consumer Reports](https://www.consumerreports.org/home-garden/door-locks/buying-guide/), some smart locks still require a Wi-Fi bridge or smart home hub at extra cost. Check whether yours is one of them, and whether that accessory is set up.
 - **Batteries are low.** The next section covers warnings.
 
-::product:ultraloq-u-bolt-smart-lock-with-wifi-bridge-keypad::
-
 For a full reset or recalibration, use the steps in your own lock's manual rather than another brand's.
 
 ## What happens when the batteries run low?
@@ -96,8 +92,6 @@ How the lock connects can matter too. [Consumer Reports](https://www.consumerrep
 ## How do I set up guest codes, remote access and smart home control?
 
 Guest access lives in the app. On the Yale Assure Lock SL, you can [share app access or create unique entry codes](https://us.yalehome.com/en/yalehome-products/yale-assure-lock-and-levers1/assure-lock/yrl-assurelock-sl/) for people you trust. Each one can be permanent, scheduled or temporary. You can revoke it whenever you need to.
-
-::product:kucacci-smart-keypad-door-lock-convenient-front-entry::
 
 A simple way to use those options:
 

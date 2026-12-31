@@ -67,13 +67,9 @@ Victoria Police recommend a [monitored alarm system](https://www.police.vic.gov.
 
 Walk through every sensor this way, not just one per room. If you're still choosing a system, our [smart home alarm guide](/articles/best-smart-home-alarms) compares options.
 
-::product:ring-alarm-8-piece-kit-home-security-system::
-
 ## Do cameras and video doorbells help, and where should they go?
 
 Victoria Police include [cameras and sensor lighting](https://www.police.vic.gov.au/preventing-home-burglaries) in their home security recommendations, next to a security screen door. Think of a camera as a way to see and record what happens at your door. Don't count on it to keep anyone out.
-
-::product:eufy-security-wireless-doorbell-camera-2k-resolution-human-detection::
 
 Placement decides what you actually capture. Our [camera placement guide](/articles/home-security-camera-placement) covers angles and heights. Sensor lights pair well with cameras that need light at night, and the [outdoor LED lighting guide](/articles/led-outdoor-lighting-guide) covers choosing them.
 
@@ -98,8 +94,6 @@ Those numbers are US-only and end in 2011, so treat them as background, not a fo
 ## How do I make my home look occupied when I'm away?
 
 Police suggest [timers on lights, the radio or TV](https://www.police.vic.gov.au/preventing-home-burglaries), and changing the on and off times so the pattern isn't obvious. Smart bulbs and plugs can do this from an app.
-
-::product:ge-cync-color-changing-smart-led-light-bulbs-with-matter-compatibility-bluetooth-wi-fi-alexa-google-home-4-pk::
 
 What you post matters too. Police advise [not advertising holiday plans online](https://www.police.vic.gov.au/preventing-home-burglaries) and holding off on holiday photos until you're back. For more trip prep, see our [travel security guide](/articles/travel-security-solutions-simplified).
 

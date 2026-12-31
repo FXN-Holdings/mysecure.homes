@@ -37,8 +37,6 @@ A DIY smart alarm such as Ring Alarm costs less than the big alarm companies. [S
 
 That price gap is the main money benefit of going DIY. The trade-off is effort. You do the setup, and services a traditional company bundles in cost extra each month.
 
-::product:eufy-security-5-piece-home-alarm-kit::
-
 Treat a bundle price as a starting point. The monthly plan is a separate cost, covered further down.
 
 If Ring isn't on your shortlist, our [DIY home security kits guide](/articles/diy-home-security-kits) compares other starter bundles.
@@ -48,8 +46,6 @@ If Ring isn't on your shortlist, our [DIY home security kits guide](/articles/di
 Yes. With a Ring Alarm Kit, the Base Station [automatically finds and adds your devices](https://ring.com/support/articles/pq1zx/Setting-Up-Your-Ring-Alarm-Base-Station) when you set it up in the app. You can place it on a flat surface or mount it on a wall. Screws and anchors aren't included. Buy them first if you plan to wall-mount.
 
 Renters who can't drill holes can keep the Base Station on a shelf or table instead.
-
-::product:ring-alarm-8-piece-kit-home-security-system::
 
 Professional installation is optional. Ring uses HelloTech and OnTech as installation partners, according to [Security.org](https://www.security.org/home-security-systems/ring-alarm/). You contact them directly for a quote. Get that quote before you buy if you don't want to fit the system yourself, so the total cost is clear.
 
@@ -82,8 +78,6 @@ In a power cut, [Ring](https://ring.com/support/articles/zmqs4/What-to-Know-if-Y
 A Wi-Fi or internet outage is handled differently. Whenever the Base Station loses its internet connection, whatever the cause, a cellular backup kicks in. The system then keeps monitoring your home. That backup needs a compatible Ring subscription, so a plan-free setup loses this protection.
 
 If the Base Station goes offline completely, you can't control devices through the app. The system stays armed. The siren still works.
-
-::product:risinglink-pd201w-wi-fi-power-outage-alarm::
 
 Our page on [Ring security system power](/articles/ring-security-system-power) covers placing and powering the Base Station.
 

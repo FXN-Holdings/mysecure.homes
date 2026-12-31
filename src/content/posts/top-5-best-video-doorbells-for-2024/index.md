@@ -67,8 +67,6 @@ Ten days is well short of the 60 days Arlo Secure Plus keeps. With an Apple setu
 
 Eufy's [storage FAQ for the C31 and C30](https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Storage-Information-FAQ) gives a guide to how long 16GB lasts. It says 16GB can hold up to 180 days when the doorbell records 30 videos a day at 20 seconds each. That's 30 × 20 seconds, or 10 minutes of video a day. A busy front door with more events will fill up sooner.
 
-::product:smart-e340-video-doorbell-hd-dual-cameras::
-
 Both the 90-day and 180-day figures are Eufy's own estimates. Treat them as a ceiling. Our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) covers recorders and storage options in more detail.
 
 ## Will a new doorbell work with my existing transformer, wiring and chime?
@@ -99,8 +97,6 @@ It will work for a while, but it won't charge. The Nest Doorbell (battery) has a
 Wiring it in doesn't solve this. Google says the doorbell keeps working in that range, but the battery drains because it can't be charged. If it runs flat, the doorbell shuts down and you have to bring it inside to charge.
 
 So a battery Nest Doorbell is a poor choice where temperatures stay below freezing for long stretches.
-
-::product:blink-wired-doorbell-2k-with-continuous-power::
 
 ## Which doorbells work with Alexa, Google Home and Apple Home?
 

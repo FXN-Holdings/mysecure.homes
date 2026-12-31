@@ -39,8 +39,6 @@ In June 2014, Nest announced it would buy Dropcam for $555 million. Founder Greg
 
 Ring took a different route in. Jamie Siminoff's [video doorbell was first called "Doorbot"](https://www.digitaltrends.com/home/history-of-ring-devices/). It was renamed Ring, the range grew to include security cameras, and Amazon bought the brand in 2018. Ring's line showed the trade-offs buyers still face. The battery-powered Spotlight Cam could be mounted anywhere, but it needed recharging every couple of months or so. Its night vision was black and white only, possibly to save battery. At the cheap end, the wired, indoor-only Indoor Cam cost $60, the lowest-priced camera Ring offered.
 
-::product:ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-color-night-vision-white::
-
 ## What happens to your camera when it's discontinued?
 
 It can stop working entirely. Dropcam is the clearest case.
@@ -114,8 +112,6 @@ The simplest way to stay out of this is to aim cameras at your own property only
 ## Should you choose local or cloud storage, battery or wired power?
 
 On power, Ring's range shows the trade-off. A battery camera like the Spotlight Cam [can go anywhere but needs recharging every couple of months or so](https://www.digitaltrends.com/home/history-of-ring-devices/). A wired camera like the $60 Indoor Cam is stuck near a socket. You don't have to recharge it.
-
-::product:blink-outdoor-4-wireless-smart-security-cameras-3-pack::
 
 On storage, cloud plans have limits. Ring holds 24/7 recordings for [up to 14 days](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption). Apple's Home app shows the last 10 days. Cloud footage also depends on the service staying alive, as [Dropcam owners found](https://www.engadget.com/nest-secure-and-dropcam-products-will-stop-working-in-april-2024-172925431.html) when their cameras stopped working after April 8, 2024.
 

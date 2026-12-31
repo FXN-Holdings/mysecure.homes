@@ -36,8 +36,6 @@ With professional monitoring, a call center gets the alert when your alarm goes 
 
 In the [Consumer Reports survey](https://www.consumerreports.org/home-garden/home-security-systems/buying-guide/), professionally monitored brands cost $15 to $53 a month. Only brands with enough answers on pricing were counted. Some charge by the year instead. Eufy, Kangaroo and Roku charge $100 a year for professional monitoring.
 
-::product:eufy-security-5-piece-home-alarm-kit::
-
 Self-monitoring is usually free. That isn't true everywhere, because Ecobee and Ring charge a monthly fee even if you watch the system yourself.
 
 [SimpliSafe lists its home plans](https://support.simplisafe.com/pages/monitoring-plans) as a daily price:
@@ -61,8 +59,6 @@ Then add pieces one at a time:
 - **Motion sensors** suit rooms with several doors or windows. Some are set up so pets won't trigger them.
 - **Cameras** cost about $35 to $200, depending on the model. Our [camera placement guide](/articles/home-security-camera-placement) covers where to aim them.
 - **Smart locks** are one of the device types the [Matter standard](https://csa-iot.org/all-solutions/matter/matter-faq/) supports.
-
-::product:switchbot-motion-door-sensor-wireless-home-security-system::
 
 Watch the total. Starter kits are advertised cheap, but Consumer Reports warns you can easily spend more than $1,000 once you buy every part you want. Compare bundles in our [DIY home security kits](/articles/diy-home-security-kits) roundup before you add parts one by one.
 
@@ -96,8 +92,6 @@ Then the router. [CISA](https://www.cisa.gov/audiences/high-risk-communities/pro
 ## What happens to the alarm if the power or Wi-Fi goes out?
 
 Most base stations carry backup batteries and a cellular connection for this ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-systems/buying-guide/)). Cellular backup has a monthly fee. It's usually built into the price of professional monitoring, so self-monitors should check whether they'd pay extra.
-
-::product:ring-alarm-14-piece-kit::
 
 Ring gives specific numbers for its [Alarm Pro](https://ring.com/support/articles/d0l8m/Using-Ring-Alarm-Pro-During-Power-and-Internet-Outages). The internal battery lasts up to 24 hours in Low Power Mode. On battery, it shuts off most features and its Wi-Fi, even if your internet is still up. To keep everything running, you can connect up to three Ring Power Packs. Each adds up to eight hours, so three give up to 24 hours (3 × 8). With a compatible subscription, it also gets 3 GB of cellular data a month for internet outages. More on this in our [Ring power guide](/articles/ring-security-system-power).
 

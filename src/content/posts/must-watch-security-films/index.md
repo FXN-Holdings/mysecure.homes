@@ -61,8 +61,6 @@ Work through these in order. None of them costs money.
 
 Indoor cameras raise extra questions about where they point and when they record. Our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips) cover those.
 
-::product:tp-link-tapo-1080p-indoor-security-camera-for-home::
-
 ## Should I turn off remote viewing?
 
 Only if you don't use it. The NCSC recommends disabling the feature that lets you view footage over the internet [if you don't need it](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home).
@@ -70,8 +68,6 @@ Only if you don't use it. The NCSC recommends disabling the feature that lets yo
 Know the trade-off before you do. Turning it off may stop motion alerts reaching your phone. It could also stop the camera working with Alexa, Google Home or Siri.
 
 If you do switch it off, our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) covers where the footage can live.
-
-::product:eufy-solocam-s340-dual-lens-solar-security-camera::
 
 ## How do I secure my router and its firmware?
 

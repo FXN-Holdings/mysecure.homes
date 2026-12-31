@@ -49,8 +49,6 @@ Two fingerprint locks from those tests show how uneven the results can be:
 
 Both did well against kicks. Only one held up reasonably against a drill. Read each score on its own rather than trusting a single headline rating.
 
-::product:eufy-smart-lock-c220-fingerprint-deadbolt::
-
 CR also names locks to avoid. The Defiant Round smart lock from Home Depot's Hubspace system has plenty of smart features, but CR says it [can't hold up against kick-ins, drilling and lock picking](https://www.consumerreports.org/home-garden/door-locks/best-and-worst-door-locks-a1022071701/). App features tell you nothing about strength.
 
 ## What do ANSI/BHMA grades and British Standards mean?
@@ -79,8 +77,6 @@ So look for a lock that keeps the data on the lock. Eufy says the FamiLock S3 Ma
 
 Now spoofing. The NCSC calls it a presentation attack, where [an impostor uses an artefact of some kind to impersonate a valid user](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics). Modern devices usually add liveness checks to stop this. Eufy describes the S3 Max's palm vein scanning as forgery-resistant. In a Tom's Guide review, the reviewer [couldn't trick the Lockly Visage face scanner with paper pictures or digital photos](https://www.tomsguide.com/home/smart-home/lockly-visage-smart-lock-review-facial-and-fingerprint-recognition-at-a-cost) of people in their household. That's one reviewer and one lock.
 
-::product:wyze-palm-lock-with-biometric-recognition::
-
 ## How many users can it store, and how accurate is it in real use?
 
 Capacity differs a lot between models:
@@ -102,8 +98,6 @@ Battery life and backups vary by model:
 - **Lockly Visage:** Tom's Guide found the battery [needs charging every month at default settings, with a 3% drop a day](https://www.tomsguide.com/home/smart-home/lockly-visage-smart-lock-review-facial-and-fingerprint-recognition-at-a-cost). It's the wrong pick if a monthly charging chore will get skipped.
 
 Whatever the backup, make the PIN strong. The NCSC says a fallback method [should be strong enough to protect the device by itself](https://www.ncsc.gov.uk/collection/device-security-guidance/policies-and-settings/using-biometrics). Otherwise attackers can force the device back to the weaker option. Skip birthdays and repeated digits.
-
-::product:teeho-te002-fingerprint-keypad-deadbolt::
 
 ## Can I install it myself, and should I add a reinforced strike plate?
 

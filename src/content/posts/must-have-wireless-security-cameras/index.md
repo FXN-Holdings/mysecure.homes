@@ -57,8 +57,6 @@ Here's what the makers publish on charging time and ways to make the battery go 
 - Arlo says its optional SmartHub or Base Station [can improve battery life](https://kb.arlo.com/000062512/Arlo-Pro-4-FAQ) and helps regulate Wi-Fi traffic.
 - Solar versions from [Ring](https://ring.com/support/articles/v8qaw/Stick-Up-Cam-Battery-Solar-3rd-Generation-Information) and [Arlo](https://kb.arlo.com/000063709/Arlo-Camera-and-Video-Doorbell-Product-Lineup) top the battery up during the day.
 
-::product:eufy-solocam-s340-dual-lens-solar-security-camera::
-
 ## What resolution and field of view should you look for?
 
 Higher resolution gives you more detail to zoom into. A wider field of view covers more ground from one spot. The trade-off is that a wide view spreads those pixels over a bigger area.
@@ -69,8 +67,6 @@ Here's how the two cameras compare:
 - **Ring Outdoor Cam:** [1080p HD, 110° horizontal and 57° vertical](https://ring.com/support/articles/v8qaw/Stick-Up-Cam-Battery-Solar-3rd-Generation-Information).
 
 For a wide yard, the 160-degree lens covers more from a single mount.
-
-::product:wyze-cam-v4-2-5k-indoor-outdoor-security-camera::
 
 ## How well do these cameras see at night, and can they handle the weather?
 
@@ -83,8 +79,6 @@ For weather, check both the water rating and the temperature range:
 - The Ring Outdoor Cam is rated for [-5°F to 122°F](https://ring.com/support/articles/v8qaw/Stick-Up-Cam-Battery-Solar-3rd-Generation-Information).
 
 If summers where you live regularly go above 113°F, the Arlo Pro 4 is the wrong pick for a sunny wall.
-
-::product:wireless-outdoor-security-camera-with-color-night-vision::
 
 ## Where should you mount the camera, and is your Wi-Fi strong enough?
 

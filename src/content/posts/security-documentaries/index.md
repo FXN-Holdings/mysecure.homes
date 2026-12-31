@@ -75,8 +75,6 @@ Most burglars are opportunists, so the advice is about removing easy chances. No
 - **Add physical and electronic layers.** [Victoria Police](https://www.police.vic.gov.au/preventing-home-burglaries) recommend a security screen door, a monitored alarm system, cameras and sensor lighting. Our guides to [smart home alarms](/articles/best-smart-home-alarms) and [outdoor LED lighting](/articles/led-outdoor-lighting-guide) cover the options.
 - **Look like someone's home.** Put lights, a radio or the TV on timers so they come on at sensible times. Victoria Police suggest changing those times now and then.
 
-::product:ring-alarm-8-piece-kit-home-security-system::
-
 ## Can smart cameras really be hacked, as the films suggest?
 
 Yes, but it's uncommon. The UK [National Cyber Security Centre](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) (NCSC) says live feeds or images from smart cameras can be accessed by unauthorised users "in rare cases". That puts your privacy at risk.
@@ -93,15 +91,11 @@ The NCSC guidance comes down to three steps:
 
 If you have cameras indoors, our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips) cover where to put them and when to switch them off.
 
-::product:tapo-c101-1080p-indoor-security-camera::
-
 ## How do I come away informed rather than anxious?
 
 Keep the risks in proportion. The [NCSC](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) calls camera feed access rare. [Secured by Design](https://www.securedbydesign.com/home-security) says most burglaries hit empty homes and are carried out by opportunists.
 
 Pick one thing to do tonight. Change one default password, or set one lamp on a timer. Then use our [home security checklist](/articles/secure-your-home-checklist) to work through the rest at your own pace.
-
-::product:ge-cync-color-changing-smart-led-light-bulbs-with-matter-compatibility-bluetooth-wi-fi-alexa-google-home-4-pk::
 
 ## Frequently Asked Questions
 

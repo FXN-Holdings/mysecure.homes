@@ -39,8 +39,6 @@ What it doesn't do is keep a record of everything by default. That depends on a 
 
 Check the power before you buy. The Ring Wired Doorbell Plus is [hardwired](https://support.ring.com/hc/en-us/articles/209622213-Ring-Video-Doorbell-Pro-Information). It needs a compatible doorbell, a Ring plug-in adapter or a transformer rated 16-24 VAC, 40VA max. None of those are included. Our [video doorbell installation guide](/articles/step-by-step-guide-to-installing-your-video-doorbell) walks through the wiring.
 
-::product:ring-wired-doorbell-plus-with-2k-video::
-
 Lighting is the second easy step and needs no app at all. Smart locks and indoor cameras can come later. They need the same account and network precautions as a doorbell, because the [NCSC's advice](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home) covers smart devices in general. If you're adding a lock, see our [smart lock installation guide](/articles/easy-smart-lock-installation). For cameras, our [camera placement guide](/articles/home-security-camera-placement) covers where to put them.
 
 ## Do video doorbells and cameras need a subscription?
@@ -55,8 +53,6 @@ New Ring devices come with a subscription trial. It [starts automatically](https
 
 If you'd rather not pay for cloud storage at all, our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) covers other options.
 
-::product:eufy-security-wireless-doorbell-camera-2k-resolution-human-detection::
-
 ## Do timer lights and motion lights put burglars off, according to police?
 
 Avon and Somerset Police say a house with no lights on is [much more likely to become a target](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/lighting/) for burglars. Darkness can signal that the home is empty. It can also suggest that a burglar could work unseen.
@@ -68,8 +64,6 @@ Their practical steps for when you're away:
 1. Put a lamp on an automatic plug-in time switch.
 2. Vary the on and off times so the pattern doesn't become familiar.
 3. Light an upstairs room on a timer as well, which the police call an increased deterrent.
-
-::product:ge-cync-color-changing-smart-led-light-bulbs-with-matter-compatibility-bluetooth-wi-fi-alexa-google-home-4-pk::
 
 ## How do you stop cameras, doorbells and locks from being hacked?
 

@@ -43,8 +43,6 @@ It's the wrong choice if:
 
 Decide where it goes first. Ring says you can [place it on a flat surface or mount it on a wall](https://support.ring.com/hc/en-us/articles/115005174443-Getting-Started-Setting-Up-and-Registering-Your-Base-Station-in-the-Ring-App). Screws and anchors aren't included, though. If you want it on the wall, buy fixings that match your wall type before you start.
 
-::product:ring-alarm-8-piece-kit-home-security-system::
-
 Next, pair it with your phone:
 
 1. Open the Ring app and choose to set up a device.
@@ -59,8 +57,6 @@ For the wider picture of self-installing an alarm, our guide to [installing your
 ## How do you add sensors, and how many Base Stations can one account have?
 
 Kits do most of the work for you. Ring says that if you bought an Alarm Kit, the [Base Station will automatically find and add your devices](https://support.ring.com/hc/en-us/articles/115005174443-Getting-Started-Setting-Up-and-Registering-Your-Base-Station-in-the-Ring-App). After that, rename each one and assign it to a room.
-
-::product:ring-alarm-14-piece-kit::
 
 Take the renaming step seriously. "Contact Sensor 3" tells you nothing when an alert pops up at night. "Back door" or "Kids' room window" tells you exactly where to look.
 
@@ -77,8 +73,6 @@ So count a subscription as a running cost if backup matters to you. Check the cu
 ## How much internet speed do Ring devices need?
 
 Ring devices adjust video quality to match your connection. Still, each device [needs at least 1 Mbps to work](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices). Ring's speed table also lists higher figures for 2K and 4K video than for 1080p. Higher resolution means more upload speed.
-
-::product:ring-battery-doorbell-with-2k-video-and-zoom::
 
 With several devices, the needs add up. Work out each device's speed and add them together. Ring's own example combines a doorbell and a camera and arrives at [at least 5.5 Mbps](https://ring.com/support/articles/92bd2/Understanding-wifi-recommendations-for-Ring-devices) to run both.
 

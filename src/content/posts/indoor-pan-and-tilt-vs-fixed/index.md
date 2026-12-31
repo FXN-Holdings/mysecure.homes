@@ -61,15 +61,11 @@ Ring's own spec shows this. The [Pan-Tilt Indoor Cam](https://ring.com/support/p
 
 This makes pan-tilt the wrong choice if one spot must never drop out of view. A front door seen from inside is a good example, and so is a baby's cot. Point a fixed camera at it, or put a fixed camera there and use a pan-tilt for the rest of the room. Our [camera placement guide](/articles/home-security-camera-placement) covers angles and mounting height.
 
-::product:tapo-c101-1080p-indoor-security-camera::
-
 ## Can a pan-tilt camera follow motion or patrol a room on its own?
 
 Some can. Wyze says the [Cam Pan v3](https://www.wyze.com/products/wyze-cam-pan) detects motion, follows it and records it automatically. Ring lists auto-tracking as a key feature of the [Pan-Tilt Indoor Cam 2K](https://ring.com/support/products/cameras/pan-tilt-indoor-cam-2k?page=1).
 
 The Wyze camera can also patrol. Its Pan Scan feature lets you set a route with up to 4 custom waypoints, and the camera moves between them.
-
-::product:wyze-cam-pan-v3-indoor-outdoor-security-camera::
 
 Both features work within the limit above. While the camera follows one person or pet, it's facing away from the rest of the room. If a cat on the sofa keeps pulling the camera around, you may want to adjust motion settings. Our guide to [fixing motion alerts](/articles/fix-motion-alerts-now) walks through that.
 
@@ -103,8 +99,6 @@ In practice, cable length decides a lot. A 1.8 m lead limits you to spots close 
 The two approaches here are physical. Ring's [Pan-Tilt Indoor Cam](https://ring.com/support/products/cameras/pan-tilt-indoor-cam?page=1) has a built-in privacy cover. The [Wyze Cam Pan v3](https://www.wyze.com/products/wyze-cam-pan) has a Privacy Mode that points the lens down toward the camera body, which blocks any view.
 
 Pan-tilt cameras can use the motor this way. A fixed camera can't turn its lens away, so check its spec sheet for a shutter or cover before you buy one for a bedroom or living room. For habits that help with any camera, read our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips).
-
-::product:ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black::
 
 ## How do I keep an indoor camera secure from hackers?
 

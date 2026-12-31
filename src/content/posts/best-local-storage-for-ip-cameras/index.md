@@ -39,8 +39,6 @@ It depends on the brand. Here's what five manufacturers offer.
 
 **A hub that stores footage from several cameras.** TP-Link sells the [Tapo H200 hub separately](https://www.tp-link.com/us/home-networking/cloud-camera/tapo-c402/). It gathers recordings from all your Tapo cameras in one place, and TP-Link pitches it for multi-camera setups.
 
-::product:tapo-smart-hub-with-built-in-chime-and-connectivity::
-
 **A base station with a hard drive.** The [eufy S380 HomeBase](https://support.au.eufy.com/support/solutions/articles/154000201603-how-to-expand-the-local-storage-of-the-s380-homebase-homebase-3-) has 16GB of built-in storage. You can add a hard drive for more space.
 
 **USB or microSD on a hub, as a backup.** [Arlo stores all recordings in the cloud](https://kb.arlo.com/000062816/How-do-I-enable-or-disable-local-storage-for-my-Arlo-SmartHub-or-Base-Station). A USB device or microSD card plugged into the SmartHub or Base Station only keeps a second, local copy.
@@ -81,8 +79,6 @@ Base stations with extra drives fill in a set order. The [eufy S380 HomeBase](ht
 ## Can I skip the cloud subscription, and what works when Wi-Fi goes down?
 
 Often, yes. That's the main money saving. [Cloud storage subscriptions cost about $1 to $30 a month](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/), depending on the plan and how many cameras you have. Brands with free local storage let you avoid that bill.
-
-::product:eufy-4k-indoor-security-camera-e30-pet-friendly::
 
 Local storage is the wrong choice if you have Arlo and want no subscription. [Arlo says USB or microSD storage can't replace cloud recording](https://kb.arlo.com/000062816/How-do-I-enable-or-disable-local-storage-for-my-Arlo-SmartHub-or-Base-Station).
 

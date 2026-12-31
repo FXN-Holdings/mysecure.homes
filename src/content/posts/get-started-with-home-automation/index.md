@@ -39,8 +39,6 @@ Apple's hubs are devices you may already own. A HomePod or HomeView [becomes a h
 
 The hub also controls which devices you can add. Apple says you [must set up a home hub before adding Matter accessories](https://support.apple.com/en-us/102557) to the Home app. Buy a Matter plug or bulb before you have a hub and it won't go into the app.
 
-::product:ge-cync-color-changing-smart-led-light-bulbs-with-matter-compatibility-bluetooth-wi-fi-alexa-google-home-4-pk::
-
 ## Will smart devices from different brands work together?
 
 Check two labels on the box: Matter and Thread. Apple's Home app accepts Matter accessories once a hub is in place, as covered above. Thread adds one more requirement.
@@ -52,8 +50,6 @@ Matter accessories that use Thread need a [Thread-enabled home hub](https://supp
 - A supported third-party border router
 
 So here's the step to take before buying. Look for "Thread" on the packaging, then check your hub against that list. If your Apple TV is an older model, or the Wi-Fi-only version, it isn't one of Apple's examples. Plan for a Thread-capable hub before you fill a basket with Thread gear. If you're deciding between Wi-Fi and wired devices for the rest of the house, our guide to [Wi-Fi vs wired automation](/articles/wifi-vs-wired-automation) goes through the trade-offs.
-
-::product:aqara-smart-home-hub-m3::
 
 ## How much can a smart thermostat really save?
 
@@ -80,8 +76,6 @@ With a hub in place, Apple Home can trigger a scene or accessory based on [time 
 2. Add a time-of-day trigger to it.
 3. Try an arrival trigger next. Apple's example runs an ["I'm Here" scene when someone in your family arrives home](https://support.apple.com/en-us/102313).
 4. Add sensors last. Apple's example has [all the lights in a room turn on when a motion sensor detects movement](https://support.apple.com/en-us/102313).
-
-::product:kasa-smart-motion-sensor-switch-single-pole-neutral-wire-wi-fi-light-alexa-google-assistant-ul-certified-2-pack::
 
 Location triggers come with a privacy cost. For arrive and leave automations, you and everyone you invite to control the home must [turn on Share My Location](https://support.apple.com/en-us/102313) on the main iPhone or iPad you use for the home. Nest works in a similar way. If you opt in, the thermostat can use [sensors and your phone's location](https://nest.com/thermostats/real-savings/) to tell when you've left. If someone in the house won't share their location, use time-based triggers instead.
 

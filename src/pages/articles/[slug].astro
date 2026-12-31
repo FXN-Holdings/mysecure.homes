@@ -29,7 +29,6 @@ import { ads } from "@/config/ads";
 import { insertArticleAds } from "@/lib/article-ads";
 import { splitForToc } from "@/lib/article-toc";
 import coverFocus from "@/data/cover-focus.json";
-import { renderProductBoxes } from "@/lib/product-boxes";
 
 export async function getStaticPaths() {
   const allPosts = visiblePosts(await getCollection("posts"));
@@ -51,11 +50,13 @@ const wrapTables = (html: string) =>
   html
     .replace(/<table\b/g, '<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table')
     .replace(/<\/table>/g, "</table></div>");
+// CMS exports can still contain standalone product-card markers.
+const articleHtml = (post.rendered?.html ?? "").replace(/<p>\s*::product:[a-z0-9-]+::\s*<\/p>/gi, "");
 const {
   intro,
   rest: rawRest,
   toc,
-} = splitForToc(wrapTables(await renderProductBoxes(post.rendered?.html ?? "")));
+} = splitForToc(wrapTables(articleHtml));
 const restWithoutAds = rawRest.replace(
   /(<h[2-6][^>]*>)\s*(?:FAQs?|Frequently Asked Questions)\s*(<\/h[2-6]>)/gi,
   "$1FAQs$2",
@@ -715,9 +716,9 @@ const tocFiltered = toc.filter(
     bodies.forEach((body) => {
       const uls = Array.from(
         body.querySelectorAll<HTMLElement>(
-          "ul:not(.product-box-points):not(.product-box-cons-points):not(.fg-toc-list)"
+          "ul:not(.fg-toc-list)"
         )
-      ).filter((ul) => !ul.closest(".product-box") && !ul.closest(".further-reading-wrap") && !ul.closest("ul"));
+      ).filter((ul) => !ul.closest(".further-reading-wrap") && !ul.closest("ul"));
 
       let cycleIdx = 0;
       uls.forEach((ul) => {
@@ -2005,213 +2006,6 @@ const tocFiltered = toc.filter(
   @media print {
     .article-body :global(.article-ad) {
       display: none;
-    }
-  }
-
-  /* ── Product boxes — field guide palette ── */
-  /* No Auto ads inside a product box: beside retailer links they invite accidental clicks. */
-  :global(.product-box .google-auto-placed) {
-    display: none !important;
-  }
-
-  .article-body :global(.product-box) {
-    margin: 2.5rem 0;
-    border: 1px solid var(--fg-border, var(--border));
-    border-radius: 8px;
-    overflow: hidden;
-    /* Flat theme wash, the colour the site uses for its newsletter block. */
-    background: var(--background-wash);
-    box-shadow: var(--elev-sm);
-  }
-
-  .article-body :global(.product-box-header) {
-    display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-    padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .article-body :global(.product-box-media) {
-    flex: none;
-    width: 7rem;
-    height: 7rem;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: oklch(1 0 0);
-    overflow: hidden;
-  }
-
-  .article-body :global(.product-box-media img) {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    object-fit: contain;
-    padding: 0.5rem;
-  }
-
-  .article-body :global(.product-box-header-text) {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .article-body :global(.product-box-rank) {
-    display: inline-flex;
-    align-items: center;
-    margin-bottom: 0.4rem;
-    padding: 0.15rem 0.65rem;
-    border-radius: 8px;
-    background: var(--foreground);
-    color: var(--background);
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  /* TOP PICK gets the signal orange-red from the logo */
-  .article-body :global([data-rank="1"] .product-box-rank) {
-    background: var(--signal);
-    color: oklch(1 0 0);
-  }
-
-  .article-body :global(.product-box p) {
-    margin: 0;
-  }
-
-  .article-body :global(.product-box-brand) {
-    margin-top: 0.3rem;
-    color: var(--primary);
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .article-body :global(.product-box-title) {
-    margin-top: 0.3rem;
-    font-size: 1.025rem;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--foreground);
-  }
-
-  .article-body :global(.product-box-title a) {
-    color: var(--foreground);
-    font-size: inherit;
-    font-weight: inherit;
-    letter-spacing: normal;
-    text-decoration: none;
-  }
-
-  .article-body :global(.product-box-title a:hover) {
-    color: var(--primary);
-    text-decoration: none;
-  }
-
-  .article-body :global(.product-box-body) {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid var(--border);
-    gap: 1.25rem;
-  }
-
-  .article-body :global(.product-box-cons) {
-    padding-left: 1.25rem;
-    border-left: 1px solid var(--border);
-  }
-
-  .article-body :global(.product-box-col-heading) {
-    margin: 0 0 0.6rem !important;
-    font-size: 0.8rem !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.04em !important;
-    text-transform: uppercase !important;
-    line-height: 1.4 !important;
-  }
-
-  .article-body :global(.product-box-col-heading--pros) {
-    color: var(--primary);
-  }
-
-  .article-body :global(.product-box-col-heading--cons) {
-    color: var(--warning-ink);
-  }
-
-  .article-body :global(.product-box-points) {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .article-body :global(.product-box-points li) {
-    position: relative;
-    margin: 0.35rem 0;
-    padding-left: 1.35rem;
-    font-size: 0.875rem !important;
-    line-height: 1.5;
-    color: var(--foreground);
-  }
-
-  .article-body :global(.product-box-points li::before) {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    color: var(--primary);
-    font-weight: 700;
-  }
-
-  .article-body :global(.product-box-cons-points li::before) {
-    content: "–";
-    color: var(--warning-ink);
-    font-weight: 700;
-  }
-
-  .article-body :global(.product-box-footer) {
-    padding: 1rem 1.5rem;
-    background: transparent;
-  }
-
-  .article-fg-body .article-body :global(a.product-box-cta) {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.6rem 1.25rem;
-    background: var(--brand);
-    color: var(--primary-foreground);
-    border-radius: 8px;
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 200ms;
-  }
-
-  .article-fg-body .article-body :global(a.product-box-cta:hover) {
-    background: var(--brand-hover);
-    color: var(--primary-foreground);
-    text-decoration: none;
-  }
-
-  @media (max-width: 40rem) {
-    .article-body :global(.product-box-body) {
-      grid-template-columns: 1fr;
-    }
-
-    .article-body :global(.product-box-cons) {
-      padding-left: 0;
-      border-left: none;
-      border-top: 1px solid var(--border);
-      padding-top: 1rem;
-    }
-
-    .article-body :global(.product-box-header) {
-      gap: 0.75rem;
-    }
-
-    .article-body :global(.product-box-media) {
-      width: 5rem;
-      height: 5rem;
     }
   }
 

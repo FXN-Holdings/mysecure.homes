@@ -36,8 +36,6 @@ There are two links in the chain. The first runs between the sensors and the bas
 
 The contact sensor is the simplest piece. It comes in [two parts held together by a magnetic field](https://support.ring.com/hc/en-us/articles/360040525211-Ring-Alarm-Base-Station). You stick one part on the door or window and the other on the frame. With the system armed, opening the door breaks the magnetic contact and triggers the alarm.
 
-::product:ring-alarm-8-piece-kit-home-security-system::
-
 SimpliSafe describes the same sequence. A triggered sensor [sends a signal to the Base Station, which sounds a 100 dB siren and notifies you immediately](https://support.simplisafe.com/articles/base-station/base-station-gen-3-overview-and-installation-guide/6344927d77e4972f8fca9f30).
 
 Know what a contact sensor won't do. It only reacts when its two halves separate while the system is armed. A sensor can't stop a door from being forced, and it won't notice anything happening at a door you didn't fit one to. If you're still picking parts, our guide to [DIY home security kits](/articles/diy-home-security-kits) covers what usually comes in the box.
@@ -93,8 +91,6 @@ These steps follow NCSC guidance:
 
 Indoor cameras raise their own privacy questions. Our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips) cover where not to point them.
 
-::product:tp-link-tapo-1080p-indoor-security-camera-for-home::
-
 ## Should you turn off remote access or UPnP?
 
 Turn them off only if you can live without what they do.
@@ -106,8 +102,6 @@ Turn them off only if you can live without what they do.
 ## Can you start small and expand later if you rent?
 
 Yes. You can start without monitoring on SimpliSafe and switch it on later. With Ring, you can [add Alarm devices](https://support.ring.com/hc/en-us/articles/360040525211-Ring-Alarm-Base-Station) as you go. Contact sensors go [on doors or windows](https://support.ring.com/hc/en-us/articles/360040525211-Ring-Alarm-Base-Station), so you choose which ones to cover first and add more later. Check your tenancy terms before fixing anything to the walls. Our guide to [installing your own security system](/articles/do-it-yourself-installing-your-security-system) walks through setup.
-
-::product:eufy-security-5-piece-home-alarm-kit::
 
 ## Frequently Asked Questions
 

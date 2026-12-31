@@ -58,8 +58,6 @@ Schlage also pitches its lock history log for checking when your kids got home o
 
 A camera you can view from your phone is the other common choice. It comes with a privacy trade-off, covered in the hacking section below.
 
-::product:wyze-cam-v4-2-5k-indoor-outdoor-security-camera::
-
 If what you want is someone else acting when you can't, that's a paid service. ADT says [notifying its Monitoring Center requires a monitoring subscription](https://newsroom.adt.com/smart-home/reducing-nighttime-worries-adt-technology-that-helps-you-feel-safe-at-night).
 
 ## Do timed or smart lights make the house look occupied?
@@ -73,8 +71,6 @@ Their practical tips:
 - Put an upstairs room light on a timer too. The police call this an increased deterrent.
 
 If you use smart bulbs on a schedule, the same advice applies. Change the times now and then.
-
-::product:color-changing-wifi-smart-light-bulbs-4-pack-alexa-google::
 
 ## Could your cameras be hacked, and how do you prevent it?
 
@@ -98,8 +94,6 @@ With DIY gear, check which features sit behind a plan. On Ring, recording and Sm
 ## Is installing it yourself stressful or likely to go wrong?
 
 Many people worry about it. In Security.org's survey, [59 percent of DIY-friendly shoppers worried about making a mistake during installation](https://www.security.org/resources/diy-home-security-study/), and 55 percent were concerned the system might not work afterwards. Yet 78 percent of those open to self-installation felt very or somewhat comfortable doing it. Those figures describe feelings. They aren't failure rates.
-
-::product:eufy-security-5-piece-home-alarm-kit::
 
 If a smart lock is part of your plan, Schlage says its locks need [no handyman or electrician](https://www.schlage.com/en/home/smart-locks/schlage-app.html), with interactive instructions in the app for installing and troubleshooting. Our guide to [easy smart lock installation](/articles/easy-smart-lock-installation) walks through the fitting, and our roundup of [DIY home security kits](/articles/diy-home-security-kits) compares starter sets.
 

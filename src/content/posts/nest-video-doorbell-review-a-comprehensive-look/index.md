@@ -36,8 +36,6 @@ The Nest Doorbell (battery) suits people who want free basic recording. With no 
 
 Google's spec page lists [HD video at 960 x 1280 pixels, up to 30 frames per second](https://store.google.com/gb/product/nest_doorbell_battery_specs?hl=en-GB). That's a taller-than-wide frame. The field of view is [145° diagonal](https://store.google.com/gb/product/nest_doorbell_battery_specs?hl=en-GB).
 
-::product:google-nest-battery-wireless-doorbell-camera-video-snow::
-
 How sharp is it in practice? A Consumer Reports reviewer found that [even at its highest quality settings the video looked "a tad fuzzy"](https://www.consumerreports.org/video-doorbells/google-nest-doorbell-battery-review-a6223805064/). Edges of people looked soft, and detail was missing in the grass. Bear in mind what that verdict rests on. It came from [about a week of home use](https://www.consumerreports.org/video-doorbells/google-nest-doorbell-battery-review-a6223805064/), compared with two Ring doorbells. CR also said it would [buy a retail sample for its later lab tests](https://www.consumerreports.org/video-doorbells/google-nest-doorbell-battery-review-a6223805064/), so this was a first look rather than a lab result.
 
 The battery model can also be wired to existing doorbell wiring. Wiring it doesn't turn it into a wired doorbell, though. Google says [24/7 video history is only available for wired Nest cameras and doorbells](https://support.google.com/googlenest/answer/9233159?hl=en), and the battery model is excluded even with optional wired installation. If that's the deciding factor, our guide to [wired vs battery video doorbells](/articles/wired-vs-battery-video-doorbells) covers the trade-offs.
@@ -68,8 +66,6 @@ Two things matter here. Familiar Face detection sits in the paid tiers in Tom's 
 No. Google's spec page says that [whether you choose battery or wired installation, it cannot continuously record 24/7 video history](https://store.google.com/gb/product/nest_doorbell_battery_specs?hl=en-GB). It records events only.
 
 It also lacks pre-event capture. The Ring Video Doorbell 4, Ring Video Doorbell Pro 2 and Arlo Video Doorbell [continually record a 4-second loop and add it to the front of each motion event](https://www.tomsguide.com/reviews/nest-doorbell-battery). Without that, a Nest clip starts when motion is detected. You can miss the first moment someone walks up. If you need full coverage of your entrance, a wired camera with 24/7 recording is the better tool. Our roundup of [smart outdoor cameras](/articles/2024-smart-outdoor-cameras) is a starting point.
-
-::product:arlo-2nd-gen-2k-video-doorbell-battery-wired::
 
 ## How well does familiar face detection work?
 
@@ -105,8 +101,6 @@ Motion zones can cut down on alerts from beyond your boundary. TechRadar set its
 The Nest wins on free storage. CR says Google's rolling 3 hours of free cloud video is [something Arlo and Ring don't provide](https://www.consumerreports.org/video-doorbells/google-nest-doorbell-battery-review-a6223805064/). The Ring Video Doorbell 4, Ring Video Doorbell Pro 2 and Arlo Video Doorbell win on pre-event capture, with a [4-second loop added before each motion event](https://www.tomsguide.com/reviews/nest-doorbell-battery).
 
 Your smart home platform matters too. TechRadar's advice for Alexa households is [something like the Ring Video Doorbell 4](https://www.techradar.com/reviews/google-nest-doorbell-battery), which sells for the same price. For the Arlo side, see our [Arlo video doorbell review](/articles/arlo-video-doorbell-review-features-and-benefits).
-
-::product:ring-battery-doorbell-plus-2k-latest-model::
 
 ## Frequently Asked Questions
 

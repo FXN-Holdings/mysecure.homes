@@ -51,8 +51,6 @@ The Matter 1.5 specification sets out [what cameras can support](https://csa-iot
 
 "Can support" is the key phrase. The spec defines these options, but each camera maker decides which ones to build in. Check the product listing for the features you need. If you'd rather keep footage at home, our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) covers the options.
 
-::product:tapo-c500-outdoor-pan-tilt-security-camera::
-
 ## Which features need a paid subscription, and what still works without one?
 
 It depends on the brand. Ring's support pages spell out its rules clearly, so here's how it works there.
@@ -65,13 +63,9 @@ Ring Alarm leans on the subscription even more. [Professional monitoring, arming
 
 This setup is wrong for anyone who wants recorded footage but won't pay a monthly fee. For that, look at cameras that record to local storage. If you're comparing alarm systems, our [smart home alarm roundup](/articles/best-smart-home-alarms) is a good next step.
 
-::product:eufy-solocam-s340-dual-lens-solar-security-camera::
-
 ## What happens if Wi-Fi or the internet goes down?
 
 Devices that rely on your home Wi-Fi lose their connection with it. Some systems have a fallback. Ring Alarm offers [cellular backup options if your Wi-Fi goes down](https://ring.com/support/articles/lw54x/Understanding-Ring-Protect-subscriptions), but they come with the Ring Protect trial or a compatible subscription. They aren't part of the base kit.
-
-::product:ring-alarm-8-piece-kit-home-security-system::
 
 For cameras, where footage is stored is the other question. The Matter 1.5 spec allows [recording to local or cloud destinations](https://csa-iot.org/newsroom/matter-1-5-introduces-cameras-closures-and-enhanced-energy-management-capabilities/). A camera that only saves to the cloud can't upload anything during an outage. If outages are common where you live, ask the maker how its camera behaves offline before you buy.
 
@@ -86,8 +80,6 @@ The UK's National Cyber Security Centre (NCSC) gives a short list. Work through 
 5. **Switch off remote access you don't use.** If you don't need a device when you're away from home Wi-Fi, the NCSC advises [turning off its remote access](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home).
 
 Step 5 has a trade-off. Remote access is how you check a camera from work, and on Ring Alarm it's how you arm from your phone. Turn it off only on devices you use at home, like an indoor camera you only check from the sofa. Our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips) cover more on that kind of setup.
-
-::product:blink-mini-indoor-smart-security-camera-with-alexa::
 
 ## How can I tell whether a device is built securely and will keep getting updates?
 

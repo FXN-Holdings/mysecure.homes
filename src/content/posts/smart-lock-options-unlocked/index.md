@@ -44,8 +44,6 @@ The connection decides two things: where you can control the lock from, and what
 
 **A bridge.** The [Nest × Yale Lock](https://support.google.com/googlehome/answer/9251009?hl=en) doesn't connect to Wi-Fi directly. It uses Weave to talk to a Nest Connect in your home, and that bridge gets it online.
 
-::product:ultraloq-u-bolt-smart-lock-with-wifi-bridge-keypad::
-
 **Matter over Thread.** The Level Lock Pro can also run on Matter over Thread. That lets you [control it remotely](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/) in the same app as your other smart home devices, such as Amazon Alexa, Apple Home, Google Home or Samsung SmartThings. For that, you'll need a Matter smart home hub and a Thread Border Router.
 
 | Connection | Control from away? | What it needs |
@@ -73,8 +71,6 @@ Check the hub you already own before buying. If there's an Apple TV 4K or HomePo
 ## How do you give guests, cleaners or Airbnb renters access, and take it away?
 
 In the Google Home app, [guest passcodes](https://support.google.com/googlehome/answer/10042812?hl=en) can be indefinite or run on a schedule. A schedule suits someone who comes at set times, like a cleaner on Tuesday mornings. You can [revoke a passcode or edit its schedule](https://support.google.com/googlehome/answer/10042812?hl=en) later in the same app.
-
-::product:kucacci-smart-keypad-door-lock-convenient-front-entry::
 
 For short-term rentals, the Schlage Encode family [connects to Airbnb](https://www.schlage.com/en/home/smart-locks/works-with.html?tagID=micro%3Aprod%2Fbe469) through the Airbnb app. Airbnb then creates a unique access code for each guest automatically.
 
@@ -127,8 +123,6 @@ Battery life differs a lot between models. August says to expect [up to 3 months
 If the Nest × Yale batteries do run out, you can hold a [9V battery](https://support.google.com/googlehome/answer/9251009?hl=en) to the lock from outside for temporary power, which lets you open the door. Keep a spare 9V somewhere you can reach without getting inside, such as your car.
 
 Lost your phone with an August lock? Go to lostphone.august.com to [disable the August app and all virtual keys](https://august.com/products/august-wifi-smart-lock) on any associated device.
-
-::product:eufy-smart-lock-c220-fingerprint-deadbolt::
 
 ## Frequently Asked Questions
 

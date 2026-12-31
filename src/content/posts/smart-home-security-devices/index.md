@@ -38,8 +38,6 @@ Australia now has its own rules. The Cyber Security (Security Standards for Smar
 
 These rules set a floor. They don't tell you which device type suits your home. For that, compare features in our [video doorbell features explained](/articles/video-doorbell-features-explained) guide. If a lock is on your list, see [how smart lock installation works](/articles/easy-smart-lock-installation) before you buy.
 
-::product:eufy-wired-video-doorbell-with-dual-cam::
-
 ## Do I need to change default passwords and turn on two-factor authentication?
 
 Yes, to both. The NCSC's advice is short: if the device comes with a default password, [change it](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home).
@@ -70,8 +68,6 @@ CISA goes wider. It advises you to [disable all unnecessary services](https://ww
 
 Data sharing counts too. Australia's government notes that smart device data [may be stored by manufacturers or third-party service providers, sometimes overseas](https://www.cyber.gov.au/protect-yourself/securing-your-devices/how-secure-your-devices/internet-things-devices). It advises checking your privacy settings and turning off data sharing or features you don't need. For cameras inside the home, our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips) cover what to point where.
 
-::product:tp-link-tapo-1080p-indoor-security-camera-for-home::
-
 ## Which router settings matter for cameras and doorbells?
 
 Your router sits between your devices and the internet, so its settings affect all of them. CISA's home network guidance (an archived page, dated February 2021) flags three settings:
@@ -87,8 +83,6 @@ You'll find these in your router's admin page, usually under advanced or wireles
 It depends on the brand and on settings you choose.
 
 Ring offers [video end-to-end encryption as an optional feature](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption), so it's off until you turn it on. When it's on, your recordings are encrypted with keys only you control. Ring says only your enrolled mobile devices can view the videos, and [no one else, including Ring services](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption), can access the encrypted content.
-
-::product:ring-wired-doorbell-pro-4k-video-with-zoom::
 
 There's a trade-off. By design, Ring [can't access or help recover access](https://ring.com/support/articles/myr75/using-video-end-to-end-encryption) to your end-to-end encrypted videos. This setting is wrong for anyone who might lose their enrolled phone and still need old clips. If you share footage with family on several devices, think it through first.
 

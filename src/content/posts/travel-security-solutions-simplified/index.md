@@ -127,8 +127,6 @@ Avon and Somerset Police give a short pre-holiday routine ([Avon and Somerset Po
 
 If you're still deciding between doorbell types, our guide to [wired vs battery video doorbells](/articles/wired-vs-battery-video-doorbells) covers the charging trade-off. Shopping for an alarm before the trip? Start with our [smart home alarm picks](/articles/best-smart-home-alarms), then run through the [home security checklist](/articles/secure-your-home-checklist) on the day you lock up.
 
-::product:ring-alarm-8-piece-kit-home-security-system::
-
 ## Frequently Asked Questions
 
 ### How common are hidden cameras in rentals?

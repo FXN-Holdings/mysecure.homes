@@ -54,13 +54,9 @@ This depends on the brand, so read the support pages. Two examples:
 
 These claims come from the companies. Nobody independent has checked them for this article. If you're unsure where a lock keeps your prints, ask the maker before you enrol anyone.
 
-::product:eufy-smart-lock-c220-fingerprint-deadbolt::
-
 ## How many fingerprints and users can you add?
 
 Limits vary by model. Wyze lists the Lock Bolt v2 at [up to 50 total fingerprints and up to 50 access codes](https://www.wyze.com/products/wyze-lock-bolt-v2). It suggests fingerprints for frequent users and codes for family and guests.
-
-::product:wyze-auto-lock-bolt-v2-fingerprint-smart-deadbolt::
 
 The fingerprint limit is "total" fingerprints, so it isn't a count of people. If every person enrols two fingers, 50 slots covers 25 people (50 ÷ 2).
 
@@ -106,8 +102,6 @@ If you're setting up a new lock, our [smart lock installation guide](/articles/e
 - the included physical key
 
 Before you buy, check that any lock you're looking at has at least one backup that doesn't need power, like a key.
-
-::product:philips-fingerprint-door-lock-with-keys-biometric-entry::
 
 ## Frequently Asked Questions
 

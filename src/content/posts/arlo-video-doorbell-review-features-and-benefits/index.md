@@ -47,8 +47,6 @@ The name covers several products. They split mainly on power source and resoluti
 
 Both 2nd Gen prices are from when the 2K went on sale on September 19, 2023, according to [Tom's Guide](https://www.tomsguide.com/reviews/arlo-video-doorbell-2k). Most of the detail below is about the 2nd Gen 2K, because that's where the sources go deepest.
 
-::product:arlo-2nd-gen-2k-video-doorbell-battery-wired::
-
 ## Do you need doorbell wiring, and will your chime and transformer work?
 
 It depends on the model. Check your transformer's voltage rating before you buy.
@@ -58,8 +56,6 @@ It depends on the model. Check your transformer's voltage rating before you buy.
 - **Essential Wire-Free:** on battery power, you'll need an Arlo Chime ($29.99 / £49.99 / AU$59.99) to hear an alert inside ([TechRadar](https://www.techradar.com/reviews/arlo-essential-video-doorbell-wire-free-review)).
 
 One detail surprises people. A hardwired 2nd Gen still runs on its battery; the wiring only trickle-charges it, per [Arlo's FAQ](https://kb.arlo.com/000063193/Arlo-Video-Doorbell-2nd-Generation-FAQ). Our guide to [wired vs battery video doorbells](/articles/wired-vs-battery-video-doorbells) covers the trade-offs, and the [video doorbell installation guide](/articles/step-by-step-guide-to-installing-your-video-doorbell) walks through the mounting steps.
-
-::product:arlo-2k-video-doorbell-with-chime-and-alerts::
 
 ## How long does the battery last, and does it go offline while charging?
 
@@ -107,8 +103,6 @@ Daytime detail on the 2K is strong. Zoomed in, the [Tom's Guide](https://www.tom
 Night is weaker. The [2K spec sheet](https://kb.arlo.com/000063725/Arlo-Video-Doorbell-2K-2nd-Generation-Spec-Sheet-AVD4001) lists night vision up to 25 ft (7.6 m) with dual 850nm LEDs. Tom's Guide found night footage struggled with even slight motion, leaving eyes blurry.
 
 On the Essential Wire-Free, [TechRadar](https://www.techradar.com/reviews/arlo-essential-video-doorbell-wire-free-review) found night video clear and easy to see. It's black and white, though, not color.
-
-::product:arlo-essential-video-doorbell-hd-1800-view::
 
 ## How secure and private is an Arlo doorbell?
 

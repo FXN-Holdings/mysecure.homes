@@ -43,13 +43,9 @@ Lost clips stay lost. [Ring warns](https://ring.com/support/articles/1nce1/Under
 
 Some doorbells skip the plan entirely. Philips doesn't offer a subscription for cloud storage, according to [TechRadar](https://www.techradar.com/reviews/philips-7000-series-video-doorbell), so the 7000 Series keeps clips on the doorbell itself. The same review compares it with the similarly priced Ring Video Doorbell Pro 2, which is wired-only and needs a subscription to save video. Our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) covers the trade-offs of keeping footage at home.
 
-::product:eufy-c31-2k-fhd-video-doorbell-camera::
-
 ## Can you use your existing doorbell wiring and transformer?
 
 Often, if the transformer matches. Ring's Wired Doorbell Plus, Pro, 2K Plus and 4K Pro need an existing transformer rated [16 to 24VAC, 50/60 Hz, 10VA to 40VA](https://ring.com/support/articles/utvz2/Guidelines-for-Hardwiring-Your-Ring-Video-Doorbell). That's a higher minimum than Ring lists for its battery doorbells. An older, weaker transformer may not be enough.
-
-::product:ring-wired-doorbell-plus-with-2k-video::
 
 Don't guess. Ring warns that incompatible power sources can damage the device and cause electric shock. The law may also decide who does the job. Ring says permits plus professional installation might be required, so check your local laws and building codes first.
 
@@ -69,15 +65,11 @@ Wires don't fully solve this. A Nest Doorbell (battery) connected to doorbell wi
 
 That makes a battery doorbell a poor fit for homes with long freezing spells. It's the same story for a battery model hooked up to wires. Weigh this against the transformer checks above before you pick a power type.
 
-::product:blink-wired-doorbell-2k-with-continuous-power::
-
 ## What resolution, field of view and night vision should you look for?
 
 Check coverage before pixels. [TechRadar](https://www.techradar.com/reviews/philips-7000-series-video-doorbell) describes the Philips 7000 Series as a dual-camera doorbell with a 157-degree field of view. One camera covers face level and the other covers the feet. That puts the whole doorstep in view, including the mat.
 
 The same reviewer found that 2K resolution with HDR and night vision made it easy to identify who was at the door at any time of day. Use that as a reference point. On any spec sheet, look for the field of view in degrees and whether HDR and night vision are listed.
-
-::product:tp-link-video-doorbell-with-1800-ultra-wide-view::
 
 ## Does your internet speed matter?
 

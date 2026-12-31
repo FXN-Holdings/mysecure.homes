@@ -47,8 +47,6 @@ For a mid-price reference point, the Arlo Video Doorbell 2K (2nd generation) wen
 
 Many battery doorbells can also connect to existing doorbell wires. The wires then keep the battery charged. Arlo's hardwiring needs existing doorbell and chime wiring plus a chime transformer between 8V AC and 24V AC, says [Arlo's spec sheet](https://kb.arlo.com/000063725/Arlo-Video-Doorbell-2K-2nd-Generation-Spec-Sheet-AVD4001). Google lists a similar range for the Nest Doorbell (Battery): an 8 to 24VAC, 10VA, 50/60Hz transformer, per the [Google Store spec page](https://store.google.com/ca/product/nest_doorbell_specs?hl=en-CA).
 
-::product:arlo-2nd-gen-2k-video-doorbell-battery-wired::
-
 No wires at the door? [TechRadar](https://www.techradar.com/best/best-video-doorbells) advises against paying to have them installed. Choose the wireless version instead.
 
 Battery life varies a lot between models. Arlo estimates you'll recharge its doorbell once every 6 months on the optimized or best battery presets, as reported by [Tom's Guide](https://www.tomsguide.com/reviews/arlo-video-doorbell-2k). That figure assumes less than three minutes of recording per day. A busier front door means charging sooner. Arlo's own [spec sheet](https://kb.arlo.com/000063725/Arlo-Video-Doorbell-2K-2nd-Generation-Spec-Sheet-AVD4001) says actual life depends on settings, usage and temperature.
@@ -72,8 +70,6 @@ Yes, with the right model. [TechRadar](https://www.techradar.com/best/best-video
 
 The Eufy Video Doorbell Dual saves video to a local, secure base. [Tom's Guide](https://www.tomsguide.com/us/best-video-doorbells,review-4468.html) notes it keeps recording even if your internet connection goes down. That's useful if your broadband drops out often.
 
-::product:eufy-wired-video-doorbell-with-dual-cam::
-
 Arlo offers a middle route. An optional SmartHub adds local storage to the Arlo Video Doorbell 2K. Per [Arlo](https://kb.arlo.com/000063725/Arlo-Video-Doorbell-2K-2nd-Generation-Spec-Sheet-AVD4001), it also adds a secure personal network and helps manage Wi-Fi traffic. For more on cards, hubs and recorders, see our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras).
 
 ## What resolution, field of view and night vision should you look for?
@@ -87,8 +83,6 @@ Night vision is worth checking model by model. [Tom's Guide](https://www.tomsgui
 ## Will it work with Google Home, Alexa or Apple HomeKit?
 
 Check the box for your assistant. Voice control on the Nest Doorbell (Battery) works with Alexa or Gemini for Home, according to the [Google Store](https://store.google.com/ca/product/nest_doorbell_specs?hl=en-CA).
-
-::product:google-nest-battery-wireless-doorbell-camera-video-snow::
 
 Apple users have fewer choices. [Tom's Guide](https://www.tomsguide.com/us/best-video-doorbells,review-4468.html) says the Ecobee Smart Doorbell Camera is one of a limited number of video doorbells that work with HomeKit. HomeKit Secure Video adds two conditions, per [Consumer Reports](https://www.consumerreports.org/electronics-computers/privacy/ring-privacy-security-settings-to-check-a7189415320/). You need an Apple TV or HomePod as a home hub. And the cameras work only with iPhones. A household that mixes Android and iPhone should look elsewhere.
 
@@ -116,8 +110,6 @@ Ring's track record is worth knowing. In early 2020, researchers at the Electron
 ## Can you install it yourself and keep your existing chime?
 
 [TechRadar](https://www.techradar.com/best/best-video-doorbells) says the Ring Battery Video Doorbell Plus takes less than half an hour to install. It doesn't need a hub or chime, which suits non-permanent setups like rentals.
-
-::product:ring-battery-doorbell-plus-2k-latest-model::
 
 Chimes are where models differ. Running on battery alone, the Nest Doorbell (Battery) won't ring your existing wired chime, per the [Google Store](https://store.google.com/ca/product/nest_doorbell_specs?hl=en-CA). To hear it, you connect the existing doorbell wires.
 

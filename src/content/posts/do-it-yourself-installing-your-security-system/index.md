@@ -37,8 +37,6 @@ Not much. SimpliSafe's guide lists a single tool for a screw fit: a [Phillips he
 
 Order matters. You need to install the base station before you set up any entry sensor. For adhesive mounting, SimpliSafe says to clean the surface with an alcohol-based cleaner and let it dry completely. Then press and hold the sensor in place for 30 seconds.
 
-::product:ring-alarm-8-piece-kit-home-security-system::
-
 The rest is judgement about where things go, which the next sections cover. If you're still choosing hardware, see our guide to [DIY home security kits](/articles/diy-home-security-kits).
 
 ## Where should the base station and entry sensors go?
@@ -48,8 +46,6 @@ Plan the base station's spot before you stick anything up. Ring says it should s
 Then the doors. Ring calls the front door and the area just behind it the most important parts of the house to cover. Don't skip the back. Ring notes that rear doors often have less secure locks, which makes them more vulnerable to break-ins. First-floor windows come next: Ring says they're burglars' second most common entry point, and the most common in hot summer months.
 
 Each entry sensor has two parts, the sensor and a magnet. With the door or window closed, SimpliSafe's US guide says they should be [no more than 1.5 inches apart](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-overview-and-installation-guide/63447ec4eb3c8e382dd025fd). Its UK guide says the system registers an opening [when the parts move more than two inches apart](https://support.simplisafe.com/en_GB/articles/entry-sensor/entry-sensor-installation-guide). Aim for the tighter 1.5-inch gap and you meet both versions. On a magnetic door or frame, put the smaller magnet piece on the magnetic surface.
-
-::product:simplisafe-entry-sensor-4-pack::
 
 ## Where should motion detectors go?
 
@@ -62,8 +58,6 @@ If you already get alerts you can't explain, our guide to [fixing motion alerts]
 ## How high should cameras be mounted?
 
 Arlo recommends [at least 7 feet (2 metres) high, aimed slightly downward](https://kb.arlo.com/37/Arlo-Camera-Placement-Tips). Leave space around the camera too. Walls, light fixtures or eaves within 2.5 inches (6.4 cm) of its sides or front can cause glare or hazy video, especially at night.
-
-::product:wyze-cam-v4-2-5k-indoor-outdoor-security-camera::
 
 Arlo also advises:
 

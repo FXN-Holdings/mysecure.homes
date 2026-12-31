@@ -34,8 +34,6 @@ Pick by the job. Then check what it needs to keep running.
 
 Budget for the whole first year, not just the box. Security.org puts total first-year costs at $200 to $800, depending on the camera and the storage plan you pick.
 
-::product:eufy-security-wireless-doorbell-camera-2k-resolution-human-detection::
-
 ## Do smart cameras and doorbells need a subscription?
 
 Many work without one. Some features stop at the paywall, though.
@@ -64,8 +62,6 @@ Yes, if the hardware supports it. There are two common setups, and each has a ca
 
 **A hub.** Blink's Wired Floodlight Cam stores recordings locally without a subscription. You have to buy either a Sync Module 2 for $50 or a Sync Module XR+ for $100 ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/)). Watch the model name. Blink's Sync Module Core can't store footage on a USB flash drive, unlike the Sync Module 2 ([Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/best-wireless-home-security-cameras-of-the-year-a1535263710/)).
 
-::product:blink-video-doorbell-with-hd-view-and-sync-module::
-
 For a side-by-side look at card and hub options across brands, see our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras).
 
 ## Will a new video doorbell work with your wiring, transformer and chime?
@@ -90,8 +86,6 @@ If you hire someone, [Security.org](https://www.security.org/security-cameras/co
 
 Privacy Zones hide part of the picture. They don't stop recordings. [Ring](https://ring.com/support/articles/g4e2w/Creating-and-Deleting-Privacy-Zones) says motion can still be detected behind a Privacy Zone, which results in recordings. You need motion settings for that part.
 
-::product:tp-link-tapo-1080p-indoor-security-camera-for-home::
-
 On a Ring camera, set it up like this:
 
 1. Draw up to two Privacy Zones over the areas you don't want shown ([Ring](https://ring.com/support/articles/g4e2w/Creating-and-Deleting-Privacy-Zones)).
@@ -107,8 +101,6 @@ Treat it as sensitive. "These cameras are capable of capturing and transmitting 
 Cloud storage means giving up some control. [Consumer Reports](https://www.consumerreports.org/home-garden/home-security-cameras/buying-guide/) says the company or even hackers could conceivably access your footage. Manufacturers could also use it to train AI models.
 
 The police question differs by storage type too. Law enforcement can get cloud footage straight from the manufacturer without your knowledge, potentially with a court order. With local storage, police can still get it with a court order, but you'll know it's happening. If that matters to you, a camera with local storage and no required plan is the better fit.
-
-::product:wyze-cam-v4-2-5k-indoor-outdoor-security-camera::
 
 ## Frequently Asked Questions
 

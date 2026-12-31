@@ -49,8 +49,6 @@ For placement, SimpliSafe's [base station guide](https://support.simplisafe.com/
 
 A hallway table or a wooden shelf in the middle of the home usually fits. A kitchen counter with a stone top does not.
 
-::product:ring-alarm-8-piece-kit-home-security-system::
-
 ## How do I mount and pair door and window entry sensors?
 
 An entry sensor has two pieces: the sensor and a magnet. SimpliSafe explains that the system reads the door as [closed when they're lined up within two inches, and open once they move more than 1.5 inches apart](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-overview-and-installation-guide/63447ec4eb3c8e382dd025fd).
@@ -58,8 +56,6 @@ An entry sensor has two pieces: the sensor and a magnet. SimpliSafe explains tha
 To pair one, [pull out the battery tab, then press and release the setup button on top](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-overview-and-installation-guide/63447ec4eb3c8e382dd025fd).
 
 Then mount it. The two pieces should be [no more than 1.5 inches apart when the door or window is closed](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-overview-and-installation-guide/63447ec4eb3c8e382dd025fd). Press firmly. Ring warns that a [sensor that falls off while armed can set off a false alarm](https://ring.com/support/articles/8q7tt/Preventing-Motion-Detector-False-Alarms).
-
-::product:switchbot-motion-door-sensor-wireless-home-security-system::
 
 ## How high should a motion detector go, and where should it point?
 
@@ -77,8 +73,6 @@ Other things in the room can trip it too. Ring names [balloons, rotating fans, s
 Start at ground level. Security.org says to cover [all your ground-floor doors and windows, both inside and outside](https://www.security.org/security-cameras/placement-guide/). After those, it lists the [main stairs and the driveway](https://www.security.org/security-cameras/placement-guide/).
 
 Mount cameras [8 to 10 feet off the ground](https://www.security.org/security-cameras/placement-guide/), which lets them cover the most area. Indoors, a [corner mount at a 45-degree angle can give up to 180 degrees of coverage](https://www.security.org/security-cameras/placement-guide/) with the right wide-angle lens. That removes most blind spots in a rectangular room.
-
-::product:wyze-cam-v4-2-5k-indoor-outdoor-security-camera::
 
 Don't drill yet. Security.org suggests a [24-hour test in the planned spot](https://www.security.org/security-cameras/placement-guide/). It shows up Wi-Fi drop-outs and false motion alerts before you've made holes. It also shows how the video looks as the light changes. Our [camera placement guide](/articles/home-security-camera-placement) goes into more room-by-room detail.
 

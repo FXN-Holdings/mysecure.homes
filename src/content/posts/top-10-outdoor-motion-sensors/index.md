@@ -39,8 +39,6 @@ A camera works from video. Google says a [Nest camera analyzes its video](https:
 
 Pick by the job. If you want a light or routine to fire when someone walks up the path, a sensor does that. If you need to know who or what was there, buy a camera. Our [guide to smart outdoor cameras](/articles/2024-smart-outdoor-cameras) covers that side.
 
-::product:wyze-cam-v4-2-5k-indoor-outdoor-security-camera::
-
 ## How do PIR and AI detection differ on false alerts?
 
 PIR stands for passive infra-red, and Avon and Somerset Police note that [PIR lights switch on automatically when they detect movement](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/lighting/). They also warn these lights are easily set off by animals and visitors. That can lower their effectiveness and cause unnecessary alarm.
@@ -122,8 +120,6 @@ The UK's National Cyber Security Centre gives a short checklist for [smart secur
 Cameras also see beyond your fence. On Nest, if you set up [Activity Zones](https://support.google.com/googlehome/answer/9250426?hl=en), the camera only records in the zones you've enabled. Draw zones that cover your property and leave out the street and your neighbours' gardens.
 
 Know where the video goes. For older Nest cameras, Google says the subscription-based advanced detection works by streaming video to Nest's cloud servers for analysis. If you don't want footage leaving your home, that setup is wrong for you.
-
-::product:eufy-solocam-s340-dual-lens-solar-security-camera::
 
 ## Frequently Asked Questions
 

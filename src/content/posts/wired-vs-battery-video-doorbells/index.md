@@ -35,8 +35,6 @@ Pick wired if you already have working doorbell wiring and a transformer matchin
 
 The right answer depends on what's already behind your doorbell button and what you want the camera to do. eufy recommends its dual-power C31 specifically for homes that already have doorbell wiring and want 24/7 recording, while pointing out it can still run on its removable 6,500mAh battery when needed ([eufy](https://www.eufy.com/us/products/t8223111)). TP-Link takes a similar position with its Tapo TD25: the doorbell runs up to 8 months on battery alone, but Pre-Roll recording and full 24/7 continuous recording only work once it's hardwired ([TP-Link](https://www.tp-link.com/us/products/details/td25.html)).
 
-::product:eufy-c31-2k-fhd-video-doorbell-camera::
-
 If you're weighing specific models against each other, our [video doorbell comparison](/articles/video-doorbell-comparison-find-your-perfect-match) breaks down more of these trade-offs side by side.
 
 ## How do I check whether I already have doorbell wiring and a strong enough transformer?
@@ -56,8 +54,6 @@ Requirements vary by model, so check the exact figures before you buy or wire an
 - Ring battery doorbells, hardwired: 8-24 VAC, 50/60Hz, 5VA to 40VA, lower than any wired model, which is why an older or weaker transformer can still work for a battery doorbell.
 - eufy C31: 16-24V AC, 10VA to 40VA, to unlock full hardwired 24/7 recording ([eufy](https://www.eufy.com/us/products/t8223111)).
 
-::product:ring-wired-doorbell-plus-with-2k-video::
-
 To work out a transformer's own VA rating, multiply its printed voltage by its amperage. Ring gives an example: a transformer labeled 8V and 1.0A works out to 8VA, enough for the base Wired doorbell but not for the Pro-tier models ([Ring](https://ring.com/gb/en/support/articles/ae586/Checking-if-your-existing-doorbell-wiring-is-compatible-with-Ring-Video-Doorbells)).
 
 If your transformer falls short, Ring sells a replacement rated at 16 VAC, 30 VA ([Ring](https://ring.com/us/en/support/articles/69b8t/Solving-Power-Problems-with-Video-Doorbell-Pro)). Don't swap in a lighting transformer or other non-approved power source instead — Ring says this might damage the device ([Ring](https://ring.com/us/en/support/articles/69b8t/Solving-Power-Problems-with-Video-Doorbell-Pro)).
@@ -65,8 +61,6 @@ If your transformer falls short, Ring sells a replacement rated at 16 VAC, 30 VA
 ## How long does a battery doorbell last between charges, and how long does a full recharge take?
 
 Battery life depends heavily on how much a doorbell records. Google says a Nest Doorbell (battery) lasts about 6 months with 2 to 5 recorded events a day, but only about 1 month when it's recording 25 to 30 events a day ([Google](https://support.google.com/googlenest/answer/10901611?hl=en)). That's roughly a one-to-six-month range depending on how busy your door is. If alerts are firing constantly, our guide to [fixing frequent motion alerts](/articles/fix-motion-alerts-now) covers how to cut false triggers down.
-
-::product:google-nest-battery-doorbell-ivy-color::
 
 Other brands quote similar ballparks. eufy advertises up to 180 days for the C31's removable 6,500mAh battery, though it notes actual life varies with use ([eufy](https://www.eufy.com/us/products/t8223111)). TP-Link claims up to 8 months for the Tapo TD25 on battery power alone ([TP-Link](https://www.tp-link.com/us/products/details/td25.html)).
 
@@ -101,8 +95,6 @@ eufy rates the C31's operating range down to -4°F (-20°C) as well, in line wit
 ## What privacy and security risks come with installing a video doorbell, and how do I reduce them?
 
 A video doorbell records whoever walks up to your door, and sometimes a strip of the street or a neighbor's porch too. Some models give you a way to limit that. TP-Link says many of its cameras include physical shutters and privacy zones, which put you in control of blocking certain areas from view ([TP-Link](https://www.tp-link.com/us/products/details/td25.html)).
-
-::product:tp-link-tapo-2k-video-doorbell-with-night-vision::
 
 Device-level security commitments differ by brand. TP-Link says its doorbells take part in the CISA-sponsored "Secure by Design" pledge as part of its approach to security ([TP-Link](https://www.tp-link.com/us/products/details/td25.html)).
 

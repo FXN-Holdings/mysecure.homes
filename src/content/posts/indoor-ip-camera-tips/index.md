@@ -38,8 +38,6 @@ The NCSC says turning remote viewing off [may stop motion alerts and smart home 
 
 Ring's placement guidance says to [mount cameras 7 to 8 feet high, angled downward, and keep them out of private spaces such as bathrooms](https://blog.ring.com/home-security/best-placement-for-indoor-security-camera/). At that height the camera looks down over the room.
 
-::product:tp-link-tapo-1080p-indoor-security-camera-for-home::
-
 Direction matters as much as height. Ring says [motion detection works best when people walk across the field of view](https://blog.ring.com/home-security/best-placement-for-indoor-security-camera/) rather than straight towards the camera. So aim it across the room, not at the front door.
 
 Ring also lists a few spots to avoid:
@@ -81,15 +79,11 @@ On a Nest camera, Activity Zones change what gets recorded. Once you set them up
 
 Bear in mind that Nest [records an object even if only a small part of it is inside a zone](https://support.google.com/googlehome/answer/9250426). A tight zone at the edge of the frame can still catch something that's mostly outside it.
 
-::product:eufy-4k-indoor-security-camera-e30-pet-friendly::
-
 Ring's support page makes the same point from the other side. To stop detection in an area, [adjust motion settings](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app) rather than relying on a privacy zone. If alerts are still out of control, our [motion alert troubleshooting guide](/articles/fix-motion-alerts-now) goes step by step.
 
 ## What's the difference between privacy zones and motion zones?
 
 They do different jobs. On Ring, a Privacy Zone is an area [the camera won't show or record](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app). It blacks out part of the picture.
-
-::product:ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-color-night-vision-white::
 
 It does not switch off detection. Ring says [motion can still be detected behind areas blocked by Privacy Zones, resulting in recordings](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app). So a privacy zone over a neighbour's window hides the window. Movement there can still start a clip of the rest of the frame.
 

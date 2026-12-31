@@ -43,8 +43,6 @@ Ring sells its Alarm kit in [five-piece and seven-piece versions](https://ring.c
 
 Ring's sensors don't use your Wi-Fi. They talk to the base station over [a Z-Wave mesh network](https://ring.com/support/articles/l3amz/Getting-Started-with-Your-Ring-Alarm-System), which Ring says won't interfere with your Wi-Fi signal.
 
-::product:ring-alarm-8-piece-kit-home-security-system::
-
 For SimpliSafe, the best guide to coverage comes from Security.org. The equipment its testers bought was [enough for a 2,500-square-foot house](https://www.security.org/home-security-systems/best/diy/). The placement tips further down show where SimpliSafe suggests putting each sensor. If you have an extension, [the alarm should cover it as well](https://crimeprevention.securedbydesign.com/securing-houses/burglar-alarms). Our [DIY home security kits guide](/articles/diy-home-security-kits) explains how to add up a sensor list before you buy.
 
 ## How much does monitoring cost each month, and what needs a paid plan?
@@ -99,8 +97,6 @@ The answer depends on what you already own.
 
 Make a list of your current devices and their protocols before you choose. Our [home automation starter guide](/articles/get-started-with-home-automation) explains the differences.
 
-::product:echo-hub-8-smart-home-control-panel-with-alexa::
-
 ## How hard is DIY installation, and do these suit renters?
 
 SafeWise says both Ring and SimpliSafe are [easy to install and uninstall](https://www.safewise.com/home-security-systems/simplisafe-vs-ring/). Security.org [set up SimpliSafe in 30 minutes](https://www.security.org/home-security-systems/best/diy/).
@@ -112,8 +108,6 @@ There's a catch with the adhesive. During Security.org's testing, the tape on Si
 No alarm can promise to stop a break-in. Secured by Design says signage is [an effective deterrent if used with an active alarm system](https://crimeprevention.securedbydesign.com/securing-houses/burglar-alarms). It also says [two visible alarm boxes are better than one](https://crimeprevention.securedbydesign.com/securing-houses/burglar-alarms). Mount them high at the front and back of the house so they're hard to tamper with. SimpliSafe's sales page claims homes without security systems are [3x more likely to be robbed](https://simplisafe.com/home-security-system-beacon). That's a brand's own marketing claim, so give it less weight.
 
 For sensors, SimpliSafe's placement tips are a sound starting point:
-
-::product:ge-door-and-window-alarm-4-pack-diy-home-security::
 
 1. Put entry sensors on [front and back doors and first-floor windows](https://simplisafe.com/home-security-system-beacon).
 2. In a room with 3 or more windows, use one motion sensor instead of several entry sensors.

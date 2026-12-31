@@ -35,8 +35,6 @@ Our [wired vs battery video doorbells](/articles/wired-vs-battery-video-doorbell
 
 Start with the phone. Google lists [a compatible phone](https://support.google.com/googlehome/answer/10732535?hl=en) as a requirement for its Nest doorbell. You use it to connect the doorbell to Wi-Fi and to run the Google Home app.
 
-::product:google-nest-battery-wireless-doorbell-camera-video-snow::
-
 Next, check your internet. For a wire-free install, the Nest Doorbell (battery) needs [broadband with at least 2 Mbps of upload speed](https://support.google.com/googlehome/answer/10732535?hl=en). Run a speed test and look at the upload figure, not just download.
 
 Then sort out your router. The ICO says your [Wi-Fi router should also use a strong password](https://ico.org.uk/for-the-public/online/smart-products/). If you're still on the password printed on the sticker, change it before you add any cameras.
@@ -57,8 +55,6 @@ A wired doorbell takes power from your home's doorbell circuit, so the transform
 
 Don't guess on this. Ring warns that [an incompatible power source can damage the device and cause electric shock](https://ring.com/gb/en/support/articles/w2rpc/Video-Doorbell-Wired-Information). If you can't find the transformer or read its label, ask an electrician.
 
-::product:ring-wired-doorbell-plus-with-2k-video::
-
 Before you touch any wires, Google's instructions say to [switch off power to the doorbell and chime at the breaker or fuse box](https://support.google.com/googlehome/answer/10732535?hl=en). That protects you and the equipment.
 
 For the full fitting process, see our [step-by-step guide to installing your video doorbell](/articles/step-by-step-guide-to-installing-your-video-doorbell).
@@ -68,8 +64,6 @@ For the full fitting process, see our [step-by-step guide to installing your vid
 Think about coverage first. The Ring Video Doorbell Wired has a [field of view of 155° horizontally and 90° vertically](https://ring.com/gb/en/support/articles/w2rpc/Video-Doorbell-Wired-Information). That's wide side to side but much narrower top to bottom. Mount it so the 90° vertical view takes in faces and any parcels left on the step.
 
 Signal strength limits where you can mount things. Google says [video delays or lag usually mean the Wi-Fi connection is weak](https://support.google.com/googlehome/answer/10732535?hl=en). Before drilling, stand where the device will go and check the Wi-Fi on your phone. If it's poor there, it'll be poor for the camera.
-
-::product:wyze-cam-v4-2-5k-indoor-outdoor-security-camera::
 
 A camera shows and records what happens at a door. Locks on doors and windows are a separate job. Our [home security camera placement](/articles/home-security-camera-placement) guide covers positioning around the house, and the [smart lock installation](/articles/easy-smart-lock-installation) guide covers the door side.
 

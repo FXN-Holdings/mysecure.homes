@@ -30,8 +30,6 @@ trending: false
 - **Battery, Nest Cam (battery):** [Google's tool list](https://support.google.com/googlehome/answer/10919314?hl=en) includes three drill bit sizes. Plan on using a drill.
 - **Hardwired:** depending on your area, [permits plus professional installation may be required by law](https://ring.com/support/articles/03vq7/doorbell-security-camera-faq). If there's no earth wire, [Ring says do not install](https://ring.com/support/articles/169gq/safety-compliance-hardwired-kit-for-cameras) its hardwired kit. Check local rules before you buy one.
 
-::product:blink-outdoor-4-wireless-smart-security-cameras-3-pack::
-
 ## The 8 steps at a glance
 
 1. Gather the tools your model lists.
@@ -77,13 +75,9 @@ If the outdoor reading is weak, look at what sits in between. Wi-Fi gets weaker 
 
 On bands, [all Ring devices work on 2.4 GHz Wi-Fi](https://ring.com/support/articles/03vq7/doorbell-security-camera-faq), and only some also support 5 GHz. If your camera's spec sheet doesn't list 5 GHz, join your 2.4 GHz network.
 
-::product:wyze-cam-v4-2-5k-indoor-outdoor-security-camera::
-
 ## How high and at what angle should I mount an outdoor camera?
 
 Google's advice is [head level or a little higher](https://support.google.com/googlenest/answer/9208999?hl=en), angled slightly downward. That angle lets the camera see faces, even under a hat. For the Nest Cam (battery) specifically, Google recommends 6 to 6.5 ft (1.8 to 2 m) high for the best detection. That figure applies to that model only.
-
-::product:tapo-c500-outdoor-pan-tilt-security-camera::
 
 Distance affects detail. Closer is better. Google's example: an adult of average height should be no more than 20 ft from the camera.
 
@@ -102,8 +96,6 @@ Google's [placement guidance](https://support.google.com/googlenest/answer/92089
 ## How do I mark, drill and fit the mounting plate?
 
 Hold the mounting plate against the wall and [use it as a guide to mark the screw holes](https://ring.com/support/articles/sxvr1/installing-outdoor-cam-plus-battery). Drill at the marks with the bit your guide lists. Fit anchors where the guide calls for them, then screw the plate on.
-
-::product:eufy-solocam-s340-dual-lens-solar-security-camera::
 
 A cable hole through the wall needs more care. Check that its placement [won't interfere with your home's wiring or plumbing](https://support.google.com/googlehome/answer/10919314?hl=en). If you're not sure, Google says to contact an electrician or plumber.
 

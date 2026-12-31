@@ -80,8 +80,6 @@ Check you have the right mount. Ring says its No-Drill Mounts are [model-specifi
 
 Only battery doorbells suit this. A wired doorbell needs doorbell wiring at your door, which many apartment doors don't have, and connecting to it is the kind of alteration a landlord would need to approve. Our [wired vs battery video doorbells guide](/articles/wired-vs-battery-video-doorbells) explains the differences.
 
-::product:ring-battery-doorbell-plus-2k-latest-model::
-
 ## Do I need my landlord's permission?
 
 For anything outside your unit, assume yes. The hallway, the door frame and the wall next to your door usually belong to the building, not to your lease.
@@ -117,10 +115,6 @@ Watch the door from inside instead. A small indoor camera on a shelf or table, p
 Neither shows who's waiting outside before you open the door, though. For that, a peephole camera is the only inside-the-unit option.
 
 If you use an indoor camera, our [indoor camera privacy tips](/articles/indoor-camera-privacy-tips) cover settings worth changing, such as privacy shutters and who in the house can view it.
-
-::product:ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-color-night-vision-white::
-
-::product:tapo-t31-door-sensor-starter-kit::
 
 ## Will it work with my building's Wi-Fi and buzzer?
 

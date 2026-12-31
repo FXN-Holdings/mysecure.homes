@@ -35,8 +35,6 @@ Start small and set it up securely. Change any default password. Turn on two-ste
 
 Consumer Reports says motion sensors are [best in rooms with several doors or windows](https://www.consumerreports.org/home-garden/home-security-systems/buying-guide/). They detect the movement of people.
 
-::product:switchbot-motion-door-sensor-wireless-home-security-system::
-
 Cameras need more thought about angles, light and privacy. Our [camera placement guide](/articles/home-security-camera-placement) goes through it spot by spot.
 
 Are cameras enough on their own? A camera shows you what's happening and sends alerts. It doesn't lock anything. If your front door is your weak point, look at our [smart lock installation guide](/articles/easy-smart-lock-installation) before adding more cameras. Also note what a camera does without a plan. On Ring, without a subscription you can [watch live and respond to alerts, but you can't go back to recorded video](https://ring.com/support/articles/lw54x/comparing-ring-home-plans).
@@ -75,15 +73,11 @@ Hardware also costs more than the ads suggest. Systems are advertised from $200 
 
 Consumer Reports' view is that DIY installation [can save money and spares you waiting for a technician](https://www.consumerreports.org/home-garden/home-security-systems/buying-guide/). DIY systems also tend to be easier to customise. You can add sensors and accessories from shops over time.
 
-::product:eufy-security-5-piece-home-alarm-kit::
-
 The catch sits in the same sentence: "if you're up to the task." Our [DIY home security kits guide](/articles/diy-home-security-kits) compares starter options.
 
 ## How do I make devices from different brands work together?
 
 Matter is the standard that lets one app run devices from several brands. It currently covers [bridges, controllers, door locks, HVAC controls, lighting and electrical, media devices, safety and security sensors, and window coverings](https://csa-iot.org/all-solutions/matter/matter-faq/).
-
-::product:leviton-decora-smart-switch-wi-fi-2nd-gen-works-with-matter-my-leviton-alexa-google-assistant-apple-home-wired-or-wireless-3-way-white::
 
 What it doesn't cover yet matters for security buyers. Cameras and smoke/CO alarms are still among the device types [being defined](https://csa-iot.org/all-solutions/matter/matter-faq/). Apple's Home app supports Matter [locks and motion and contact sensors](https://support.apple.com/en-us/102135), but cameras aren't on its Matter list. Plan on your camera using its own app for now.
 

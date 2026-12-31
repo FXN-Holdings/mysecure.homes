@@ -47,8 +47,6 @@ Ring makes an update promise on at least one of its sites. Its [Australian page]
 
 Check availability first. Wyze's [product page](https://www.wyze.com/products/wyze-cam-v3) says the Cam v3 is "no longer available and won't be coming back." So if you buy one now, it's a camera its maker has stopped selling.
 
-::product:wyze-cam-v4-2-5k-indoor-outdoor-security-camera::
-
 Here's how the specs compare, using the [Wyze page](https://www.wyze.com/products/wyze-cam-v3) and Ring's page for the [Outdoor Cam (3rd-gen Stick Up Cam)](https://ring.com/support/articles/8ykke/Stick-Up-Cam-Plug-in-3rd-Gen-Information):
 
 | | Wyze Cam v3 | Ring Outdoor Cam (3rd gen) |
@@ -76,15 +74,11 @@ Check the spec sheet for three things: weather rating, temperature range and pow
 
 **Power.** The Wyze Cam v3 is a wired camera. To use it outdoors you need the [Wyze Outdoor Power Adapter](https://www.wyze.com/products/wyze-cam-v3), which is sold separately, so add it to the cost. A wired camera also needs a power source within reach. If the spot you want to watch has no outlet nearby, a battery or solar option like the [Ring Outdoor Cam](https://ring.com/support/articles/8ykke/Stick-Up-Cam-Plug-in-3rd-Gen-Information) is the more practical choice. For help choosing angles and mounting points, see our [camera placement guide](/articles/home-security-camera-placement).
 
-::product:eufy-solocam-s340-dual-lens-solar-security-camera::
-
 ## Do you need a subscription for storage and smart alerts?
 
 On Ring, yes for playback. [Ring states](https://ring.com/support/articles/qu67j/Stick-Up-Cam-Battery-2-Gen-Information) that you need a Ring subscription to review recorded video on its cameras and doorbells. On Ring's [Australian page](https://ring.com/au/en/support/articles/v8qaw/Stick-Up-Cam-Battery-Solar-3rd-Generation-Information), person detection carries the footnote "Compatible Ring subscription required." If you don't want any ongoing cost but still want to watch past clips, Ring doesn't suit you.
 
 Wyze splits it differently. Its [Cam Plus](https://www.wyze.com/products/wyze-cam-v3) subscription adds unlimited-length video storage and advanced AI detection. With a 128GB microSD card (sold separately), the Cam v3 can keep up to 28 days of footage on the camera itself. If you'd rather keep recordings at home than in the cloud, our guide to [local storage for IP cameras](/articles/best-local-storage-for-ip-cameras) compares the options.
-
-::product:tapo-c500-outdoor-pan-tilt-security-camera::
 
 ## How do you stop a security camera from being hacked?
 

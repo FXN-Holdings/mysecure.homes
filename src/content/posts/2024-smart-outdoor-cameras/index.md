@@ -68,8 +68,6 @@ Consumer Reports runs its own ratings.
 
 Tom's Guide names the [Google Nest Cam (battery)](https://www.tomsguide.com/best-picks/best-outdoor-security-cameras) as the best outdoor camera for most people. Its testers also hit a problem worth knowing about. The TP-Link Tapo C675D kept reporting a silver car entering the drive. The car was still parked; the camera was reacting to traffic on the street.
 
-::product:eufy-solocam-s340-dual-lens-solar-security-camera::
-
 ## Will a battery-powered outdoor camera work in freezing or very hot weather?
 
 It will run, but cold stops charging and shortens battery life. Google's [battery temperature guidance](https://support.google.com/googlehome/answer/11830989?hl=en) for Nest battery cameras sets out the limits:
@@ -85,8 +83,6 @@ Ranges differ by model. Tom's Guide lists the EufyCam 3's operating range as [-2
 ## Do you need a subscription to use an outdoor camera's main features?
 
 It depends on the camera, and the fees add up. Consumer Reports warns that each year of cloud storage [can easily cost as much as the camera itself](https://www.consumerreports.org/home-garden/home-security-cameras/best-home-security-cameras-without-a-subscription-a1077107880/). The catch with fee-free cameras is that many can't recognise people, animals, vehicles, packages or faces. That recognition often runs on the company's servers, not the camera.
-
-::product:tapo-c500-outdoor-pan-tilt-security-camera::
 
 What you get for free varies a lot:
 
@@ -109,8 +105,6 @@ The UK's National Cyber Security Centre gives four steps in its [smart camera gu
 ## Where should you mount an outdoor camera for the best coverage?
 
 Aim at your own property first. The UK Information Commissioner's Office says owners should, where possible, position cameras to [capture only their own property](https://ico.org.uk/for-the-public/home-cctv-systems/). Point the camera away from neighbours' property, public areas and shared spaces where you can.
-
-::product:wyze-cam-pan-v3-indoor-outdoor-security-camera::
 
 That also helps with alerts. A lens that takes in the pavement picks up passers-by and traffic, which is how the Tapo C675D ended up flagging cars that weren't in the drive. Ring says adjusting the camera's position can [improve detection accuracy](https://ring.com/support/articles/951a8/Motion-Detection-for-Ring-Devices), so test a spot for a few days before fixing it permanently. Our [camera placement guide](/articles/home-security-camera-placement) covers angles and entry points, and the [outdoor DIY installation guide](/articles/outdoor-camera-diy-installation) covers fitting.
 

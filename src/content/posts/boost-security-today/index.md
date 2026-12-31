@@ -53,15 +53,11 @@ Spec sheets are dense. One manufacturer page, for TP-Link's KC420WS outdoor came
 
 Where the camera goes matters as much as what it can do. See our [camera placement guide](/articles/home-security-camera-placement) before you drill any holes.
 
-::product:wyze-cam-v4-2-5k-indoor-outdoor-security-camera::
-
 ## Do you need a cloud subscription, or will a microSD card do?
 
 The KC420WS is one camera that lets you skip the subscription. Its page says the camera can [save footage continuously to a microSD card or store 30 days of footage in the cloud](https://www.tp-link.com/us/smart-home/new-release/kc420ws/) with a paid Kasa Care plan.
 
 Local recording keeps running costs down. The catch is in the small print. The same page gives the card limit as 256 GB in one place and [up to 512 GB in the specifications](https://www.tp-link.com/us/smart-home/new-release/kc420ws/). Check with the manufacturer before you buy a large card.
-
-::product:kasa-smart-2k-qhd-outdoor-security-camera-home-automation::
 
 A cloud plan is the wrong choice if you won't pay an ongoing fee. For more on recording locally, read our [local storage guide for IP cameras](/articles/best-local-storage-for-ip-cameras).
 
@@ -97,8 +93,6 @@ Use a different light for each side of the house:
 - **Doors:** cover [entrances and exits](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/lighting/) first.
 
 Angle each fitting so [the light spill doesn't annoy your neighbours](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/lighting/). Point it down at your own path or door, not across the fence. Our [LED outdoor lighting guide](/articles/led-outdoor-lighting-guide) covers fittings and brightness.
-
-::product:lutec-72w-led-security-lights-motion-sensor-outdoor::
 
 ## Is smart security enough on its own?
 

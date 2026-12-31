@@ -46,8 +46,6 @@ It depends on what fails. [Google Nest Help](https://support.google.com/googleho
 
 Some do. It depends on the path your commands take. Without Matter, [Google](https://support.google.com/googlehome/answer/12391458?hl=en-SG) says commands are sent over the internet. Matter devices work locally over your home network without going through the cloud.
 
-::product:leviton-decora-smart-switch-wi-fi-2nd-gen-works-with-matter-my-leviton-alexa-google-assistant-apple-home-wired-or-wireless-3-way-white::
-
 Local control isn't the same as remote control. The [Connectivity Standards Alliance](https://csa-iot.org/all-solutions/matter/matter-faq/) says Matter-only devices need an internet-connected controller in the home before you can control them while you're away. Smart speakers and smart home hubs often have one built in.
 
 Hub-based lighting has a fallback too. Without the network connection, [Philips Hue](https://www.philips-hue.com/en-us/explore-hue/faq/controls/how-to-connect-hue-bridge-to-wifi) lights drop to basic Bluetooth control with limited features. Bluetooth control relies on your phone being nearby, so [Hue](https://www.philips-hue.com/en-gb/explore-hue/how-it-works) says there's a limit to how far away you can be from the lights.
@@ -59,8 +57,6 @@ Cameras that record to a local NVR keep saving video with no internet. [Security
 Matter isn't a separate radio. The [Connectivity Standards Alliance](https://csa-iot.org/all-solutions/matter/matter-faq/) describes it as an open smart home protocol. It uses Bluetooth Low Energy to set devices up, then connects them over Wi-Fi, Thread or Ethernet.
 
 Thread and Zigbee use the same 802.15.4 radio, but Thread uses IP-based networking. That difference matters. The CSA says Matter and Zigbee devices can't work together natively. A smart home bridge can connect Zigbee devices to a Matter system.
-
-::product:zigbee-bluetooth-smart-home-gateway-hub::
 
 Thread needs a border router, which [Google](https://support.google.com/googlehome/answer/12391458?hl=en-SG) describes as a special hub that creates the Thread network. Each Thread device you add strengthens a mesh that can stretch through the whole home.
 
@@ -114,8 +110,6 @@ If a spot is out of reach, [Google](https://support.google.com/googlehome/answer
 
 Renters usually want gear that leaves the walls alone. [SafeWise](https://www.safewise.com/home-security-faq/wired-vs-wireless-security-cameras/) calls tabletop cameras perfect for renters. The [Ring Alarm Pro](https://ring.com/support/articles/z07bv/Options-for-Setting-Up-Your-Alarm-Pro) can plug into your existing router's Ethernet port as a secondary router. Your current Wi-Fi network and devices keep working as before. Its built-in eero router covers up to 1,500 sq. ft. Our [wireless camera selection tips](/articles/wireless-camera-selection-tips) help narrow the choice.
 
-::product:tp-link-tapo-1080p-indoor-security-camera-for-home::
-
 Homeowners have more room to run cable. If your network is unreliable, [Security.org](https://www.security.org/security-cameras/no-wifi/) recommends a wired security system. Check the install time and labor notes in the PoE section above before you commit.
 
 ## Can you mix wired and wireless?
@@ -123,8 +117,6 @@ Homeowners have more room to run cable. If your network is unreliable, [Security
 Yes. Hue's design shows the pattern. The [Hue Bridge](https://www.philips-hue.com/en-us/explore-hue/faq/controls/how-to-connect-hue-bridge-to-wifi) has no Wi-Fi of its own and must be wired to your router. It then talks to the lights over Zigbee. Philips Hue says this gives the lighting its own channel and prevents interference with your other wireless devices. That's the manufacturer's claim. During setup, Hue advises using a primary LAN port on the router, not a secondary port or switch.
 
 Some hubs let you choose either connection. The [Ring Alarm Base Station](https://ring.com/support/articles/ew193/How-To-Connect-Ring-Alarm-Base-Station-to-Ethernet-and-Wifi) connects by Ethernet or by 2.4 or 5 GHz Wi-Fi, but not both at once. Ring says to run the Ethernet cable away from the Base Station.
-
-::product:ring-alarm-8-piece-kit-home-security-system::
 
 The same approach works with Thread. A border router sits on your network, and the battery sensors talk to it over the Thread mesh ([Google](https://support.google.com/googlehome/answer/12391458?hl=en-SG)). Our [security integration tips](/articles/security-integration-tips) cover getting mixed systems to work together.
 
