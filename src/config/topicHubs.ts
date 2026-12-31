@@ -96,6 +96,11 @@ export const topicHubs: Record<Category, TopicHub> = {
 
   // Topics with no guides yet.
   "Biometric Locks": {
+    intro: [
+      `Picture arriving home with wet hands and a bag of groceries. Which finger can reach the reader, and what will you do if the first scan fails? Compare where each lock puts its reader, how easily household members can enrol another finger, and whether visitors can use a separate code. The ${a("biometric-door-locks-guide", "guide to biometric entry")} walks through the everyday choices.`,
+      `Treat the lock body and the reader as separate buying decisions. A reader that recognises a finger quickly tells you little about the fit of the bolt in your frame. Measure the door and look up the mechanical rating of the exact model. Use the ${a("best-biometric-door-locks", "biometric lock comparison")} to interpret grades and backup options alongside convenience.`,
+      `Before enrolling the household, look up where the templates are stored, who can delete an enrolment and how to clear them when you move. Then try the backup entry method with the door open. If two people share the home, both should know where the spare key or approved emergency power connection is.`,
+    ],
     shop: ["biometric-locks"],
     closest: {
       topic: "Smart Locks & Entry",
@@ -108,6 +113,11 @@ export const topicHubs: Record<Category, TopicHub> = {
     },
   },
   "Smart Locks": {
+    intro: [
+      `Try the existing deadbolt with the door open and then closed. If you have to pull the door towards you to turn the key, note the alignment problem before shopping for a motorised replacement. Measure the door thickness, backset and clearance around the inside thumb turn. Keep those measurements with the fitting template for the model you are considering. The ${a("easy-smart-lock-installation", "smart lock installation guide")} explains what to measure.`,
+      `Choose the access routine next. A household member at the door, a weekly cleaner and an owner changing codes from another city need different functions. Check whether the lock supports scheduled codes and whether a separate bridge is required to change them away from home. The ${a("smart-lock-options-unlocked", "smart lock connectivity guide")} compares the common approaches.`,
+      `Try temporary access while someone is still indoors. Set a short code window, confirm that it opens the door during that window, and check that it expires. Keep an agreed backup entry method and find the low-battery warning in the app. If fingerprint entry is central to your choice, review the reader and backup options alongside the door measurements.`,
+    ],
     shop: ["keypad-locks", "biometric-locks"],
     closest: {
       topic: "Smart Locks & Entry",
@@ -120,6 +130,11 @@ export const topicHubs: Record<Category, TopicHub> = {
     },
   },
   "IP Cameras": {
+    intro: [
+      `Draw the route of one clip from the lens to the screen. An IP camera sends video over a network, but the place you watch it and the place it saves a recording can be different. A card in the camera, a recorder elsewhere in the home and a cloud account each give you a different recovery path. Start with the ${a("best-local-storage-for-ip-cameras", "local storage comparison")}.`,
+      `List the equipment at the intended location. For a Wi-Fi model, test reception with the door closed. For a wired model, check the cable run and how the camera receives power. If you want to use an existing recorder, look up the exact camera and recorder combination and check which functions are supported, including audio and motion events.`,
+      `Choose a trial you can repeat. Record someone entering at night, find the event by time and export it to a second device. If a camera delivers a clear live picture but you cannot retrieve yesterday’s clip, revisit recording schedules and storage before changing the lens or the network. The ${a("indoor-ip-camera-tips", "indoor setup guide")} covers framing and privacy zones.`,
+    ],
     shop: ["indoor-cameras-69", "security-surveillance-7", "smart-surveillance-cameras"],
     closest: {
       topic: "Indoor Security",
@@ -132,6 +147,11 @@ export const topicHubs: Record<Category, TopicHub> = {
     },
   },
   "Alarm Systems": {
+    intro: [
+      `Start with a floor plan and mark the doors your household uses, including the route from an attached garage. A contact sensor reports a change at one opening. A motion detector covers movement within its field of view. Count the openings you want to monitor before comparing starter kits, since an inexpensive bundle may need several extra sensors.`,
+      `Write down who handles a signal while you are asleep, commuting or out of coverage. With self-monitoring that might be another household member. For a monitored plan, ask about contact order, verification, cancellation and any equipment you must return. The ${a("value-home-security-benefits", "monitoring cost guide")} helps you compare the ongoing service with the hardware price.`,
+      `Ask separately about battery backup for the base station and the communication path used when broadband is unavailable. During setup, arrange a test with the provider in its documented test mode. Check that each opening appears by a recognisable name, then confirm who received the event. The ${a("wireless-home-security-guide", "wireless alarm guide")} explains the roles of the base, sensors and network.`,
+    ],
     shop: ["smart-alarm-systems", "smart-alarms-11", "smoke-carbon-monoxide-detectors"],
     closest: {
       topic: "Home Security Systems",
@@ -144,6 +164,11 @@ export const topicHubs: Record<Category, TopicHub> = {
     },
   },
   "Security Lighting": {
+    intro: [
+      `Stand where the light needs to help. At a side gate that may be an arm’s length from the latch. On a path it may be the first change in level. Mark those points before choosing a lumen figure. A bright lamp aimed into someone’s eyes can leave the step behind it difficult to see. The ${a("led-outdoor-lighting-guide", "outdoor LED guide")} explains brightness and colour choices.`,
+      `Solar adds a second location to plan. Visit the proposed panel position at several times of day and look for shadows from the roof or fence. A split-panel fitting lets you put the panel in sun while the lamp stays at the gate. For an evening with frequent passing traffic, estimate how often the motion timer will restart. See the ${a("solar-security-boost-lights", "solar placement and runtime guide")}.`,
+      `Walk the route after dark from both directions. Note when the detector fires and whether the ground stays lit while you stop to find a key. Check the view from nearby windows and replay any camera that shares the scene. Adjust one angle or timer at a time so you can tell which change worked.`,
+    ],
     shop: ["security-lighting", "smart-lighting-1"],
     closest: {
       topic: "Outdoor Security",
@@ -151,6 +176,11 @@ export const topicHubs: Record<Category, TopicHub> = {
     },
   },
   "Smart Motion Sensors": {
+    intro: [
+      `Decide what should happen when someone moves. Switching on a hall light requires a compatible light or controller. Sending an alert to a phone may depend on a hub and internet service. Before buying, look for the precise event the sensor exposes to your chosen app, plus any delay before it can trigger again.`,
+      `Sketch two paths across the intended area, one you want to detect and one you want to ignore. For a side passage, those might be a person entering the gate and a pedestrian on the pavement beyond it. Position the detector temporarily according to its manual and ask someone to walk both paths. The ${a("outdoor-motion-detector-mastery", "outdoor motion detector guide")} covers placement and nuisance triggers.`,
+      `Record the time, route and result for each pass. Wait for the stated reset interval before repeating. If the light goes out while someone stands at the door, test a longer hold time. If an alert arrives for every car, change the aim or detection area before lowering sensitivity across the whole scene. Use the ${a("top-10-outdoor-motion-sensors", "sensor comparison")} to check mounting and controller options.`,
+    ],
     shop: ["smart-sensors-6", "door-window-sensors"],
     closest: {
       topic: "Outdoor Security",
@@ -162,6 +192,11 @@ export const topicHubs: Record<Category, TopicHub> = {
     },
   },
   "Smart Surveillance Cameras": {
+    intro: [
+      `Choose an observation point for each camera. At a front door you might want to recognise a visitor. At a driveway you might want to see when a vehicle arrived. Draw those two views separately. One wide shot that includes both places may leave too little detail at the doorway. See the ${a("home-security-camera-placement", "placement guide")} for practical framing checks.`,
+      `Try a night scene with the porch light on and again with it off. Ask someone to enter at normal walking speed and review the saved event. A still preview can look clear while a moving face in the recording is hard to recognise. Also check whether the frame includes a neighbouring window and use a tighter angle or privacy mask where appropriate.`,
+      `Work backwards from the last time you might need a clip. If you are away for a week, can you still retrieve an event from the first evening? Compare retention, export controls and the cost of covering every camera on the account. The ${a("2024-smart-outdoor-cameras", "outdoor camera buying guide")} covers weather exposure, power and recording plans.`,
+    ],
     shop: ["smart-surveillance-cameras", "security-surveillance-7", "indoor-cameras-69"],
     closest: {
       topic: "Outdoor Security",
@@ -174,6 +209,11 @@ export const topicHubs: Record<Category, TopicHub> = {
     },
   },
   "Security System Installation": {
+    intro: [
+      `Before opening the mounting kit, mark the base station, power outlets, entry points and proposed camera views on a sketch. Give each device a location name someone else will recognise, such as “kitchen patio door”. The ${a("step-by-step-guide-how-to-install-your-home-security-system", "system installation walkthrough")} works through the order of setup.`,
+      `Pair one device at a time and test it where it will actually sit. Close the door before checking a wireless signal. Open and close a contact sensor several times while watching its state in the app. For a camera, save a sample clip with someone approaching the entrance. Resolve gaps before permanently attaching brackets. Use a qualified installer where electrical work or the manufacturer’s instructions require one.`,
+      `Finish with a household handover. Have a second person arm and disarm the system, identify an open zone and acknowledge a test notification without prompting. For a monitored service, agree on test mode with the provider first. Keep the device list, battery types, support contacts and maintenance reminders together so the next person can service the installation.`,
+    ],
     shop: ["smart-alarm-systems", "door-window-sensors"],
     closest: {
       topic: "DIY Home Security Tips",

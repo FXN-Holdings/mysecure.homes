@@ -171,8 +171,7 @@ const closestTopic = hub.closest?.topic;
             {
               isEmpty ? (
                 <>
-                  No guides are filed under this topic yet.
-                  {closestTopic && <> The closest are below, from {closestTopic}.</>}
+                  {plural(guides.length, "selected guide")} covering {cat.toLowerCase()}.
                 </>
               ) : (
                 <>
@@ -229,7 +228,7 @@ const closestTopic = hub.closest?.topic;
     </nav>
 
     {
-      hub.intro && !isEmpty && (
+      hub.intro && (
         <section
           class="mx-auto max-w-site px-6 pt-14 lg:px-10"
           aria-labelledby="hub-overview-heading"

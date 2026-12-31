@@ -66,11 +66,8 @@ const placements: Record<string, [string, string][]> = {
     ["eufy-smart-lock-c220-fingerprint-deadbolt", "Check your manual for the battery type"],
   ],
   "evolving-smart-home-security": [
-    ["schlage-encode-smart-wi-fi-deadbolt-century-trim", "Then came smart locks"],
-    [
-      "aeotec-smartthings-zigbee-motion-sensor",
-      "exited without your permission. Motion detectors can send an alert",
-    ],
+    ["schlage-encode-smart-wi-fi-deadbolt-century-trim", "assigning a temporary code"],
+    ["tapo-c101-1080p-indoor-security-camera", "trace one recording"],
   ],
   "fingerprint-lock-technology-unveiled": [
     ["wyze-auto-lock-bolt-v2-fingerprint-smart-deadbolt", "Lock Bolt v2"],
@@ -230,11 +227,8 @@ const placements: Record<string, [string, string][]> = {
     ["simplisafe-5-piece-wireless-home-security-system", "comparing alarm kits"],
   ],
   "smart-home-security-benefits": [
-    ["ring-battery-video-doorbell-hd-wireless-camera", "One popular option is a smart doorbell"],
-    [
-      "aeotec-smartthings-zigbee-motion-sensor",
-      "a few minutes. With motion sensors, security cameras, and",
-    ],
+    ["ring-battery-video-doorbell-hd-wireless-camera", "a delivery arrives"],
+    ["schlage-encode-smart-wi-fi-deadbolt-century-trim", "a keypad lock with scheduled codes"],
   ],
   "smart-home-security-devices": [
     [
@@ -277,12 +271,12 @@ const placements: Record<string, [string, string][]> = {
     ["kasa-kl110-dimmable-wi-fi-smart-light-bulb", "If you use smart bulbs on a schedule"],
   ],
   "smart-security-tips": [
-    ["ring-battery-video-doorbell-hd-wireless-camera", "A smart doorbell lets you see"],
-    ["first-alert-battery-smoke-co-alarm", "They can alert you to break-ins, smoke"],
+    ["ring-alarm-contact-sensor-2nd-gen-2-pack", "checking frame clearance"],
+    ["ring-battery-video-doorbell-hd-wireless-camera", "a live view or a saved clip"],
   ],
   "solar-security-boost-lights": [
-    ["hmcity-120-led-solar-motion-sensor-lights", "Solar lights are easy to install"],
-    ["mihani-solar-motion-sensor-flood-lights-2-pack", "lights even come with motion sensors"],
+    ["hmcity-120-led-solar-motion-sensor-lights", "charging conditions used to quote runtime"],
+    ["mihani-solar-motion-sensor-flood-lights-2-pack", "adjustable hold time"],
   ],
   "step-by-step-guide-how-to-install-your-home-security-system": [
     ["simplisafe-entry-sensor-4-pack", "An entry sensor"],
@@ -292,11 +286,8 @@ const placements: Record<string, [string, string][]> = {
     ],
   ],
   "step-by-step-guide-to-installing-your-video-doorbell": [
-    ["ring-wired-doorbell-2k", "check your current doorbell setup"],
-    [
-      "ring-battery-video-doorbell-hd-wireless-camera",
-      "monitor your video doorbell for any issues",
-    ],
+    ["ring-wired-doorbell-2k", "a manufacturer-approved adapter"],
+    ["ring-battery-video-doorbell-hd-wireless-camera", "charge a battery model before pairing"],
   ],
   "top-10-outdoor-motion-sensors": [
     ["philips-hue-bridge-for-smart-lighting-control", "for the outdoor sensor a bridge"],
@@ -328,8 +319,8 @@ const placements: Record<string, [string, string][]> = {
     ],
   ],
   "upgrade-your-security": [
-    ["schlage-encode-smart-wi-fi-deadbolt-century-trim", "Don’t forget about smart locks"],
-    ["eufy-security-5-piece-home-alarm-kit", "consider a smart alarm system"],
+    ["ring-battery-video-doorbell-hd-wireless-camera", "someone leaving a parcel"],
+    ["schlage-encode-smart-wi-fi-deadbolt-century-trim", "guest-code administration"],
   ],
   "value-home-security-benefits": [
     ["simplisafe-5-piece-wireless-home-security-system", "SimpliSafe prices its plans"],
