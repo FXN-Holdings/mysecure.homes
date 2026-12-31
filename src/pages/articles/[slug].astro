@@ -1,6 +1,6 @@
 ---
 import ArticleAmazonCard from "@/components/ArticleAmazonCard.astro";
-import { placeArticleProduct, productSlot, relatedArticleProducts } from "@/lib/article-products";
+import { placeArticleProducts, productSlot, relatedArticleProducts } from "@/lib/article-products";
 import { productImage, productSrcset } from "@/lib/product-image";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { Image, getImage } from "astro:assets";
@@ -60,7 +60,7 @@ const {
   rest: rawRest,
   toc,
 } = splitForToc(wrapTables(articleHtml));
-const { html: productHtml, product } = await placeArticleProduct(postSlug(post), rawRest);
+const { html: productHtml, products } = await placeArticleProducts(postSlug(post), rawRest);
 const restWithoutAds = productHtml.replace(
   /(<h[2-6][^>]*>)\s*(?:FAQs?|Frequently Asked Questions)\s*(<\/h[2-6]>)/gi,
   "$1FAQs$2",
@@ -79,7 +79,7 @@ const rest =
         `<aside class="article-ad" aria-label="Advertisements"><span class="article-ad-label">Advertisements</span>${adUnit}</aside>`,
       )
     : restWithoutAds;
-const [beforeProduct, afterProduct] = rest.split(productSlot);
+const articleParts = rest.split(productSlot);
 const related = getRelated(allPosts, post, 4);
 const latestGuides = visiblePosts(allPosts)
   .filter((item) => item.id !== post.id)
@@ -89,7 +89,7 @@ const topics = categories.filter((category) => getByCategory(allPosts, category)
 const sidebarProducts = await relatedArticleProducts(
   post.data.category,
   [post.data.title, post.data.excerpt, ...post.data.tags].join(" "),
-  product,
+  products,
 );
 const currentIndex = allPosts.findIndex((item) => item.id === post.id);
 const previousPost = currentIndex > 0 ? allPosts[currentIndex - 1] : undefined;
@@ -353,9 +353,12 @@ const tocFiltered = toc.filter(
               }
 
               <div class="article-body">
-                <Fragment set:html={beforeProduct} />
-                {product && <ArticleAmazonCard product={product} />}
-                {afterProduct && <Fragment set:html={afterProduct} />}
+                {articleParts.map((part, index) => (
+                  <>
+                    <Fragment set:html={part} />
+                    {products[index] && <ArticleAmazonCard product={products[index]} />}
+                  </>
+                ))}
               </div>
 
               {

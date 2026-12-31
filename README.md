@@ -156,7 +156,7 @@ Run `node --test tests/affiliate.test.mjs` with Node 24 to check exclusions.
 
 ## Amazon cards in articles
 
-The article build inserts at most one card after a matching passage. Reviewed placements in
+The article build inserts up to two distinct products per article, each after its matching passage. Reviewed placements in
 `src/lib/article-products.ts` pair an article and phrase with a catalog product slug. New articles
 can also match a full catalog product name. Cards require a direct Amazon US affiliate link for
 the product’s ASIN. The card uses catalog highlights and leaves current pricing to Amazon.

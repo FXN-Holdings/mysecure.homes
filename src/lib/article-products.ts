@@ -4,201 +4,389 @@ import type { Category } from "@/config/categories";
 import { descendantSlugs } from "@/lib/categories";
 import { db, getCatalog, productRedirects } from "./db";
 
-// One catalog example per guide. Require the reviewed passage as well as the article
-// identifier so an editorial rewrite cannot leave a recommendation in the wrong place.
-const placements: Record<string, [string, string]> = {
+// Match editorial selections to a passage so they stay beside the relevant text.
+const placements: Record<string, [string, string][]> = {
   "2024-smart-outdoor-cameras": [
-    "tapo-c500-outdoor-pan-tilt-security-camera",
-    "test your Wi-Fi at the mounting spot",
+    ["tapo-c500-outdoor-pan-tilt-security-camera", "test your Wi-Fi at the mounting spot"],
+    ["eufy-solocam-s340-dual-lens-solar-security-camera", "Eufy SoloCam S340: high scores for"],
   ],
   "apartment-doorbell-camera-options": [
-    "ring-battery-video-doorbell-hd-wireless-camera",
-    "No-Drill Mounts are model-specific",
+    ["ring-battery-video-doorbell-hd-wireless-camera", "No-Drill Mounts are model-specific"],
+    [
+      "ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black",
+      "If you use an indoor camera, our indoor camera",
+    ],
   ],
   "arlo-video-doorbell-review-features-and-benefits": [
-    "arlo-2nd-gen-2k-video-doorbell-battery-wired",
-    "A hardwired 2nd Gen",
+    ["arlo-2nd-gen-2k-video-doorbell-battery-wired", "A hardwired 2nd Gen"],
+    [
+      "arlo-essential-video-doorbell-hd-1800-view",
+      "used the Essential Wire-Free too heavily during testing",
+    ],
   ],
   "best-biometric-door-locks": [
-    "wyze-auto-lock-bolt-v2-fingerprint-smart-deadbolt",
-    "Treat the scanner as a convenience feature",
+    [
+      "wyze-auto-lock-bolt-v2-fingerprint-smart-deadbolt",
+      "Treat the scanner as a convenience feature",
+    ],
+    ["schlage-encode-smart-wi-fi-deadbolt-century-trim", "Schlage Encode: four AA batteries,"],
   ],
   "best-local-storage-for-ip-cameras": [
-    "tapo-c101-1080p-indoor-security-camera",
-    "microSD card in the camera",
+    ["tapo-c101-1080p-indoor-security-camera", "microSD card in the camera"],
+    ["tapo-c210p2-2k-pan-tilt-indoor-camera-2-pack", "With Loop Recording turned on"],
   ],
   "best-smart-home-alarms": [
-    "ring-alarm-contact-sensor-2nd-gen-2-pack",
-    "Ring’s sensors don’t use your Wi-Fi",
+    ["ring-alarm-contact-sensor-2nd-gen-2-pack", "Ring’s sensors don’t use your Wi-Fi"],
+    [
+      "simplisafe-5-piece-wireless-home-security-system",
+      "On SimpliSafe, basic features keep working",
+    ],
   ],
   "biometric-door-locks-guide": [
-    "eufy-smart-lock-c220-fingerprint-deadbolt",
-    "Eufy says its locks give low-battery warnings",
+    ["eufy-smart-lock-c220-fingerprint-deadbolt", "Eufy says its locks give low-battery warnings"],
+    ["wyze-auto-lock-bolt-v2-fingerprint-smart-deadbolt", "want guest codes instead of spare keys"],
   ],
   "boost-security-today": [
-    "lepower-40w-hardwired-motion-sensor-security-light",
-    "lighting at entrances and exits",
+    ["lepower-40w-hardwired-motion-sensor-security-light", "lighting at entrances and exits"],
+    ["tapo-c101-1080p-indoor-security-camera", "Local recording keeps running costs down."],
   ],
-  "diy-home-security-kits": ["simplisafe-entry-sensor-4-pack", "SimpliSafe’s entry sensor"],
+  "diy-home-security-kits": [
+    ["simplisafe-entry-sensor-4-pack", "SimpliSafe’s entry sensor"],
+    [
+      "ring-alarm-contact-sensor-2nd-gen-2-pack",
+      "check the gap. On Ring’s 2nd-gen contact sensor, there should be",
+    ],
+  ],
   "do-it-yourself-installing-your-security-system": [
-    "simplisafe-entry-sensor-4-pack",
-    "set up any entry sensor",
+    ["simplisafe-entry-sensor-4-pack", "set up any entry sensor"],
+    ["simplisafe-5-piece-wireless-home-security-system", "before you start a motion detector test"],
   ],
   "easy-smart-lock-installation": [
-    "schlage-encode-smart-wi-fi-deadbolt-century-trim",
-    "In Schlage’s deadbolt guide",
+    ["schlage-encode-smart-wi-fi-deadbolt-century-trim", "In Schlage’s deadbolt guide"],
+    ["eufy-smart-lock-c220-fingerprint-deadbolt", "Check your manual for the battery type"],
   ],
   "evolving-smart-home-security": [
-    "schlage-encode-smart-wi-fi-deadbolt-century-trim",
-    "Then came smart locks",
+    ["schlage-encode-smart-wi-fi-deadbolt-century-trim", "Then came smart locks"],
+    [
+      "aeotec-smartthings-zigbee-motion-sensor",
+      "exited without your permission. Motion detectors can send an alert",
+    ],
   ],
   "fingerprint-lock-technology-unveiled": [
-    "wyze-auto-lock-bolt-v2-fingerprint-smart-deadbolt",
-    "Lock Bolt v2",
+    ["wyze-auto-lock-bolt-v2-fingerprint-smart-deadbolt", "Lock Bolt v2"],
+    ["eufy-smart-lock-c220-fingerprint-deadbolt", "Clean and dry your finger"],
   ],
-  "fix-motion-alerts-now": ["ring-outdoor-cam-2k", "Ring lists moving trees"],
+  "fix-motion-alerts-now": [
+    ["ring-outdoor-cam-2k", "Ring lists moving trees"],
+    [
+      "ring-battery-video-doorbell-hd-wireless-camera",
+      "hardware, our wired vs battery video doorbells guide covers other differences",
+    ],
+  ],
   "get-started-with-home-automation": [
-    "google-nest-smart-thermostat-programmable-wifi-charcoal",
-    "customers save 10-12% on heating",
+    ["google-nest-smart-thermostat-programmable-wifi-charcoal", "customers save 10-12% on heating"],
+    ["aqara-door-and-window-sensor-p2", "Check two labels on the box"],
   ],
   "green-smart-home-security": [
-    "eufy-solocam-s340-dual-lens-solar-security-camera",
-    "SoloCam S340",
+    ["eufy-solocam-s340-dual-lens-solar-security-camera", "SoloCam S340"],
+    [
+      "philips-hue-motion-sensor-works-with-hue-smart-lights",
+      "Hue motion sensors have daylight sensors",
+    ],
   ],
   "home-security-camera-placement": [
-    "ring-battery-video-doorbell-hd-wireless-camera",
-    "Ring says doorbells should sit",
+    ["ring-battery-video-doorbell-hd-wireless-camera", "Ring says doorbells should sit"],
+    [
+      "ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black",
+      "a corner mount gives the largest amount of coverage",
+    ],
   ],
-  "indoor-camera-privacy-tips": ["ring-pan-tilt-indoor-cam", "Pan-Tilt Indoor Cam"],
+  "indoor-camera-privacy-tips": [
+    ["ring-pan-tilt-indoor-cam", "Pan-Tilt Indoor Cam"],
+    [
+      "ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black",
+      "shutter. The Arlo Essential Indoor Camera has a Privacy Shield",
+    ],
+  ],
   "indoor-ip-camera-tips": [
-    "ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black",
-    "Ring’s placement guidance",
+    ["ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black", "Ring’s placement guidance"],
+    ["ring-pan-tilt-indoor-cam", "you want motion alerts on your phone"],
   ],
   "indoor-pan-and-tilt-vs-fixed": [
-    "wyze-cam-pan-v3-indoor-outdoor-security-camera",
-    "Wyze Cam Pan v3 sees",
+    ["wyze-cam-pan-v3-indoor-outdoor-security-camera", "Wyze Cam Pan v3 sees"],
+    [
+      "ring-pan-tilt-indoor-cam",
+      "here are physical. Ring’s Pan-Tilt Indoor Cam has a built-in privacy",
+    ],
   ],
   "led-outdoor-lighting-guide": [
-    "lepower-led-motion-sensor-outdoor-security-light-38w",
-    "between dusk-to-dawn and motion lights",
+    [
+      "lepower-led-motion-sensor-outdoor-security-light-38w",
+      "between dusk-to-dawn and motion lights",
+    ],
+    [
+      "lepower-40w-hardwired-motion-sensor-security-light",
+      "Rear garden: a PIR motion-sensor light, though wildlife can",
+    ],
   ],
   "must-have-smart-security-devices": [
-    "ring-wired-doorbell-pro-4k-video-with-zoom",
-    "The Wired Doorbell 2K Plus and 4K Pro",
+    ["ring-wired-doorbell-pro-4k-video-with-zoom", "The Wired Doorbell 2K Plus and 4K Pro"],
+    ["ring-pan-tilt-indoor-cam", "aren’t available on the Pan-Tilt Indoor Cam, the Stick Up"],
   ],
-  "must-have-wireless-security-cameras": ["ring-outdoor-cam-2k", "A camera records and alerts you"],
+  "must-have-wireless-security-cameras": [
+    ["ring-outdoor-cam-2k", "A camera records and alerts you"],
+    ["eufy-solocam-s340-dual-lens-solar-security-camera", "battery, plug-in or solar versions"],
+  ],
+  "must-watch-security-films": [
+    ["tapo-c101-1080p-indoor-security-camera", "local storage for IP cameras"],
+    [
+      "ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black",
+      "Indoor cameras raise extra questions",
+    ],
+  ],
   "nest-video-doorbell-review-a-comprehensive-look": [
-    "google-nest-battery-doorbell-ivy-color",
-    "3 hours",
+    ["google-nest-battery-doorbell-ivy-color", "3 hours"],
+    ["ring-wired-doorbell-2k", "turn it into a wired doorbell, though. Google says"],
   ],
   "night-vision-cameras-guide": [
-    "tapo-c101-1080p-indoor-security-camera",
-    "the camera turns on infrared LEDs",
+    ["tapo-c101-1080p-indoor-security-camera", "the camera turns on infrared LEDs"],
+    ["ring-outdoor-cam-2k", "Ring’s advice for glare at night"],
   ],
-  "outdoor-camera-diy-installation": ["ring-outdoor-cam-2k", "Ring’s battery camera steps"],
+  "outdoor-camera-diy-installation": [
+    ["ring-outdoor-cam-2k", "Ring’s battery camera steps"],
+    ["tapo-c500-outdoor-pan-tilt-security-camera", "Speed counts as well"],
+  ],
   "outdoor-motion-detector-mastery": [
-    "lepower-40w-hardwired-motion-sensor-security-light",
-    "Lights fitted with one switch on automatically",
+    [
+      "lepower-40w-hardwired-motion-sensor-security-light",
+      "Lights fitted with one switch on automatically",
+    ],
+    ["hmcity-120-led-solar-motion-sensor-lights", "PIR lights are easily set off"],
   ],
-  "ring-security-system-power": ["ring-alarm-contact-sensor-2nd-gen-2-pack", "contact sensor"],
-  "secure-your-home-checklist": ["kasa-smart-plug-hs103p2-wi-fi-outlet", "timers on lights"],
+  "ring-security-system-power": [
+    ["ring-alarm-contact-sensor-2nd-gen-2-pack", "contact sensor"],
+    ["ring-alarm-14-piece-kit", "The Base Station can sit"],
+  ],
+  "secure-your-home-checklist": [
+    ["kasa-smart-plug-hs103p2-wi-fi-outlet", "timers on lights"],
+    [
+      "philips-hue-white-a19-75w-smart-bulb-1100-lumen",
+      "the pattern isn’t obvious. Smart bulbs and plugs can do",
+    ],
+  ],
+  "security-benefits": [
+    ["ring-alarm-14-piece-kit", "With a Ring Alarm Kit"],
+    ["ring-alarm-pro", "Cellular backup"],
+  ],
   "security-camera-offline-fix": [
-    "blink-mini-indoor-smart-security-camera-with-alexa",
-    "The Blink Mini, Wired Floodlight",
+    ["blink-mini-indoor-smart-security-camera-with-alexa", "The Blink Mini, Wired Floodlight"],
+    [
+      "ring-battery-video-doorbell-hd-wireless-camera",
+      "If your battery doorbell keeps running flat, our",
+    ],
   ],
-  "smart-security-tips": [
-    "ring-battery-video-doorbell-hd-wireless-camera",
-    "A smart doorbell lets you see",
+  "security-cameras-evolution": [
+    ["ring-outdoor-cam-2k", "Ring’s range shows the trade-off"],
+    ["ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black", "For indoor cameras"],
   ],
-  "security-benefits": ["ring-alarm-14-piece-kit", "With a Ring Alarm Kit"],
+  "security-documentaries": [
+    ["kasa-smart-plug-hs103p2-wi-fi-outlet", "password, or set one lamp on a timer. Then use our"],
+    [
+      "ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black",
+      "have cameras indoors, our indoor camera privacy tips cover where",
+    ],
+  ],
   "security-integration-tips": [
-    "aeotec-smart-home-hub-for-smartthings",
-    "Samsung says SmartThings supports",
+    ["aeotec-smart-home-hub-for-smartthings", "Samsung says SmartThings supports"],
+    ["aqara-door-and-window-sensor-p2", "Matter is a common language"],
   ],
   "simple-and-effective-security": [
-    "ring-wired-doorbell-plus-with-2k-video",
-    "The Ring Wired Doorbell Plus",
+    ["ring-wired-doorbell-plus-with-2k-video", "The Ring Wired Doorbell Plus"],
+    [
+      "lepower-40w-hardwired-motion-sensor-security-light",
+      "same police page says motion-sensor floodlights and timer-controlled interior lights",
+    ],
   ],
   "simple-smart-security-diy": [
-    "google-nest-battery-doorbell-ivy-color",
-    "Nest Doorbell (battery)",
+    ["google-nest-battery-doorbell-ivy-color", "Nest Doorbell (battery)"],
+    ["ring-wired-doorbell-2k", "A wired doorbell takes power from your"],
   ],
-  "smart-home-gadgets-guide": ["philips-hue-bridge-for-smart-lighting-control", "Hue Bridge"],
-  "smart-home-security": ["ring-alarm-14-piece-kit", "Ring Alarm"],
-  "smart-home-security-64": ["ring-alarm-pro", "Ring Alarm Pro"],
+  "smart-home-gadgets-guide": [
+    ["philips-hue-bridge-for-smart-lighting-control", "Hue Bridge"],
+    [
+      "google-nest-smart-thermostat-programmable-wifi-charcoal",
+      "the wall. On the Nest Thermostat and the Nest Learning",
+    ],
+  ],
+  "smart-home-security": [
+    ["ring-alarm-14-piece-kit", "Ring Alarm"],
+    [
+      "ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black",
+      "at home, like an indoor camera you only check from",
+    ],
+  ],
+  "smart-home-security-64": [
+    ["ring-alarm-pro", "Ring Alarm Pro"],
+    ["simplisafe-5-piece-wireless-home-security-system", "comparing alarm kits"],
+  ],
   "smart-home-security-benefits": [
-    "ring-battery-video-doorbell-hd-wireless-camera",
-    "One popular option is a smart doorbell",
+    ["ring-battery-video-doorbell-hd-wireless-camera", "One popular option is a smart doorbell"],
+    [
+      "aeotec-smartthings-zigbee-motion-sensor",
+      "a few minutes. With motion sensors, security cameras, and",
+    ],
   ],
-  "smart-home-security-gear": ["google-nest-battery-doorbell-ivy-color", "Nest Doorbell (battery)"],
-  "smart-home-security-mastery": ["ring-alarm-14-piece-kit", "Ring Alarm"],
+  "smart-home-security-devices": [
+    [
+      "schlage-encode-smart-wi-fi-deadbolt-century-trim",
+      "check your camera or lock while you’re out",
+    ],
+    ["ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black", "indoor camera privacy tips"],
+  ],
+  "smart-home-security-gear": [
+    ["google-nest-battery-doorbell-ivy-color", "Nest Doorbell (battery)"],
+    [
+      "ring-battery-video-doorbell-hd-wireless-camera",
+      "A video doorbell puts a camera at the bell push",
+    ],
+  ],
+  "smart-home-security-mastery": [
+    ["ring-alarm-14-piece-kit", "Ring Alarm"],
+    ["yolink-door-and-window-sensor-kit-4-pack-with-hub", "Contact sensors go on doors and"],
+  ],
   "smart-home-security-tips": [
-    "aeotec-smartthings-zigbee-motion-sensor",
-    "motion sensors are best in rooms",
+    ["aeotec-smartthings-zigbee-motion-sensor", "motion sensors are best in rooms"],
+    [
+      "yolink-door-and-window-sensor-kit-4-pack-with-hub",
+      "locks and motion and contact sensors, but cameras aren’t",
+    ],
   ],
   "smart-lock-options-unlocked": [
-    "schlage-encode-smart-wi-fi-deadbolt-century-trim",
-    "Schlage Encode",
+    ["schlage-encode-smart-wi-fi-deadbolt-century-trim", "Schlage Encode"],
+    ["eufy-smart-lock-c220-fingerprint-deadbolt", "Built-in Wi-Fi. The August Wi-Fi Smart Lock"],
   ],
   "smart-locks-fingerprint-vs-facial": [
-    "wyze-auto-lock-bolt-v2-fingerprint-smart-deadbolt",
-    "one entry method that doesn’t need the scanner",
+    [
+      "wyze-auto-lock-bolt-v2-fingerprint-smart-deadbolt",
+      "one entry method that doesn’t need the scanner",
+    ],
+    ["eufy-smart-lock-c220-fingerprint-deadbolt", "On fingerprint locks, eufy lists a"],
   ],
-  "smart-security-benefits": ["schlage-encode-smart-wi-fi-deadbolt-century-trim", "Schlage’s app"],
+  "smart-security-benefits": [
+    ["schlage-encode-smart-wi-fi-deadbolt-century-trim", "Schlage’s app"],
+    ["kasa-kl110-dimmable-wi-fi-smart-light-bulb", "If you use smart bulbs on a schedule"],
+  ],
+  "smart-security-tips": [
+    ["ring-battery-video-doorbell-hd-wireless-camera", "A smart doorbell lets you see"],
+    ["first-alert-battery-smoke-co-alarm", "They can alert you to break-ins, smoke"],
+  ],
   "solar-security-boost-lights": [
-    "hmcity-120-led-solar-motion-sensor-lights",
-    "Solar lights are easy to install",
+    ["hmcity-120-led-solar-motion-sensor-lights", "Solar lights are easy to install"],
+    ["mihani-solar-motion-sensor-flood-lights-2-pack", "lights even come with motion sensors"],
   ],
   "step-by-step-guide-how-to-install-your-home-security-system": [
-    "simplisafe-entry-sensor-4-pack",
-    "An entry sensor",
+    ["simplisafe-entry-sensor-4-pack", "An entry sensor"],
+    [
+      "simplisafe-5-piece-wireless-home-security-system",
+      "For placement, SimpliSafe’s base station guide gives three rules:",
+    ],
   ],
   "step-by-step-guide-to-installing-your-video-doorbell": [
-    "ring-wired-doorbell-2k",
-    "check your current doorbell setup",
+    ["ring-wired-doorbell-2k", "check your current doorbell setup"],
+    [
+      "ring-battery-video-doorbell-hd-wireless-camera",
+      "monitor your video doorbell for any issues",
+    ],
   ],
   "top-10-outdoor-motion-sensors": [
-    "philips-hue-bridge-for-smart-lighting-control",
-    "for the outdoor sensor a bridge",
+    ["philips-hue-bridge-for-smart-lighting-control", "for the outdoor sensor a bridge"],
+    [
+      "lepower-40w-hardwired-motion-sensor-security-light",
+      "security lighting such as motion-sensor floodlights creates the impression of",
+    ],
   ],
   "top-5-best-video-doorbells-for-2024": [
-    "arlo-2nd-gen-2k-video-doorbell-battery-wired",
-    "Arlo Video Doorbell",
+    ["arlo-2nd-gen-2k-video-doorbell-battery-wired", "Arlo Video Doorbell"],
+    [
+      "ring-wired-doorbell-pro-4k-video-with-zoom",
+      "check. Ring’s Wired Doorbell 4K Pro and Wired Doorbell 2K",
+    ],
+  ],
+  "travel-security-solutions-simplified": [
+    ["kasa-smart-plug-hs103p2-wi-fi-outlet", "Put lamps on timer plugs"],
+    ["ring-battery-video-doorbell-hd-wireless-camera", "the charging trade-off"],
+  ],
+  "trusted-smart-home-cameras": [
+    ["ring-outdoor-cam-2k", "the more practical"],
+    ["wyze-cam-v4-2-5k-indoor-outdoor-security-camera", "Check the spec sheet for three things"],
   ],
   "understanding-the-basics-of-security-system-installation": [
-    "simplisafe-entry-sensor-4-pack",
-    "SimpliSafe’s entry sensors attach",
+    ["simplisafe-entry-sensor-4-pack", "SimpliSafe’s entry sensors attach"],
+    [
+      "aeotec-smartthings-zigbee-motion-sensor",
+      "says its PIR (heat-based) motion sensor is more sensitive to",
+    ],
   ],
   "upgrade-your-security": [
-    "schlage-encode-smart-wi-fi-deadbolt-century-trim",
-    "Don’t forget about smart locks",
+    ["schlage-encode-smart-wi-fi-deadbolt-century-trim", "Don’t forget about smart locks"],
+    ["eufy-security-5-piece-home-alarm-kit", "consider a smart alarm system"],
   ],
   "value-home-security-benefits": [
-    "simplisafe-5-piece-wireless-home-security-system",
-    "SimpliSafe prices its plans",
+    ["simplisafe-5-piece-wireless-home-security-system", "SimpliSafe prices its plans"],
+    [
+      "ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black",
+      "the first place. Keep indoor cameras out of bedrooms and",
+    ],
   ],
   "video-doorbell-comparison-find-your-perfect-match": [
-    "arlo-2nd-gen-2k-video-doorbell-battery-wired",
-    "Arlo Video Doorbell 2K",
+    ["arlo-2nd-gen-2k-video-doorbell-battery-wired", "Arlo Video Doorbell 2K"],
+    [
+      "ring-battery-video-doorbell-hd-wireless-camera",
+      "The Ring Battery Doorbell costs about twice as",
+    ],
   ],
   "video-doorbell-features-explained": [
-    "google-nest-battery-doorbell-ivy-color",
-    "Nest Doorbell (battery)",
+    ["google-nest-battery-doorbell-ivy-color", "Nest Doorbell (battery)"],
+    [
+      "ring-wired-doorbell-plus-with-2k-video",
+      "the transformer matches. Ring’s Wired Doorbell Plus, Pro, 2K Plus",
+    ],
   ],
   "wifi-smart-bulb-mechanics": [
-    "kasa-kl125-multicolor-wi-fi-smart-bulb-4-pack",
-    "TP-Link’s Kasa setup guide",
+    ["kasa-kl125-multicolor-wi-fi-smart-bulb-4-pack", "TP-Link’s Kasa setup guide"],
+    [
+      "philips-hue-bridge-for-smart-lighting-control",
+      "to 10 lights.\nStandard Hue Bridge: up to 50",
+    ],
   ],
-  "wifi-vs-wired-automation": ["ring-alarm-pro", "Ring Alarm Pro"],
+  "wifi-vs-wired-automation": [
+    ["ring-alarm-pro", "Ring Alarm Pro"],
+    [
+      "philips-hue-bridge-for-smart-lighting-control",
+      "shows the pattern. The Hue Bridge has no Wi-Fi of",
+    ],
+  ],
   "wired-vs-battery-video-doorbells": [
-    "google-nest-battery-doorbell-ivy-color",
-    "Nest Doorbell (battery)",
+    ["google-nest-battery-doorbell-ivy-color", "Nest Doorbell (battery)"],
+    [
+      "ring-wired-doorbell-pro-4k-video-with-zoom",
+      "the non-PoE Wired Doorbell 4K Pro, aren’t compatible with",
+    ],
   ],
   "wireless-camera-selection-tips": [
-    "ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black",
-    "Ring Indoor Cam (2nd Gen)",
+    ["ring-indoor-cam-2nd-gen-2023-release-1080p-hd-video-black", "Ring Indoor Cam (2nd Gen)"],
+    [
+      "kasa-ec70-1080p-pan-tilt-indoor-camera",
+      "Reolink E1 Pro (inexpensive, pan-and-tilt): excellent for video",
+    ],
   ],
-  "wireless-home-security-guide": ["ring-alarm-pro", "Ring Alarm Pro"],
+  "wireless-home-security-guide": [
+    ["ring-alarm-pro", "Ring Alarm Pro"],
+    [
+      "yolink-door-and-window-sensor-kit-4-pack-with-hub",
+      "devices as you go. Contact sensors go on doors or",
+    ],
+  ],
 };
 
 export interface ArticleProduct {
@@ -225,19 +413,20 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
-export async function placeArticleProduct(article: string, html: string) {
+export async function placeArticleProducts(article: string, html: string) {
   const reviewed = placements[article];
   // Unreviewed articles qualify when they name a catalog product in full.
   // Match the longest title first so a specific variant takes priority.
-  const candidates = reviewed
-    ? [reviewed]
-    : getCatalog()
-        .products.filter((p) => p.title.trim().split(/\s+/).length >= 3)
-        .map((p): [string, string] => [p.slug, p.title])
-        .sort((a, b) => b[1].length - a[1].length);
+  const candidates =
+    reviewed ??
+    getCatalog()
+      .products.filter((p) => p.title.trim().split(/\s+/).length >= 3)
+      .map((p): [string, string] => [p.slug, p.title])
+      .sort((a, b) => b[1].length - a[1].length);
 
   const { childNodes } = parseFragment(html, { sourceCodeLocationInfo: true });
   const blocks = childNodes.filter((node) => "tagName" in node);
+  const matches: { at: number; product: ArticleProduct }[] = [];
   for (const [index, block] of blocks.entries()) {
     const prose = visibleText(block).trim();
     const text = normalize(prose);
@@ -252,7 +441,12 @@ export async function placeArticleProduct(article: string, html: string) {
     const next = blocks[index + 1];
     const end = prose.endsWith(":") && next && ["ol", "ul"].includes(next.tagName) ? next : block;
     const at = end.sourceCodeLocation?.endOffset;
-    if (at === undefined || (prose.endsWith(":") && end === block)) continue;
+    if (
+      at === undefined ||
+      matches.some((m) => m.at === at) ||
+      (prose.endsWith(":") && end === block)
+    )
+      continue;
     for (const [slug, phrase] of candidates) {
       if (!` ${text} `.includes(` ${normalize(phrase)} `)) continue;
       const product = await db
@@ -274,10 +468,19 @@ export async function placeArticleProduct(article: string, html: string) {
         !url.searchParams.get("tag")
       )
         continue;
-      return { html: html.slice(0, at) + productSlot + html.slice(at), product };
+      if (matches.some((m) => m.product.asin === product.asin)) continue;
+      matches.push({ at, product });
+      break;
     }
+    if (matches.length === 2) break;
   }
-  return { html };
+  return {
+    html: matches.reduceRight(
+      (body, { at }) => body.slice(0, at) + productSlot + body.slice(at),
+      html,
+    ),
+    products: matches.map(({ product }) => product),
+  };
 }
 
 interface SidebarProduct {
@@ -292,10 +495,11 @@ interface SidebarProduct {
 export async function relatedArticleProducts(
   category: Category,
   subject: string,
-  featured?: ArticleProduct,
+  inlineProducts: ArticleProduct[],
 ) {
   // Broad editorial topics (such as Home Automation) also contain guides
   // specifically about cameras, locks or doorbells.
+  const [featured] = inlineProducts;
   const shops = new Set(topicHubs[category].shop);
   if (!featured) {
     if (/\bdoorbells?\b/i.test(subject)) shops.add("smart-doorbells-9");
@@ -346,7 +550,8 @@ export async function relatedArticleProducts(
 
   const selected = new Map<string, SidebarProduct>();
   for (const { product } of ranked) {
-    if (product.title !== featured?.title) selected.set(product.slug, product);
+    if (!inlineProducts.some((item) => item.title === product.title))
+      selected.set(product.slug, product);
     if (selected.size === 3) break;
   }
   return [...selected.values()];
