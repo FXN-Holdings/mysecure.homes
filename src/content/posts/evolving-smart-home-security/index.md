@@ -1,8 +1,8 @@
 ---
 seo:
-  title: "How Smart Home Security Evolved: Cloud Cameras to Matter"
+  title: 'How Smart Home Security Evolved: Cloud Cameras to Matter'
   canonical: https://mysecure.homes/articles/evolving-smart-home-security
-  description: "Follow three milestones in smart home security and what they mean for buyers choosing devices, recording services and compatible home controllers."
+  description: Follow three milestones in smart home security and what they mean for buyers choosing devices, recording services and compatible home controllers.
 date: '2026-08-15'
 tags: []
 cover:
@@ -13,11 +13,11 @@ cover:
   creditUrl: https://mysecure.homes/articles/evolving-smart-home-security
   creditName: mysecure.homes
 draft: false
-title: "How Smart Home Security Evolved: Cloud Cameras to Matter"
+title: 'How Smart Home Security Evolved: Cloud Cameras to Matter'
 author:
   name: Kritin Curtis
   role: Editor
-excerpt: "Follow three milestones in smart home security and what they mean for buyers choosing devices, recording services and compatible home controllers."
+excerpt: Follow three milestones in smart home security and what they mean for buyers choosing devices, recording services and compatible home controllers.
 category: Indoor Security
 trending: false
 ---

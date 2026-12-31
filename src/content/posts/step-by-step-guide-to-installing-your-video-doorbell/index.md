@@ -1,8 +1,8 @@
 ---
 seo:
-  title: "How to Install a Video Doorbell and Test the Chime"
+  title: How to Install a Video Doorbell and Test the Chime
   canonical: https://mysecure.homes/articles/step-by-step-guide-to-installing-your-video-doorbell
-  description: "Check doorbell power and chime compatibility, preview the camera angle before mounting, and troubleshoot a silent chime separately from a missed phone alert."
+  description: Check doorbell power and chime compatibility, preview the camera angle before mounting, and troubleshoot a silent chime separately from a missed phone alert.
 date: '2024-06-14'
 tags: []
 cover:
@@ -13,11 +13,11 @@ cover:
   creditUrl: https://mysecure.homes/articles/step-by-step-guide-to-installing-your-video-doorbell
   creditName: mysecure.homes
 draft: false
-title: "How to Install a Video Doorbell and Test the Chime"
+title: How to Install a Video Doorbell and Test the Chime
 author:
   name: Kritin Curtis
   role: Editor
-excerpt: "Check doorbell power and chime compatibility, preview the camera angle before mounting, and troubleshoot a silent chime separately from a missed phone alert."
+excerpt: Check doorbell power and chime compatibility, preview the camera angle before mounting, and troubleshoot a silent chime separately from a missed phone alert.
 category: Doorbell Cameras
 trending: false
 ---

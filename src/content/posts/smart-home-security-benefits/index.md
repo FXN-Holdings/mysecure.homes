@@ -1,8 +1,8 @@
 ---
 seo:
-  title: "Smart Home Security Benefits: Alerts, Access and Recordings"
+  title: 'Smart Home Security Benefits: Alerts, Access and Recordings'
   canonical: https://mysecure.homes/articles/smart-home-security-benefits
-  description: "See which home security features help with missed deliveries, guest access and travel. Check subscription, internet and power dependencies before relying on them."
+  description: See which home security features help with missed deliveries, guest access and travel. Check subscription, internet and power dependencies before relying on them.
 date: '2026-08-22'
 tags: []
 cover:
@@ -13,11 +13,11 @@ cover:
   creditUrl: https://mysecure.homes/articles/smart-home-security-benefits
   creditName: mysecure.homes
 draft: false
-title: "Smart Home Security Benefits: Alerts, Access and Recordings"
+title: 'Smart Home Security Benefits: Alerts, Access and Recordings'
 author:
   name: Kritin Curtis
   role: Editor
-excerpt: "See which home security features help with missed deliveries, guest access and travel. Check subscription, internet and power dependencies before relying on them."
+excerpt: See which home security features help with missed deliveries, guest access and travel. Check subscription, internet and power dependencies before relying on them.
 category: Home Security Systems
 trending: false
 ---

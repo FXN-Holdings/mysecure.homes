@@ -1,8 +1,8 @@
 ---
 seo:
-  title: "How to Upgrade an Existing Home Security System"
+  title: How to Upgrade an Existing Home Security System
   canonical: https://mysecure.homes/articles/upgrade-your-security
-  description: "Audit the equipment you already own, identify a missed event, and choose a compatible upgrade. Use a before-and-after test to decide whether it helped."
+  description: Audit the equipment you already own, identify a missed event, and choose a compatible upgrade. Use a before-and-after test to decide whether it helped.
 date: '2026-09-23'
 tags: []
 cover:
@@ -13,11 +13,11 @@ cover:
   creditUrl: https://mysecure.homes/articles/upgrade-your-security
   creditName: mysecure.homes
 draft: false
-title: "How to Upgrade an Existing Home Security System"
+title: How to Upgrade an Existing Home Security System
 author:
   name: Kritin Curtis
   role: Editor
-excerpt: "Audit the equipment you already own, identify a missed event, and choose a compatible upgrade. Use a before-and-after test to decide whether it helped."
+excerpt: Audit the equipment you already own, identify a missed event, and choose a compatible upgrade. Use a before-and-after test to decide whether it helped.
 category: Smart Home Technology
 trending: false
 ---

@@ -1,8 +1,8 @@
 ---
 seo:
-  title: "Solar Security Lights: Placement, Runtime and Motion Tests"
+  title: 'Solar Security Lights: Placement, Runtime and Motion Tests'
   canonical: https://mysecure.homes/articles/solar-security-boost-lights
-  description: "Work out whether a solar motion light suits your path or doorway. Check shade, compare lighting modes and test the beam and sensor after dark."
+  description: Work out whether a solar motion light suits your path or doorway. Check shade, compare lighting modes and test the beam and sensor after dark.
 date: '2024-06-21'
 tags: []
 cover:
@@ -11,11 +11,11 @@ cover:
   creditUrl: https://mysecure.homes/articles/solar-security-boost-lights
   creditName: mysecure.homes
 draft: false
-title: "Solar Security Lights: Placement, Runtime and Motion Tests"
+title: 'Solar Security Lights: Placement, Runtime and Motion Tests'
 author:
   name: Kritin Curtis
   role: Editor
-excerpt: "Work out whether a solar motion light suits your path or doorway. Check shade, compare lighting modes and test the beam and sensor after dark."
+excerpt: Work out whether a solar motion light suits your path or doorway. Check shade, compare lighting modes and test the beam and sensor after dark.
 category: Outdoor Security
 trending: false
 ---

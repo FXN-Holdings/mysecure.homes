@@ -1,8 +1,8 @@
 ---
 seo:
-  title: "Smart Home Security Tips for First-Time Buyers"
+  title: Smart Home Security Tips for First-Time Buyers
   canonical: https://mysecure.homes/articles/smart-security-tips
-  description: "Choose your first home security device by matching a household need to a sensor, doorbell or lock. Compare setup costs and test it during the return period."
+  description: Choose your first home security device by matching a household need to a sensor, doorbell or lock. Compare setup costs and test it during the return period.
 date: '2026-09-23'
 tags: []
 cover:
@@ -13,11 +13,11 @@ cover:
   creditUrl: https://mysecure.homes/articles/smart-security-tips
   creditName: mysecure.homes
 draft: false
-title: "Smart Home Security Tips for First-Time Buyers"
+title: Smart Home Security Tips for First-Time Buyers
 author:
   name: Kritin Curtis
   role: Editor
-excerpt: "Choose your first home security device by matching a household need to a sensor, doorbell or lock. Compare setup costs and test it during the return period."
+excerpt: Choose your first home security device by matching a household need to a sensor, doorbell or lock. Compare setup costs and test it during the return period.
 category: Home Automation
 trending: false
 ---
