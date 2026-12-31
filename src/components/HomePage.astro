@@ -10,9 +10,6 @@ import cameraCover from "@/content/posts/home-security-camera-placement/cover.jp
 import doorbellCover from "@/content/posts/wired-vs-battery-video-doorbells/cover.jpg";
 import storageCover from "@/content/posts/best-local-storage-for-ip-cameras/cover.jpg";
 
-interface Props { preview?: boolean }
-const { preview = false } = Astro.props;
-
 const posts = visiblePosts(await getCollection("posts"));
 const guides = [
   { title: "Where should the camera go?", image: cameraCover, slug: "home-security-camera-placement", link: "Plan your camera placement", text: "Pick the view you need before you pick a camera. A wide shot can show someone crossing the driveway while a closer view can help you see who is at the door. Check both views after dark." },
@@ -26,7 +23,7 @@ const categories = [
   ["Door and window sensors", "door-window-sensors", "Frame clearance, hub and alert delivery"],
 ];
 ---
-<BaseLayout title="Smart Home Security Guides & Product Comparisons" description="Plan your home security setup, compare cameras, doorbells and locks, and troubleshoot motion alerts, camera storage and Wi-Fi before you buy." noindex={preview}>
+<BaseLayout title="Smart Home Security Guides & Product Comparisons" description="Plan your home security setup, compare cameras, doorbells and locks, and troubleshoot motion alerts, camera storage and Wi-Fi before you buy.">
   <SiteHeader posts={posts} />
   <main id="content" class="home">
     <section class="hero">

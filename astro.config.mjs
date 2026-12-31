@@ -88,7 +88,7 @@ export default defineConfig({
         ...productCategories.map((c) => `/categories/${c.slug}`),
         ...pagedLists,
       ].map((path) => siteConfig.siteUrl + path),
-      // Leave out pages that are noindex: the draft home page, the search page and empty article topics.
+      // Exclude the retired preview, the search page and empty article topics.
       filter: (page) =>
         !page.endsWith("/new-home") &&
         !page.endsWith("/search") &&
@@ -142,6 +142,7 @@ export default defineConfig({
     "/products/midea-u-shaped-smart-inverter-window-ac": { status: 301, destination: "/brands/midea" },
     "/products/smart-fingerprint-bluetooth-padlock-water-resistant-blue": { status: 301, destination: "/categories/biometric-locks" },
     "/brands/megafeis": { status: 301, destination: "/categories/biometric-locks" },
+    "/new-home": { status: 301, destination: "/" },
     "/newsletter": "/",
     "/special-offers": "/",
   },

@@ -1,7 +1,7 @@
 // Top-level pages and section indexes, found from the route files. The footer and the sitemap page
 // (/site-map) both list them, so a new page shows up in both by itself.
 const routeFiles = Object.keys(import.meta.glob(["/src/pages/*.astro", "/src/pages/*/index.astro"]));
-const skip = new Set(["index", "404", "new-home"]);
+const skip = new Set(["index", "404"]);
 const labelFor: Record<string, string> = {
   categories: "Product categories",
   "all-products": "All products",
