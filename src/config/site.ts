@@ -14,7 +14,7 @@ export const siteConfig = {
   email: "editorial@mysecure.homes",
   language: "en",
   locale: "en_US",
-  socialImage: "/og-image.png",
+  socialImage: "/og-image.png?v=2",
   newsletter: {
     action: "",
     method: "post",
