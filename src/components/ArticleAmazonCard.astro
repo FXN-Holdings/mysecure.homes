@@ -1,0 +1,153 @@
+---
+import type { ArticleProduct } from "@/lib/article-products";
+import { productImage } from "@/lib/product-image";
+
+interface Props {
+  product: ArticleProduct;
+}
+const { product } = Astro.props;
+let features: string[] = [];
+try {
+  const values: unknown = JSON.parse(product.highlights || "[]");
+  if (Array.isArray(values)) {
+    features = values.filter(
+      (v): v is string =>
+        typeof v === "string" && v.length > 0 && v.length <= 200 && !/\$|\bprice\b/i.test(v),
+    );
+  }
+} catch {
+  /* A catalog listing can omit structured highlights. */
+}
+const detail = features.find((v) =>
+  /requir|sold separately|compatib|only|batter|powered|microSD|wired|bridge|hub/i.test(v),
+);
+const featuresToShow = features.filter((v) => v !== detail).slice(0, 2);
+---
+
+<aside class="amazon-card" aria-label={`Product featured in this section: ${product.title}`}>
+  <header>
+    {
+      product.image_url && (
+        <img
+          src={productImage(product.image_url, 240)}
+          width="96"
+          height="96"
+          loading="lazy"
+          decoding="async"
+          alt=""
+        />
+      )
+    }
+    <div><span class="eyebrow">Product spotlight</span><p class="name">{product.title}</p></div>
+  </header>
+  {
+    (featuresToShow.length > 0 || detail) && (
+      <div class="details">
+        {featuresToShow.length > 0 && (
+          <div>
+            <strong>Key features</strong>
+            {featuresToShow.map((s) => (
+              <p>{s}</p>
+            ))}
+          </div>
+        )}
+        {detail && (
+          <div>
+            <strong>Worth knowing</strong>
+            <p>{detail}</p>
+          </div>
+        )}
+      </div>
+    )
+  }
+  <footer>
+    <small>As an Amazon Associate, we earn from qualifying purchases.</small>
+    <a
+      class="norewrite"
+      href={product.url}
+      rel="sponsored nofollow noopener"
+      target="_blank"
+      aria-label={`Check price on Amazon for ${product.title} (opens in a new tab)`}
+      >Check price on Amazon <span aria-hidden="true">↗</span></a
+    >
+  </footer>
+</aside>
+<style>
+  .amazon-card {
+    margin: 2rem 0;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--background);
+    overflow: hidden;
+  }
+  header,
+  footer,
+  .details {
+    padding: 1.1rem 1.25rem;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--muted);
+  }
+  .amazon-card header img {
+    width: clamp(4rem, 15vw, 6rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: white;
+    border-radius: 0.4rem;
+    margin: 0;
+  }
+  .eyebrow {
+    font: 700 0.72rem/1.5 var(--font-sans, sans-serif);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .amazon-card .name {
+    margin: 0.2rem 0 0;
+    font-size: 1.2rem;
+    font-weight: 750;
+    line-height: 1.3;
+  }
+  .details {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+  .amazon-card .details p {
+    font-size: 0.94rem;
+    margin: 0.35rem 0 0;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  small {
+    max-width: 34ch;
+    line-height: 1.45;
+  }
+  .amazon-card footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--foreground);
+    color: var(--background);
+    border-radius: 0.4rem;
+    padding: 0.6rem 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .amazon-card footer a:hover {
+    text-decoration: underline;
+  }
+  .amazon-card footer a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+</style>

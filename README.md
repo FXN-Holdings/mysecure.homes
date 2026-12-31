@@ -154,6 +154,13 @@ class protects Amazon, eBay, Walmart and non-sponsored links. Other retailers
 are eligible for conversion on click. Do not also wrap these URLs on the server.
 Run `node --test tests/affiliate.test.mjs` with Node 24 to check exclusions.
 
+## Amazon cards in articles
+
+The article build inserts at most one card after a matching passage. Reviewed placements in
+`src/lib/article-products.ts` pair an article and phrase with a catalog product slug. New articles
+can also match a full catalog product name. Cards require a direct Amazon US affiliate link for
+the product’s ASIN. The card uses catalog highlights and leaves current pricing to Amazon.
+
 ## Ads and analytics
 
 Analytics and the AdSense publisher ID are configured in `src/config/ads.ts`. AdSense loads on

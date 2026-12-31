@@ -1,4 +1,6 @@
 ---
+import ArticleAmazonCard from "@/components/ArticleAmazonCard.astro";
+import { placeArticleProduct, productSlot } from "@/lib/article-products";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { Image, getImage } from "astro:assets";
 import { getCollection } from "astro:content";
@@ -57,7 +59,8 @@ const {
   rest: rawRest,
   toc,
 } = splitForToc(wrapTables(articleHtml));
-const restWithoutAds = rawRest.replace(
+const { html: productHtml, product } = await placeArticleProduct(postSlug(post), rawRest);
+const restWithoutAds = productHtml.replace(
   /(<h[2-6][^>]*>)\s*(?:FAQs?|Frequently Asked Questions)\s*(<\/h[2-6]>)/gi,
   "$1FAQs$2",
 );
@@ -75,6 +78,7 @@ const rest =
         `<aside class="article-ad" aria-label="Advertisements"><span class="article-ad-label">Advertisements</span>${adUnit}</aside>`,
       )
     : restWithoutAds;
+const [beforeProduct, afterProduct] = rest.split(productSlot);
 const related = getRelated(allPosts, post, 4);
 const latestGuides = visiblePosts(allPosts)
   .filter((item) => item.id !== post.id)
@@ -347,7 +351,11 @@ const tocFiltered = toc.filter(
                 )
               }
 
-              <div class="article-body" set:html={rest} />
+              <div class="article-body">
+                <Fragment set:html={beforeProduct} />
+                {product && <ArticleAmazonCard product={product} />}
+                {afterProduct && <Fragment set:html={afterProduct} />}
+              </div>
 
               {
                 (previousPost || nextPost) && (
