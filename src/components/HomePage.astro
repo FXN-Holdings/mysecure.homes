@@ -1,0 +1,161 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import SiteHeader from "@/components/SiteHeader.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { visiblePosts } from "@/lib/posts";
+import entryPhoto from "@/assets/preview-entry.webp";
+import cameraCover from "@/content/posts/home-security-camera-placement/cover.jpg";
+import doorbellCover from "@/content/posts/wired-vs-battery-video-doorbells/cover.jpg";
+import storageCover from "@/content/posts/best-local-storage-for-ip-cameras/cover.jpg";
+
+interface Props { preview?: boolean }
+const { preview = false } = Astro.props;
+
+const posts = visiblePosts(await getCollection("posts"));
+const guides = [
+  { title: "Where should the camera go?", image: cameraCover, slug: "home-security-camera-placement", link: "Plan your camera placement", text: "Pick the view you need before you pick a camera. A wide shot can show someone crossing the driveway while a closer view can help you see who is at the door. Check both views after dark." },
+  { title: "Wired or battery doorbell?", image: doorbellCover, slug: "wired-vs-battery-video-doorbells", link: "Compare doorbell power options", text: "Existing doorbell wires are only the first clue. Check the model’s power and chime requirements. For a battery doorbell, think about how often you pass the front door and how easily you can reach the battery to recharge it." },
+  { title: "Where will the footage go?", image: storageCover, slug: "best-local-storage-for-ip-cameras", link: "Compare camera storage options", text: "A card in the camera, a hub indoors and a cloud plan each put your clips somewhere different. Decide who needs playback access, how long you need recordings and what you could retrieve if the camera went missing." },
+];
+const categories = [
+  ["Video doorbells", "smart-doorbells-9", "Power supply, chime and recording plan"],
+  ["Outdoor cameras", "outdoor-cameras", "Mounting position, night view and storage"],
+  ["Smart locks", "smart-locks-and-entry", "Door fit, guest codes and backup entry"],
+  ["Door and window sensors", "door-window-sensors", "Frame clearance, hub and alert delivery"],
+];
+---
+<BaseLayout title="Smart Home Security Guides & Product Comparisons" description="Plan your home security setup, compare cameras, doorbells and locks, and troubleshoot motion alerts, camera storage and Wi-Fi before you buy." noindex={preview}>
+  <SiteHeader posts={posts} />
+  <main id="content" class="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>A field guide to home security.</h1>
+        <p>Check your doors, windows and sensors before buying another device.</p>
+        <a class="primary" href="/articles/secure-your-home-checklist">Open the home security checklist</a>
+      </div>
+      <Image src={entryPhoto} alt="Video doorbell mounted beside a sunlit terracotta front door" widths={[480, 800, 1200]} sizes="(min-width: 760px) 54vw, 94vw" format="webp" loading="eager" fetchpriority="high" class="hero-image" />
+    </section>
+    <nav class="contents" aria-label="On this page">
+      <a href="#plan-heading">Buying guides</a>
+      <a href="#compare-heading">Equipment comparisons</a>
+      <a href="#fix-heading">Troubleshooting</a>
+    </nav>
+
+    <section class="mission" aria-labelledby="mission-heading">
+      <div>
+        <h2 id="mission-heading">About MySecure.Homes</h2>
+        <p>We help homeowners and renters decide what their home needs before spending money on security equipment. Sometimes a better camera angle solves the problem. Sometimes the deciding factor is whether a doorbell fits the wiring you already have.</p>
+      </div>
+      <div class="services">
+        <h3>Practical setup guides</h3>
+        <p>Use our <a href="/articles">home security guides</a> to plan camera placement, choose how to store recordings and work through problems such as missed alerts.</p>
+        <h3>Retailer price comparisons</h3>
+        <p>Find a model in our <a href="/all-products">product catalog</a> to see its features and available retailer offers. Check the bundle and final price at the store, where you complete your purchase.</p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="plan-heading">
+      <h2 id="plan-heading">Before you buy a camera or doorbell</h2>
+      <div class="guides">
+        {guides.map(guide => <article>
+          <Image src={guide.image} alt="" widths={[360, 560, 800]} sizes="(min-width: 760px) 33vw, 94vw" format="webp" loading="lazy" />
+          <h3>{guide.title}</h3><p>{guide.text}</p>
+          <a href={`/articles/${guide.slug}`}>{guide.link}</a>
+        </article>)}
+      </div>
+    </section>
+
+    <section class="block compare" aria-labelledby="compare-heading">
+      <div><h2 id="compare-heading">Compare security equipment</h2>
+        <p>Start with the feature your home needs. When two models look alike, check what comes in the box and whether recording or remote access carries a recurring fee.</p>
+        <a href="/all-products">Browse the product catalog</a>
+      </div>
+      <ul>{categories.map(([name, slug, detail]) => <li><a href={`/categories/${slug}`}>{name}</a><span>{detail}</span></li>)}</ul>
+    </section>
+
+    <section class="block help" aria-labelledby="fix-heading">
+      <h2 id="fix-heading">Troubleshoot your setup</h2>
+      <div class="answers">
+        <details><summary>My doorbell flags every passing car</summary><p>Compare the motion zone with the pavement and road in the live view. The guide walks through adjusting zones and sensitivity, then testing with someone approaching the door.</p><a href="/articles/fix-motion-alerts-now">Adjust doorbell motion alerts</a></details>
+        <details><summary>My security camera keeps going offline</summary><p>Check whether one camera dropped or every device lost its connection. That distinction helps you decide whether to start at the camera, its power supply or your router.</p><a href="/articles/security-camera-offline-fix">Diagnose a camera connection</a></details>
+        <details><summary>Who can see my indoor camera?</summary><p>Review shared accounts, recording schedules and where the lens points. The privacy guide covers the choices that matter when family or guests are at home.</p><a href="/articles/indoor-camera-privacy-tips">Review camera privacy settings</a></details>
+      </div>
+      <a href="/articles">Explore all home security guides</a>
+    </section>
+    <aside class="desk"><h2>How this site is funded</h2><p>We may earn a commission when you buy through a link.</p><a href="/about">How we research products</a> <a href="/affiliate-disclosure">Affiliate disclosure</a></aside>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+<style>
+  :global(:root) { --header-height: 4rem; }
+  :global(.site-header-main) { height: var(--header-height); }
+  .home {
+    width: min(100% - 2rem, 77rem);
+    margin: 1rem auto 4rem;
+    color: var(--foreground);
+  }
+  .hero {
+    min-height: 600px;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    background: #e6eccd;
+    color: #223a2e;
+  }
+  .hero-copy { align-self: center; padding: clamp(1.5rem, 3vw, 2.75rem); }
+  .hero-image { align-self: stretch; width: 100%; height: 0; min-height: 100%; object-fit: cover; object-position: 60% 48%; }
+  h1,h2,h3 { letter-spacing: -.035em; text-wrap: balance; }
+  h1,h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+  h1 { font-size: clamp(2.55rem, 4.5vw, 4.3rem); line-height: 1; max-width: 15ch; }
+  h2 { font-size: clamp(2.2rem, 3.7vw, 3.7rem); line-height: 1.04; }
+  h3 { font-size: 1.55rem; line-height: 1.13; font-weight: 650; }
+  .home p { max-width: 62ch; line-height: 1.62; margin: .9rem 0 1.15rem; }
+  .hero-copy p { max-width: 36ch; margin: .85rem 0 1rem; }
+  .home a { font-weight: 650; text-decoration: underline; text-underline-offset: .24em; }
+  .home a:hover { text-decoration-thickness: 2px; }
+  .home :is(a,summary):focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  .hero .primary { display: inline-block; padding: .86rem 1.2rem; background: #203b30; color: white; text-decoration: none; border-radius: .25rem; }
+  .hero h1,.compare h2 { color: inherit; }
+  .hero .primary:focus-visible { outline-color: #223a2e; }
+  .hero .primary:hover { background: #324e40; }
+  .contents { display: flex; flex-wrap: wrap; gap: .4rem 2.1rem; padding: .85rem 0; border-bottom: 1px solid var(--border); }
+  .contents a { padding: .4rem 0; font-size: .95rem; }
+  .mission { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem clamp(2rem, 6vw, 5.5rem); padding: clamp(2rem, 4vw, 3.5rem) 0; border-bottom: 1px solid var(--border); }
+  .mission h2 { font-size: clamp(2rem, 3.2vw, 3rem); }
+  .services h3 { font-size: 1.18rem; }
+  .services p { margin: .4rem 0 1.25rem; }
+  .mission p:last-child { margin-bottom: 0; }
+  .block { margin: clamp(3.4rem, 7vw, 6rem) 0; }
+  h2[id] { scroll-margin-top: 6rem; }
+  .guides { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: clamp(1.5rem, 4vw, 4rem); margin-top: 1.8rem; }
+  .guides article:first-child { grid-row: span 2; }
+  .guides img { width: 100%; object-fit: cover; object-position: right; }
+  .guides article:first-child img { aspect-ratio: 2.4; margin-bottom: 1.1rem; }
+  .guides article:not(:first-child) { display: flow-root; border-top: 1px solid var(--border); padding: 1.15rem 0; }
+  .guides article:not(:first-child) img { float: right; width: 32%; aspect-ratio: 1.1; margin: 0 0 .7rem 1.25rem; }
+  .compare,.help { display: grid; grid-template-columns: .9fr 1.1fr; gap: 1rem clamp(2rem,6vw,5rem); }
+  .compare { background: #213b30; color: #f1f4e7; padding: clamp(1.5rem,4vw,3.8rem); }
+  .compare ul { list-style: none; }
+  .compare li { display: grid; padding: .85rem 0; border-bottom: 1px solid #607568; gap: .24rem; }
+  .compare li:first-child { padding-top: 0; }
+  .compare span { color: #d2dece; font-size: .94rem; }
+  .help { align-items: start; }
+  .answers { grid-row: span 2; }
+  details { border-top: 1px solid var(--border); padding: 1rem 0; }
+  summary { cursor: pointer; font-weight: 650; font-size: 1.13rem; padding: .25rem 0; }
+  .desk { border-top: 1px solid var(--border); padding-top: 1.6rem; }
+  .desk h2 { font-size: 1.7rem; }
+  .desk a { display: inline-block; margin-right: 1.5rem; }
+  @media(max-width:759px) {
+    .home { margin-top: .75rem; }
+    .hero,.mission,.guides,.compare,.help { grid-template-columns: 1fr; }
+    .hero { grid-template-rows: auto minmax(0, 1fr); }
+    .hero-copy { padding: 1.25rem; }
+    .hero-image { height: 0; min-height: 100%; }
+    .contents { gap: .2rem 1rem; }
+    .contents a { font-size: .86rem; }
+    .guides article:first-child { grid-row: auto; margin-bottom: 1.6rem; }
+    .answers { grid-row: auto; }
+  }
+</style>
