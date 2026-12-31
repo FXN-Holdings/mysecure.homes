@@ -1200,6 +1200,7 @@ const tocFiltered = toc.filter(
   /* ── Article body ── */
   .article-fg-body {
     --fg-bg: var(--background);
+    --product-photo-bg: #e4ecf2;
     --fg-text: var(--foreground);
     --fg-text-muted: var(--muted-foreground);
     --fg-heading: var(--foreground);
@@ -1362,6 +1363,7 @@ const tocFiltered = toc.filter(
   }
 
   .fp-media {
+    background: var(--product-photo-bg);
     height: 190px;
     overflow: hidden;
   }
@@ -1372,6 +1374,7 @@ const tocFiltered = toc.filter(
     height: 100%;
     object-fit: contain;
     padding: 1.9rem 1rem 1.5rem;
+    mix-blend-mode: multiply;
   }
 
   .fp-cat {
