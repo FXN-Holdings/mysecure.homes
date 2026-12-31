@@ -183,12 +183,12 @@ const external = (href: string) => href.startsWith("http");
 
 <style>
   .sf {
-    --sf-ink: light-dark(#172f4c, #edf4fc);
-    --sf-muted: light-dark(#47596d, #b5c6d8);
-    --sf-line: light-dark(#c1ceda, #41556b);
-    --sf-hover: light-dark(#164e84, #9ed3ff);
+    --sf-ink: var(--heading);
+    --sf-muted: var(--muted-foreground);
+    --sf-line: var(--border-strong);
+    --sf-hover: var(--primary);
     margin-top: 6rem;
-    background: linear-gradient(118deg, light-dark(#e4effa, #172f46), light-dark(#f2f6fa, #111f31) 52%, light-dark(#fbefe5, #201e2c));
+    background: linear-gradient(118deg, var(--footer), var(--background-wash) 52%, light-dark(#f6eadb, #243535));
     color: var(--sf-ink);
     font-size: 1rem;
   }
@@ -346,7 +346,7 @@ const external = (href: string) => href.startsWith("http");
     gap: 0.35rem;
     min-height: 7.5rem;
     padding: 1rem;
-    background: light-dark(#f6f9fc, #1c3044);
+    background: var(--surface);
   }
 
   .sf-key-icon {

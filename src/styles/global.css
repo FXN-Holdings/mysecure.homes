@@ -115,32 +115,26 @@
 :root {
   color-scheme: light;
 
-  /* MySecure palette, built from the logo: the shield's blue (hue 257) carries
-     every action and link, and the lettering's orange-red (hue 33) is kept for
-     one job, money: savings badges and the top pick. Neutrals are tinted
-     toward the shield blue so grey never reads as a different brand. All text
-     pairs meet WCAG AA in both schemes. */
-  --background: oklch(0.995 0.002 257);
-  --background-wash: oklch(0.977 0.006 257);
-  --surface: oklch(1 0 0);
-  --card: oklch(1 0 0);
-  --foreground: oklch(0.235 0.035 257);
-  --heading: var(--foreground);
-  --muted: oklch(0.955 0.011 257);
-  --muted-foreground: oklch(0.475 0.026 257);
-  --border: oklch(0.91 0.014 257);
-  --border-strong: oklch(0.85 0.018 257);
-  --rule: oklch(0.91 0.014 257);
-  --footer: oklch(0.965 0.009 257);
-
-  /* Brand. `--brand` is the solid fill behind white text and is the same in both
-     schemes; `--primary` is the ink used for links and labels, which lightens
-     on a dark page so it stays readable. */
-  --brand: oklch(0.5 0.14 257);
-  --brand-hover: oklch(0.44 0.13 257);
-  --primary: oklch(0.5 0.14 257);
-  --primary-foreground: oklch(1 0 0);
-  --primary-soft: oklch(0.955 0.024 257);
+  /* Warm linen and deep petrol. The root color scheme selects each pair. */
+  --background: light-dark(#faf7f1, #101f23);
+  --background-wash: light-dark(#f1eee5, #14282c);
+  --surface: light-dark(#fffcf7, #182d31);
+  --card: light-dark(#ffffff, #20363a);
+  --foreground: light-dark(#243835, #e5efea);
+  --heading: light-dark(#142e2b, #f6f6ec);
+  --muted: light-dark(#e9eee7, #283f41);
+  --muted-foreground: light-dark(#50635c, #b1c7bd);
+  --border: light-dark(#ccd6cb, #3b5456);
+  --border-strong: light-dark(#84978c, #688381);
+  --footer: light-dark(#e2eae1, #14272c);
+  --primary: light-dark(#006758, #85ddc5);
+  --primary-soft: light-dark(#daeee4, #223f3e);
+  --rule: var(--border);
+  --brand: #095e53;
+  --brand-hover: #064b43;
+  --primary-foreground: #fff;
+  --feature: light-dark(#dbe9d9, #1b3939);
+  --feature-ink: light-dark(#183c33, #ecf5e5);
 
   /* Signal: the logo's orange-red. `--signal` is a fill behind white text,
      `--signal-ink` is the same colour as text on the page. */
@@ -178,20 +172,6 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: oklch(0.195 0.024 257);
-  --background-wash: oklch(0.22 0.026 257);
-  --surface: oklch(0.195 0.024 257);
-  --card: oklch(0.235 0.028 257);
-  --foreground: oklch(0.93 0.012 257);
-  --heading: oklch(0.985 0.006 257);
-  --muted: oklch(0.265 0.03 257);
-  --muted-foreground: oklch(0.75 0.024 257);
-  --border: oklch(0.32 0.03 257);
-  --border-strong: oklch(0.4 0.032 257);
-  --rule: oklch(0.32 0.03 257);
-  --footer: oklch(0.17 0.022 257);
-  --primary: oklch(0.765 0.11 257);
-  --primary-soft: oklch(0.765 0.11 257 / 14%);
   --signal-ink: oklch(0.73 0.15 38);
   --success-ink: oklch(0.78 0.14 150);
   --warning-ink: oklch(0.8 0.12 75);
@@ -203,20 +183,6 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --background: oklch(0.195 0.024 257);
-    --background-wash: oklch(0.22 0.026 257);
-    --surface: oklch(0.195 0.024 257);
-    --card: oklch(0.235 0.028 257);
-    --foreground: oklch(0.93 0.012 257);
-    --heading: oklch(0.985 0.006 257);
-    --muted: oklch(0.265 0.03 257);
-    --muted-foreground: oklch(0.75 0.024 257);
-    --border: oklch(0.32 0.03 257);
-    --border-strong: oklch(0.4 0.032 257);
-    --rule: oklch(0.32 0.03 257);
-    --footer: oklch(0.17 0.022 257);
-    --primary: oklch(0.765 0.11 257);
-    --primary-soft: oklch(0.765 0.11 257 / 14%);
     --signal-ink: oklch(0.73 0.15 38);
     --success-ink: oklch(0.78 0.14 150);
     --warning-ink: oklch(0.8 0.12 75);
@@ -1430,28 +1396,59 @@ html.has-open-search .site-topbar {
 }
 
 .theme-toggle {
+  display: inline-grid;
+  min-height: 44px;
+  place-items: center;
+  flex: none;
   border: 0;
+  border-radius: 2rem;
   background: transparent;
-  color: inherit;
-  cursor: pointer;
   padding: 0;
-  transition: color 200ms;
+  cursor: pointer;
 }
 
-.theme-icon-sun {
-  display: none;
+.theme-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1.65rem);
+  align-items: center;
+  justify-items: center;
+  padding: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2rem;
+  background: var(--muted);
+  color: var(--muted-foreground);
 }
 
-.theme-icon-moon {
-  display: block;
+.theme-track::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #10213938;
 }
 
-:root[data-theme="dark"] .theme-icon-sun {
-  display: block;
+.theme-track svg {
+  position: relative;
+  width: 1rem;
+  height: 1.65rem;
 }
 
-:root[data-theme="dark"] .theme-icon-moon {
-  display: none;
+.theme-icon-sun { color: #845000; }
+.theme-toggle[aria-checked="true"] .theme-track::before {
+  transform: translateX(100%);
+  background: var(--primary);
+}
+.theme-toggle[aria-checked="true"] .theme-icon-moon { color: #123a32; }
+.theme-toggle[aria-checked="true"] .theme-icon-sun { color: inherit; }
+.theme-toggle:hover .theme-track { border-color: var(--primary); }
+.theme-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-track::before { transition: transform 160ms ease-out; }
 }
 
 html.has-open-menu,

@@ -144,10 +144,7 @@ const BuyButton = Object.values(
 
         const updateThemeButtons = (theme) => {
           document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
-            button.setAttribute(
-              "aria-label",
-              theme === "dark" ? "Switch to light mode" : "Switch to dark mode",
-            );
+            button.setAttribute("aria-checked", String(theme === "dark"));
           });
         };
 

@@ -184,12 +184,16 @@ const directLinks = [
 
       <button
         type="button"
-        class="theme-toggle header-icon-button"
+        class="theme-toggle"
         data-theme-toggle
-        aria-label="Switch color theme"
+        role="switch"
+        aria-label="Dark mode"
+        aria-checked="false"
       >
-        <Icon name="sun" class="theme-icon theme-icon-sun h-5 w-5" />
-        <Icon name="moon" class="theme-icon theme-icon-moon h-5 w-5" />
+        <span class="theme-track" aria-hidden="true">
+          <Icon name="sun" class="theme-icon-sun" />
+          <Icon name="moon" class="theme-icon-moon" />
+        </span>
       </button>
       <a
         href="/search"
