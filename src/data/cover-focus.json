@@ -399,6 +399,14 @@
   "ratio": 1.778,
   "tone": "light"
  },
+ "solar-security-boost-lights": {
+  "x0": 0.538,
+  "x1": 0.958,
+  "y0": 0.333,
+  "y1": 0.724,
+  "ratio": 1.778,
+  "tone": "light"
+ },
  "step-by-step-guide-how-to-install-your-home-security-system": {
   "x0": 0.575,
   "x1": 0.96,

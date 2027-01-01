@@ -6,8 +6,10 @@ seo:
 date: '2024-06-21'
 tags: []
 cover:
-  alt: Boost Security with Solar Lights!
+  alt: A three-head solar security light with its panel on top and a motion sensor, on a green background
   src: ./cover.jpg
+  social: ./social.jpg
+  heading: true
   creditUrl: https://mysecure.homes/articles/solar-security-boost-lights
   creditName: mysecure.homes
 draft: false
