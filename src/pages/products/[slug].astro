@@ -298,7 +298,7 @@ const imageOf = (retailer: string) => {
   const { symbol, ...image } = logo;
   return { image, symbol };
 };
-/** The price box has no room for logo and name, so it only uses logos that say the name. */
+/** The price box shows a logo that says the store's name by itself, and a symbol next to the name. */
 const topLogo = (retailer: string) => {
   const found = imageOf(retailer);
   return found && !found.symbol ? found.image : null;
@@ -540,7 +540,18 @@ const productSchema = {
                             />
                           </span>
                         ) : (
-                          <span class="truncate text-sm font-semibold">{store.retailer}</span>
+                          <span class="flex min-w-0 items-center gap-2">
+                            {imageOf(store.retailer) && (
+                              <span class="flex size-8 shrink-0 items-center justify-center bg-white p-1">
+                                <img
+                                  {...imageOf(store.retailer)!.image}
+                                  alt=""
+                                  class="h-full w-full object-contain"
+                                />
+                              </span>
+                            )}
+                            <span class="text-sm leading-tight font-semibold">{store.retailer}</span>
+                          </span>
                         )}
                         <span class="flex min-w-0 items-center gap-2.5">
                           <span class="text-right font-bold tabular-nums leading-tight">
