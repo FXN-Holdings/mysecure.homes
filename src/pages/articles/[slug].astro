@@ -20,6 +20,7 @@ import {
   getReadMinutes,
   getRelated,
   authorHref,
+  cardLockup,
   byNewest,
   postSlug,
   visiblePosts,
@@ -185,37 +186,61 @@ const tocFiltered = toc.filter(
 
   <main id="content" class="min-h-screen">
     <article>
-      {/* ── The opening: the words in the sky, the cover on the right (below them on phones) ── */}
-      <header class="article-fg-header page-sky">
-        <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: data.category, href: categoryHref }, { title: data.title }]} />
+      {/* ── The opening: the cover hangs across the full site width, half on the sky and half on the
+          wall, with the title on its empty left side (above it on phones). Then the first lines and
+          the byline, on the same two columns as the article and its sidebar. ── */}
+      <header class="article-fg-header">
+        <div class="article-fg-sky page-sky">
+          <Breadcrumbs class="article-fg-crumbs" items={[{ title: "Home", href: "/" }, { title: data.category, href: categoryHref }, { title: data.title }]} />
 
-        <div class="article-fg-opening mx-auto max-w-site px-5 pt-6 sm:px-6 lg:px-10">
-          <h1 class="article-fg-title" data-title-size={coverTitleSize}>{data.title}</h1>
+          <div class="mx-auto max-w-site px-5 pt-5 sm:px-6 lg:px-10">
+            <div class="article-fg-panel" data-title-on={data.cover.heading ? cardLockup(post).tone : undefined}>
+              <h1 class="article-fg-title" data-title-size={coverTitleSize}>{data.title}</h1>
+              <figure class="article-fg-cover-figure">
+              <Image
+                src={data.cover.src} data-cover-heading={data.cover.heading ? "" : undefined} position={data.cover.heading ? "right" : undefined}
+                alt={data.cover.alt}
+                widths={[480, 800, 1200, 1600]}
+                sizes="(min-width: 1440px) 1360px, (min-width: 768px) 94vw, 112vw"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="article-fg-cover-img"
+              />
+              {data.cover.creditName && (
+                <figcaption class="article-fg-cover-credit">
+                  {data.cover.creditUrl
+                    ? <a href={data.cover.creditUrl} rel="noreferrer">{data.cover.creditName}</a>
+                    : data.cover.creditName
+                  }
+                </figcaption>
+              )}
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-fg-intro mx-auto max-w-site px-5 sm:px-6 lg:px-10">
           <p class="article-fg-dek">{data.excerpt}</p>
           <div class="article-fg-meta">
-            <div class="article-fg-meta-left relative flex min-w-0 items-center">
+            <div class="article-fg-meta-left relative flex min-w-0">
               <span class="article-fg-avatar" aria-hidden="true">
                 {data.author.name.charAt(0).toUpperCase()}
               </span>
               <div class="ms-3 min-w-0">
                 <p class="article-fg-author-name">{data.author.name}</p>
-                <div class="article-fg-meta-line">
-                  <time datetime={data.date.toISOString()}>
-                    {formatDate(data.date, "long")}
-                  </time>
-                  {modified.getTime() - data.date.getTime() > 864e5 && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <time datetime={modified.toISOString()}>
-                        Updated {formatDate(modified, "long")}
-                      </time>
-                    </>
-                  )}
-                  <span aria-hidden="true">·</span>
-                  <span>{readMinutes} min read</span>
-                  <span aria-hidden="true">·</span>
+                <p class="article-fg-meta-line">
+                  <time datetime={data.date.toISOString()}>{formatDate(data.date, "long")}</time>
+                </p>
+                {modified.getTime() - data.date.getTime() > 864e5 && (
+                  <p class="article-fg-meta-line">
+                    <time datetime={modified.toISOString()}>Updated {formatDate(modified, "long")}</time>
+                  </p>
+                )}
+                <p class="article-fg-meta-line">
+                  {readMinutes} min read <span aria-hidden="true">·</span>{" "}
                   <a href={categoryHref} class="article-fg-category">{data.category}</a>
-                </div>
+                </p>
               </div>
               <a
                 href={authorHref(data.author.name)}
@@ -227,27 +252,6 @@ const tocFiltered = toc.filter(
             </div>
           </div>
         </div>
-
-        <figure class="article-fg-cover-figure">
-          <Image
-            src={data.cover.src} data-cover-heading={data.cover.heading ? "" : undefined} position={data.cover.heading ? "right" : undefined}
-            alt={data.cover.alt}
-            widths={[640, 960, 1200, 1600, 2000]}
-            sizes="(min-width: 1024px) 90vw, 178vw"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            class="article-fg-cover-img"
-          />
-          {data.cover.creditName && (
-            <figcaption class="article-fg-cover-credit">
-              {data.cover.creditUrl
-                ? <a href={data.cover.creditUrl} rel="noreferrer">{data.cover.creditName}</a>
-                : data.cover.creditName
-              }
-            </figcaption>
-          )}
-        </figure>
       </header>
 
       {/* ── Cream paper body ── */}
@@ -849,8 +853,28 @@ const tocFiltered = toc.filter(
     display: none !important;
   }
 
-  .article-fg-header {
+  /* The sky stops behind the cover, so the picture hangs over its edge onto the wall. */
+  .article-fg-sky {
+    --hang: 3.5rem;
     padding-bottom: 0;
+    background-repeat: no-repeat;
+    background-size: 100% calc(100% - var(--hang));
+  }
+
+  /* One line: the title stands in full right below. */
+  .article-fg-sky :global(.article-fg-crumbs nav) {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .article-fg-sky :global(.article-fg-crumbs [aria-current]) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .article-fg-panel {
+    container-type: inline-size;
   }
 
   /* Above the link that covers the author block. */
@@ -870,34 +894,39 @@ const tocFiltered = toc.filter(
 
   .article-fg-title {
     margin: 0;
-    font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4rem);
+    font-size: clamp(2.125rem, 9.6cqi, 3.5rem);
   }
 
-  /* Longer titles step down, so the opening keeps to about one screen. */
+  /* Longer titles step down, so they keep to four or five lines. */
   .article-fg-title:is([data-title-size="lg"], [data-title-size="xl"]) {
-    font-size: clamp(2rem, 1.2rem + 2.4vw, 3.25rem);
+    font-size: clamp(1.875rem, 8.6cqi, 3rem);
   }
 
   .article-fg-dek {
-    max-width: 38rem;
-    margin: 1.25rem 0 0;
-    font-size: 1.125rem;
-    line-height: 1.5;
+    max-width: 44rem;
+    margin: 0;
+    color: var(--heading);
+    font-size: clamp(1.1875rem, 1.08rem + 0.5vw, 1.5rem);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
     text-wrap: pretty;
   }
 
+  .article-fg-intro {
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 1.75rem;
+  }
+
   .article-fg-meta {
-    max-width: 38rem;
-    margin-top: 1.75rem;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     gap: 1rem;
   }
 
   .article-fg-meta-left {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0;
   }
 
@@ -922,49 +951,95 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-meta-line {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 0.5rem;
     margin-top: 0.2rem;
     font-size: 0.9375rem;
     color: var(--muted-foreground);
   }
 
-  /* The covers keep their products on the right of an otherwise empty gradient, so the frame
-     shows that side and the words have the sky to themselves. */
   .article-fg-cover-figure {
     position: relative;
-    margin-top: 2.5rem;
+    margin: 1.5rem 0 0;
   }
 
+  /* The covers keep their products on the right of an otherwise empty gradient. Small screens
+     show that side; from 768px the whole width shows and the title takes the empty part. */
   .article-fg-cover-img {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
   }
 
-  @media (min-width: 1024px) {
-    .article-fg-header {
-      min-height: min(44rem, 90svh);
-      padding-bottom: 3.5rem;
-    }
-
-    .article-fg-header > :global(:not(figure)) {
-      padding-right: min(50cqw, 45rem);
-    }
-
-    .article-fg-cover-figure {
-      position: absolute;
-      inset: var(--header-height) 0 0 auto;
-      width: 46cqw;
-      margin: 0;
+  @media (min-width: 768px) {
+    .article-fg-sky {
+      --hang: clamp(6rem, 14cqw, 12rem);
     }
 
     .article-fg-cover-img {
-      height: 100%;
-      aspect-ratio: auto;
+      aspect-ratio: 12 / 5;
+      object-position: 50% 36%;
+    }
+
+    /* A photo cover has no empty side: the title stays above it, across the full width. */
+    .article-fg-panel:not([data-title-on]) .article-fg-title {
+      max-width: 24ch;
+    }
+
+    .article-fg-panel:not([data-title-on]) .article-fg-cover-img {
+      object-position: 50% 100%;
+    }
+
+    .article-fg-panel[data-title-on] {
+      display: grid;
+      align-items: center;
+    }
+
+    .article-fg-panel[data-title-on] > * {
+      grid-area: 1 / 1;
+    }
+
+    .article-fg-panel[data-title-on] .article-fg-cover-figure {
+      margin: 0;
+    }
+
+    .article-fg-panel[data-title-on] .article-fg-title {
+      z-index: 1;
+      width: 49%;
+      padding-left: 4.5%;
+      font-size: clamp(2rem, 4.9cqi, 4.25rem);
+    }
+
+    .article-fg-panel[data-title-on] .article-fg-title[data-title-size="lg"] {
+      font-size: clamp(1.75rem, 4.3cqi, 3.75rem);
+    }
+
+    .article-fg-panel[data-title-on] .article-fg-title[data-title-size="xl"] {
+      font-size: clamp(1.625rem, 3.7cqi, 3.25rem);
+    }
+
+    /* The ink that reads on this cover, in both modes: the picture does not change with them. */
+    .article-fg-panel[data-title-on="dark"] .article-fg-title {
+      color: #fff;
+    }
+
+    .article-fg-panel[data-title-on="light"] .article-fg-title {
+      color: oklch(0.2 0.035 257);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    /* The article's own two columns, so the byline stands over the sidebar. */
+    .article-fg-intro {
+      grid-template-columns: minmax(0, 1fr) 19rem;
+      gap: 5rem;
+      align-items: start;
+      padding-top: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .article-fg-intro {
+      grid-template-columns: minmax(0, 1fr) 21rem;
     }
   }
 

@@ -1817,7 +1817,7 @@ img[data-cover-heading] {
   color: var(--sky-ink);
 }
 
-.page-sky > :not(.page-sky-scene, .article-fg-cover-figure) {
+.page-sky > :not(.page-sky-scene) {
   --foreground: var(--sky-ink);
   --muted-foreground: var(--sky-ink);
   --primary: var(--sky-ink);
