@@ -797,6 +797,12 @@
    "name": "ZOSI",
    "slug": "zosi",
    "logo_url": null
+  },
+  {
+   "id": 134,
+   "name": "Logitech",
+   "slug": "logitech",
+   "logo_url": null
   }
  ],
  "redirects": [
@@ -879,6 +885,18 @@
   {
    "to": "kasa-smart-plug-ultra-mini-ep10p2",
    "from": "kasa-ultra-mini-smart-plug-wi-fi-outlet-2-pack"
+  },
+  {
+   "to": "echo-hub-8-smart-home-control-panel-with-alexa",
+   "from": "amazon-echo-smart-home-hub-8-alexa-control-panel"
+  },
+  {
+   "to": "juyace-150w-dusk-to-dawn-led-flood-light",
+   "from": "commercial-outdoor-led-flood-light-ip65-waterproof-5000k"
+  },
+  {
+   "to": "ring-wired-doorbell-2k",
+   "from": "ring-security-system-floodlight-doorbell-spotlight-cameras"
   }
  ],
  "category_pages": [
@@ -3137,11 +3155,11 @@
    "asin": null,
    "faqs": "[[\"Does this doorbell work over WiFi?\",\"No. The listing says WiFi is not supported. It connects by Ethernet cable and gets power over Ethernet, or from 12-24V AC or 24V DC. Check you can run a cable to your door before buying.\"],[\"Is a power supply included?\",\"The listing says the power supply is not included. You need a PoE switch, a PoE injector, a Reolink PoE NVR, or a suitable AC or DC supply. The chime does come in the box.\"],[\"Is there a monthly fee?\",\"Reolink's software is listed as having no monthly fee. Footage can be stored locally on a microSD card up to 256GB, on a Reolink NVR, or on FTP or a NAS. The microSD card is not included.\"],[\"Can I use it with a third-party NVR?\",\"No. The listing says third-party NVRs are not supported. It works with Reolink PoE NVRs, which have a built-in hard drive listed as 2TB or 4TB.\"],[\"Can it tell people from other movement?\",\"The listing says you can set alerts for detected people and ignore trivial non-human movement. You can also set motion zones. The listing gives no accuracy figure, so expect some alerts to be wrong.\"],[\"Is it suitable for outdoor use?\",\"Yes. It is sold for outdoor use and listed as IP65 and waterproof. The listing gives no operating temperature range, so check Reolink's manual if you live somewhere very hot or cold.\"]]",
    "slug": "reolink-2k-video-doorbell-with-two-way-talk",
-   "specs": "[[\"Power source\",\"Power over Ethernet (IEEE 802.3af), 12-24V AC or 24V DC\"],[\"Field of view\",\"135° (H) x 100° (V) x 180° (D)\"],[\"Waterproof rating\",\"IP65\"],[\"Night vision range\",\"100 feet\"],[\"Max microSD capacity\",\"256GB (card not included)\"],[\"Pre-roll recording\",\"6 seconds\"],[\"Frame rate\",\"20fps\"],[\"Weight\",\"0.4 kg\"],[\"Chime compatibility\",\"Reolink Chime V2\"]]",
+   "specs": "[[\"Model\",\"Video Doorbell PoE\"],[\"Power source\",\"Power over Ethernet (IEEE 802.3af), 12-24V AC or 24V DC\"],[\"Field of view\",\"135° (H) x 100° (V) x 180° (D)\"],[\"Waterproof rating\",\"IP65\"],[\"Night vision range\",\"100 feet\"],[\"Max microSD capacity\",\"256GB (card not included)\"],[\"Pre-roll recording\",\"6 seconds\"],[\"Frame rate\",\"20fps\"],[\"Weight\",\"0.4 kg\"],[\"Chime compatibility\",\"Reolink Chime V2\"]]",
    "title": "Reolink 2K Video Doorbell with Two-Way Talk",
-   "content": "<p>This Reolink 2K Video Doorbell is a wired, outdoor doorbell that shows who is at the door and lets you talk to them through the Reolink app. It runs on Power over Ethernet, not WiFi, and a plug-in chime comes in the box. Check your wiring first.</p><h3>Who it suits</h3><p>It suits a home that can run an Ethernet cable to the front door, or that already has a PoE switch, injector or Reolink PoE NVR nearby. Per the listing, it can also take 12-24V AC or 24V DC power. The listing states that WiFi is not supported. If your door has no wired option, this is not the right model.</p><h3>Picture and night view</h3><ul><li>Video resolution is listed as 2K, with a 4:3 aspect ratio.</li><li>The listing gives a field of view of 135° horizontal and 100° vertical, and 180° diagonal.</li><li>It names HDR, 3D DNR and distortion correction as picture features.</li><li>Night vision is listed at 100 feet, with night color and two IR LEDs.</li><li>A 15° wedge kit is included to angle the doorbell at the mounting spot.</li></ul><h3>Talking, alerts and the chime</h3><p>Two-way talk lets you speak to a visitor from the app. The Chime V2 plugs into a mains socket indoors. The listing says you can choose from 10 tunes and set the volume. You can also preset voice messages or automatic replies for times when you cannot answer.</p><p>Alerts can be set to trigger on people only, and you can draw motion zones to choose where movement counts. The listing says this ignores trivial non-human movement. A doorbell like this adds information and a visible deterrent. It cannot stop anyone from approaching your door.</p><h3>Recording and storage</h3><p>Because the doorbell is wired, the listing says recording continues if the internet drops. Pre-roll recording keeps 6 seconds of footage from before a trigger. Reolink states its software has no monthly fee. Storage options are:</p><ul><li>A microSD card, up to 256GB. The card is not included.</li><li>A Reolink NVR with its own hard drive, listed as 2TB or 4TB.</li><li>FTP or a NAS.</li></ul><p>The listing says third-party NVRs are not supported.</p><h3>What to check before buying</h3><ul><li>The power supply or PoE injector is not included.</li><li>The listing rates it IP65 for outdoor use.</li><li>It is sold in black with a wall mount. It weighs about 0.4 kg.</li><li>The box holds the doorbell, mounting plate, wedge, drill template and the chime.</li><li>The chime is listed as compatible with Reolink Chime V2.</li></ul><p>The catalogue gives no brand-confirmed model number beyond the listing's name, Video Doorbell PoE, so confirm you are buying the PoE version.</p>",
-   "noindex": 1,
-   "brand_id": null,
+   "content": "<p>This Reolink 2K Video Doorbell is a wired, outdoor doorbell that shows who is at the door and lets you talk to them through the Reolink app. It runs on Power over Ethernet, not WiFi, and a plug-in chime comes in the box. Check your wiring first.</p><h3>Who it suits</h3><p>It suits a home that can run an Ethernet cable to the front door, or that already has a PoE switch, injector or Reolink PoE NVR nearby. Per the listing, it can also take 12-24V AC or 24V DC power. The listing states that WiFi is not supported. If your door has no wired option, this is not the right model.</p><h3>Picture and night view</h3><ul><li>Video resolution is listed as 2K, with a 4:3 aspect ratio.</li><li>The listing gives a field of view of 135° horizontal and 100° vertical, and 180° diagonal.</li><li>It names HDR, 3D DNR and distortion correction as picture features.</li><li>Night vision is listed at 100 feet, with night color and two IR LEDs.</li><li>A 15° wedge kit is included to angle the doorbell at the mounting spot.</li></ul><h3>Talking, alerts and the chime</h3><p>Two-way talk lets you speak to a visitor from the app. The Chime V2 plugs into a mains socket indoors. The listing says you can choose from 10 tunes and set the volume. You can also preset voice messages or automatic replies for times when you cannot answer.</p><p>Alerts can be set to trigger on people only, and you can draw motion zones to choose where movement counts. The listing says this ignores trivial non-human movement. A doorbell like this adds information and a visible deterrent. It cannot stop anyone from approaching your door.</p><h3>Recording and storage</h3><p>Because the doorbell is wired, the listing says recording continues if the internet drops. Pre-roll recording keeps 6 seconds of footage from before a trigger. Reolink states its software has no monthly fee. Storage options are:</p><ul><li>A microSD card, up to 256GB. The card is not included.</li><li>A Reolink NVR with its own hard drive, listed as 2TB or 4TB.</li><li>FTP or a NAS.</li></ul><p>The listing says third-party NVRs are not supported.</p><h3>What to check before buying</h3><ul><li>The power supply or PoE injector is not included.</li><li>The listing rates it IP65 for outdoor use.</li><li>It is sold in black with a wall mount. It weighs about 0.4 kg.</li><li>The box holds the doorbell, mounting plate, wedge, drill template and the chime.</li><li>The chime is listed as compatible with Reolink Chime V2.</li></ul><p>The catalog gives no brand-confirmed model number beyond the listing's name, Video Doorbell PoE, so confirm you are buying the PoE version.</p>",
+   "noindex": 0,
+   "brand_id": 89,
    "image_url": "https://m.media-amazon.com/images/I/31KusgdSMGL._SL1200_.jpg",
    "highlights": "[\"Wired Power over Ethernet doorbell; the listing says WiFi is not supported\",\"2K video with a 4:3 aspect ratio and 135° x 100° field of view\",\"Two-way talk, with preset voice messages and automatic replies\",\"Reolink Chime V2 plug-in chime included, with 10 tunes\",\"Local storage: microSD up to 256GB, Reolink NVR, or FTP/NAS, with no monthly fee\",\"Listed as IP65 weather-rated, with 100 ft night vision\"]",
    "category_id": 14,
@@ -3252,19 +3270,19 @@
   },
   {
    "id": 118,
-   "ean": "0614347714201",
-   "mpn": "WVDWDV2-cr",
-   "upc": "614347714201",
+   "ean": "0810083472744",
+   "mpn": "WVDWDV2",
+   "upc": "810083472744",
    "asin": null,
-   "faqs": "[[\"Does the Wyze Video Doorbell v2 run on batteries?\",\"No. The listing describes a wired, corded electric setup. It must connect to your existing doorbell wires, which should supply 16-24VAC at 10VA or more. Check your transformer before buying.\"],[\"Will it work with my existing doorbell chime?\",\"The listing says it supports your existing indoor chime, so you do not need to bypass it when you upgrade. Chime types vary, so check Wyze's compatibility guidance for your setup.\"],[\"Can it record without a subscription?\",\"The listing describes 24/7 local recording to a microSD card, which is sold separately. It does not mention cloud plans or their cost, so check the Wyze app or Wyze's site for those details.\"],[\"Does it work with Alexa and Google Assistant?\",\"Yes, the listing names Amazon Alexa and Google Assistant as supported controllers. It does not say which features each one offers, so check Wyze's documentation for specifics such as live view.\"],[\"Is this a new or renewed doorbell?\",\"The listing grades this unit as renewed. It carries a 90-day limited manufacturer warranty, per the listing. Check the seller's condition notes and return terms before you buy.\"],[\"Is it weatherproof?\",\"The listing gives an IP65 rating for weather resistance. It does not give an operating temperature range, so check Wyze's spec sheet if you live somewhere with extreme heat or cold.\"]]",
+   "faqs": "[[\"Does the Wyze Video Doorbell v2 run on batteries?\",\"No. The listing describes a wired, corded electric setup. It must connect to your existing doorbell wires, which should supply 16-24VAC at 10VA or more. Check your transformer before buying.\"],[\"Will it work with my existing doorbell chime?\",\"The listing says it supports your existing indoor chime, so you do not need to bypass it when you upgrade. Chime types vary, so check Wyze's compatibility guidance for your setup.\"],[\"Can it record without a subscription?\",\"The listing describes 24/7 local recording to a microSD card, which is sold separately. It does not mention cloud plans or their cost, so check the Wyze app or Wyze's site for those details.\"],[\"Does it work with Alexa and Google Assistant?\",\"Yes, the listing names Amazon Alexa and Google Assistant as supported controllers. It does not say which features each one offers, so check Wyze's documentation for specifics such as live view.\"],[\"Is this a new or renewed doorbell?\",\"This page covers the new doorbell, model WVDWDV2. Renewed units are also sold, and one was listed with a 90-day limited warranty. Check the condition line and return terms on the store page before you buy.\"],[\"Is it weatherproof?\",\"The listing gives an IP65 rating for weather resistance. It does not give an operating temperature range, so check Wyze's spec sheet if you live somewhere with extreme heat or cold.\"]]",
    "slug": "wyze-video-doorbell-v2-with-2k-video-and-audio",
-   "specs": "[[\"Video resolution\",\"2K\"],[\"Power source\",\"Corded electric; 16-24VAC, 10VA or more\"],[\"Connectivity\",\"Wi-Fi, Bluetooth\"],[\"Voice assistants\",\"Amazon Alexa, Google Assistant\"],[\"Weather rating\",\"IP65\"],[\"Dimensions\",\"2.9 x 1.4 x 4.7 inches\"],[\"Colour\",\"Black\"],[\"Warranty\",\"90 days limited\"],[\"Local storage\",\"MicroSD card (sold separately)\"],[\"Pre-roll recording\",\"3-6 seconds\"],[\"In the box\",\"Doorbell, quick start guide, mounting kit\"]]",
+   "specs": "[[\"Model\",\"WVDWDV2\"],[\"Video resolution\",\"2K\"],[\"Power source\",\"Corded electric; 16-24VAC, 10VA or more\"],[\"Connectivity\",\"Wi-Fi, Bluetooth\"],[\"Voice assistants\",\"Amazon Alexa, Google Assistant\"],[\"Weather rating\",\"IP65\"],[\"Dimensions\",\"2.9 x 1.4 x 4.7 inches\"],[\"Color\",\"Black\"],[\"Local storage\",\"MicroSD card (sold separately)\"],[\"Pre-roll recording\",\"3-6 seconds\"],[\"In the box\",\"Doorbell, chime controller, wall plate, 30° corner kit, installation kit\"]]",
    "title": "Wyze Video Doorbell v2 with 2K Video and Audio",
-   "content": "<p>The Wyze Video Doorbell v2 is a wired smart doorbell that records in 2K and lets you talk to visitors through the Wyze app. It suits homes that already have doorbell wiring. This unit is sold as renewed, so check the condition and warranty terms before you buy.</p><h3>What it does at the door</h3><p>The brand lists 2K video with a head-to-toe view of the porch, so you can see people and parcels in detail. Color night vision is listed too, using a low-light sensor. Motion alerts are described as AI-based.</p><ul><li>Two-way audio: press the talk button in the app to answer a visitor.</li><li>Notifications on your phone for visitors and package deliveries.</li><li>An optional voice prompt that tells visitors they are being recorded.</li></ul><p>A camera at the door gives you information and may discourage some unwanted callers. It does not guarantee anything about security.</p><h3>Power and wiring: check before buying</h3><p>This is not a battery doorbell. It must connect to your existing doorbell wires. The listing calls for wiring of 16-24VAC at 10VA or more. If you are unsure what your transformer supplies, check it first or ask an electrician.</p><p>The listing says it works with your existing indoor chime, so you do not have to bypass it. The wired setup also allows 3 to 6 seconds of pre-roll recording on motion events, per the listing.</p><h3>Recording and storage</h3><p>The doorbell supports 24/7 local recording to a microSD card. The card is sold separately, and the listing does not state a maximum card size. Check the Wyze app and manual for supported cards and any cloud options, as the data here does not cover them.</p><h3>Connectivity and smart home use</h3><p>It connects over Wi-Fi, with Bluetooth also listed. Controller support is listed for Amazon Alexa and Google Assistant. The listing does not say which Wi-Fi bands are supported, so confirm that against your router.</p><h3>Build and what is in the box</h3><ul><li>Rated IP65 for weather resistance.</li><li>Black finish.</li><li>Size of 2.9 x 1.4 x 4.7 inches.</li><li>Box contents: the doorbell, a quick start guide and a mounting kit.</li></ul><p>This listing is for a renewed unit with a 90-day limited manufacturer warranty, according to the listing. The catalogue gives no figure for field of view, so check Wyze's own spec sheet if that matters to you.</p>",
-   "noindex": 1,
-   "brand_id": null,
+   "content": "<p>The Wyze Video Doorbell v2 is a wired smart doorbell that records in 2K and lets you talk to visitors through the Wyze app. It suits homes that already have doorbell wiring. Renewed units are sold as well as new ones, so check the condition line before you buy.</p><h3>What it does at the door</h3><p>The brand lists 2K video with a head-to-toe view of the porch, so you can see people and parcels in detail. Color night vision is listed too, using a low-light sensor. Motion alerts are described as AI-based.</p><ul><li>Two-way audio: press the talk button in the app to answer a visitor.</li><li>Notifications on your phone for visitors and package deliveries.</li><li>An optional voice prompt that tells visitors they are being recorded.</li></ul><p>A camera at the door gives you information and may discourage some unwanted callers. It does not guarantee anything about security.</p><h3>Power and wiring: check before buying</h3><p>This is not a battery doorbell. It must connect to your existing doorbell wires. The listing calls for wiring of 16-24VAC at 10VA or more. If you are unsure what your transformer supplies, check it first or ask an electrician.</p><p>The listing says it works with your existing indoor chime, so you do not have to bypass it. The wired setup also allows 3 to 6 seconds of pre-roll recording on motion events, per the listing.</p><h3>Recording and storage</h3><p>The doorbell supports 24/7 local recording to a microSD card. The card is sold separately, and the listing does not state a maximum card size. Check the Wyze app and manual for supported cards and any cloud options, as the data here does not cover them.</p><h3>Connectivity and smart home use</h3><p>It connects over Wi-Fi, with Bluetooth also listed. Controller support is listed for Amazon Alexa and Google Assistant. The listing does not say which Wi-Fi bands are supported, so confirm that against your router.</p><h3>Build and what is in the box</h3><ul><li>Rated IP65 for weather resistance.</li><li>Black finish.</li><li>Size of 2.9 x 1.4 x 4.7 inches.</li><li>Box contents, per a listing for a new unit: the doorbell, a chime controller, a wall plate, a 30° corner kit and an installation kit.</li></ul><h3>New or renewed</h3><p>The model number of the new doorbell is WVDWDV2. Renewed units are sold under the same name, and one was listed with a 90-day limited warranty. Warranty terms for a new unit depend on the seller, so confirm them before you order. We have no field of view figure from Wyze, so check its spec sheet if that matters to you.</p>",
+   "noindex": 0,
+   "brand_id": 129,
    "image_url": "https://m.media-amazon.com/images/I/31DOJR0HLxL._SL1200_.jpg",
-   "highlights": "[\"2K video with a head-to-toe view of the porch, per the listing\",\"Wired only: needs 16-24VAC doorbell wiring, 10VA or more\",\"Two-way audio through the Wyze app, plus color night vision\",\"24/7 local recording to a microSD card (card sold separately)\",\"IP65 weather rating; works with Alexa and Google Assistant\",\"Sold as a renewed unit with a 90-day limited warranty\"]",
+   "highlights": "[\"2K video with a head-to-toe view of the porch, per the listing\",\"Wired only: needs 16-24VAC doorbell wiring, 10VA or more\",\"Two-way audio through the Wyze app, plus color night vision\",\"24/7 local recording to a microSD card (card sold separately)\",\"IP65 weather rating; works with Alexa and Google Assistant\",\"Records 3 to 6 seconds before a motion event, per the listing\"]",
    "category_id": 14,
    "description": "Wired 2K video doorbell from Wyze with two-way audio, color night vision and local microSD recording. Needs existing 16-24VAC doorbell wiring."
   },
@@ -3613,24 +3631,6 @@
    "description": "A Ring bundle pairing the wire-free Battery Doorbell (2nd Gen) with the plug-in Indoor Cam Plus, both listed with 2K video, two-way talk and phone alerts."
   },
   {
-   "id": 139,
-   "ean": "0840414615434",
-   "mpn": "53-102272",
-   "upc": "840414615434",
-   "asin": null,
-   "faqs": "[[\"Is this system battery powered or wired?\",\"The listing says it connects directly into the electricity that powers your home, so it is wired. No battery life is given. If you are unsure about your wiring or mounting spots, an electrician can advise.\"],[\"Do I need a subscription?\",\"Live View, Two-Way Talk and motion alerts are listed as core features. Rewatching past events and AI-powered alerts need a compatible Ring Protect subscription, sold separately. The listing does not say what saves or doesn't without one.\"],[\"Does it work with Alexa?\",\"Yes, per the listing. You can hear custom notifications from an Echo Dot and start video on an Echo Show. It says this applies to select Alexa-enabled devices, so check yours is supported.\"],[\"What video quality does it record?\",\"The listing gives Retinal 2K resolution with up to 6x enhanced zoom. It does not state a field of view, frame rate or night-vision range, so check Ring's own spec sheet if those matter to you.\"],[\"Can I talk to visitors when I am away?\",\"Yes. The listing describes Live View and Two-Way Talk, so you can see, hear and speak to someone at the door in real time through the Ring app on your phone.\"],[\"What comes in the box?\",\"The name lists a floodlight camera, a doorbell and spotlight cameras, but the catalogue gives no quantities or model names. Check the retailer's contents list against part number 53-102272 before you buy.\"]]",
-   "slug": "ring-security-system-floodlight-doorbell-spotlight-cameras",
-   "specs": "[[\"Resolution\",\"Retinal 2K\"],[\"Zoom\",\"Up to 6x enhanced zoom\"],[\"Power\",\"Wired to home electricity\"],[\"Two-way audio\",\"Yes (Two-Way Talk)\"],[\"Voice assistant\",\"Works with Alexa (select devices)\"],[\"Subscription features\",\"Compatible Ring Protect plan, sold separately\"]]",
-   "title": "Ring Security System: Floodlight, Doorbell, & Spotlight Cameras",
-   "content": "<p>This Ring Security System: Floodlight, Doorbell, & Spotlight Cameras is sold as a multi-camera set for the front door and the outside of the house. It covers the doorstep, yard and darker corners. Per the listing, it records in Retinal 2K, sends motion alerts to your phone and works with Alexa.</p><h3>What the set is made of</h3><p>The name lists three kinds of device: a floodlight camera, a doorbell and spotlight cameras. The catalogue does not say how many of each come in the box, or which exact models they are. Check the retailer's contents list before you buy.</p><h3>Day-to-day use</h3><p>The listing describes these features:</p><ul><li><strong>Video:</strong> Retinal 2K, with up to 6x enhanced zoom for a tighter view.</li><li><strong>Live View and Two-Way Talk:</strong> you can see, hear and speak to someone at the door in real time through your phone.</li><li><strong>Motion alerts:</strong> notifications arrive on your phone when motion is detected.</li><li><strong>Ring app:</strong> the existing copy says you manage the devices and tune alert settings there.</li></ul><p>Cameras like these give you information and some deterrence. They do not guarantee that nobody will try to get in.</p><h3>Power and installation</h3><p>The listing says the system connects directly to the electricity that powers your home. That means it is hardwired, not battery-run, so you do not recharge or swap batteries. It also means the wiring needs to be in the right place. If you are unsure about the existing wiring or a mounting spot, ask a qualified electrician. The catalogue gives no installation time, and no wiring or transformer requirement for the doorbell.</p><h3>Subscription and Alexa</h3><p>Some features need a compatible Ring Protect subscription, which is sold separately. Per the listing, it lets you scroll back in time to rewatch missed events and get AI-powered alerts that describe what is happening. The listing does not say what you get without a subscription, so check that before buying.</p><p>The listing also says the system works with Alexa. You can hear custom notifications from an Echo Dot and launch video on an Echo Show. This applies to select Alexa-enabled devices only.</p><h3>What the data does not say</h3><ul><li>No field of view, night-vision range or storage figure is given.</li><li>No Wi-Fi band requirement is stated.</li><li>No weather rating is listed.</li><li>The brand field in the catalogue is empty, though the name and listing point to Ring.</li></ul><p>The manufacturer part number is 53-102272. Use it to match the exact bundle when you compare offers.</p>",
-   "noindex": 1,
-   "brand_id": null,
-   "image_url": "https://m.media-amazon.com/images/I/21KBNCZcR8L._SL1200_.jpg",
-   "highlights": "[\"Bundle of floodlight camera, doorbell and spotlight cameras\",\"Retinal 2K video with up to 6x enhanced zoom, per the listing\",\"Live View and Two-Way Talk through the Ring app\",\"Hardwired to home electricity, not battery powered\",\"Motion alerts sent to your phone\",\"Works with select Alexa-enabled devices\"]",
-   "category_id": 14,
-   "description": "A Ring bundle of floodlight, doorbell and spotlight cameras, listed with Retinal 2K video, Live View, Two-Way Talk and phone alerts. Wired power; Alexa works."
-  },
-  {
    "id": 140,
    "ean": "0840268976149",
    "mpn": "53-033551",
@@ -3650,20 +3650,20 @@
   {
    "id": 141,
    "ean": null,
-   "mpn": null,
+   "mpn": "WP2",
    "upc": null,
    "asin": null,
-   "faqs": "[[\"Does this smart plug work on 5GHz Wi-Fi?\",\"No. The listing says it connects only to a 2.4GHz network and does not support 5GHz. If your router merges both bands, you may need to switch your phone to 2.4GHz while you set the plug up.\"],[\"Can I connect it directly to Alexa or Google Home?\",\"Not directly, per the listing. Add the plug in the GHome app first, then link that app to Alexa or Google Assistant. The listing also names Smart Life and Tuya as compatible apps.\"],[\"Can the two outlets be controlled separately?\",\"Yes. The listing describes two fully independent outlets, so you can switch one device on while the other stays off. You can also set different timers and schedules for each one.\"],[\"How much power can it handle?\",\"The listing rates it at 15A, 120 volts and 1800 watts. Check the combined draw of anything you plug into both outlets, and stay within that limit.\"],[\"Will it make my home more secure?\",\"Scheduling can make it look as if someone is home, which adds some deterrence. It does not prevent break-ins, so treat it as a supplement to locks, cameras or an alarm.\"],[\"Is there a warranty?\",\"The listing mentions a two-year warranty. Confirm the terms with the seller, because the catalogue entry names no brand and gives no further detail.\"]]",
+   "faqs": "[[\"How many plugs are in the pack?\",\"Two plugs, with two outlets on each, so you get four controlled outlets in total. The same model is also sold singly and in packs of four, so check the count on the store page before you order.\"],[\"Does this smart plug work on 5GHz Wi-Fi?\",\"No. The listing says it connects only to a 2.4GHz network and does not support 5GHz. If your router merges both bands, you may need to switch your phone to 2.4GHz while you set the plug up.\"],[\"Can I connect it directly to Alexa or Google Home?\",\"Not directly, per the listing. Add the plug in the GHome app first, then link that app to Alexa or Google Assistant. The listing also names Smart Life and Tuya as compatible apps.\"],[\"Can the two outlets be controlled separately?\",\"Yes. The listing describes two fully independent outlets, so you can switch one device on while the other stays off. You can also set different timers and schedules for each one.\"],[\"How much power can it handle?\",\"The listing rates it at 15A, 120 volts and 1800 watts. Check the combined draw of anything you plug into both outlets, and stay within that limit.\"],[\"Will it make my home more secure?\",\"Scheduling can make it look as if someone is home, which adds some deterrence. It does not prevent break-ins, so treat it as a supplement to locks, cameras or an alarm.\"],[\"Is there a warranty?\",\"The listing mentions a two-year warranty. Confirm the terms with the seller, because the listing gives no further detail.\"]]",
    "slug": "smart-dual-plug-with-alexa-google-home-control",
-   "specs": "[[\"Current rating\",\"15 A\"],[\"Voltage\",\"120 volts\"],[\"Wattage\",\"1800 watts\"],[\"Outlets\",\"2, independently controlled\"],[\"Connectivity\",\"Bluetooth, Wi-Fi (2.4GHz only)\"],[\"Apps\",\"GHome, Smart Life, Tuya\"],[\"Voice assistants\",\"Amazon Alexa, Google Assistant\"],[\"Standards met\",\"CE, RoHS, UL\"],[\"Protection rating\",\"IP00\"],[\"Model\",\"WP2\"],[\"Warranty\",\"2 years (per listing)\"],[\"Colour\",\"White\"]]",
-   "title": "Smart Dual Plug with Alexa & Google Home Control",
-   "content": "<p>This smart plug puts two independently switched outlets in one unit. It connects over 2.4GHz Wi-Fi, with Bluetooth used during setup. You can control it by app, by voice through Alexa or Google Assistant, or on a schedule. The data does not name a brand on the catalogue entry, so check the packaging.</p><h3>What it does day to day</h3><p>Each of the two outlets switches on and off on its own. You can run a lamp from one and a fan from the other without needing two plugs. Per the listing, you can set timers and schedules, including a random mode, so lights or small appliances turn on and off without you.</p><ul><li>Two outlets, controlled separately</li><li>Timers and schedules</li><li>Remote control through the app</li><li>Grouping and sharing, per the listing</li></ul><h3>Setup and compatibility</h3><p>The listing says setup uses Bluetooth and Wi-Fi, and that the plug works only on a 2.4GHz network. It does not support 5GHz Wi-Fi. If your router combines both bands under one name, check that your phone can join the 2.4GHz band during setup.</p><p>The listing also says you must add the plug in the GHome app first. You cannot link it straight to Alexa or Google Home. After that, you connect the app to your voice assistant. The listing also names the Smart Life and Tuya apps as options, and lists SmartThings as a supported controller.</p><h3>Power and build</h3><p>The listing rates it at 15A, 120 volts and 1800 watts. That is meant for heavier loads, but add up the draw of whatever you plug in first. The housing is plastic. It is described as V0 fire-resistant, with overload and surge protection. The listing gives CE, RoHS and UL as the standards met, and a two-year warranty. It is white.</p><h3>Using it for home security</h3><p>Timers can make a home look occupied while you are away. That is a layer of deterrence and nothing more. It does not stop a break-in, and it does not replace locks, cameras or an alarm. It also relies on your Wi-Fi staying up, and the listing gives no information on what the plug does during an outage.</p><h3>What the data does not say</h3><p>The listing does not state dimensions or how much standby power the plug uses. It does not say whether the plug remembers its state after a power cut. It also does not say whether it is rated for outdoor use. The ingress protection rating is given as IP00, so keep it indoors and dry.</p>",
-   "noindex": 1,
-   "brand_id": null,
+   "specs": "[[\"Pack size\",\"2 plugs\"],[\"Current rating\",\"15 A\"],[\"Voltage\",\"120 volts\"],[\"Wattage\",\"1800 watts\"],[\"Outlets per plug\",\"2, independently controlled\"],[\"Connectivity\",\"Bluetooth, Wi-Fi (2.4GHz only)\"],[\"Apps\",\"GHome, Smart Life, Tuya\"],[\"Voice assistants\",\"Amazon Alexa, Google Assistant\"],[\"Standards met\",\"CE, RoHS, UL\"],[\"Protection rating\",\"IP00\"],[\"Model\",\"WP2\"],[\"Warranty\",\"2 years (per listing)\"],[\"Color\",\"White\"]]",
+   "title": "GHome Smart Dual Plug with Alexa & Google Home Control, 2 Pack",
+   "content": "<p>The GHome Smart WP2 puts two independently switched outlets in one plug, and this pack holds two plugs. It connects over 2.4GHz Wi-Fi, with Bluetooth used during setup. You can control it by app, by voice through Alexa or Google Assistant, or on a schedule. The same plug is also sold singly and in packs of four, so check the count before you order.</p><h3>What it does day to day</h3><p>Each of the two outlets switches on and off on its own. You can run a lamp from one and a fan from the other on a single plug. Per the listing, you can set timers and schedules, including a random mode, so lights or small appliances turn on and off without you.</p><ul><li>Two outlets on each plug, controlled separately</li><li>Timers and schedules</li><li>Remote control through the app</li><li>Grouping and sharing, per the listing</li></ul><h3>Setup and compatibility</h3><p>The listing says setup uses Bluetooth and Wi-Fi, and that the plug works only on a 2.4GHz network. It does not support 5GHz Wi-Fi. If your router combines both bands under one name, check that your phone can join the 2.4GHz band during setup.</p><p>The listing also says you must add the plug in the GHome app first. You cannot link it straight to Alexa or Google Home. After that, you connect the app to your voice assistant. The listing also names the Smart Life and Tuya apps as options, and lists SmartThings as a supported controller.</p><h3>Power and build</h3><p>The listing rates it at 15A, 120 volts and 1800 watts. That is meant for heavier loads, but add up the draw of whatever you plug in first. The housing is plastic. It is described as V0 fire-resistant, with overload and surge protection. The listing gives CE, RoHS and UL as the standards met, and a two-year warranty. It is white.</p><h3>Using it for home security</h3><p>Timers can make a home look occupied while you are away. That is a layer of deterrence and nothing more. It does not stop a break-in, and it does not replace locks, cameras or an alarm. It also relies on your Wi-Fi staying up, and the listing gives no information on what the plug does during an outage.</p><h3>What the data does not say</h3><p>The listing does not state dimensions or how much standby power the plug uses. It does not say whether the plug remembers its state after a power cut. It also does not say whether it is rated for outdoor use. The ingress protection rating is given as IP00, so keep it indoors and dry.</p>",
+   "noindex": 0,
+   "brand_id": 38,
    "image_url": "https://m.media-amazon.com/images/I/31mIk+V+QgL._SL1200_.jpg",
-   "highlights": "[\"Two independently controlled outlets in one plug\",\"Rated 15A, 120V, 1800W per the listing\",\"Works on 2.4GHz Wi-Fi only; Bluetooth used for setup\",\"Voice control with Alexa and Google Assistant after app setup\",\"Timers and schedules through the GHome, Smart Life or Tuya app\",\"Listed with V0 fire-resistant casing, overload and surge protection\"]",
+   "highlights": "[\"Two plugs in the pack, each with two independently controlled outlets\",\"Rated 15A, 120V, 1800W per the listing\",\"Works on 2.4GHz Wi-Fi only; Bluetooth used for setup\",\"Voice control with Alexa and Google Assistant after app setup\",\"Timers and schedules through the GHome, Smart Life or Tuya app\",\"Listed with V0 fire-resistant casing, overload and surge protection\"]",
    "category_id": 21,
-   "description": "A Wi-Fi smart plug with two separately controlled outlets, rated 15A/1800W. It works with Alexa and Google Assistant and needs a 2.4GHz network."
+   "description": "A 2 pack of GHome Smart WP2 Wi-Fi plugs, each with two separately controlled outlets, rated 15A/1800W. Works with Alexa and Google Assistant on 2.4GHz Wi-Fi."
   },
   {
    "id": 142,
@@ -3812,9 +3812,9 @@
    "slug": "blink-video-doorbell-and-5-camera-security-system",
    "specs": "[[\"Cameras included\",\"5 Outdoor 4 cameras\"],[\"Video resolution\",\"1080p HD live view (Outdoor 4 cameras)\"],[\"Night vision\",\"Infrared\"],[\"Audio\",\"Two-way audio\"],[\"Battery life\",\"Up to two years (as listed)\"],[\"Hub\",\"Sync Module Core\"],[\"Subscription trial\",\"Free 30-day Blink Subscription Plan trial\"]]",
    "title": "Blink Video Doorbell and 5 Camera Security System",
-   "content": "<p>This Blink Video Doorbell and 5 Camera Security System bundles a video doorbell with five Outdoor 4 cameras and a Sync Module Core. It suits households that want one app to watch the front door and several other spots around the property. Here is what the listing says it includes and does.</p><h3>What comes in the box</h3><p>Per the listing, the kit contains:</p><ul><li>One Blink Video Doorbell</li><li>Five Outdoor 4 cameras</li><li>One Sync Module Core</li><li>Mounting kits, a doorbell removal tool and a USB-C cable</li></ul><p>The listing ends that list with \"and more\" and gives no full inventory. Check the retailer's contents list before buying if a specific part matters to you.</p><h3>Video and night viewing</h3><p>The brand lists a head-to-toe HD view from the doorbell, so you can see a visitor and a parcel on the step. The Outdoor 4 cameras are listed with 1080p HD live view. Infrared night vision is listed for low light. The catalogue gives no field-of-view angle, so we state none. The listing also mentions a wider field of view for motion detection.</p><h3>Alerts and talking to visitors</h3><p>Motion detection is listed as enhanced, and you can get an alert when a person is detected. Two-way audio lets you hear and speak to visitors or delivery people through the app. A camera or doorbell gives you information and some deterrence. It does not guarantee protection, and the quality of any alert depends on your setup.</p><h3>Power and setup</h3><p>The listing says the devices offer up to two years of battery life. That is the brand's claim, and real life will vary with use. The catalogue does not say which devices are covered by that figure, so check the packaging. The kit comes with mounting kits and a doorbell removal tool, and the listing describes installation as easy. The cameras and doorbell connect through the Sync Module Core and the Blink app. The data does not state whether the doorbell needs existing doorbell wiring, so confirm that for your door.</p><h3>Storage and subscription</h3><p>The listing offers clips to store and share with a free 30-day trial of the Blink Subscription Plan. The data does not say what happens when the trial ends, what the plan costs, or whether any local storage option exists. Look into this before you buy, as it affects how you review past footage.</p>",
-   "noindex": 1,
-   "brand_id": null,
+   "content": "<p>This Blink Video Doorbell and 5 Camera Security System bundles a video doorbell with five Outdoor 4 cameras and a Sync Module Core. It suits households that want one app to watch the front door and several other spots around the property. Here is what the listing says it includes and does.</p><h3>What comes in the box</h3><p>Per the listing, the kit contains:</p><ul><li>One Blink Video Doorbell</li><li>Five Outdoor 4 cameras</li><li>One Sync Module Core</li><li>Mounting kits, a doorbell removal tool and a USB-C cable</li></ul><p>The listing ends that list with \"and more\" and gives no full inventory. Check the retailer's contents list before buying if a specific part matters to you.</p><h3>Video and night viewing</h3><p>The brand lists a head-to-toe HD view from the doorbell, so you can see a visitor and a parcel on the step. The Outdoor 4 cameras are listed with 1080p HD live view. Infrared night vision is listed for low light. The catalog gives no field-of-view angle, so we state none. The listing also mentions a wider field of view for motion detection.</p><h3>Alerts and talking to visitors</h3><p>Motion detection is listed as enhanced, and you can get an alert when a person is detected. Two-way audio lets you hear and speak to visitors or delivery people through the app. A camera or doorbell gives you information and some deterrence. It does not guarantee protection, and the quality of any alert depends on your setup.</p><h3>Power and setup</h3><p>The listing says the devices offer up to two years of battery life. That is the brand's claim, and real life will vary with use. The catalog does not say which devices are covered by that figure, so check the packaging. The kit comes with mounting kits and a doorbell removal tool, and the listing describes installation as easy. The cameras and doorbell connect through the Sync Module Core and the Blink app. The data does not state whether the doorbell needs existing doorbell wiring, so confirm that for your door.</p><h3>Storage and subscription</h3><p>The listing offers clips to store and share with a free 30-day trial of the Blink Subscription Plan. The data does not say what happens when the trial ends, what the plan costs, or whether any local storage option exists. Look into this before you buy, as it affects how you review past footage.</p>",
+   "noindex": 0,
+   "brand_id": 13,
    "image_url": "https://m.media-amazon.com/images/I/21DSyS53E5L._SL1200_.jpg",
    "highlights": "[\"One video doorbell plus five Outdoor 4 cameras in a single kit\",\"Listed 1080p HD live view from the Outdoor 4 cameras\",\"Infrared night vision listed for low light\",\"Two-way audio and person-detection alerts through the Blink app\",\"Includes a Sync Module Core, mounting kits and USB-C cable\",\"Listed up to two years of battery life\"]",
    "category_id": 14,
@@ -4319,24 +4319,6 @@
    "description": "Compact Alexa smart speaker that plays music, controls compatible smart home devices by voice, and has a mic off button. Built-in sensors trigger routines."
   },
   {
-   "id": 180,
-   "ean": "0840414690301",
-   "mpn": "53-100494",
-   "upc": "840414690301",
-   "asin": null,
-   "faqs": "[[\"Is this Echo Hub new or refurbished?\",\"This listing is for a certified refurbished unit. It is described as tested and certified to look and work like new, with the same limited warranty as a new device. It may arrive in generic packaging.\"],[\"Which smart home protocols does it support?\",\"The listing says its built-in hub syncs WiFi, Bluetooth, Zigbee, Matter, Sidewalk and Thread devices. It is described as compatible with thousands of Alexa devices. Check each device's own compatibility before buying.\"],[\"Can it control my security system and cameras?\",\"Per the listing, it can arm and disarm a compatible security system and show compatible camera feeds. It works as a control point only. It does not replace a security system or guarantee protection.\"],[\"How do I mount it?\",\"The listing says it can be wall mounted anywhere you have an outlet, or used on a table-top stand. In-wall cable pass-throughs, a power-over-ethernet adapter and the stand are all sold separately.\"],[\"Does it have a microphone off switch?\",\"Yes. The listing mentions multiple layers of privacy controls, including a mic off button. It does not detail what the other controls are, so check the brand's documentation for specifics.\"]]",
-   "slug": "amazon-echo-smart-home-hub-8-alexa-control-panel",
-   "specs": "[[\"Screen size\",\"8 inches\"],[\"Connectivity\",\"WiFi, Bluetooth, Zigbee, Matter, Sidewalk, Thread\"],[\"Condition\",\"Certified Refurbished\"],[\"Recycled materials\",\"27%\"],[\"Mounting\",\"Wall mount or table-top stand (stand sold separately)\"]]",
-   "title": "Amazon Echo Smart Home Hub, 8” Alexa Control Panel",
-   "content": "<p>This 8-inch Alexa control panel is built to sit on a wall or stand and run your smart home from one screen. You tap the display or ask Alexa to work lights, plugs and camera feeds. The unit in this listing is sold as certified refurbished, not new, so read the condition notes below before buying.</p><h3>What it does day to day</h3><p>The listing describes a customizable dashboard. You choose which controls and widgets appear, so the devices you use most are one tap away. It can also show camera feeds and start routines.</p><ul><li>Control lights and smart plugs by voice or touch.</li><li>View feeds from compatible cameras on the screen.</li><li>Start routines from the dashboard.</li></ul><h3>Built-in hub and compatibility</h3><p>The brand lists a built-in smart home hub that syncs devices using WiFi, Bluetooth, Zigbee, Matter, Sidewalk and Thread. It is described as compatible with thousands of Alexa devices, including locks, thermostats and speakers. Compatibility depends on the individual device, so check that each one you own is listed as Alexa-compatible before you commit.</p><h3>Security use</h3><p>Per the listing, you can arm and disarm a compatible security system from the panel. The Alexa app, along with compatible cameras, locks, alarms and sensors, lets you check in while you are out. Treat this as a convenient control point and a source of information. It is not a security system on its own, and it cannot guarantee protection. What you can do depends on the devices you connect.</p><h3>Mounting and power</h3><p>It can be wall mounted wherever you have an outlet. The listing says in-wall cable pass-throughs or a power-over-ethernet adapter can hide the cable, and a table-top stand also fits. All of these are sold separately. The listing gives no power rating, so check the packaging or the brand's manual.</p><h3>Music and privacy</h3><p>You can connect a preferred speaker to play music, audiobooks and podcasts in other rooms. For privacy, the brand lists multiple layers of controls, including a mic off button. The listing also says the device is made from 27% recycled materials.</p><h3>Refurbished condition</h3><p>The listing says this unit is refurbished, tested and certified to look and work like new. It carries the same limited warranty as a new device. It may arrive in a generic box rather than retail packaging. The listing does not state the display resolution, speaker details or dimensions.</p>",
-   "noindex": 1,
-   "brand_id": null,
-   "image_url": "https://m.media-amazon.com/images/I/31I9FCE-O6L._SL1200_.jpg",
-   "highlights": "[\"8-inch touchscreen control panel with Alexa voice control\",\"Built-in hub for WiFi, Bluetooth, Zigbee, Matter, Sidewalk and Thread devices\",\"Can arm and disarm a compatible security system, per the listing\",\"Wall mount or table-top stand; cable accessories sold separately\",\"Sold as certified refurbished, with the same limited warranty as new\",\"Mic off button; made from 27% recycled materials\"]",
-   "category_id": 3,
-   "description": "An 8-inch Alexa control panel that acts as a smart home hub, with touch or voice control of lights, cameras and routines. This one is sold as like-new."
-  },
-  {
    "id": 181,
    "ean": "0840268963422",
    "mpn": "53-031239",
@@ -4369,24 +4351,6 @@
    "highlights": "[\"Battery life listed at up to two years on three AA lithium batteries\",\"Head-to-toe HD view with infrared night vision\",\"Two-way talk through the Blink app\",\"Install wire-free or connect to existing doorbell wiring\",\"Sync Module Core included, with USB-C cable and power adapter\",\"Works with Alexa-enabled devices\"]",
    "category_id": 14,
    "description": "Battery-powered Blink video doorbell with HD video, night vision and two-way talk. Includes a Sync Module and works wire-free or with existing doorbell wiring."
-  },
-  {
-   "id": 183,
-   "ean": null,
-   "mpn": "KU293",
-   "upc": null,
-   "asin": null,
-   "faqs": "[[\"How bright is this flood light?\",\"The listing gives 21,000 lumens from a 150W LED, and says it can replace a 500W HPS or metal halide fixture. These are the seller's figures. No beam angle is given, so coverage area is unknown.\"],[\"Is it waterproof?\",\"It carries an IP65 rating. The listing says it suits humid conditions, snow and sandstorms, and that it passed four waterproof tests. No independent certification is named, so check the markings on the unit.\"],[\"How is it mounted?\",\"It has an adjustable arm mount that tilts from -90 to +90 degrees. The listing says a 12mm Allen wrench is included and one person can fit it to a square pole or wall. Pole size compatibility is not stated.\"],[\"Does it switch on automatically at dusk?\",\"The listing calls it a dusk-to-dawn light but does not describe a built-in photocell or sensor. Confirm this with the seller before buying if automatic switching matters to you.\"],[\"What warranty does it have?\",\"The listing states 3 years of after-sales service. If the light breaks, the seller says it will send a free replacement. Exact terms are not given, so ask the seller to confirm them.\"]]",
-   "slug": "commercial-outdoor-led-flood-light-ip65-waterproof-5000k",
-   "specs": "[[\"Power\",\"150W\"],[\"Luminous flux\",\"21,000 lm\"],[\"Colour temperature\",\"5000K\"],[\"Ingress protection\",\"IP65\"],[\"Surge protection\",\"5KV\"],[\"Tilt range\",\"-90 to +90 degrees\"],[\"Stated lifespan\",\"Over 50,000 hours\"],[\"Warranty\",\"3 years\"],[\"Body material\",\"Die-cast aluminium, polyester powder coated\"]]",
-   "title": "Commercial Outdoor LED Flood Light IP65 Waterproof 5000K",
-   "content": "<p>This commercial outdoor LED flood light is sold as a 150W fixture with a 5000K daylight colour and an IP65 waterproof rating. The listing positions it for yards, driveways, car parks and similar open areas. It is a lighting fixture only, not a camera or alarm, so it adds visibility rather than monitoring.</p><h3>What it is and who it suits</h3><p>The listing describes it as a dusk-to-dawn LED area light that can replace a traditional 500W HPS or metal halide fixture. It names uses such as a yard, driveway, farm, shop, barn, backyard, sports court, parking lot and industrial area. The brand is not named in the catalogue, and the model number is KU293.</p><h3>Brightness and light colour</h3><ul><li><strong>Power:</strong> 150W, per the listing.</li><li><strong>Output:</strong> 21,000 lumens, as stated by the seller.</li><li><strong>Colour temperature:</strong> 5000K, a bright white daylight tone.</li></ul><p>The listing says the light replaces a 500W high-pressure sodium or metal halide lamp. Treat that as the seller's comparison. The listing gives no beam angle or coverage area, so check how far the light needs to reach before buying.</p><h3>Mounting and adjustment</h3><p>The fixture has an adjustable arm mount. The listing says it tilts from -90 to +90 degrees. It says a 12mm Allen wrench is included, and that one person can fit the light to a square pole or a wall. The listing does not say what pole sizes or mounting plates it fits, so confirm that your pole matches before you order.</p><h3>Weather resistance and build</h3><p>The listing describes a thickened die-cast aluminium casing with a polyester powder coat. It credits the coating with corrosion resistance and heat dissipation. The IP65 rating is stated, and the seller says the light passed four waterproof tests and has 5kV surge protection. It describes the light as suitable for dry or humid settings, sandstorms, snow and harsh weather. These are the seller's claims, and the listing names no independent certification.</p><h3>Running costs, life and warranty</h3><p>The seller says the LEDs can last over 50,000 hours and need almost no maintenance. It also says the light uses less electricity than older street lighting. No power draw beyond the 150W rating, voltage or wiring detail is given. Wiring a mains fixture is a job for a qualified electrician if you are unsure.</p><p>A 3-year warranty is listed, with a free replacement if the light breaks. Check the terms with the seller.</p><h3>What to check first</h3><ul><li>Voltage and wiring requirements, which the listing does not give.</li><li>Whether a photocell or dusk-to-dawn sensor is built in. The listing uses the phrase but does not describe a sensor.</li><li>Beam spread and the area you need to cover.</li></ul><p>Good lighting can make a property easier to see and may discourage some intruders. It does not guarantee protection, so it works best alongside locks, cameras or alarms.</p>",
-   "noindex": 1,
-   "brand_id": null,
-   "image_url": "https://m.media-amazon.com/images/I/41rFQdqFHKL._SL1200_.jpg",
-   "highlights": "[\"150W LED flood light listed at 21,000 lumens\",\"5000K daylight colour temperature\",\"IP65 waterproof rating, with 5kV surge protection listed\",\"Adjustable arm mount tilts -90 to +90 degrees\",\"Die-cast aluminium body with polyester powder coat\",\"3-year warranty listed; over 50,000 hours stated life\"]",
-   "category_id": 8,
-   "description": "A 150W LED flood light listed with 21,000 lumens, 5000K daylight colour, an IP65 rating and an adjustable arm mount for poles or walls."
   },
   {
    "id": 184,
@@ -4700,17 +4664,17 @@
   },
   {
    "id": 202,
-   "ean": null,
-   "mpn": null,
-   "upc": null,
+   "ean": "0840696102998",
+   "mpn": "B11-N11",
+   "upc": "840696102998",
    "asin": null,
-   "faqs": "[[\"Does this bulb change colour?\",\"No. The listing describes warm light at 2700K, a fixed warm white. It can be dimmed from 5% to 100%, but the data mentions no colour or tunable white range. Pick a different bulb if you want colours.\"],[\"Do I need an account to set it up?\",\"The listing says the auto-pairing setup needs no registration and no third-party account. You twist the bulbs in and use them with Alexa devices. The Bluetooth app is also described as needing no account.\"],[\"Can it work without the internet?\",\"The brand describes an off-line mode that uses a local mesh network without the cloud or network, set up through the Sengled Bluetooth app. Remote control from anywhere through the Alexa app is listed separately.\"],[\"How low can the bulb dim?\",\"The listing gives a dimmable range of 5% to 100%. You can adjust it by voice through an Alexa device. It does not say whether this works with every dimmer switch, so check your fixture.\"],[\"What is in the box and what warranty applies?\",\"The listing says you get the Sengled warm light bulbs (2700K LED) and a user manual. It states a 36-month warranty. The data does not say how many bulbs come in the pack, so check before buying.\"],[\"Does the listing give wattage or brightness?\",\"No. The data has no wattage, lumen output, base type or lifespan. Check the packaging or the brand's own product page before buying, especially to confirm the base fits your lamp or fixture.\"]]",
+   "faqs": "[[\"Does this bulb change color?\",\"No. The listing describes warm light at 2700K, a fixed warm white. It can be dimmed from 5% to 100%, but the data mentions no color or tunable white range. Pick a different bulb if you want colors.\"],[\"Do I need an account to set it up?\",\"The listing says the auto-pairing setup needs no registration and no third-party account. You twist the bulbs in and use them with Alexa devices. The Bluetooth app is also described as needing no account.\"],[\"Can it work without the internet?\",\"The brand describes an off-line mode that uses a local mesh network without the cloud or network, set up through the Sengled Bluetooth app. Remote control from anywhere through the Alexa app is listed separately.\"],[\"How low can the bulb dim?\",\"The listing gives a dimmable range of 5% to 100%. You can adjust it by voice through an Alexa device. It does not say whether this works with every dimmer switch, so check your fixture.\"],[\"What is in the box and what warranty applies?\",\"You get one Sengled warm light bulb (2700K LED) and a user manual. The listing states a 36-month warranty. Packs with more bulbs are sold too, so check the count on the store page before buying.\"],[\"How bright is it, and which base does it have?\",\"A store listing gives 800 lumens from 8.7W, compared to a 60W bulb, with an A19 shape and an E26 base. Check that your lamp or fixture takes that base and size.\"]]",
    "slug": "sengled-alexa-smart-bulb-warm-light-bluetooth-mesh",
-   "specs": "[[\"Colour temperature\",\"2700K (warm light)\"],[\"Dimming range\",\"5% to 100%\"],[\"Connectivity\",\"Bluetooth Mesh\"],[\"Warranty\",\"36 months\"],[\"In the box\",\"Smart warm light bulbs, user manual\"]]",
+   "specs": "[[\"Model\",\"B11-N11\"],[\"Pack size\",\"1 bulb\"],[\"Brightness\",\"800 lumens\"],[\"Power\",\"8.7W (60W equivalent)\"],[\"Bulb shape and base\",\"A19, E26\"],[\"Color temperature\",\"2700K (warm light)\"],[\"Dimming range\",\"5% to 100%\"],[\"Connectivity\",\"Bluetooth Mesh\"],[\"Warranty\",\"36 months\"],[\"In the box\",\"1 smart warm light bulb, user manual\"]]",
    "title": "Sengled Alexa Smart Bulb, Warm Light, Bluetooth Mesh",
-   "content": "<p>This Sengled smart bulb gives warm white light at 2700K and connects to Alexa devices over Bluetooth Mesh. It suits anyone who wants voice-controlled, dimmable lighting in a lamp or ceiling fitting without setting up a separate account. Here is what the listing says, and what it leaves out.</p><h3>Who it suits</h3><p>It is a fixed warm-white bulb, not a colour-changing one. The listing gives the light as 2700K, which is the soft, yellowish tone many people pick for living rooms and bedrooms. If you want a colour range or cool daylight white, this is the wrong bulb.</p><p>It is aimed at people who already own an Alexa device and want simple voice control.</p><h3>Setup and pairing</h3><p>The brand describes an auto-pairing approach. You twist the bulbs in and use them with Alexa devices. The listing says no registration and no third-party account is needed.</p><ul><li>Bulbs link over Bluetooth Mesh rather than a separate hub, per the listing.</li><li>The listing names the Sengled Auto Pairing Kit. Check exactly what is in the box before you buy.</li><li>The listing does not say which Alexa devices work as the pairing point. Check the compatibility list on the Sengled and Amazon pages.</li></ul><h3>Everyday control</h3><p>The brand lists hands-free voice control to turn the bulb on and off or change its brightness. Dimming is stated as 5% to 100%, so you can run it low in the evening and full in the morning.</p><p>The listing also says you can control the bulb remotely and track energy use through the Alexa app. It adds that schedules and scenes are possible. Treat those as the brand's claims and confirm how they work in your own setup.</p><h3>Off-line mode and privacy</h3><p>Sengled says the bulbs can form a local mesh network without connecting to the cloud or the wider network. It describes extra modes in the Sengled Bluetooth app, with no account required and a direct local connection. The brand presents this as more secure.</p><p>That is a claim about how data is handled. It is not a guarantee against any risk. Remote control and energy tracking through the Alexa app would presumably need the usual connection, so expect to choose between the two.</p><h3>What comes in the box and warranty</h3><ul><li>Sengled smart warm light bulbs, 2700K LED.</li><li>A user manual.</li><li>A 36-month warranty, with customer service said to be based in the U.S.</li></ul><h3>What the listing does not say</h3><p>The data gives no wattage, brightness in lumens, bulb base type, bulb shape, pack size or rated lifespan. Check the packaging or the brand's product page for these. Make sure the base matches your fitting and that your fixture suits a dimmable bulb.</p>",
-   "noindex": 1,
-   "brand_id": null,
+   "content": "<p>This Sengled smart bulb, model B11-N11, gives warm white light at 2700K and connects to Alexa devices over Bluetooth Mesh. It suits anyone who wants voice-controlled, dimmable lighting in a lamp or ceiling fitting without setting up a separate account. Here is what the listing says, and what it leaves out.</p><h3>Who it suits</h3><p>It is a fixed warm-white bulb, not a color-changing one. The listing gives the light as 2700K, which is the soft, yellowish tone many people pick for living rooms and bedrooms. If you want a color range or cool daylight white, this is the wrong bulb.</p><p>It is aimed at people who already own an Alexa device and want simple voice control.</p><h3>Setup and pairing</h3><p>The brand describes an auto-pairing approach. You twist the bulbs in and use them with Alexa devices. The listing says no registration and no third-party account is needed.</p><ul><li>Bulbs link over Bluetooth Mesh rather than a separate hub, per the listing.</li><li>The listing names the Sengled Auto Pairing Kit. Check exactly what is in the box before you buy.</li><li>A store listing says you need a compatible Amazon Echo device for the smart features. It does not name the models, so check the compatibility list on the Sengled and Amazon pages.</li></ul><h3>Everyday control</h3><p>The brand lists hands-free voice control to turn the bulb on and off or change its brightness. Dimming is stated as 5% to 100%, so you can run it low in the evening and full in the morning.</p><p>The listing also says you can control the bulb remotely and track energy use through the Alexa app. It adds that schedules and scenes are possible. Treat those as the brand's claims and confirm how they work in your own setup.</p><h3>Off-line mode and privacy</h3><p>Sengled says the bulbs can form a local mesh network without connecting to the cloud or the wider network. It describes extra modes in the Sengled Bluetooth app, with no account required and a direct local connection. The brand presents this as more secure.</p><p>That is a claim about how data is handled. It is not a guarantee against any risk. Remote control and energy tracking through the Alexa app would presumably need the usual connection, so expect to choose between the two.</p><h3>What comes in the box and warranty</h3><ul><li>One Sengled smart warm light bulb, 2700K LED.</li><li>A user manual.</li><li>A 36-month warranty, with customer service said to be based in the U.S.</li></ul><h3>Size, brightness and fit</h3><p>A store listing for this bulb gives an A19 shape, a standard E26 screw base and 800 lumens from 8.7W, which it compares to a 60W bulb. It is described as being for indoor use only, with a rated life of 25,000 hours.</p><p>Check that your lamp takes an E26 base and has room for an A19 bulb. The bulb is dimmed by voice or app, so check with Sengled before you use it on a circuit with a wall dimmer. Packs with more than one bulb are also sold, so check the count before you order.</p>",
+   "noindex": 0,
+   "brand_id": 101,
    "image_url": "https://m.media-amazon.com/images/I/41aGSMDmkrL._SL1200_.jpg",
    "highlights": "[\"Warm white light at 2700K, LED\",\"Connects to Alexa devices over Bluetooth Mesh\",\"Voice dimming range of 5% to 100%, per the listing\",\"Off-line local mesh mode through the Sengled Bluetooth app\",\"36-month warranty and a user manual included\"]",
    "category_id": 127,
@@ -5081,21 +5045,21 @@
   },
   {
    "id": 224,
-   "ean": "0649661812944",
-   "mpn": "961-000489-cr",
-   "upc": "649661812944",
+   "ean": "0097855155221",
+   "mpn": "961-000489",
+   "upc": "097855155221",
    "asin": null,
-   "faqs": "[[\"Does the Logitech Circle View work with Android or Google Home?\",\"The listing says it was developed exclusively for Apple HomeKit and is viewed in Apple's Home app. It does not mention Android or Google Home support. The listing also says it is not compatible with the Logi Circle app.\"],[\"Does it record all the time?\",\"No. The listing describes it as a motion detection based camera with non-continuous video. It captures activity when motion is detected, so it will not give you a constant recording of the room.\"],[\"How far can it see in the dark?\",\"The listing states infrared night vision up to 15ft away. It describes this as tuned for full-field visibility. Treat 15ft as the working range and check that it covers the area you want to watch.\"],[\"Is it battery powered or wired?\",\"It is wired, as the name says. It needs a power outlet near the mounting spot. The listing mentions a power cable designed to blend into a room, but gives no cable length, so check the packaging.\"],[\"Can I turn the camera off for privacy?\",\"Yes. The listing says you can tilt the camera down or press the on/off button on the rear for instant privacy. The brand presents this as part of its design for people who want control over when it watches.\"],[\"Is it weatherproof?\",\"The listing gives the body an IP64 rating and calls it weatherproof. It is catalogued as an indoor camera, so the sensible approach is to check the brand's guidance before using it outdoors.\"]]",
+   "faqs": "[[\"Does the Logitech Circle View work with Android or Google Home?\",\"The listing says it was developed exclusively for Apple HomeKit and is viewed in Apple's Home app. It does not mention Android or Google Home support. The listing also says it is not compatible with the Logi Circle app.\"],[\"Does it record all the time?\",\"No. The listing describes it as a motion detection based camera with non-continuous video. It captures activity when motion is detected, so it will not give you a constant recording of the room.\"],[\"How far can it see in the dark?\",\"The listing states infrared night vision up to 15ft away. It describes this as tuned for full-field visibility. Treat 15ft as the working range and check that it covers the area you want to watch.\"],[\"Is it battery powered or wired?\",\"It is wired, as the name says. It needs a power outlet near the mounting spot. The listing mentions a power cable designed to blend into a room, but gives no cable length, so check the packaging.\"],[\"Can I turn the camera off for privacy?\",\"Yes. The listing says you can tilt the camera down or press the on/off button on the rear for instant privacy. The brand presents this as part of its design for people who want control over when it watches.\"],[\"Is it weatherproof?\",\"The listing gives the body an IP64 rating and calls it weatherproof. It still needs a power outlet, and the rating is given for the camera body, so check Logitech's guidance on the plug and cable before you mount it outdoors.\"]]",
    "slug": "logitech-circle-view-wired-hd-home-security-camera",
-   "specs": "[[\"Resolution\",\"1080p HD\"],[\"Field of view\",\"180°\"],[\"Night vision range\",\"Up to 15ft (infrared)\"],[\"Weather rating\",\"IP64\"],[\"Platform\",\"Apple HomeKit (not compatible with Logi Circle app)\"],[\"Power\",\"Wired\"],[\"Recording type\",\"Motion-based, non-continuous\"]]",
+   "specs": "[[\"Model\",\"961-000489\"],[\"Resolution\",\"1080p HD\"],[\"Field of view\",\"180°\"],[\"Night vision range\",\"Up to 15ft (infrared)\"],[\"Weather rating\",\"IP64\"],[\"Platform\",\"Apple HomeKit (not compatible with Logi Circle app)\"],[\"Power\",\"Wired\"],[\"Recording type\",\"Motion-based, non-continuous\"]]",
    "title": "Logitech Circle View Wired HD Home Security Camera",
-   "content": "<p>The Logitech Circle View Wired HD Home Security Camera is a plug-in 1080p camera made for Apple HomeKit. The listing describes a 180° field of view, infrared night vision and motion-based recording. It suits households that already use Apple's Home app and want a camera that works inside it.</p><h3>Who it suits</h3><p>This camera is built around Apple's ecosystem. The listing says it was developed exclusively for Apple HomeKit and that you view it through the Home app. It is also stated as not compatible with the Logi Circle app. If your household uses Android phones or you want Logitech's own app, check that before buying.</p><h3>Picture quality and night vision</h3><p>The brand lists 1080p HD video with a 180° field-of-view lens, which it calls TrueView. That wide angle is meant to cover more of a room from one spot. The sensor is described as having wide dynamic range, so detail should hold up better in scenes with both bright light and shadow.</p><p>For the dark, the listing describes infrared night vision that reaches up to 15ft. That is a modest distance, so it fits a room better than a large open space.</p><h3>How it records</h3><p>The listing describes it as a motion-detection camera, not a continuous-video one. It records when something triggers it, and it does not film around the clock. The listing also says HomeKit Secure Video provides end-to-end encryption and in-home video analysis. That is the brand's claim. Secure Video generally needs its own plan with Apple, so check Apple's requirements before you buy.</p><p>Earlier catalogue copy also mentions two-way audio. The newer listing points do not confirm it, so verify this on the box or the brand's site if it matters to you.</p><h3>Privacy and build</h3><ul><li><strong>Privacy:</strong> tilt the camera down, or press the on/off button on the back, to stop it viewing. The brand presents this as a privacy feature.</li><li><strong>Body:</strong> the listing gives an IP64 rating, a metal base and a matte finish.</li><li><strong>Mounting:</strong> a wall-mounting bracket is included.</li><li><strong>Power:</strong> it is wired, so it needs a power outlet within reach of the cable. The listing says the cable is designed to blend into a room.</li></ul><h3>What to check first</h3><ul><li>You have an Apple device and the Home app set up, ideally with a home hub if you want remote access. Confirm the hub requirement with Apple.</li><li>You have an outlet near where you plan to mount it.</li><li>You are happy with motion-triggered clips instead of constant recording.</li><li>The listing gives no storage figure, Wi-Fi band details or dimensions. Check the packaging for these.</li></ul><p>A camera like this gives you information and a visible presence. It does not stop a break-in by itself, so treat it as one layer in a wider home setup.</p>",
-   "noindex": 1,
-   "brand_id": null,
+   "content": "<p>The Logitech Circle View Wired HD Home Security Camera is a plug-in 1080p camera made for Apple HomeKit. The listing describes a 180° field of view, infrared night vision and motion-based recording. It suits households that already use Apple's Home app and want a camera that works inside it.</p><h3>Who it suits</h3><p>This camera is built around Apple's ecosystem. The listing says it was developed exclusively for Apple HomeKit and that you view it through the Home app. It is also stated as not compatible with the Logi Circle app. If your household uses Android phones or you want Logitech's own app, check that before buying.</p><h3>Picture quality and night vision</h3><p>The brand lists 1080p HD video with a 180° field-of-view lens, which it calls TrueView. That wide angle is meant to cover more of a room from one spot. The sensor is described as having wide dynamic range, so detail should hold up better in scenes with both bright light and shadow.</p><p>For the dark, the listing describes infrared night vision that reaches up to 15ft. That is a modest distance, so it fits a room better than a large open space.</p><h3>How it records</h3><p>The listing describes it as a motion-detection camera, not a continuous-video one. It records when something triggers it, and it does not film around the clock. The listing also says HomeKit Secure Video provides end-to-end encryption and in-home video analysis. That is the brand's claim. Secure Video generally needs its own plan with Apple, so check Apple's requirements before you buy.</p><p>The listing we checked does not confirm two-way audio, so verify this on the box or the brand's site if it matters to you.</p><h3>Privacy and build</h3><ul><li><strong>Privacy:</strong> tilt the camera down, or press the on/off button on the back, to stop it viewing. The brand presents this as a privacy feature.</li><li><strong>Body:</strong> the listing gives an IP64 rating and calls the camera weatherproof, with a metal base and a matte finish.</li><li><strong>Mounting:</strong> a wall-mounting bracket is included.</li><li><strong>Power:</strong> it is wired, so it needs a power outlet within reach of the cable, indoors or outdoors. The listing says the cable is designed to blend into a room.</li></ul><h3>What to check first</h3><ul><li>You have an Apple device and the Home app set up, ideally with a home hub if you want remote access. Confirm the hub requirement with Apple.</li><li>You have an outlet near where you plan to mount it. For an outdoor spot, check Logitech's guidance on the plug and cable first.</li><li>You are happy with motion-triggered clips instead of constant recording.</li><li>The listing gives no storage figure, Wi-Fi band details or dimensions. Check the packaging for these.</li></ul><p>A camera like this gives you information and a visible presence. It does not stop a break-in by itself, so treat it as one layer in a wider home setup.</p>",
+   "noindex": 0,
+   "brand_id": 134,
    "image_url": "https://m.media-amazon.com/images/I/31ztm9FV-YL._SL1200_.jpg",
    "highlights": "[\"Made for Apple HomeKit and viewed in the Home app\",\"1080p HD video with a 180° field of view\",\"Infrared night vision up to 15ft, per the listing\",\"Motion-based recording, not continuous video\",\"Tilt down or press the rear button for privacy\",\"IP64-rated body with wall-mount bracket included\"]",
    "category_id": 4,
-   "description": "Wired 1080p indoor camera built for Apple HomeKit, with a 180° view, infrared night vision to 15ft, motion-based recording and a tilt-down privacy mode."
+   "description": "Wired 1080p camera built for Apple HomeKit, with an IP64 rating, a 180° view, infrared night vision to 15ft, motion-based recording and a tilt-down privacy mode."
   },
   {
    "id": 225,
@@ -5570,15 +5534,15 @@
    "asin": null,
    "faqs": "[[\"Does this smoke detector need wiring?\",\"No. The listing says installation requires no wiring. It runs on a 9-volt alkaline battery, so you fix the unit in place and fit the battery. Check the packaging for mounting details, as the data does not describe the hardware.\"],[\"Will it still work in a power cut?\",\"The brand says the 9-volt alkaline battery provides detection of smoke or fire even during power outages. That only holds if the battery is fitted and in good condition, so test the alarm regularly using the button.\"],[\"How do I stop a false alarm from cooking or steam?\",\"The unit has a Test-Hush button. The brand says it lets you test the detector and silence false alarms caused by cooking or shower steam. The product name calls it a test-reset button.\"],[\"How loud is the alarm?\",\"The brand lists an 85-decibel alarm. A red LED also shows when the detector is sensing smoke or fire. The listing gives no coverage area, so check the packaging for placement guidance.\"],[\"Is it a smart or connected smoke alarm?\",\"The data does not describe any app, hub, Wi-Fi or interconnect feature. Treat it as a stand-alone battery alarm that sounds locally. If you want phone alerts or linked alarms, choose a model that states those features.\"],[\"What warranty does it carry?\",\"The brand lists a 10-year limited manufacturer warranty on the alarm only, not on battery performance. It begins when the alarm is first powered on. If you do not know that date, the brand says to assume replacement is needed.\"]]",
    "slug": "kidde-9v-battery-smoke-detector-alarm-test-reset-button",
-   "specs": "[[\"Sensor type\",\"Ionization\"],[\"Power source\",\"9-volt alkaline battery\"],[\"Alarm volume\",\"85 decibels\"],[\"Visual indicator\",\"Red LED\"],[\"Certification\",\"UL Listed\"],[\"Warranty\",\"10-year limited, alarm only; starts when powered on\"]]",
-   "title": "Kidde 9V Battery Smoke Detector, Alarm, Test-Reset Button",
-   "content": "<p>This Kidde smoke detector is a basic battery-powered alarm for homes that want simple smoke detection without any wiring. The brand lists an ionization sensor, a 9-volt alkaline battery and an 85-decibel alarm. It is a stand-alone unit. The listing mentions no app, hub or smart-home features.</p><h3>Who it suits</h3><p>It is sold as an affordable, simple alarm. That makes it a fit for bedrooms, hallways, landings and rental properties where nobody wants to run cable. It also suits anyone replacing an old battery alarm with the same kind of unit.</p><p>It is not a connected device. If you want alerts on your phone, or alarms that talk to each other, the catalogue data gives no sign that this model does either. Look at a different product for that.</p><h3>What it does day to day</h3><ul><li><strong>Ionization sensing:</strong> the brand describes the sensor as a basic ionization type that detects dangerous smoke or fire.</li><li><strong>85-decibel alarm:</strong> a loud horn sounds when it senses smoke or fire.</li><li><strong>Red LED:</strong> the light shows when the unit is sensing smoke or fire.</li><li><strong>Test-Hush button:</strong> one button lets you test the alarm and silence false alarms. The listing names cooking fumes and shower steam as common causes.</li></ul><p>The product name calls this a test-reset button, while the brand's own wording says test-hush. Both describe the same single button on the unit.</p><h3>Power and installation</h3><p>The alarm runs on a 9-volt alkaline battery. Per the listing, it needs no wiring, so installation is a matter of fixing the unit in place and fitting the battery. Because it does not depend on household mains power, the brand says it keeps detecting smoke or fire during a power cut.</p><p>The listing does not give a battery life. It does not say how often to replace the battery either. Check the manual or packaging for the replacement schedule, and test the alarm with the button on a regular basis. A battery alarm only helps if the battery is fitted and fresh.</p><h3>Warranty and certification</h3><p>The brand lists the alarm as UL Listed. It also gives a 10-year limited manufacturer warranty. That warranty covers the alarm only. The brand says it is not a claim about battery performance.</p><p>The warranty starts when the alarm is first powered on. The listing adds that if you do not know that date, you should assume the alarm needs replacing. If you buy a unit and fit it, write the date on it or in your records.</p><h3>What to check before buying</h3><ul><li>Confirm that a battery-only alarm meets the rules and needs for the room and the property. Local requirements vary.</li><li>The listing does not state coverage area, dimensions, weight or mounting hardware. Check the packaging.</li><li>The listing does not say whether a battery is included. Be ready to buy a 9-volt alkaline battery.</li><li>It does not mention carbon monoxide detection. This is a smoke alarm. Use a separate CO alarm if you need one.</li><li>The listing does not state that it links wirelessly to other alarms.</li></ul><p>A smoke alarm gives early warning. It does not put out a fire or guarantee anyone's safety. It works best alongside a clear escape plan and regular testing.</p>",
-   "noindex": 1,
-   "brand_id": null,
+   "specs": "[[\"Model\",\"i9030 (21008946)\"],[\"Sensor type\",\"Ionization\"],[\"Power source\",\"9-volt alkaline battery\"],[\"Alarm volume\",\"85 decibels\"],[\"Visual indicator\",\"Red LED\"],[\"Certification\",\"UL Listed\"],[\"Warranty\",\"10-year limited, alarm only; starts when powered on\"]]",
+   "title": "Kidde i9030 9V Battery Smoke Detector, Alarm, Test-Reset Button",
+   "content": "<p>The Kidde i9030 smoke detector is a basic battery-powered alarm for homes that want simple smoke detection without any wiring. The brand lists an ionization sensor, a 9-volt alkaline battery and an 85-decibel alarm. It is a stand-alone unit. The listing mentions no app, hub or smart-home features.</p><h3>Who it suits</h3><p>It is sold as an affordable, simple alarm. That makes it a fit for bedrooms, hallways, landings and rental properties where nobody wants to run cable. It also suits anyone replacing an old battery alarm with the same kind of unit.</p><p>It is not a connected device. If you want alerts on your phone, or alarms that talk to each other, the catalog data gives no sign that this model does either. Look at a different product for that.</p><h3>What it does day to day</h3><ul><li><strong>Ionization sensing:</strong> the brand describes the sensor as a basic ionization type that detects dangerous smoke or fire.</li><li><strong>85-decibel alarm:</strong> a loud horn sounds when it senses smoke or fire.</li><li><strong>Red LED:</strong> the light shows when the unit is sensing smoke or fire.</li><li><strong>Test-Hush button:</strong> one button lets you test the alarm and silence false alarms. The listing names cooking fumes and shower steam as common causes.</li></ul><p>The product name calls this a test-reset button, while the brand's own wording says test-hush. Both describe the same single button on the unit.</p><h3>Power and installation</h3><p>The alarm runs on a 9-volt alkaline battery. Per the listing, it needs no wiring, so installation is a matter of fixing the unit in place and fitting the battery. Because it does not depend on household mains power, the brand says it keeps detecting smoke or fire during a power cut.</p><p>The listing does not give a battery life. It does not say how often to replace the battery either. Check the manual or packaging for the replacement schedule, and test the alarm with the button on a regular basis. A battery alarm only helps if the battery is fitted and fresh.</p><h3>Warranty and certification</h3><p>The brand lists the alarm as UL Listed. It also gives a 10-year limited manufacturer warranty. That warranty covers the alarm only. The brand says it is not a claim about battery performance.</p><p>The warranty starts when the alarm is first powered on. The listing adds that if you do not know that date, you should assume the alarm needs replacing. If you buy a unit and fit it, write the date on it or in your records.</p><h3>What to check before buying</h3><ul><li>Confirm that a battery-only alarm meets the rules and needs for the room and the property. Local requirements vary.</li><li>The listing does not state coverage area, dimensions, weight or mounting hardware. Check the packaging.</li><li>Store listings for the i9030 say a 9-volt battery is included. Check yours, and keep a spare alkaline battery.</li><li>It does not mention carbon monoxide detection. This is a smoke alarm. Use a separate CO alarm if you need one.</li><li>The listing does not state that it links wirelessly to other alarms.</li></ul><p>A smoke alarm gives early warning. It does not put out a fire or guarantee anyone's safety. It works best alongside a clear escape plan and regular testing.</p>",
+   "noindex": 0,
+   "brand_id": 60,
    "image_url": "https://m.media-amazon.com/images/I/31OGfAaWqfL._SL1200_.jpg",
    "highlights": "[\"Ionization smoke alarm for detecting smoke or fire\",\"Runs on a 9-volt alkaline battery, with no wiring needed\",\"85-decibel alarm with a red LED sensing indicator\",\"Test-Hush button tests the alarm and silences cooking or steam false alarms\",\"UL Listed, with a 10-year limited warranty on the alarm only\"]",
    "category_id": 26,
-   "description": "Battery-powered Kidde ionization smoke alarm with an 85-decibel horn, red LED and a test/hush button. Needs no wiring and uses a 9-volt alkaline battery."
+   "description": "Battery-powered Kidde i9030 ionization smoke alarm with an 85-decibel horn, red LED and a test/hush button. Needs no wiring and uses a 9-volt alkaline battery."
   },
   {
    "id": 253,
@@ -11199,7 +11163,7 @@
    "original_price": null
   },
   {
-   "price": 119.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 111,
@@ -11207,7 +11171,7 @@
    "original_price": null
   },
   {
-   "price": 119.99,
+   "price": 111.49,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 111,
@@ -11215,7 +11179,7 @@
    "original_price": null
   },
   {
-   "price": 119.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 111,
@@ -11367,7 +11331,7 @@
    "original_price": null
   },
   {
-   "price": 35.98,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 118,
@@ -11375,7 +11339,7 @@
    "original_price": null
   },
   {
-   "price": 35.98,
+   "price": 29.5,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 118,
@@ -11383,7 +11347,7 @@
    "original_price": null
   },
   {
-   "price": 35.98,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 118,
@@ -11887,30 +11851,6 @@
    "original_price": null
   },
   {
-   "price": 39.99,
-   "in_stock": 1,
-   "retailer": "Amazon",
-   "product_id": 139,
-   "affiliate_url": "https://www.amazon.com/s?k=Ring+Floodlight+%26+Doorbell+Set&linkCode=ll2&tag=nxtsmart-20",
-   "original_price": null
-  },
-  {
-   "price": 39.99,
-   "in_stock": 1,
-   "retailer": "eBay",
-   "product_id": 139,
-   "affiliate_url": "https://www.ebay.com/sch/i.html?_nkw=Ring+Floodlight+%26+Doorbell+Set&mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
-   "original_price": null
-  },
-  {
-   "price": 39.99,
-   "in_stock": 1,
-   "retailer": "Walmart",
-   "product_id": 139,
-   "affiliate_url": "https://goto.walmart.com/c/2688487/565706/9383?veh=aff&u=https%3A%2F%2Fwww.walmart.com%2Fsearch%2F%3Fquery%3DRing+Floodlight+%26+Doorbell+Set&subId1=8417731",
-   "original_price": null
-  },
-  {
    "price": 59.99,
    "in_stock": 1,
    "retailer": "Amazon",
@@ -11935,7 +11875,7 @@
    "original_price": null
   },
   {
-   "price": 30.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 141,
@@ -11943,7 +11883,7 @@
    "original_price": null
   },
   {
-   "price": 30.99,
+   "price": 41.99,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 141,
@@ -11951,7 +11891,7 @@
    "original_price": null
   },
   {
-   "price": 30.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 141,
@@ -12159,7 +12099,7 @@
    "original_price": null
   },
   {
-   "price": null,
+   "price": 199.99,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 150,
@@ -12975,30 +12915,6 @@
    "original_price": null
   },
   {
-   "price": 67.99,
-   "in_stock": 1,
-   "retailer": "Amazon",
-   "product_id": 180,
-   "affiliate_url": "https://www.amazon.com/s?k=Echo+Smart+Home+Hub&linkCode=ll2&tag=nxtsmart-20",
-   "original_price": null
-  },
-  {
-   "price": 67.99,
-   "in_stock": 1,
-   "retailer": "eBay",
-   "product_id": 180,
-   "affiliate_url": "https://www.ebay.com/sch/i.html?_nkw=Echo+Smart+Home+Hub&mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
-   "original_price": null
-  },
-  {
-   "price": 67.99,
-   "in_stock": 1,
-   "retailer": "Walmart",
-   "product_id": 180,
-   "affiliate_url": "https://goto.walmart.com/c/2688487/565706/9383?veh=aff&u=https%3A%2F%2Fwww.walmart.com%2Fsearch%2F%3Fquery%3DEcho+Smart+Home+Hub&subId1=8417731",
-   "original_price": null
-  },
-  {
    "price": 44.99,
    "in_stock": 1,
    "retailer": "Amazon",
@@ -13092,30 +13008,6 @@
    "retailer": "Walmart",
    "product_id": 182,
    "affiliate_url": "https://goto.walmart.com/c/2688487/565706/9383?veh=aff&u=https%3A%2F%2Fwww.walmart.com%2Fsearch%2F%3Fquery%3DBlink+HD+Video+Doorbell&subId1=8417731",
-   "original_price": null
-  },
-  {
-   "price": 89.99,
-   "in_stock": 1,
-   "retailer": "Amazon",
-   "product_id": 183,
-   "affiliate_url": "https://www.amazon.com/s?k=IP65+LED+Floodlight&linkCode=ll2&tag=nxtsmart-20",
-   "original_price": null
-  },
-  {
-   "price": 89.99,
-   "in_stock": 1,
-   "retailer": "eBay",
-   "product_id": 183,
-   "affiliate_url": "https://www.ebay.com/sch/i.html?_nkw=IP65+LED+Floodlight&mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
-   "original_price": null
-  },
-  {
-   "price": 89.99,
-   "in_stock": 1,
-   "retailer": "Walmart",
-   "product_id": 183,
-   "affiliate_url": "https://goto.walmart.com/c/2688487/565706/9383?veh=aff&u=https%3A%2F%2Fwww.walmart.com%2Fsearch%2F%3Fquery%3DIP65+LED+Floodlight&subId1=8417731",
    "original_price": null
   },
   {
@@ -13559,7 +13451,7 @@
    "original_price": null
   },
   {
-   "price": 8.72,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 202,
@@ -13567,7 +13459,7 @@
    "original_price": null
   },
   {
-   "price": 8.72,
+   "price": 7.86,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 202,
@@ -13575,7 +13467,7 @@
    "original_price": null
   },
   {
-   "price": 8.72,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 202,
@@ -14087,7 +13979,7 @@
    "original_price": null
   },
   {
-   "price": 124.53,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 224,
@@ -14095,7 +13987,7 @@
    "original_price": null
   },
   {
-   "price": 124.53,
+   "price": 129.99,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 224,
@@ -14103,7 +13995,7 @@
    "original_price": null
   },
   {
-   "price": 124.53,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 224,
@@ -14743,7 +14635,7 @@
    "original_price": null
   },
   {
-   "price": null,
+   "price": 18.95,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 252,
@@ -21106,6 +20998,69 @@
    "retailer": "Amazon",
    "checked_at": "2026-12-17",
    "product_id": 419
+  },
+  {
+   "url": "https://www.ebay.com/itm/206776496632?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "price": 199.99,
+   "retailer": "eBay",
+   "checked_at": "2027-01-01",
+   "product_id": 150
+  },
+  {
+   "url": "https://www.ebay.com/itm/138012907311?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "price": 18.95,
+   "retailer": "eBay",
+   "checked_at": "2027-01-01",
+   "product_id": 252
+  },
+  {
+   "url": "https://www.ebay.com/itm/940201515161?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "price": 129.99,
+   "retailer": "eBay",
+   "checked_at": "2027-01-01",
+   "product_id": 224
+  },
+  {
+   "url": "https://www.ebay.com/itm/389332861368?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "price": 111.49,
+   "retailer": "eBay",
+   "checked_at": "2027-01-01",
+   "product_id": 111
+  },
+  {
+   "url": "https://www.amazon.com/dp/B0B7S1HMPC?linkCode=ll1&tag=nxtsmart-20",
+   "price": null,
+   "retailer": "Amazon",
+   "checked_at": "2027-01-01",
+   "product_id": 111
+  },
+  {
+   "url": "https://www.ebay.com/itm/920242032767?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "price": 7.86,
+   "retailer": "eBay",
+   "checked_at": "2027-01-01",
+   "product_id": 202
+  },
+  {
+   "url": "https://www.ebay.com/itm/860217793785?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "price": 41.99,
+   "retailer": "eBay",
+   "checked_at": "2027-01-01",
+   "product_id": 141
+  },
+  {
+   "url": "https://www.amazon.com/dp/B0D7MLMCXR?linkCode=ll1&tag=nxtsmart-20",
+   "price": null,
+   "retailer": "Amazon",
+   "checked_at": "2027-01-01",
+   "product_id": 141
+  },
+  {
+   "url": "https://www.ebay.com/itm/168905903297?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "price": 29.5,
+   "retailer": "eBay",
+   "checked_at": "2027-01-01",
+   "product_id": 118
   }
  ]
 }
