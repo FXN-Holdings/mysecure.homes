@@ -2142,6 +2142,12 @@ main input[type="checkbox"]:checked {
   text-wrap: balance;
 }
 
+.product-coupon {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem 0.25rem;
+  background: var(--background-wash);
+}
+
 .product-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

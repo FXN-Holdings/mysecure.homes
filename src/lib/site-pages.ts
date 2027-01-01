@@ -5,6 +5,7 @@ const skip = new Set(["index", "404"]);
 const labelFor: Record<string, string> = {
   categories: "Product categories",
   "all-products": "All products",
+  coupons: "Coupon codes",
   about: "About us",
   contact: "Contact us",
   terms: "Terms of use",

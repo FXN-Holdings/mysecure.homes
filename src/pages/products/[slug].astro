@@ -19,6 +19,9 @@ import { visiblePosts } from "@/lib/posts";
 import { keySpecs } from "@/lib/product-highlights";
 import priceHistory from "virtual:price-history";
 import PriceHistory from "@/components/PriceHistory.astro";
+import CouponList from "@/components/CouponList.astro";
+import { couponsFor } from "@/lib/coupon-rules";
+import { getCoupons } from "@/lib/coupons";
 import ProductCard from "@/components/ProductCard.astro";
 import RelatedProductsSlider from "@/components/RelatedProductsSlider.astro";
 
@@ -351,10 +354,16 @@ const barcode = barcodePath(code, 36);
 
 const pricePoints = priceHistory[product.slug] ?? [];
 
+// Codes and offers of the stores in the list above and of the product's own brand, codes first.
+const coupons = couponsFor(getCoupons(), [brandName, ...stores.map((s) => s.retailer)]).slice(0, 6);
+// Nearly every click to a store starts in the price box, so the best offer stands there too.
+const topCoupon = coupons[0];
+
 const tabs = [
   { id: "description", label: "Description" },
   { id: "specifications", label: "Specifications" },
   ...(stores.length > 0 ? [{ id: "buy-from", label: "Buy from" }] : []),
+  ...(coupons.length > 0 ? [{ id: "coupons", label: "Coupons" }] : []),
   ...(pricePoints.length > 0 ? [{ id: "price-history", label: "Price history" }] : []),
   { id: "additional-info", label: "Additional info" },
 ];
@@ -578,6 +587,39 @@ const productSchema = {
                     +{moreStores} more {moreStores === 1 ? "store" : "stores"}
                   </a>
                 )}
+                {topCoupon && (
+                  <div class="product-coupon">
+                    <p class="leading-snug">
+                      <strong class="text-heading">{topCoupon.store}:</strong> {topCoupon.title}
+                      {topCoupon.code && (
+                        <>
+                          {" "}with code <strong class="text-heading">{topCoupon.code}</strong>
+                        </>
+                      )}
+                    </p>
+                    <p class="mt-1 flex flex-wrap gap-x-4">
+                      <a
+                        href={topCoupon.url}
+                        target="_blank"
+                        rel="noopener noreferrer sponsored nofollow"
+                        class:list={[
+                          "inline-flex min-h-11 items-center font-semibold text-primary! underline underline-offset-4",
+                          { norewrite: excludeFromSovrn(topCoupon.store, topCoupon.url) },
+                        ]}
+                      >
+                        {topCoupon.code ? `Use it at ${topCoupon.store}` : "See offer"}
+                      </a>
+                      {coupons.length > 1 && (
+                        <a
+                          href="#coupons"
+                          class="inline-flex min-h-11 items-center font-semibold text-primary! underline-offset-4 hover:underline"
+                        >
+                          {coupons.length === 2 ? "1 more offer" : `${coupons.length - 1} more offers`}
+                        </a>
+                      )}
+                    </p>
+                  </div>
+                )}
                 <p class="mt-4 text-sm! leading-relaxed text-muted-foreground">
                   We may earn a commission from links on{" "}
                   <a href="/terms" class="text-primary! underline underline-offset-2">
@@ -789,6 +831,24 @@ const productSchema = {
                 </ul>
                 <p class="mt-3 text-sm! text-muted-foreground">
                   Prices can change. Confirm the current price on the store's site.
+                </p>
+              </div>
+            </section>
+          )
+        }
+
+        {
+          coupons.length > 0 && (
+            <section id="coupons" aria-labelledby="heading-coupons" class="product-section">
+              <h2 id="heading-coupons" class="product-heading">Coupons</h2>
+              <div>
+                <CouponList coupons={coupons} />
+                <p class="mt-3 text-sm! text-muted-foreground">
+                  These are store-wide offers, and some products may be excluded. Check the discount at
+                  checkout.{" "}
+                  <a href="/coupons" class="text-primary! underline underline-offset-2">
+                    See all coupon codes
+                  </a>
                 </p>
               </div>
             </section>

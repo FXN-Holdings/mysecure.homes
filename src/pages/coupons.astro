@@ -1,0 +1,74 @@
+---
+// Discount codes and store offers for the home. Rendered per request: the Affiliate Hub updates the list during the day.
+import PageSky from "@/components/PageSky.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import CouponList from "@/components/CouponList.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { getCoupons } from "@/lib/coupons";
+import { visiblePosts } from "@/lib/posts";
+
+export const prerender = false;
+
+const allPosts = visiblePosts(await getCollection("posts"));
+const coupons = getCoupons();
+const codes = coupons.filter((c) => c.code);
+const offers = coupons.filter((c) => !c.code);
+const title = "Coupon Codes for Home Security and Smart Home";
+const description =
+  "Discount codes and store offers for security cameras, smart home devices, tools and appliances, with end dates. Ended offers are removed automatically.";
+---
+
+<BaseLayout title={title} description={description}>
+  <SiteHeader posts={allPosts} />
+  <main id="content" class="min-h-screen">
+    <PageSky>
+      <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "Coupon codes" }]} />
+      <section class="mx-auto max-w-site px-5 pt-6 sm:px-6 lg:px-10">
+        <div class="opener">
+          <h1 class="mt-2 font-display text-h1 font-bold">Coupon codes for your home</h1>
+          <p class="mt-4 max-w-2xl">
+            Codes and offers from stores that sell security, smart home and household products. Copy a
+            code, then enter it at the store's checkout.
+          </p>
+        </div>
+      </section>
+    </PageSky>
+
+    <div class="mx-auto max-w-site px-5 pt-10 pb-20 sm:px-6 lg:px-10">
+      {
+        codes.length > 0 && (
+          <section aria-labelledby="heading-codes">
+            <h2 id="heading-codes" class="product-heading mb-5">Discount codes</h2>
+            <CouponList coupons={codes} />
+          </section>
+        )
+      }
+      {
+        offers.length > 0 && (
+          <section aria-labelledby="heading-offers" class:list={[codes.length > 0 && "mt-14"]}>
+            <h2 id="heading-offers" class="product-heading mb-5">Offers without a code</h2>
+            <CouponList coupons={offers} />
+          </section>
+        )
+      }
+      {
+        coupons.length === 0 && (
+          <p>
+            There are no current codes.{" "}
+            <a href="/all-products" class="text-primary underline underline-offset-2">Compare product prices</a>{" "}
+            instead.
+          </p>
+        )
+      }
+      <p class="mt-6 max-w-[65ch] leading-relaxed text-muted-foreground">
+        Stores can change or end an offer early, and some codes exclude certain products. Check the
+        discount at checkout before you pay. We may earn a commission when you buy through these links,
+        at no extra cost to you. <a href="/affiliate-disclosure" class="text-primary underline underline-offset-2">How we earn money</a>.
+      </p>
+    </div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

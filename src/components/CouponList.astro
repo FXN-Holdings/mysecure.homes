@@ -1,0 +1,153 @@
+---
+// Discount codes and offers as rows: the store, what you get, and the code to copy. Used on product pages and /coupons.
+import { storeLogos } from "@/config/storeLogos";
+import { excludeFromSovrn } from "@/lib/affiliate";
+import type { Coupon } from "@/lib/coupon-rules";
+
+interface Props {
+  coupons: Coupon[];
+}
+const { coupons } = Astro.props;
+const day = (date: string) =>
+  new Date(date).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" });
+const logoOf = (store: string) => {
+  const logo = storeLogos[store];
+  if (!logo) return null;
+  const { symbol, ...image } = logo;
+  return image;
+};
+---
+
+<coupon-list>
+  <ul role="list" class="divide-y divide-border border-y border-border">
+    {
+      coupons.map((c) => (
+        <li class="coupon">
+          {logoOf(c.store) ? (
+            <span class="coupon-logo bg-white">
+              <img {...logoOf(c.store)!} alt="" loading="lazy" class="h-full w-full object-contain" />
+            </span>
+          ) : (
+            <span class="coupon-logo border border-border font-bold text-muted-foreground" aria-hidden="true">
+              {c.store.charAt(0)}
+            </span>
+          )}
+          <div class="coupon-text">
+            <p class="leading-snug font-semibold">{c.title}</p>
+            <p class="text-sm text-muted-foreground">
+              {c.store}
+              {c.endsAt && ` · Ends ${day(c.endsAt)}`}
+            </p>
+          </div>
+          <div class="coupon-actions">
+            {c.code && (
+              <button
+                type="button"
+                class="coupon-code"
+                data-code={c.code}
+                aria-label={`Copy code ${c.code} for ${c.store}`}
+              >
+                <span class="font-bold tracking-wide text-heading">{c.code}</span>
+                <span data-label class="text-sm font-semibold text-primary">Copy</span>
+              </button>
+            )}
+            <a
+              href={c.url}
+              target="_blank"
+              rel="noopener noreferrer sponsored nofollow"
+              aria-label={`${c.code ? "Go to" : "See offer at"} ${c.store}: ${c.title}`}
+              class:list={["pill whitespace-nowrap", { norewrite: excludeFromSovrn(c.store, c.url) }]}
+            >
+              {c.code ? "Go to store" : "See offer"}
+            </a>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="sr-only" role="status" data-status></p>
+</coupon-list>
+
+<style>
+  coupon-list {
+    display: block;
+  }
+
+  .coupon {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding-block: 0.875rem;
+  }
+
+  .coupon-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem;
+    padding: 0.375rem 0.5rem;
+  }
+
+  .coupon-actions {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .coupon-code {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px dashed var(--border-strong);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .coupon-code:hover {
+    background: var(--muted);
+  }
+
+  @media (min-width: 40rem) {
+    .coupon {
+      grid-template-columns: 6rem minmax(0, 1fr) auto;
+    }
+
+    .coupon-actions {
+      grid-column: auto;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+    }
+  }
+</style>
+
+<script>
+  class CouponList extends HTMLElement {
+    connectedCallback() {
+      this.addEventListener("click", async (event) => {
+        const button = (event.target as Element).closest<HTMLButtonElement>("[data-code]");
+        if (!button) return;
+        const label = button.querySelector("[data-label]")!;
+        const code = button.dataset.code!;
+        let said = `Code ${code} copied`;
+        try {
+          await navigator.clipboard.writeText(code);
+          label.textContent = "Copied";
+        } catch {
+          // No clipboard access: select the code, so it can be copied by hand.
+          getSelection()?.selectAllChildren(button.firstElementChild!);
+          label.textContent = "Selected";
+          said = `Code ${code} selected`;
+        }
+        this.querySelector("[data-status]")!.textContent = said;
+        setTimeout(() => (label.textContent = "Copy"), 2500);
+      });
+    }
+  }
+  customElements.define("coupon-list", CouponList);
+</script>
