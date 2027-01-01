@@ -8541,7 +8541,7 @@
    "original_price": null
   },
   {
-   "price": null,
+   "price": 28.39,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 10,
@@ -16123,6 +16123,870 @@
    "product_id": 419,
    "affiliate_url": "https://www.ebay.com/itm/198629660717?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
    "original_price": null
+  },
+  {
+   "product_id": 38,
+   "retailer": "NFM",
+   "price": 224,
+   "original_price": null,
+   "affiliate_url": "https://www.nfm.com/amazon-echo-show-15--a-stunning-hd-15-6-smart-kitchen-tv-for-home-organization-with-alexa-67504548/67504548.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 38,
+   "retailer": "Best Buy",
+   "price": 229.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bestbuy.com/product/amazon-echo-show-15-full-hd-15-6-smart-display-for-home-organization-with-built-in-fire-tv-and-alexa-black/J39HW6R2VX/sku/6603337",
+   "in_stock": 1
+  },
+  {
+   "product_id": 38,
+   "retailer": "Home Depot",
+   "price": 229.99,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/Echo-Show-15-HD-15-6-Smart-Display-with-Built-in-Fire-TV-and-Alexa-B0C5DPSW5Y/333905173",
+   "in_stock": 1
+  },
+  {
+   "product_id": 38,
+   "retailer": "Lowe's",
+   "price": 229.99,
+   "original_price": null,
+   "affiliate_url": "https://www.lowes.com/pd/Amazon-Amazon-Echo-Show-15-A-stunning-HD-15-6-inch-smart-kitchen-TV-for-home-organization-with-Alexa/5015840277",
+   "in_stock": 1
+  },
+  {
+   "product_id": 38,
+   "retailer": "Abt Electronics & Appliances",
+   "price": 229.99,
+   "original_price": null,
+   "affiliate_url": "https://www.abt.com/Amazon-Echo-Show-15-Smart-Display-with-Alexa-and-Fire-TV-Built-in-2024-B0C5DPSW5Y/p/216587.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 38,
+   "retailer": "Dell",
+   "price": 349.99,
+   "original_price": null,
+   "affiliate_url": "https://www.dell.com/en-us/shop/-/apd/-/hr2h6y/B0C5DPSW5Y",
+   "in_stock": 1
+  },
+  {
+   "product_id": 38,
+   "retailer": "Macy's",
+   "price": 349.99,
+   "original_price": null,
+   "affiliate_url": "https://www.macys.com/shop/product/amazon-echo-show-15-full-hd-smart-display-with-integrated-fire-tv-smart-home-hub-works-with-alexa?ID=29916629",
+   "in_stock": 1
+  },
+  {
+   "product_id": 38,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 365,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1872333-REG/amazon_b0c5dpsw5y_echo_show_15.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 39,
+   "retailer": "Abt Electronics & Appliances",
+   "price": 349.99,
+   "original_price": null,
+   "affiliate_url": "https://www.abt.com/Amazon-Echo-Show-21-Smart-Display-with-Alexa-and-Fire-TV-Built-in-2024-B0CDWWS127/p/216586.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 39,
+   "retailer": "Target",
+   "price": 349.99,
+   "original_price": null,
+   "affiliate_url": "https://www.target.com/p/amazon-echo-show-21-white/-/A-93171145",
+   "in_stock": 1
+  },
+  {
+   "product_id": 39,
+   "retailer": "Best Buy",
+   "price": 349.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bestbuy.com/product/amazon-echo-show-21-full-hd-21-smart-display-for-home-organization-with-built-in-fire-tv-and-alexa-black/J39HW6R5LZ/sku/6603338",
+   "in_stock": 1
+  },
+  {
+   "product_id": 39,
+   "retailer": "NFM",
+   "price": 349.99,
+   "original_price": null,
+   "affiliate_url": "https://www.nfm.com/amazon-echo-show-21--a-stunning-21-smart-kitchen-tv-for-home-organization-with-alexa-67504555/67504555.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 39,
+   "retailer": "Dell",
+   "price": 499.99,
+   "original_price": null,
+   "affiliate_url": "https://www.dell.com/en-us/shop/-/apd/-/4y7hx7/B0CDWWS127",
+   "in_stock": 1
+  },
+  {
+   "product_id": 39,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 499.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1872334-REG/amazon_b0cdwws127_echo_show_21.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 349,
+   "retailer": "NFM",
+   "price": 79,
+   "original_price": null,
+   "affiliate_url": "https://www.nfm.com/amazon-smart-programmable-thermostat-with-alexa-in-white-61515458/61515458.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 349,
+   "retailer": "Best Buy",
+   "price": 79.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bestbuy.com/product/amazon-smart-thermostat-save-money-and-energy-works-with-alexa-and-ring-c-wire-required-white/J39QV8XPYQ/sku/6483323",
+   "in_stock": 1
+  },
+  {
+   "product_id": 349,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 79.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1911893-REG/amazon_b08j4c8871_amazon_smart_thermostat.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 349,
+   "retailer": "Lowe's",
+   "price": 79.99,
+   "original_price": null,
+   "affiliate_url": "https://www.lowes.com/pd/Amazon-Smart-Thermostat-ENERGY-STAR-Certified-DIY-install-Works-with-Alexa-C-Wire-Required/5005544201",
+   "in_stock": 1
+  },
+  {
+   "product_id": 145,
+   "retailer": "Macy's",
+   "price": 84.59,
+   "original_price": null,
+   "affiliate_url": "https://www.macys.com/shop/product/aosu-v8p-indoor-outdoor-battery-powered-wireless-2k-video-doorbell-camera?ID=27279593",
+   "in_stock": 1
+  },
+  {
+   "product_id": 145,
+   "retailer": "Tractor Supply",
+   "price": 99.99,
+   "original_price": null,
+   "affiliate_url": "https://www.tractorsupply.com/tsc/product/aosu-2k-30-mp-qhd-wi-fi-ai-smart-wide-angle-video-doorbell-with-homebase-chime-v8p1ax11-6001294",
+   "in_stock": 1
+  },
+  {
+   "product_id": 145,
+   "retailer": "Lowe's",
+   "price": 99.99,
+   "original_price": null,
+   "affiliate_url": "https://www.lowes.com/pd/Aosu-Wireless-Wi-Fi-Compatible-Smart-Compatible-Video-Doorbell-in-Black/5018377297",
+   "in_stock": 1
+  },
+  {
+   "product_id": 145,
+   "retailer": "Home Depot",
+   "price": 99.99,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/aosu-AOSU-Video-Doorbell-3MP-166-View-Angle-With-Home-Base-Doorbell-and-No-Monthly-Fee-V8P/333926807",
+   "in_stock": 1
+  },
+  {
+   "product_id": 145,
+   "retailer": "Staples",
+   "price": 107.69,
+   "original_price": null,
+   "affiliate_url": "https://www.staples.com/aosu-2k-3-0-mp-qhd-wi-fi-ai-smart-wide-angle-video-doorbell-with-home-station-chime-black-v8p1ax11/product_24647046",
+   "in_stock": 1
+  },
+  {
+   "product_id": 243,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 50.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1750411-REG/tp_link_ks200p3_ks200_kasa_smart_wi_fi.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 41,
+   "retailer": "Aqara",
+   "price": 159.99,
+   "original_price": null,
+   "affiliate_url": "https://us.aqara.com/products/hub-m3?variant=49082702659866",
+   "in_stock": 1
+  },
+  {
+   "product_id": 146,
+   "retailer": "Aqara",
+   "price": 29.99,
+   "original_price": null,
+   "affiliate_url": "https://us.aqara.com/products/smart-plug?variant=49161701589274",
+   "in_stock": 1
+  },
+  {
+   "product_id": 99,
+   "retailer": "Lowe's",
+   "price": 69.99,
+   "original_price": null,
+   "affiliate_url": "https://www.lowes.com/pd/Blink-Blink-Video-Doorbell-Add-on-Black/5019573449",
+   "in_stock": 1
+  },
+  {
+   "product_id": 125,
+   "retailer": "Home Depot",
+   "price": 57.69,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/Chamberlain-myQ-Video-Doorbell-myQ-D49TXXB/335770313",
+   "in_stock": 1
+  },
+  {
+   "product_id": 125,
+   "retailer": "Best Buy",
+   "price": 99.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bestbuy.com/product/chamberlain-myq-video-doorbell--2k-camera-battery-wired-color-night-vision-live-view-with-2-way-talk-motion-detection-alerts-black/J7C7TZFW3W/sku/6642375",
+   "in_stock": 1
+  },
+  {
+   "product_id": 194,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 31.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1646990-REG/tp_link_kl125p4_kl125_kasa_smart_wi_fi.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 69,
+   "retailer": "Wayfair",
+   "price": 404.99,
+   "original_price": null,
+   "affiliate_url": "https://www.wayfair.com/Dreo--DREO-Portable-Air-Conditioner-318S-8000-BTU-ASHRAE-5000-BTU-DOE-Smart-AC-Unit-for-Bedroom-with-Drainagefree-Cooling-FanandDehumidifier-3-in-1-APPVoiceRemote-Quiet-Standing-AC-for-Room-Indoors-DRHAC008S-Black-L6229-K~DEOA1087.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 69,
+   "retailer": "DREO",
+   "price": 439.99,
+   "original_price": null,
+   "affiliate_url": "https://www.dreo.com/products/smart-air-conditioner-ac318s?variant=46750552490146",
+   "in_stock": 1
+  },
+  {
+   "product_id": 235,
+   "retailer": "NFM",
+   "price": 179,
+   "original_price": null,
+   "affiliate_url": "https://www.nfm.com/amazon-echo-hub-8-smart-home-control-panel-with-alexa-assistant-in-white-66491135/66491135.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 235,
+   "retailer": "Best Buy",
+   "price": 179.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bestbuy.com/product/amazon-echo-hub-smart-home-control-panel-with-alexa-white/J39HW66S4K/sku/6562248",
+   "in_stock": 1
+  },
+  {
+   "product_id": 235,
+   "retailer": "Home Depot",
+   "price": 179.99,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/Echo-Hub-8-in-Smart-Home-Control-Panel-with-Alexa-Compatible-with-Over-140-000-Devices-B0BCR7M9KX/327704954",
+   "in_stock": 1
+  },
+  {
+   "product_id": 235,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 179.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1813803-REG/amazon_b0bcr7m9kx_echo_hub_8_smart.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 15,
+   "retailer": "Best Buy",
+   "price": 49.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bestbuy.com/product/ecobee-smart-sensor-for-doors-windows-2-pack-wifi-contact-sensor-for-home-security-energy-savings-white/JXC53VLSZG/sku/6412968",
+   "in_stock": 1
+  },
+  {
+   "product_id": 15,
+   "retailer": "Dell",
+   "price": 49.99,
+   "original_price": null,
+   "affiliate_url": "https://www.dell.com/en-us/shop/-/apd/-/r2gk44/EB-DWSHM2PK-01",
+   "in_stock": 1
+  },
+  {
+   "product_id": 15,
+   "retailer": "Home Depot",
+   "price": 49.99,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/ecobee-Smart-Sensor-for-Doors-and-Windows-2-Pack-Wifi-Contact-Sensor-for-Home-Security-Compatible-with-ecobee-Smart-Thermostats-EB-DWSHM2PK-01/313599099",
+   "in_stock": 1
+  },
+  {
+   "product_id": 15,
+   "retailer": "Lowe's",
+   "price": 49.99,
+   "original_price": null,
+   "affiliate_url": "https://www.lowes.com/pd/ecobee-ecobee-Smart-Sensor-Doors-and-Windows/5001923351",
+   "in_stock": 1
+  },
+  {
+   "product_id": 15,
+   "retailer": "ecobee",
+   "price": 49.99,
+   "original_price": null,
+   "affiliate_url": "https://www.ecobee.com/en-us/sensors/smart-door-window-sensor",
+   "in_stock": 1
+  },
+  {
+   "product_id": 15,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 59.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1817297-REG/ecobee_eb_dwshm2pk_01_smartsensor_for_doors_and.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 15,
+   "retailer": "Abt Electronics & Appliances",
+   "price": 69.99,
+   "original_price": null,
+   "affiliate_url": "https://www.abt.com/ecobee-SmartSensor-for-Doors-and-Windows-2-Pack-EBDWSHM2PK01/p/220814.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 15,
+   "retailer": "NFM",
+   "price": 79.99,
+   "original_price": null,
+   "affiliate_url": "https://www.nfm.com/ecobee-smartsensor-for-doors-and-windows-in-white-set-of-2-60432028/60432028.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 15,
+   "retailer": "Staples",
+   "price": 94.29,
+   "original_price": null,
+   "affiliate_url": "https://www.staples.com/ecobee-smartsensor-for-doors-and-windows-white-2-pack-eb-dwshm2pk-01/product_IM19AC011",
+   "in_stock": 1
+  },
+  {
+   "product_id": 336,
+   "retailer": "Best Buy",
+   "price": 79.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bestbuy.com/product/ecobee-smartsensor-2-pack-temperature-occupancy-detection-comfort-security-energy-savings-white/JXC53VLLKK/sku/6339178",
+   "in_stock": 1
+  },
+  {
+   "product_id": 336,
+   "retailer": "Dell",
+   "price": 79.99,
+   "original_price": null,
+   "affiliate_url": "https://www.dell.com/en-us/shop/-/apd/-/xp8kpy/EB-RSHM2PK-01",
+   "in_stock": 1
+  },
+  {
+   "product_id": 336,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 79.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1817298-REG/ecobee_eb_rshm2pk_01_smartsensor_2_pack.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 336,
+   "retailer": "Abt Electronics & Appliances",
+   "price": 79.99,
+   "original_price": null,
+   "affiliate_url": "https://www.abt.com/ecobee-SmartSensor-2-Pack-EBRSHM2PK01/p/136159.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 336,
+   "retailer": "Home Depot",
+   "price": 79.99,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/ecobee-Smart-Sensor-2-Pack-Comfort-Security-Energy-Savings-Smart-Home-Compatible-with-ecobee-Smart-Home-Thermostats-EB-RSHM2PK-01/309221992",
+   "in_stock": 1
+  },
+  {
+   "product_id": 336,
+   "retailer": "NFM",
+   "price": 79.99,
+   "original_price": null,
+   "affiliate_url": "https://www.nfm.com/ecobee-smartsensor-2-pack-in-white-57224958/57224958.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 336,
+   "retailer": "Quill",
+   "price": 89.99,
+   "original_price": null,
+   "affiliate_url": "https://www.quill.com/ecobee-smartsensor-programmable-smart-temperature-sensor-white-2-pack-eb-rshm2pk-01/cbs/55490479.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 336,
+   "retailer": "Office Depot",
+   "price": 100.99,
+   "original_price": null,
+   "affiliate_url": "https://www.officedepot.com/a/products/6383636/ecobee-SmartSensor-2-pack",
+   "in_stock": 1
+  },
+  {
+   "product_id": 128,
+   "retailer": "eufy Official Store",
+   "price": 79.99,
+   "original_price": null,
+   "affiliate_url": "https://www.eufy.com/products/t8223111?variant=44298886676666",
+   "in_stock": 1
+  },
+  {
+   "product_id": 128,
+   "retailer": "NFM",
+   "price": 94.99,
+   "original_price": null,
+   "affiliate_url": "https://www.nfm.com/anker-eufy-c31-wireless-dual-powered-2k-video-doorbell-in-black-71090997/71090997.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 128,
+   "retailer": "Abt Electronics & Appliances",
+   "price": 94.99,
+   "original_price": null,
+   "affiliate_url": "https://www.abt.com/Eufy-C31-2K-Battery-Powered-Video-Doorbell-in-Black-T8223111/p/252332.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 128,
+   "retailer": "Crutchfield",
+   "price": 94.99,
+   "original_price": null,
+   "affiliate_url": "https://www.crutchfield.com/I-rGPSc1P0P/p_318VDBC31/eufy-by-Anker-Video-Doorbell-C31.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 128,
+   "retailer": "Best Buy",
+   "price": 99.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bestbuy.com/product/eufy-smart-wi-fi-c31-2k-wired-and-battery-operated-video-doorbell-with-32gb-microsd-card-black/JJ858RYVTF/sku/6594665",
+   "in_stock": 1
+  },
+  {
+   "product_id": 128,
+   "retailer": "Home Depot",
+   "price": 99.99,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/eufy-C31-Wireless-Dual-Powered-2K-Video-Doorbell-with-32-GB-SD-Card-Wired-or-Battery-Powered-Black-T8223112/333015694",
+   "in_stock": 1
+  },
+  {
+   "product_id": 128,
+   "retailer": "Macy's",
+   "price": 99.99,
+   "original_price": null,
+   "affiliate_url": "https://www.macys.com/shop/product/eufy-c31-2k-fhd-wi-fi-wired-or-wireless-video-doorbell?ID=26334142",
+   "in_stock": 1
+  },
+  {
+   "product_id": 128,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 99.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/2008182-REG/eufy_security_t8223111_c31_video_doorbell.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 276,
+   "retailer": "Zoro",
+   "price": 32.29,
+   "original_price": null,
+   "affiliate_url": "https://www.zoro.com/feit-electric-feit-smart-home-a19-e26-medium-smart-enabled-led-bulb-color-changing-60-watt-equivalence-3-pk-om60rgbwcaag3/i/G905896576",
+   "in_stock": 1
+  },
+  {
+   "product_id": 276,
+   "retailer": "Wayfair",
+   "price": 32.99,
+   "original_price": null,
+   "affiliate_url": "https://www.wayfair.com/FeitElectric--Feit-Smart-Home-A19-E26-Medium-SmartEnabled-LED-Bulb-Color-Changing-60-Watt-Equivalence-3-pk-OM60RGBWCAAG3-L338-K~YJN10267.html?PiID%5B%5D=124665035",
+   "in_stock": 1
+  },
+  {
+   "product_id": 91,
+   "retailer": "Target",
+   "price": 13.49,
+   "original_price": null,
+   "affiliate_url": "https://www.target.com/p/ge-cync-smart-plug/-/A-76528180",
+   "in_stock": 1
+  },
+  {
+   "product_id": 91,
+   "retailer": "Best Buy",
+   "price": 13.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bestbuy.com/product/cync-indoor-smart-plug-matter-compatible-works-with-alexa-and-google-home-white/J7GJZS683C/sku/6599064",
+   "in_stock": 1
+  },
+  {
+   "product_id": 91,
+   "retailer": "Wayfair",
+   "price": 24.99,
+   "original_price": null,
+   "affiliate_url": "https://www.wayfair.com/GE-Lighting--GE-Cync-Indoor-Smart-Plug-93131804-L3719-K~GELT1198.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 103,
+   "retailer": "Geeni",
+   "price": 19.79,
+   "original_price": null,
+   "affiliate_url": "https://mygeeni.com/products/geeni-gn-ww217-199-dot-smart-wi-fi-plug-2-pack-pack-of-2-white?variant=32691873808463",
+   "in_stock": 1
+  },
+  {
+   "product_id": 103,
+   "retailer": "Home Depot",
+   "price": 19.79,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/Geeni-Smart-Plug-Smart-Socket-for-Alexa-and-The-Google-Assistant-No-Hub-Required-2-Pack-GN-WW217-199/314291969",
+   "in_stock": 1
+  },
+  {
+   "product_id": 277,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 31.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1646990-REG/tp_link_kl125p4_kl125_kasa_smart_wi_fi.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 158,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 21.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1598881-REG/tp_link_hs103p3_kasa_smart_plug_3_pack.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 24,
+   "retailer": "Home Depot",
+   "price": 74.97,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/Kidde-Hardwired-Smart-Smoke-and-CO-Detector-Plus-AA-Battery-Ring-App-Enabled-Wireless-Interconnect-Voice-Alerts-RGCUAR-RW-21033275/334373575",
+   "in_stock": 1
+  },
+  {
+   "product_id": 25,
+   "retailer": "Home Depot",
+   "price": 69.97,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/Kidde-AA-Battery-Powered-Smart-Smoke-and-CO-Detector-Ring-App-Enabled-Wireless-Interconnect-Voice-Alerts-RGCUDR-RW-21033910/340313465",
+   "in_stock": 1
+  },
+  {
+   "product_id": 26,
+   "retailer": "Home Depot",
+   "price": 54.98,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/Kidde-Hardwired-Smart-Smoke-Detector-and-AA-Battery-Ring-App-Enabled-Wireless-Interconnect-Voice-Alerts-RGSAR-RW-21033276/334373573",
+   "in_stock": 1
+  },
+  {
+   "product_id": 55,
+   "retailer": "Levoit",
+   "price": 54.99,
+   "original_price": null,
+   "affiliate_url": "https://levoit.com/products/dual-200s-smart-top-fill-humidifier?variant=45520708698263",
+   "in_stock": 1
+  },
+  {
+   "product_id": 134,
+   "retailer": "Meross",
+   "price": 34.99,
+   "original_price": null,
+   "affiliate_url": "https://shop.meross.com/products/meross-smart-plug-mini?variant=43165688594648",
+   "in_stock": 1
+  },
+  {
+   "product_id": 358,
+   "retailer": "Best Buy",
+   "price": 130.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bestbuy.com/product/philips-hue-bridge-pro-black/J7GHXKQ8YS/sku/6669683",
+   "in_stock": 1
+  },
+  {
+   "product_id": 358,
+   "retailer": "Wayfair",
+   "price": 149.99,
+   "original_price": null,
+   "affiliate_url": "https://www.wayfair.com/Philips-Hue--Philips-Hue-Smart-Hub-929001180603-L269-K~PHI10220.html?PiID%5B%5D=146902775",
+   "in_stock": 1
+  },
+  {
+   "product_id": 358,
+   "retailer": "Micro Center",
+   "price": 149.99,
+   "original_price": null,
+   "affiliate_url": "https://www.microcenter.com/product/703273/Hue_Bridge_Pro_Smart_Light_Hub_-_Black",
+   "in_stock": 1
+  },
+  {
+   "product_id": 358,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 149.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1928261-REG/philips_582114_hue_bridge_pro.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 358,
+   "retailer": "Lowe's",
+   "price": 149.99,
+   "original_price": null,
+   "affiliate_url": "https://www.lowes.com/pd/Philips-Hue-Hue-Bridge-Gen-3/5016044157",
+   "in_stock": 1
+  },
+  {
+   "product_id": 358,
+   "retailer": "Crutchfield",
+   "price": 149.99,
+   "original_price": null,
+   "affiliate_url": "https://www.crutchfield.com/I-rGPSc1M48/p_945582114/Philips-Hue-Bridge-Pro.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 358,
+   "retailer": "eBay",
+   "price": 149.99,
+   "original_price": null,
+   "affiliate_url": "https://www.ebay.com/itm/840093998840?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "in_stock": 1
+  },
+  {
+   "product_id": 135,
+   "retailer": "Reolink",
+   "price": 142.49,
+   "original_price": null,
+   "affiliate_url": "https://reolink.com/us/product/reolink-video-doorbell-wifi?attribute_pa_version=1-packblack",
+   "in_stock": 1
+  },
+  {
+   "product_id": 334,
+   "retailer": "Reolink",
+   "price": 379.99,
+   "original_price": null,
+   "affiliate_url": "https://reolink.com/us/product/rlk8-410b4?attribute_pa_version=5mp-white-nohdd-bundle",
+   "in_stock": 1
+  },
+  {
+   "product_id": 380,
+   "retailer": "eBay",
+   "price": 76,
+   "original_price": null,
+   "affiliate_url": "https://www.ebay.com/itm/860134751352?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "in_stock": 1
+  },
+  {
+   "product_id": 203,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 19.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1633602-REG/tp_link_kl125p2_kl125_kasa_smart_bulb.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 346,
+   "retailer": "eBay",
+   "price": 41.99,
+   "original_price": null,
+   "affiliate_url": "https://www.ebay.com/itm/137982253927?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "in_stock": 1
+  },
+  {
+   "product_id": 402,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 34.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1730878-REG/tp_link_tapo_p105_4_pack_tapo_p105_mini_smart.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 419,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 39.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1827588-REG/tp_link_tapo_p306_smart_wi_fi.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 419,
+   "retailer": "TP-Link Tapo",
+   "price": 39.99,
+   "original_price": null,
+   "affiliate_url": "https://us.store.tapo.com/collections/smart-plugs/products/tapo-p306-smart-plug-wifi-outlet-extender",
+   "in_stock": 1
+  },
+  {
+   "product_id": 286,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 25.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1810370-REG/tp_link_tapo_s505d_2_pack_tapo_s505d_smart_wi_fi.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 170,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 29.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1598885-REG/tp_link_kp303_kasa_smart_wi_fi_power.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 10,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 19.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1757545-REG/tp_link_tapo_p125m_3_pack_tapo_p125m_mini_smart.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 172,
+   "retailer": "TP-Link Tapo",
+   "price": 99.99,
+   "original_price": null,
+   "affiliate_url": "https://us.store.tapo.com/products/tapo-2k-qhd-smart-battery-video-doorbell",
+   "in_stock": 1
+  },
+  {
+   "product_id": 374,
+   "retailer": "eBay",
+   "price": 73.06,
+   "original_price": null,
+   "affiliate_url": "https://www.ebay.com/itm/147719347621?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "in_stock": 1
+  },
+  {
+   "product_id": 326,
+   "retailer": "VIVOSUN",
+   "price": 224.99,
+   "original_price": null,
+   "affiliate_url": "https://vivosun.com/en-US/vivosun-aerodrain-d12-intelligent-environmental-dehumidifier-p160008534561590938-v160008534561590916",
+   "in_stock": 1
+  },
+  {
+   "product_id": 33,
+   "retailer": "Wayfair",
+   "price": 122.49,
+   "original_price": null,
+   "affiliate_url": "https://www.wayfair.com/Wyze-Labs-Inc.--Wyze-Palm-Lock-Wyze-Palm-Lock-L7400-K~WZEB1000.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 33,
+   "retailer": "Wyze",
+   "price": 129.98,
+   "original_price": null,
+   "affiliate_url": "https://www.wyze.com/products/wyze-palm-lock",
+   "in_stock": 1
+  },
+  {
+   "product_id": 33,
+   "retailer": "Home Depot",
+   "price": 129.98,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/Wyze-Palm-Lock-Palm-Vein-Keyless-Entry-Wi-Fi-Single-Cylinder-Deadbolt-In-App-Monitoring-and-Scheduled-Access-WPLCK1/338658247",
+   "in_stock": 1
+  },
+  {
+   "product_id": 33,
+   "retailer": "Best Buy",
+   "price": 129.98,
+   "original_price": null,
+   "affiliate_url": "https://www.bestbuy.com/product/wyze-palm-lock-smart-door-lock-with-palm-vein-recognition-keypad-auto-lock-dual-battery-wi-fi-bhma3-certified-black/J3GWC6TP7X/sku/6645931",
+   "in_stock": 1
+  },
+  {
+   "product_id": 33,
+   "retailer": "Micro Center",
+   "price": 129.98,
+   "original_price": null,
+   "affiliate_url": "https://www.microcenter.com/product/700984/wyze-palm-lock",
+   "in_stock": 1
+  },
+  {
+   "product_id": 118,
+   "retailer": "Micro Center",
+   "price": 59.98,
+   "original_price": null,
+   "affiliate_url": "https://www.microcenter.com/product/678024/wyze-video-doorbell-v2-security-camera-black",
+   "in_stock": 1
+  },
+  {
+   "product_id": 118,
+   "retailer": "Wyze",
+   "price": 59.98,
+   "original_price": null,
+   "affiliate_url": "https://www.wyze.com/products/wyze-video-doorbell-v2",
+   "in_stock": 1
+  },
+  {
+   "product_id": 118,
+   "retailer": "Home Depot",
+   "price": 59.98,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/Wyze-Wired-Video-Doorbell-v2-2K-HD-Video-with-Head-to-Toe-view-2-way-Audio-Night-Vision-Voice-Assistants-WVDWDV2/327841808",
+   "in_stock": 1
+  },
+  {
+   "product_id": 178,
+   "retailer": "Best Buy",
+   "price": 49.98,
+   "original_price": null,
+   "affiliate_url": "https://www.bestbuy.com/product/wyze-battery-video-doorbell-battery-or-wired-with-1536x1536-hd--wifi-color-night-vision-motion-detection-2-way-audio-black/J3GWC6TPW9/sku/6647996",
+   "in_stock": 1
+  },
+  {
+   "product_id": 178,
+   "retailer": "Home Depot",
+   "price": 49.98,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/Wyze-Wireless-Battery-Video-Doorbell-HD-Plus-Video-2-Way-Audio-Night-Vision-Wi-Fi-WVDB-BVD-OFL/338617833",
+   "in_stock": 1
+  },
+  {
+   "product_id": 365,
+   "retailer": "eBay",
+   "price": 84.99,
+   "original_price": null,
+   "affiliate_url": "https://www.ebay.com/itm/267811835467?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "in_stock": 1
+  },
+  {
+   "product_id": 348,
+   "retailer": "eBay",
+   "price": 43.48,
+   "original_price": null,
+   "affiliate_url": "https://www.ebay.com/itm/860062233124?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "in_stock": 1
   }
  ],
  "direct_links": [
@@ -16216,6 +17080,13 @@
    "retailer": "Amazon",
    "checked_at": "2026-12-17",
    "product_id": 9
+  },
+  {
+   "url": "https://www.ebay.com/itm/377767759814?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "price": 28.39,
+   "retailer": "eBay",
+   "checked_at": "2027-01-01",
+   "product_id": 10
   },
   {
    "url": "https://www.amazon.com/dp/B0BXMNJDW3?linkCode=ll1&tag=nxtsmart-20",
@@ -20990,6 +21861,762 @@
    "retailer": "Amazon",
    "checked_at": "2027-01-01",
    "product_id": 186
+  },
+  {
+   "url": "https://www.nfm.com/amazon-echo-show-15--a-stunning-hd-15-6-smart-kitchen-tv-for-home-organization-with-alexa-67504548/67504548.html",
+   "price": 224,
+   "retailer": "NFM",
+   "checked_at": "2027-01-01",
+   "product_id": 38
+  },
+  {
+   "url": "https://www.bestbuy.com/product/amazon-echo-show-15-full-hd-15-6-smart-display-for-home-organization-with-built-in-fire-tv-and-alexa-black/J39HW6R2VX/sku/6603337",
+   "price": 229.99,
+   "retailer": "Best Buy",
+   "checked_at": "2027-01-01",
+   "product_id": 38
+  },
+  {
+   "url": "https://www.homedepot.com/p/Echo-Show-15-HD-15-6-Smart-Display-with-Built-in-Fire-TV-and-Alexa-B0C5DPSW5Y/333905173",
+   "price": 229.99,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 38
+  },
+  {
+   "url": "https://www.lowes.com/pd/Amazon-Amazon-Echo-Show-15-A-stunning-HD-15-6-inch-smart-kitchen-TV-for-home-organization-with-Alexa/5015840277",
+   "price": 229.99,
+   "retailer": "Lowe's",
+   "checked_at": "2027-01-01",
+   "product_id": 38
+  },
+  {
+   "url": "https://www.abt.com/Amazon-Echo-Show-15-Smart-Display-with-Alexa-and-Fire-TV-Built-in-2024-B0C5DPSW5Y/p/216587.html",
+   "price": 229.99,
+   "retailer": "Abt Electronics & Appliances",
+   "checked_at": "2027-01-01",
+   "product_id": 38
+  },
+  {
+   "url": "https://www.dell.com/en-us/shop/-/apd/-/hr2h6y/B0C5DPSW5Y",
+   "price": 349.99,
+   "retailer": "Dell",
+   "checked_at": "2027-01-01",
+   "product_id": 38
+  },
+  {
+   "url": "https://www.macys.com/shop/product/amazon-echo-show-15-full-hd-smart-display-with-integrated-fire-tv-smart-home-hub-works-with-alexa?ID=29916629",
+   "price": 349.99,
+   "retailer": "Macy's",
+   "checked_at": "2027-01-01",
+   "product_id": 38
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1872333-REG/amazon_b0c5dpsw5y_echo_show_15.html",
+   "price": 365,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 38
+  },
+  {
+   "url": "https://www.abt.com/Amazon-Echo-Show-21-Smart-Display-with-Alexa-and-Fire-TV-Built-in-2024-B0CDWWS127/p/216586.html",
+   "price": 349.99,
+   "retailer": "Abt Electronics & Appliances",
+   "checked_at": "2027-01-01",
+   "product_id": 39
+  },
+  {
+   "url": "https://www.target.com/p/amazon-echo-show-21-white/-/A-93171145",
+   "price": 349.99,
+   "retailer": "Target",
+   "checked_at": "2027-01-01",
+   "product_id": 39
+  },
+  {
+   "url": "https://www.bestbuy.com/product/amazon-echo-show-21-full-hd-21-smart-display-for-home-organization-with-built-in-fire-tv-and-alexa-black/J39HW6R5LZ/sku/6603338",
+   "price": 349.99,
+   "retailer": "Best Buy",
+   "checked_at": "2027-01-01",
+   "product_id": 39
+  },
+  {
+   "url": "https://www.nfm.com/amazon-echo-show-21--a-stunning-21-smart-kitchen-tv-for-home-organization-with-alexa-67504555/67504555.html",
+   "price": 349.99,
+   "retailer": "NFM",
+   "checked_at": "2027-01-01",
+   "product_id": 39
+  },
+  {
+   "url": "https://www.dell.com/en-us/shop/-/apd/-/4y7hx7/B0CDWWS127",
+   "price": 499.99,
+   "retailer": "Dell",
+   "checked_at": "2027-01-01",
+   "product_id": 39
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1872334-REG/amazon_b0cdwws127_echo_show_21.html",
+   "price": 499.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 39
+  },
+  {
+   "url": "https://www.nfm.com/amazon-smart-programmable-thermostat-with-alexa-in-white-61515458/61515458.html",
+   "price": 79,
+   "retailer": "NFM",
+   "checked_at": "2027-01-01",
+   "product_id": 349
+  },
+  {
+   "url": "https://www.bestbuy.com/product/amazon-smart-thermostat-save-money-and-energy-works-with-alexa-and-ring-c-wire-required-white/J39QV8XPYQ/sku/6483323",
+   "price": 79.99,
+   "retailer": "Best Buy",
+   "checked_at": "2027-01-01",
+   "product_id": 349
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1911893-REG/amazon_b08j4c8871_amazon_smart_thermostat.html",
+   "price": 79.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 349
+  },
+  {
+   "url": "https://www.lowes.com/pd/Amazon-Smart-Thermostat-ENERGY-STAR-Certified-DIY-install-Works-with-Alexa-C-Wire-Required/5005544201",
+   "price": 79.99,
+   "retailer": "Lowe's",
+   "checked_at": "2027-01-01",
+   "product_id": 349
+  },
+  {
+   "url": "https://www.macys.com/shop/product/aosu-v8p-indoor-outdoor-battery-powered-wireless-2k-video-doorbell-camera?ID=27279593",
+   "price": 84.59,
+   "retailer": "Macy's",
+   "checked_at": "2027-01-01",
+   "product_id": 145
+  },
+  {
+   "url": "https://www.tractorsupply.com/tsc/product/aosu-2k-30-mp-qhd-wi-fi-ai-smart-wide-angle-video-doorbell-with-homebase-chime-v8p1ax11-6001294",
+   "price": 99.99,
+   "retailer": "Tractor Supply",
+   "checked_at": "2027-01-01",
+   "product_id": 145
+  },
+  {
+   "url": "https://www.lowes.com/pd/Aosu-Wireless-Wi-Fi-Compatible-Smart-Compatible-Video-Doorbell-in-Black/5018377297",
+   "price": 99.99,
+   "retailer": "Lowe's",
+   "checked_at": "2027-01-01",
+   "product_id": 145
+  },
+  {
+   "url": "https://www.homedepot.com/p/aosu-AOSU-Video-Doorbell-3MP-166-View-Angle-With-Home-Base-Doorbell-and-No-Monthly-Fee-V8P/333926807",
+   "price": 99.99,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 145
+  },
+  {
+   "url": "https://www.staples.com/aosu-2k-3-0-mp-qhd-wi-fi-ai-smart-wide-angle-video-doorbell-with-home-station-chime-black-v8p1ax11/product_24647046",
+   "price": 107.69,
+   "retailer": "Staples",
+   "checked_at": "2027-01-01",
+   "product_id": 145
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1750411-REG/tp_link_ks200p3_ks200_kasa_smart_wi_fi.html",
+   "price": 50.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 243
+  },
+  {
+   "url": "https://us.aqara.com/products/hub-m3?variant=49082702659866",
+   "price": 159.99,
+   "retailer": "Aqara",
+   "checked_at": "2027-01-01",
+   "product_id": 41
+  },
+  {
+   "url": "https://us.aqara.com/products/smart-plug?variant=49161701589274",
+   "price": 29.99,
+   "retailer": "Aqara",
+   "checked_at": "2027-01-01",
+   "product_id": 146
+  },
+  {
+   "url": "https://www.lowes.com/pd/Blink-Blink-Video-Doorbell-Add-on-Black/5019573449",
+   "price": 69.99,
+   "retailer": "Lowe's",
+   "checked_at": "2027-01-01",
+   "product_id": 99
+  },
+  {
+   "url": "https://www.homedepot.com/p/Chamberlain-myQ-Video-Doorbell-myQ-D49TXXB/335770313",
+   "price": 57.69,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 125
+  },
+  {
+   "url": "https://www.bestbuy.com/product/chamberlain-myq-video-doorbell--2k-camera-battery-wired-color-night-vision-live-view-with-2-way-talk-motion-detection-alerts-black/J7C7TZFW3W/sku/6642375",
+   "price": 99.99,
+   "retailer": "Best Buy",
+   "checked_at": "2027-01-01",
+   "product_id": 125
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1646990-REG/tp_link_kl125p4_kl125_kasa_smart_wi_fi.html",
+   "price": 31.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 194
+  },
+  {
+   "url": "https://www.wayfair.com/Dreo--DREO-Portable-Air-Conditioner-318S-8000-BTU-ASHRAE-5000-BTU-DOE-Smart-AC-Unit-for-Bedroom-with-Drainagefree-Cooling-FanandDehumidifier-3-in-1-APPVoiceRemote-Quiet-Standing-AC-for-Room-Indoors-DRHAC008S-Black-L6229-K~DEOA1087.html",
+   "price": 404.99,
+   "retailer": "Wayfair",
+   "checked_at": "2027-01-01",
+   "product_id": 69
+  },
+  {
+   "url": "https://www.dreo.com/products/smart-air-conditioner-ac318s?variant=46750552490146",
+   "price": 439.99,
+   "retailer": "DREO",
+   "checked_at": "2027-01-01",
+   "product_id": 69
+  },
+  {
+   "url": "https://www.nfm.com/amazon-echo-hub-8-smart-home-control-panel-with-alexa-assistant-in-white-66491135/66491135.html",
+   "price": 179,
+   "retailer": "NFM",
+   "checked_at": "2027-01-01",
+   "product_id": 235
+  },
+  {
+   "url": "https://www.bestbuy.com/product/amazon-echo-hub-smart-home-control-panel-with-alexa-white/J39HW66S4K/sku/6562248",
+   "price": 179.99,
+   "retailer": "Best Buy",
+   "checked_at": "2027-01-01",
+   "product_id": 235
+  },
+  {
+   "url": "https://www.homedepot.com/p/Echo-Hub-8-in-Smart-Home-Control-Panel-with-Alexa-Compatible-with-Over-140-000-Devices-B0BCR7M9KX/327704954",
+   "price": 179.99,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 235
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1813803-REG/amazon_b0bcr7m9kx_echo_hub_8_smart.html",
+   "price": 179.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 235
+  },
+  {
+   "url": "https://www.bestbuy.com/product/ecobee-smart-sensor-for-doors-windows-2-pack-wifi-contact-sensor-for-home-security-energy-savings-white/JXC53VLSZG/sku/6412968",
+   "price": 49.99,
+   "retailer": "Best Buy",
+   "checked_at": "2027-01-01",
+   "product_id": 15
+  },
+  {
+   "url": "https://www.dell.com/en-us/shop/-/apd/-/r2gk44/EB-DWSHM2PK-01",
+   "price": 49.99,
+   "retailer": "Dell",
+   "checked_at": "2027-01-01",
+   "product_id": 15
+  },
+  {
+   "url": "https://www.homedepot.com/p/ecobee-Smart-Sensor-for-Doors-and-Windows-2-Pack-Wifi-Contact-Sensor-for-Home-Security-Compatible-with-ecobee-Smart-Thermostats-EB-DWSHM2PK-01/313599099",
+   "price": 49.99,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 15
+  },
+  {
+   "url": "https://www.lowes.com/pd/ecobee-ecobee-Smart-Sensor-Doors-and-Windows/5001923351",
+   "price": 49.99,
+   "retailer": "Lowe's",
+   "checked_at": "2027-01-01",
+   "product_id": 15
+  },
+  {
+   "url": "https://www.ecobee.com/en-us/sensors/smart-door-window-sensor",
+   "price": 49.99,
+   "retailer": "ecobee",
+   "checked_at": "2027-01-01",
+   "product_id": 15
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1817297-REG/ecobee_eb_dwshm2pk_01_smartsensor_for_doors_and.html",
+   "price": 59.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 15
+  },
+  {
+   "url": "https://www.abt.com/ecobee-SmartSensor-for-Doors-and-Windows-2-Pack-EBDWSHM2PK01/p/220814.html",
+   "price": 69.99,
+   "retailer": "Abt Electronics & Appliances",
+   "checked_at": "2027-01-01",
+   "product_id": 15
+  },
+  {
+   "url": "https://www.nfm.com/ecobee-smartsensor-for-doors-and-windows-in-white-set-of-2-60432028/60432028.html",
+   "price": 79.99,
+   "retailer": "NFM",
+   "checked_at": "2027-01-01",
+   "product_id": 15
+  },
+  {
+   "url": "https://www.staples.com/ecobee-smartsensor-for-doors-and-windows-white-2-pack-eb-dwshm2pk-01/product_IM19AC011",
+   "price": 94.29,
+   "retailer": "Staples",
+   "checked_at": "2027-01-01",
+   "product_id": 15
+  },
+  {
+   "url": "https://www.bestbuy.com/product/ecobee-smartsensor-2-pack-temperature-occupancy-detection-comfort-security-energy-savings-white/JXC53VLLKK/sku/6339178",
+   "price": 79.99,
+   "retailer": "Best Buy",
+   "checked_at": "2027-01-01",
+   "product_id": 336
+  },
+  {
+   "url": "https://www.dell.com/en-us/shop/-/apd/-/xp8kpy/EB-RSHM2PK-01",
+   "price": 79.99,
+   "retailer": "Dell",
+   "checked_at": "2027-01-01",
+   "product_id": 336
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1817298-REG/ecobee_eb_rshm2pk_01_smartsensor_2_pack.html",
+   "price": 79.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 336
+  },
+  {
+   "url": "https://www.abt.com/ecobee-SmartSensor-2-Pack-EBRSHM2PK01/p/136159.html",
+   "price": 79.99,
+   "retailer": "Abt Electronics & Appliances",
+   "checked_at": "2027-01-01",
+   "product_id": 336
+  },
+  {
+   "url": "https://www.homedepot.com/p/ecobee-Smart-Sensor-2-Pack-Comfort-Security-Energy-Savings-Smart-Home-Compatible-with-ecobee-Smart-Home-Thermostats-EB-RSHM2PK-01/309221992",
+   "price": 79.99,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 336
+  },
+  {
+   "url": "https://www.nfm.com/ecobee-smartsensor-2-pack-in-white-57224958/57224958.html",
+   "price": 79.99,
+   "retailer": "NFM",
+   "checked_at": "2027-01-01",
+   "product_id": 336
+  },
+  {
+   "url": "https://www.quill.com/ecobee-smartsensor-programmable-smart-temperature-sensor-white-2-pack-eb-rshm2pk-01/cbs/55490479.html",
+   "price": 89.99,
+   "retailer": "Quill",
+   "checked_at": "2027-01-01",
+   "product_id": 336
+  },
+  {
+   "url": "https://www.officedepot.com/a/products/6383636/ecobee-SmartSensor-2-pack",
+   "price": 100.99,
+   "retailer": "Office Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 336
+  },
+  {
+   "url": "https://www.eufy.com/products/t8223111?variant=44298886676666",
+   "price": 79.99,
+   "retailer": "eufy Official Store",
+   "checked_at": "2027-01-01",
+   "product_id": 128
+  },
+  {
+   "url": "https://www.nfm.com/anker-eufy-c31-wireless-dual-powered-2k-video-doorbell-in-black-71090997/71090997.html",
+   "price": 94.99,
+   "retailer": "NFM",
+   "checked_at": "2027-01-01",
+   "product_id": 128
+  },
+  {
+   "url": "https://www.abt.com/Eufy-C31-2K-Battery-Powered-Video-Doorbell-in-Black-T8223111/p/252332.html",
+   "price": 94.99,
+   "retailer": "Abt Electronics & Appliances",
+   "checked_at": "2027-01-01",
+   "product_id": 128
+  },
+  {
+   "url": "https://www.crutchfield.com/I-rGPSc1P0P/p_318VDBC31/eufy-by-Anker-Video-Doorbell-C31.html",
+   "price": 94.99,
+   "retailer": "Crutchfield",
+   "checked_at": "2027-01-01",
+   "product_id": 128
+  },
+  {
+   "url": "https://www.bestbuy.com/product/eufy-smart-wi-fi-c31-2k-wired-and-battery-operated-video-doorbell-with-32gb-microsd-card-black/JJ858RYVTF/sku/6594665",
+   "price": 99.99,
+   "retailer": "Best Buy",
+   "checked_at": "2027-01-01",
+   "product_id": 128
+  },
+  {
+   "url": "https://www.homedepot.com/p/eufy-C31-Wireless-Dual-Powered-2K-Video-Doorbell-with-32-GB-SD-Card-Wired-or-Battery-Powered-Black-T8223112/333015694",
+   "price": 99.99,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 128
+  },
+  {
+   "url": "https://www.macys.com/shop/product/eufy-c31-2k-fhd-wi-fi-wired-or-wireless-video-doorbell?ID=26334142",
+   "price": 99.99,
+   "retailer": "Macy's",
+   "checked_at": "2027-01-01",
+   "product_id": 128
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/2008182-REG/eufy_security_t8223111_c31_video_doorbell.html",
+   "price": 99.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 128
+  },
+  {
+   "url": "https://www.zoro.com/feit-electric-feit-smart-home-a19-e26-medium-smart-enabled-led-bulb-color-changing-60-watt-equivalence-3-pk-om60rgbwcaag3/i/G905896576",
+   "price": 32.29,
+   "retailer": "Zoro",
+   "checked_at": "2027-01-01",
+   "product_id": 276
+  },
+  {
+   "url": "https://www.wayfair.com/FeitElectric--Feit-Smart-Home-A19-E26-Medium-SmartEnabled-LED-Bulb-Color-Changing-60-Watt-Equivalence-3-pk-OM60RGBWCAAG3-L338-K~YJN10267.html?PiID%5B%5D=124665035",
+   "price": 32.99,
+   "retailer": "Wayfair",
+   "checked_at": "2027-01-01",
+   "product_id": 276
+  },
+  {
+   "url": "https://www.target.com/p/ge-cync-smart-plug/-/A-76528180",
+   "price": 13.49,
+   "retailer": "Target",
+   "checked_at": "2027-01-01",
+   "product_id": 91
+  },
+  {
+   "url": "https://www.bestbuy.com/product/cync-indoor-smart-plug-matter-compatible-works-with-alexa-and-google-home-white/J7GJZS683C/sku/6599064",
+   "price": 13.99,
+   "retailer": "Best Buy",
+   "checked_at": "2027-01-01",
+   "product_id": 91
+  },
+  {
+   "url": "https://www.wayfair.com/GE-Lighting--GE-Cync-Indoor-Smart-Plug-93131804-L3719-K~GELT1198.html",
+   "price": 24.99,
+   "retailer": "Wayfair",
+   "checked_at": "2027-01-01",
+   "product_id": 91
+  },
+  {
+   "url": "https://mygeeni.com/products/geeni-gn-ww217-199-dot-smart-wi-fi-plug-2-pack-pack-of-2-white?variant=32691873808463",
+   "price": 19.79,
+   "retailer": "Geeni",
+   "checked_at": "2027-01-01",
+   "product_id": 103
+  },
+  {
+   "url": "https://www.homedepot.com/p/Geeni-Smart-Plug-Smart-Socket-for-Alexa-and-The-Google-Assistant-No-Hub-Required-2-Pack-GN-WW217-199/314291969",
+   "price": 19.79,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 103
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1646990-REG/tp_link_kl125p4_kl125_kasa_smart_wi_fi.html",
+   "price": 31.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 277
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1598881-REG/tp_link_hs103p3_kasa_smart_plug_3_pack.html",
+   "price": 21.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 158
+  },
+  {
+   "url": "https://www.homedepot.com/p/Kidde-Hardwired-Smart-Smoke-and-CO-Detector-Plus-AA-Battery-Ring-App-Enabled-Wireless-Interconnect-Voice-Alerts-RGCUAR-RW-21033275/334373575",
+   "price": 74.97,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 24
+  },
+  {
+   "url": "https://www.homedepot.com/p/Kidde-AA-Battery-Powered-Smart-Smoke-and-CO-Detector-Ring-App-Enabled-Wireless-Interconnect-Voice-Alerts-RGCUDR-RW-21033910/340313465",
+   "price": 69.97,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 25
+  },
+  {
+   "url": "https://www.homedepot.com/p/Kidde-Hardwired-Smart-Smoke-Detector-and-AA-Battery-Ring-App-Enabled-Wireless-Interconnect-Voice-Alerts-RGSAR-RW-21033276/334373573",
+   "price": 54.98,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 26
+  },
+  {
+   "url": "https://levoit.com/products/dual-200s-smart-top-fill-humidifier?variant=45520708698263",
+   "price": 54.99,
+   "retailer": "Levoit",
+   "checked_at": "2027-01-01",
+   "product_id": 55
+  },
+  {
+   "url": "https://shop.meross.com/products/meross-smart-plug-mini?variant=43165688594648",
+   "price": 34.99,
+   "retailer": "Meross",
+   "checked_at": "2027-01-01",
+   "product_id": 134
+  },
+  {
+   "url": "https://www.bestbuy.com/product/philips-hue-bridge-pro-black/J7GHXKQ8YS/sku/6669683",
+   "price": 130.99,
+   "retailer": "Best Buy",
+   "checked_at": "2027-01-01",
+   "product_id": 358
+  },
+  {
+   "url": "https://www.wayfair.com/Philips-Hue--Philips-Hue-Smart-Hub-929001180603-L269-K~PHI10220.html?PiID%5B%5D=146902775",
+   "price": 149.99,
+   "retailer": "Wayfair",
+   "checked_at": "2027-01-01",
+   "product_id": 358
+  },
+  {
+   "url": "https://www.microcenter.com/product/703273/Hue_Bridge_Pro_Smart_Light_Hub_-_Black",
+   "price": 149.99,
+   "retailer": "Micro Center",
+   "checked_at": "2027-01-01",
+   "product_id": 358
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1928261-REG/philips_582114_hue_bridge_pro.html",
+   "price": 149.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 358
+  },
+  {
+   "url": "https://www.lowes.com/pd/Philips-Hue-Hue-Bridge-Gen-3/5016044157",
+   "price": 149.99,
+   "retailer": "Lowe's",
+   "checked_at": "2027-01-01",
+   "product_id": 358
+  },
+  {
+   "url": "https://www.crutchfield.com/I-rGPSc1M48/p_945582114/Philips-Hue-Bridge-Pro.html",
+   "price": 149.99,
+   "retailer": "Crutchfield",
+   "checked_at": "2027-01-01",
+   "product_id": 358
+  },
+  {
+   "url": "https://www.ebay.com/itm/840093998840?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "price": 149.99,
+   "retailer": "eBay",
+   "checked_at": "2027-01-01",
+   "product_id": 358
+  },
+  {
+   "url": "https://reolink.com/us/product/reolink-video-doorbell-wifi?attribute_pa_version=1-packblack",
+   "price": 142.49,
+   "retailer": "Reolink",
+   "checked_at": "2027-01-01",
+   "product_id": 135
+  },
+  {
+   "url": "https://reolink.com/us/product/rlk8-410b4?attribute_pa_version=5mp-white-nohdd-bundle",
+   "price": 379.99,
+   "retailer": "Reolink",
+   "checked_at": "2027-01-01",
+   "product_id": 334
+  },
+  {
+   "url": "https://www.ebay.com/itm/860134751352?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "price": 76,
+   "retailer": "eBay",
+   "checked_at": "2027-01-01",
+   "product_id": 380
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1633602-REG/tp_link_kl125p2_kl125_kasa_smart_bulb.html",
+   "price": 19.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 203
+  },
+  {
+   "url": "https://www.ebay.com/itm/137982253927?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "price": 41.99,
+   "retailer": "eBay",
+   "checked_at": "2027-01-01",
+   "product_id": 346
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1730878-REG/tp_link_tapo_p105_4_pack_tapo_p105_mini_smart.html",
+   "price": 34.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 402
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1827588-REG/tp_link_tapo_p306_smart_wi_fi.html",
+   "price": 39.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 419
+  },
+  {
+   "url": "https://us.store.tapo.com/collections/smart-plugs/products/tapo-p306-smart-plug-wifi-outlet-extender",
+   "price": 39.99,
+   "retailer": "TP-Link Tapo",
+   "checked_at": "2027-01-01",
+   "product_id": 419
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1810370-REG/tp_link_tapo_s505d_2_pack_tapo_s505d_smart_wi_fi.html",
+   "price": 25.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 286
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1598885-REG/tp_link_kp303_kasa_smart_wi_fi_power.html",
+   "price": 29.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 170
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1757545-REG/tp_link_tapo_p125m_3_pack_tapo_p125m_mini_smart.html",
+   "price": 19.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 10
+  },
+  {
+   "url": "https://us.store.tapo.com/products/tapo-2k-qhd-smart-battery-video-doorbell",
+   "price": 99.99,
+   "retailer": "TP-Link Tapo",
+   "checked_at": "2027-01-01",
+   "product_id": 172
+  },
+  {
+   "url": "https://www.ebay.com/itm/147719347621?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "price": 73.06,
+   "retailer": "eBay",
+   "checked_at": "2027-01-01",
+   "product_id": 374
+  },
+  {
+   "url": "https://vivosun.com/en-US/vivosun-aerodrain-d12-intelligent-environmental-dehumidifier-p160008534561590938-v160008534561590916",
+   "price": 224.99,
+   "retailer": "VIVOSUN",
+   "checked_at": "2027-01-01",
+   "product_id": 326
+  },
+  {
+   "url": "https://www.wayfair.com/Wyze-Labs-Inc.--Wyze-Palm-Lock-Wyze-Palm-Lock-L7400-K~WZEB1000.html",
+   "price": 122.49,
+   "retailer": "Wayfair",
+   "checked_at": "2027-01-01",
+   "product_id": 33
+  },
+  {
+   "url": "https://www.wyze.com/products/wyze-palm-lock",
+   "price": 129.98,
+   "retailer": "Wyze",
+   "checked_at": "2027-01-01",
+   "product_id": 33
+  },
+  {
+   "url": "https://www.homedepot.com/p/Wyze-Palm-Lock-Palm-Vein-Keyless-Entry-Wi-Fi-Single-Cylinder-Deadbolt-In-App-Monitoring-and-Scheduled-Access-WPLCK1/338658247",
+   "price": 129.98,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 33
+  },
+  {
+   "url": "https://www.bestbuy.com/product/wyze-palm-lock-smart-door-lock-with-palm-vein-recognition-keypad-auto-lock-dual-battery-wi-fi-bhma3-certified-black/J3GWC6TP7X/sku/6645931",
+   "price": 129.98,
+   "retailer": "Best Buy",
+   "checked_at": "2027-01-01",
+   "product_id": 33
+  },
+  {
+   "url": "https://www.microcenter.com/product/700984/wyze-palm-lock",
+   "price": 129.98,
+   "retailer": "Micro Center",
+   "checked_at": "2027-01-01",
+   "product_id": 33
+  },
+  {
+   "url": "https://www.microcenter.com/product/678024/wyze-video-doorbell-v2-security-camera-black",
+   "price": 59.98,
+   "retailer": "Micro Center",
+   "checked_at": "2027-01-01",
+   "product_id": 118
+  },
+  {
+   "url": "https://www.wyze.com/products/wyze-video-doorbell-v2",
+   "price": 59.98,
+   "retailer": "Wyze",
+   "checked_at": "2027-01-01",
+   "product_id": 118
+  },
+  {
+   "url": "https://www.homedepot.com/p/Wyze-Wired-Video-Doorbell-v2-2K-HD-Video-with-Head-to-Toe-view-2-way-Audio-Night-Vision-Voice-Assistants-WVDWDV2/327841808",
+   "price": 59.98,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 118
+  },
+  {
+   "url": "https://www.bestbuy.com/product/wyze-battery-video-doorbell-battery-or-wired-with-1536x1536-hd--wifi-color-night-vision-motion-detection-2-way-audio-black/J3GWC6TPW9/sku/6647996",
+   "price": 49.98,
+   "retailer": "Best Buy",
+   "checked_at": "2027-01-01",
+   "product_id": 178
+  },
+  {
+   "url": "https://www.homedepot.com/p/Wyze-Wireless-Battery-Video-Doorbell-HD-Plus-Video-2-Way-Audio-Night-Vision-Wi-Fi-WVDB-BVD-OFL/338617833",
+   "price": 49.98,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 178
+  },
+  {
+   "url": "https://www.ebay.com/itm/267811835467?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "price": 84.99,
+   "retailer": "eBay",
+   "checked_at": "2027-01-01",
+   "product_id": 365
+  },
+  {
+   "url": "https://www.ebay.com/itm/860062233124?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
+   "price": 43.48,
+   "retailer": "eBay",
+   "checked_at": "2027-01-01",
+   "product_id": 348
   }
  ]
 }
