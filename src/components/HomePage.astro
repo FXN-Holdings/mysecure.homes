@@ -37,7 +37,7 @@ interface Stop {
   guides: string[];
   shop: { label: string; href: string }[];
   photos: { src: ImageMetadata; alt: string }[];
-  layout: "wide" | "wide-flip" | "half" | "night" | "last";
+  layout: "entry-main" | "entry-side" | "wide-flip" | "night" | "last";
 }
 
 // The walk: one stop per part of the home, in the order you reach it.
@@ -54,7 +54,7 @@ const stops: Stop[] = [
     ],
     shop: [{ label: "Compare video doorbells", href: "/categories/smart-doorbells-9" }],
     photos: [{ src: doorbellChime, alt: "White video doorbell next to its indoor chime" }],
-    layout: "wide",
+    layout: "entry-main",
   },
   {
     id: "locks",
@@ -69,7 +69,7 @@ const stops: Stop[] = [
         alt: "Black smart deadbolt with a number keypad and fingerprint reader",
       },
     ],
-    layout: "half",
+    layout: "entry-side",
   },
   {
     id: "windows",
@@ -81,7 +81,7 @@ const stops: Stop[] = [
     photos: [
       { src: contactSensor, alt: "Four white two-part contact sensors for doors and windows" },
     ],
-    layout: "half",
+    layout: "entry-side",
   },
   {
     id: "yard",
@@ -301,7 +301,11 @@ const newest = [...posts]
           stops.map((stop, i) => (
             <section
               id={stop.id}
-              class:list={["stop", `stop-${stop.layout}`]}
+              class:list={[
+                "stop",
+                stop.layout.startsWith("entry") && "stop-entry",
+                `stop-${stop.layout}`,
+              ]}
               aria-labelledby={`${stop.id}-heading`}
               data-stop
             >
@@ -806,10 +810,15 @@ const newest = [...posts]
 
   /* ── The stops ── */
 
+  /* The outer columns keep the framed block in line with the container; the other stops span all four. */
   .walk {
+    --edge: max(var(--pad), calc((100% - var(--container-site)) / 2 + var(--pad)));
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: var(--gap);
+    grid-template-columns: var(--edge) minmax(0, 1fr) minmax(0, 1.08fr) var(--edge);
+  }
+
+  .stop:not(.stop-entry) {
+    margin-top: var(--gap);
   }
 
   .stop {
@@ -885,30 +894,79 @@ const newest = [...posts]
     margin-top: 1.4rem;
   }
 
-  /* Stops 2 and 3 share a row, photo above text. */
-  .stop-half {
-    grid-column: auto;
+  /* Stops 1 to 3 are the ways in, framed as one block: the front door stands the full height, with
+     the locks and the windows stacked beside it. Each plate hangs on the seam between photo and text. */
+  .stop-entry {
+    --hang: clamp(3.5rem, 4.6vw, 4.5rem);
+    border: 1px solid var(--border);
   }
 
-  .stop-half .stop-inner {
+  .stop-entry .stop-inner {
+    gap: 0;
+    height: 100%;
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .stop-entry .stop-photo {
+    height: 100%;
+  }
+
+  .stop-entry .stop-copy {
+    position: relative;
+    padding: clamp(1.5rem, 2.6vw, 2.5rem);
+  }
+
+  .stop-entry .plate {
+    --plate: var(--hang);
+    position: absolute;
+  }
+
+  .stop-entry-main {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+
+  .stop-entry-main .stop-inner {
+    grid-template-rows: minmax(24rem, 1fr) auto;
     grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    max-width: calc(var(--container-site) / 2);
-    margin-inline: auto 0;
-    padding-right: clamp(1rem, 2vw, 1.75rem);
   }
 
-  .stop-half + .stop-half .stop-inner {
-    margin-inline: 0 auto;
-    padding-right: var(--pad);
-    padding-left: clamp(1rem, 2vw, 1.75rem);
+  .stop-entry-main .stop-copy {
+    padding-top: calc(var(--hang) / 2 + 1.5rem);
   }
 
-  .stop-half .stop-photo {
-    height: clamp(18rem, 32vw, 27rem);
+  .stop-entry-main .plate {
+    top: calc(var(--hang) / -2);
   }
-  .stop-half .stop-title {
-    min-height: 5.3rem;
+
+  .stop-entry-side {
+    grid-column: 3;
+    border-left: 0;
+  }
+
+  .stop-entry-side + .stop-entry-side {
+    border-top: 0;
+  }
+
+  .stop-entry-side .stop-inner {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  }
+
+  .stop-entry-side .stop-photo {
+    padding: clamp(1.25rem, 2vw, 2rem);
+  }
+
+  .stop-entry-side .stop-copy {
+    padding-left: calc(var(--hang) / 2 + 1.5rem);
+  }
+
+  .stop-entry-side .plate {
+    left: calc(var(--hang) / -2);
+  }
+
+  .stop-entry-side h2 {
+    font-size: clamp(1.5rem, 1.1rem + 0.9vw, 2rem);
   }
 
   /* Stop 4 is outside, after dark. */
@@ -1162,6 +1220,47 @@ const newest = [...posts]
 
   /* ── Smaller screens ── */
 
+  /* Too narrow for photo and text side by side in the stack: the front door goes on top, full width,
+     with the locks and the windows below it. */
+  @media (min-width: 900px) and (max-width: 1179px) {
+    .stop-entry-main {
+      grid-row: auto;
+      grid-column: 2 / 4;
+    }
+    .stop-entry-main .stop-inner {
+      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    }
+    .stop-entry-main .stop-copy {
+      padding-block: clamp(1.5rem, 2.6vw, 2.5rem);
+      padding-left: calc(var(--hang) / 2 + 1.5rem);
+    }
+    .stop-entry-main .plate {
+      top: auto;
+      left: calc(var(--hang) / -2);
+    }
+    .stop-entry-side {
+      grid-column: 3;
+      border-top: 0;
+    }
+    .stop-entry-main + .stop-entry-side {
+      grid-column: 2;
+      border-left: 1px solid var(--border);
+    }
+    .stop-entry-side .stop-inner {
+      grid-template-rows: 18rem 1fr;
+      align-items: stretch;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .stop-entry-side .stop-copy {
+      padding: calc(var(--hang) / 2 + 1.25rem) clamp(1.5rem, 2.6vw, 2.5rem) 2rem;
+    }
+    .stop-entry-side .plate {
+      top: calc(var(--hang) / -2);
+      left: auto;
+    }
+  }
+
   @media (max-width: 899px) {
     .home {
       --strip: 5.25rem;
@@ -1241,23 +1340,31 @@ const newest = [...posts]
     .stop-last .stop-guides {
       margin-top: 1.5rem;
     }
-    .stop-half {
-      grid-column: 1 / -1;
+    .stop-entry {
+      grid-row: auto;
+      grid-column: 2 / 4;
     }
-
-    .stop-half .stop-inner,
-    .stop-half + .stop-half .stop-inner {
-      max-width: none;
-      padding-inline: var(--pad);
+    .stop-entry-side {
+      border-top: 0;
+      border-left: 1px solid var(--border);
+    }
+    .stop-entry .stop-inner {
+      grid-template-rows: auto auto;
+      grid-template-columns: minmax(0, 1fr);
+      height: auto;
+    }
+    .stop-entry .stop-copy {
+      padding: calc(var(--hang) / 2 + 1.25rem) clamp(1.25rem, 4vw, 2.5rem) 2rem;
+    }
+    .stop-entry .plate {
+      top: calc(var(--hang) / -2);
+      left: auto;
     }
 
     .stop-photo,
-    .stop-half .stop-photo,
+    .stop-entry .stop-photo,
     .stop-night .stop-photo {
       height: clamp(16rem, 70vw, 26rem);
-    }
-    .stop-half .stop-title {
-      min-height: 0;
     }
     .newest ul {
       grid-template-columns: repeat(2, minmax(0, 1fr));

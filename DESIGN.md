@@ -139,7 +139,7 @@ Every colour is a token in `src/styles/global.css`, written as a `light-dark()` 
 
 ## Layout
 
-The container is `--container-site` (83rem). The homepage stops run full width with photo and text side by side; stops 2 and 3 share a row, and the photo changes side to keep the walk moving. Stops 5 and 6 are framed blocks: photos on plain #ffffff in both themes, with the colour behind the text (soft blue for 5, Enamel Blue for 6). Below 900px everything is one column, photo above text.
+The container is `--container-site` (83rem). Homepage stops 1 to 3 are the ways in, framed as one block: the front door at full height, the locks and the windows stacked beside it, each plate hung on the seam between photo and text. From 900px to 1179px the front door sits on top with the other two below. The later stops run full width with photo and text side by side. Stops 5 and 6 are framed blocks: photos on plain #ffffff in both themes, with the colour behind the text (soft blue for 5, Enamel Blue for 6). Below 900px everything is one column, photo above text.
 
 The street strip of six plates sticks below the header on the homepage and marks the current stop. Any anchor target leaves room for the header and the strip.
 
