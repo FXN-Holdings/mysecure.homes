@@ -5,12 +5,10 @@ const indexableListings = new Set([
   "2-1gal-smart-humidifier-with-diffuser",
   "2024-upgraded-wifi-spy-camera-with-superior-quality",
   "2k-wifi-camera-for-home-security-with-phone-app",
-  "blink-outdoor-camera-and-video-doorbell-bundle",
   "blink-video-doorbell-and-outdoor-4-camera-system",
   "blink-video-doorbell-outdoor-camera-system",
   "colorful-screen-smart-home-security-system-kitalexa-google-compatible",
   "daybetter-smart-wifi-led-strip-lights",
-  "eightree-mini-wi-fi-smart-plug-with-alexa-compatibility",
   "geeni-wi-fi-smart-wall-outlet-2-pack-for-alexa-home",
   "grsico-wireless-home-alarm-system-9-piece-kit-with-alexa",
   "guggre-1080p-video-doorbell-with-smart-features",
@@ -21,7 +19,6 @@ const indexableListings = new Set([
   "occuwave-smart-security-camera-with-wireless-cloud-storage",
   "outdoor-solar-powered-dual-motion-sensor-security-lights",
   "portable-4-in-1-evaporative-air-cooler-with-remote-control",
-  "ring-battery-doorbell-with-hd-video-and-alerts",
   "smart-fingerprint-padlock-with-keyless-biometric-technology",
   "smart-wifi-led-strip-lights-alexa-google-compatible",
   "tessan-smart-power-strip-with-remote-controll-outlets",
@@ -34,7 +31,6 @@ const indexableListings = new Set([
   "wireless-alarm-system-for-home-security",
   "wireless-diy-home-security-alarm-system-smart-life-app",
   "wireless-outdoor-security-cameras-with-ai-motion-detection",
-  "wireless-outdoor-smart-doorbell-with-night-vision",
 ]);
 
 export function isIndexableProduct(product: { slug: string; noindex?: number | null }) {

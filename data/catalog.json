@@ -897,6 +897,22 @@
   {
    "to": "ring-wired-doorbell-2k",
    "from": "ring-security-system-floodlight-doorbell-spotlight-cameras"
+  },
+  {
+   "to": "blink-video-doorbell-with-hd-view-and-sync-module",
+   "from": "blink-outdoor-camera-and-video-doorbell-bundle"
+  },
+  {
+   "to": "eightree-wifi-smart-plug-for-alexa-and-google-home",
+   "from": "eightree-mini-wi-fi-smart-plug-with-alexa-compatibility"
+  },
+  {
+   "to": "ring-video-doorbell-wireless-1080p-hd-camera",
+   "from": "ring-battery-doorbell-with-hd-video-and-alerts"
+  },
+  {
+   "to": "boifun-j1-2k-wireless-video-doorbell-camera",
+   "from": "wireless-outdoor-smart-doorbell-with-night-vision"
   }
  ],
  "category_pages": [
@@ -3372,24 +3388,6 @@
    "description": "Outdoor Wi-Fi video doorbell with 2K video, a 180-degree view, night vision and two-way audio. Runs on a rechargeable battery or wired trickle charging."
   },
   {
-   "id": 124,
-   "ean": "0840414642478",
-   "mpn": "53-036923",
-   "upc": "840414642478",
-   "asin": null,
-   "faqs": "[[\"Does the doorbell need wiring?\",\"No. The listing says you can install it wire-free on batteries or connect it to existing doorbell wiring. A mounting kit and three AA Energizer lithium batteries are included in the box.\"],[\"How long do the batteries last?\",\"The listing states a two-year battery life for the video doorbell with the three included AA lithium batteries. That is the brand's figure. The data gives no battery life for the outdoor cameras, so check the packaging.\"],[\"Does it work with Alexa?\",\"Yes. The listing says it is compatible with Alexa, so you can answer the door and control your smart home by voice. The data does not mention other voice assistants.\"],[\"Do I need a subscription?\",\"The data suggests basic alerts, two-way talk and live use work in the Blink app. The Blink Subscription Plan is optional and adds person detection alerts and Blink Moments clips. A free 30-day trial is listed.\"],[\"How many cameras come in the bundle?\",\"The sources disagree. Earlier catalogue copy mentions four wireless cameras, while the listing's contents list names only the doorbell, batteries and a mounting kit. Confirm the exact contents before ordering.\"]]",
-   "slug": "blink-outdoor-camera-and-video-doorbell-bundle",
-   "specs": "[[\"Doorbell battery life\",\"Two years (per listing)\"],[\"Batteries included\",\"3 x AA Energizer lithium\"],[\"Voice assistant\",\"Alexa\"],[\"Manufacturer part number\",\"53-036923\"]]",
-   "title": "Blink Outdoor Camera and Video Doorbell Bundle",
-   "content": "<p>This bundle pairs a Blink video doorbell with Blink outdoor cameras, so one app covers both the front door and the area around it. Per the listing, the doorbell runs on included AA lithium batteries or connects to existing doorbell wiring. It suits renters and anyone who wants a wire-free setup.</p><h3>What the doorbell does</h3><p>The listing describes head-to-toe HD video with a wide field of view and infrared night vision. Two-way talk lets you speak to a visitor through the Blink app. The app sends an alert to your phone when someone presses the button.</p><ul><li>Two-way talk through the Blink app</li><li>Infrared night vision for low light</li><li>Alerts when the doorbell is pressed</li><li>Alexa compatibility for voice control</li></ul><h3>Power and installation</h3><p>The doorbell can be installed wire-free or connected to existing doorbell wiring. The listing says the doorbell has a two-year battery life with the three AA Energizer lithium batteries that come in the box. That is the brand's figure, and real life will vary with use and conditions. A mounting kit is included.</p><p>The outdoor cameras are described as weather-resistant and wireless. The catalogue's existing copy says they can run on battery or plug-in power. It does not give a battery life for the cameras, so check the product packaging or the brand's manual before you buy.</p><h3>What is in the bundle</h3><p>The listing's contents list names one video doorbell, three AA Energizer lithium batteries and a mounting kit. The earlier catalogue copy also says the bundle includes four wireless cameras. The two descriptions are not fully consistent, so confirm the exact camera count and any hub or sync module requirement before you order.</p><h3>Subscription and storage</h3><p>Basic alerts work in the Blink app. A paid Blink Subscription Plan adds person detection alerts and Blink Moments, which creates shareable clips. The listing mentions a free 30-day trial of the plan for storing and viewing footage. The data does not say what happens to footage after the trial, or what the plan costs, so check this on the brand's site.</p><h3>What to check first</h3><ul><li>Whether your doorbell wiring suits the wired option</li><li>Exact camera count and whether a hub or sync module is needed</li><li>Wi-Fi coverage at the front door</li><li>Whether you want a subscription for person detection and clips</li></ul><p>A camera and doorbell add information and a visible deterrent. They do not guarantee protection, so treat them as one layer of home security.</p>",
-   "noindex": 1,
-   "brand_id": null,
-   "image_url": "https://m.media-amazon.com/images/I/31PQPF5L56L._SL1200_.jpg",
-   "highlights": "[\"Video doorbell with head-to-toe HD video and infrared night vision\",\"Listing gives a two-year battery life from three included AA Energizer lithium batteries\",\"Two-way talk and press alerts through the Blink app\",\"Wire-free install, or connect to existing doorbell wiring\",\"Alexa compatible for voice control\",\"Optional Blink Subscription Plan adds person detection and Blink Moments clips\"]",
-   "category_id": 14,
-   "description": "A Blink bundle pairing a battery-powered video doorbell with outdoor cameras, built around the Blink app, two-way talk, night vision and Alexa support."
-  },
-  {
    "id": 125,
    "ean": "0012381230143",
    "mpn": "MYQ-D49TXXB",
@@ -3422,24 +3420,6 @@
    "highlights": "[\"Pack of two Wi-Fi smart plugs rated 15 A at 110 V AC\",\"No hub needed; setup through the Smart Life app over 2.4GHz Wi-Fi\",\"Works with Alexa, Google Assistant and SmartThings\",\"Schedules, countdown timers and grouped control in the app\",\"Compact 1.9 x 1.2 x 1.9 inch body; ETL, FCC and IC listed\",\"24-month warranty as listed\"]",
    "category_id": 21,
    "description": "Two Wi-Fi plugs rated 15 A for appliances. Control them by app or voice, set schedules, no hub needed. Works on 2.4GHz Wi-Fi only."
-  },
-  {
-   "id": 127,
-   "ean": null,
-   "mpn": "ET01B",
-   "upc": null,
-   "asin": null,
-   "faqs": "[[\"How do I set up this smart plug?\",\"The listing says you use the Smart Life app. Your phone's Bluetooth finds the plug during setup, and then you connect it to your Wi-Fi. Check the manual in the box for the exact steps.\"],[\"Does it work with Alexa and Google Assistant?\",\"Yes, per the listing. You link it to Alexa or Google Assistant through the Smart Life app. After that, you can use your voice to switch whatever is plugged into it on or off.\"],[\"Can I control it when I am away from home?\",\"The brand lists control from your phone while you are away. You can also set timers and schedules, such as a lamp that switches off at bedtime. The listing does not describe the network requirements in detail.\"],[\"Will it block the other socket?\",\"The listing describes a mini round design that does not cover the other outlet. That helps in tight spaces, but the data gives no dimensions, so check the fit against your own wall socket.\"],[\"Does it have safety certifications?\",\"The listing names ETL and FCC certifications. Those are the brand's claims. The data gives no maximum load or wattage rating, so check the plug and manual before connecting heavy appliances.\"],[\"Will it make my home more secure?\",\"It can switch lights on a schedule so the home looks occupied, which may add some deterrence. It is not an alarm, lock or camera, and it cannot guarantee protection against break-ins.\"]]",
-   "slug": "eightree-mini-wi-fi-smart-plug-with-alexa-compatibility",
-   "specs": "[[\"Model number\",\"ET01B\"],[\"Companion app\",\"Smart Life\"],[\"Voice assistants\",\"Alexa, Google Assistant\"],[\"Smart home platform\",\"SmartThings\"],[\"Certifications\",\"ETL, FCC\"]]",
-   "title": "EIGHTREE Mini Wi-Fi Smart Plug with Alexa Compatibility",
-   "content": "<p>This mini Wi-Fi smart plug adds app, schedule and voice control to a lamp, a coffee maker or another plugged-in device. The listing says it is set up through the Smart Life app. It is sold as working with Alexa and Google Assistant. Its round, compact body is meant to leave neighbouring sockets free.</p><h3>Who it suits</h3><p>It suits someone who wants to switch one device on or off from a phone, or on a timer, without new wiring. Typical jobs in the listing include turning lights on and off and starting a coffee maker at a set time. It is a single-plug, single-device tool, so a room with several lamps needs several plugs.</p><h3>Setup and control</h3><ul><li><strong>Setup:</strong> the listing says you use the Smart Life app, and your phone's Bluetooth finds the plug.</li><li><strong>Remote control:</strong> the brand lists control from your phone while you are away from home.</li><li><strong>Schedules and timers:</strong> you can set a device to switch on or off at set times, such as a coffee maker at 8 a.m. or lights off at bedtime.</li></ul><h3>Voice assistants and smart home</h3><p>Per the listing, you link the plug to Alexa or Google Assistant through the Smart Life app. After that, you can ask Alexa to switch the connected device. The listing also says it works with SmartThings. Check that your own hub or speaker is supported before you buy.</p><h3>Design and certifications</h3><p>The listing describes a mini round shape that fits tight spaces and does not cover the second outlet. It also lists ETL and FCC certifications. Those are the brand's claims about the product, and this page cannot confirm them further.</p><h3>Using it for home security</h3><p>Some older copy suggests that turning lights on while you are out can make a home look occupied. That may add a layer of deterrence, but it does not guarantee protection against break-ins. A smart plug is not an alarm or a lock.</p><h3>What to check before buying</h3><ul><li>The data gives no maximum load, so check the plug's own rating against the device you want to run.</li><li>No Wi-Fi band requirement is given. Check the packaging or manual for this.</li><li>An earlier description mentions energy monitoring. The specification data does not confirm it, so verify before relying on it.</li><li>No plug type or regional version is stated. Confirm it matches your sockets.</li></ul>",
-   "noindex": 1,
-   "brand_id": null,
-   "image_url": "https://m.media-amazon.com/images/I/31NOg-5pEvL._SL1200_.jpg",
-   "highlights": "[\"Set up through the Smart Life app, with phone Bluetooth used to find the plug\",\"Works with Alexa and Google Assistant once linked in the Smart Life app\",\"Listed as compatible with SmartThings\",\"Timers and schedules for lamps, coffee makers and similar devices\",\"Mini round body listed as not covering the neighbouring outlet\",\"Listed with ETL and FCC certifications\"]",
-   "category_id": 21,
-   "description": "A mini Wi-Fi smart plug set up through the Smart Life app, with Alexa and Google Assistant voice control, timers and schedules for lamps and small appliances."
   },
   {
    "id": 128,
@@ -3594,24 +3574,6 @@
    "highlights": "[\"Retinal 2K video, as listed by the brand\",\"Enhanced Zoom up to 6x\",\"Live View and Two-Way Talk through the Ring app\",\"Motion alerts sent to your phone\",\"Built-in battery, recharged over USB-C (cable not included)\",\"Works with select Alexa-enabled devices\"]",
    "category_id": 14,
    "description": "Battery-powered Ring video doorbell with 2K video, up to 6x zoom, Two-Way Talk and motion alerts to your phone. Recharges over USB-C; works with Alexa."
-  },
-  {
-   "id": 137,
-   "ean": "0840268982508",
-   "mpn": "53-033712",
-   "upc": "840268982508",
-   "asin": null,
-   "faqs": "[[\"How is this doorbell powered?\",\"It has a built-in rechargeable battery. You detach the doorbell from the wall mount and connect it to the included USB-C charging cable. The listing does not state how long a charge lasts, so check Ring's own documentation.\"],[\"Is this a new doorbell?\",\"No. It is a Like-New refurbished unit that the listing says is tested and certified to look and work like new. It carries the same limited warranty as a new device, and may arrive in generic packaging.\"],[\"Do I need a subscription?\",\"Some features do. Person and package alerts need a subscription sold separately. Rewatching past events and AI-powered alerts need a compatible Ring Protect subscription, also sold separately. Live View and motion alerts are listed without that requirement.\"],[\"Does it work with Alexa?\",\"Yes, with select Alexa-enabled devices. The listing says an Echo Dot can play custom notifications and an Echo Show can launch video. Those devices are not included, so you need to own them already.\"],[\"Can I talk to visitors through it?\",\"Yes. It has Two-Way Talk, so you can speak to a visitor from your phone, and Live View to see the door. This works whether you are home or away, as long as your phone has a connection.\"],[\"What is Head-to-Toe Video?\",\"It is a feature of this 2nd Gen model that the listing says gives 66% more vertical coverage. The aim is to show more of the doorstep, from a visitor's face down to packages on the ground.\"]]",
-   "slug": "ring-battery-doorbell-with-hd-video-and-alerts",
-   "specs": "[[\"Power source\",\"Built-in rechargeable battery\"],[\"Charging port\",\"USB-C\"],[\"Generation\",\"2nd Gen\"],[\"Condition\",\"Like-New (refurbished)\"],[\"Voice assistant\",\"Select Alexa-enabled devices\"],[\"Two-way audio\",\"Yes (Two-Way Talk)\"]]",
-   "title": "Ring Battery Doorbell with HD Video and Alerts",
-   "content": "<p>The Ring Battery Doorbell with HD Video and Alerts is a wireless video doorbell that runs on a built-in rechargeable battery. It shows who is at the door on your phone and lets you talk to them. This listing is a Like-New refurbished unit, so check the condition terms before you buy.</p><h3>What it does day to day</h3><p>The doorbell sends an alert to your phone when it detects motion. You can open Live View to see the porch and use Two-Way Talk to answer without opening the door. The brand lists Head-to-Toe Video, described as 66% more vertical coverage than before, on this 2nd Gen model. That matters if you want to see packages left on the doorstep as well as the visitor's face.</p><h3>Power and installation</h3><p>The battery is built in. To recharge, you detach the doorbell from its mount and plug in the included USB-C charging cable. The listing describes setup as charging it, clicking it into place and connecting through your phone.</p><ul><li>Power: built-in rechargeable battery, charged by USB-C.</li><li>Cable: a charging cable is included, per the listing.</li><li>Battery life: the listing gives no figure. Check Ring's own documentation for how long a charge lasts.</li></ul><h3>Refurbished condition</h3><p>The listing says this is a Like-New unit. It is refurbished, tested and certified to look and work like new. It carries the same limited warranty as a new device, per the listing. It may arrive in generic packaging rather than Ring's retail box. Read the seller's terms for the exact warranty length.</p><h3>Subscription features</h3><p>Some features need a separate plan. Smart Alerts, which say whether a person or a package is at the door, require a subscription sold separately. A compatible Ring Protect subscription, also sold separately, adds the ability to scroll back and rewatch missed events, plus AI-powered alerts. Basic motion alerts and Live View are listed without that requirement, but confirm what your account includes before you rely on recorded footage.</p><h3>Alexa and what to check</h3><p>The doorbell works with select Alexa-enabled devices. The listing mentions custom notifications on an Echo Dot and launching video on an Echo Show. You would need those devices already, and they are not included.</p><p>A video doorbell adds a layer of information and may discourage some unwanted visitors. It does not guarantee protection. The listing gives no video resolution figure, field-of-view angle, night vision detail or Wi-Fi band requirement. Check those with Ring if they affect your decision, particularly your home's Wi-Fi coverage at the front door.</p>",
-   "noindex": 1,
-   "brand_id": null,
-   "image_url": "https://m.media-amazon.com/images/I/31VifvcyyCL._SL1200_.jpg",
-   "highlights": "[\"Built-in rechargeable battery, charged over USB-C\",\"Head-to-Toe Video: 66% more vertical coverage, per the listing\",\"Live View and Two-Way Talk through your phone\",\"Real-time phone alerts when motion is detected\",\"Like-New refurbished unit with the same limited warranty as new, per the listing\",\"Person and package alerts need a separate subscription\"]",
-   "category_id": 14,
-   "description": "Battery-powered Ring video doorbell with Head-to-Toe Video, Live View, Two-Way Talk and phone motion alerts. This listing is a Like-New refurbished unit."
   },
   {
    "id": 138,
@@ -4265,24 +4227,6 @@
    "highlights": "[\"1080P HD video with night vision, per the listing\",\"Rechargeable battery power, no doorbell wiring needed\",\"Works over 2.4GHz Wi-Fi\",\"Two-way audio through your smartphone\",\"AI human detection to tell people from other motion\",\"Indoor receiver included to sound when the bell is pressed\"]",
    "category_id": 14,
    "description": "A battery-powered 1080P video doorbell that connects over 2.4GHz Wi-Fi, with two-way audio, night vision, AI human detection and an indoor receiver."
-  },
-  {
-   "id": 177,
-   "ean": null,
-   "mpn": null,
-   "upc": null,
-   "asin": null,
-   "faqs": "[[\"Does this doorbell need wiring?\",\"The listing describes it as wireless, with a rechargeable battery and quick no-drill installation, with no complex wiring. The data does not say how it mounts, so check the mounting method before buying if you rent.\"],[\"How long does the battery last?\",\"The brand lists up to 60 days under normal use and mentions tips to extend it. The data does not define normal use. Busy doorways, cold weather and weak Wi-Fi will usually shorten it. You recharge it by hand.\"],[\"Do I need a subscription?\",\"The listing says essential functions such as real-time alerts and two-way audio need no subscription. It supports microSD cards up to 128GB for local storage, and the card is not included. Cloud options are not described.\"],[\"Does it work on 5 GHz Wi-Fi?\",\"The listing names 2.4 GHz Wi-Fi only and does not mention 5 GHz. If your router combines both bands, check the signal at your door. If it only broadcasts 5 GHz, this doorbell is unlikely to connect.\"],[\"Can it see at night?\",\"Yes, the listing describes HDR night vision using invisible 940 nm infrared light. It also lists a 166° field of view. No range figure is given, so the distance it can see in the dark is unknown.\"],[\"Which app does it use?\",\"The listing says you talk to visitors through the BoifunCam app. The data does not name supported phone systems, voice assistants or smart-home platforms, so confirm these before buying if they matter to you.\"]]",
-   "slug": "wireless-outdoor-smart-doorbell-with-night-vision",
-   "specs": "[[\"Field of view\",\"166°\"],[\"Aperture\",\"f/2.5\"],[\"Night vision\",\"HDR, 940 nm infrared\"],[\"Wi-Fi band\",\"2.4 GHz\"],[\"Battery\",\"Rechargeable, up to 60 days under normal use\"],[\"Local storage\",\"microSD up to 128GB (card not included)\"],[\"App\",\"BoifunCam\"]]",
-   "title": "Wireless Outdoor Smart Doorbell with Night Vision",
-   "content": "<p>This wireless outdoor video doorbell runs on a rechargeable battery and connects over 2.4 GHz Wi-Fi. It suits renters and anyone who wants a doorbell camera without running new wiring. The listing describes night vision, motion alerts, two-way audio and local card storage. Brand details are thin, so check a few points before buying.</p><h3>What it does day to day</h3><p>The listing says you can see and talk to visitors through the BoifunCam app, without opening the door. It sends alerts when someone presses the button or motion is detected.</p><ul><li>Live video and two-way audio on your phone.</li><li>Alerts for rings and motion.</li><li>A built-in anti-theft alarm, per the listing.</li></ul><p>Treat it as a layer of information and deterrence. It does not guarantee protection against break-ins or package theft.</p><h3>Picture and night vision</h3><p>The listing gives a 166° field of view, which is meant to show more of the porch and its edges. It also lists an f/2.5 aperture and a CMOS sensor, and says these help capture facial detail.</p><p>For the dark, the listing describes HDR night vision using 940 nm infrared light. It calls this invisible, so the camera does not show a visible glow. The data gives no resolution figure, so check the frame size and frame rate before you buy.</p><h3>Power and installation</h3><p>It has a rechargeable battery. The brand lists up to 60 days under normal use, and says some tips can extend that. Real battery life will depend on how often it records, how cold it gets and how good the Wi-Fi signal is. You recharge it by hand, so plan to take it down now and then.</p><p>Installation is sold as quick and no-drill, with no complex wiring. The data does not say how it attaches, such as adhesive or a bracket. Check this before you buy if you rent or have a particular door frame.</p><h3>Storage and subscription</h3><p>The listing says essential functions, including real-time alerts and two-way audio, work with no subscription. It also supports microSD cards up to 128GB for local recording. A card is not included, so budget for one.</p><p>The listing does not say whether cloud storage exists or what it might cost. Check the app details if you want to keep footage off the device.</p><h3>What to check first</h3><ul><li>Wi-Fi: it uses 2.4 GHz only, so a 5 GHz-only network will not work. Check signal strength at your door.</li><li>App: it uses the BoifunCam app. Confirm it supports your phone.</li><li>Smart-home compatibility: the data names no voice assistant or hub support.</li><li>Chime: the data does not say whether it includes an indoor chime or plugs into an existing one. Alerts come through the app.</li><li>Weather rating: the data calls it outdoor but gives no IP rating.</li></ul><p>The catalogue does not list a brand name or model number. The listing mentions customer support, but gives no warranty terms.</p>",
-   "noindex": 1,
-   "brand_id": null,
-   "image_url": "https://m.media-amazon.com/images/I/41VQ1rSpdYL._SL1200_.jpg",
-   "highlights": "[\"166° field of view for a wide view of the porch\",\"HDR night vision with invisible 940 nm infrared\",\"Rechargeable battery, listed at up to 60 days under normal use\",\"Works over 2.4 GHz Wi-Fi with the BoifunCam app\",\"Two-way audio and real-time alerts with no subscription, per the listing\",\"microSD support up to 128GB (card not included)\"]",
-   "category_id": 14,
-   "description": "Battery-powered Wi-Fi video doorbell with a 166° view, infrared night vision, two-way audio and microSD storage up to 128GB, used through the BoifunCam app."
   },
   {
    "id": 178,
@@ -9651,7 +9595,7 @@
    "original_price": null
   },
   {
-   "price": 72.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 49,
@@ -9659,7 +9603,7 @@
    "original_price": null
   },
   {
-   "price": 72.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 49,
@@ -9667,7 +9611,7 @@
    "original_price": null
   },
   {
-   "price": 72.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 49,
@@ -10123,7 +10067,7 @@
    "original_price": null
   },
   {
-   "price": 16.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 68,
@@ -10131,7 +10075,7 @@
    "original_price": null
   },
   {
-   "price": 16.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 68,
@@ -10139,7 +10083,7 @@
    "original_price": null
   },
   {
-   "price": 16.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 68,
@@ -10363,7 +10307,7 @@
    "original_price": null
   },
   {
-   "price": 49.98,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 78,
@@ -10371,7 +10315,7 @@
    "original_price": null
   },
   {
-   "price": 49.98,
+   "price": null,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 78,
@@ -10379,7 +10323,7 @@
    "original_price": null
   },
   {
-   "price": 49.98,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 78,
@@ -11307,7 +11251,7 @@
    "original_price": null
   },
   {
-   "price": 8.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 117,
@@ -11315,7 +11259,7 @@
    "original_price": null
   },
   {
-   "price": 8.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 117,
@@ -11323,7 +11267,7 @@
    "original_price": null
   },
   {
-   "price": 8.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 117,
@@ -11491,30 +11435,6 @@
    "original_price": null
   },
   {
-   "price": 49.99,
-   "in_stock": 1,
-   "retailer": "Amazon",
-   "product_id": 124,
-   "affiliate_url": "https://www.amazon.com/s?k=Blink+Outdoor+Camera+Bundle&linkCode=ll2&tag=nxtsmart-20",
-   "original_price": null
-  },
-  {
-   "price": 49.99,
-   "in_stock": 1,
-   "retailer": "eBay",
-   "product_id": 124,
-   "affiliate_url": "https://www.ebay.com/sch/i.html?_nkw=Blink+Outdoor+Camera+Bundle&mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
-   "original_price": null
-  },
-  {
-   "price": 49.99,
-   "in_stock": 1,
-   "retailer": "Walmart",
-   "product_id": 124,
-   "affiliate_url": "https://goto.walmart.com/c/2688487/565706/9383?veh=aff&u=https%3A%2F%2Fwww.walmart.com%2Fsearch%2F%3Fquery%3DBlink+Outdoor+Camera+Bundle&subId1=8417731",
-   "original_price": null
-  },
-  {
    "price": 59.23,
    "in_stock": 1,
    "retailer": "Amazon",
@@ -11560,30 +11480,6 @@
    "retailer": "Walmart",
    "product_id": 126,
    "affiliate_url": "https://goto.walmart.com/c/2688487/565706/9383?veh=aff&u=https%3A%2F%2Fwww.walmart.com%2Fsearch%2F%3Fquery%3DEIGHTREE+Smart+Wi-Fi+Plugs&subId1=8417731",
-   "original_price": null
-  },
-  {
-   "price": 24.99,
-   "in_stock": 1,
-   "retailer": "Amazon",
-   "product_id": 127,
-   "affiliate_url": "https://www.amazon.com/s?k=EIGHTREE+Alexa+Mini+Smart+Plug&linkCode=ll2&tag=nxtsmart-20",
-   "original_price": null
-  },
-  {
-   "price": 24.99,
-   "in_stock": 1,
-   "retailer": "eBay",
-   "product_id": 127,
-   "affiliate_url": "https://www.ebay.com/sch/i.html?_nkw=EIGHTREE+Alexa+Mini+Smart+Plug&mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
-   "original_price": null
-  },
-  {
-   "price": 24.99,
-   "in_stock": 1,
-   "retailer": "Walmart",
-   "product_id": 127,
-   "affiliate_url": "https://goto.walmart.com/c/2688487/565706/9383?veh=aff&u=https%3A%2F%2Fwww.walmart.com%2Fsearch%2F%3Fquery%3DEIGHTREE+Alexa+Mini+Smart+Plug&subId1=8417731",
    "original_price": null
   },
   {
@@ -11683,7 +11579,7 @@
    "original_price": null
   },
   {
-   "price": 9.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 132,
@@ -11691,7 +11587,7 @@
    "original_price": null
   },
   {
-   "price": 9.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 132,
@@ -11699,7 +11595,7 @@
    "original_price": null
   },
   {
-   "price": 9.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 132,
@@ -11803,30 +11699,6 @@
    "original_price": null
   },
   {
-   "price": 49.99,
-   "in_stock": 1,
-   "retailer": "Amazon",
-   "product_id": 137,
-   "affiliate_url": "https://www.amazon.com/s?k=HD+Video+Battery+Doorbell&linkCode=ll2&tag=nxtsmart-20",
-   "original_price": null
-  },
-  {
-   "price": 49.99,
-   "in_stock": 1,
-   "retailer": "eBay",
-   "product_id": 137,
-   "affiliate_url": "https://www.ebay.com/sch/i.html?_nkw=HD+Video+Battery+Doorbell&mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
-   "original_price": null
-  },
-  {
-   "price": 49.99,
-   "in_stock": 1,
-   "retailer": "Walmart",
-   "product_id": 137,
-   "affiliate_url": "https://goto.walmart.com/c/2688487/565706/9383?veh=aff&u=https%3A%2F%2Fwww.walmart.com%2Fsearch%2F%3Fquery%3DHD+Video+Battery+Doorbell&subId1=8417731",
-   "original_price": null
-  },
-  {
    "price": 58.99,
    "in_stock": 1,
    "retailer": "Amazon",
@@ -11899,7 +11771,7 @@
    "original_price": null
   },
   {
-   "price": 59.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 142,
@@ -11907,7 +11779,7 @@
    "original_price": null
   },
   {
-   "price": 59.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 142,
@@ -11915,7 +11787,7 @@
    "original_price": null
   },
   {
-   "price": 59.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 142,
@@ -12115,7 +11987,7 @@
    "original_price": null
   },
   {
-   "price": 129.98,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 151,
@@ -12123,7 +11995,7 @@
    "original_price": null
   },
   {
-   "price": 129.98,
+   "price": null,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 151,
@@ -12131,7 +12003,7 @@
    "original_price": null
   },
   {
-   "price": 129.98,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 151,
@@ -12747,7 +12619,7 @@
    "original_price": null
   },
   {
-   "price": 24.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 173,
@@ -12755,7 +12627,7 @@
    "original_price": null
   },
   {
-   "price": 24.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 173,
@@ -12763,7 +12635,7 @@
    "original_price": null
   },
   {
-   "price": 24.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 173,
@@ -12771,7 +12643,7 @@
    "original_price": null
   },
   {
-   "price": 9.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 174,
@@ -12779,7 +12651,7 @@
    "original_price": null
   },
   {
-   "price": 9.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 174,
@@ -12787,7 +12659,7 @@
    "original_price": null
   },
   {
-   "price": 9.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 174,
@@ -12819,7 +12691,7 @@
    "original_price": null
   },
   {
-   "price": 25.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 176,
@@ -12827,7 +12699,7 @@
    "original_price": null
   },
   {
-   "price": 25.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 176,
@@ -12835,35 +12707,11 @@
    "original_price": null
   },
   {
-   "price": 25.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 176,
    "affiliate_url": "https://goto.walmart.com/c/2688487/565706/9383?veh=aff&u=https%3A%2F%2Fwww.walmart.com%2Fsearch%2F%3Fquery%3DWireless+1080P+Video+Doorbell&subId1=8417731",
-   "original_price": null
-  },
-  {
-   "price": 45.99,
-   "in_stock": 1,
-   "retailer": "Amazon",
-   "product_id": 177,
-   "affiliate_url": "https://www.amazon.com/s?k=Smart+Wireless+Doorbell+Night+Vision&linkCode=ll2&tag=nxtsmart-20",
-   "original_price": null
-  },
-  {
-   "price": 45.99,
-   "in_stock": 1,
-   "retailer": "eBay",
-   "product_id": 177,
-   "affiliate_url": "https://www.ebay.com/sch/i.html?_nkw=Smart+Wireless+Doorbell+Night+Vision&mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
-   "original_price": null
-  },
-  {
-   "price": 45.99,
-   "in_stock": 1,
-   "retailer": "Walmart",
-   "product_id": 177,
-   "affiliate_url": "https://goto.walmart.com/c/2688487/565706/9383?veh=aff&u=https%3A%2F%2Fwww.walmart.com%2Fsearch%2F%3Fquery%3DSmart+Wireless+Doorbell+Night+Vision&subId1=8417731",
    "original_price": null
   },
   {
@@ -13163,7 +13011,7 @@
    "original_price": null
   },
   {
-   "price": 59.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 190,
@@ -13171,7 +13019,7 @@
    "original_price": null
   },
   {
-   "price": 59.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 190,
@@ -13179,7 +13027,7 @@
    "original_price": null
   },
   {
-   "price": 59.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 190,
@@ -13523,7 +13371,7 @@
    "original_price": null
   },
   {
-   "price": 16.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 205,
@@ -13531,7 +13379,7 @@
    "original_price": null
   },
   {
-   "price": 16.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 205,
@@ -13539,7 +13387,7 @@
    "original_price": null
   },
   {
-   "price": 16.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 205,
@@ -13571,7 +13419,7 @@
    "original_price": null
   },
   {
-   "price": 39.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 207,
@@ -13579,7 +13427,7 @@
    "original_price": null
   },
   {
-   "price": 39.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 207,
@@ -13587,7 +13435,7 @@
    "original_price": null
   },
   {
-   "price": 39.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 207,
@@ -14147,7 +13995,7 @@
    "original_price": null
   },
   {
-   "price": 23.39,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 231,
@@ -14155,7 +14003,7 @@
    "original_price": null
   },
   {
-   "price": 23.39,
+   "price": null,
    "in_stock": 1,
    "retailer": "eBay",
    "product_id": 231,
@@ -14163,7 +14011,7 @@
    "original_price": null
   },
   {
-   "price": 23.39,
+   "price": null,
    "in_stock": 1,
    "retailer": "Walmart",
    "product_id": 231,
