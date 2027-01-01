@@ -106,7 +106,10 @@ export default defineConfig({
     sitemapAtOldAddress,
   ],
 
-  image: { endpoint: { route: "/_image", entrypoint: "./src/lib/image-endpoint.ts" } },
+  image: {
+    endpoint: { route: "/_image", entrypoint: "./src/lib/image-endpoint.ts" },
+    service: { entrypoint: "./src/lib/image-service.ts" },
+  },
 
   markdown: {
     processor: unified({

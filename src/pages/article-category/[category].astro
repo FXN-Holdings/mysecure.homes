@@ -147,6 +147,11 @@ const structuredData = {
   ],
 };
 const closestTopic = hub.closest?.topic;
+// Topics without guides of their own that send readers here.
+const relatedTopics = categories.filter(
+  (c) =>
+    topicHubs[c].closest?.topic === cat && !allPosts.some((post) => post.data.category === c),
+);
 ---
 
 <BaseLayout
@@ -383,6 +388,17 @@ const closestTopic = hub.closest?.topic;
                   .
                 </p>
               </div>
+
+              {relatedTopics.length > 0 && (
+                <p class="mt-10 flex flex-wrap items-center gap-2">
+                  <span class="mr-1 font-semibold">Related topics</span>
+                  {relatedTopics.map((c) => (
+                    <a href={`/article-category/${categorySlug(c)}`} class="pill">
+                      {c}
+                    </a>
+                  ))}
+                </p>
+              )}
 
               {isEmpty && closestTopic && (
                 <p class="mt-8 text-[0.9375rem]">
