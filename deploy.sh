@@ -9,6 +9,7 @@
 # The build goes into dist-new while the site keeps serving from dist; only when it succeeds are they swapped
 # (the old build is kept in dist-prev) and the service restarted. If the restarted site does not answer 200, the old
 # build is put back. Refuses a dirty working tree unless --allow-dirty (the tree IS production).
+# Only one deploy runs at a time: a second one waits for the first (up to 20 minutes), then builds what is there by then.
 # Prices and offers no longer need a deploy: the server reloads data/catalog.live.json (scripts/publish-live-catalog.sh).
 # Deploy for code, the sitemap, redirects, category page text and price-history charts, which are built in.
 set -euo pipefail
@@ -28,6 +29,14 @@ export PATH=/usr/local/lib/nodejs/current/bin:$PATH
 export NODE_OPTIONS=--max-old-space-size=2048
 # Build in UTC, like the other sites.
 export TZ=UTC
+
+# Two deploys at once delete each other's dist-new. The lock goes away with the process, so it is never left behind.
+LOCK=/run/lock/mysecure-homes-deploy.lock
+exec 9>"$LOCK"
+if ! flock -n 9; then
+  echo "another deploy is running -- waiting for it to finish"
+  flock -w "${DEPLOY_LOCK_WAIT:-1200}" 9 || { echo "the other deploy is still running -- nothing was changed, try again later" >&2; exit 1; }
+fi
 
 [ "$PULL" = 1 ] && git pull --ff-only
 if [ -n "$(git status --porcelain)" ] && [ "$ALLOW_DIRTY" = 0 ]; then
@@ -54,6 +63,8 @@ if ! node scripts/r2/upload.mjs --deploy; then
   exit 1
 fi
 
+# Never take the live build away without a new one to put in its place.
+[ -f dist-new/server/entry.mjs ] || { echo "dist-new is missing -- the previous build is still serving" >&2; exit 1; }
 rm -rf dist-prev
 [ -d dist ] && mv dist dist-prev
 mv dist-new dist
