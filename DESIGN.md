@@ -167,7 +167,7 @@ Every shared colour is a token in `src/styles/global.css`, written as a `light-d
 - **Home Headline** (700, clamp 2.25rem to 4.5rem, 0.98): The home page's section headings.
 - **Page Title** (700, clamp 2.5rem to 4.5rem, 0.98, -0.035em): Every H1 in the sky. Long article titles step down to 3.25rem; product titles sit on the wall, up to 3.5rem, or 2.375rem when longer than 60 characters (`.product-title`).
 - **Headline** (700, `--text-h2`, 1.05, -0.035em; `.section-title`): Main section headings on every page except articles and legal pages.
-- **Title** (700, `--text-2xl`): Headings in narrow columns, product page sections (`.product-heading`) and category buying advice.
+- **Title** (700, `--text-2xl`): Headings in narrow columns and category buying advice. Product page sections (`.product-heading`) are one step smaller, `--text-3xl`, 22px to 28px.
 - **Body** (400, 1rem or `--text-body`, 1.5 to 1.7): Openings are capped at about 38rem, running text at 65 characters.
 
 ### Named Rules
