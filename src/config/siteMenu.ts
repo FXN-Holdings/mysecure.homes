@@ -1,6 +1,6 @@
-// The top bar's product menu. Nothing here is typed in by hand: every main category in the catalog becomes a menu entry,
-// the busiest first, with its sub-categories, product counts and leading brands. Add a category in Strapi and it shows
-// up after the next export and deploy.
+// The top bar's product menu. Nothing here is typed in by hand: the main categories with the most products become
+// menu entries, with their sub-categories, product counts and leading brands. The phone menu and the footer list every
+// main category. A category added in Strapi shows up after the next export and deploy.
 import catalog from "../../data/catalog.json";
 import { getCategoryTrail, getChildCategories, productCategories, type ProductCategory } from "./productCategories";
 
@@ -26,8 +26,8 @@ export interface MenuEntry {
   brands: { name: string; href: string; count: number }[];
 }
 
-/** The top bar has room for this many categories beside Guides; the rest go under More. */
-const ROOM = 6;
+/** The top bar has room for this many categories beside Guides and Coupons. */
+const ROOM = 5;
 
 const categorySlugs = new Map(data.product_categories.map((c) => [c.id, c.slug]));
 const brandRows = new Map(data.brands.map((b) => [b.id, b]));
@@ -74,7 +74,6 @@ export const menu: MenuEntry[] = productCategories
   .filter((c) => c.count > 0)
   .sort((a, b) => b.count - a.count);
 export const topBar = menu.slice(0, ROOM);
-export const moreMenu = menu.slice(ROOM);
 
 /** The main category a page belongs to, to mark it in the top bar. */
 export function currentRoot(pathname: string): string | undefined {

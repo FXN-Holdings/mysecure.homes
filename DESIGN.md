@@ -242,7 +242,7 @@ Text boxes have a Control Border outline. Choices are rows with an icon and a ra
 
 ### Top bar
 
-The product menu builds itself from the catalog (`src/config/siteMenu.ts`): every main category with products, the biggest first, then Guides. Never add a link by hand.
+The product menu builds itself from the catalog (`src/config/siteMenu.ts`): the five main categories with the most products, the biggest first, then Guides and Coupons. The phone menu and the footer list every main category. Never add a category by hand.
 
 ### Mode switch
 
