@@ -269,7 +269,7 @@ const priceUpdated = main?.updated
     }) + (main.updated.includes("T") ? " UTC" : "")
   : null;
 
-// The price box lists the three cheapest stores, the block under Additional info the rest.
+// The price box lists the three cheapest stores, the "Buy from" section all of them.
 const imageOf = (retailer: string) => {
   const logo = storeLogos[retailer];
   if (!logo) return null;
@@ -283,9 +283,9 @@ const topLogo = (retailer: string) => {
 };
 const TOP_STORES = 3;
 const topStores = stores.slice(0, TOP_STORES);
-const moreStores = stores.slice(TOP_STORES);
-// The oldest of their price checks, so the date is true for every price in the block.
-const moreStoresChecked = moreStores.flatMap((s) => s.updated ?? []).sort()[0];
+const moreStores = stores.length - topStores.length;
+const shortDay = (date: string) =>
+  new Date(date).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" });
 const savingsPct =
   main?.price && main.was && main.was > main.price
     ? Math.round((1 - main.price / main.was) * 100)
@@ -333,9 +333,9 @@ const tabs = [
   { id: "description", label: "Description" },
   { id: "specifications", label: "Specifications" },
   ...(faqs.length > 0 ? [{ id: "faq", label: "Frequently Asked Questions" }] : []),
-  { id: "additional-info", label: "Additional info" },
-  ...(moreStores.length > 0 ? [{ id: "more-stores", label: "More stores" }] : []),
+  ...(stores.length > 0 ? [{ id: "buy-from", label: "Buy from" }] : []),
   ...(pricePoints.length > 0 ? [{ id: "price-history", label: "Price history" }] : []),
+  { id: "additional-info", label: "Additional info" },
 ];
 
 const allPosts = visiblePosts(await getCollection("posts"));
@@ -538,12 +538,12 @@ const productSchema = {
                   ))}
                 </ul>
                 </div>
-                {moreStores.length > 0 && (
+                {moreStores > 0 && (
                   <a
-                    href="#more-stores"
+                    href="#buy-from"
                     class="mt-1 inline-flex min-h-11 items-center font-semibold text-primary! underline-offset-4 hover:underline"
                   >
-                    +{moreStores.length} more {moreStores.length === 1 ? "store" : "stores"}
+                    +{moreStores} more {moreStores === 1 ? "store" : "stores"}
                   </a>
                 )}
                 <p class="mt-4 text-sm! leading-relaxed text-muted-foreground">
@@ -695,6 +695,77 @@ const productSchema = {
           )
         }
 
+        {
+          stores.length > 0 && (
+            <section id="buy-from" aria-labelledby="heading-buy-from" class="product-section">
+              <h2 id="heading-buy-from" class="product-heading">Buy from</h2>
+              <div>
+                <ul role="list" class="divide-y divide-border border-y border-border">
+                  {stores.map((store) => (
+                    <li>
+                      <a
+                        href={store.url}
+                        target="_blank"
+                        rel="noopener noreferrer sponsored"
+                        class:list={[
+                          "group flex items-center gap-4 py-3.5",
+                          { norewrite: store.norewrite },
+                        ]}
+                      >
+                        {imageOf(store.retailer) ? (
+                          <span class="flex h-10 w-20 shrink-0 items-center justify-center bg-white px-2 py-1.5 sm:w-24">
+                            <img
+                              {...imageOf(store.retailer)!.image}
+                              alt=""
+                              loading="lazy"
+                              class="h-full w-full object-contain"
+                            />
+                          </span>
+                        ) : (
+                          <span class="flex h-10 w-20 shrink-0 items-center justify-center border border-border font-bold text-muted-foreground sm:w-24" aria-hidden="true">
+                            {store.retailer.charAt(0)}
+                          </span>
+                        )}
+                        <span class="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                          <span class="min-w-0">
+                            <span class="block leading-snug font-semibold break-words">
+                              {store.retailer}
+                            </span>
+                            {store.price != null && store.updated && (
+                              <span class="block text-sm text-muted-foreground">
+                                As of {shortDay(store.updated)}
+                              </span>
+                            )}
+                          </span>
+                          {store.price != null ? (
+                            <span class="shrink-0 font-bold tabular-nums">
+                              {usd(store.price)}{" "}
+                              <span class="text-xs font-normal text-muted-foreground">USD</span>
+                            </span>
+                          ) : (
+                            <span class="shrink-0 text-sm text-muted-foreground">
+                              {store.direct ? "Price on the store's site" : "No price yet"}
+                            </span>
+                          )}
+                        </span>
+                        <span class="pill shrink-0 whitespace-nowrap">
+                          {store.price != null ? "View deal" : store.direct ? "Check price" : "Search"}{" "}
+                          <span aria-hidden="true" class="max-sm:hidden">→</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <p class="mt-3 text-sm! text-muted-foreground">
+                  Prices can change. Confirm the current price on the store's site.
+                </p>
+              </div>
+            </section>
+          )
+        }
+
+        {pricePoints.length > 0 && <PriceHistory points={pricePoints} />}
+
         <section id="additional-info" aria-labelledby="heading-additional-info" class="product-section">
           <h2 id="heading-additional-info" class="product-heading">Additional info</h2>
           <div>
@@ -732,73 +803,6 @@ const productSchema = {
             </div>
           </div>
         </section>
-
-        {
-          moreStores.length > 0 && (
-            <section id="more-stores" aria-labelledby="heading-more-stores" class="product-section">
-              <h2 id="heading-more-stores" class="product-heading">
-                More places to buy <span class="sr-only">{product.title}</span>
-              </h2>
-              <div>
-                <ul role="list" class="divide-y divide-border border-y border-border">
-                  {moreStores.map((store) => (
-                    <li>
-                      <a
-                        href={store.url}
-                        target="_blank"
-                        rel="noopener noreferrer sponsored"
-                        class:list={[
-                          "group flex items-center gap-4 py-3.5",
-                          { norewrite: store.norewrite },
-                        ]}
-                      >
-                        {imageOf(store.retailer) ? (
-                          <span class="flex h-10 w-20 shrink-0 items-center justify-center bg-white px-2 py-1.5 sm:w-24">
-                            <img
-                              {...imageOf(store.retailer)!.image}
-                              alt=""
-                              loading="lazy"
-                              class="h-full w-full object-contain"
-                            />
-                          </span>
-                        ) : (
-                          <span class="flex h-10 w-20 shrink-0 items-center justify-center border border-border font-bold text-muted-foreground sm:w-24" aria-hidden="true">
-                            {store.retailer.charAt(0)}
-                          </span>
-                        )}
-                        <span class="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                          <span class="leading-snug font-semibold break-words">
-                            {store.retailer}
-                          </span>
-                          {store.price != null ? (
-                            <span class="shrink-0 font-bold tabular-nums">
-                              {usd(store.price)}{" "}
-                              <span class="text-xs font-normal text-muted-foreground">USD</span>
-                            </span>
-                          ) : (
-                            <span class="shrink-0 text-xs text-muted-foreground">
-                              Check store price
-                            </span>
-                          )}
-                        </span>
-                        <span class="pill shrink-0 whitespace-nowrap">
-                          View deal <span aria-hidden="true">→</span>
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <p class="mt-3 text-sm! text-muted-foreground">
-                  {moreStoresChecked &&
-                    `Prices checked ${new Date(moreStoresChecked).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}. `}
-                  Confirm the price on the store's site.
-                </p>
-              </div>
-            </section>
-          )
-        }
-
-        {pricePoints.length > 0 && <PriceHistory points={pricePoints} />}
 
         {
           popular.length > 0 && (
