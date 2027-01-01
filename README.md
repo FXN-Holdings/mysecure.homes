@@ -208,6 +208,22 @@ Unpublishing takes an article off the website the same way.
   More than three articles unpublished at once needs a manual `./deploy.sh`.
 - Log: `journalctl -u mysecure-auto-release`. Pause: `systemctl disable --now mysecure-auto-release.timer`. Test: `bash scripts/auto-release.test.sh`.
 
+## Cloudflare cache
+
+Set up 1 Jan 2027, the same way as nxtsmarthome.com.au. Cloudflare keeps a copy of every page and file, so most visits do not reach this server.
+
+- Cache Rules on the zone make everything eligible and follow the server's headers. `/contact`, `/api/` and `/.well-known/` are never cached.
+  A new page that handles a form or depends on the visitor must be added to that rule **and** to the `$msh_edge_cache` map in nginx.
+- nginx (`/etc/nginx/sites-available/mysecure.homes`) sends `Cloudflare-CDN-Cache-Control: public, max-age=60` for pages, so a price change
+  takes about a minute to show. `/_astro/` files and resized images keep their own long lifetime. Error pages are never kept.
+- Every deploy, including the automatic article release, empties the cache with `scripts/purge-cloudflare.sh`. It needs a Cloudflare API token with only
+  Zone > Cache Purge > Purge on this zone, in `/root/.config/cloudflare/mysecure-cache-purge.token` (mode 600). Without it the deploy still goes
+  live, says "Cloudflare cache not cleared", and pages follow within about a minute. Test: `bash scripts/purge-cloudflare.test.sh`.
+- A page cached just before a deploy still finds its files: nginx falls back to `dist-prev/client/_astro`.
+- A Configuration Rule turns Cloudflare's email obfuscation off for this host.
+- nginx now logs the visitor's own address instead of Cloudflare's, which the contact form's limit per visitor relies on. Cached visits are not in the nginx log.
+- To undo: disable the two Cache Rules (Cloudflare > Caching > Cache Rules). nginx config before the change: `/root/mysecure-nginx.before-cloudflare-cache`.
+
 ## The SEO contract
 
 421 indexed URLs across six shapes. Full inventory in `url-inventory.tsv`.
