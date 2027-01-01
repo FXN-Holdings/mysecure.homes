@@ -927,22 +927,90 @@ const newest = [...posts]
     background: radial-gradient(closest-side, #2f5fa8, transparent);
   }
 
-  .stop-wide-flip .stop-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  /* Stops 5 and 6: one framed block each. The photos stand on plain white in both themes, so the
+     colour sits behind the text instead. */
+  :is(.stop-wide-flip, .stop-last) .stop-inner {
+    gap: 0;
   }
+
+  :is(.stop-wide-flip, .stop-last) .stop-photo {
+    border: 1px solid var(--border);
+    background: #ffffff;
+  }
+
+  :is(.stop-wide-flip, .stop-last) .stop-copy {
+    padding: clamp(1.75rem, 4vw, 3.5rem);
+  }
+
+  .stop-wide-flip .stop-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: stretch;
+  }
+
   .stop-wide-flip .stop-photo {
     order: 1;
+    height: auto;
+    min-height: clamp(24rem, 42vw, 36rem);
   }
 
-  /* Stop 6: the last plate gets the solid blue field. */
+  .stop-wide-flip .stop-photo img {
+    height: auto;
+    max-height: 30rem;
+  }
+
+  .stop-wide-flip .stop-copy {
+    --border: light-dark(#a9c0e0, #47669b);
+    align-content: center;
+    background: var(--primary-soft);
+  }
+
+  /* Stop 6 ends the walk: two photos side by side over a solid blue field. */
+  .stop-last .stop-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .stop-last .stop-photo {
-    grid-template-columns: 1.1fr 1fr;
-    gap: 6%;
-    background: light-dark(var(--brand), #1b3b70);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    height: clamp(18rem, 34vw, 28rem);
+    padding: 0;
+    border-bottom: 0;
   }
 
-  .stop-last .stop-photo img:last-child {
-    height: 78%;
+  .stop-last .stop-photo img {
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  .stop-last .stop-photo img + img {
+    border-left: 1px solid #d5dfed;
+  }
+
+  .stop-last .stop-copy {
+    --heading: #fff;
+    --border: rgb(255 255 255 / 38%);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(2rem, 6vw, 6rem);
+    background: light-dark(var(--brand), #1b3b70);
+    color: #fff;
+  }
+
+  .stop-last .stop-guides {
+    grid-area: 1 / 2 / span 2;
+    margin-top: 0;
+  }
+
+  .stop-last .stop-shop {
+    grid-column: 2;
+  }
+
+  .stop-last .stop-copy a {
+    color: #fff;
+  }
+
+  .stop-last .stop-copy a:focus-visible {
+    outline-color: #fff;
   }
 
   /* ── Troubleshooting ── */
@@ -1150,6 +1218,24 @@ const newest = [...posts]
 
     .stop-wide-flip .stop-photo {
       order: 0;
+      min-height: 0;
+    }
+    .stop-wide-flip .stop-photo img {
+      height: 100%;
+    }
+    .stop-last .stop-photo {
+      height: clamp(12rem, 50vw, 22rem);
+    }
+    .stop-last .stop-copy {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+    }
+    .stop-last .stop-guides,
+    .stop-last .stop-shop {
+      grid-area: auto;
+    }
+    .stop-last .stop-guides {
+      margin-top: 1.5rem;
     }
     .stop-half {
       grid-column: 1 / -1;
