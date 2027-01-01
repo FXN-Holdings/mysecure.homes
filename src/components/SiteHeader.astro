@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import Icon from "@/components/Icon.astro";
 import { siteConfig } from "@/config/site";
-import { getChildCategories, productCategories } from "@/config/productCategories";
+import { currentRoot, menu, moreMenu, topBar } from "@/config/siteMenu";
 import {
   byNewest,
   categories,
@@ -23,8 +23,8 @@ const { posts } = Astro.props;
 const trending = getTrending(posts, 6);
 const currentPath = Astro.url.pathname;
 
-// Every menu builds itself: topics from the posts (with counts and their colour), product
-// departments and their sub-categories from the catalog, the newest guides by date.
+// Every menu builds itself: topics from the posts (with counts and their colour), the
+// product categories from the catalog (siteMenu.ts), the newest guides by date.
 const topics = categories
   .map((category) => ({
     category,
@@ -35,18 +35,8 @@ const topics = categories
   .filter((t) => t.count > 0)
   .sort((a, b) => b.count - a.count);
 const newest = [...posts].sort(byNewest).slice(0, 3);
-const departments = productCategories
-  .filter((c) => c.parentSlug === null)
-  .map((c) => ({
-    title: c.title.replace(/ and /g, " & "),
-    href: `/categories/${c.slug}`,
-    children: getChildCategories(c.slug).map((k) => ({
-      title: k.title.replace(/ and /g, " & "),
-      href: `/categories/${k.slug}`,
-    })),
-  }));
+const here = currentRoot(currentPath);
 const inGuides = currentPath.startsWith("/article-category/") || currentPath.startsWith("/articles");
-const inProducts = ["/all-products", "/categories", "/products/"].some((p) => currentPath.startsWith(p));
 const directLinks = [
   { label: "Brands", href: "/brands" },
   { label: "About", href: "/about" },
@@ -95,6 +85,71 @@ const directLinks = [
 
     <div class="flex flex-1 items-center justify-end gap-1 self-stretch">
       <nav class="primary-navigation me-3 hidden self-stretch xl:flex" aria-label="Primary navigation">
+        {topBar.map((d) =>
+          d.children.length === 0 ? (
+            <a href={d.href} class:list={["nav-link self-center", here === d.slug && "is-current"]} aria-current={currentPath === d.href ? "page" : undefined}>{d.label}</a>
+          ) : (
+            <div class="mega-group" data-mega>
+              <button type="button" class:list={["nav-link mega-trigger", here === d.slug && "is-current"]} aria-expanded="false" aria-controls={`mega-${d.slug}`}>
+                {d.label}
+                <svg class="mega-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <div id={`mega-${d.slug}`} class="mega" data-mega-panel>
+                <div class="mega-inner mx-auto max-w-site px-5 sm:px-6 lg:px-10">
+                  <div class="mega-col">
+                    <p class="mega-h">{d.title}</p>
+                    <ul class="mega-depts">
+                      {d.children.map((k) => (
+                        <li>
+                          <a href={k.href} class="mega-dept" aria-current={currentPath === k.href ? "page" : undefined}>
+                            {k.title}
+                            <span class="mega-n">{k.count}<span class="sr-only"> products</span></span>
+                          </a>
+                          {k.children.length > 0 && (
+                            <ul class="mega-kids">
+                              {k.children.map((g) => (
+                                <li><a href={g.href} aria-current={currentPath === g.href ? "page" : undefined}>{g.title}</a></li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                    <a href={d.href} class="mega-all">All {d.count} products in {d.title}</a>
+                  </div>
+                  <div class="mega-col mega-side">
+                    <p class="mega-h">Brands with the most products here</p>
+                    <ul class="mega-brands">
+                      {d.brands.map((b) => (
+                        <li><a href={b.href}>{b.name}<span class="mega-n">{b.count}<span class="sr-only"> products</span></span></a></li>
+                      ))}
+                    </ul>
+                    <a href="/brands" class="mega-all">All brands</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ),
+        )}
+
+        {moreMenu.length > 0 && (
+          <div class="mega-group" data-mega>
+            <button type="button" class:list={["nav-link mega-trigger", moreMenu.some((d) => d.slug === here) && "is-current"]} aria-expanded="false" aria-controls="mega-more">
+              More
+              <svg class="mega-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div id="mega-more" class="mega" data-mega-panel>
+              <div class="mega-inner mx-auto max-w-site px-5 sm:px-6 lg:px-10">
+                <ul class="mega-depts">
+                  {moreMenu.map((d) => (
+                    <li><a href={d.href} class="mega-dept" aria-current={currentPath === d.href ? "page" : undefined}>{d.title}<span class="mega-n">{d.count}<span class="sr-only"> products</span></span></a></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        )}
+
         <div class="mega-group" data-mega>
           <button type="button" class:list={["nav-link mega-trigger", inGuides && "is-current"]} aria-expanded="false" aria-controls="mega-guides">
             Guides
@@ -140,46 +195,6 @@ const directLinks = [
             </div>
           </div>
         </div>
-
-        <div class="mega-group" data-mega>
-          <button type="button" class:list={["nav-link mega-trigger", inProducts && "is-current"]} aria-expanded="false" aria-controls="mega-products">
-            Products
-            <svg class="mega-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </button>
-          <div id="mega-products" class="mega" data-mega-panel>
-            <div class="mega-inner mx-auto max-w-site px-5 sm:px-6 lg:px-10">
-              <div class="mega-col">
-                <p class="mega-h">Compare prices by category</p>
-                <ul class="mega-depts">
-                  {departments.map((d) => (
-                    <li>
-                      <a href={d.href} class="mega-dept" aria-current={currentPath === d.href ? "page" : undefined}>{d.title}</a>
-                      {d.children.length > 0 && (
-                        <ul class="mega-kids">
-                          {d.children.map((k) => (
-                            <li><a href={k.href} aria-current={currentPath === k.href ? "page" : undefined}>{k.title}</a></li>
-                          ))}
-                        </ul>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div class="mega-col mega-side">
-                <p class="mega-h">Browse everything</p>
-                <ul class="mega-shortcuts">
-                  <li><a href="/all-products"><strong>All products</strong><span>Filter the whole catalog by category, brand and price</span></a></li>
-                  <li><a href="/brands"><strong>Brands</strong><span>Every maker we track, with price ranges</span></a></li>
-                  <li><a href="/categories"><strong>Product categories</strong><span>Every category in one place, with photos and prices</span></a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {directLinks.map((l) => (
-          <a href={l.href} class="nav-link self-center" aria-current={l.current ? "page" : undefined}>{l.label}</a>
-        ))}
       </nav>
 
       <button
@@ -190,9 +205,11 @@ const directLinks = [
         aria-label="Dark mode"
         aria-checked="false"
       >
-        <span class="theme-track" aria-hidden="true">
-          <Icon name="sun" class="theme-icon-sun" />
-          <Icon name="moon" class="theme-icon-moon" />
+        <span class="theme-plate" aria-hidden="true">
+          <span class="theme-rocker">
+            <Icon name="sun" class="theme-icon-sun" />
+            <Icon name="moon" class="theme-icon-moon" />
+          </span>
         </span>
       </button>
       <a
@@ -290,6 +307,36 @@ const directLinks = [
       </button>
     </div>
 
+    <nav aria-label="Product categories">
+      <p class="mm-h">Compare products</p>
+      <ul class="mm-depts">
+        {menu.map((d) => (
+          <li>
+            {d.children.length > 0 ? (
+              <details class="mm-dept" open={d.children.some((k) => k.href === currentPath) || currentPath === d.href}>
+                <summary>
+                  {d.title}
+                  <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </summary>
+                <ul>
+                  <li><a href={d.href} aria-current={currentPath === d.href ? "page" : undefined}>All {d.title}</a></li>
+                  {d.children.map((k) => (
+                    <li><a href={k.href} aria-current={currentPath === k.href ? "page" : undefined}>{k.title}</a></li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              <a href={d.href} class="mm-dept-link" aria-current={currentPath === d.href ? "page" : undefined}>{d.title}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div class="mm-links">
+        <a href="/all-products">All products</a>
+        {directLinks.map((l) => <a href={l.href} aria-current={l.current ? "page" : undefined}>{l.label}</a>)}
+      </div>
+    </nav>
+
     <nav aria-label="Guide topics">
       <p class="mm-h">Guides by topic</p>
       <ul class="mm-topics">
@@ -306,36 +353,6 @@ const directLinks = [
         ))}
       </ul>
       <a href="/articles" class="mm-all">All {posts.length} guides</a>
-    </nav>
-
-    <nav aria-label="Product categories">
-      <p class="mm-h">Compare products</p>
-      <ul class="mm-depts">
-        {departments.map((d) => (
-          <li>
-            {d.children.length > 0 ? (
-              <details class="mm-dept" open={d.children.some((k) => k.href === currentPath) || currentPath === d.href}>
-                <summary>
-                  {d.title}
-                  <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                </summary>
-                <ul>
-                  <li><a href={d.href} aria-current={currentPath === d.href ? "page" : undefined}>All {d.title}</a></li>
-                  {d.children.map((k) => (
-                    <li><a href={k.href} aria-current={currentPath === k.href ? "page" : undefined}>{k.title}</a></li>
-                  ))}
-                </ul>
-              </details>
-            ) : (
-              <a href={d.href} class="mm-dept-link">{d.title}</a>
-            )}
-          </li>
-        ))}
-      </ul>
-      <div class="mm-links">
-        <a href="/all-products">All products</a>
-        {directLinks.map((l) => <a href={l.href} aria-current={l.current ? "page" : undefined}>{l.label}</a>)}
-      </div>
     </nav>
 
     <div class="min-w-0 pb-4">

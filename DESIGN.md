@@ -167,6 +167,14 @@ An SVG door on the blue wall with a floodlight, doorbell and lever lock. Each de
 - **Elsewhere:** Enamel Blue fill with white text; the second choice is a hairline outline.
 - **Focus:** A 2 to 3px outline, Link Blue on the page and white on the wall.
 
+### Top bar
+
+The product menu builds itself from the catalog (`src/config/siteMenu.ts`): every main category with products, the biggest first, then Guides. Never add a link by hand. A seventh category goes under More.
+
+### Mode switch
+
+A wall light switch: a plate with two screws and a rocker. Up is light, down is dark, and the pressed half is Enamel Blue.
+
 ### Guide lists
 
 Semibold titles between hairlines. Hover turns them Link Blue with an underline.

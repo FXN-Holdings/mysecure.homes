@@ -785,7 +785,7 @@ html.has-open-search .site-topbar {
   align-items: center;
   gap: 0.25rem;
   border-radius: 8px;
-  padding: 0.625rem 1rem;
+  padding: 0.625rem 0.75rem;
   color: color-mix(in srgb, var(--foreground) 80%, var(--muted-foreground));
   font-size: 0.9375rem;
   font-weight: 600;
@@ -1076,7 +1076,10 @@ html.has-open-search .site-topbar {
 }
 
 .mega-dept {
-  display: block;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--border);
   color: var(--foreground);
@@ -1108,34 +1111,37 @@ html.has-open-search .site-topbar {
   color: var(--foreground);
 }
 
-.mega-shortcuts {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.mega-shortcuts a {
-  display: block;
-  padding: 0.75rem 0.9rem;
-  border: 1px solid var(--border);
-  transition: border-color 150ms;
-}
-
-.mega-shortcuts a:hover {
-  border-color: var(--primary);
-}
-
-.mega-shortcuts strong {
-  display: block;
-  color: var(--foreground);
-  font-size: 0.9375rem;
-}
-
-.mega-shortcuts span {
-  display: block;
-  margin-top: 0.15rem;
+.mega-n {
   color: var(--muted-foreground);
   font-size: 0.8125rem;
-  line-height: 1.4;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.mega-depts + .mega-all {
+  margin-top: 1.5rem;
+}
+
+.mega-brands {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.mega-brands a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.mega-brands a:hover {
+  color: var(--primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1463,60 +1469,57 @@ html.has-open-search .site-topbar {
   font-size: 0.8125rem;
 }
 
+/* The mode switch is a light switch on the wall: an enamel plate like the house numbers, two screws and a rocker.
+   Up is light, down is dark; the pressed half is lit. */
 .theme-toggle {
   display: inline-grid;
-  min-height: 44px;
-  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
   flex: none;
+  place-items: center;
   border: 0;
-  border-radius: 2rem;
   background: transparent;
   padding: 0;
   cursor: pointer;
 }
 
-.theme-track {
-  position: relative;
+.theme-plate {
   display: grid;
-  grid-template-columns: repeat(2, 1.65rem);
-  align-items: center;
-  justify-items: center;
-  padding: 2px;
+  width: 1.75rem;
+  height: 2.75rem;
+  place-items: center;
   border: 1px solid var(--border-strong);
-  border-radius: 2rem;
+  background:
+    radial-gradient(circle at 50% 0.19rem, var(--border-strong) 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 50% calc(100% - 0.19rem), var(--border-strong) 0 1.2px, transparent 1.7px),
+    var(--surface);
+}
+
+.theme-rocker {
+  display: grid;
+  grid-template-rows: repeat(2, 1rem);
+  width: 1.25rem;
   background: var(--muted);
   color: var(--muted-foreground);
 }
 
-.theme-track::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  width: 1.65rem;
-  height: 1.65rem;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 3px #10213938;
+.theme-rocker svg {
+  width: 100%;
+  height: 1rem;
+  padding: 0.1rem 0;
 }
 
-.theme-track svg {
-  position: relative;
-  width: 1rem;
-  height: 1.65rem;
+.theme-toggle[aria-checked="false"] .theme-icon-sun,
+.theme-toggle[aria-checked="true"] .theme-icon-moon {
+  background: var(--brand);
+  color: #fff;
 }
 
-.theme-icon-sun { color: #845000; }
-.theme-toggle[aria-checked="true"] .theme-track::before {
-  transform: translateX(100%);
-  background: var(--primary);
-}
-.theme-toggle[aria-checked="true"] .theme-icon-moon { color: #123a32; }
-.theme-toggle[aria-checked="true"] .theme-icon-sun { color: inherit; }
-.theme-toggle:hover .theme-track { border-color: var(--primary); }
+.theme-toggle:hover .theme-plate { border-color: var(--primary); }
 .theme-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .theme-track::before { transition: transform 160ms ease-out; }
+  .theme-rocker svg { transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
 }
 
 html.has-open-menu,
