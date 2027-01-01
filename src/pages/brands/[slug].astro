@@ -23,6 +23,7 @@ import BrandFaq from "@/components/brand/BrandFaq.astro";
 import BrandFeature from "@/components/brand/BrandFeature.astro";
 import BrandStores from "@/components/brand/BrandStores.astro";
 import BrandManuals from "@/components/brand/BrandManuals.astro";
+import { PAGE_SIZE, pageCount, pageLimit } from "@/lib/paging";
 
 const { slug } = Astro.params;
 
@@ -76,7 +77,6 @@ if (!brand) {
   return new Response(null, { status: 404 });
 }
 
-const PAGE_SIZE = 20;
 const url = new URL(Astro.request.url);
 const page = Math.min(1000, Math.max(1, parseInt(url.searchParams.get("page") ?? "1", 10) || 1));
 const offset = (page - 1) * PAGE_SIZE;
@@ -109,7 +109,7 @@ if (db) {
        ORDER BY p.title ASC
        LIMIT ? OFFSET ?`,
     )
-    .bind(brand.id, PAGE_SIZE, offset)
+    .bind(brand.id, pageLimit(page, totalCount), offset)
     .all<ProductRow>();
   products = productRows.results ?? [];
 
@@ -163,7 +163,7 @@ if (db) {
   related = relatedRows.results ?? [];
 }
 
-const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+const totalPages = pageCount(totalCount);
 
 // A page past the end goes to the last one, as on /all-products.
 if (totalPages > 0 && page > totalPages) {

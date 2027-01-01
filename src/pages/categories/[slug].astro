@@ -12,7 +12,8 @@ import ProductTile from "@/components/ProductTile.astro";
 import Pagination from "@/components/Pagination.astro";
 import { siteConfig } from "@/config/site";
 import { getCategoryTrail, getChildCategories, getProductCategory } from "@/config/productCategories";
-import { CATEGORY_PAGE_SIZE, descendantSlugs } from "@/lib/categories";
+import { descendantSlugs } from "@/lib/categories";
+import { PAGE_SIZE, pageCount, pageLimit } from "@/lib/paging";
 import { visiblePosts } from "@/lib/posts";
 
 interface ProductRow {
@@ -43,7 +44,6 @@ if (!category) {
 const parents = getCategoryTrail(category.slug).slice(0, -1);
 const children = getChildCategories(category.slug);
 
-const PAGE_SIZE = CATEGORY_PAGE_SIZE;
 const url = new URL(Astro.request.url);
 const brandSlugs = url.searchParams.getAll("brand");
 const sort = url.searchParams.get("sort") ?? "title";
@@ -107,7 +107,7 @@ if (db) {
          ORDER BY ${orderBy}
          LIMIT ? OFFSET ?`,
       )
-      .bind(...categoryIds, ...brandArg, PAGE_SIZE, offset)
+      .bind(...categoryIds, ...brandArg, pageLimit(page, totalCount), offset)
       .all<ProductRow>();
     products = productRows.results ?? [];
 
@@ -126,7 +126,7 @@ if (db) {
   }
 }
 
-const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+const totalPages = pageCount(totalCount);
 
 // A page past the end goes to the last one, as on /all-products.
 if (totalPages > 0 && page > totalPages) {

@@ -10,7 +10,8 @@ import SiteHeader from "@/components/SiteHeader.astro";
 import { getProductCategory, productCategories } from "@/config/productCategories";
 import { siteConfig } from "@/config/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { CATEGORY_PAGE_SIZE, descendantSlugs } from "@/lib/categories";
+import { descendantSlugs } from "@/lib/categories";
+import { laterPages } from "@/lib/paging";
 import { db, getCatalog } from "@/lib/db";
 import { authorHref, categories, categorySlug, postHref, visiblePosts } from "@/lib/posts";
 import { legalPages, sitePages } from "@/lib/site-pages";
@@ -57,10 +58,7 @@ function categoryPages(slug: string) {
   const slugs = descendantSlugs(slug);
   const ids = new Set(catalog.product_categories.filter((c) => slugs.includes(c.slug)).map((c) => c.id));
   const count = catalog.products.filter((p) => p.category_id && ids.has(p.category_id)).length;
-  return extraPages(count, CATEGORY_PAGE_SIZE);
-}
-function extraPages(count: number, size: number) {
-  return Array.from({ length: Math.max(0, Math.ceil(count / size) - 1) }, (_, i) => i + 2);
+  return laterPages(count);
 }
 const label = (title: string) => title.replace(/ and /g, " & ").replace(/(\w)\/(\w)/g, "$1 / $2");
 const productsIn = (slug: string) => products.filter((p) => p.category_slug === slug);
@@ -262,7 +260,7 @@ const structuredData = {
         <h2 id="brands-title">Brands</h2>
         <ul class="sm-columns is-narrow">
           {brands.map((brand) => <li><a href={`/brands/${brand.slug}`}>{brand.name}</a>
-          {extraPages(brand.count, 20).map((page) => (
+          {laterPages(brand.count).map((page) => (
             <a href={`/brands/${brand.slug}?page=${page}`}> · Page {page}</a>
           ))}</li>)}
         </ul>

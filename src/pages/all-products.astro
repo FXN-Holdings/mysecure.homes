@@ -17,6 +17,7 @@ import { visiblePosts } from "@/lib/posts";
 import { categoryBlurbs, categoryGuides } from "@/config/categoryCopy";
 import { getChildCategories, productCategories } from "@/config/productCategories";
 import { descendantSlugs } from "@/lib/categories";
+import { PAGE_SIZE, pageCount, pageLimit } from "@/lib/paging";
 
 interface ProductRow {
   id: number;
@@ -42,8 +43,6 @@ interface BrandRow {
   slug: string;
   count: number;
 }
-
-const PAGE_SIZE = 20;
 
 let products: ProductRow[] = [];
 let categories: CategoryRow[] = [];
@@ -112,7 +111,7 @@ if (db) {
        ORDER BY ${currentSort.order}
        LIMIT ? OFFSET ?`,
     )
-    .bind(...args, PAGE_SIZE, offset)
+    .bind(...args, pageLimit(page, totalCount), offset)
     .all<ProductRow>();
   products = productRows.results ?? [];
 
@@ -149,7 +148,7 @@ if (db) {
   brands = brandRows.results ?? [];
 }
 
-const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+const totalPages = pageCount(totalCount);
 
 // One address per list page: /all-products with no slash, no ?page=1, and no page past the end.
 {

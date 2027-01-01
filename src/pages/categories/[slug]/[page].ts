@@ -2,8 +2,9 @@
 // A number past the last page goes to the last page; page 1 goes to the category itself.
 import type { APIRoute } from "astro";
 import { categoryRedirects, getProductCategory } from "@/config/productCategories";
-import { CATEGORY_PAGE_SIZE, descendantSlugs } from "@/lib/categories";
+import { descendantSlugs } from "@/lib/categories";
 import { db } from "@/lib/db";
+import { pageCount } from "@/lib/paging";
 
 export const prerender = false;
 
@@ -25,7 +26,7 @@ export const GET: APIRoute = async ({ params, redirect }) => {
     )
     .bind(...slugs)
     .first<{ n: number }>();
-  const lastPage = Math.max(1, Math.ceil((row?.n ?? 0) / CATEGORY_PAGE_SIZE));
+  const lastPage = Math.max(1, pageCount(row?.n ?? 0));
   const target = Math.min(Number(page), lastPage);
   return redirect(`/categories/${slug}${target > 1 ? `?page=${target}` : ""}`, 301);
 };

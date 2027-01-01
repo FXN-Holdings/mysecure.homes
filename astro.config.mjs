@@ -10,6 +10,7 @@ import { siteConfig } from "./src/config/site.ts";
 import { authorProfiles } from "./src/config/authors.ts";
 import { categorySlugs } from "./src/config/categories.ts";
 import { productCategories, categoryRedirects } from "./src/config/productCategories.ts";
+import { laterPages } from "./src/lib/paging.ts";
 import { isIndexableProduct } from "./src/config/productIndexing.ts";
 import { priceHistoryPlugin } from "./src/lib/price-history-build.mjs";
 
@@ -60,7 +61,7 @@ const emptyTopicPaths = Object.entries(categorySlugs)
 /** @type {{ products: { slug: string, noindex?: number, brand_id?: number, category_id?: number }[], brands: { id: number, slug: string }[], product_categories: { id: number, slug: string }[] }} */
 const catalog = JSON.parse(readFileSync(new URL("./data/catalog.json", import.meta.url), "utf8"));
 
-// Page 2 and later of the product lists (20 products a page), each a canonical address of its own.
+// Page 2 and later of the product lists, each a canonical address of its own.
 const categoryIds = new Map(catalog.product_categories.map((c) => [c.slug, c.id]));
 /** @param {string} slug @returns {number} */
 const productsBelow = (slug) =>
@@ -69,13 +70,12 @@ const productsBelow = (slug) =>
     .filter((c) => c.parentSlug === slug)
     .reduce((sum, c) => sum + productsBelow(c.slug), 0);
 /** @param {string} path @param {number} count */
-const laterPages = (path, count) =>
-  Array.from({ length: Math.max(0, Math.ceil(count / 20) - 1) }, (_, i) => `${path}?page=${i + 2}`);
+const laterAddresses = (path, count) => laterPages(count).map((page) => `${path}?page=${page}`);
 const pagedLists = [
-  ...laterPages("/all-products", catalog.products.length),
-  ...productCategories.flatMap((c) => laterPages(`/categories/${c.slug}`, productsBelow(c.slug))),
+  ...laterAddresses("/all-products", catalog.products.length),
+  ...productCategories.flatMap((c) => laterAddresses(`/categories/${c.slug}`, productsBelow(c.slug))),
   ...catalog.brands.flatMap((b) =>
-    laterPages(`/brands/${b.slug}`, catalog.products.filter((p) => p.brand_id === b.id).length),
+    laterAddresses(`/brands/${b.slug}`, catalog.products.filter((p) => p.brand_id === b.id).length),
   ),
 ];
 
