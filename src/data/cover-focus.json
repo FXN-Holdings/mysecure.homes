@@ -223,6 +223,14 @@
   "ratio": 1.778,
   "tone": "dark"
  },
+ "ring-doorbell-and-indoor-chime-compatibility": {
+  "x0": 0.633,
+  "x1": 0.935,
+  "y0": 0.227,
+  "y1": 0.756,
+  "ratio": 1.778,
+  "tone": "light"
+ },
  "ring-security-system-power": {
   "x0": 0.575,
   "x1": 0.963,

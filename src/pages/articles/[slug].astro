@@ -20,7 +20,7 @@ import {
   getReadMinutes,
   getRelated,
   authorHref,
-  cardLockup,
+  coverBox,
   byNewest,
   postSlug,
   visiblePosts,
@@ -111,6 +111,9 @@ const articleUrl = (() => {
 })();
 // Size steps for the cover heading, so long titles and excerpts take less of the image.
 const coverTitleSize = data.title.length > 72 ? "xl" : data.title.length > 55 ? "lg" : "md";
+// The products' middle and the cover's shape, to hang the picture with equal space above and below them.
+const box = coverBox(post);
+const coverStyle = box && `--mid:${((box.y0 + box.y1) / 2).toFixed(4)};--ratio:${box.ratio}`;
 const imageUrl = (await getImage({ src: data.cover.src, width: 1200, format: "jpg" })).src;
 const absoluteImageUrl = new URL(imageUrl, siteConfig.siteUrl).toString();
 // Social previews use the share card, which carries the title, when the post has one.
@@ -187,22 +190,21 @@ const tocFiltered = toc.filter(
   <main id="content" class="min-h-screen">
     <article>
       {/* ── The opening: the cover hangs across the full site width, half on the sky and half on the
-          wall, with the title and description on its empty left side (above it on phones). The category
+          wall, with the title and description on its left side (above it on phones) and the products at mid-height. The category
           stands in the cover's top left corner, the author and date in the bottom left. ── */}
       <header class="article-fg-header">
         <div class="article-fg-sky page-sky">
           <Breadcrumbs class="article-fg-crumbs" items={[{ title: "Home", href: "/" }, { title: data.category, href: categoryHref }, { title: data.title }]} />
 
           <div class="mx-auto max-w-site px-5 pt-5 sm:px-6 lg:px-10">
-            <div class="article-fg-panel" data-title-on={data.cover.heading ? cardLockup(post).tone : undefined}>
+            <div class="article-fg-panel" data-title-on={box?.tone ?? "dark"} data-cover={box ? "products" : "photo"} style={coverStyle}>
               <div class="article-fg-words">
                 <h1 class="article-fg-title" data-title-size={coverTitleSize}>{data.title}</h1>
                 <p class="article-fg-dek">{data.excerpt}</p>
               </div>
               <figure class="article-fg-cover-figure">
               <Image
-                src={data.cover.src} data-cover-heading={data.cover.heading ? "" : undefined} position={data.cover.heading ? "right" : undefined}
-                alt={data.cover.alt}
+                src={data.cover.src} alt={data.cover.alt}
                 widths={[480, 800, 1200, 1600]}
                 sizes="(min-width: 1440px) 1360px, (min-width: 768px) 94vw, 112vw"
                 loading="eager"
@@ -973,35 +975,36 @@ const tocFiltered = toc.filter(
 
   .article-fg-cover-figure {
     position: relative;
+    height: calc(62.5cqi + 50px);
     margin: 1.5rem 0 0;
+    overflow: hidden;
+    border-radius: var(--radius);
   }
 
-  /* The covers keep their products on the right of an otherwise empty gradient. Small screens
-     show that side; from 768px the whole width shows and the title takes the empty part. */
   .article-fg-cover-img {
     display: block;
     width: 100%;
-    height: calc(62.5cqi + 50px);
+    height: 100%;
     object-fit: cover;
+  }
+
+  /* The products stand on the right of an otherwise empty gradient. The picture hangs from the right edge with
+     their middle (--mid, from cover-focus.json) at half height, just large enough to fill the frame that way. */
+  .article-fg-panel[data-cover="products"] .article-fg-cover-img {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: auto;
+    max-width: none;
+    height: calc(100cqi / var(--ratio));
+    min-height: calc(50% / min(var(--mid), 1 - var(--mid)));
+    aspect-ratio: var(--ratio);
+    transform: translateY(calc(var(--mid) * -100%));
   }
 
   @media (min-width: 768px) {
     .article-fg-sky {
       --hang: clamp(6rem, 14cqw, 12rem);
-    }
-
-    .article-fg-cover-img {
-      height: calc(41.67cqi + 50px);
-      object-position: 50% 36%;
-    }
-
-    /* A photo cover has no empty side: the title stays above it, across the full width. */
-    .article-fg-panel:not([data-title-on]) .article-fg-title {
-      max-width: 24ch;
-    }
-
-    .article-fg-panel:not([data-title-on]) .article-fg-cover-img {
-      object-position: 50% 100%;
     }
 
     .article-fg-panel[data-title-on] {
@@ -1015,15 +1018,10 @@ const tocFiltered = toc.filter(
 
     /* At least this tall; a long title makes it taller. */
     .article-fg-panel[data-title-on] .article-fg-cover-figure {
-      height: 100%;
+      align-self: stretch;
+      height: auto;
       min-height: calc(41.67cqi + 50px);
       margin: 0;
-    }
-
-    .article-fg-panel[data-title-on] .article-fg-cover-img {
-      position: absolute;
-      inset: 0;
-      height: 100%;
     }
 
     .article-fg-category,
@@ -1047,7 +1045,7 @@ const tocFiltered = toc.filter(
     }
 
     .article-fg-panel[data-title-on] .article-fg-words {
-      z-index: 1;
+      z-index: 2;
       width: 47%;
       padding: calc(clamp(1.25rem, 2.6cqi, 2.25rem) + 3rem) 0 calc(clamp(1.25rem, 2.6cqi, 2.25rem) + 3.5rem) 4.5%;
     }
@@ -1078,6 +1076,18 @@ const tocFiltered = toc.filter(
       background: linear-gradient(90deg, rgb(var(--veil) / 0.3) 30%, rgb(var(--veil) / 0.25) 40%, rgb(var(--veil) / 0.1) 51%, transparent 62%);
     }
 
+    .article-fg-panel[data-cover="photo"] .article-fg-cover-img {
+      position: absolute;
+      inset: 0;
+      object-position: 50% 100%;
+    }
+
+    /* A photo has no empty side, so the shade behind the words is nearly solid. */
+    .article-fg-panel[data-cover="photo"] .article-fg-cover-figure::before {
+      z-index: 1;
+      background: linear-gradient(90deg, oklch(0.2 0.035 257 / 0.94) 42%, oklch(0.2 0.035 257 / 0.72) 56%, transparent 82%);
+    }
+
     .article-fg-panel[data-title-on] :is(.article-fg-title, .article-fg-dek) {
       color: var(--cover-ink);
     }
@@ -1094,8 +1104,18 @@ const tocFiltered = toc.filter(
     font-size: 0.8125rem;
   }
 
-  /* On phones the byline needs the bottom edge. */
+  /* On phones the byline needs the bottom edge, and goes without its initial to stay clear of the products. */
   @media (max-width: 767px) {
+    .article-fg-avatar {
+      display: none;
+    }
+
+    .article-fg-category,
+    .article-fg-byline {
+      padding: 0.375rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+
     .article-fg-cover-credit {
       top: 0.75rem;
       bottom: auto;

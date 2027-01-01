@@ -182,8 +182,17 @@ export const coverFrameStyle = (
 
 export const byNewest = (a: Post, b: Post) => b.data.date.getTime() - a.data.date.getTime();
 
-export const visiblePosts = (posts: Post[]) =>
-  posts.filter((post) => !post.data.draft).sort(byNewest);
+/** Where the products sit on a heading cover, in fractions of the picture; undefined for a photo cover. */
+export type CoverBox = { x0: number; x1: number; y0: number; y1: number; ratio: number; tone: string };
+export const coverBox = (post: Post) =>
+  (coverFocus as Record<string, CoverBox | undefined>)[postSlug(post)];
+
+export const visiblePosts = (posts: Post[]) => {
+  const visible = posts.filter((post) => !post.data.draft).sort(byNewest);
+  // A cover measured as a heading cover is one, also when the article came in without the flag.
+  for (const post of visible) post.data.cover.heading ||= Boolean(coverBox(post));
+  return visible;
+};
 
 export const excludePosts = (posts: Post[], excluded: Post[]) => {
   const excludedIds = new Set(excluded.map((post) => post.id));

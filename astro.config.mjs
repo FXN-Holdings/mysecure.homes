@@ -72,12 +72,28 @@ const sitemapAtOldAddress = {
   },
 };
 
+// Article pages place the title and products by what is on each cover, so new covers are measured first.
+/** @type {import("astro").AstroIntegration} */
+const measureCovers = {
+  name: "measure-covers",
+  hooks: {
+    "astro:config:setup": ({ command }) => {
+      if (command === "build" || command === "dev")
+        execFileSync(process.execPath, ["scripts/cover-focus.mjs"], {
+          cwd: new URL(".", import.meta.url),
+          stdio: "inherit",
+        });
+    },
+  },
+};
+
 export default defineConfig({
   site: siteConfig.siteUrl,
   // The addresses Google indexed on the old site have no trailing slash. Keep them: links, canonicals and the
   // sitemap leave it off, and the server sends /about/ to /about with a 301.
   trailingSlash: "never",
   integrations: [
+    measureCovers,
     sitemap({
       // Product pages are rendered by the server, so the sitemap cannot find them by itself.
       customPages: [
