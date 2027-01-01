@@ -6,8 +6,10 @@ highlights:
   - "Separate solar panel connects to the light by a 16.4-foot lead"
   - "Remote or rear button selects one of three lighting modes"
 specs:
+  - ["Brand", "WILUX"]
   - ["Model", "Z7-01551"]
   - ["Pack size", "2 fixtures"]
+  - ["Fixture size", "6.1 x 4.1 x 3.8 in"]
   - ["Power source", "Solar panel"]
   - ["Panel lead", "16.4 ft"]
   - ["LED count", "288 per fixture"]
@@ -21,7 +23,7 @@ faqs:
   - ["Do 288 LEDs tell me how bright the path will be?", "LED count alone cannot tell you that. Compare lumen output and beam spread at your intended mounting height if you need a specific light level."]
 ---
 
-The useful feature of the Z7-01551 two-pack is the cable between each light and its solar panel. A side door may need light precisely because it sits under a deep eave. You can put the fixture at the door and run the panel out to a sunnier stretch of wall. Measure that route before choosing the mounting points: a straight-line distance across the yard can underestimate the cable you need to get around corners.
+The useful feature of the WILUX Z7-01551 two-pack is the cable between each light and its solar panel. A side door may need light precisely because it sits under a deep eave. You can put the fixture at the door and run the panel out to a sunnier stretch of wall. Measure that route before choosing the mounting points: a straight-line distance across the yard can underestimate the cable you need to get around corners.
 
 ### Choose what happens after someone passes
 

@@ -9,7 +9,6 @@ const indexableListings = new Set([
   "jemay-smoke-alarm-advanced-technology-test-button-bundle",
   "mokot-solar-outdoor-motion-sensor-lights-4-pack",
   "occuwave-smart-security-camera-with-wireless-cloud-storage",
-  "outdoor-solar-powered-dual-motion-sensor-security-lights",
   "tessan-smart-power-strip-with-remote-controll-outlets",
   "wifi-smart-plug-with-alexa-and-google-home",
   "wireless-diy-home-security-alarm-system-smart-life-app",

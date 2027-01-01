@@ -4339,18 +4339,18 @@
    "ean": null,
    "mpn": "Z7-01551",
    "upc": null,
-   "asin": null,
-   "faqs": null,
+   "asin": "B0CS5R5C67",
+   "faqs": "[[\"Can I mount a light under a porch roof?\",\"Yes, if its separate panel can reach a sunny spot. Measure the cable route around the roof edge and along the wall. It must fit within the 16.4-foot lead.\"],[\"Which setting stays dark until someone walks up?\",\"Mode 1. Motion triggers bright light for a listed 20 seconds, and the light goes out after movement stops. Mode 2 returns to a dim background instead.\"],[\"Does this set provide dusk lighting without motion triggers?\",\"Mode 3 keeps a dim light on at night with motion sensing disabled. Available runtime depends on the charge the panel collected.\"],[\"Do 288 LEDs tell me how bright the path will be?\",\"LED count alone cannot tell you that. Compare lumen output and beam spread at your intended mounting height if you need a specific light level.\"]]",
    "slug": "outdoor-solar-powered-dual-motion-sensor-security-lights",
-   "specs": null,
+   "specs": "[[\"Brand\",\"WILUX\"],[\"Model\",\"Z7-01551\"],[\"Pack size\",\"2 fixtures\"],[\"Fixture size\",\"6.1 x 4.1 x 3.8 in\"],[\"Power source\",\"Solar panel\"],[\"Panel lead\",\"16.4 ft\"],[\"LED count\",\"288 per fixture\"],[\"Motion sensors\",\"Two, each listed at 120°\"],[\"Light spread\",\"180° listed\"],[\"Housing rating\",\"IP65\"]]",
    "title": "Outdoor Solar Powered Dual Motion Sensor Security Lights",
    "content": "<p>Enhance the security of your outdoor spaces with these Outdoor Solar Powered Dual Motion Sensor Security Lights. With two motion sensors that can detect movement from a greater distance, these lights provide increased coverage and protection for your home.</p>\n\n<p>Powered by solar energy, these security lights are energy-efficient and environmentally friendly. They're easy to install and require no wiring, making them a convenient and hassle-free solution for adding extra security to your outdoor areas. Keep your home safe and well-lit with these innovative solar-powered security lights.</p>",
-   "noindex": 1,
+   "noindex": 0,
    "brand_id": null,
    "image_url": "https://m.media-amazon.com/images/I/51GSCNR0mDL._SL1200_.jpg",
-   "highlights": "[\"Upgrade Dual Motion Sensor Solar Lights\",\"This solar lights outdoor automatic charges during the day, and lighting in the evening. Upgrade equipped with dual sensitive 120° motion sensor, it could identify motion more extensive range. Light up your front door, backyard, garden and garage, without fumbling in the dark\",\"288 LEDs Super Bright\",\"Solar lights outdoor 2pack, and each light equiped with 288 LEDs high light beads, and an illumination of 180° wide, to provide you a more efficient charging and more bright lighting\",\"3 Modes Adjustable\",\"3 adjustable modes by pressing the button on the back of the solar outdoor light or the remote. Mode 1: Strong light of 20s when motion is detected, and turn off after people leave. Mode 2: Strong light of 20s when motion is detected, and dim light after people leave. Mode 3: Auto on dim light at night, and motion sensor off\",\"IP65 Waterproof\",\"This Solar lights built with IP65 Waterproof, the solar panel lights body is sturdy enough and the wire connection is sealed, it can works well in rainy and hot summer\",\"Flexible Use\",\"The solar panel of the solar led lights can be placed independently of the light body, and connected by a 16.4 ft wire to ensure maximum charging. (Note: Please make sure the solar panel is installed in the sun)\"]",
+   "highlights": "[\"Two fixtures, each listed with 288 LEDs and two motion sensors\",\"Separate solar panel connects to the light by a 16.4-foot lead\",\"Remote or rear button selects one of three lighting modes\"]",
    "category_id": 8,
-   "description": "Stay safe and secure with our Outdoor Solar Powered Dual Motion Sensor Security Lights, providing bright illumination and detecting motion up to 26 feet away. This smart and energy-efficient solution is perfect for enhancing security around your home while saving on electricity costs."
+   "description": "Compare the Z7-01551 solar security lights: two fixtures, separate panels with 16.4-foot leads, and three modes for motion or steady evening light."
   },
   {
    "id": 187,
@@ -20983,6 +20983,13 @@
    "retailer": "eBay",
    "checked_at": "2027-01-01",
    "product_id": 207
+  },
+  {
+   "url": "https://www.amazon.com/dp/B0CS5R5C67?linkCode=ll1&tag=nxtsmart-20",
+   "price": 72.99,
+   "retailer": "Amazon",
+   "checked_at": "2027-01-01",
+   "product_id": 186
   }
  ]
 }
