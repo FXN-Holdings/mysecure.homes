@@ -1,0 +1,27 @@
+---
+// One of the home page's pictures: by day in the light mode, after dark in the dark mode.
+import { scenePair } from "@/lib/scenes";
+
+interface Props {
+  /** A picture, or the name of a category or topic to choose one for. */
+  scene: string;
+  sizes: string;
+}
+const { scene, sizes } = Astro.props;
+---
+
+{
+  scenePair(scene).map((src, i) => (
+    <img
+      src={`/scenes/${src}-1280.webp`}
+      srcset={`/scenes/${src}-720.webp 720w, /scenes/${src}-1280.webp 1280w`}
+      sizes={sizes}
+      alt=""
+      width="1280"
+      height="720"
+      loading="lazy"
+      decoding="async"
+      class={i ? "by-night" : "by-day"}
+    />
+  ))
+}

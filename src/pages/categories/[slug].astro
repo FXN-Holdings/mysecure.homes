@@ -1,5 +1,5 @@
 ---
-import PageSky from "@/components/PageSky.astro";
+import CategoryHeader from "@/components/CategoryHeader.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 export const prerender = false;
 
@@ -194,49 +194,31 @@ const structuredData = {
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <PageSky scene={category.title}>
     <Breadcrumbs items={[{ title: "Home", href: "/" }, ...parents.map((parent) => ({ title: parent.title, href: `/categories/${parent.slug}` })), { title: category.title }]} />
-    <section class="mx-auto max-w-site px-5 pt-6 sm:px-6 lg:px-10">
-      <div class="opener">
-        <h1 class="mt-2 font-display text-h1 font-bold tracking-tight">
-          {category.title}
-        </h1>
-        {
-          category.subtitle && (
-            <p class="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-              {category.subtitle}
-            </p>
-          )
-        }
-        {guideIntro && <CategoryGuide html={guideIntro} intro />}
-        <p class="mt-3 text-sm text-muted-foreground">
-          {totalCount}{" "}
-          {totalCount === 1 ? "product" : "products"}
-          {brandSlugs.length > 0 ? " matching your filter" : ""}
-        </p>
-      </div>
-    </section>
-    </PageSky>
-
-    {
-      children.length > 0 && (
-        <section class="mx-auto max-w-site px-5 pt-8 sm:px-6 lg:px-10">
-          <h2 class="eyebrow text-heading">In this category</h2>
-          <ul class="mt-3 flex flex-wrap gap-2">
-            {children.map((child) => (
-              <li>
-                <a
-                  href={`/categories/${child.slug}`}
-                  class="pill"
-                >
-                  {child.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
+    <CategoryHeader title={category.title} description={category.subtitle}>
+      {guideIntro && <CategoryGuide html={guideIntro} intro />}
+      <p class="mt-4 text-sm text-muted-foreground">
+        {totalCount}{" "}
+        {totalCount === 1 ? "product" : "products"}
+        {brandSlugs.length > 0 ? " matching your filter" : ""}
+      </p>
+      {
+        children.length > 0 && (
+          <>
+            <h2 class="mt-6 text-base font-bold text-heading">In this category</h2>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {children.map((child) => (
+                <li>
+                  <a href={`/categories/${child.slug}`} class="pill">
+                    {child.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+    </CategoryHeader>
 
     <!-- Layout: sidebar + grid -->
     <div

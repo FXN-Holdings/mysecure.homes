@@ -2,8 +2,7 @@
 // The opening of every page after the home page: breadcrumb, title and first lines set in the sky,
 // under the transparent header. `scene` adds one of the home page's pictures on the right (below the
 // text on phones), by day in the light mode and after dark in the dark mode.
-// The files are ready-made sizes in public/scenes (from src/assets/home): most of these pages are built on
-// request, and the image endpoint only serves article covers.
+import ScenePicture from "@/components/ScenePicture.astro";
 
 interface Props {
   /** A picture, or the name of a category or topic to choose one for. */
@@ -11,40 +10,14 @@ interface Props {
   class?: string;
 }
 const { scene, class: className } = Astro.props;
-
-const pictures = {
-  entry: ["entry-day", "entry-night"],
-  room: ["room-day", "room-night"],
-  yard: ["house-day", "yard-night"],
-  house: ["house-day", "house-night"],
-};
-const pick = (name: string): keyof typeof pictures => {
-  if (/outdoor|yard|garden|solar|flood/i.test(name)) return "yard";
-  if (/door|lock|entry|sensor|keypad|garage/i.test(name)) return "entry";
-  if (/camera|alarm|security/i.test(name) && !/indoor/i.test(name)) return "house";
-  return "room";
-};
-const pair = scene ? pictures[scene in pictures ? (scene as keyof typeof pictures) : pick(scene)] : null;
 ---
 
-<div class:list={["page-sky", pair && "has-scene", className]}>
+<div class:list={["page-sky", scene && "has-scene", className]}>
   <slot />
   {
-    pair && (
+    scene && (
       <div class="page-sky-scene" aria-hidden="true">
-        {pair.map((src, i) => (
-          <img
-            src={`/scenes/${src}-1280.webp`}
-            srcset={`/scenes/${src}-720.webp 720w, /scenes/${src}-1280.webp 1280w`}
-            sizes="(min-width: 1024px) 60vw, 100vw"
-            alt=""
-            width="1280"
-            height="720"
-            loading="lazy"
-            decoding="async"
-            class={i ? "by-night" : "by-day"}
-          />
-        ))}
+        <ScenePicture scene={scene} sizes="(min-width: 1024px) 60vw, 100vw" />
       </div>
     )
   }

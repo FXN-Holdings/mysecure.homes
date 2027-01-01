@@ -1,0 +1,134 @@
+---
+// The opening of a product category and of an article topic, inside the site's own width. A product
+// category stands on the bare wall with its picture framed beside the text; a topic (`panel`) sets
+// both on one pale sheet.
+import ScenePicture from "@/components/ScenePicture.astro";
+
+interface Props {
+  title: string;
+  description?: string | null;
+  panel?: boolean;
+}
+const { title, description, panel = false } = Astro.props;
+---
+
+<header class="mx-auto max-w-site px-5 pt-5 sm:px-6 lg:px-10">
+  <div class:list={["cat-head", panel && "is-panel"]}>
+    <div class="cat-head-words">
+      <h1>{title}</h1>
+      {description && <p class="cat-head-dek">{description}</p>}
+      <slot />
+    </div>
+    <div class="cat-head-picture" aria-hidden="true">
+      <ScenePicture scene={title} sizes="(min-width: 1440px) 560px, (min-width: 768px) 42vw, 94vw" />
+    </div>
+  </div>
+</header>
+
+<style>
+  .cat-head {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .cat-head h1 {
+    margin: 0;
+    color: var(--heading);
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .cat-head-dek {
+    max-width: 36rem;
+    margin: 1rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .cat-head-picture {
+    position: relative;
+    overflow: hidden;
+    height: 9rem;
+  }
+
+  .cat-head-picture :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0 !important;
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+
+  /* The mode picks the picture; the hidden one is lazy, so it is never downloaded. */
+  .cat-head-picture :global(.by-night),
+  :global(:root[data-theme="dark"]) .cat-head-picture :global(.by-day) {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .cat-head-picture :global(.by-night) {
+    display: block;
+  }
+
+  .cat-head.is-panel {
+    gap: 0;
+    overflow: hidden;
+    background: var(--background-wash);
+  }
+
+  .is-panel .cat-head-words {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .is-panel .cat-head-picture {
+    border-radius: 0 !important;
+  }
+
+  /* The pale pills would sink into the pale sheet. */
+  .is-panel :global(.pill:not(:hover, :focus-visible)) {
+    background: var(--background);
+  }
+
+  @media (min-width: 768px) {
+    .cat-head {
+      grid-template-columns: minmax(0, 1fr) 41%;
+      gap: clamp(2rem, 4vw, 4rem);
+    }
+
+    .cat-head-words {
+      align-self: center;
+      padding-block: 1rem;
+    }
+
+    .cat-head-picture {
+      height: auto;
+      min-height: 19rem;
+    }
+
+    .is-panel .cat-head-words {
+      padding: clamp(1.75rem, 3.5vw, 3rem) 0 clamp(1.75rem, 3.5vw, 3rem) clamp(1.5rem, 3.2vw, 2.75rem);
+    }
+
+    /* One height on every topic, so the topic tiles below do not move between them. */
+    .is-panel .cat-head-picture {
+      min-height: 30rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .is-panel .cat-head-picture {
+      min-height: 32rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .is-panel .cat-head-picture {
+      min-height: 29.5rem;
+    }
+  }
+</style>

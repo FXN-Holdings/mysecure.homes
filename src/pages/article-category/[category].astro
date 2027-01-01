@@ -1,5 +1,5 @@
 ---
-import PageSky from "@/components/PageSky.astro";
+import CategoryHeader from "@/components/CategoryHeader.astro";
 import { getCollection, render } from "astro:content";
 import { Image } from "astro:assets";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
@@ -162,73 +162,61 @@ const relatedTopics = categories.filter(
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <PageSky scene={cat}>
     <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "All Topics", href: "/articles" }, { title: cat }]} />
-    <section class="mx-auto max-w-site px-5 sm:px-6 lg:px-10">
-      <div
-        class="hub-head pt-6"
-      >
-        <div class="min-w-0">
-          <h1 class="font-display text-h1 font-bold tracking-tight text-balance">{cat}</h1>
-          <p class="mt-4 max-w-[60ch] text-pretty text-lg leading-relaxed text-muted-foreground">
-            {categoryDescriptions[cat]}
-          </p>
-          <p class="hub-facts mt-5 text-[0.9375rem] text-muted-foreground">
-            {
-              isEmpty ? (
-                <>
-                  {plural(guides.length, "selected guide")} covering {cat.toLowerCase()}.
-                </>
-              ) : (
-                <>
-                  <span class="text-foreground">{plural(guides.length, "guide")}</span> answering{" "}
-                  <span class="text-foreground">{plural(questionCount, "question")}</span>, about{" "}
-                  {readingTime(totalMinutes)} of reading.
-                  {updated && (
-                    <>
-                      {" "}
-                      Updated{" "}
-                      <time datetime={updated.toISOString()}>{formatDate(updated, "long")}</time>.
-                    </>
-                  )}
-                </>
-              )
-            }
-          </p>
-        </div>
-
+    <CategoryHeader title={cat} description={categoryDescriptions[cat]} panel>
+      <p class="hub-facts mt-5 text-[0.9375rem] text-muted-foreground">
         {
-          shop.length > 0 && (
-            <aside aria-labelledby="hub-shop-heading" class="mt-7">
-              <h2 id="hub-shop-heading" class="text-xl font-bold">
-                Compare prices
-              </h2>
-              <p class="mt-1">
-                Current prices from Amazon, Walmart, eBay and more.
-              </p>
-              <ul class="mt-4 flex flex-wrap gap-2.5">
-                {shop.map((entry) => (
-                  <li>
-                    <a href={entry.href} class="pill group">
-                      <span>
-                        {entry.title}
-                      </span>
-                      <span class="font-normal">{plural(entry.count, "product")}</span>
-                      <span
-                        class="icon size-4 transition group-hover:translate-x-0.5"
-                        style="--icon: url('/icons/arrow-right.svg')"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </aside>
+          isEmpty ? (
+            <>
+              {plural(guides.length, "selected guide")} covering {cat.toLowerCase()}.
+            </>
+          ) : (
+            <>
+              <span class="text-foreground">{plural(guides.length, "guide")}</span> answering{" "}
+              <span class="text-foreground">{plural(questionCount, "question")}</span>, about{" "}
+              {readingTime(totalMinutes)} of reading.
+              {updated && (
+                <>
+                  {" "}
+                  Updated{" "}
+                  <time datetime={updated.toISOString()}>{formatDate(updated, "long")}</time>.
+                </>
+              )}
+            </>
           )
         }
-      </div>
-    </section>
-    </PageSky>
+      </p>
+
+      {
+        shop.length > 0 && (
+          <aside aria-labelledby="hub-shop-heading" class="mt-6">
+            <h2 id="hub-shop-heading" class="text-xl font-bold">
+              Compare prices
+            </h2>
+            <p class="mt-1">
+              Current prices from Amazon, Walmart, eBay and more.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-2.5">
+              {shop.map((entry) => (
+                <li>
+                  <a href={entry.href} class="pill group">
+                    <span>
+                      {entry.title}
+                    </span>
+                    <span class="font-normal">{plural(entry.count, "product")}</span>
+                    <span
+                      class="icon size-4 transition group-hover:translate-x-0.5"
+                      style="--icon: url('/icons/arrow-right.svg')"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+    </CategoryHeader>
 
     <nav class="mx-auto max-w-site px-5 pt-8 sm:px-6 lg:px-10" aria-label="Topics">
       <TopicTiles topics={topics} current={cat} />
@@ -500,20 +488,6 @@ const relatedTopics = categories.filter(
      of that category's colour (--th hue, --tc chroma), the name and a guide count; the current
      topic is filled with its own deep tone. Phones swipe one row (the script below centres the
      current topic); from 640px the tiles wrap into a grid. */
-  /* The heading block holds one height on every topic page from tablet width up, sized to the
-     longest description plus the Compare prices list. */
-  @media (min-width: 768px) {
-    .hub-head {
-      min-height: 30.5rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .hub-head {
-      min-height: 21.5rem;
-    }
-  }
-
   /* Overview prose. */
   .hub-intro :global(p) {
     margin: 0 0 1.1em;

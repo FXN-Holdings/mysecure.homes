@@ -111,7 +111,7 @@ components:
 
 The whole site is one house. In light mode it stands in daylight: blue sky, white wall, orange-red front door. In dark mode it is the same house after dark, with the porch light and windows lit. The mode switch changes the time of day, never the place or the layout.
 
-The home page walks around that house in six numbered stops: door, locks, windows, yard, rooms, whole home. Every other page opens in the same sky and then becomes a plain wall, where reading and comparing prices come first. A product page is the plain wall from top to bottom.
+The home page walks around that house in six numbered stops: door, locks, windows, yard, rooms, whole home. Most other pages open in the same sky and then become a plain wall, where reading and comparing prices come first. A product page is the plain wall from top to bottom.
 
 **Key Characteristics:**
 
@@ -183,6 +183,8 @@ The container is `--container-site` (90rem) with side margins of 1.25rem on phon
 Each page except a product page starts with `PageSky`: breadcrumb, title and first lines, with an optional scene on the right 46% from 1024px and below the text on smaller screens. The white wall follows.
 
 An article opens with its cover across the full site width, half on a paler sky and half on the wall. From 768px the title and description stand on the cover's empty left side, white or ink as `cover-focus.json` says, over a 30% veil of the opposite tone that ends before the products; on phones, and always with a photo cover, they stand above. The category is a label in the cover's top left corner; the author and date stand in the bottom left, on a small plate on phones and photo covers. Beside the text, a 5rem round plate shows the reading time (`ReadingTime.astro`: its ring fills and its minutes count down while you read) above plain share icons (`ShareRail.astro`); both stay in view, and stand in a row above the text on phones.
+
+Category pages open without the sky, inside the site's width (`CategoryHeader.astro`). A product category stands on the bare wall, with one picture of the house framed beside the text and links to its sub-categories under it. An article topic (`panel`) sets text and picture on one pale Wash sheet of the same height on every topic. On phones the picture is a low strip below the text.
 
 A product page has no background of its own: no sky and no filled panels, only hairlines. From 1024px the prices and stores stand in a right column (21rem, 24rem from 1280px) and stay in view while the left side scrolls; on phones they follow the photo. From 1280px each section has its heading in a 12rem column beside the text. The questions close the Description section. After the specifications come "Buy from" (every store, cheapest first, each price with its date) and then the price history.
 
