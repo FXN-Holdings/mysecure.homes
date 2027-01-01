@@ -46,9 +46,16 @@ const link = (c: Coupon) => ({
     {
       stores.map(({ name, items, logo, shared, notes }) => (
         <li class:list={["store", { "no-logo": !logo }]}>
-          {!compact && logo && (
+          {logo && (
             <div class="store-logo bg-white" aria-hidden="true">
-              <img src={logo.src} width={logo.width} height={logo.height} alt="" loading="lazy" />
+              <img
+                class:list={{ lettering: !logo.symbol }}
+                src={logo.src}
+                width={logo.width}
+                height={logo.height}
+                alt=""
+                loading="lazy"
+              />
             </div>
           )}
           <div class="store-name">
@@ -148,6 +155,11 @@ const link = (c: Coupon) => ({
     width: 100%;
     height: 100%;
     object-fit: contain;
+  }
+
+  /* The site's rounded corners would cut into letters. */
+  .store-logo .lettering {
+    border-radius: 0 !important;
   }
 
   .store-name :is(h3, h4) {
@@ -436,6 +448,17 @@ const link = (c: Coupon) => ({
   .compact .store {
     display: block;
     padding-block: 1rem 0;
+  }
+
+  .compact .store-logo {
+    width: fit-content;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--border);
+  }
+
+  .compact .store-logo img {
+    width: auto;
+    max-width: 7rem;
   }
 
   .compact .store-items {
