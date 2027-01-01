@@ -191,6 +191,14 @@
   "ratio": 1.778,
   "tone": "light"
  },
+ "nest-doorbell-outages-and-saved-events": {
+  "x0": 0.605,
+  "x1": 0.943,
+  "y0": 0.227,
+  "y1": 0.733,
+  "ratio": 1.778,
+  "tone": "light"
+ },
  "nest-video-doorbell-review-a-comprehensive-look": {
   "x0": 0.68,
   "x1": 0.783,
