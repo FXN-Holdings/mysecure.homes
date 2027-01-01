@@ -1,79 +1,105 @@
 ---
 name: "MySecure.Homes"
-description: "House numbers: a numbered walk around the home, in the logo's blue and orange-red"
+description: "One house, day and night: a walk around one home, in daylight or after dark"
 colors:
   background: "#ffffff"
-  background-wash: "#eef4fc"
+  background-wash: "#eaf3fc"
   foreground: "#22304a"
-  heading: "#0f1f3d"
-  muted: "#e4ecf8"
+  heading: "#0d1f3c"
+  muted: "#e0edf9"
   muted-foreground: "#50607c"
-  border: "#cfdcee"
+  border: "#c9dbee"
   border-strong: "#7f93b5"
+  sky-left: "#82b6e8"
+  sky: "#8fbfed"
+  sky-right: "#95c4f0"
   primary: "#2459a6"
   primary-soft: "#dce8f9"
   brand: "#3871c1"
   brand-hover: "#2a5aa3"
-  door: "#f14624"
-  signal: "#d23413"
+  signal: "#cb3010"
+  signal-hover: "#a5250a"
   signal-ink: "#c02e0f"
-  footer: "#122a52"
-  ink: "#0f1f3d"
+  door: "#f14624"
+  photo-plate: "#eef4fc"
+  ink: "#0d1f3c"
   white: "#ffffff"
-  dark-background: "#0c1729"
-  dark-surface: "#12203a"
-  dark-card: "#1a2b49"
+  lamp: "#ffe3b0"
+  dark-background: "#0a1836"
+  dark-background-wash: "#0f2148"
+  dark-surface: "#0e1f44"
+  dark-card: "#152a55"
   dark-foreground: "#dbe5f5"
-  dark-heading: "#f4f8ff"
-  dark-muted: "#223757"
+  dark-heading: "#f3f7ff"
+  dark-muted: "#1c3465"
   dark-muted-foreground: "#a5b7d4"
-  dark-border: "#2b3f61"
-  dark-border-strong: "#5f79a6"
+  dark-border: "#2a4377"
+  dark-border-strong: "#6682b5"
+  dark-sky-left: "#042863"
+  dark-sky: "#0a3579"
+  dark-sky-right: "#0d3276"
   dark-primary: "#8fbaf7"
   dark-primary-soft: "#1d3963"
   dark-signal-ink: "#ff8d70"
-  dark-wall: "#1b3b70"
+  dark-photo-plate: "#dce7f6"
 typography:
   display:
-    fontFamily: "Overpass, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "clamp(2.6rem, 1.3rem + 3.1vw, 4.25rem)"
-    fontWeight: 800
-    lineHeight: 0.98
+    fontFamily: "'Familjen Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "clamp(2.75rem, 1rem + 5vw, 6rem)"
+    fontWeight: 700
+    lineHeight: 0.93
     letterSpacing: "-0.04em"
-  headline:
-    fontFamily: "Overpass"
-    fontSize: "clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem)"
-    fontWeight: 800
   page-title:
-    fontFamily: "Overpass"
-    fontSize: "clamp(1.75rem, 1.55rem + 1vw, 2.25rem)"
-    lineHeight: 1.15
+    fontFamily: "Familjen Grotesk"
+    fontSize: "clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem)"
+    fontWeight: 700
+    lineHeight: 0.98
+    letterSpacing: "-0.035em"
+  headline:
+    fontFamily: "Familjen Grotesk"
+    fontSize: "clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem)"
+    fontWeight: 700
+    lineHeight: 1.05
+    letterSpacing: "-0.035em"
   title:
-    fontFamily: "Overpass"
-    fontSize: "clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem)"
-    lineHeight: 1.25
+    fontFamily: "Familjen Grotesk"
+    fontSize: "clamp(1.5rem, 1.25rem + 1vw, 2rem)"
+    fontWeight: 700
   body:
-    fontFamily: "Overpass"
-    fontSize: "clamp(1rem, 0.964rem + 0.18vw, 1.0625rem)"
+    fontFamily: "Familjen Grotesk"
+    fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.5
 rounded:
-  all: "0"
+  control: "999px"
+  circle: "50%"
+  picture: "0"
 components:
-  button-wall:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.ink}"
-    padding: "0.95rem 1.5rem"
-    rounded: "{rounded.all}"
-  button-wall-hover:
-    backgroundColor: "{colors.ink}"
+  button-primary:
+    backgroundColor: "{colors.signal}"
     textColor: "{colors.white}"
+    rounded: "{rounded.control}"
+    padding: "0.5rem 1.5rem"
+    height: "3rem"
+  button-primary-hover:
+    backgroundColor: "{colors.signal-hover}"
+    textColor: "{colors.white}"
+  pill:
+    backgroundColor: "{colors.muted}"
+    textColor: "{colors.heading}"
+    rounded: "{rounded.control}"
+    padding: "0.4rem 1.15rem"
+    height: "2.75rem"
+  pill-hover:
+    backgroundColor: "{colors.heading}"
+    textColor: "{colors.background}"
   plate:
     backgroundColor: "{colors.brand}"
     textColor: "{colors.white}"
-    width: "3.5rem"
+    rounded: "{rounded.circle}"
+    size: "2.75rem"
   plate-here:
-    backgroundColor: "{colors.door}"
+    backgroundColor: "{colors.signal}"
     textColor: "{colors.white}"
 ---
 
@@ -81,124 +107,159 @@ components:
 
 ## Overview
 
-**Creative North Star: "House Numbers"**
+**Creative North Star: "One House, Day and Night"**
 
-The site is a walk around a home. Blue enamel street-number plates mark six stops, from the front door to the whole-home alarm, and an orange-red front door opens the page. Both colours come straight from the logo. Around them the site stays quiet: white or midnight ground, plain Overpass, hairline rules, and real photographs of devices.
+The whole site is one house. In light mode it stands in daylight: blue sky, white wall, orange-red front door. In dark mode it is the same house after dark, with the porch light and windows lit. The mode switch changes the time of day, never the place or the layout.
 
-Reading comes first. Each stop pairs one large device photo with a short explanation, two or three guides and one link to compare products.
+The home page walks around that house in six numbered stops: door, locks, windows, yard, rooms, whole home. Every other page opens in the same sky and then becomes a plain wall, where reading and comparing prices come first.
 
 **Key Characteristics:**
 
-- Logo blue and logo orange-red, on cool white or midnight blue
-- Numbered plates for places and position, never as decoration
-- Real device cut-outs on flat pale-blue (light) or deep-blue (dark) fields
-- One typeface, square corners, hairline rules
-- One dark "after sunset" stop on the homepage, in both themes
+- Two complete modes, each with its own pictures
+- Every page opens in the sky, under a transparent header
+- Blue numbers for places in an order, door red for the one main action
+- Round controls, square pictures and panels
+- One typeface, large tight headings, few lines
 
 ## Colors
 
-Every colour is a token in `src/styles/global.css`, written as a `light-dark()` pair. The theme sets `color-scheme` on the root. A region that is always dark sets `color-scheme: dark` on itself and gets the dark pairs; the footer and the yard stop do this.
+Every shared colour is a token in `src/styles/global.css`, written as a `light-dark()` pair. The theme sets `color-scheme` on the root. A region that is always dark, such as the yard stop, sets `color-scheme: dark` on itself and gets the dark pairs.
 
 ### Primary
 
-- **Enamel Blue** (#3871c1, `--brand`): The homepage wall, plates and solid buttons. White text passes AA on it.
-- **Link Blue** (#2459a6 light, #8fbaf7 dark, `--primary`): Links, active navigation, focus rings and icons.
-- **Pale Enamel** (#dce8f9 light, #1d3963 dark, `--primary-soft`): Photo fields, icon marks and highlighted rows.
+- **Sky** (#82b6e8 to #95c4f0 by day, #042863 to #0d3276 after dark; `--sky-left`, `--sky`, `--sky-right`): A left-to-right gradient sampled from the house pictures, so the page runs on into them. Page openings and the footer. Words on it use the heading ink, never the muted tone.
+- **Number Blue** (#3871c1, `--brand`): Numbers, the current page or topic, ticked boxes.
+- **Link Blue** (#2459a6 / #8fbaf7, `--primary`): Links, icons and focus rings on the wall.
 
 ### Secondary
 
-- **Front Door** (#f14624, `--door`): The logo's exact orange-red, for the door and the current plate. White on it is 3.7:1, so it carries large numerals only.
-- **Signal** (#d23413, `--signal`): A deeper orange-red for small white text.
-- **Signal Ink** (#c02e0f light, #ff8d70 dark, `--signal-ink`): Orange-red as text.
+- **Door Red** (#cb3010, hover #a5250a; `--signal`): The one main action. White text on it passes AA.
+- **Signal Ink** (#c02e0f / #ff8d70, `--signal-ink`): Red as text.
+- **Logo Red** (#f14624, `--door`): The logo's exact colour. Too light for small white text.
+
+### Tertiary
+
+- **Lamp** (#ffe3b0): Warm light, after dark only: the home page's number pins, the mode switch and hover on sky controls. Always with ink text.
 
 ### Neutral
 
-- **Ground** (#ffffff / #0c1729) and **Wash** (#eef4fc / #12203a, `--background-wash`): Page and alternate bands.
-- **Text** (#22304a / #dbe5f5), **Heading** (#0f1f3d / #f4f8ff), **Quiet Text** (#50607c / #a5b7d4).
-- **Hairline** (#cfdcee / #2b3f61) and **Control Border** (#7f93b5 / #5f79a6).
-- **Footer** (#122a52): The same in both themes.
-- **Photo grounds** (`--tile-from`, `--tile-to`, `--photo-plate`): Store photos sit on white and multiply into these, so they stay light in both themes and only dim in dark. Text on them uses fixed dark inks.
+- **Wall** (#ffffff / #0a1836, `--background`) and **Wash** (#eaf3fc / #0f2148, `--background-wash`): The page and its quiet panels.
+- **Text** (#22304a / #dbe5f5), **Heading** (#0d1f3c / #f3f7ff), **Quiet Text** (#50607c / #a5b7d4).
+- **Pale Blue** (#e0edf9 / #1c3465, `--muted`): Pills and round buttons at rest.
+- **Hairline** (#c9dbee / #2a4377) and **Control Border** (#7f93b5 / #6682b5).
+- **Photo Plate** (#eef4fc / #dce7f6, `--photo-plate`): The ground for store photos. They sit on white and multiply into it, so it stays light after dark. Text on it uses `--photo-plate-ink`.
 
 ### Named Rules
 
-**The You-Are-Here Rule.** Orange-red means the front door or the visitor's current place. It is not a general accent.
+**The Front Door Rule.** Red marks the main action. If two things on a screen could be red, one of them becomes a pale pill. The locks stop is the exception: it is set on the door itself.
 
-**The One Blue Rule.** Topics do not have their own colours; the icon tells them apart. Article covers are pictures and keep the colours made for them.
+**The Same House Rule.** A scene always comes as a pair: day in light mode, night in dark mode. Never show a daylight picture in dark mode. The yard stop is the one scene that is night in both.
+
+**The Cover Rule.** Article covers are pictures and keep the colours made for them. Topics have no colour of their own elsewhere.
 
 ## Typography
 
-**Font:** Overpass, self-hosted and variable, for everything.
+**Font:** Familjen Grotesk, self-hosted and variable (400 to 700), for everything.
 
 ### Hierarchy
 
-- **Display** (800, clamp 2.6rem to 4.25rem, 0.98, -0.04em): The homepage H1 only.
-- **Headline** (800, clamp 1.75rem to 2.75rem): Homepage section headings.
-- **Page Title** (`--text-h1`) and **Title** (`--text-h2`): Every other page.
-- **Lead** (500, clamp 1.25rem to 1.75rem, 34ch): The sentence that says what the site is for.
-- **Body** (400, `--text-body`, 1.55 to 1.65): Capped at 44 to 62 characters.
+- **Display** (700, clamp 2.75rem to 6rem, 0.93, -0.04em): The home page H1. The footer statement is nearly as large.
+- **Home Headline** (700, clamp 2.25rem to 4.5rem, 0.98): The home page's section headings.
+- **Page Title** (700, clamp 2.5rem to 4.5rem, 0.98, -0.035em): Every H1 in the sky. Long article titles step down to 3.25rem; product titles to 2.5rem (`.product-title`).
+- **Headline** (700, `--text-h2`, 1.05, -0.035em; `.section-title`): Main section headings on every page except articles and legal pages.
+- **Title** (700, `--text-2xl`): Headings in narrow columns and category buying advice.
+- **Body** (400, 1rem or `--text-body`, 1.5 to 1.7): Openings are capped at about 38rem, running text at 65 characters.
+
+### Named Rules
+
+**The No Label Rule.** No small label sits above a heading. A category, brand or date goes in the line below the title.
+
+**The Plain Heading Rule.** Headings are sentence case, in one colour. No uppercase labels, no single coloured word.
 
 ## Layout
 
-The container is `--container-site` (83rem). Homepage stops 1 to 3 are the ways in, framed as one block: the front door at full height, the locks and the windows stacked beside it, each plate hung on the seam between photo and text. From 900px to 1179px the front door sits on top with the other two below. Stop 4 runs full width with photo and text side by side. Stops 5 and 6 are the indoor part, framed as one block with the plates on the seams again: the cameras on Pale Enamel beside plain text, then the alarm devices hung on an Enamel Blue wall, like the porch at the top of the page. Photo and text swap sides between the two. Below 900px everything is one column, photo above text.
+The container is `--container-site` (90rem) with side margins of 1.25rem on phones, 1.5rem from 640px and 2.5rem from 1024px. Full-width sections pad themselves with `--edge`, so their content lines up with the header.
 
-The street strip of six plates sticks below the header on the homepage and marks the current stop. Any anchor target leaves room for the header and the strip.
+Each page starts with `PageSky`: breadcrumb, title and first lines, with an optional scene on the right 46% from 1024px and below the text on smaller screens. Articles put their cover in that place. The white wall follows.
+
+Product grids have two columns on phones and four on desktop, so products come early. On phones the brand filter starts closed, page numbers shorten, and topic rows scroll sideways to both screen edges.
+
+The home page is one house picture with six number pins, a sticky strip of the same six numbers, then the six stops. Each stop has its own layout: text on the wall beside the door, the door's red next to the window's pale blue, the yard at night, the room filling one side, and the alarm on solid blue.
 
 ## Elevation & Depth
 
-Surfaces are flat. Device cut-outs carry a soft drop shadow so they sit on their field. Menus, dialogs and the sticky header use `--elev-sm`, `--elev-md` and `--elev-lg`.
+Surfaces are flat. Cut-out devices cast a soft drop shadow on solid colour, and the pins cast one on the house. Menus, dialogs and the sticky header use `--elev-sm`, `--elev-md` and `--elev-lg`.
 
 ## Shapes
 
-Square corners everywhere, enforced site-wide with `border-radius: 0 !important`. The plate is slightly taller than wide (1 : 1.12), with a white line inside the edge and a fixing screw at top and bottom.
+What you press is round; what you look at is square. Buttons, pills, search fields and the mode switch are fully round (999px), number circles and icon buttons are circles, and pictures, panels and text boxes have square corners.
+
+A site-wide rule sets `border-radius: 0 !important` on everything, so a round control needs `!important` or the `.round` class.
 
 ## Components
 
-### House-number plate
+### Page opening
 
-`.plate` with `--plate` for its size. White tabular numeral, weight 800. Inside a `.is-here` parent it turns orange-red. The number is `aria-hidden`; the heading or link beside it carries the meaning. Numbered steps on other pages use the same plate at 2.25rem.
+`src/components/PageSky.astro`. `scene` takes `entry`, `room`, `yard` or `house`, or a category name, and picks the day and night pair. The header is transparent over it until the page scrolls.
 
-### Front door
+### Scenes
 
-An SVG door on the blue wall with a floodlight, doorbell and lever lock. Each device wears its stop number and links to that stop. In dark mode the porch light is on.
+Generated pictures of one house: white walls, dark roof, orange-red door. Sources are in `src/assets/home`, ready-made sizes in `public/scenes`. Pages built on request must use `public/scenes`, because the image endpoint only serves article covers. A scene sets the mood; it never stands in for a real product, test or customer.
+
+### Numbers
+
+`.plate`, a blue circle with a white figure; `--plate` sets its size. Use it only for a real order or place. Inside `.is-here` it turns red. The figure is `aria-hidden` when the text beside it carries the meaning.
 
 ### Buttons
 
-- **On the wall:** White with ink text; hover swaps to ink with white text.
-- **Elsewhere:** Enamel Blue fill with white text; the second choice is a hairline outline.
-- **Focus:** A 2 to 3px outline, Link Blue on the page and white on the wall.
+- **Main action:** `.button-primary`, a red pill with white text.
+- **Everything else:** `.pill` or `.button-quiet`, pale blue on the wall, white (by day) or ink (after dark) on the sky. Hover swaps ground and text.
+- **On a solid red or blue field:** White with ink text.
+- **Icon only:** `.icon-button`, a circle.
+- **Focus:** A 2px outline in Link Blue, 2px away.
+
+### Products
+
+Photo on a square plate, then title, then brand and category in one line, then price. The price sits at the bottom so a row lines up. A missing price leaves its line out. Use `ProductTile.astro`.
+
+### Guides
+
+Cover, title, then category, date and reading time in one line. Use `PostCard.astro`.
+
+### Forms
+
+Text boxes are square with a Control Border outline. Choices are round rows with an icon and a radio. Tick boxes are drawn in CSS so they follow the mode.
 
 ### Top bar
 
-The product menu builds itself from the catalog (`src/config/siteMenu.ts`): every main category with products, the biggest first, then Guides. Never add a link by hand. A seventh category goes under More.
+The product menu builds itself from the catalog (`src/config/siteMenu.ts`): every main category with products, the biggest first, then Guides. Never add a link by hand.
 
 ### Mode switch
 
-A wall light switch: a plate with two screws and a rocker. Up is light, down is dark, and the pressed half is Enamel Blue.
+A round switch: a sun on white by day, a moon on a lamp-coloured disc after dark. The choice is kept in `localStorage`; without one the site follows the device.
 
-### Guide lists
+### Footer
 
-Semibold titles between hairlines. Hover turns them Link Blue with an underline.
+The sky again, with the statement, topic pills and links. It ends at the roof of the house, by day or by night.
 
-### Topic tiles
+### Tables
 
-Shared hairlines, an icon on Pale Enamel, name and guide count. The current topic is a solid blue tile.
-
-### Tables and contents panel
-
-Article tables have an ink header bar (Pale Enamel's dark pair in dark mode), wash stripes and a soft-blue row hover. The contents panel is a flat wash block.
+Article tables have a dark header row, wash stripes and hairlines, and scroll sideways inside their own box on phones.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** use a token for every colour, so both themes follow.
-- **Do** use plates only where the number is a real place in an order.
-- **Do** pair each explanation with a photo of the actual device.
+- **Do** use a token for every colour and check both modes.
+- **Do** use one red action per screen.
+- **Do** use the real photo of a product whenever the text is about that product.
+- **Do** keep text contrast at 4.5:1 or more, also on the sky and on pictures.
 - **Do** honour `prefers-reduced-motion`.
 
 ### Don't:
 
-- **Don't** set small text in white on Front Door (#f14624); use Signal (#d23413).
-- **Don't** round corners or add a second typeface.
-- **Don't** give a topic its own colour.
-- **Don't** add moving tickers or auto-playing strips.
+- **Don't** put a small label above a heading.
+- **Don't** round pictures or panels, or square off a button.
+- **Don't** let a generated scene pose as a real product or test.
+- **Don't** put a card inside a card, or a coloured stripe on one side of a box.
+- **Don't** add a second typeface, moving tickers or auto-playing strips.
