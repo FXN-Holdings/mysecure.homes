@@ -41,6 +41,10 @@ Ring lists a separate Ring Chime or Chime Pro as an option. Phone alerts may be 
 
 Similar names can easily trip you up. Ring has different requirements for Wired Doorbell Plus, Wired Doorbell Pro and newer models with a resolution, such as 2K or 4K, in the name.
 
+*Check the exact model against Ring’s chime list before you buy.*
+
+::product:ring-wired-doorbell-plus-with-2k-video::
+
 For example, Ring's [in-home chime compatibility list](https://ring.com/support/articles/i05nc/In-home-chime-kit-compatibility-list-for-Wired-Doorbell-Plus-and-Pro?redirect=true) specifically calls for an accessory called a Chime Kit Mini with these two models:
 
 - Wired Doorbell 2K Plus
