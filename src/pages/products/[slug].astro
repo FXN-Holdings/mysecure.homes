@@ -472,8 +472,9 @@ const productSchema = {
                   </div>
                 )}
                 <p class="mt-1 text-xs! text-muted-foreground">
-                  at {main.retailer}
-                  {stores.length > 1 && ` · ${stores.length} retailers compared`}
+                  {main.price == null
+                    ? "No confirmed price. Check it at the store."
+                    : `at ${main.retailer}${stores.length > 1 ? ` · ${stores.length} retailers compared` : ""}`}
                 </p>
               </div>
               <div class="px-5 pt-4">
