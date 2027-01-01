@@ -17523,6 +17523,14 @@
    "original_price": null,
    "affiliate_url": "https://www.x-sense.com/products/sc06-w-wireless-interconnected-smoke-and-co-alarm?variant=48285409476848",
    "in_stock": 1
+  },
+  {
+   "product_id": 377,
+   "retailer": "RemoteLock",
+   "price": 279,
+   "original_price": null,
+   "affiliate_url": "https://shop.remotelock.com/products/schlage-encode-century-trim?variant=37263729164483",
+   "in_stock": 1
   }
  ],
  "direct_links": [
@@ -23622,6 +23630,13 @@
    "retailer": "X-Sense",
    "checked_at": "2027-01-01",
    "product_id": 364
+  },
+  {
+   "url": "https://shop.remotelock.com/products/schlage-encode-century-trim?variant=37263729164483",
+   "price": 279,
+   "retailer": "RemoteLock",
+   "checked_at": "2027-01-01",
+   "product_id": 377
   }
  ]
 }

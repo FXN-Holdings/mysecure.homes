@@ -73,6 +73,7 @@ export const storeLogos: Record<string, StoreLogo | undefined> = {
   Quill: logo("quill.png", 320, 142),
   QVC: logo("qvc.png", 128, 128, true),
   Reolink: logo("reolink.svg", 1016, 213),
+  RemoteLock: logo("remotelock.png", 520, 85),
   Ring: logo("ring.png", 32, 32, true),
   "RobotShop.com": logo("robotshop.png", 48, 48, true),
   "Seeed Studio": logo("seeed-studio.png", 103, 19),
