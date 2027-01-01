@@ -1,5 +1,6 @@
 ---
 // Codes or offers on /coupons, each store once: codes as tickets to copy, offers without a code as a short list of links.
+import { codeNotes } from "@/config/couponStoreFacts";
 import { storeLogos } from "@/config/storeLogos";
 import { excludeFromSovrn } from "@/lib/affiliate";
 import type { Coupon } from "@/lib/coupon-rules";
@@ -14,7 +15,10 @@ const stores = [...Map.groupBy(coupons, (c) => c.store)].map(([name, items]) => 
   const logo = storeLogos[name];
   // The same words on every ticket of a store are said once, beside its name.
   const shared = tickets && items.length > 1 && items.every((c) => c.title === items[0].title);
-  return { name, items, logo, shared };
+  const notes = (tickets ? (codeNotes[name] ?? []) : []).filter(
+    (n) => !n.codes || n.codes.every((code) => items.some((c) => c.code === code)),
+  );
+  return { name, items, logo, shared, notes };
 });
 const ends = (c: Coupon) =>
   c.endsAt
@@ -30,7 +34,7 @@ const link = (c: Coupon) => ({
 <coupon-stores>
   <ul role="list" class:list={["stores", tickets ? "has-tickets" : "has-offers"]}>
     {
-      stores.map(({ name, items, logo, shared }) => (
+      stores.map(({ name, items, logo, shared, notes }) => (
         <li class="store">
           <div class="store-logo bg-white" aria-hidden="true">
             {logo ? (
@@ -88,6 +92,13 @@ const link = (c: Coupon) => ({
               ),
             )}
           </ul>
+          {notes.length > 0 && (
+            <ul class="store-notes" aria-label={`Good to know about ${name} codes`}>
+              {notes.map((n) => (
+                <li set:html={n.html} />
+              ))}
+            </ul>
+          )}
         </li>
       ))
     }
@@ -139,6 +150,29 @@ const link = (c: Coupon) => ({
 
   .store-items {
     grid-column: 1 / -1;
+  }
+
+  .store-notes {
+    grid-column: 1 / -1;
+    max-width: 65ch;
+    padding-left: 1.25rem;
+    list-style: disc;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .store-notes li + li {
+    margin-top: 0.375rem;
+  }
+
+  .store-notes li::marker {
+    color: var(--primary);
+  }
+
+  .store-notes :global(a) {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   /* Tickets: the code on the upper part, what it gives on the stub, torn along the dashes. */
@@ -299,6 +333,10 @@ const link = (c: Coupon) => ({
 
     .has-tickets .store-items {
       grid-column: auto;
+    }
+
+    .store-notes {
+      grid-column: 3;
     }
 
     /* A store's only ticket lies on its side and fills the row: code left, stub right. */

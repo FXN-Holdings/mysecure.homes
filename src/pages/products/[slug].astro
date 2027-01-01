@@ -22,6 +22,7 @@ import PriceHistory from "@/components/PriceHistory.astro";
 import CouponList from "@/components/CouponList.astro";
 import { couponsFor } from "@/lib/coupon-rules";
 import { getCoupons } from "@/lib/coupons";
+import { STORE_SUMMARY } from "@/lib/store-prices";
 import ProductCard from "@/components/ProductCard.astro";
 import RelatedProductsSlider from "@/components/RelatedProductsSlider.astro";
 
@@ -92,22 +93,6 @@ interface RelatedProduct {
   price: number | null;
   stores: number | null;
 }
-
-// Lowest price and number of stores per product, by the same rules as the store list below: only
-// Amazon's price counts in `offers`, and a store link's own price comes first and lasts 30 days.
-const STORE_SUMMARY = `
-  SELECT product_id, MIN(price) AS price, COUNT(DISTINCT retailer) AS stores
-  FROM (
-    SELECT o.product_id, o.retailer, CASE WHEN o.retailer = 'Amazon' AND l.price IS NULL THEN o.price END AS price
-    FROM offers o
-    LEFT JOIN direct_links l ON l.product_id = o.product_id AND l.retailer = o.retailer
-      AND l.checked_at >= date('now', '-30 days')
-    WHERE o.in_stock = 1
-    UNION ALL
-    SELECT product_id, retailer, price FROM direct_links
-    WHERE price IS NULL OR checked_at >= date('now', '-30 days')
-  )
-  GROUP BY product_id`;
 
 let product: Product | null = null;
 let stores: Store[] = [];

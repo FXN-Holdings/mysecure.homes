@@ -1,14 +1,20 @@
 ---
-// Discount codes and store offers for the home. Rendered per request: the Affiliate Hub updates the list during the day.
+// Discount codes and store offers for the home, with what a shopper needs to judge them: the limits of each code, our own
+// price comparison at the same stores, and the stores' delivery, return and price rules.
+// Rendered per request: the Affiliate Hub updates the offers during the day, and prices change without a build.
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import CategoryHeader from "@/components/CategoryHeader.astro";
 import CouponStores from "@/components/CouponStores.astro";
+import ProductCard from "@/components/ProductCard.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
+import { couponQuestions, FACTS_CHECKED, storeRules } from "@/config/couponStoreFacts";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { getCoupons } from "@/lib/coupons";
+import { db } from "@/lib/db";
 import { visiblePosts } from "@/lib/posts";
+import { compareAtStores, STORE_PRICES, STORE_SUMMARY } from "@/lib/store-prices";
 
 export const prerender = false;
 
@@ -16,10 +22,89 @@ const allPosts = visiblePosts(await getCollection("posts"));
 const coupons = getCoupons();
 const codes = coupons.filter((c) => c.code);
 const offers = coupons.filter((c) => !c.code);
+const stores = [...new Set(coupons.map((c) => c.store))];
+const codeStores = [...new Set(codes.map((c) => c.store))];
 const count = (n: number, word: string) => n > 0 && `${n} ${word}${n === 1 ? "" : "s"}`;
 const title = "Coupon Codes for Home Security and Smart Home";
 const description =
   "Discount codes and store offers for security cameras, smart home devices, tools and appliances, with end dates. Ended offers are removed automatically.";
+
+// Products of the brands that have a code of their own.
+const { results: branded } = await db
+  .prepare(
+    `SELECT p.slug, p.title, p.image_url, b.name AS brand_name, s.price, s.stores
+     FROM products p
+     JOIN brands b ON b.id = p.brand_id
+     LEFT JOIN (${STORE_SUMMARY}) s ON s.product_id = p.id
+     WHERE lower(b.name) IN (${codeStores.map(() => "?").join(", ")})
+       AND p.image_url IS NOT NULL AND COALESCE(p.noindex, 0) != 1
+     ORDER BY s.price IS NULL, b.name COLLATE NOCASE, s.price`,
+  )
+  .bind(...codeStores.map((s) => s.toLowerCase()))
+  .all<{
+    slug: string;
+    title: string;
+    image_url: string;
+    brand_name: string;
+    price: number | null;
+    stores: number | null;
+  }>();
+// One product of each brand in turn, in full rows of four.
+const byBrand = codeStores
+  .map((name) => branded.filter((p) => p.brand_name.toLowerCase() === name.toLowerCase()))
+  .filter((list) => list.length > 0);
+const inTurn = branded
+  .flatMap((_, i) => byBrand.map((list) => list[i]))
+  .filter((p) => p !== undefined);
+const shownProducts = inTurn.slice(0, Math.min(8, Math.floor(inTurn.length / 4) * 4) || 4);
+const brandedNames = codeStores.filter((s) =>
+  shownProducts.some((p) => p.brand_name.toLowerCase() === s.toLowerCase()),
+);
+
+const { results: prices } = await db
+  .prepare(
+    `SELECT p.slug, p.title, x.retailer, x.price
+     FROM (${STORE_PRICES}) x
+     JOIN products p ON p.id = x.product_id
+     WHERE x.price > 0 AND COALESCE(p.noindex, 0) != 1`,
+  )
+  .all<{ slug: string; title: string; retailer: string; price: number }>();
+const compared = compareAtStores(prices, stores);
+const usd = (n: number) => `$${n.toFixed(2)}`;
+
+const rules = Object.entries(storeRules).filter(([store]) => stores.includes(store));
+
+const guides = [
+  [
+    "top-5-best-video-doorbells-for-2024",
+    "Best video doorbells",
+    "What each one saves with and without a paid plan.",
+  ],
+  [
+    "best-local-storage-for-ip-cameras",
+    "Local storage for cameras",
+    "Record to a card or a box at home, with no monthly fee.",
+  ],
+  [
+    "diy-home-security-kits",
+    "Build your own security kit",
+    "The parts a home kit needs, and how they work together.",
+  ],
+  [
+    "wireless-camera-selection-tips",
+    "Choose a wireless indoor camera",
+    "What to check before you look at the price.",
+  ],
+].filter(([slug]) => allPosts.some((p) => p.id.replace(/\/index$/, "") === slug));
+
+const sections = [
+  codes.length > 0 && ["codes", "Codes"],
+  offers.length > 0 && ["offers", "Offers"],
+  compared.length > 0 && ["prices", "Price check"],
+  ["use", "How to use a code"],
+  rules.length > 0 && ["rules", "Store rules"],
+  ["questions", "Questions"],
+].filter((s): s is string[] => Boolean(s));
 ---
 
 <BaseLayout title={title} description={description}>
@@ -28,7 +113,7 @@ const description =
     <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "Coupon codes" }]} />
     <CategoryHeader
       title="Coupon codes for your home"
-      description="Codes and offers from stores that sell security, smart home and household products. Copy a code, then enter it at the store's checkout."
+      description="Codes and offers from stores that sell security, smart home and household products, with the limits of each code and the prices we found elsewhere."
       scene="entry"
     >
       {
@@ -37,16 +122,25 @@ const description =
             {[count(codes.length, "code"), count(offers.length, "offer")]
               .filter(Boolean)
               .join(" and ")}{" "}
-            from {count(new Set(coupons.map((c) => c.store)).size, "store")}
+            from {count(stores.length, "store")}
           </p>
         )
       }
+      <nav aria-label="On this page" class="mt-5 flex flex-wrap gap-2">
+        {
+          sections.map(([id, label]) => (
+            <a href={`#${id}`} class="pill">
+              {label}
+            </a>
+          ))
+        }
+      </nav>
     </CategoryHeader>
 
-    <div class="mx-auto max-w-site px-5 pt-12 pb-20 sm:px-6 lg:px-10">
+    <div class="coupon-page mx-auto max-w-site px-5 pt-12 pb-20 sm:px-6 lg:px-10">
       {
         codes.length > 0 && (
-          <section aria-labelledby="heading-codes">
+          <section id="codes" aria-labelledby="heading-codes">
             <h2 id="heading-codes" class="product-heading mb-4">
               Discount codes
             </h2>
@@ -55,8 +149,28 @@ const description =
         )
       }
       {
+        branded.length > 0 && (
+          <section aria-labelledby="heading-branded">
+            <h2 id="heading-branded" class="product-heading">
+              {new Intl.ListFormat("en").format(brandedNames)} products we compare
+            </h2>
+            <p class="section-lead">
+              The price shown is the lowest we found at any store. The code works only at the
+              brand's own store, so compare both totals.
+            </p>
+            <ul role="list" class="branded">
+              {shownProducts.map((p) => (
+                <li>
+                  <ProductCard {...p} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      {
         offers.length > 0 && (
-          <section aria-labelledby="heading-offers" class:list={[codes.length > 0 && "mt-16"]}>
+          <section id="offers" aria-labelledby="heading-offers">
             <h2 id="heading-offers" class="product-heading mb-4">
               Offers without a code
             </h2>
@@ -75,15 +189,518 @@ const description =
           </p>
         )
       }
-      <p class="mt-8 max-w-[65ch] leading-relaxed text-muted-foreground">
-        Stores can change or end an offer early, and some codes exclude certain products. Check the
-        discount at checkout before you pay. We may earn a commission when you buy through these
-        links, at no extra cost to you. <a
-          href="/affiliate-disclosure"
-          class="text-primary underline underline-offset-2">How we earn money</a
-        >.
-      </p>
+      {
+        compared.length > 0 && (
+          <section id="prices" aria-labelledby="heading-prices">
+            <h2 id="heading-prices" class="product-heading">
+              Is the store with the offer also the cheapest?
+            </h2>
+            <p class="section-lead">
+              Not always. These products are sold at stores on this page. Beside each price is the
+              lowest one we found, before any discount, delivery or tax.
+            </p>
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="heading-prices">
+              <table class="price-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Store with an offer</th>
+                    <th scope="col">Lowest price we found</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {compared.map((r) => (
+                    <tr>
+                      <th scope="row">
+                        <a href={`/products/${r.slug}`}>{r.title}</a>
+                      </th>
+                      <td data-label={r.store}>
+                        <span class="in-row">{r.store}</span> <strong>{usd(r.price)}</strong>
+                      </td>
+                      <td data-label="Lowest">
+                        {r.price <= r.lowest ? (
+                          "This is the lowest"
+                        ) : (
+                          <span>
+                            {r.lowestStore} <strong>{usd(r.lowest)}</strong>,{" "}
+                            {usd(r.price - r.lowest)} less
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-muted-foreground">
+              Prices change. Each product page shows when we last checked every store.
+            </p>
+          </section>
+        )
+      }
+
+      <section id="use" aria-labelledby="heading-use" class="use">
+        <div>
+          <h2 id="heading-use" class="product-heading">How to use a code</h2>
+          <ol role="list" class="steps">
+            <li>
+              <span class="plate" aria-hidden="true">1</span>
+              <p>
+                <strong>Open the store from this page.</strong> The button on a ticket copies the code
+                and opens the store in a new tab.
+              </p>
+            </li>
+            <li>
+              <span class="plate" aria-hidden="true">2</span>
+              <p>
+                <strong>Fill your cart first.</strong> Many codes need a minimum order, and it usually
+                has to be reached before tax and delivery.
+              </p>
+            </li>
+            <li>
+              <span class="plate" aria-hidden="true">3</span>
+              <p>
+                <strong>Paste the code in the cart or at checkout.</strong> Look for a box called promo
+                code, coupon or discount code, and press Apply.
+              </p>
+            </li>
+            <li>
+              <span class="plate" aria-hidden="true">4</span>
+              <p>
+                <strong>Compare the final total.</strong> The FTC advises you to <a
+                  href="https://consumer.ftc.gov/articles/online-shopping"
+                  target="_blank"
+                  rel="noopener noreferrer">count shipping, handling, taxes and other fees</a
+                >. A cheaper store without a code can still win.
+              </p>
+            </li>
+          </ol>
+        </div>
+        <div>
+          <h2 class="product-heading">If a code doesn't work</h2>
+          <dl class="fixes">
+            <div>
+              <dt>The code is not recognized</dt>
+              <dd>
+                Copy it again, without a space before or after it. If that fails, the store has
+                probably ended it early.
+              </dd>
+            </div>
+            <div>
+              <dt>The order is too small</dt>
+              <dd>
+                Check the minimum. Don't add things you don't need: $20 more to save $10 is still
+                $10 more.
+              </dd>
+            </div>
+            <div>
+              <dt>The product is excluded</dt>
+              <dd>
+                Sale items, refurbished products and some electronics are common exceptions. Try the
+                code with one product at a time to find out which.
+              </dd>
+            </div>
+            <div>
+              <dt>Another discount is already in the cart</dt>
+              <dd>Many stores take only one code. Remove the other and compare the two totals.</dd>
+            </div>
+            <div>
+              <dt>You are on the wrong country's site</dt>
+              <dd>
+                The offers here are for the US stores. Check the country and currency at the top or
+                bottom of the store's page.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      {
+        rules.length > 0 && (
+          <section id="rules" aria-labelledby="heading-rules">
+            <h2 id="heading-rules" class="product-heading">
+              Delivery, returns and price matching
+            </h2>
+            <p class="section-lead">
+              A camera may not reach your Wi-Fi, and a lock may not fit your door. Read the return
+              rules before you order, because a discount is no help if you can't send the product
+              back.
+            </p>
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="heading-rules">
+              <table class="rules-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Store</th>
+                    <th scope="col">Delivery</th>
+                    <th scope="col">Returns</th>
+                    <th scope="col">Price matching</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rules.map(([store, r]) => (
+                    <tr>
+                      <th scope="row">{store}</th>
+                      {(
+                        [
+                          ["Delivery", r.delivery],
+                          ["Returns", r.returns],
+                          ["Price matching", r.prices],
+                        ] as const
+                      ).map(([label, html]) =>
+                        html ? (
+                          <td data-label={label} set:html={html} />
+                        ) : (
+                          <td data-label={label} class="unknown">
+                            Ask the store
+                          </td>
+                        ),
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-muted-foreground">
+              Summarized from the stores' own pages in {FACTS_CHECKED}. Follow the links for the
+              current wording. “Ask the store” means we couldn't confirm the rule.
+            </p>
+          </section>
+        )
+      }
+
+      <section id="questions" aria-labelledby="heading-questions" class="beside">
+        <h2 id="heading-questions" class="product-heading">Questions about coupon codes</h2>
+        <div class="divide-y divide-border border-y border-border">
+          {
+            couponQuestions.map(([question, answer]) => (
+              <details class="group">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold marker:content-none">
+                  {question}
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="shrink-0 text-primary transition-transform group-open:rotate-45"
+                  >
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </summary>
+                <p class="max-w-[65ch] pb-5 text-pretty leading-relaxed text-muted-foreground">
+                  {answer}
+                </p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <section aria-labelledby="heading-how" class="beside">
+        <h2 id="heading-how" class="product-heading">How we choose the offers</h2>
+        <div class="how">
+          <p>
+            We receive offers for hundreds of stores. Most are for travel, fashion or food, so we
+            leave them out and keep stores that sell something for your home. Offers only for
+            certain people, such as cardholders or teachers, come after the ones for everybody.
+          </p>
+          <p>
+            The list is updated during the day, and an offer disappears when its end date passes.
+            Stores can change or end one sooner.
+          </p>
+          <p>
+            We may earn a commission when you buy through these links, at no extra cost to you. It
+            doesn't change the prices we compare. <a href="/affiliate-disclosure"
+              >How we earn money</a
+            >.
+          </p>
+        </div>
+      </section>
+
+      {
+        guides.length > 0 && (
+          <section aria-labelledby="heading-guides" class="beside">
+            <h2 id="heading-guides" class="product-heading">
+              Decide what you need first
+            </h2>
+            <ul role="list" class="guides">
+              {guides.map(([slug, name, text]) => (
+                <li>
+                  <a href={`/articles/${slug}`}>{name}</a>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
     </div>
   </main>
   <SiteFooter />
 </BaseLayout>
+
+<style>
+  .coupon-page > section {
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  .coupon-page > section + section {
+    margin-top: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+  }
+
+  .section-lead {
+    max-width: 65ch;
+    margin: 0.75rem 0 1.5rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .branded {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .branded > li,
+  .branded :global(.product-card) {
+    height: 100%;
+  }
+
+  /* The article tables' look: ink header bar, wash stripes. */
+  .table-wrap {
+    --tbl-head-bg: var(--foreground);
+    --tbl-head-ink: var(--background);
+    overflow-x: auto;
+    border: 1px solid var(--border);
+  }
+
+  :global(:root[data-theme="dark"]) .table-wrap {
+    --tbl-head-bg: var(--primary-soft);
+    --tbl-head-ink: var(--heading);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    line-height: 1.5;
+    text-align: start;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  th,
+  td {
+    padding: 0.875rem 1.125rem;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--tbl-head-bg);
+    color: var(--tbl-head-ink);
+    font-weight: 700;
+  }
+
+  tbody tr + tr > * {
+    border-top: 1px solid var(--border);
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--background-wash);
+  }
+
+  tbody th {
+    color: var(--heading);
+    font-weight: 600;
+  }
+
+  td strong {
+    color: var(--heading);
+    font-weight: 700;
+  }
+
+  td.unknown {
+    color: var(--muted-foreground);
+  }
+
+  .rules-table {
+    table-layout: fixed;
+  }
+
+  .rules-table th:first-child {
+    width: 11rem;
+  }
+
+  td :global(a),
+  tbody th a,
+  .steps a,
+  .how a,
+  .guides a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* On phones a row becomes a short block, so nothing scrolls sideways. */
+  @media (max-width: 47.99rem) {
+    .table-wrap {
+      border-inline: 0;
+      border-radius: 0 !important;
+    }
+
+    table,
+    tbody,
+    tr,
+    tbody th,
+    td {
+      display: block;
+      width: auto !important;
+    }
+
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tbody tr {
+      padding: 1rem;
+    }
+
+    tbody tr + tr {
+      border-top: 1px solid var(--border);
+    }
+
+    tbody tr + tr > * {
+      border-top: 0;
+    }
+
+    tbody th,
+    td {
+      padding: 0;
+    }
+
+    td {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .rules-table td {
+      display: block;
+    }
+
+    .rules-table td::before {
+      display: block;
+      font-size: 0.9375rem;
+    }
+
+    td::before {
+      content: attr(data-label);
+      color: var(--muted-foreground);
+    }
+
+    .in-row {
+      display: none;
+    }
+  }
+
+  .use {
+    display: grid;
+    gap: 3.5rem;
+  }
+
+  .steps {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .steps p,
+  .fixes dd,
+  .how,
+  .guides p {
+    max-width: 60ch;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .steps strong,
+  .fixes dt {
+    color: var(--heading);
+    font-weight: 700;
+  }
+
+  .fixes {
+    margin-top: 1.5rem;
+  }
+
+  .fixes > div {
+    border-radius: 0 !important;
+    padding-block: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .fixes dd {
+    margin-top: 0.25rem;
+  }
+
+  .beside {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .beside > * {
+    min-width: 0;
+  }
+
+  .how p + p {
+    margin-top: 1rem;
+  }
+
+  .guides {
+    display: grid;
+    gap: 1.25rem 2.5rem;
+  }
+
+  .guides a {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  @media (min-width: 40rem) {
+    .guides {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .branded {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .use {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(2.5rem, 5vw, 5rem);
+    }
+
+    .beside {
+      grid-template-columns: 18rem minmax(0, 1fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+    }
+  }
+</style>
