@@ -37,7 +37,7 @@ interface Stop {
   guides: string[];
   shop: { label: string; href: string }[];
   photos: { src: ImageMetadata; alt: string }[];
-  layout: "entry-main" | "entry-side" | "wide-flip" | "night" | "last";
+  layout: "entry-main" | "entry-side" | "night" | "room" | "system";
 }
 
 // The walk: one stop per part of the home, in the order you reach it.
@@ -112,7 +112,7 @@ const stops: Stop[] = [
     ],
     shop: [{ label: "Compare indoor cameras", href: "/categories/indoor-cameras" }],
     photos: [{ src: panTiltCameras, alt: "Two white indoor cameras that turn and tilt" }],
-    layout: "wide-flip",
+    layout: "room",
   },
   {
     id: "whole-home",
@@ -125,7 +125,7 @@ const stops: Stop[] = [
       { src: alarmKeypad, alt: "White alarm keypad with emergency buttons" },
       { src: alarmBase, alt: "White alarm base station with a blue status ring" },
     ],
-    layout: "last",
+    layout: "system",
   },
 ];
 
@@ -304,6 +304,7 @@ const newest = [...posts]
               class:list={[
                 "stop",
                 stop.layout.startsWith("entry") && "stop-entry",
+                (stop.layout === "room" || stop.layout === "system") && "stop-inside",
                 `stop-${stop.layout}`,
               ]}
               aria-labelledby={`${stop.id}-heading`}
@@ -985,89 +986,96 @@ const newest = [...posts]
     background: radial-gradient(closest-side, #2f5fa8, transparent);
   }
 
-  /* Stops 5 and 6: one framed block each. The photos stand on plain white in both themes, so the
-     colour sits behind the text instead. */
-  :is(.stop-wide-flip, .stop-last) .stop-inner {
-    gap: 0;
-  }
-
-  :is(.stop-wide-flip, .stop-last) .stop-photo {
+  /* Stops 5 and 6 are indoors, framed as one block, with photo and text swapping sides. Plate 5
+     hangs on the seam between photo and text, plate 6 on the edge where the blue wall starts. */
+  .stop-inside {
+    --hang: clamp(3.5rem, 4.6vw, 4.5rem);
+    grid-column: 2 / 4;
     border: 1px solid var(--border);
-    background: #ffffff;
   }
 
-  :is(.stop-wide-flip, .stop-last) .stop-copy {
-    padding: clamp(1.75rem, 4vw, 3.5rem);
-  }
-
-  .stop-wide-flip .stop-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  .stop-inside .stop-inner {
     align-items: stretch;
-  }
-
-  .stop-wide-flip .stop-photo {
-    order: 1;
-    height: auto;
-    min-height: clamp(24rem, 42vw, 36rem);
-  }
-
-  .stop-wide-flip .stop-photo img {
-    height: auto;
-    max-height: 30rem;
-  }
-
-  .stop-wide-flip .stop-copy {
-    --border: light-dark(#a9c0e0, #47669b);
-    align-content: center;
-    background: var(--primary-soft);
-  }
-
-  /* Stop 6 ends the walk: two photos side by side over a solid blue field. */
-  .stop-last .stop-inner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .stop-last .stop-photo {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
-    height: clamp(18rem, 34vw, 28rem);
-    padding: 0;
-    border-bottom: 0;
+    max-width: none;
+    min-height: clamp(30rem, 42vw, 36rem);
+    padding-inline: 0;
   }
 
-  .stop-last .stop-photo img {
-    padding: clamp(1.5rem, 4vw, 3.5rem);
+  .stop-inside .stop-photo {
+    height: auto;
   }
 
-  .stop-last .stop-photo img + img {
-    border-left: 1px solid #d5dfed;
+  .stop-inside .stop-copy {
+    --inset: calc(var(--hang) / 2 + clamp(1.5rem, 2.6vw, 2.5rem));
+    position: relative;
+    align-content: center;
+    padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3.4vw, 3rem) clamp(2rem, 4vw, 3.5rem)
+      var(--inset);
   }
 
-  .stop-last .stop-copy {
+  .stop-inside .plate {
+    --plate: var(--hang);
+    position: absolute;
+    left: calc(var(--hang) / -2);
+  }
+
+  .stop-room .stop-photo img {
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+  }
+
+  .stop-room .stop-photo {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Stop 6 ends the walk: the keypad and the base station hang on a blue wall, as the devices
+     do beside the front door at the top of the page. */
+  .stop:not(.stop-entry).stop-system {
+    margin-top: 0;
+  }
+
+  .stop-system {
     --heading: #fff;
-    --border: rgb(255 255 255 / 38%);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
-    column-gap: clamp(2rem, 6vw, 6rem);
+    border-color: transparent;
     background: light-dark(var(--brand), #1b3b70);
     color: #fff;
   }
 
-  .stop-last .stop-guides {
-    grid-area: 1 / 2 / span 2;
-    margin-top: 0;
+  .stop-system .stop-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   }
 
-  .stop-last .stop-shop {
-    grid-column: 2;
+  .stop-system .stop-photo {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    order: 1;
+    gap: clamp(1.5rem, 3.5vw, 3.5rem);
+    background: none;
   }
 
-  .stop-last .stop-copy a {
+  .stop-system .stop-photo img {
+    height: auto;
+    filter: drop-shadow(0 1rem 1rem rgb(8 20 45 / 40%));
+  }
+
+  .stop-system .stop-copy {
+    --border: rgb(255 255 255 / 38%);
+    padding-top: calc(var(--hang) / 2 + clamp(1.5rem, 2.6vw, 2.5rem));
+    padding-left: clamp(1.5rem, 3.4vw, 3rem);
+  }
+
+  .stop-system .plate {
+    top: calc(var(--hang) / -2);
+    left: auto;
+  }
+
+  .stop-system .stop-copy a {
     color: #fff;
   }
 
-  .stop-last .stop-copy a:focus-visible {
+  .stop-system .stop-copy a:focus-visible {
     outline-color: #fff;
   }
 
@@ -1305,7 +1313,7 @@ const newest = [...posts]
 
     .about,
     .stop-inner,
-    .stop-wide-flip .stop-inner,
+    .stop-inside .stop-inner,
     .fix {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -1319,26 +1327,21 @@ const newest = [...posts]
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .stop-wide-flip .stop-photo {
-      order: 0;
+    .stop-inside .stop-inner {
       min-height: 0;
     }
-    .stop-wide-flip .stop-photo img {
-      height: 100%;
+    .stop-inside .stop-photo {
+      order: 0;
     }
-    .stop-last .stop-photo {
-      height: clamp(12rem, 50vw, 22rem);
+    .stop-inside .stop-copy {
+      padding: calc(var(--hang) / 2 + 1.25rem) clamp(1.25rem, 4vw, 2.5rem) 2rem;
     }
-    .stop-last .stop-copy {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: none;
+    .stop-inside .plate {
+      top: calc(var(--hang) / -2);
+      left: auto;
     }
-    .stop-last .stop-guides,
-    .stop-last .stop-shop {
-      grid-area: auto;
-    }
-    .stop-last .stop-guides {
-      margin-top: 1.5rem;
+    .stop-system .stop-copy {
+      border-top: 1px solid var(--border);
     }
     .stop-entry {
       grid-row: auto;
@@ -1363,7 +1366,8 @@ const newest = [...posts]
 
     .stop-photo,
     .stop-entry .stop-photo,
-    .stop-night .stop-photo {
+    .stop-night .stop-photo,
+    .stop-room .stop-photo {
       height: clamp(16rem, 70vw, 26rem);
     }
     .newest ul {
