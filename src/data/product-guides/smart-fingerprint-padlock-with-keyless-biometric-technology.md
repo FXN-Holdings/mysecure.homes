@@ -6,21 +6,26 @@ highlights:
   - "App permissions and unlock records for shared use"
   - "USB charging and a low-battery indicator"
 specs:
+  - ["Brand", "Pothunder"]
+  - ["Model", "YL-P6BF"]
   - ["Lock type", "Electronic padlock"]
+  - ["Size", "1.7 x 0.7 x 3 inches"]
+  - ["Weight", "4.8 ounces"]
+  - ["Connection", "Bluetooth"]
   - ["Unlock methods", "Fingerprint and app"]
   - ["Body material", "Aluminum alloy"]
   - ["Shackle material", "Stainless steel"]
   - ["Battery capacity", "110 mAh"]
-  - ["Charging", "USB"]
+  - ["Charging", "USB-C"]
   - ["Access management", "App authorization and unlock records"]
 faqs:
   - ["Can more than one person use the lock?", "The listing describes multiple fingerprints and app authorization. It gives no enrollment limit. Check the supported count if a whole shift or club needs access."]
   - ["Will it fit a gym locker or cabinet?", "Measure the opening in the hasp, the thickness of the latch and the space behind it. Obtain the shackle diameter and inside clearance from the seller before ordering."]
-  - ["Can I unlock it from another location?", "App unlocking is listed, but the connection type and remote-access range are unspecified. Confirm how close the phone must be if off-site access matters."]
+  - ["Can I unlock it from another location?", "The lock connects by Bluetooth, so expect to stand near it to open it with your phone. The seller also advertises managing access from anywhere. Ask how that works if you need it."]
   - ["What do I do when the battery runs low?", "Recharge by USB when the indicator appears. Check that the charging port is reachable with the lock fastened and ask the seller how access works after a complete discharge."]
 ---
 
-This rechargeable padlock is most useful on a locker, cabinet or shared toolbox where carrying a key is inconvenient. A registered fingerprint provides everyday access. The app adds a different benefit for shared storage: the owner can authorize users and review unlock records. Before buying it for a group, find out who will administer the account when someone leaves or replaces their phone.
+The Pothunder YL-P6BF is a rechargeable padlock that is most useful on a locker, cabinet or shared toolbox where carrying a key is inconvenient. A registered fingerprint provides everyday access. The app adds a different benefit for shared storage: the owner can authorize users and review unlock records. Before buying it for a group, find out who will administer the account when someone leaves or replaces their phone.
 
 ### Check the shackle against the actual latch
 

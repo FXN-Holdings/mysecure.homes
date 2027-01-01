@@ -9,6 +9,7 @@ specs:
   - ["Outdoor camera model", "Blink Outdoor 4"]
   - ["Number of outdoor cameras", "1"]
   - ["Doorbell quantity", "1"]
+  - ["Color", "Black doorbell and camera, white module"]
   - ["Outdoor camera live video", "1080p HD"]
   - ["Motion sensing", "Dual-zone on Outdoor 4"]
   - ["Night viewing", "Infrared"]

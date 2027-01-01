@@ -2,29 +2,17 @@
 // engines and the sitemap all the same (the owner's decision, 1 Jan 2027). Their `noindex` mark stays: it keeps
 // their prices out of the structured data and out of the price comparisons.
 const indexableListings = new Set([
-  "2-1gal-smart-humidifier-with-diffuser",
   "2024-upgraded-wifi-spy-camera-with-superior-quality",
   "2k-wifi-camera-for-home-security-with-phone-app",
-  "blink-video-doorbell-and-outdoor-4-camera-system",
-  "blink-video-doorbell-outdoor-camera-system",
-  "colorful-screen-smart-home-security-system-kitalexa-google-compatible",
   "geeni-wi-fi-smart-wall-outlet-2-pack-for-alexa-home",
-  "grsico-wireless-home-alarm-system-9-piece-kit-with-alexa",
   "guggre-1080p-video-doorbell-with-smart-features",
-  "home-security-system-wireless-smart-wifi-alarm",
   "jemay-smoke-alarm-advanced-technology-test-button-bundle",
   "mokot-solar-outdoor-motion-sensor-lights-4-pack",
   "occuwave-smart-security-camera-with-wireless-cloud-storage",
   "outdoor-solar-powered-dual-motion-sensor-security-lights",
-  "portable-4-in-1-evaporative-air-cooler-with-remote-control",
-  "smart-fingerprint-padlock-with-keyless-biometric-technology",
-  "smart-wifi-led-strip-lights-alexa-google-compatible",
   "tessan-smart-power-strip-with-remote-controll-outlets",
   "wifi-smart-plug-with-alexa-and-google-home",
-  "wireless-1080p-battery-powered-video-doorbell-camera",
-  "wireless-alarm-system-for-home-security",
   "wireless-diy-home-security-alarm-system-smart-life-app",
-  "wireless-outdoor-security-cameras-with-ai-motion-detection",
 ]);
 
 export function isIndexableProduct(product: { slug: string; noindex?: number | null }) {
