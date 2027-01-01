@@ -184,7 +184,7 @@ Each page except a product page starts with `PageSky`: breadcrumb, title and fir
 
 An article opens with its cover across the full site width, half on a paler sky and half on the wall. From 768px the title and description stand on the cover's empty left side, white or ink as `cover-focus.json` says, over a 30% veil of the opposite tone that ends before the products; on phones, and always with a photo cover, they stand above. The category is a label in the cover's top left corner; the author and date stand in the bottom left, on a small plate on phones and photo covers. Beside the text, a 5rem round plate shows the reading time (`ReadingTime.astro`: its ring fills and its minutes count down while you read) above plain share icons (`ShareRail.astro`); both stay in view, and stand in a row above the text on phones.
 
-Category pages open without the sky, inside the site's width (`CategoryHeader.astro`). A product category stands on the bare wall, with one picture of the house framed beside the text and links to its sub-categories under it. An article topic (`panel`) sets text and picture on one pale Wash sheet of the same height on every topic. On phones the picture is a low strip below the text.
+Category pages and `/coupons` open without the sky, inside the site's width (`CategoryHeader.astro`). A product category stands on the bare wall, with one picture of the house framed beside the text and links to its sub-categories under it. An article topic (`panel`) sets text and picture on one pale Wash sheet of the same height on every topic. On phones the picture is a low strip below the text.
 
 A product page has no background of its own: no sky and no filled panels, only hairlines. From 1024px the prices and stores stand in a right column (21rem, 24rem from 1280px) and stay in view while the left side scrolls; on phones they follow the photo. From 1280px each section has its heading in a 12rem column beside the text. The questions close the Description section. After the specifications come "Buy from" (every store, cheapest first, each price with its date) and then the price history.
 
@@ -231,6 +231,10 @@ Photo on its plate, then title, then brand and category in one line, then price.
 The product pages use `ProductCard.astro`: a hairline card with the photo on its plate, title, brand, the lowest price, the number of stores and a round arrow. Related products stand in a row of four (three on tablets, one and a bit on phones); popular products use `row`, the same card on its side. Price and store count follow the same rules as the product's own page.
 
 Inside an article, `ArticleAmazonCard.astro` shows one recommended product: a hairline card with the photo on its plate at the left (on top when narrow), title, check-marked features, a "Worth knowing" note, the red Amazon button and the affiliate disclosure. Its classes start with `amazon-card-`, so the product page's rules never reach it.
+
+### Coupons
+
+`/coupons` shows each store once (`CouponStores.astro`). A code is a ticket on Wash: the code large on top, a dashed tear line with two notches, and a stub with what it gives, its end date and one button that copies the code and opens the store. Words that every ticket of a store shares stand beside its name instead. A store's only ticket lies on its side on desktop. Offers without a code are plain link rows under their store, in two columns from 1024px. Product pages keep the short rows of `CouponList.astro`.
 
 ### Guides
 

@@ -1,0 +1,362 @@
+---
+// Codes or offers on /coupons, each store once: codes as tickets to copy, offers without a code as a short list of links.
+import { storeLogos } from "@/config/storeLogos";
+import { excludeFromSovrn } from "@/lib/affiliate";
+import type { Coupon } from "@/lib/coupon-rules";
+
+interface Props {
+  /** All with a code, or all without one. */
+  coupons: Coupon[];
+}
+const { coupons } = Astro.props;
+const tickets = coupons.some((c) => c.code);
+const stores = [...Map.groupBy(coupons, (c) => c.store)].map(([name, items]) => {
+  const logo = storeLogos[name];
+  // The same words on every ticket of a store are said once, beside its name.
+  const shared = tickets && items.length > 1 && items.every((c) => c.title === items[0].title);
+  return { name, items, logo, shared };
+});
+const ends = (c: Coupon) =>
+  c.endsAt
+    ? `Ends ${new Date(c.endsAt).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}`
+    : "No end date given";
+const link = (c: Coupon) => ({
+  href: c.url,
+  target: "_blank",
+  rel: "noopener noreferrer sponsored nofollow",
+});
+---
+
+<coupon-stores>
+  <ul role="list" class:list={["stores", tickets ? "has-tickets" : "has-offers"]}>
+    {
+      stores.map(({ name, items, logo, shared }) => (
+        <li class="store">
+          <div class="store-logo bg-white" aria-hidden="true">
+            {logo ? (
+              <img src={logo.src} width={logo.width} height={logo.height} alt="" loading="lazy" />
+            ) : (
+              <span class="font-bold">{name.charAt(0)}</span>
+            )}
+          </div>
+          <div class="store-name">
+            <h3>{name}</h3>
+            {shared && <p>{items[0].title}</p>}
+          </div>
+          <ul role="list" class="store-items">
+            {items.map((c) =>
+              c.code ? (
+                <li class="ticket" data-coupon>
+                  <button type="button" class="ticket-code" data-code={c.code}>
+                    <span class="ticket-letters">{c.code}</span>
+                    <span data-label class="ticket-copy">
+                      Copy
+                    </span>
+                  </button>
+                  <div class="ticket-stub">
+                    {!shared && <p class="ticket-title">{c.title}</p>}
+                    <p class="ticket-ends">{ends(c)}</p>
+                    <a
+                      {...link(c)}
+                      data-code={c.code}
+                      class:list={[
+                        "pill ticket-go",
+                        { norewrite: excludeFromSovrn(c.store, c.url) },
+                      ]}
+                    >
+                      <span>
+                        Copy<span class="sr-only"> {c.code}</span> and go to {name}
+                      </span>
+                    </a>
+                  </div>
+                </li>
+              ) : (
+                <li>
+                  <a
+                    {...link(c)}
+                    class:list={["offer", { norewrite: excludeFromSovrn(c.store, c.url) }]}
+                  >
+                    <span class="offer-title">{c.title}</span>
+                    <span class="offer-ends">{ends(c)}</span>
+                    <span
+                      class="icon offer-arrow"
+                      style="--icon: url('/icons/arrow-right.svg')"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              ),
+            )}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="sr-only" role="status" data-status></p>
+</coupon-stores>
+
+<style>
+  coupon-stores {
+    display: block;
+  }
+
+  .store {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .store-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.75rem;
+    padding: 0.25rem 0.5rem;
+    color: #0d1f3c;
+  }
+
+  .store-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .store-name h3 {
+    color: var(--heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .store-name p {
+    margin-top: 0.25rem;
+    line-height: 1.4;
+  }
+
+  .store-items {
+    grid-column: 1 / -1;
+  }
+
+  /* Tickets: the code on the upper part, what it gives on the stub, torn along the dashes. */
+  .has-tickets .store-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+    gap: 1rem;
+  }
+
+  .ticket {
+    --notch: 0.625rem;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+
+  .ticket-code,
+  .ticket-stub {
+    background: var(--background-wash);
+    mask-composite: intersect;
+  }
+
+  .ticket-code {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 5rem;
+    padding: 1rem 1.25rem;
+    border: 0;
+    color: var(--heading);
+    text-align: start;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease-out);
+    mask-image:
+      radial-gradient(circle var(--notch) at 0 100%, #0000 97%, #000),
+      radial-gradient(circle var(--notch) at 100% 100%, #0000 97%, #000);
+  }
+
+  .ticket-code:hover {
+    background: var(--muted);
+  }
+
+  /* Inside, because the notches would cut an outer ring. */
+  .ticket-code:focus-visible {
+    outline-offset: -0.375rem;
+  }
+
+  .ticket-letters {
+    min-width: 0;
+    font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.625rem);
+    font-weight: 700;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .ticket-copy {
+    flex: none;
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  .ticket-stub {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem 1.25rem;
+    mask-image:
+      radial-gradient(circle var(--notch) at 0 0, #0000 97%, #000),
+      radial-gradient(circle var(--notch) at 100% 0, #0000 97%, #000);
+  }
+
+  .ticket-stub::before {
+    content: "";
+    position: absolute;
+    inset: 0 1rem auto;
+    border-top: 2px dashed var(--border-strong);
+    border-radius: 0 !important;
+  }
+
+  .ticket-title {
+    color: var(--heading);
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .ticket-ends,
+  .offer-ends {
+    color: var(--muted-foreground);
+    font-size: 0.9375rem;
+  }
+
+  .ticket-go {
+    justify-content: center;
+    margin-top: auto;
+    text-align: center;
+  }
+
+  .ticket-ends {
+    margin-bottom: 0.75rem;
+  }
+
+  .ticket-go:not(:hover, :focus-visible) {
+    background: var(--background);
+  }
+
+  .offer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 1rem;
+    padding-block: 0.5rem;
+  }
+
+  .offer-title {
+    color: var(--heading);
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .offer-ends {
+    grid-column: 1;
+  }
+
+  .offer-arrow {
+    grid-area: 1 / 2 / span 2;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--primary);
+    transition: translate 200ms var(--ease-out);
+  }
+
+  .offer:hover .offer-title {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .offer:hover .offer-arrow {
+    translate: 3px 0;
+  }
+
+  .has-offers .store {
+    row-gap: 0.5rem;
+    padding-block: 1.25rem 1rem;
+    break-inside: avoid;
+  }
+
+  @media (min-width: 64rem) {
+    .has-tickets .store {
+      grid-template-columns: 7rem minmax(0, 11rem) minmax(0, 1fr);
+      align-items: start;
+      gap: 1.5rem;
+      padding-block: 2rem;
+    }
+
+    .has-tickets .store-items {
+      grid-column: auto;
+    }
+
+    /* A store's only ticket lies on its side and fills the row: code left, stub right. */
+    .ticket:only-child {
+      grid-column: 1 / -1;
+      grid-template: auto / minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .ticket:only-child .ticket-code {
+      mask-image:
+        radial-gradient(circle var(--notch) at 100% 0, #0000 97%, #000),
+        radial-gradient(circle var(--notch) at 100% 100%, #0000 97%, #000);
+    }
+
+    .ticket:only-child .ticket-stub {
+      padding-top: 1.25rem;
+      mask-image:
+        radial-gradient(circle var(--notch) at 0 0, #0000 97%, #000),
+        radial-gradient(circle var(--notch) at 0 100%, #0000 97%, #000);
+    }
+
+    .ticket:only-child .ticket-stub::before {
+      inset: 1rem auto 1rem 0;
+      border-top: 0;
+      border-left: 2px dashed var(--border-strong);
+    }
+
+    /* Two columns that fill up by themselves, so a store with one offer leaves no hole. */
+    .has-offers {
+      columns: 2;
+      column-gap: clamp(2.5rem, 5vw, 5rem);
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .has-offers .store {
+      grid-template-columns: 6rem minmax(0, 1fr);
+      column-gap: 1.5rem;
+    }
+
+    .has-offers .store-logo {
+      grid-row: span 2;
+      align-self: start;
+    }
+
+    .has-offers .store-items {
+      grid-column: 2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .offer-arrow {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { defineCodeCopy } from "@/lib/copy-code";
+  defineCodeCopy("coupon-stores");
+</script>

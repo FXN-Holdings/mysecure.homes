@@ -25,10 +25,18 @@ const logoOf = (store: string) => {
         <li class="coupon">
           {logoOf(c.store) ? (
             <span class="coupon-logo bg-white">
-              <img {...logoOf(c.store)!} alt="" loading="lazy" class="h-full w-full object-contain" />
+              <img
+                {...logoOf(c.store)!}
+                alt=""
+                loading="lazy"
+                class="h-full w-full object-contain"
+              />
             </span>
           ) : (
-            <span class="coupon-logo border border-border font-bold text-muted-foreground" aria-hidden="true">
+            <span
+              class="coupon-logo border border-border font-bold text-muted-foreground"
+              aria-hidden="true"
+            >
               {c.store.charAt(0)}
             </span>
           )}
@@ -48,7 +56,9 @@ const logoOf = (store: string) => {
                 aria-label={`Copy code ${c.code} for ${c.store}`}
               >
                 <span class="font-bold tracking-wide text-heading">{c.code}</span>
-                <span data-label class="text-sm font-semibold text-primary">Copy</span>
+                <span data-label class="text-sm font-semibold text-primary">
+                  Copy
+                </span>
               </button>
             )}
             <a
@@ -56,7 +66,10 @@ const logoOf = (store: string) => {
               target="_blank"
               rel="noopener noreferrer sponsored nofollow"
               aria-label={`${c.code ? "Go to" : "See offer at"} ${c.store}: ${c.title}`}
-              class:list={["pill whitespace-nowrap", { norewrite: excludeFromSovrn(c.store, c.url) }]}
+              class:list={[
+                "pill whitespace-nowrap",
+                { norewrite: excludeFromSovrn(c.store, c.url) },
+              ]}
             >
               {c.code ? "Go to store" : "See offer"}
             </a>
@@ -127,27 +140,6 @@ const logoOf = (store: string) => {
 </style>
 
 <script>
-  class CouponList extends HTMLElement {
-    connectedCallback() {
-      this.addEventListener("click", async (event) => {
-        const button = (event.target as Element).closest<HTMLButtonElement>("[data-code]");
-        if (!button) return;
-        const label = button.querySelector("[data-label]")!;
-        const code = button.dataset.code!;
-        let said = `Code ${code} copied`;
-        try {
-          await navigator.clipboard.writeText(code);
-          label.textContent = "Copied";
-        } catch {
-          // No clipboard access: select the code, so it can be copied by hand.
-          getSelection()?.selectAllChildren(button.firstElementChild!);
-          label.textContent = "Selected";
-          said = `Code ${code} selected`;
-        }
-        this.querySelector("[data-status]")!.textContent = said;
-        setTimeout(() => (label.textContent = "Copy"), 2500);
-      });
-    }
-  }
-  customElements.define("coupon-list", CouponList);
+  import { defineCodeCopy } from "@/lib/copy-code";
+  defineCodeCopy("coupon-list");
 </script>

@@ -8,8 +8,10 @@ interface Props {
   title: string;
   description?: string | null;
   panel?: boolean;
+  /** The picture to show, when the title does not name a category. */
+  scene?: string;
 }
-const { title, description, panel = false } = Astro.props;
+const { title, description, panel = false, scene = title } = Astro.props;
 ---
 
 <header class="mx-auto max-w-site px-5 pt-5 sm:px-6 lg:px-10">
@@ -20,7 +22,7 @@ const { title, description, panel = false } = Astro.props;
       <slot />
     </div>
     <div class="cat-head-picture" aria-hidden="true">
-      <ScenePicture scene={title} sizes="(min-width: 1440px) 560px, (min-width: 768px) 42vw, 94vw" />
+      <ScenePicture scene={scene} sizes="(min-width: 1440px) 560px, (min-width: 768px) 42vw, 94vw" />
     </div>
   </div>
 </header>
