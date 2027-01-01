@@ -8,18 +8,28 @@ import type { Coupon } from "@/lib/coupon-rules";
 interface Props {
   /** All with a code, or all without one. */
   coupons: Coupon[];
+  /** Heading level of the store names. */
+  level?: 3 | 4;
+  /** All tickets in one grid, each with its store's name: for many stores with one or two codes. */
+  compact?: boolean;
 }
-const { coupons } = Astro.props;
+const { coupons, level = 3, compact = false } = Astro.props;
+const Heading = `h${level}` as "h3" | "h4";
 const tickets = coupons.some((c) => c.code);
 const stores = [...Map.groupBy(coupons, (c) => c.store)].map(([name, items]) => {
   const logo = storeLogos[name];
   // The same words on every ticket of a store are said once, beside its name.
-  const shared = tickets && items.length > 1 && items.every((c) => c.title === items[0].title);
+  const shared =
+    !compact && tickets && items.length > 1 && items.every((c) => c.title === items[0].title);
   const notes = (tickets ? (codeNotes[name] ?? []) : []).filter(
     (n) => !n.codes || n.codes.every((code) => items.some((c) => c.code === code)),
   );
   return { name, items, logo, shared, notes };
 });
+// Side by side, stores with the most tickets go first, so the rows fill up.
+if (compact) stores.sort((a, b) => Math.min(b.items.length, 3) - Math.min(a.items.length, 3));
+/** On a phone a long list starts with this many stores and a button for the rest. */
+const SHOWN_ON_PHONES = 5;
 const ends = (c: Coupon) =>
   c.endsAt
     ? `Ends ${new Date(c.endsAt).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}`
@@ -32,19 +42,17 @@ const link = (c: Coupon) => ({
 ---
 
 <coupon-stores>
-  <ul role="list" class:list={["stores", tickets ? "has-tickets" : "has-offers"]}>
+  <ul role="list" class:list={["stores", tickets ? "has-tickets" : "has-offers", { compact }]}>
     {
       stores.map(({ name, items, logo, shared, notes }) => (
-        <li class="store">
-          <div class="store-logo bg-white" aria-hidden="true">
-            {logo ? (
+        <li class:list={["store", { "no-logo": !logo }]}>
+          {!compact && logo && (
+            <div class="store-logo bg-white" aria-hidden="true">
               <img src={logo.src} width={logo.width} height={logo.height} alt="" loading="lazy" />
-            ) : (
-              <span class="font-bold">{name.charAt(0)}</span>
-            )}
-          </div>
+            </div>
+          )}
           <div class="store-name">
-            <h3>{name}</h3>
+            <Heading>{name}</Heading>
             {shared && <p>{items[0].title}</p>}
           </div>
           <ul role="list" class="store-items">
@@ -103,6 +111,13 @@ const link = (c: Coupon) => ({
       ))
     }
   </ul>
+  {
+    compact && stores.length > SHOWN_ON_PHONES + 1 && (
+      <button type="button" class="pill more-stores" data-more hidden>
+        Show {stores.length - SHOWN_ON_PHONES} more stores
+      </button>
+    )
+  }
   <p class="sr-only" role="status" data-status></p>
 </coupon-stores>
 
@@ -135,7 +150,7 @@ const link = (c: Coupon) => ({
     object-fit: contain;
   }
 
-  .store-name h3 {
+  .store-name :is(h3, h4) {
     color: var(--heading);
     font-size: 1.25rem;
     font-weight: 700;
@@ -331,6 +346,10 @@ const link = (c: Coupon) => ({
       padding-block: 2rem;
     }
 
+    .has-tickets .store.no-logo .store-name {
+      grid-column: span 2;
+    }
+
     .has-tickets .store-items {
       grid-column: auto;
     }
@@ -340,25 +359,25 @@ const link = (c: Coupon) => ({
     }
 
     /* A store's only ticket lies on its side and fills the row: code left, stub right. */
-    .ticket:only-child {
+    .has-tickets:not(.compact) .ticket:only-child {
       grid-column: 1 / -1;
       grid-template: auto / minmax(0, 1fr) minmax(0, 1fr);
     }
 
-    .ticket:only-child .ticket-code {
+    .has-tickets:not(.compact) .ticket:only-child .ticket-code {
       mask-image:
         radial-gradient(circle var(--notch) at 100% 0, #0000 97%, #000),
         radial-gradient(circle var(--notch) at 100% 100%, #0000 97%, #000);
     }
 
-    .ticket:only-child .ticket-stub {
+    .has-tickets:not(.compact) .ticket:only-child .ticket-stub {
       padding-top: 1.25rem;
       mask-image:
         radial-gradient(circle var(--notch) at 0 0, #0000 97%, #000),
         radial-gradient(circle var(--notch) at 0 100%, #0000 97%, #000);
     }
 
-    .ticket:only-child .ticket-stub::before {
+    .has-tickets:not(.compact) .ticket:only-child .ticket-stub::before {
       inset: 1rem auto 1rem 0;
       border-top: 0;
       border-left: 2px dashed var(--border-strong);
@@ -387,6 +406,69 @@ const link = (c: Coupon) => ({
     }
   }
 
+  .store.no-logo .store-name {
+    grid-column: 1 / -1;
+  }
+
+  .more-stores {
+    display: none;
+  }
+
+  @media (max-width: 39.99rem) {
+    .folded .store:nth-child(n + 6) {
+      display: none;
+    }
+
+    .more-stores:not([hidden]) {
+      display: flex;
+      width: 100%;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+  }
+
+  /* Two stores beside each other, each with its name above its own tickets. */
+  .compact {
+    display: grid;
+    gap: 2.5rem clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .compact .store {
+    display: block;
+    padding-block: 1rem 0;
+  }
+
+  .compact .store-items {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    margin-top: 1rem;
+  }
+
+  .compact .store-notes {
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 64rem) {
+    .compact {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .compact .store {
+      grid-column: span 3;
+    }
+
+    .compact .store:has(.ticket:nth-child(2)) {
+      grid-column: span 6;
+    }
+
+    .compact .store:has(.ticket:nth-child(3)) {
+      grid-column: span 12;
+    }
+
+    .compact .store:has(.ticket:nth-child(3)) .store-items {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .offer-arrow {
       transition: none;
@@ -397,4 +479,17 @@ const link = (c: Coupon) => ({
 <script>
   import { defineCodeCopy } from "@/lib/copy-code";
   defineCodeCopy("coupon-stores");
+
+  // Folded by script, so that every store stays visible without it.
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-more]")) {
+    const list = button.closest("coupon-stores")!.querySelector(".stores")!;
+    list.classList.add("folded");
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      list.classList.remove("folded");
+      button.hidden = true;
+      // The focus goes to the first store that was hidden.
+      list.querySelector<HTMLElement>(".store:nth-child(6) button")?.focus();
+    });
+  }
 </script>
