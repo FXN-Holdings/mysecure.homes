@@ -31,9 +31,11 @@ if (compact) stores.sort((a, b) => Math.min(b.items.length, 3) - Math.min(a.item
 /** On a phone a long list starts with this many stores and a button for the rest. */
 const SHOWN_ON_PHONES = 5;
 const ends = (c: Coupon) =>
-  c.endsAt
-    ? `Ends ${new Date(c.endsAt).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}`
-    : "No end date given";
+  c.checkedAt
+    ? `Checked ${new Date(c.checkedAt).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "America/New_York" })}`
+    : c.endsAt
+      ? `Ends ${new Date(c.endsAt).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}`
+      : "No end date given";
 const link = (c: Coupon) => ({
   href: c.url,
   target: "_blank",
@@ -74,7 +76,23 @@ const link = (c: Coupon) => ({
                   </button>
                   <div class="ticket-stub">
                     {!shared && <p class="ticket-title">{c.title}</p>}
-                    <p class="ticket-ends">{ends(c)}</p>
+                    <p class="ticket-ends">
+                      {ends(c)}
+                      {c.termsUrl && (
+                        <>
+                          {" "}
+                          ·{" "}
+                          <a
+                            class="norewrite underline"
+                            href={c.termsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer nofollow"
+                          >
+                            eBay offer terms
+                          </a>
+                        </>
+                      )}
+                    </p>
                     <a
                       {...link(c)}
                       data-code={c.code}

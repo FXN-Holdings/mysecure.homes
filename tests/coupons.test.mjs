@@ -106,3 +106,54 @@ test("a store that sends many codes shows four, or only the ones in our own word
   assert.equal(sent("A1", "B2", "C3", "D4", "E5").length, 4);
   assert.deepEqual(sent("A1", "B2", "CPF15"), ["CPF15"]);
 });
+
+test("US eBay promotions are tracked, per listing and restricted to the coupons page", () => {
+  const item = "https://www.ebay.com/itm/123";
+  const row = {
+    network: "ebay",
+    title: "Smart lock — 10% off",
+    url: item + "?campid=987",
+    landingUrl: item,
+    description: "https://pages.ebay.com/buyer_coupons/example/",
+    lastSeenAt: "2026-12-31T23:59:00Z",
+  };
+  const [c] = shown(row, row);
+  assert.equal(shown(row, row).length, 1);
+  assert.equal(c.url, row.url);
+  assert.equal(c.termsUrl, row.description);
+  assert.equal(c.endsAt, null);
+  assert.equal(c.checkedAt, row.lastSeenAt);
+  assert.deepEqual(couponsFor([c], ["eBay"]), []);
+  assert.equal(shown({ ...row, code: null, description: null })[0].code, null);
+  for (const bad of [
+    { countries: "AU" },
+    { url: item },
+    { url: item + "4?campid=987" },
+    { description: "https://other.example/" },
+    { endsAt: "2026-12-31" },
+    { lastSeenAt: null },
+  ])
+    assert.equal(shown({ ...row, ...bad }).length, 0);
+});
+
+test("eBay shows the larger discount for each device type", () => {
+  const listing = (id, name, percent) =>
+    offer({
+      id,
+      network: "ebay",
+      title: name + " — $25 (" + percent + "% below list price of $50)",
+      code: null,
+      landingUrl: "https://www.ebay.com/itm/" + id,
+      url: "https://www.ebay.com/itm/" + id + "?campid=987",
+      lastSeenAt: "2026-12-31T23:59:00Z",
+    });
+  const rows = shown(
+    listing(1, "Smart bulb", 15),
+    listing(2, "Smart bulb", 50),
+    listing(3, "Doorbell", 20),
+  );
+  assert.deepEqual(
+    rows.map((x) => x.id),
+    ["2", "3"],
+  );
+});

@@ -6,6 +6,8 @@
 
 /** An offer as the hub writes it in data/distribution/mysecure.homes.json. */
 export interface HubOffer {
+  description?: string | null;
+  lastSeenAt?: string | null;
   id: string | number;
   network: string;
   title: string | null;
@@ -18,6 +20,8 @@ export interface HubOffer {
 }
 
 export interface Coupon {
+  checkedAt?: string;
+  termsUrl?: string;
   id: string;
   store: string;
   title: string;
@@ -221,6 +225,64 @@ const host = (address: string | null) => {
   return url?.protocol === "https:" ? url.hostname.replace(/^www\./, "") : "";
 };
 
+// A marketplace promotion only applies to its specific listing. Keep the Partner Network URL intact.
+function ebayUS(o: HubOffer, now: Date): Coupon[] {
+  const item = URL.parse(o.landingUrl || "");
+  const tracked = URL.parse(o.url || "");
+  const title = o.title?.replace(/\s+/g, " ").trim();
+  if (
+    !title ||
+    unrelated.test(title) ||
+    o.countries !== "US" ||
+    item?.origin !== "https://www.ebay.com" ||
+    tracked?.origin !== item.origin ||
+    !item.pathname.startsWith("/itm/") ||
+    item.pathname !== tracked.pathname ||
+    !/^\d+$/.test(tracked.searchParams.get("campid") || "") ||
+    !o.lastSeenAt ||
+    !(new Date(o.lastSeenAt) <= now) ||
+    !o.endsAt ||
+    !(new Date(o.endsAt) > now) ||
+    (o.startsAt && !(new Date(o.startsAt) <= now))
+  )
+    return [];
+  const terms = URL.parse(o.description || "");
+  if (
+    o.code &&
+    (!terms || !["https://www.ebay.com", "https://pages.ebay.com"].includes(terms.origin))
+  )
+    return [];
+  return [
+    {
+      id: String(o.id),
+      store: "eBay",
+      title,
+      code: o.code,
+      url: tracked.href,
+      group: "smart",
+      pageOnly: true,
+      checkedAt: o.lastSeenAt,
+      endsAt: null,
+      termsUrl: o.code ? terms?.href : undefined,
+    },
+  ];
+}
+
+const ebaySaving = (c: Coupon) =>
+  c.store === "eBay" ? Number(c.title.match(/\((\d+)%/)?.[1] || 0) : 0;
+const deviceTypes = [
+  /camera|cctv/i,
+  /lock|deadbolt/i,
+  /doorbell/i,
+  /bulb|light/i,
+  /plug|socket/i,
+  /vacuum|deebot/i,
+  /mesh|router/i,
+  /echo|speaker/i,
+  /purifier/i,
+  /hub|gateway/i,
+];
+
 /** The offers to show, codes first and offers for everybody before the rest; the same offer once. */
 export function pickCoupons(offers: HubOffer[], now = new Date()): Coupon[] {
   const seen = new Set<string>();
@@ -228,6 +290,14 @@ export function pickCoupons(offers: HubOffer[], now = new Date()): Coupon[] {
   const wordedStores = new Set<string>();
   return offers
     .flatMap((o): Coupon[] => {
+      if (o.network === "ebay") {
+        const [item] = ebayUS(o, now);
+        if (!item) return [];
+        const key = "ebay|" + (item.code || item.title.toLowerCase());
+        if (seen.has(key)) return [];
+        seen.add(key);
+        return [item];
+      }
       const address = host(o.landingUrl);
       const more = moreStores[address];
       const store = couponStores[address] ?? more?.name;
@@ -257,9 +327,20 @@ export function pickCoupons(offers: HubOffer[], now = new Date()): Coupon[] {
         Number(limited.test(a.title)) - Number(limited.test(b.title)) ||
         a.store.localeCompare(b.store) ||
         Number(!worded(a)) - Number(!worded(b)) ||
+        ebaySaving(b) - ebaySaving(a) ||
         a.title.localeCompare(b.title),
     )
     .filter((c) => {
+      if (c.store === "eBay" && !c.code) {
+        const device = deviceTypes.findIndex((kind) => kind.test(c.title));
+        if (device >= 0) {
+          if (seen.has("device:" + device)) return false;
+          seen.add("device:" + device);
+        }
+        const n = (shown.get(c.store) || 0) + 1;
+        shown.set(c.store, n);
+        return n <= 8;
+      }
       if (!moreNames.has(c.store)) return true;
       // Beside a code in our own words, the network's vaguer ones of the same store add nothing.
       if (worded(c)) wordedStores.add(c.store);
