@@ -13,9 +13,7 @@ import {
   postSlug,
   visiblePosts,
 } from "@/lib/posts";
-import doorbell from "@/assets/home/doorbell.png";
 import doorbellChime from "@/assets/home/doorbell-chime.png";
-import leverLock from "@/assets/home/lever-lock.png";
 import keypadDeadbolt from "@/assets/home/keypad-deadbolt.png";
 import contactSensor from "@/assets/home/contact-sensor.png";
 import floodlight from "@/assets/home/floodlight.png";
@@ -23,6 +21,13 @@ import outdoorCamera from "@/assets/home/outdoor-camera.png";
 import panTiltCameras from "@/assets/home/pan-tilt-cameras.png";
 import alarmKeypad from "@/assets/home/alarm-keypad.png";
 import alarmBase from "@/assets/home/alarm-base.png";
+import houseDay from "@/assets/home/house-day.jpg";
+import houseNight from "@/assets/home/house-night.jpg";
+import entryDay from "@/assets/home/entry-day.jpg";
+import entryNight from "@/assets/home/entry-night.jpg";
+import yardNight from "@/assets/home/yard-night.jpg";
+import roomDay from "@/assets/home/room-day.jpg";
+import roomNight from "@/assets/home/room-night.jpg";
 
 const posts = visiblePosts(await getCollection("posts"));
 const bySlug = new Map(posts.map((post) => [postSlug(post), post]));
@@ -37,7 +42,9 @@ interface Stop {
   guides: string[];
   shop: { label: string; href: string }[];
   photos: { src: ImageMetadata; alt: string }[];
-  layout: "entry-main" | "entry-side" | "night" | "room" | "system";
+  /** Where the stop's label sits on the house, in % of the picture: wide screens, then phones. */
+  pin: [number, number, number, number];
+  layout: "door" | "locks" | "windows" | "yard" | "room" | "system";
 }
 
 // The walk: one stop per part of the home, in the order you reach it.
@@ -54,7 +61,8 @@ const stops: Stop[] = [
     ],
     shop: [{ label: "Compare video doorbells", href: "/categories/smart-doorbells-9" }],
     photos: [{ src: doorbellChime, alt: "White video doorbell next to its indoor chime" }],
-    layout: "entry-main",
+    layout: "door",
+    pin: [49.5, 51.5, 49, 56],
   },
   {
     id: "locks",
@@ -69,7 +77,8 @@ const stops: Stop[] = [
         alt: "Black smart deadbolt with a number keypad and fingerprint reader",
       },
     ],
-    layout: "entry-side",
+    layout: "locks",
+    pin: [55.5, 65, 56, 67.5],
   },
   {
     id: "windows",
@@ -81,7 +90,8 @@ const stops: Stop[] = [
     photos: [
       { src: contactSensor, alt: "Four white two-part contact sensors for doors and windows" },
     ],
-    layout: "entry-side",
+    layout: "windows",
+    pin: [68, 76, 66, 79.5],
   },
   {
     id: "yard",
@@ -98,7 +108,8 @@ const stops: Stop[] = [
       { label: "Compare security lights", href: "/categories/security-lighting" },
     ],
     photos: [{ src: floodlight, alt: "Black twin-head floodlight with a motion sensor" }],
-    layout: "night",
+    layout: "yard",
+    pin: [22, 82, 33.5, 82],
   },
   {
     id: "rooms",
@@ -113,6 +124,7 @@ const stops: Stop[] = [
     shop: [{ label: "Compare indoor cameras", href: "/categories/indoor-cameras" }],
     photos: [{ src: panTiltCameras, alt: "Two white indoor cameras that turn and tilt" }],
     layout: "room",
+    pin: [66, 43.5, 64, 46],
   },
   {
     id: "whole-home",
@@ -126,6 +138,7 @@ const stops: Stop[] = [
       { src: alarmBase, alt: "White alarm base station with a blue status ring" },
     ],
     layout: "system",
+    pin: [31, 54, 36, 43],
   },
 ];
 
@@ -134,87 +147,78 @@ const newest = [...posts]
   .sort(byNewest)
   .filter((post) => !inWalk.has(postSlug(post)))
   .slice(0, 4);
+
+// Each scene has a day and a night picture; the mode decides which one loads.
+const scenes: Partial<Record<Stop["layout"], [ImageMetadata, ImageMetadata, string]>> = {
+  door: [
+    entryDay,
+    entryNight,
+    "Orange-red front door under a small porch roof, beside a plain white wall",
+  ],
+  room: [roomDay, roomNight, "Living room with a grey sofa, a shelf and a large window"],
+};
+const [lead, ...others] = newest;
 ---
 
 <BaseLayout
   title="Smart Home Security Guides & Product Comparisons"
   description="Plan your home security setup, compare cameras, doorbells and locks, and troubleshoot motion alerts, camera storage and Wi-Fi before you buy."
 >
-  <SiteHeader posts={posts} />
+  <SiteHeader posts={posts} overlay />
   <main id="content" class="home">
-    <section class="wall">
-      <div class="wall-inner">
-        <div class="wall-copy">
-          <h1>Secure your home, <span>one door at a time.</span></h1>
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Secure your home, <span>one door at a time.</span></h1>
+        <div class="hero-side">
           <p>
             Plain-English guides to setting up smart doorbells, locks, sensors, cameras and alarms,
             in the order you would walk around your home.
           </p>
-          <div class="wall-actions">
-            <a class="wall-button" href="#front-door">Start at the front door</a>
-            <a class="wall-link" href="/articles">See all {posts.length} guides</a>
+          <div class="hero-actions">
+            <a class="button" href="#front-door">Start at the front door</a>
+            <a class="text-link" href="/articles">See all {posts.length} guides</a>
           </div>
         </div>
-        <div class="porch">
-          <div class="porch-glow" aria-hidden="true"></div>
-          <svg
-            class="porch-door"
-            viewBox="0 0 260 480"
-            aria-hidden="true"
-            preserveAspectRatio="none"
-          >
-            <path class="frame" d="M0 0h260v480H0z"></path>
-            <path class="leaf" d="M14 14h232v466H14z"></path>
-            <path
-              class="shade"
-              d="M44 48h76v150H44zM140 48h76v150h-76zM44 226h76v206H44zM140 226h76v206h-76z"></path>
-            <path
-              class="lit"
-              d="M50 54h70v144H50zM146 54h70v144h-70zM50 232h70v200H50zM146 232h70v200h-70z"></path>
-          </svg>
-          <a
-            class="mount mount-light"
-            href="#yard"
-            aria-label="Stop 4: lights and cameras for the yard and driveway"
-          >
-            <Image
-              src={floodlight}
-              alt=""
-              widths={[180, 360]}
-              sizes="180px"
-              format="webp"
-              loading="eager"
-            />
-            <span class="plate" aria-hidden="true">4</span>
-          </a>
-          <a
-            class="mount mount-bell"
-            href="#front-door"
-            aria-label="Stop 1: video doorbells for the front door"
-          >
-            <Image
-              src={doorbell}
-              alt=""
-              widths={[90, 180]}
-              sizes="90px"
-              format="webp"
-              loading="eager"
-            />
-            <span class="plate" aria-hidden="true">1</span>
-          </a>
-          <a class="mount mount-lock" href="#locks" aria-label="Stop 2: smart locks">
-            <Image
-              src={leverLock}
-              alt=""
-              widths={[170, 340]}
-              sizes="170px"
-              format="webp"
-              loading="eager"
-            />
-            <span class="plate" aria-hidden="true">2</span>
-          </a>
-          <div class="porch-step" aria-hidden="true"></div>
-        </div>
+      </div>
+      <div class="house">
+        <Image
+          class="by-day"
+          src={houseDay}
+          alt="White two-storey house with an orange-red front door, a garage and a front yard"
+          widths={[900, 1440, 1920]}
+          sizes="(min-width: 900px) 100vw, 190vw"
+          format="webp"
+          quality={78}
+          loading="lazy"
+          fetchpriority="high"
+        />
+        <Image
+          class="by-night"
+          src={houseNight}
+          alt="The same house after dark, with the porch light and the windows lit"
+          widths={[900, 1440, 1920]}
+          sizes="(min-width: 900px) 100vw, 190vw"
+          format="webp"
+          quality={78}
+          loading="lazy"
+          fetchpriority="high"
+        />
+        <ol class="pins" aria-label="Parts of the home">
+          {
+            stops.map((stop, i) => (
+              <li
+                style={`--x:${stop.pin[0]}%;--y:${stop.pin[1]}%;--mx:${stop.pin[2]}%;--my:${stop.pin[3]}%`}
+              >
+                <a class="pin" href={`#${stop.id}`}>
+                  <span class="num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  {stop.short}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
       </div>
     </section>
 
@@ -225,19 +229,10 @@ const newest = [...posts]
             stops.map((stop, i) => (
               <li>
                 <a href={`#${stop.id}`}>
-                  <span class="plate" aria-hidden="true">
+                  <span class="num" aria-hidden="true">
                     {i + 1}
                   </span>
-                  <span class="strip-name">
-                    {stop.short.startsWith("Whole ") ? (
-                      <>
-                        <span class="strip-wide">Whole home</span>
-                        <span class="strip-phone">Home</span>
-                      </>
-                    ) : (
-                      stop.short
-                    )}
-                  </span>
+                  <span class="strip-name">{stop.short}</span>
                 </a>
               </li>
             ))
@@ -258,16 +253,6 @@ const newest = [...posts]
             deciding factor is whether a doorbell fits the wiring you already have.
           </p>
         </div>
-        <figure class="about-photo">
-          <Image
-            src={outdoorCamera}
-            alt="Small white security camera on a folding stand"
-            widths={[280, 560]}
-            sizes="(min-width: 900px) 280px, 50vw"
-            format="webp"
-            loading="lazy"
-          />
-        </figure>
         <dl class="about-facts">
           <div>
             <dt>How we write</dt>
@@ -298,38 +283,51 @@ const newest = [...posts]
 
       <div class="walk">
         {
-          stops.map((stop, i) => (
-            <section
-              id={stop.id}
-              class:list={[
-                "stop",
-                stop.layout.startsWith("entry") && "stop-entry",
-                (stop.layout === "room" || stop.layout === "system") && "stop-inside",
-                `stop-${stop.layout}`,
-              ]}
-              aria-labelledby={`${stop.id}-heading`}
-              data-stop
-            >
-              <div class="stop-inner">
-                <div class="stop-photo">
-                  {stop.photos.map((photo) => (
+          stops.map((stop) => {
+            const scene = scenes[stop.layout];
+            return (
+              <section
+                id={stop.id}
+                class:list={["stop", `stop-${stop.layout}`]}
+                aria-labelledby={`${stop.id}-heading`}
+                data-stop
+              >
+                {scene && (
+                  <div class="scene">
                     <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      widths={[320, 640, 960]}
-                      sizes="(min-width: 900px) 40vw, 80vw"
+                      class="by-day"
+                      src={scene[0]}
+                      alt={scene[2]}
+                      widths={[800, 1200, 1612]}
+                      sizes="100vw"
                       format="webp"
                       loading="lazy"
                     />
-                  ))}
-                </div>
-                <div class="stop-copy">
-                  <div class="stop-title">
-                    <span class="plate" aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    <h2 id={`${stop.id}-heading`}>{stop.title}</h2>
+                    <Image
+                      class="by-night"
+                      src={scene[1]}
+                      alt={`${scene[2]}, after dark`}
+                      widths={[800, 1200, 1612]}
+                      sizes="100vw"
+                      format="webp"
+                      loading="lazy"
+                    />
                   </div>
+                )}
+                {stop.layout === "yard" && (
+                  <div class="scene">
+                    <Image
+                      src={yardNight}
+                      alt="Driveway and garage of the white house at night, lit by wall lights"
+                      widths={[900, 1440, 1920]}
+                      sizes="(min-width: 900px) 100vw, 150vw"
+                      format="webp"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <div class="stop-copy">
+                  <h2 id={`${stop.id}-heading`}>{stop.title}</h2>
                   <p>{stop.text}</p>
                   <ul class="stop-guides">
                     {stop.guides
@@ -341,15 +339,27 @@ const newest = [...posts]
                         </li>
                       ))}
                   </ul>
-                  <p class="stop-shop">
-                    {stop.shop.map((link) => (
-                      <a href={link.href}>{link.label}</a>
-                    ))}
-                  </p>
                 </div>
-              </div>
-            </section>
-          ))
+                <div class="stop-shop">
+                  {stop.photos.map((photo) => (
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      widths={[200, 400, 700]}
+                      sizes="(min-width: 900px) 24vw, 60vw"
+                      format="webp"
+                      loading="lazy"
+                    />
+                  ))}
+                  {stop.shop.map((link) => (
+                    <a class="button" href={link.href}>
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </section>
+            );
+          })
         }
       </div>
     </div>
@@ -390,11 +400,11 @@ const newest = [...posts]
     <section class="newest" aria-labelledby="newest-heading">
       <div class="newest-head">
         <h2 id="newest-heading">Newest guides</h2>
-        <a href="/articles">All {posts.length} guides</a>
+        <a class="text-link" href="/articles">All {posts.length} guides</a>
       </div>
       <ul>
         {
-          newest.map((post) => (
+          [lead, ...others].map((post, i) => (
             <li>
               <a href={postHref(post)}>
                 <span
@@ -404,15 +414,21 @@ const newest = [...posts]
                   <Image
                     src={post.data.cover.src}
                     alt=""
-                    widths={[640, 960]}
-                    sizes="(min-width: 900px) 600px, 160vw"
+                    widths={[480, 960, 1440]}
+                    sizes={
+                      i === 0
+                        ? "(min-width: 900px) 1200px, 160vw"
+                        : "(min-width: 900px) 420px, 60vw"
+                    }
                     format="webp"
                     loading="lazy"
                   />
                 </span>
-                <span class="newest-title">{post.data.title}</span>
-                <span class="newest-meta">
-                  {post.data.category}, {formatDate(post.data.date)}
+                <span class="newest-text">
+                  <span class="newest-title">{post.data.title}</span>
+                  <span class="newest-meta">
+                    {post.data.category}, {formatDate(post.data.date)}
+                  </span>
                 </span>
               </a>
             </li>
@@ -425,12 +441,14 @@ const newest = [...posts]
 </BaseLayout>
 
 <script>
-  // The street strip: turn the plate of the stop being read orange-red.
+  // The stop bar: mark the stop being read.
   const strip = document.querySelector<HTMLElement>("[data-strip]");
   if (strip) {
     const links = new Map([...strip.querySelectorAll("a")].map((a) => [a.hash.slice(1), a]));
     const stops = [...document.querySelectorAll<HTMLElement>("[data-stop]")];
+    const row = strip.querySelector("ol")!;
     let queued = false;
+    let shown: string | undefined;
 
     // The current stop is the last one whose top has passed the reading line, so a plate stays
     // lit until the next stop arrives. Stops that share a row light together.
@@ -450,6 +468,20 @@ const newest = [...posts]
         if (id === current) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       });
+      // On a phone the row is wider than the screen: bring the current stop to the middle of it.
+      if (current !== shown) {
+        shown = current;
+        const plate = current && links.get(current);
+        if (!plate) row.scrollTo({ left: 0 });
+        else {
+          const box = plate.getBoundingClientRect();
+          const middle = row.getBoundingClientRect().left + row.clientWidth / 2;
+          row.scrollBy({
+            left: box.left + box.width / 2 - middle,
+            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          });
+        }
+      }
     };
     const queue = () => {
       if (!queued) requestAnimationFrame(update);
@@ -464,721 +496,587 @@ const newest = [...posts]
 
 <style>
   .home {
-    --pad: clamp(1.25rem, 4vw, 2.5rem);
     --gap: clamp(4.5rem, 9vw, 8rem);
-    --strip: 5rem;
-    margin-bottom: calc(-6rem + var(--gap));
+    --strip: 4rem;
+    container-type: inline-size;
   }
 
-  :is(.wall-inner, .strip ol, .about, .stop-inner, .fix, .newest) {
-    width: 100%;
-    max-width: var(--container-site);
-    margin-inline: auto;
-    padding-inline: var(--pad);
+  /* The mode picks the picture; the other one is never downloaded. */
+  .by-night,
+  :global(:root[data-theme="dark"]) .by-day {
+    display: none;
+  }
+  :global(:root[data-theme="dark"]) .by-night {
+    display: block;
   }
 
   .home h2 {
     color: var(--heading);
-    font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
-    text-wrap: balance;
-  }
-
-  :is(.about, .stop-shop, .fix, .newest-head) a {
-    color: var(--primary);
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
-  }
-
-  :is(.about, .stop-shop, .fix, .newest-head) a:hover {
-    text-decoration-thickness: 2px;
-  }
-
-  /* ── The wall and the front door ── */
-
-  .wall {
-    --wall: light-dark(var(--brand), #1b3b70);
-    overflow: hidden;
-    background: var(--wall);
-    color: #fff;
-  }
-
-  .wall-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: clamp(1.5rem, 3vw, 3rem);
-    min-height: min(38rem, calc(100svh - var(--header-height) - var(--strip)));
-  }
-
-  .wall-copy {
-    align-self: center;
-    padding-block: 3rem;
-  }
-
-  h1 {
-    color: #fff;
-    font-size: clamp(2.6rem, 1.3rem + 3.1vw, 4.25rem);
-    font-weight: 800;
-    letter-spacing: -0.04em;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
     line-height: 0.98;
     text-wrap: balance;
   }
 
-  h1 span {
-    display: inline-block;
-  }
-
-  :global(:root[data-theme="dark"]) h1 {
-    color: #fff;
-  }
-
-  .wall-copy p {
-    max-width: 44ch;
-    margin-top: 1.5rem;
-    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-    line-height: 1.55;
-  }
-
-  .wall-actions {
-    display: flex;
-    flex-wrap: wrap;
+  .button {
+    display: inline-flex;
     align-items: center;
-    gap: 1rem 1.75rem;
-    margin-top: 2rem;
-  }
-
-  .wall-button {
-    padding: 0.95rem 1.5rem;
-    background: #fff;
-    color: #0f1f3d;
-    font-weight: 700;
-    transition:
-      background-color 180ms,
-      color 180ms;
-  }
-
-  .wall-button:hover {
-    background: #0f1f3d;
+    min-height: 3.25rem;
+    padding: 0.6rem 1.6rem;
+    border-radius: 999px !important;
+    background: var(--signal);
     color: #fff;
+    font-weight: 700;
+    transition: background-color 180ms var(--ease-out);
+  }
+  /* Above the shadow of the product it follows. */
+  .stop-shop .button {
+    position: relative;
+    z-index: 1;
+  }
+  .button:hover {
+    background: var(--signal-hover);
   }
 
-  .wall-link {
-    font-weight: 600;
+  .text-link,
+  .about-facts a,
+  .fix-list details a {
+    font-weight: 700;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.3em;
   }
-
-  .wall-link:hover {
+  :is(.text-link, .about-facts a, .fix-list details a):hover {
     text-decoration-thickness: 2px;
   }
 
-  .wall a:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 4px;
+  .num {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50% !important;
+    background: var(--brand);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
   }
 
-  .porch {
+  /* ── The house ── */
+
+  .hero {
     position: relative;
-    align-self: end;
-    justify-self: center;
-    width: min(100%, 31rem);
-    height: 100%;
-    min-height: 24rem;
+    overflow: hidden;
+    margin-top: calc(-1 * var(--header-height));
+    padding-top: calc(var(--header-height) + 1rem);
+    background: linear-gradient(90deg, var(--sky-left), var(--sky) 50%, var(--sky-right));
+    color: var(--heading);
   }
 
-  .porch-door {
-    position: absolute;
-    bottom: 0.9rem;
-    left: 31%;
-    width: 52%;
-    height: 73%;
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 23rem);
+    align-items: end;
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    padding-inline: var(--edge);
   }
 
-  .porch-door .frame {
-    fill: light-dark(#eef4fc, #b9c9e2);
+  h1 {
+    color: var(--heading);
+    font-size: clamp(2.75rem, 1rem + 5vw, 6rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.93;
   }
-  .porch-door .leaf {
-    fill: light-dark(var(--door), #df3f1f);
-  }
-  .porch-door .shade {
-    fill: #c4310f;
-  }
-  .porch-door .lit {
-    fill: light-dark(#f5593a, #e64c2c);
+  h1 span {
+    display: inline-block;
   }
 
-  .porch-step {
-    position: absolute;
-    right: -4%;
-    bottom: 0;
-    left: 18%;
-    height: 0.9rem;
-    background: light-dark(#dce8f9, #8ea5ca);
+  .hero-side p {
+    font-size: 1.125rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.5rem;
+    margin-top: 1.25rem;
   }
 
-  .mount {
-    position: absolute;
-    display: block;
-    filter: drop-shadow(0 0.5rem 0.5rem rgb(8 20 45 / 38%));
-    transition: scale 260ms var(--ease-out);
+  /* The picture's own sky runs up behind the headline and fades into the painted one. */
+  .house {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    margin: -10.5vw 0 -4vw;
   }
-
-  .mount img {
+  .house img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    mask-image: linear-gradient(transparent, #000 16%);
   }
 
-  .mount:hover {
-    scale: 1.06;
-  }
-
-  .mount-light {
-    top: 5%;
-    left: 45%;
-    width: 24%;
-  }
-  .mount-bell {
-    top: 47%;
-    left: 15%;
-    width: 10%;
-  }
-  .mount-lock {
-    top: 54%;
-    left: 35%;
-    width: 23%;
-  }
-
-  /* Each device wears its stop number, so it reads as a link to that stop. */
-  .mount .plate {
-    --plate: clamp(1.75rem, 2.4vw, 2.1rem);
+  .pins {
     position: absolute;
+    inset: 0;
+    z-index: 2;
   }
-  .mount-light .plate {
-    top: 34%;
-    left: 108%;
-  }
-  .mount-bell .plate {
-    top: calc(100% + 0.6rem);
-    left: 50%;
-    translate: -50%;
-  }
-  .mount-lock .plate {
-    top: calc(100% + 0.4rem);
-    left: 8%;
-  }
-
-  .strip-phone {
-    display: none;
-  }
-
-  /* Dark mode: the porch light is on. */
-  .porch-glow {
-    display: none;
-  }
-
-  :global(:root[data-theme="dark"]) .porch-glow {
+  .pins li {
     position: absolute;
-    /* Tall enough that the light fades out before the box ends. */
-    inset: -75% -60% 0 -40%;
-    z-index: 1;
-    display: block;
-    background: radial-gradient(
-      ellipse 48% 48% at 48.5% 51%,
-      rgb(255 236 196 / 62%),
-      rgb(255 226 170 / 22%) 45%,
-      transparent 72%
-    );
-    mix-blend-mode: soft-light;
-    pointer-events: none;
+    top: var(--y);
+    left: var(--x);
+    translate: -50% -50%;
+  }
+  .pin {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 1.1rem 0.35rem 0.5rem;
+    border-radius: 999px !important;
+    background: light-dark(#fff, #ffe3b0);
+    box-shadow: 0 0.4rem 1.1rem rgb(8 20 45 / 30%);
+    color: #0d1f3c;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition:
+      background-color 180ms var(--ease-out),
+      color 180ms var(--ease-out);
+  }
+  .pin:hover {
+    background: #0d1f3c;
+    color: #fff;
   }
 
-  :global(:root[data-theme="dark"]) .mount-light {
-    filter: drop-shadow(0 0.6rem 1.8rem rgb(255 232 180 / 70%));
-  }
-
-  /* ── The street strip ── */
+  /* ── The stop bar ── */
 
   .strip {
     position: sticky;
     top: var(--header-height);
     z-index: 30;
-    border-bottom: 1px solid var(--border);
     background: var(--surface);
     transition: top 260ms var(--ease-out);
   }
-
-  /* The header slides away on the way down; the strip takes its place. */
   :global(body:has(.site-topbar.is-hidden)) .strip {
     top: 0;
+    box-shadow: 0 0.5rem 1rem -0.5rem rgb(8 20 45 / 25%);
   }
-
   .strip ol {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-inline: calc(var(--edge) - 0.6rem);
   }
-
+  .strip li {
+    display: grid;
+    height: var(--strip);
+    align-items: center;
+  }
   .strip a {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    min-height: var(--strip);
-    color: var(--foreground);
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 1.1rem 0.35rem 0.5rem;
+    border-radius: 999px !important;
+    color: var(--heading);
     font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 200ms var(--ease-out);
   }
-
-  .strip .plate {
-    --plate: 2.6rem;
-    transition: background-color 220ms;
+  .strip a:hover {
+    background: var(--muted);
   }
-
-  .strip a:hover .strip-name {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-  }
-
   .strip a.is-here {
-    color: var(--signal-ink);
+    background: var(--signal);
+    color: #fff;
+  }
+  .strip a.is-here .num {
+    background: #fff;
+    color: var(--signal);
   }
 
   /* ── What this website is for ── */
 
   .about {
     display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-    gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 6vw, 6rem);
-    padding-block: var(--gap);
+    gap: clamp(3rem, 6vw, 5rem);
+    padding: var(--gap) var(--edge);
   }
-
   .about-main {
-    align-self: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 1.75rem clamp(2rem, 6vw, 6rem);
   }
-
+  .about-main h2 {
+    grid-column: 1 / -1;
+  }
   .about-lead {
-    max-width: 34ch;
-    margin-top: 1.25rem;
     color: var(--heading);
-    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
     font-weight: 500;
-    letter-spacing: -0.015em;
-    line-height: 1.35;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
     text-wrap: pretty;
   }
-
   .about-main p:last-child {
-    max-width: 62ch;
-    margin-top: 1.25rem;
-    line-height: 1.65;
+    max-width: 60ch;
+    font-size: 1.125rem;
+    line-height: 1.6;
   }
-
-  .about-photo {
-    display: grid;
-    place-items: center;
-    margin: 0;
-    padding: 2.5rem;
-    background: var(--primary-soft);
-  }
-
-  .about-photo img {
-    width: min(100%, 15rem);
-    height: auto;
-  }
-
   .about-facts {
     display: grid;
-    grid-column: 1 / -1;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem clamp(2rem, 4vw, 4rem);
     margin: 0;
   }
-
   .about-facts dt {
     color: var(--heading);
-    font-size: 1.125rem;
+    font-size: 1.25rem;
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
-
   .about-facts dd {
     max-width: 44ch;
     margin: 0.4rem 0 0;
     line-height: 1.6;
   }
+  .about-facts a {
+    color: var(--primary);
+  }
 
   /* ── The stops ── */
 
-  /* The outer columns keep the framed block in line with the container; the other stops span all four. */
   .walk {
-    --edge: max(var(--pad), calc((100% - var(--container-site)) / 2 + var(--pad)));
     display: grid;
-    grid-template-columns: var(--edge) minmax(0, 1fr) minmax(0, 1.08fr) var(--edge);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .stop:not(.stop-entry) {
-    margin-top: var(--gap);
-  }
-
   .stop {
+    position: relative;
     grid-column: 1 / -1;
-    /* The header slides back in when the page scrolls up. */
-    scroll-margin-top: calc(var(--header-height) + var(--strip) + 0.5rem);
+    scroll-margin-top: calc(var(--strip) - 1px);
   }
-
-  .stop-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(2rem, 5vw, 5rem);
-  }
-
-  .stop-photo {
-    display: grid;
-    place-items: center;
-    height: clamp(20rem, 42vw, 34rem);
-    padding: clamp(1.5rem, 4vw, 3.5rem);
-    background: var(--primary-soft);
-  }
-
-  .stop-photo img {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    object-fit: contain;
-    filter: drop-shadow(0 1rem 1.1rem rgb(15 31 61 / 22%));
-  }
-
-  .stop-title {
-    display: flex;
-    align-items: center;
-    gap: 1.1rem;
-  }
-
-  .stop-title .plate {
-    --plate: clamp(3.5rem, 5vw, 4.75rem);
-  }
-
-  .stop-copy > p:not(.stop-shop) {
-    max-width: 58ch;
+  .stop-copy > p {
+    max-width: 54ch;
     margin-top: 1.25rem;
-    line-height: 1.65;
+    font-size: 1.0625rem;
+    line-height: 1.55;
   }
-
   .stop-guides {
-    margin-top: 1.5rem;
-    border-top: 1px solid var(--border);
+    margin-top: 1.25rem;
   }
-
   .stop-guides a {
     display: block;
-    padding: 0.85rem 0;
-    border-bottom: 1px solid var(--border);
-    color: var(--heading);
-    font-weight: 600;
-    line-height: 1.4;
-    transition: color 150ms;
+    padding: 0.75rem 0;
+    border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.35;
   }
-
   .stop-guides a:hover {
-    color: var(--primary);
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
-
+  .scene img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
   .stop-shop {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.75rem;
-    margin-top: 1.4rem;
+    align-items: center;
+    gap: 0.9rem 1.25rem;
   }
 
-  /* Stops 1 to 3 are the ways in, framed as one block: the front door stands the full height, with
-     the locks and the windows stacked beside it. Each plate hangs on the seam between photo and text. */
-  .stop-entry {
-    --hang: clamp(3.5rem, 4.6vw, 4.5rem);
-    border: 1px solid var(--border);
+  /* 1. The text is set on the wall beside the door. */
+  .stop-door {
+    min-height: max(62rem, 60vw);
+    padding: clamp(4rem, 6vw, 6rem) var(--edge);
+    color: var(--heading);
   }
-
-  .stop-entry .stop-inner {
-    gap: 0;
-    height: 100%;
-    max-width: none;
-    padding-inline: 0;
-  }
-
-  .stop-entry .stop-photo {
-    height: 100%;
-  }
-
-  .stop-entry .stop-copy {
-    position: relative;
-    padding: clamp(1.5rem, 2.6vw, 2.5rem);
-  }
-
-  .stop-entry .plate {
-    --plate: var(--hang);
-    position: absolute;
-  }
-
-  .stop-entry-main {
-    grid-row: 1 / span 2;
-    grid-column: 2;
-  }
-
-  .stop-entry-main .stop-inner {
-    grid-template-rows: minmax(24rem, 1fr) auto;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .stop-entry-main .stop-copy {
-    padding-top: calc(var(--hang) / 2 + 1.5rem);
-  }
-
-  .stop-entry-main .plate {
-    top: calc(var(--hang) / -2);
-  }
-
-  .stop-entry-side {
-    grid-column: 3;
-    border-left: 0;
-  }
-
-  .stop-entry-side + .stop-entry-side {
-    border-top: 0;
-  }
-
-  .stop-entry-side .stop-inner {
-    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
-  }
-
-  .stop-entry-side .stop-photo {
-    padding: clamp(1.25rem, 2vw, 2rem);
-  }
-
-  .stop-entry-side .stop-copy {
-    padding-left: calc(var(--hang) / 2 + 1.5rem);
-  }
-
-  .stop-entry-side .plate {
-    left: calc(var(--hang) / -2);
-  }
-
-  .stop-entry-side h2 {
-    font-size: clamp(1.5rem, 1.1rem + 0.9vw, 2rem);
-  }
-
-  /* Stop 4 is outside, after dark. */
-  .stop-night {
-    color-scheme: dark;
-    background: #0f1f3d;
-    color: var(--foreground);
-  }
-
-  .stop-night .stop-inner {
-    padding-block: var(--gap);
-  }
-
-  .stop-night .stop-photo {
-    height: clamp(18rem, 38vw, 31rem);
-    background: radial-gradient(closest-side, #2f5fa8, transparent);
-  }
-
-  /* Stops 5 and 6 are indoors, framed as one block, with photo and text swapping sides. Plate 5
-     hangs on the seam between photo and text, plate 6 on the edge where the blue wall starts. */
-  .stop-inside {
-    --hang: clamp(3.5rem, 4.6vw, 4.5rem);
-    grid-column: 2 / 4;
-    border: 1px solid var(--border);
-  }
-
-  .stop-inside .stop-inner {
-    align-items: stretch;
-    gap: 0;
-    max-width: none;
-    min-height: clamp(30rem, 42vw, 36rem);
-    padding-inline: 0;
-  }
-
-  .stop-inside .stop-photo {
-    height: auto;
-  }
-
-  .stop-inside .stop-copy {
-    --inset: calc(var(--hang) / 2 + clamp(1.5rem, 2.6vw, 2.5rem));
-    position: relative;
-    align-content: center;
-    padding: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3.4vw, 3rem) clamp(2rem, 4vw, 3.5rem)
-      var(--inset);
-  }
-
-  .stop-inside .plate {
-    --plate: var(--hang);
-    position: absolute;
-    left: calc(var(--hang) / -2);
-  }
-
-  .stop-room .stop-photo img {
+  .stop-door .scene {
     position: absolute;
     inset: 0;
-    padding: inherit;
   }
-
-  .stop-room .stop-photo {
+  .stop-door .scene img {
+    object-position: left bottom;
+  }
+  .stop-door :is(.stop-copy, .stop-shop) {
     position: relative;
-    overflow: hidden;
+    max-width: min(31rem, 39vw);
+  }
+  .stop-door .stop-shop {
+    margin-top: 1rem;
+  }
+  .stop-door .stop-shop img {
+    width: 7rem;
+    height: 7rem;
+    object-fit: contain;
   }
 
-  /* Stop 6 ends the walk: the keypad and the base station hang on a blue wall, as the devices
-     do beside the front door at the top of the page. */
-  .stop:not(.stop-entry).stop-system {
+  /* 2 and 3. Up close: the door's own red, then the pane of glass. */
+  :is(.stop-locks, .stop-windows) {
+    grid-column: auto;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 2rem;
+    padding: clamp(3.5rem, 5vw, 5rem) clamp(1.25rem, 4vw, 4rem);
+  }
+  .stop-locks {
+    --heading: #fff;
+    padding-left: var(--edge);
+    background: light-dark(#cf3412, #a5290d);
+    color: #fff;
+  }
+  .stop-windows {
+    padding-right: var(--edge);
+    background: light-dark(#cfe4f8, #14366f);
+    color: var(--heading);
+  }
+  :is(.stop-locks, .stop-windows) .stop-shop {
+    flex-direction: column;
+    align-items: start;
+    gap: 1.75rem;
+  }
+  :is(.stop-locks, .stop-windows) .stop-shop img {
+    width: min(100%, 20rem);
+    height: 17rem;
+    object-fit: contain;
+    object-position: left bottom;
+    filter: drop-shadow(0 1rem 1rem rgb(8 20 45 / 30%));
+  }
+  .stop-locks .button {
+    background: #fff;
+    color: #0d1f3c;
+  }
+  .stop-locks .button:hover {
+    background: #0d1f3c;
+    color: #fff;
+  }
+
+  /* 4. Outside, after dark, in both modes. */
+  .stop-yard {
+    color-scheme: dark;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    padding: 0 var(--edge) var(--gap);
+    background: #06102a;
+    color: #e3ebfa;
+  }
+  .stop-yard .scene {
+    grid-column: 1 / -1;
+    height: min(50vw, 46rem);
+    margin-inline: calc(-1 * var(--edge));
+  }
+  .stop-yard .scene img {
+    object-position: center 70%;
+    mask-image: linear-gradient(#000 72%, transparent);
+  }
+  .stop-yard .stop-copy {
+    display: contents;
+  }
+  .stop-yard h2 {
+    color: #fff;
+  }
+  .stop-yard .stop-copy > p {
+    margin-top: 0;
+    font-size: 1.1875rem;
+  }
+  .stop-yard .stop-guides {
+    grid-column: 2;
     margin-top: 0;
   }
+  .stop-yard .stop-shop {
+    grid-row: 3;
+    grid-column: 1;
+    align-self: end;
+  }
+  .stop-yard .stop-shop img {
+    flex-basis: 100%;
+    width: 14rem;
+    margin-bottom: 0.85rem;
+    flex-grow: 0;
+    height: 11rem;
+    object-fit: contain;
+    object-position: left center;
+    filter: brightness(1.5) drop-shadow(0 0.75rem 1rem rgb(0 0 0 / 50%));
+  }
 
+  /* 5. The room fills its side to the edge of the page. */
+  .stop-room {
+    display: grid;
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
+    padding-right: var(--edge);
+    background: var(--background);
+  }
+  .stop-room .scene {
+    grid-row: 1 / -1;
+    height: max(52rem, 52vw);
+  }
+  .stop-room .scene img {
+    object-position: 62% center;
+  }
+  .stop-room .stop-copy {
+    grid-row: 2;
+    grid-column: 2;
+    color: var(--heading);
+  }
+  .stop-room .stop-shop {
+    grid-row: 3;
+    grid-column: 2;
+    margin-top: 1rem;
+  }
+  .stop-room .stop-shop img {
+    width: 11rem;
+    height: 9rem;
+    object-fit: contain;
+  }
+
+  /* 6. The walk ends on the alarm, large, on enamel blue. */
   .stop-system {
     --heading: #fff;
-    border-color: transparent;
-    background: light-dark(var(--brand), #1b3b70);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding: var(--gap) var(--edge);
+    background: light-dark(#2f66b3, #17407f);
     color: #fff;
   }
-
-  .stop-system .stop-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  .stop-system .stop-shop {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: 2rem;
   }
-
-  .stop-system .stop-photo {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    order: 1;
-    gap: clamp(1.5rem, 3.5vw, 3.5rem);
-    background: none;
-  }
-
-  .stop-system .stop-photo img {
+  .stop-system .stop-shop img {
+    width: 100%;
     height: auto;
-    filter: drop-shadow(0 1rem 1rem rgb(8 20 45 / 40%));
+    filter: drop-shadow(0 1.25rem 1.25rem rgb(8 20 45 / 40%));
   }
-
-  .stop-system .stop-copy {
-    --border: rgb(255 255 255 / 38%);
-    padding-top: calc(var(--hang) / 2 + clamp(1.5rem, 2.6vw, 2.5rem));
-    padding-left: clamp(1.5rem, 3.4vw, 3rem);
+  .stop-system .button {
+    grid-column: 1 / -1;
+    background: #fff;
+    color: #0d1f3c;
   }
-
-  .stop-system .plate {
-    top: calc(var(--hang) / -2);
-    left: auto;
-  }
-
-  .stop-system .stop-copy a {
+  .stop-system .button:hover {
+    background: #0d1f3c;
     color: #fff;
   }
 
-  .stop-system .stop-copy a:focus-visible {
-    outline-color: #fff;
+  .walk a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
   }
 
   /* ── Troubleshooting ── */
 
   .fix {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
     gap: 2rem clamp(2rem, 6vw, 6rem);
-    padding-top: var(--gap);
+    padding: var(--gap) var(--edge);
   }
-
+  .fix h2 {
+    font-size: clamp(2rem, 1.4rem + 2.1vw, 3.5rem);
+  }
   .fix-intro p {
-    max-width: 40ch;
     margin-top: 1rem;
-    line-height: 1.6;
-  }
-
-  .fix-list {
-    border-top: 1px solid var(--border);
+    font-size: 1.125rem;
   }
   .fix-list details {
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-strong);
   }
-
   .fix-list summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1.15rem 0;
+    padding: 1.35rem 0;
     color: var(--heading);
-    font-size: 1.125rem;
+    font-size: clamp(1.1875rem, 1.1rem + 0.5vw, 1.5rem);
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
     list-style: none;
     cursor: pointer;
   }
-
   .fix-list summary::-webkit-details-marker {
     display: none;
   }
-
   .fix-list summary::after {
     flex: none;
-    width: 0.65rem;
-    height: 0.65rem;
-    margin-right: 0.25rem;
-    border: solid var(--primary);
-    border-width: 0 2px 2px 0;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-right: 0.3rem;
+    border: solid var(--signal-ink);
+    border-width: 0 2.5px 2.5px 0;
     content: "";
     rotate: 45deg;
     transition: rotate 200ms var(--ease-out);
   }
-
   .fix-list details[open] summary::after {
     rotate: 225deg;
   }
   .fix-list summary:hover {
     color: var(--primary);
   }
-
   .fix-list details p {
     max-width: 62ch;
     margin-bottom: 0.75rem;
-    line-height: 1.65;
+    line-height: 1.6;
   }
-
   .fix-list details a {
     display: inline-block;
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary);
   }
 
-  /* ── Newest guides ── */
+  /* ── Newest guides: one large, three beside it ── */
 
-  /* The footer brings its own space above. */
   .newest {
-    padding-block: var(--gap) 0;
+    padding: 0 var(--edge) var(--gap);
   }
-
+  .newest h2 {
+    font-size: clamp(2rem, 1.4rem + 2.1vw, 3.5rem);
+  }
   .newest-head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: 0.5rem 2rem;
-    margin-bottom: 1.75rem;
+    margin-bottom: 2rem;
+    color: var(--primary);
   }
-
-  .newest-head h2 {
-    font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
-  }
-
   .newest ul {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2.5rem clamp(1.25rem, 2.5vw, 2rem);
+    grid-template-rows: repeat(3, auto);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 1.75rem clamp(1.5rem, 4vw, 4rem);
   }
-
-  .newest li a {
-    display: block;
+  .newest li:first-child {
+    grid-row: 1 / -1;
   }
-
+  .newest li:not(:first-child) a {
+    display: grid;
+    grid-template-columns: clamp(8rem, 17cqw, 15rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+  }
   .newest-photo {
     position: relative;
     display: block;
@@ -1186,13 +1084,11 @@ const newest = [...posts]
     aspect-ratio: 3 / 2;
     background: var(--muted);
   }
-
   .newest-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-
   .newest-photo.is-framed img {
     position: absolute;
     top: var(--frame-y);
@@ -1201,197 +1097,140 @@ const newest = [...posts]
     max-width: none;
     height: auto;
   }
-
   .newest-title {
     display: block;
-    margin-top: 1rem;
     color: var(--heading);
-    font-size: 1.0625rem;
+    font-size: 1.1875rem;
     font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.35;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
     text-wrap: pretty;
   }
-
-  .newest li a:hover .newest-title {
-    color: var(--primary);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  .newest li:first-child .newest-title {
+    margin-top: 1.25rem;
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+    letter-spacing: -0.025em;
+    line-height: 1.12;
   }
-
+  .newest li a:hover .newest-title {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
+  }
   .newest-meta {
     display: block;
-    margin-top: 0.4rem;
+    margin-top: 0.45rem;
     color: var(--muted-foreground);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 
   /* ── Smaller screens ── */
 
-  /* Too narrow for photo and text side by side in the stack: the front door goes on top, full width,
-     with the locks and the windows below it. */
-  @media (min-width: 900px) and (max-width: 1179px) {
-    .stop-entry-main {
-      grid-row: auto;
-      grid-column: 2 / 4;
-    }
-    .stop-entry-main .stop-inner {
-      grid-template-rows: none;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-    }
-    .stop-entry-main .stop-copy {
-      padding-block: clamp(1.5rem, 2.6vw, 2.5rem);
-      padding-left: calc(var(--hang) / 2 + 1.5rem);
-    }
-    .stop-entry-main .plate {
-      top: auto;
-      left: calc(var(--hang) / -2);
-    }
-    .stop-entry-side {
-      grid-column: 3;
-      border-top: 0;
-    }
-    .stop-entry-main + .stop-entry-side {
-      grid-column: 2;
-      border-left: 1px solid var(--border);
-    }
-    .stop-entry-side .stop-inner {
-      grid-template-rows: 18rem 1fr;
-      align-items: stretch;
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .stop-entry-side .stop-copy {
-      padding: calc(var(--hang) / 2 + 1.25rem) clamp(1.5rem, 2.6vw, 2.5rem) 2rem;
-    }
-    .stop-entry-side .plate {
-      top: calc(var(--hang) / -2);
-      left: auto;
+  @media (max-width: 1099px) {
+    .stop-room {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   }
 
   @media (max-width: 899px) {
-    .home {
-      --strip: 5.25rem;
-    }
-
-    .wall-inner {
-      grid-template-columns: minmax(0, 1fr);
-      min-height: 0;
-      gap: 0;
-    }
-    .wall-copy {
-      padding-block: 2.25rem 1.5rem;
-    }
-    .porch {
-      width: min(100%, 24rem);
-      height: 21rem;
-      min-height: 0;
-    }
-    .mount-light {
-      top: 1%;
-      left: 46.5%;
-      width: 21%;
-    }
-
-    .strip a {
-      flex-direction: column;
-      justify-content: center;
-      gap: 0.3rem;
-      font-size: 0.75rem;
-    }
-
-    .strip-wide {
-      display: none;
-    }
-    .strip-phone {
-      display: inline;
-    }
-
-    .strip .plate {
-      --plate: 2.25rem;
-    }
-
-    .about,
-    .stop-inner,
-    .stop-inside .stop-inner,
-    .fix {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .about-photo {
-      padding: 2rem;
-    }
-    .about-photo img {
-      width: 11rem;
-    }
-    .about-facts {
+    .hero-copy,
+    .about-main,
+    .about-facts,
+    .walk,
+    .fix,
+    .stop-yard,
+    .stop-system {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .stop-inside .stop-inner {
-      min-height: 0;
+    /* Zoomed in on the door, so the house stays large enough to tap. */
+    .house {
+      width: 190vw;
+      margin: -14vw 0 -6vw -43vw;
     }
-    .stop-inside .stop-photo {
-      order: 0;
+    .pins li {
+      top: var(--my);
+      left: var(--mx);
     }
-    .stop-inside .stop-copy {
-      padding: calc(var(--hang) / 2 + 1.25rem) clamp(1.25rem, 4vw, 2.5rem) 2rem;
-    }
-    .stop-inside .plate {
-      top: calc(var(--hang) / -2);
-      left: auto;
-    }
-    .stop-system .stop-copy {
-      border-top: 1px solid var(--border);
-    }
-    .stop-entry {
-      grid-row: auto;
-      grid-column: 2 / 4;
-    }
-    .stop-entry-side {
-      border-top: 0;
-      border-left: 1px solid var(--border);
-    }
-    .stop-entry .stop-inner {
-      grid-template-rows: auto auto;
-      grid-template-columns: minmax(0, 1fr);
-      height: auto;
-    }
-    .stop-entry .stop-copy {
-      padding: calc(var(--hang) / 2 + 1.25rem) clamp(1.25rem, 4vw, 2.5rem) 2rem;
-    }
-    .stop-entry .plate {
-      top: calc(var(--hang) / -2);
-      left: auto;
+    .pin {
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem 0.3rem 0.4rem;
+      font-size: 0.9375rem;
     }
 
-    .stop-photo,
-    .stop-entry .stop-photo,
-    .stop-night .stop-photo,
-    .stop-room .stop-photo {
-      height: clamp(16rem, 70vw, 26rem);
-    }
-    .newest ul {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 480px) {
-    .newest ul {
-      grid-template-columns: minmax(0, 1fr);
-    }
     .strip ol {
-      padding-inline: 0.5rem;
+      overflow-x: auto;
+      justify-content: flex-start;
+      padding-inline: 0.75rem;
+      scrollbar-width: none;
+    }
+
+    .stop-door {
+      min-height: 0;
+      padding: 0 0 3.5rem;
+      background: light-dark(#e6e7ea, #1a2f59);
+    }
+    .stop-door .scene {
+      position: static;
+      height: 88vw;
+    }
+    .stop-door .scene img {
+      object-position: 78% center;
+    }
+    .stop-door :is(.stop-copy, .stop-shop) {
+      max-width: none;
+      padding-inline: var(--pad);
+    }
+    .stop-door .stop-copy {
+      padding-top: 2.5rem;
+    }
+
+    :is(.stop-locks, .stop-windows) {
+      padding-inline: var(--pad);
+    }
+    .stop-yard .scene {
+      height: 72vw;
+    }
+    .stop-yard :is(.stop-guides, .stop-shop) {
+      grid-row: auto;
+      grid-column: auto;
+    }
+    .stop-room {
+      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1fr);
+      padding-right: 0;
+    }
+    .stop-room .scene {
+      grid-row: auto;
+      height: 72vw;
+    }
+    .stop-room :is(.stop-copy, .stop-shop) {
+      grid-row: auto;
+      grid-column: auto;
+      padding-inline: var(--pad);
+    }
+    .stop-room .stop-copy {
+      padding-top: 2.5rem;
+    }
+    .stop-room .stop-shop {
+      padding-bottom: 3.5rem;
+    }
+
+    .newest ul {
+      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .newest li:first-child {
+      grid-row: auto;
+    }
+    .newest li:not(:first-child) a {
+      grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .mount,
-    .strip,
-    .strip .plate {
+    .strip {
       transition: none;
-    }
-    .mount:hover {
-      scale: none;
     }
   }
 </style>

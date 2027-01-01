@@ -1,4 +1,6 @@
 ---
+import PageSky from "@/components/PageSky.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { getCollection } from "astro:content";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
@@ -15,23 +17,25 @@ const description = `Meet the editors behind ${siteConfig.name}, who research an
 <BaseLayout title={title} description={description}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-site px-6 pt-12 lg:px-10">
-      <div class="opener rule-top border-b border-border pt-4 pb-7">
-        <p class="eyebrow text-primary">Authors</p>
+    <PageSky>
+    <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "Authors" }]} />
+    <section class="mx-auto max-w-site px-5 pt-6 sm:px-6 lg:px-10">
+      <div class="opener">
         <h1 class="mt-2 font-display text-h1 font-bold">Contributors</h1>
         <p class="mt-4 max-w-2xl text-muted-foreground">
           Browse author profiles and their latest reporting across {siteConfig.name}.
         </p>
       </div>
     </section>
+    </PageSky>
 
-    <section class="mx-auto max-w-site px-6 pt-10 lg:px-10">
-      <div class="grid-cards col-rules-3 grid gap-x-8 gap-y-10 md:grid-cols-3">
+    <section class="mx-auto max-w-site px-5 pt-10 sm:px-6 lg:px-10">
+      <div class="grid-cards grid gap-x-8 gap-y-10 md:grid-cols-3">
         {
           authors.map((author, index) => (
-            <a href={authorHref(author.name)} class="story-tile group block rule-top pt-4">
+            <a href={authorHref(author.name)} class="story-tile group block">
               <span class="flex items-center gap-4">
-                <span class="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-lg bg-brand font-display text-xl font-bold text-primary-foreground">
+                <span class="grid h-14 w-14 shrink-0 place-items-center round overflow-hidden bg-brand font-display text-xl font-bold text-primary-foreground">
                   {author.avatarUrl ? (
                     <img
                       src={author.avatarUrl}
@@ -52,10 +56,10 @@ const description = `Meet the editors behind ${siteConfig.name}, who research an
                   <span class="mt-1 block text-sm text-muted-foreground">{author.role}</span>
                 </span>
               </span>
-              <span class="mt-4 block text-pretty text-sm leading-6 text-muted-foreground">
+              <span class="mt-4 block text-pretty leading-relaxed text-muted-foreground">
                 {author.description}
               </span>
-              <span class="eyebrow mt-5 block border-t border-border pt-3 text-primary">
+              <span class="mt-4 block font-bold text-heading">
                 {author.posts.length} {author.posts.length === 1 ? "story" : "stories"}
               </span>
             </a>
@@ -63,8 +67,8 @@ const description = `Meet the editors behind ${siteConfig.name}, who research an
         }
       </div>
     </section>
-    <section class="mx-auto max-w-site px-6 py-12 lg:px-10">
-      <h2 class="font-display text-2xl font-bold">What do our contributors cover?</h2>
+    <section class="mx-auto max-w-site px-5 py-12 sm:px-6 lg:px-10">
+      <h2 class="font-display section-title">What do our contributors cover?</h2>
       <p class="mt-3 max-w-3xl leading-relaxed">
         Start with the problem you want to solve. If you miss deliveries, look for guides on doorbell viewing angles and recording. If your camera sends too many alerts, try the articles on motion zones and sensitivity before replacing it.
       </p>

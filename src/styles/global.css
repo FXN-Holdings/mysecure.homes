@@ -1,88 +1,28 @@
 @import "tailwindcss";
 @source "../**/*.{astro,ts,md}";
 
-/* Overpass — the one typeface for body, headings and the wordmark. Drawn from the lettering of road
-   signs, so it belongs with the house-number plates. Self-hosted variable font (public/fonts/overpass,
-   SIL Open Font License), so the site makes no external font request.
-   The ascent and descent are set so that capitals and figures sit in the middle of their line: the
-   font's own values put them too high in buttons and plates.
-   The middle dot (U+B7) is left to the system font: Overpass closes up the space after it. */
+/* Familjen Grotesk: the one typeface for body, headings and labels. Self-hosted variable font
+   (public/fonts/familjen, SIL Open Font License, weights 400 to 700), so the site makes no external font request. */
 @font-face {
-  font-family: "Overpass";
-  src: url("/fonts/overpass/Overpass-Variable-latin.woff2") format("woff2-variations");
-  font-weight: 100 900;
+  font-family: "Familjen Grotesk";
+  src: url("/fonts/familjen/familjen-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
-  ascent-override: 95.5%;
-  descent-override: 25.5%;
-  line-gap-override: 0%;
   unicode-range:
-    U+D, U+20-7E, U+A0-B6, U+B8-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D,
-    U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1E2E-1E2F, U+1E4C-1E4D, U+1EA0-1EA1,
-    U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B,
-    U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044,
-    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FFFD;
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: "Overpass";
-  src: url("/fonts/overpass/Overpass-Variable-latin-ext.woff2") format("woff2-variations");
-  font-weight: 100 900;
+  font-family: "Familjen Grotesk";
+  src: url("/fonts/familjen/familjen-grotesk-latin-ext.woff2") format("woff2");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
-  ascent-override: 95.5%;
-  descent-override: 25.5%;
-  line-gap-override: 0%;
   unicode-range:
-    U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+181, U+186-18A, U+18E-194, U+196-199, U+19D,
-    U+1A0-1A1, U+1A4-1A5, U+1A9, U+1AC-1B4, U+1B7, U+1C0-1F5, U+1F8-21B, U+21E-21F, U+226-233,
-    U+237, U+242-245, U+24B-24C, U+250-254, U+256-257, U+259, U+25B, U+25F-261, U+263, U+265-266,
-    U+268-269, U+26E-26F, U+272, U+279, U+27D-27E, U+283, U+288-28E, U+292, U+294-295, U+29E,
-    U+2A1-2A4, U+2A6-2A7, U+2A9-2AC, U+2B0, U+2B2, U+2B7-2BA, U+2BC, U+2C7, U+2C9, U+2D6, U+2DD,
-    U+2E1-2E3, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326-328,
-    U+32D, U+331, U+1E04-1E05, U+1E0C-1E0F, U+1E12-1E13, U+1E20-1E21, U+1E24-1E25, U+1E2E-1E2F,
-    U+1E36-1E37, U+1E3C-1E3F, U+1E44-1E47, U+1E4A-1E4D, U+1E50-1E53, U+1E62-1E63, U+1E6C-1E71,
-    U+1E80-1E85, U+1E92-1E93, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1-20AB, U+20AD-20BF, U+2113, U+2C64,
-    U+2C6D, U+2C72-2C73, U+A78B-A78D, U+A7AA;
-}
-
-@font-face {
-  font-family: "Overpass";
-  src: url("/fonts/overpass/Overpass-Variable-italic-latin.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-  ascent-override: 95.5%;
-  descent-override: 25.5%;
-  line-gap-override: 0%;
-  unicode-range:
-    U+D, U+20-7E, U+A0-B6, U+B8-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D,
-    U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1E2E-1E2F, U+1E4C-1E4D, U+1EA0-1EA1,
-    U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B,
-    U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044,
-    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FFFD;
-}
-
-@font-face {
-  font-family: "Overpass";
-  src: url("/fonts/overpass/Overpass-Variable-italic-latin-ext.woff2") format("woff2-variations");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-  ascent-override: 95.5%;
-  descent-override: 25.5%;
-  line-gap-override: 0%;
-  unicode-range:
-    U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+181, U+186-18A, U+18E-194, U+196-199, U+19D,
-    U+1A0-1A1, U+1A4-1A5, U+1A9, U+1AC-1B4, U+1B7, U+1C0-1F5, U+1F8-21B, U+21E-21F, U+226-233,
-    U+237, U+242-245, U+24B-24C, U+250-254, U+256-257, U+259, U+25B, U+25F-261, U+263, U+265-266,
-    U+268-269, U+26E-26F, U+272, U+279, U+27D-27E, U+283, U+288-28E, U+292, U+294-295, U+29E,
-    U+2A1-2A4, U+2A6-2A7, U+2A9-2AC, U+2B0, U+2B2, U+2B7-2BA, U+2BC, U+2C7, U+2C9, U+2D6, U+2DD,
-    U+2E1-2E3, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326-328,
-    U+32D, U+331, U+1E04-1E05, U+1E0C-1E0F, U+1E12-1E13, U+1E20-1E21, U+1E24-1E25, U+1E2E-1E2F,
-    U+1E36-1E37, U+1E3C-1E3F, U+1E44-1E47, U+1E4A-1E4D, U+1E50-1E53, U+1E62-1E63, U+1E6C-1E71,
-    U+1E80-1E85, U+1E92-1E93, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1-20AB, U+20AD-20BF, U+2113, U+2C64,
-    U+2C6D, U+2C72-2C73, U+A78B-A78D, U+A7AA;
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @theme inline {
@@ -125,13 +65,13 @@
   --text-body: clamp(1rem, 0.964rem + 0.18vw, 1.0625rem);
   --text-lg: clamp(1.0625rem, 1.03rem + 0.16vw, 1.125rem);
   --text-xl: clamp(1.125rem, 1.08rem + 0.24vw, 1.25rem);
-  --text-2xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
   --text-3xl: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
   --text-4xl: clamp(1.75rem, 1.55rem + 1vw, 2.25rem);
   --text-h1: clamp(1.75rem, 1.55rem + 1vw, 2.25rem);
   --text-h1--line-height: 1.15;
-  --text-h2: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
-  --text-h2--line-height: 1.25;
+  --text-h2: clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem);
+  --text-h2--line-height: 1.05;
   --text-h3: clamp(1.125rem, 1.06rem + 0.35vw, 1.3125rem);
   --text-h3--line-height: 1.35;
 }
@@ -151,20 +91,25 @@
 :root {
   color-scheme: light;
 
-  /* House numbers: the logo's enamel blue (#3871c1) and orange-red (#f14624) on cool white,
-     or on midnight blue in dark mode. The root color scheme selects each pair, and a region can
-     set `color-scheme: dark` to get the dark pairs in light mode (the footer does). */
-  --background: light-dark(#ffffff, #0c1729);
-  --background-wash: light-dark(#eef4fc, #12203a);
-  --surface: light-dark(#ffffff, #12203a);
-  --card: light-dark(#ffffff, #1a2b49);
+  /* One house, day and night: the white wall and blue sky of the daytime house, or the same house
+     after dark. The root color scheme selects each pair, and a region can set `color-scheme: dark`
+     to stay dark in both modes. */
+  --background: light-dark(#ffffff, #0a1836);
+  --background-wash: light-dark(#eaf3fc, #0f2148);
+  --surface: light-dark(#ffffff, #0e1f44);
+  --card: light-dark(#ffffff, #152a55);
   --foreground: light-dark(#22304a, #dbe5f5);
-  --heading: light-dark(#0f1f3d, #f4f8ff);
-  --muted: light-dark(#e4ecf8, #223757);
+  --heading: light-dark(#0d1f3c, #f3f7ff);
+  --muted: light-dark(#e0edf9, #1c3465);
   --muted-foreground: light-dark(#50607c, #a5b7d4);
-  --border: light-dark(#cfdcee, #2b3f61);
-  --border-strong: light-dark(#7f93b5, #5f79a6);
-  --footer: #122a52;
+  --border: light-dark(#c9dbee, #2a4377);
+  --border-strong: light-dark(#7f93b5, #6682b5);
+  --footer: var(--sky);
+
+  /* The sky over the house, sampled from the two pictures so the page runs on into them. */
+  --sky-left: light-dark(#82b6e8, #042863);
+  --sky: light-dark(#8fbfed, #0a3579);
+  --sky-right: light-dark(#95c4f0, #0d3276);
   --primary: light-dark(#2459a6, #8fbaf7);
   --primary-soft: light-dark(#dce8f9, #1d3963);
   --rule: var(--border);
@@ -184,7 +129,8 @@
   /* The front door. `--door` is the logo's exact orange-red, for shapes and large numerals;
      `--signal` is a shade deeper so small white text passes AA on it; `--signal-ink` is text. */
   --door: #f14624;
-  --signal: #d23413;
+  --signal: #cb3010;
+  --signal-hover: #a5250a;
   --signal-ink: light-dark(#c02e0f, #ff8d70);
   --accent: var(--signal);
 
@@ -199,7 +145,7 @@
   --elev-md: 0 6px 20px oklch(0.3 0.06 257 / 10%);
   --elev-lg: 0 10px 30px oklch(0.3 0.06 257 / 16%);
 
-  --font-sans: Overpass, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Familjen Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-sans);
   --font-logo: var(--font-sans);
   --font-mono: var(--font-sans);
@@ -210,10 +156,26 @@
 
   /* Page container width. Drives the `max-w-site` utility used by the header,
      footer, and every page section. */
-  --container-site: 83rem;
+  --container-site: 90rem;
+  /* The page's side margin, the same as the header's. A full-width section pads itself by --edge to
+     line its content up with the header. cqw measures the section's container without the scrollbar. */
+  --pad: 1.25rem;
+  --edge: max(var(--pad), calc((100cqw - var(--container-site)) / 2 + var(--pad)));
 
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.32, 0.44, 1);
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --pad: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --pad: 2.5rem;
+  }
 }
 
 :root[data-theme="dark"] {
@@ -372,32 +334,26 @@ video {
   text-wrap: pretty;
 }
 
-/* Enamel house-number plate: logo blue, a white line inside the edge and two fixing screws.
-   `--plate` sets the size; `.is-here` is the orange-red "you are here" plate. */
+/* House number: a blue circle with the figure in white. `--plate` sets the size; `.is-here`
+   is the orange-red "you are here" number. */
 .plate {
-  --plate: 3.5rem;
-  position: relative;
+  --plate: 2.75rem;
   display: inline-grid;
   flex: none;
   place-items: center;
   width: var(--plate);
-  aspect-ratio: 1 / 1.12;
-  background:
-    radial-gradient(circle at 50% 13%, #fff 0 3%, transparent 3.6%),
-    radial-gradient(circle at 50% 87%, #fff 0 3%, transparent 3.6%),
-    var(--brand);
-  box-shadow: inset 0 0 0 calc(var(--plate) * 0.045) var(--brand), inset 0 0 0 calc(var(--plate) * 0.075) #fff;
+  aspect-ratio: 1;
+  border-radius: 50% !important;
+  background: var(--brand);
   color: #fff;
-  font-size: calc(var(--plate) * 0.56);
-  font-weight: 800;
-  font-variant-numeric: lining-nums tabular-nums;
-  letter-spacing: -0.03em;
+  font-size: calc(var(--plate) * 0.5);
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
   line-height: 1;
 }
 
 .is-here > .plate {
-  background-color: var(--door);
-  box-shadow: inset 0 0 0 calc(var(--plate) * 0.045) var(--door), inset 0 0 0 calc(var(--plate) * 0.075) #fff;
+  background: var(--signal);
 }
 
 /* ==========================================================================
@@ -405,117 +361,81 @@ video {
    ========================================================================== */
 
 .eyebrow {
-  font-size: 0.8125rem;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
   line-height: 1.4;
-  text-transform: uppercase;
 }
 
-/* Category label. The tint is mixed from the accent the label already carries,
-   so a new section colour needs no matching background token. */
+/* Category label. */
 .category-chip {
-  display: inline-flex;
-  align-items: center;
   align-self: flex-start;
-  padding: 0.125rem 0.5rem;
-  border-radius: 8px;
-  background: var(--primary-soft);
   color: var(--primary);
-  font-size: 0.75rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.5;
-  transition: background-color 200ms var(--ease-out);
 }
 
 .category-chip-on-image {
-  background: var(--ink);
-  color: oklch(1 0 0);
+  color: #fff;
 }
 
-a:hover .category-chip:not(.category-chip-on-image) {
-  background: color-mix(in srgb, var(--primary) 18%, transparent);
-}
 
-/* A section rule the label sits flush on, rather than floating above. It is a
-   soft grey rather than the text colour, so it separates without competing
-   with the headline sitting on it. */
-.rule-top {
-  border-top: 0;
-}
 
-/* Hairlines between grid columns, the way a newspaper sets them. The rule is
-   painted in the middle of the gutter by a pseudo-element rather than as a
-   border on the cell, so every column keeps the same content width and the
-   grid still lines up with the block above it. Grids using these classes are
-   set with `gap-x-8`, which is where the -1rem offset comes from.
-
-   The suffix names the column count at each breakpoint, because the first cell
-   in each row is the one that has to clear its rule. Below `md` every one of
-   these grids is a single column, so no rule is drawn. */
-:is(.col-rules-2, .col-rules-3, .col-rules-2-4) > * {
-  position: relative;
-}
-
-@media (min-width: 768px) {
-  :is(.col-rules-2, .col-rules-3, .col-rules-2-4) > *::after {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -1rem;
-    width: 1px;
-    content: "";
-    background: var(--border);
-  }
-
-  :is(.col-rules-2, .col-rules-2-4) > *:nth-child(2n + 1)::after,
-  .col-rules-3 > *:nth-child(3n + 1)::after {
-    content: none;
-  }
-}
-
-@media (min-width: 1024px) {
-  .col-rules-2-4 > *:nth-child(2n + 1)::after {
-    content: "";
-  }
-
-  .col-rules-2-4 > *:nth-child(4n + 1)::after {
-    content: none;
-  }
+/* Controls. What you press is round; pictures and panels keep their square corners. The door's red
+   is for the one main action, a pale pill for the rest. */
+.button-primary,
+.ph-btn.ph-btn.is-primary {
+  border: 0;
+  border-radius: 999px !important;
+  background: var(--signal);
+  color: #fff;
+  font-weight: 700;
+  transition: background-color 180ms var(--ease-out);
 }
 
 .button-primary {
-  border: 1px solid var(--brand);
-  border-radius: 8px;
-  background: var(--brand);
-  color: var(--primary-foreground);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.5rem 1.5rem;
+}
+
+.button-primary:is(:hover, :focus-visible),
+.ph-btn.ph-btn.is-primary:hover {
+  background: var(--signal-hover);
+  color: #fff;
+}
+
+.button-quiet,
+.pill {
+  border: 0;
+  border-radius: 999px !important;
+  background: var(--muted);
+  color: var(--heading);
   font-weight: 600;
   transition:
-    background-color 200ms,
-    border-color 200ms;
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
 }
 
-.button-primary:hover,
-.button-primary:focus-visible {
-  border-color: var(--brand-hover);
-  background: var(--brand-hover);
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.15rem;
+  line-height: 1.2;
 }
 
-.button-quiet {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--foreground);
-  font-weight: 600;
-  transition:
-    border-color 200ms,
-    color 200ms;
+.button-quiet:is(:hover, :focus-visible),
+.pill:is(:hover, [aria-current="page"], [aria-pressed="true"]) {
+  background: var(--heading);
+  color: var(--background);
 }
 
-.button-quiet:hover,
-.button-quiet:focus-visible {
-  border-color: var(--primary);
-  color: var(--primary);
+.round {
+  border-radius: 999px !important;
 }
 
 /* A plain text link: it changes colour on hover, nothing else. */
@@ -545,6 +465,17 @@ a:hover .category-chip:not(.category-chip-on-image) {
 .site-search-result img,
 .search-page-result img {
   border-radius: 8px;
+}
+
+/* Store photos sit on white, so they multiply into the light plate, which stays light after dark. */
+.story-frame.is-product {
+  background: var(--photo-plate);
+  color: var(--photo-plate-ink);
+  isolation: isolate;
+}
+
+.story-frame.is-product img {
+  mix-blend-mode: multiply;
 }
 
 .story-frame img {
@@ -587,18 +518,18 @@ a:hover .category-chip:not(.category-chip-on-image) {
 .icon-button {
   display: inline-grid;
   place-items: center;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  color: var(--muted-foreground);
+  border-radius: 50% !important;
+  background: var(--muted);
+  color: var(--heading);
   transition:
-    border-color 200ms,
-    color 200ms;
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
 }
 
 .icon-button:hover,
 .icon-button:focus-visible {
-  border-color: var(--primary);
-  color: var(--primary);
+  background: var(--heading);
+  color: var(--background);
 }
 
 /* ==========================================================================
@@ -695,8 +626,13 @@ a:hover .category-chip:not(.category-chip-on-image) {
   transform: translateY(-100%);
 }
 
-.site-topbar.is-detached {
+.site-topbar.is-detached:not(.is-hidden) {
   box-shadow: var(--elev-md);
+}
+
+/* On the homepage the header sits in the sky until the page scrolls or a menu opens. */
+.site-topbar.is-overlay:not(.is-detached):not(:has(.mega-group.is-open)) {
+  background: transparent;
 }
 
 .site-topbar:focus-within,
@@ -725,9 +661,9 @@ html.has-open-search .site-topbar {
   align-items: center;
   gap: 0.6rem;
   border: 1px solid var(--border-strong);
-  border-radius: 8px;
+  border-radius: 999px !important;
   background: var(--surface);
-  padding: 0 0.75rem;
+  padding: 0 1.1rem;
   color: var(--foreground);
 }
 
@@ -762,9 +698,9 @@ html.has-open-search .site-topbar {
   height: 2.5rem;
   place-items: center;
   border: 0;
-  border-radius: 8px;
+  border-radius: 50% !important;
   background: transparent;
-  color: var(--muted-foreground);
+  color: var(--heading);
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -779,15 +715,15 @@ html.has-open-search .site-topbar {
   color: var(--foreground);
 }
 
-/* Primary navigation: semibold 15px links that pick up a soft grey pill on hover. */
+/* Primary navigation: semibold links in round labels, like the ones on the house. */
 .nav-link {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  border-radius: 8px;
+  border-radius: 999px !important;
   padding: 0.625rem 0.75rem;
-  color: color-mix(in srgb, var(--foreground) 80%, var(--muted-foreground));
-  font-size: 0.9375rem;
+  color: var(--heading);
+  font-size: 1rem;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -799,13 +735,15 @@ html.has-open-search .site-topbar {
 .nav-link:hover,
 .nav-link:focus-visible,
 .nav-group:hover > .nav-link {
-  background: var(--muted);
-  color: var(--foreground);
+  background: light-dark(#0d1f3c, #ffe3b0);
+  color: light-dark(#fff, #0d1f3c);
 }
 
 .nav-link[aria-current="page"],
 .nav-link.is-current {
-  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
 }
 
 .nav-menu {
@@ -871,8 +809,8 @@ html.has-open-search .site-topbar {
 }
 
 .mega-group.is-open > .nav-link {
-  background: var(--muted);
-  color: var(--foreground);
+  background: light-dark(#0d1f3c, #ffe3b0);
+  color: light-dark(#fff, #0d1f3c);
 }
 
 .mega {
@@ -1248,7 +1186,8 @@ html.has-open-search .site-topbar {
 }
 
 .mm-links a {
-  padding: 0.5rem 0.85rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px !important;
   border: 1px solid var(--border);
   color: var(--foreground);
   font-size: 0.875rem;
@@ -1305,7 +1244,7 @@ html.has-open-search .site-topbar {
   width: min(42rem, 100%);
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 1.25rem !important;
   background: var(--surface);
   box-shadow: var(--elev-lg);
 }
@@ -1356,8 +1295,6 @@ html.has-open-search .site-topbar {
   padding: 0.75rem 1rem;
   font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--muted-foreground);
 }
 
@@ -1372,8 +1309,9 @@ html.has-open-search .site-topbar {
 
 .site-search-result {
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr);
-  gap: 0.85rem;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
   border-bottom: 1px solid var(--border);
   padding: 0.85rem 1rem;
   text-decoration: none;
@@ -1389,16 +1327,17 @@ html.has-open-search .site-topbar {
   background: var(--muted);
 }
 
+/* Covers keep their products on the right, so the crop holds that side. */
 .site-search-result img {
-  aspect-ratio: 1;
-  width: 4rem;
+  aspect-ratio: 3 / 2;
+  width: 6rem;
   height: 4rem;
   object-fit: cover;
+  object-position: right center;
 }
 
 .site-search-result strong {
   display: block;
-  margin-top: 0.2rem;
   color: var(--foreground);
   font-size: 1rem;
   font-weight: 700;
@@ -1421,14 +1360,19 @@ html.has-open-search .site-topbar {
 
 .search-page-result {
   display: grid;
-  gap: 1rem;
-  border-top: 1px solid var(--border);
-  padding-top: 1.25rem;
+  align-items: center;
+  gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
   text-decoration: none;
 }
 
+@media (min-width: 640px) {
+  .search-page-result {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 46rem);
+  }
+}
+
 .search-page-result .story-frame img {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   width: 100%;
   height: auto;
   object-fit: cover;
@@ -1469,57 +1413,80 @@ html.has-open-search .site-topbar {
   font-size: 0.8125rem;
 }
 
-/* The mode switch is a light switch on the wall: an enamel plate like the house numbers, two screws and a rocker.
-   Up is light, down is dark; the pressed half is lit. */
+/* The mode switch turns day into night: the sun sets and the moon comes up on a strip of sky. */
 .theme-toggle {
   display: inline-grid;
-  width: 2.75rem;
   height: 2.75rem;
   flex: none;
   place-items: center;
   border: 0;
   background: transparent;
-  padding: 0;
+  padding: 0 0.25rem;
   cursor: pointer;
 }
 
-.theme-plate {
+.theme-sky {
+  position: relative;
+  display: block;
+  width: 3.75rem;
+  height: 2rem;
+  border: 2px solid var(--heading);
+  border-radius: 999px !important;
+  background: light-dark(#fff, #0d1f3c);
+}
+
+.theme-orb {
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
   display: grid;
-  width: 1.75rem;
-  height: 2.75rem;
   place-items: center;
-  border: 1px solid var(--border-strong);
-  background:
-    radial-gradient(circle at 50% 0.19rem, var(--border-strong) 0 1.2px, transparent 1.7px),
-    radial-gradient(circle at 50% calc(100% - 0.19rem), var(--border-strong) 0 1.2px, transparent 1.7px),
-    var(--surface);
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50% !important;
+  background: light-dark(#0d1f3c, #ffe3b0);
+  color: light-dark(#fff, #0d1f3c);
 }
 
-.theme-rocker {
-  display: grid;
-  grid-template-rows: repeat(2, 1rem);
-  width: 1.25rem;
-  background: var(--muted);
-  color: var(--muted-foreground);
-}
-
-.theme-rocker svg {
-  width: 100%;
+.theme-orb svg {
+  grid-area: 1 / 1;
+  width: 1rem;
   height: 1rem;
-  padding: 0.1rem 0;
 }
 
-.theme-toggle[aria-checked="false"] .theme-icon-sun,
-.theme-toggle[aria-checked="true"] .theme-icon-moon {
-  background: var(--brand);
-  color: #fff;
+.theme-toggle[aria-checked="true"] .theme-orb {
+  translate: 1.75rem;
 }
 
-.theme-toggle:hover .theme-plate { border-color: var(--primary); }
-.theme-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.theme-toggle[aria-checked="false"] .theme-icon-moon,
+.theme-toggle[aria-checked="true"] .theme-icon-sun {
+  opacity: 0;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--heading);
+  outline-offset: 2px;
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .theme-rocker svg { transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+  .theme-orb {
+    transition: translate 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Dusk falls slowly enough to watch the windows light up. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 700ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 html.has-open-menu,
@@ -1813,24 +1780,21 @@ img[data-cover-heading] {
 .nh-lockup[data-tone="light"] { color: oklch(0.2 0.035 257); }
 .nh-lockup-lead,
 .nh-lockup-sub {
-  font-size: clamp(0.5625rem, 2.4cqi, 0.75rem);
+  font-size: clamp(0.75rem, 3.2cqi, 0.9375rem);
   font-weight: 600;
-  letter-spacing: 0.09em;
   line-height: 1.3;
-  text-transform: uppercase;
 }
 .nh-lockup-head {
   margin: 0.35em 0 0.45em;
   font-family: var(--font-display);
   font-size: clamp(1rem, 6.4cqi, 1.875rem);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.03em;
   line-height: 1;
-  text-transform: uppercase;
   text-wrap: balance;
 }
-.nh-lockup-head span { display: block; font-weight: 300; }
-.nh-lockup-head strong { display: block; font-weight: 800; }
-.nh-lockup-sub { font-weight: 500; letter-spacing: 0.06em; white-space: nowrap; opacity: 0.9; }
+.nh-lockup-head span { display: block; font-weight: 500; }
+.nh-lockup-head strong { display: block; font-weight: 700; }
+.nh-lockup-sub { font-weight: 500; white-space: nowrap; opacity: 0.9; }
 /* Narrow cards keep the lead-in and headline only. */
 @container (max-width: 260px) {
   .nh-lockup-sub { display: none; }
@@ -1840,7 +1804,115 @@ img[data-cover-heading] {
   .nh-lockup { display: none; }
 }
 
-/* ── Page hero (all-products, articles): two-line h1, dek, status line, numbered steps, actions ── */
+/* ── The opening of a page: the sky under the transparent header (PageSky.astro) ── */
+.page-sky {
+  /* Words on the sky take the heading ink: the muted tones are mixed for white walls. */
+  --sky-ink: var(--heading);
+  position: relative;
+  margin-top: calc(-1 * var(--header-height));
+  padding-top: var(--header-height);
+  padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  container-type: inline-size;
+  background: linear-gradient(90deg, var(--sky-left), var(--sky) 50%, var(--sky-right));
+  color: var(--sky-ink);
+}
+
+.page-sky > :not(.page-sky-scene, .article-fg-cover-figure) {
+  --foreground: var(--sky-ink);
+  --muted-foreground: var(--sky-ink);
+  --primary: var(--sky-ink);
+  --border: color-mix(in srgb, var(--sky-ink) 24%, transparent);
+  --border-strong: color-mix(in srgb, var(--sky-ink) 55%, transparent);
+  position: relative;
+  z-index: 1;
+}
+
+body:has(.page-sky) .site-topbar:not(.is-detached):not(:has(.mega-group.is-open)) {
+  background: transparent;
+}
+
+.page-sky h1 {
+  color: var(--sky-ink);
+  font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.page-sky h1.product-title {
+  font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.page-sky .button-quiet,
+.page-sky .ph-btn:not(.is-primary),
+.page-sky .pill {
+  background: light-dark(#fff, #0d1f3c);
+  color: var(--sky-ink);
+}
+
+/* On the white box itself the pale pill is back. */
+.page-sky .buy-box .pill {
+  background: var(--muted);
+}
+
+.page-sky .button-quiet:hover,
+.page-sky .ph-btn:not(.is-primary):hover,
+.page-sky .pill:hover,
+.page-sky .buy-box :is(.pill:hover, a:hover .pill) {
+  background: light-dark(#0d1f3c, #ffe3b0);
+  color: light-dark(#fff, #0d1f3c);
+}
+
+/* The mode picks the picture; the hidden one is lazy, so it is never downloaded. */
+.page-sky-scene .by-night,
+:root[data-theme="dark"] .page-sky-scene .by-day {
+  display: none;
+}
+
+:root[data-theme="dark"] .page-sky-scene .by-night {
+  display: block;
+}
+
+.page-sky.has-scene {
+  padding-bottom: 0;
+}
+
+.page-sky-scene {
+  margin-top: 2.5rem;
+}
+
+.page-sky-scene img {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+  .page-sky.has-scene {
+    min-height: 34rem;
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .page-sky.has-scene > :not(.page-sky-scene) {
+    padding-right: min(50cqw, 45rem);
+  }
+
+  .page-sky-scene {
+    position: absolute;
+    inset: var(--header-height) 0 0 auto;
+    width: 46cqw;
+    margin: 0;
+  }
+
+  .page-sky-scene img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
 .ph-grid {
   display: grid;
   gap: 2.5rem;
@@ -1854,49 +1926,35 @@ img[data-cover-heading] {
   }
 }
 
-.ph-h1 {
-  font-family: var(--font-display);
-  font-size: 2.3rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  text-wrap: balance;
-}
-
 .ph-h1 span {
   display: block;
-  color: var(--primary);
 }
 
 .ph-dek {
   max-width: 36rem;
   margin-top: 1.25rem;
-  color: var(--muted-foreground);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: 1.125rem;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
 .ph-checked {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   margin-top: 1.25rem;
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--border);
-  color: var(--muted-foreground);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
 .ph-checked-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  background: oklch(0.62 0.16 150);
-  box-shadow: 0 0 0 3px oklch(0.62 0.16 150 / 0.18);
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50% !important;
+  background: light-dark(#0d1f3c, #ffe3b0);
 }
 
-/* Three steps on one dashed line: square numbers, the line runs between them. */
+/* Three steps on one line: the line runs between the numbers. */
 .ph-steps {
   display: grid;
   grid-template-columns: repeat(var(--ph-steps, 3), minmax(0, 1fr));
@@ -1910,8 +1968,8 @@ img[data-cover-heading] {
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  font-size: 0.8125rem;
-  line-height: 1.4;
+  font-size: 0.9375rem;
+  line-height: 1.35;
 }
 
 .ph-steps li:not(:last-child)::after {
@@ -1919,18 +1977,18 @@ img[data-cover-heading] {
   top: 1.25rem;
   left: 2.75rem;
   right: -0.75rem;
-  border-top: 1px dashed color-mix(in oklch, var(--primary) 55%, transparent);
+  border-top: 1px solid var(--border-strong);
   content: "";
 }
 
 .ph-step-no {
-  --plate: 2.25rem;
+  --plate: 2.5rem;
   margin-bottom: 0.6rem;
 }
 
 .ph-steps strong {
   color: var(--foreground);
-  font-size: 0.9375rem;
+  font-size: 1.125rem;
   font-weight: 700;
 }
 
@@ -1949,31 +2007,19 @@ img[data-cover-heading] {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 2.875rem;
-  padding: 0 1.25rem;
-  border: 1px solid var(--border);
-  background: var(--background);
-  color: var(--foreground);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  transition: background-color 150ms, border-color 150ms, color 150ms;
+  min-height: 3.25rem;
+  padding: 0.5rem 1.6rem;
+  border-radius: 999px !important;
+  background: var(--muted);
+  color: var(--heading);
+  font-weight: 700;
+  transition:
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
 }
 
-.ph-btn:hover {
-  border-color: var(--foreground);
-}
 
-.ph-btn.is-primary {
-  border-color: var(--brand);
-  background: var(--brand);
-  color: #fff;
-}
 
-.ph-btn.is-primary:hover {
-  border-color: var(--brand-hover);
-  background: var(--brand-hover);
-  color: #fff;
-}
 
 .ph-btn svg {
   width: 1rem;
@@ -2009,4 +2055,31 @@ img[data-cover-heading] {
   .ph-steps[style*="--ph-steps: 4"] li:nth-child(2n)::after {
     display: none;
   }
+}
+
+/* A main section heading, the same size on every page type. */
+.section-title {
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Tick boxes follow the theme: the browser's own stay white after dark. */
+main input[type="checkbox"] {
+  flex: none;
+  appearance: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  border: 1.5px solid var(--border-strong);
+  background: var(--background) center / 0.8rem no-repeat;
+  cursor: pointer;
+}
+
+main input[type="checkbox"]:checked {
+  border-color: var(--brand);
+  background-color: var(--brand);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.5 3.5L13 4.5'/%3E%3C/svg%3E");
 }

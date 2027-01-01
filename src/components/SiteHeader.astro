@@ -17,9 +17,11 @@ import {
 
 interface Props {
   posts: Post[];
+  /** Sit transparent over the top of the page (the homepage sky) until it scrolls. */
+  overlay?: boolean;
 }
 
-const { posts } = Astro.props;
+const { posts, overlay = false } = Astro.props;
 const trending = getTrending(posts, 6);
 const currentPath = Astro.url.pathname;
 
@@ -43,7 +45,10 @@ const directLinks = [
 ].map((l) => ({ ...l, current: currentPath.startsWith(l.href) }));
 ---
 
-<header class="site-topbar sticky top-0 z-40 border-b border-border bg-surface" data-site-topbar>
+<header
+  class:list={["site-topbar sticky top-0 z-40 bg-surface", overlay && "is-overlay"]}
+  data-site-topbar
+>
   <div
     class="site-header-main mx-auto flex h-20 max-w-site items-center justify-between gap-4 px-5 sm:px-6 lg:px-10"
   >
@@ -205,8 +210,8 @@ const directLinks = [
         aria-label="Dark mode"
         aria-checked="false"
       >
-        <span class="theme-plate" aria-hidden="true">
-          <span class="theme-rocker">
+        <span class="theme-sky" aria-hidden="true">
+          <span class="theme-orb">
             <Icon name="sun" class="theme-icon-sun" />
             <Icon name="moon" class="theme-icon-moon" />
           </span>
@@ -243,7 +248,7 @@ const directLinks = [
     aria-labelledby="site-search-dialog-title"
   >
     <div class="flex items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-5">
-      <p id="site-search-dialog-title" class="eyebrow text-muted-foreground">
+      <p id="site-search-dialog-title" class="font-bold text-heading">
         Search {siteConfig.name}
       </p>
       <button
@@ -291,10 +296,11 @@ const directLinks = [
     <div class="flex items-center justify-between gap-6">
       <a
         href="/"
-        class="font-logo text-2xl leading-none font-black tracking-tight"
+        class="inline-flex items-center"
         aria-label={`${siteConfig.name} home`}
       >
-        {siteConfig.name}
+        <img src="/logo.png" alt={siteConfig.name} width="290" height="100" class="logo-light h-10 w-auto" />
+        <img src="/logo-dark.png" alt="" width="290" height="100" class="logo-dark h-10 w-auto" />
       </a>
       <button
         type="button"
@@ -361,7 +367,7 @@ const directLinks = [
       </div>
       <div class="mobile-menu-trending" data-drag-scroll>
         {
-          trending.map((post, index) => (
+          trending.map((post) => (
             <a href={postHref(post)} class="story-tile mobile-menu-trending-card group shrink-0">
               <Image
                 src={post.data.cover.src} data-cover-heading={post.data.cover.heading ? "" : undefined} position={post.data.cover.heading ? "right" : undefined}
@@ -373,8 +379,7 @@ const directLinks = [
                 class="aspect-[16/10] w-full object-cover"
               />
               <span class="block p-3">
-                <span class="eyebrow text-primary">{String(index + 1).padStart(2, "0")}</span>
-                <span class="story-headline mt-1.5 block font-display text-base leading-snug font-bold text-balance">
+                <span class="story-headline block font-display text-base leading-snug font-bold text-balance">
                   {post.data.title}
                 </span>
               </span>
@@ -715,9 +720,8 @@ const directLinks = [
                 <a href="${escapeHtml(post.href)}" class="site-search-result">
                   <img src="${escapeHtml(post.image.src)}" alt="${escapeHtml(post.image.alt)}" width="96" height="96" loading="lazy" />
                   <span>
-                    <span class="site-search-result-category">${escapeHtml(post.category)}</span>
                     <strong>${escapeHtml(post.title)}</strong>
-                    <small>${escapeHtml(post.dateLabel)} / ${escapeHtml(post.readMinutes)} min</small>
+                    <small>${escapeHtml(post.category)} / ${escapeHtml(post.dateLabel)} / ${escapeHtml(post.readMinutes)} min</small>
                   </span>
                 </a>
               `,

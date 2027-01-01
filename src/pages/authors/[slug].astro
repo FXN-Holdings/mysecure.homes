@@ -1,4 +1,6 @@
 ---
+import PageSky from "@/components/PageSky.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { getCollection } from "astro:content";
 import PostCard from "@/components/PostCard.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
@@ -55,12 +57,14 @@ const structuredData = {
 <BaseLayout title={title} description={description} structuredData={structuredData}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-site px-6 pt-12 lg:px-10">
+    <PageSky>
+    <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "Authors", href: "/authors" }, { title: author.name }]} />
+    <section class="mx-auto max-w-site px-5 pt-6 sm:px-6 lg:px-10">
       <div
-        class="grid gap-6 border-b border-border pb-8 md:grid-cols-[auto_minmax(0,1fr)] md:items-start"
+        class="grid gap-6 md:grid-cols-[auto_minmax(0,1fr)] md:items-start"
       >
         <div
-          class="grid h-24 w-24 place-items-center overflow-hidden rounded-lg bg-brand font-display text-4xl font-bold text-primary-foreground md:h-32 md:w-32 md:text-5xl"
+          class="grid h-24 w-24 place-items-center round overflow-hidden bg-brand font-display text-4xl font-bold text-primary-foreground md:h-32 md:w-32 md:text-5xl"
           aria-hidden={!author.avatarUrl}
         >
           {
@@ -79,20 +83,20 @@ const structuredData = {
           }
         </div>
         <div>
-          <p class="eyebrow text-primary">Author</p>
           <h1 class="mt-2 font-display text-h1 font-bold">
             {author.name}
           </h1>
           <p class="mt-2 font-medium text-primary">{author.role}</p>
           <p class="mt-4 max-w-3xl text-pretty text-muted-foreground">{author.description}</p>
-          <p class="eyebrow mt-5 text-muted-foreground">
+          <p class="mt-5 font-bold">
             {storyCountLabel}
           </p>
         </div>
       </div>
     </section>
+    </PageSky>
 
-    <section class="mx-auto max-w-site px-6 pt-10 lg:px-10">
+    <section class="mx-auto max-w-site px-5 pt-10 sm:px-6 lg:px-10">
       <div class="mb-6 flex items-end justify-between gap-4">
         <h2 class="font-display text-h2 font-bold tracking-tight">
           Latest by {author.name}
@@ -101,7 +105,7 @@ const structuredData = {
           >All authors</a
         >
       </div>
-      <div class="grid-cards col-rules-3 grid gap-x-8 gap-y-10 md:grid-cols-3">
+      <div class="grid-cards grid gap-x-8 gap-y-10 md:grid-cols-3">
         {author.posts.map((post, index) => <PostCard post={post} priority={index === 0} eager={index < 3} />)}
       </div>
       <h3 class="mt-10 mb-3 font-display text-lg font-bold">Which topics does {author.name} cover?</h3>

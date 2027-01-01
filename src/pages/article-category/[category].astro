@@ -1,4 +1,5 @@
 ---
+import PageSky from "@/components/PageSky.astro";
 import { getCollection, render } from "astro:content";
 import { Image } from "astro:assets";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
@@ -157,10 +158,11 @@ const closestTopic = hub.closest?.topic;
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
+    <PageSky scene={cat}>
     <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "All Topics", href: "/articles" }, { title: cat }]} />
-    <section class="mx-auto max-w-site px-6 lg:px-10">
+    <section class="mx-auto max-w-site px-5 sm:px-6 lg:px-10">
       <div
-        class="hub-head mt-6 grid gap-10 border-b border-border pb-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16"
+        class="hub-head pt-6"
       >
         <div class="min-w-0">
           <h1 class="font-display text-h1 font-bold tracking-tight text-balance">{cat}</h1>
@@ -193,23 +195,23 @@ const closestTopic = hub.closest?.topic;
 
         {
           shop.length > 0 && (
-            <aside aria-labelledby="hub-shop-heading" class="hub-shop self-start">
-              <h2 id="hub-shop-heading" class="text-[0.9375rem] font-semibold text-foreground">
+            <aside aria-labelledby="hub-shop-heading" class="mt-7">
+              <h2 id="hub-shop-heading" class="text-xl font-bold">
                 Compare prices
               </h2>
-              <p class="mt-1 text-[0.875rem] leading-snug text-muted-foreground">
+              <p class="mt-1">
                 Current prices from Amazon, Walmart, eBay and more.
               </p>
-              <ul class="mt-3">
+              <ul class="mt-4 flex flex-wrap gap-2.5">
                 {shop.map((entry) => (
                   <li>
-                    <a href={entry.href} class="hub-shop-link group">
-                      <span class="font-medium text-foreground group-hover:text-primary">
+                    <a href={entry.href} class="pill group">
+                      <span>
                         {entry.title}
                       </span>
-                      <span class="hub-shop-count">{plural(entry.count, "product")}</span>
+                      <span class="font-normal">{plural(entry.count, "product")}</span>
                       <span
-                        class="icon size-4 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary"
+                        class="icon size-4 transition group-hover:translate-x-0.5"
                         style="--icon: url('/icons/arrow-right.svg')"
                         aria-hidden="true"
                       />
@@ -222,19 +224,20 @@ const closestTopic = hub.closest?.topic;
         }
       </div>
     </section>
+    </PageSky>
 
-    <nav class="mx-auto max-w-site px-6 pt-8 lg:px-10" aria-label="Topics">
+    <nav class="mx-auto max-w-site px-5 pt-8 sm:px-6 lg:px-10" aria-label="Topics">
       <TopicTiles topics={topics} current={cat} />
     </nav>
 
     {
       hub.intro && (
         <section
-          class="mx-auto max-w-site px-6 pt-14 lg:px-10"
+          class="mx-auto max-w-site px-5 pt-14 sm:px-6 lg:px-10"
           aria-labelledby="hub-overview-heading"
         >
           <div class="grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16">
-            <h2 id="hub-overview-heading" class="font-display text-h3 font-bold">
+            <h2 id="hub-overview-heading" class="font-display section-title">
               Overview
             </h2>
             <div class="hub-intro">
@@ -250,13 +253,13 @@ const closestTopic = hub.closest?.topic;
     {
       guides.length > 0 && (
         <section
-          class="mx-auto max-w-site px-6 pt-14 lg:px-10"
+          class="mx-auto max-w-site px-5 pt-14 sm:px-6 lg:px-10"
           aria-labelledby="hub-guides-heading"
           data-question-finder
         >
           <div class="grid gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16">
             <div>
-              <h2 id="hub-guides-heading" class="font-display text-h3 font-bold">
+              <h2 id="hub-guides-heading" class="font-display section-title">
                 {isEmpty ? "Guides that cover it" : "Guides"}
               </h2>
               {questionCount > 0 && (
@@ -477,28 +480,6 @@ const closestTopic = hub.closest?.topic;
     font-variant-numeric: tabular-nums;
   }
 
-  /* Compare prices: a quiet list, framed by one hairline above rather than a box. */
-  .hub-shop {
-    border-top: 2px solid var(--foreground);
-    padding-top: 0.875rem;
-  }
-
-  .hub-shop-link {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.7rem 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.9375rem;
-  }
-
-  .hub-shop-count {
-    color: var(--muted-foreground);
-    font-size: 0.8125rem;
-    font-variant-numeric: tabular-nums;
-  }
-
   /* Topic switcher: one scrollable row on small screens, wrapping on wide ones. */
   /* Topic index: square tiles on a hairline grid. Each carries its category's icon on a tint
      of that category's colour (--th hue, --tc chroma), the name and a guide count; the current
@@ -561,9 +542,9 @@ const closestTopic = hub.closest?.topic;
     align-items: center;
     gap: 0.6rem;
     max-width: 32rem;
-    padding: 0 0.9rem;
+    padding: 0 1.1rem;
     border: 1px solid var(--border-strong);
-    border-radius: 999px;
+    border-radius: 999px !important;
     background: var(--surface);
     transition: border-color 160ms var(--ease-out);
   }

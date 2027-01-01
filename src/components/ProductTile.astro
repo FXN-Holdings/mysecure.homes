@@ -21,21 +21,22 @@ const {
   eager = false,
 } = Astro.props;
 
+const details = [brand_name, category_name].filter(Boolean).join(", ");
 const usd = (n: number) => `$${n.toFixed(2)}`;
 ---
 
 <a href={`/products/${slug}`} class="story-tile flex h-full flex-col">
-  <div class="story-frame flex aspect-square items-center justify-center">
+  <div class="story-frame is-product flex aspect-square items-center justify-center">
     {
       image_url ? (
         <img
           src={productImage(image_url, 500)}
           srcset={productSrcset(image_url, [320, 500, 800])}
-          sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw"
+          sizes="(min-width: 1024px) 300px, 45vw"
           alt={title}
           width="1200"
           height="1200"
-          class="h-full w-full object-contain p-4"
+          class="h-full w-full object-contain p-3 sm:p-5"
           loading={eager ? "eager" : "lazy"}
           decoding="async"
         />
@@ -45,16 +46,15 @@ const usd = (n: number) => `$${n.toFixed(2)}`;
     }
   </div>
   <div class="flex flex-1 flex-col pt-3.5">
-    {category_name && <p class="eyebrow text-muted-foreground">{category_name}</p>}
     <p
-      class="story-headline mt-2 line-clamp-2 flex-1 text-pretty font-display text-base leading-snug font-bold"
+      class="story-headline line-clamp-2 text-pretty font-display text-base leading-snug font-bold"
     >
       {title}
     </p>
-    {brand_name && <p class="mt-1 text-xs text-muted-foreground">{brand_name}</p>}
+    {details && <p class="mt-1 text-sm text-muted-foreground">{details}</p>}
     {
       min_price != null && (
-        <p class="mt-2 text-sm font-semibold text-primary">From {usd(min_price)}</p>
+        <p class="mt-auto pt-2 font-bold text-heading">From {usd(min_price)}</p>
       )
     }
   </div>

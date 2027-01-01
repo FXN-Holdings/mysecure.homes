@@ -7,7 +7,6 @@ import {
   categories,
   categoryIconPath,
   categorySlug,
-  categoryTone,
   formatDate,
   postHref,
   visiblePosts,
@@ -25,7 +24,6 @@ const topics = categories
     category,
     href: `/article-category/${categorySlug(category)}`,
     count: posts.filter((p) => p.data.category === category).length,
-    tone: categoryTone[category],
   }))
   .filter((t) => t.count > 0)
   .sort((a, b) => b.count - a.count);
@@ -52,71 +50,106 @@ const socials = siteConfig.socials
   .map(({ label, href, icon }) => ({
     icon,
     href: href || shareLinks[label] || "",
-    name: label === "RSS" ? "RSS feed" : href ? `${siteConfig.name} on ${label}` : `Share ${siteConfig.name} on ${label}`,
+    name:
+      label === "RSS"
+        ? "RSS feed"
+        : href
+          ? `${siteConfig.name} on ${label}`
+          : `Share ${siteConfig.name} on ${label}`,
   }))
   .filter((s) => s.href);
 const external = (href: string) => href.startsWith("http");
 ---
 
 <footer class="sf">
-  <div class="sf-inner mx-auto max-w-site px-5 sm:px-6 lg:px-10">
+  <div class="sf-inner">
     <div class="sf-top">
+      <p class="sf-statement">{siteConfig.tagline}.</p>
       <div class="sf-brand">
-        <a href="/" class="inline-flex self-start" aria-label={`${siteConfig.name} home`}>
-          <img src="/logo-dark.png" alt={siteConfig.name} width="290" height="100" class="h-10 w-auto" loading="lazy" />
-        </a>
-        <p class="sf-statement">{siteConfig.tagline}.</p>
-        <p class="sf-about">{siteConfig.name} {siteConfig.footerDescription}</p>
+        <p>{siteConfig.name} {siteConfig.footerDescription}</p>
         {
           updated && (
-            <p class="sf-status">
-              <span class="sf-status-dot" aria-hidden="true" />
-              Updated <time datetime={updated.toISOString()}>{formatDate(updated, "long")}</time> · {posts.length} guides
-              across {topics.length} topics
+            <p>
+              Updated <time datetime={updated.toISOString()}>{formatDate(updated, "long")}</time> ·{" "}
+              {posts.length} guides across {topics.length} topics
             </p>
           )
         }
-        <a href="/contact" class="sf-mail">Contact the editors</a>
-        <ul class="sf-socials" aria-label={`${siteConfig.name} on social media and feeds`}>
-          {
-            socials.map((s) => (
-              <li>
-                <a
-                  href={s.href}
-                  aria-label={s.name}
-                  title={s.name}
-                  target={external(s.href) ? "_blank" : undefined}
-                  rel={external(s.href) ? "noopener noreferrer" : undefined}
-                >
-                  <span class="icon size-[1.125rem]" style={`--icon: url('${s.icon}')`} aria-hidden="true" />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+        <div class="sf-contact">
+          <a href="/contact" class="sf-button">Contact the editors</a>
+          <ul class="sf-socials" aria-label={`${siteConfig.name} on social media and feeds`}>
+            {
+              socials.map((s) => (
+                <li>
+                  <a
+                    href={s.href}
+                    aria-label={s.name}
+                    title={s.name}
+                    target={external(s.href) ? "_blank" : undefined}
+                    rel={external(s.href) ? "noopener noreferrer" : undefined}
+                  >
+                    <span
+                      class="icon size-[1.125rem]"
+                      style={`--icon: url('${s.icon}')`}
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </div>
+    </div>
 
-      <nav class="sf-keypad-wrap" aria-labelledby="sf-topics">
-        <h2 id="sf-topics" class="sf-h">Browse guides by topic</h2>
-        <ul class="sf-keypad">
+    <nav class="sf-topics" aria-labelledby="sf-topics">
+      <h2 id="sf-topics" class="sf-h">Browse guides by topic</h2>
+      <ul>
+        {
+          topics.map((t) => (
+            <li>
+              <a href={t.href} class="sf-topic">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={categoryIconPath(t.category)} />
+                </svg>
+                {t.category}
+                <span class="sf-count">
+                  {t.count}
+                  <span class="sr-only"> {t.count === 1 ? "guide" : "guides"}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="sf-menus">
+      <nav aria-labelledby="sf-latest" class="sf-latest">
+        <h2 id="sf-latest" class="sf-h">Latest guides</h2>
+        <ul class="sf-list">
           {
-            topics.map((t) => (
+            latest.map((p) => (
               <li>
-                <a href={t.href} class="sf-key" style={`--th:${t.tone.hue};--tc:${t.tone.chroma}`}>
-                  <svg class="sf-key-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d={categoryIconPath(t.category)} />
-                  </svg>
-                  <span class="sf-key-name">{t.category}</span>
-                  <span class="sf-key-count">{t.count} {t.count === 1 ? "guide" : "guides"}</span>
-                </a>
+                <a href={postHref(p)}>{p.data.title}</a>
+                <span class="sf-meta">
+                  {p.data.category} ·{" "}
+                  <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+                </span>
               </li>
             ))
           }
         </ul>
       </nav>
-    </div>
 
-    <div class="sf-menus">
       <nav aria-labelledby="sf-shop">
         <h2 id="sf-shop" class="sf-h">Compare products</h2>
         <ul class="sf-list">
@@ -130,28 +163,16 @@ const external = (href: string) => href.startsWith("http");
         </ul>
       </nav>
 
-      <nav aria-labelledby="sf-latest" class="sf-latest">
-        <h2 id="sf-latest" class="sf-h">Latest guides</h2>
-        <ul class="sf-list">
-          {
-            latest.map((p) => (
-              <li>
-                <a href={postHref(p)} class="sf-post">
-                  <span class="sf-post-title">{p.data.title}</span>
-                  <span class="sf-meta">
-                    {p.data.category} · <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
       <nav aria-labelledby="sf-site">
         <h2 id="sf-site" class="sf-h">The site</h2>
         <ul class="sf-list">
-          {sitePages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+          {
+            sitePages.map((p) => (
+              <li>
+                <a href={p.href}>{p.label}</a>
+              </li>
+            ))
+          }
         </ul>
       </nav>
 
@@ -159,340 +180,324 @@ const external = (href: string) => href.startsWith("http");
         <h2 id="sf-legal" class="sf-h">Legal</h2>
         <ul class="sf-list">
           <li><a href="/sitemap.xml">XML sitemap</a></li>
-          {legalPages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+          {
+            legalPages.map((p) => (
+              <li>
+                <a href={p.href}>{p.label}</a>
+              </li>
+            ))
+          }
         </ul>
       </nav>
     </div>
 
-    <div class="sf-base">
-      <p class="sf-note">
-        <strong>Independent and reader-supported.</strong> Some links to retailers are affiliate links; they are
-        labelled and never decide what we write. Our guides are general information, not electrical or legal advice.
-      </p>
-      <div class="sf-legalline">
-        <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
-        <a href="#top" class="sf-top-link">
-          Back to top
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
-        </a>
-      </div>
-    </div>
+    <p class="sf-note">
+      <strong>Independent and reader-supported.</strong> Some links to retailers are affiliate links;
+      they are labelled and never decide what we write. Our guides are general information, not electrical
+      or legal advice.
+    </p>
+  </div>
+
+  {/* The house again, from the eaves up: the footer's sky runs on into the picture's. */}
+  <div class="sf-roof" aria-hidden="true">
+    {/* Ready-made sizes: this footer is also on pages built on request (see PageSky.astro). */}
+    {
+      ["day", "night"].map((time) => (
+        <img
+          class={`by-${time}`}
+          src={`/scenes/house-${time}-1920.webp`}
+          srcset={`/scenes/house-${time}-1280.webp 1280w, /scenes/house-${time}-1920.webp 1920w`}
+          sizes="(min-width: 900px) 100vw, 170vw"
+          alt=""
+          width="1920"
+          height="1080"
+          loading="lazy"
+          decoding="async"
+        />
+      ))
+    }
+  </div>
+
+  <div class="sf-base">
+    <a href="/" class="sf-logo" aria-label={`${siteConfig.name} home`}>
+      <img src="/logo-dark.png" alt={siteConfig.name} width="290" height="100" loading="lazy" />
+    </a>
+    <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
+    <a href="#top" class="sf-top-link">
+      Back to top
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg
+      >
+    </a>
   </div>
 </footer>
 
 <style>
   .sf {
-    --sf-ink: var(--heading);
-    --sf-muted: var(--muted-foreground);
-    --sf-line: var(--border-strong);
-    --sf-hover: var(--primary);
+    container-type: inline-size;
+    --line: color-mix(in srgb, var(--heading) 30%, transparent);
     margin-top: 6rem;
-    /* Deep enamel blue in both themes: the dark pairs of every token apply inside. */
-    color-scheme: dark;
-    background: var(--footer);
-    color: var(--sf-ink);
-    font-size: 1rem;
+    background: linear-gradient(90deg, var(--sky-left), var(--sky) 50%, var(--sky-right));
+    color: var(--heading);
+  }
+
+  /* On the homepage the sky follows straight on from the last section. */
+  :global(.home) + .sf {
+    margin-top: 0;
   }
 
   .sf ::selection {
-    background: var(--signal);
-    color: oklch(1 0 0);
-  }
-
-  .sf :global(p) {
-    font-size: 1rem;
-  }
-
-  .sf a {
-    color: inherit;
-    text-decoration: none;
-    transition: color 150ms, background-color 150ms, border-color 150ms;
+    background: var(--heading);
+    color: var(--background);
   }
 
   .sf a:focus-visible {
-    outline: 2px solid var(--sf-hover);
-    outline-offset: 2px;
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 
   .sf-inner {
-    padding-top: 4rem;
-    padding-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: clamp(3rem, 5vw, 4.5rem);
+    padding: clamp(4rem, 8vw, 7rem) var(--edge) 0;
   }
 
   .sf-top {
     display: grid;
-    gap: 3rem;
-    padding-bottom: 3.5rem;
-  }
-
-  @media (min-width: 1024px) {
-    .sf-top {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 4.5rem;
-    }
-  }
-
-  .sf-brand {
-    display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
-    max-width: 30rem;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
   }
 
   .sf .sf-statement {
-    margin-top: 0.75rem;
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 3vw, 2.25rem);
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.1;
+    font-size: clamp(2.75rem, 1rem + 4.6vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.93;
     text-wrap: balance;
   }
 
-  .sf .sf-about {
-    color: var(--sf-muted);
-    line-height: 1.6;
+  .sf-brand {
+    display: grid;
+    align-content: end;
+    gap: 1rem;
+    line-height: 1.55;
   }
 
-  .sf .sf-status {
-    color: var(--sf-muted);
-    font-variant-numeric: tabular-nums;
+  .sf-contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+    margin-top: 0.5rem;
   }
 
-  .sf-status time {
-    color: var(--sf-ink);
-  }
-
-  /* The signal light of an armed panel: the logo's orange-red, breathing slowly. */
-  .sf-status-dot {
-    display: inline-block;
-    width: 0.5rem;
-    margin-right: 0.5rem;
-    vertical-align: 0.05em;
-    height: 0.5rem;
-    background: var(--door);
-    animation: sf-pulse 2.4s ease-in-out infinite;
-  }
-
-  @keyframes sf-pulse {
-    50% {
-      opacity: 0.35;
-    }
-  }
-
-  .sf-mail {
-    align-self: flex-start;
-    font-size: 1.125rem;
+  .sf-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.25rem;
+    padding: 0.6rem 1.6rem;
+    border-radius: 999px !important;
+    background: light-dark(#0d1f3c, #ffe3b0);
+    color: light-dark(#fff, #0d1f3c);
     font-weight: 700;
-    text-decoration: underline !important;
-    text-decoration-color: var(--sf-line) !important;
-    text-underline-offset: 0.3em;
+    transition: background-color 180ms var(--ease-out);
   }
-
-  .sf-mail:hover {
-    color: var(--sf-hover);
-    text-decoration-color: currentColor !important;
+  .sf-button:hover {
+    background: light-dark(#1d4a8c, #fff);
   }
 
   .sf-socials {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.25rem;
   }
-
   .sf-socials a {
     display: grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border: 1px solid var(--sf-line);
-    color: var(--sf-ink);
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50% !important;
+    transition:
+      background-color 180ms var(--ease-out),
+      color 180ms var(--ease-out);
   }
-
   .sf-socials a:hover {
-    border-color: var(--sf-hover);
-    color: var(--sf-hover);
+    background: var(--heading);
+    color: var(--background);
   }
 
   .sf-h {
-    margin-bottom: 1.25rem;
-    color: var(--sf-ink);
-    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: var(--heading);
+    font-size: 1.25rem;
     font-weight: 700;
+    letter-spacing: -0.015em;
   }
 
-  /* Topics as an alarm keypad: square keys on hairlines, lit in the logo's blue. */
-  .sf-keypad {
+  .sf-topics ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .sf-topic {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.4rem 0.5rem 0.4rem 1rem;
+    border-radius: 999px !important;
+    background: light-dark(#fff, #17448f);
+    color: var(--heading);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    transition:
+      background-color 180ms var(--ease-out),
+      color 180ms var(--ease-out);
+  }
+  .sf-topic:hover {
+    background: light-dark(#0d1f3c, #ffe3b0);
+    color: light-dark(#fff, #0d1f3c);
+  }
+  .sf-topic svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .sf-count {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    border: 1px solid var(--sf-line);
-    background: var(--sf-line);
-  }
-
-  @media (min-width: 640px) {
-    .sf-keypad {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  .sf-keypad li {
-    display: flex;
-  }
-
-  .sf-key {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0.35rem;
-    min-height: 7.5rem;
-    padding: 1rem;
-    background: var(--footer);
-  }
-
-  .sf-key-icon {
-    width: 1.375rem;
-    height: 1.375rem;
-    margin-bottom: auto;
-    color: light-dark(oklch(0.47 var(--tc) var(--th)), oklch(0.82 var(--tc) var(--th)));
-  }
-
-  .sf-key-name {
-    padding-top: 1rem;
+    place-items: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding-inline: 0.5rem;
+    border-radius: 999px !important;
+    background: var(--brand);
+    color: #fff;
     font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-
-  .sf-key-count {
-    color: var(--sf-muted);
-    font-size: 0.8125rem;
     font-variant-numeric: tabular-nums;
-  }
-
-  .sf-key:focus-visible {
-    outline-offset: -3px;
-  }
-
-  .sf-key:hover,
-  .sf-key:focus-visible {
-    background: light-dark(oklch(0.94 calc(var(--tc) * 0.25) var(--th)), oklch(0.34 calc(var(--tc) * 0.35) var(--th)));
-  }
-
-  .sf-key:hover .sf-key-icon {
-    color: light-dark(oklch(0.4 var(--tc) var(--th)), oklch(0.9 var(--tc) var(--th)));
   }
 
   .sf-menus {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5rem 1.5rem;
-    padding: 3rem 0;
-    border-top: 1px solid var(--sf-line);
+    grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 1fr));
+    gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
   }
-
-  .sf-latest {
-    grid-column: 1 / -1;
-  }
-
-  @media (min-width: 768px) {
-    .sf-menus {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 0.9fr) minmax(0, 0.9fr);
-      gap: 3rem;
-    }
-
-    .sf-latest {
-      grid-column: auto;
-    }
-  }
-
   .sf-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-    font-size: 1rem;
+    display: grid;
+    gap: 0.25rem;
   }
-
   .sf-list a {
-    color: var(--sf-muted);
-  }
-
-  .sf-list a:hover {
-    color: var(--sf-ink);
-  }
-
-  .sf-meta {
-    display: block;
-    margin-top: 0.1rem;
-    color: var(--sf-muted);
-    font-size: 0.8125rem;
-  }
-
-  .sf-post-title {
-    color: var(--sf-ink);
+    display: inline-block;
+    padding-block: 0.3rem;
     font-weight: 500;
     line-height: 1.35;
   }
+  .sf-list a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .sf-latest .sf-list {
+    gap: 0.75rem;
+  }
+  .sf-latest .sf-list a {
+    max-width: 44ch;
+    padding-bottom: 0;
+    font-weight: 700;
+  }
+  .sf-meta {
+    display: block;
+    font-size: 0.9375rem;
+  }
 
-  .sf-post:hover .sf-post-title {
-    color: var(--sf-hover);
+  .sf-note {
+    max-width: 72ch;
+    line-height: 1.55;
+  }
+
+  .sf-roof {
+    overflow: hidden;
+    height: 27vw;
+    margin-top: -3vw;
+  }
+  .sf-roof img {
+    width: 100%;
+    height: auto;
+    mask-image: linear-gradient(transparent, #000 16%);
+  }
+  .by-night,
+  :global(:root[data-theme="dark"]) .by-day {
+    display: none;
+  }
+  :global(:root[data-theme="dark"]) .by-night {
+    display: block;
   }
 
   .sf-base {
-    display: grid;
-    gap: 1.25rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--sf-line);
-    color: var(--sf-muted);
-    line-height: 1.6;
-  }
-
-  .sf .sf-note {
-    max-width: 75ch;
-  }
-
-  .sf-note strong {
-    color: var(--sf-ink);
-    font-weight: 600;
-  }
-
-  .sf-legalline {
+    position: relative;
     display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 2rem;
+    padding: 1.25rem var(--edge);
+    background: light-dark(#0d1f3c, #050d20);
+    color: #fff;
+  }
+  .sf-logo img {
+    width: auto;
+    height: 2.5rem;
+  }
+  .sf-base p {
+    margin-right: auto;
+  }
+  .sf-top-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    font-weight: 700;
+  }
+  .sf-top-link svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    transition: translate 200ms var(--ease-out);
+  }
+  .sf-top-link:hover svg {
+    translate: 0 -3px;
   }
 
-  @media (min-width: 640px) {
-    .sf-legalline {
-      flex-direction: row;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 2rem;
+  @media (max-width: 899px) {
+    .sf-top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sf-menus {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sf-latest {
+      grid-column: 1 / -1;
+    }
+    .sf-topic {
+      font-size: 1rem;
+    }
+    .sf-roof {
+      height: 44vw;
+    }
+    .sf-roof img {
+      width: 170vw;
+      max-width: none;
+      margin-left: -35vw;
     }
   }
 
-  .sf-top-link {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    gap: 0.4rem;
-    color: var(--sf-ink) !important;
-    font-weight: 600;
-  }
-
-  .sf-top-link svg {
-    width: 1rem;
-    height: 1rem;
-    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .sf-top-link:hover svg {
-    transform: translateY(-3px);
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .sf-status-dot {
-      animation: none;
+    .sf-top-link svg {
+      transition: none;
     }
   }
 </style>

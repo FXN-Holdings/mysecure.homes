@@ -73,12 +73,12 @@ const path = points
 <section
   id="price-history"
   aria-labelledby="heading-price-history"
-  class="scroll-mt-[calc(var(--header-height)+1.5rem)] rounded-lg border border-border bg-surface"
+  class="scroll-mt-[calc(var(--header-height)+1.5rem)] border-t border-border pt-10"
 >
-  <div class="rounded-t-lg border-b border-border bg-muted px-4 py-4 sm:px-5">
+  <div class="mb-4">
     <h2
       id="heading-price-history"
-      class="font-display text-lg leading-snug font-bold tracking-tight"
+      class="font-display section-title"
     >
       Price history
     </h2>
@@ -86,7 +86,7 @@ const path = points
       The lowest store price we found on each day we checked. Amazon prices are not included.
     </p>
   </div>
-  <div class="px-4 py-5 sm:px-5">
+  <div>
     <dl class:list={["grid gap-3", hasChart && "sm:grid-cols-3"]}>
       {
         tiles.map(({ label, point }) => (

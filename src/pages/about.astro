@@ -1,4 +1,5 @@
 ---
+import PageSky from "@/components/PageSky.astro";
 import pageCopy from "./../../data/editorial/about.json";
 // Rendered per request, like /all-products/: the counts, the price-check date and the example
 // comparison come from the live catalog, which changes daily without a rebuild.
@@ -170,6 +171,7 @@ const structuredData = [
 <BaseLayout title="About" description={description} structuredData={structuredData}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
+    <PageSky>
     <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "About" }]} />
 
     <section
@@ -271,6 +273,7 @@ const structuredData = [
         </ul>
       </div>
     </section>
+    </PageSky>
 
     <section class="mx-auto max-w-site px-5 pt-16 sm:px-6 lg:px-10" aria-labelledby="method-title">
       <h2 id="method-title" class="ab-title">{pageCopy.text015}</h2>
@@ -415,10 +418,10 @@ const structuredData = [
 <style>
   /* Section headings and links as the homepage, /articles/ and /all-products/ set them. */
   .ab-title {
-    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+    font-size: var(--text-h2);
     font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.25;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
     text-wrap: balance;
   }
 
@@ -639,7 +642,7 @@ const structuredData = [
       top: 1.25rem;
       right: -1.25rem;
       left: 2.9rem;
-      border-top: 1px dashed color-mix(in oklch, var(--primary) 55%, transparent);
+      border-top: 1px solid var(--border-strong);
       content: "";
     }
   }
@@ -648,8 +651,8 @@ const structuredData = [
     display: grid;
     gap: 0.5rem 3rem;
     margin-top: 2.5rem;
-    padding: 1.5rem;
-    border: 1px solid var(--border);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background: var(--background-wash);
     color: var(--muted-foreground);
     line-height: 1.65;
   }
@@ -674,8 +677,7 @@ const structuredData = [
   .ab-band {
     margin-top: 4rem;
     padding-block: 4rem;
-    border-block: 1px solid var(--border);
-    background: var(--background-wash);
+        background: var(--background-wash);
     scroll-margin-top: var(--header-height);
   }
 
@@ -809,6 +811,7 @@ const structuredData = [
 
   .ab-avatar {
     display: grid;
+    border-radius: 50% !important;
     flex: none;
     place-items: center;
     overflow: hidden;

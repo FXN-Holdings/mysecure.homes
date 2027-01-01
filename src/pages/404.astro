@@ -1,4 +1,5 @@
 ---
+import PageSky from "@/components/PageSky.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -10,15 +11,17 @@ const allPosts = visiblePosts(await getCollection("posts"));
 
 <BaseLayout title="Page not found" description="The page you requested could not be found." noindex>
   <SiteHeader posts={allPosts} />
-  <main id="content" class="grid min-h-[60vh] place-items-center px-6 text-center">
-    <div>
-      <p class="eyebrow text-muted-foreground">404</p>
-      <h1 class="mt-3 font-display text-h1 font-bold">Page not found</h1>
-      <p class="mt-4 max-w-md text-muted-foreground">
-        That story may have moved, or the URL may be mistyped.
-      </p>
-      <a href="/" class="story-link mt-6 inline-block text-primary">Back to the front page</a>
-    </div>
+  <main id="content">
+    <PageSky scene="house" class="not-found">
+      <section class="mx-auto max-w-site px-5 pt-10 sm:px-6 lg:px-10">
+        <h1>Page not found</h1>
+        <p class="mt-3 text-lg">404</p>
+        <p class="mt-3 max-w-md text-lg">
+          That story may have moved, or the URL may be mistyped.
+        </p>
+        <a href="/" class="button-primary mt-7">Back to the front page</a>
+      </section>
+    </PageSky>
   </main>
   <SiteFooter />
 </BaseLayout>

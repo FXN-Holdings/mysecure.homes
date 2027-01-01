@@ -13,7 +13,6 @@ import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import {
   categories,
-  categoryAccent,
   categorySlug,
   formatDate,
   getByCategory,
@@ -31,7 +30,6 @@ import { siteConfig } from "@/config/site";
 import { ads } from "@/config/ads";
 import { insertArticleAds } from "@/lib/article-ads";
 import { splitForToc } from "@/lib/article-toc";
-import coverFocus from "@/data/cover-focus.json";
 
 export async function getStaticPaths() {
   const allPosts = visiblePosts(await getCollection("posts"));
@@ -95,24 +93,6 @@ const currentIndex = allPosts.findIndex((item) => item.id === post.id);
 const previousPost = currentIndex > 0 ? allPosts[currentIndex - 1] : undefined;
 const nextPost =
   currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : undefined;
-const categoryEmoji: Record<string, string> = {
-  "Doorbell Cameras": "🔔",
-  "Smart Locks & Entry": "🔐",
-  "Home Automation": "⚡",
-  "Smart Home Technology": "📡",
-  "Home Security Systems": "🛡️",
-  "Indoor Security": "🏠",
-  "DIY Home Security Tips": "🔧",
-  "Biometric Locks": "👁️",
-  "Security System Installation": "⚙️",
-  "IP Cameras": "📹",
-  "Smart Locks": "🔒",
-  "Alarm Systems": "🚨",
-  "Outdoor Security": "🌲",
-  "Security Lighting": "💡",
-  "Smart Motion Sensors": "🎯",
-  "Smart Surveillance Cameras": "📷",
-};
 const data = post.data;
 const slug = postSlug(post);
 const readMinutes = getReadMinutes(post);
@@ -127,14 +107,8 @@ const articleUrl = (() => {
     u.pathname = u.pathname.replace(/\/+$/, "");
   return u.toString();
 })();
-const coverIsHeading = data.cover.heading;
-// Light or dark gradient behind the cover copy (scripts/cover-focus.mjs): the excerpt sits on the
-// gradient without a box, so it takes the ink that reads on it.
-const coverTone =
-  (coverFocus as Record<string, { tone?: string }>)[post.id.replace(/\/index$/, "")]?.tone ?? "dark";
 // Size steps for the cover heading, so long titles and excerpts take less of the image.
 const coverTitleSize = data.title.length > 72 ? "xl" : data.title.length > 55 ? "lg" : "md";
-const coverDekSize = data.excerpt.length > 180 ? "long" : "short";
 const imageUrl = (await getImage({ src: data.cover.src, width: 1200, format: "jpg" })).src;
 const absoluteImageUrl = new URL(imageUrl, siteConfig.siteUrl).toString();
 // Social previews use the share card, which carries the title, when the post has one.
@@ -209,92 +183,61 @@ const tocFiltered = toc.filter(
 
   <main id="content" class="min-h-screen">
     <article>
-      {/* ── Deep navy field guide header ── */}
-      <header class="article-fg-header">
+      {/* ── The opening: the words in the sky, the cover on the right (below them on phones) ── */}
+      <header class="article-fg-header page-sky">
         <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: data.category, href: categoryHref }, { title: data.title }]} />
 
-        {/* Title zone. Skipped when the cover is the heading section: the
-            category, title and excerpt then render with the cover below. */}
-        {coverIsHeading ? null : (
-        <div class="mx-auto max-w-site px-5 pt-7 pb-10 sm:px-6 lg:px-10">
-          <div class="mx-auto max-w-[52rem]">
-            {/* Category chip — navigational, signal red accent */}
-            <div class="mb-5">
-              <a
-                href={categoryHref}
-                class:list={["article-fg-category", categoryAccent[data.category]]}
-              >
-                {categoryEmoji[data.category] && (
-                  <span aria-hidden="true">{categoryEmoji[data.category]}{" "}</span>
-                )}
-                {data.category}
-              </a>
-            </div>
-
-            {/* Title */}
-            <h1 class="article-fg-title">{data.title}</h1>
-
-            {/* Dek */}
-            <p class="article-fg-dek">{data.excerpt}</p>
-
-            {/* Meta row */}
-            <div class="article-fg-meta">
-              <div class="article-fg-meta-left relative flex min-w-0 items-center">
-                <span class="article-fg-avatar" aria-hidden="true">
-                  {data.author.name.charAt(0).toUpperCase()}
-                </span>
-                <div class="ms-3 min-w-0">
-                  <p class="article-fg-author-name">{data.author.name}</p>
-                  <div class="article-fg-meta-line">
-                    <time datetime={data.date.toISOString()}>
-                      {formatDate(data.date, "long")}
-                    </time>
-                    <span aria-hidden="true">·</span>
-                    <span>{readMinutes} min read</span>
-                  </div>
+        <div class="article-fg-opening mx-auto max-w-site px-5 pt-6 sm:px-6 lg:px-10">
+          <h1 class="article-fg-title" data-title-size={coverTitleSize}>{data.title}</h1>
+          <p class="article-fg-dek">{data.excerpt}</p>
+          <div class="article-fg-meta">
+            <div class="article-fg-meta-left relative flex min-w-0 items-center">
+              <span class="article-fg-avatar" aria-hidden="true">
+                {data.author.name.charAt(0).toUpperCase()}
+              </span>
+              <div class="ms-3 min-w-0">
+                <p class="article-fg-author-name">{data.author.name}</p>
+                <div class="article-fg-meta-line">
+                  <time datetime={data.date.toISOString()}>
+                    {formatDate(data.date, "long")}
+                  </time>
+                  <span aria-hidden="true">·</span>
+                  <span>{readMinutes} min read</span>
+                  <span aria-hidden="true">·</span>
+                  <a href={categoryHref} class="article-fg-category">{data.category}</a>
                 </div>
-                <a
-                  href={authorHref(data.author.name)}
-                  class="absolute inset-0"
-                  ><span class="sr-only">About {data.author.name}</span></a>
               </div>
-              <div class="ms-auto">
-                <ShareButton />
-              </div>
+              <a
+                href={authorHref(data.author.name)}
+                class="absolute inset-0"
+                ><span class="sr-only">About {data.author.name}</span></a>
+            </div>
+            <div class="ms-auto">
+              <ShareButton />
             </div>
           </div>
         </div>
-        )}
 
-        {/* Cover image — rounded, contained, figcaption below */}
-        <div class:list={["mx-auto max-w-site px-5 sm:px-6 lg:px-10", coverIsHeading && "article-fg-cover-hero"]}>
-          <figure class:list={["article-fg-cover-figure", coverIsHeading && "is-heading"]}>
-            <Image
-              src={data.cover.src} data-cover-heading={data.cover.heading ? "" : undefined} position={data.cover.heading ? "right" : undefined}
-              alt={data.cover.alt}
-              widths={[640, 960, 1200, 1600, 2000]}
-              sizes="(min-width: 1328px) 1240px, calc(100vw - 2.5rem)"
-              loading="eager"
-              decoding="async"
-              class="article-fg-cover-img"
-            />
-            {data.cover.creditName && (
-              <figcaption class="article-fg-cover-credit">
-                {data.cover.creditUrl
-                  ? <a href={data.cover.creditUrl} rel="noreferrer">{data.cover.creditName}</a>
-                  : data.cover.creditName
-                }
-              </figcaption>
-            )}
-          </figure>
-          {coverIsHeading && (
-            <div class="article-fg-cover-copy" data-title-size={coverTitleSize} data-dek-size={coverDekSize} data-cover-tone={coverTone}>
-              <a href={categoryHref} class="article-fg-cover-category"><span>{data.category}</span></a>
-              <h1 class="article-fg-cover-title"><span>{data.title}</span></h1>
-              <p class="article-fg-cover-dek"><span>{data.excerpt}</span></p>
-            </div>
+        <figure class="article-fg-cover-figure">
+          <Image
+            src={data.cover.src} data-cover-heading={data.cover.heading ? "" : undefined} position={data.cover.heading ? "right" : undefined}
+            alt={data.cover.alt}
+            widths={[640, 960, 1200, 1600, 2000]}
+            sizes="(min-width: 1024px) 90vw, 178vw"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="article-fg-cover-img"
+          />
+          {data.cover.creditName && (
+            <figcaption class="article-fg-cover-credit">
+              {data.cover.creditUrl
+                ? <a href={data.cover.creditUrl} rel="noreferrer">{data.cover.creditName}</a>
+                : data.cover.creditName
+              }
+            </figcaption>
           )}
-        </div>
+        </figure>
       </header>
 
       {/* ── Cream paper body ── */}
@@ -434,22 +377,22 @@ const tocFiltered = toc.filter(
                         </svg>
                         <h2
                           id="latest-guides-heading"
-                          class="text-[1.1rem] leading-tight font-bold text-foreground"
+                          class="text-xl leading-tight font-bold text-heading"
                         >
                           Latest guides
                         </h2>
                       </div>
-                      <div class="flex flex-col gap-3">
+                      <div class="flex flex-col gap-5">
                         {latestGuides.map((guide) => (
-                          <div class="relative flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition hover:shadow-md">
+                          <div class="group relative flex flex-row-reverse items-center gap-4">
                             <div class="min-w-0 flex-1">
                               <a
                                 href={`/articles/${postSlug(guide)}`}
-                                class="line-clamp-2 text-[14px] leading-snug font-bold text-foreground after:absolute after:inset-0 hover:text-primary"
+                                class="line-clamp-3 text-base leading-snug font-bold text-foreground after:absolute after:inset-0 hover:text-primary"
                               >
                                 {guide.data.title}
                               </a>
-                              <p class="mt-2 flex flex-wrap items-center gap-x-2 text-[12px] text-muted-foreground">
+                              <p class="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
                                 <time datetime={guide.data.date.toISOString()}>
                                   {formatDate(guide.data.date, "long")}
                                 </time>
@@ -464,7 +407,7 @@ const tocFiltered = toc.filter(
                               sizes="108px"
                               loading="lazy"
                               decoding="async"
-                              class="h-[72px] w-[90px] shrink-0 rounded-lg object-cover"
+                              class="size-[5.5rem] shrink-0 object-cover"
                             />
                           </div>
                         ))}
@@ -483,7 +426,7 @@ const tocFiltered = toc.filter(
                         </svg>
                         <h2
                           id="topics-heading-side"
-                          class="text-[1.1rem] leading-tight font-bold text-foreground"
+                          class="text-xl leading-tight font-bold text-heading"
                         >
                           Topics
                         </h2>
@@ -516,7 +459,7 @@ const tocFiltered = toc.filter(
                         <svg class="sidebar-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                           <polygon points="10,2 12.9,7.6 19,8.5 14.5,12.9 15.6,19 10,16 4.4,19 5.5,12.9 1,8.5 7.1,7.6"/>
                         </svg>
-                        <h2 class="text-[1.1rem] leading-tight font-bold text-foreground">
+                        <h2 class="text-xl leading-tight font-bold text-heading">
                           Related Products
                         </h2>
                         {sidebarProducts.length > 1 && (
@@ -590,13 +533,13 @@ const tocFiltered = toc.filter(
         </div>
         <a
           href="/articles"
-          class="button-quiet inline-flex min-h-9 items-center px-3.5 text-sm font-semibold"
+          class="pill"
         >
           All stories
         </a>
       </div>
       <div
-        class="grid-cards col-rules-2-4 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
+        class="grid-cards grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
       >
         {related.map((relatedPost) => <LockupCard post={relatedPost} />)}
       </div>
@@ -870,10 +813,6 @@ const tocFiltered = toc.filter(
     font-weight: 600;
   }
 
-  .article-fg-header .article-fg-title {
-    font-weight: 800;
-  }
-
   /* ── Reading progress ── */
   .fg-progress-track {
     position: fixed;
@@ -901,57 +840,45 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-header {
-    background: var(--background);
-    color: var(--foreground);
+    padding-bottom: 0;
   }
 
+  /* Above the link that covers the author block. */
   .article-fg-category {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.3rem 0.9rem;
-    border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
-    border-radius: 8px;
-    background: color-mix(in srgb, var(--primary) 10%, transparent);
-    color: var(--primary);
-    font-size: 0.75rem;
+    position: relative;
+    z-index: 1;
+    color: var(--heading);
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition:
-      background 160ms,
-      border-color 160ms;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
   }
 
   .article-fg-category:hover {
-    background: color-mix(in srgb, var(--primary) 18%, transparent);
-    border-color: color-mix(in srgb, var(--primary) 65%, transparent);
-    color: var(--primary);
+    text-decoration-thickness: 2px;
   }
 
   .article-fg-title {
-    font-size: 3rem;
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--foreground);
-    text-wrap: auto;
-    margin: 1.25rem 0 0;
+    margin: 0;
+    font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4rem);
+  }
+
+  /* Longer titles step down, so the opening keeps to about one screen. */
+  .article-fg-title:is([data-title-size="lg"], [data-title-size="xl"]) {
+    font-size: clamp(2rem, 1.2rem + 2.4vw, 3.25rem);
   }
 
   .article-fg-dek {
-    margin: 1.1rem 0 0;
-    font-size: 1.0625rem;
-    line-height: 1.65;
-    color: var(--muted-foreground);
-    max-width: 100%;
+    max-width: 38rem;
+    margin: 1.25rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    text-wrap: pretty;
   }
 
   .article-fg-meta {
+    max-width: 38rem;
     margin-top: 1.75rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -970,7 +897,7 @@ const tocFiltered = toc.filter(
     width: 2.5rem;
     height: 2.5rem;
     flex-shrink: 0;
-    border-radius: 50%;
+    border-radius: 50% !important;
     background: var(--brand);
     color: var(--primary-foreground);
     font-size: 1rem;
@@ -980,8 +907,7 @@ const tocFiltered = toc.filter(
 
   .article-fg-author-name {
     display: block;
-    font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--foreground);
   }
 
@@ -991,213 +917,65 @@ const tocFiltered = toc.filter(
     align-items: center;
     gap: 0.25rem 0.5rem;
     margin-top: 0.2rem;
-    font-size: 0.8rem;
+    font-size: 0.9375rem;
     color: var(--muted-foreground);
   }
 
+  /* The covers keep their products on the right of an otherwise empty gradient, so the frame
+     shows that side and the words have the sky to themselves. */
   .article-fg-cover-figure {
     position: relative;
-    margin-top: 2rem;
-  }
-
-  @media (min-width: 640px) {
-    .article-fg-cover-figure {
-      margin-top: 3rem;
-    }
-  }
-
-  .article-fg-cover-figure.is-heading {
-    margin-top: 1.25rem;
-  }
-
-  /* Products sit on the right of heading covers; keep them in frame when a
-     narrower screen crops the sides. */
-  .article-fg-cover-figure.is-heading .article-fg-cover-img {
-    object-position: right center;
+    margin-top: 2.5rem;
   }
 
   .article-fg-cover-img {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    object-position: center;
-    border-radius: 8px;
-  }
-
-  @media (min-width: 768px) {
-    .article-fg-cover-img {
-      aspect-ratio: auto;
-      height: 650px;
-    }
-  }
-
-  /* Cover as heading section. Phones and tablets: category, title and
-     excerpt stack under the image. 1024px and up: they sit over the image's left column,
-     each line on an ink block that inverts with the theme. */
-  .article-fg-cover-copy {
-    margin-top: 1.5rem;
-  }
-
-  .article-fg-cover-category {
-    display: inline-block;
-    margin-bottom: 0.9rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--primary);
-    text-decoration: none;
-  }
-
-  .article-fg-cover-title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--foreground);
-    text-wrap: balance;
-  }
-
-  .article-fg-cover-copy[data-title-size="lg"] .article-fg-cover-title {
-    font-size: 1.75rem;
-  }
-
-  .article-fg-cover-copy[data-title-size="xl"] .article-fg-cover-title {
-    font-size: 1.6rem;
-  }
-
-  .article-fg-cover-dek {
-    margin: 1rem 0 0;
-    font-size: 1.05rem;
-    line-height: 1.6;
-    color: var(--muted-foreground);
-  }
-
-  /* Tablets: show the whole heading cover, since the text sits below it. */
-  @media (min-width: 768px) and (max-width: 1023.98px) {
-    .article-fg-cover-figure.is-heading .article-fg-cover-img {
-      aspect-ratio: 16 / 9;
-      height: auto;
-    }
   }
 
   @media (min-width: 1024px) {
-    /* Heading covers are shorter than plain covers: the crop trims empty
-       gradient above and below the products (they sit within 16-76% of
-       the 16:9 source), so the products fill more of the frame. */
-    .article-fg-cover-hero {
-      --cover-h: 520px;
-      position: relative;
+    .article-fg-header {
+      min-height: min(44rem, 90svh);
+      padding-bottom: 3.5rem;
     }
 
-    .article-fg-cover-figure.is-heading .article-fg-cover-img {
-      height: var(--cover-h);
+    .article-fg-header > :global(:not(figure)) {
+      padding-right: min(50cqw, 45rem);
     }
 
-    /* Spans the image band (figure margin-top 1.25rem) so the copy
-       centres on the image, not on image plus credit line. */
-    .article-fg-cover-copy {
+    .article-fg-cover-figure {
       position: absolute;
-      top: 1.25rem;
-      left: calc(var(--cover-pad, 1.5rem) + 4.5%);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      width: 50%;
-      height: var(--cover-h);
+      inset: var(--header-height) 0 0 auto;
+      width: 46cqw;
       margin: 0;
     }
 
-    .article-fg-cover-category span,
-    .article-fg-cover-title span,
-    .article-fg-cover-dek span {
-      background: var(--foreground);
-      color: var(--background);
-      box-decoration-break: clone;
-      -webkit-box-decoration-break: clone;
-    }
-
-    .article-fg-cover-category span {
-      padding: 0.35em 0.6em;
-    }
-
-    .article-fg-cover-category:hover span {
-      background: var(--brand-hover);
-      color: var(--primary-foreground);
-    }
-
-    .article-fg-cover-title {
-      font-size: clamp(2rem, 3.1vw, 2.75rem);
-      line-height: 1.42;
-      letter-spacing: -0.025em;
-    }
-
-    .article-fg-cover-title span {
-      padding: 0.04em 0.28em;
-    }
-
-    .article-fg-cover-dek {
-      margin-top: 1.1rem;
-      font-size: 1.05rem;
-      font-weight: 500;
-      line-height: 1.95;
-      max-width: 34rem;
-    }
-
-    /* The excerpt sits straight on the cover gradient, in the ink that reads on it; the cover
-       colours are the same in both themes, so the ink is too. */
-    .article-fg-cover-dek span {
-      padding: 0.2em 0.45em;
-      background: none;
-      color: oklch(1 0 0);
-    }
-
-    .article-fg-cover-copy[data-cover-tone="light"] .article-fg-cover-dek span {
-      color: oklch(0.2 0.035 257);
-    }
-
-    /* Longer titles step down so they keep clear of the products. */
-    .article-fg-cover-copy[data-title-size="lg"],
-    .article-fg-cover-copy[data-title-size="xl"] {
-      width: 42%;
-    }
-
-    .article-fg-cover-copy[data-title-size="lg"] .article-fg-cover-title {
-      font-size: clamp(1.75rem, 2.5vw, 2.25rem);
-    }
-
-    .article-fg-cover-copy[data-title-size="xl"] .article-fg-cover-title {
-      font-size: clamp(1.6rem, 2.2vw, 1.95rem);
-    }
-
-    .article-fg-cover-copy[data-dek-size="long"] .article-fg-cover-dek {
-      font-size: 0.95rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .article-fg-cover-copy {
-      --cover-pad: 2.5rem;
+    .article-fg-cover-img {
+      height: 100%;
+      aspect-ratio: auto;
     }
   }
 
   .article-fg-cover-credit {
-    margin-top: 0.5rem;
-    font-size: 0.75rem;
-    color: var(--muted-foreground);
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px !important;
+    background: #0d1f3c;
+    color: #fff;
+    font-size: 0.8125rem;
   }
 
   .article-fg-cover-credit a {
-    color: var(--muted-foreground);
+    color: inherit;
     text-decoration: none;
   }
 
   .article-fg-cover-credit a:hover {
-    color: var(--foreground);
+    text-decoration: underline;
   }
 
   /* ── Article body ── */
@@ -1258,89 +1036,36 @@ const tocFiltered = toc.filter(
     }
   }
 
-  /* Sidebar topic pills: a pale tint of each category's colour family with
-     a slightly deeper border and a coloured icon (--th hue, --tc chroma). */
   .topic-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    min-height: 1.75rem;
-    padding: 0.25rem 0.55rem;
-    border: 1px solid var(--border);
-    border-radius: 0;
-    background: var(--background-wash);
-    color: oklch(0.4 0.02 var(--th));
-    font-size: 0.6875rem;
-    font-weight: 500;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0.3rem 0.95rem 0.3rem 0.75rem;
+    border-radius: 999px !important;
+    background: var(--muted);
+    color: var(--heading);
+    font-size: 0.9375rem;
+    font-weight: 600;
     line-height: 1.2;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
     text-decoration: none;
-    transition:
-      background-color 150ms,
-      border-color 150ms;
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
   }
 
   .topic-pill:hover {
-    border-color: oklch(0.82 calc(var(--tc) * 0.65) var(--th));
-    background: var(--primary-soft);
-  }
-
-  .topic-pill:focus-visible {
-    outline: 2px solid oklch(0.55 var(--tc) var(--th));
-    outline-offset: 2px;
+    background: var(--heading);
+    color: var(--background);
   }
 
   .topic-pill-icon {
     flex: none;
-    width: 13px;
-    height: 13px;
-    color: oklch(0.6 var(--tc) var(--th));
-  }
-
-  :global(:root[data-theme="dark"]) .topic-pill {
-    border-color: oklch(0.37 calc(var(--tc) * 0.45) var(--th));
-    background: oklch(0.27 calc(var(--tc) * 0.3) var(--th));
-    color: oklch(0.9 0.015 var(--th));
-  }
-
-  :global(:root[data-theme="dark"]) .topic-pill:hover {
-    border-color: oklch(0.47 calc(var(--tc) * 0.6) var(--th));
-    background: oklch(0.31 calc(var(--tc) * 0.4) var(--th));
-  }
-
-  :global(:root[data-theme="dark"]) .topic-pill-icon {
-    color: oklch(0.76 var(--tc) var(--th));
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .topic-pill {
-      border-color: oklch(0.37 calc(var(--tc) * 0.45) var(--th));
-      background: oklch(0.27 calc(var(--tc) * 0.3) var(--th));
-      color: oklch(0.9 0.015 var(--th));
-    }
-
-    :global(:root:not([data-theme="light"])) .topic-pill:hover {
-      border-color: oklch(0.47 calc(var(--tc) * 0.6) var(--th));
-      background: oklch(0.31 calc(var(--tc) * 0.4) var(--th));
-    }
-
-    :global(:root:not([data-theme="light"])) .topic-pill-icon {
-      color: oklch(0.76 var(--tc) var(--th));
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .topic-pill {
-      transition: none;
-    }
+    width: 1rem;
+    height: 1rem;
   }
 
   .fp-slider {
-    border: 1px solid var(--border-strong);
-    border-radius: 0.75rem;
     overflow: hidden;
-    background: var(--card);
+    background: var(--background-wash);
   }
 
   .fp-slide {
@@ -1367,7 +1092,6 @@ const tocFiltered = toc.filter(
 
   .fp-body {
     padding: 0.9rem 1.1rem 1.15rem;
-    border-top: 1px solid var(--border);
   }
 
   .fp-cat {
@@ -1418,14 +1142,14 @@ const tocFiltered = toc.filter(
 
   .fp-arrow {
     display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 50%;
-    border: 1px solid var(--border-strong);
-    background: var(--card);
-    color: var(--foreground);
+    border-radius: 50% !important;
+    background: var(--muted);
+    color: var(--heading);
     cursor: pointer;
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
   }
 
   .fp-arrow svg {
@@ -1434,9 +1158,8 @@ const tocFiltered = toc.filter(
   }
 
   .fp-arrow:hover {
-    background: var(--muted);
-    color: var(--primary);
-    border-color: var(--primary);
+    background: var(--heading);
+    color: var(--background);
   }
 
   .fp-arrow:focus-visible {
@@ -1651,7 +1374,6 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-body .article-body :global(blockquote) {
-    border-inline-start-color: var(--primary);
     color: var(--fg-heading);
   }
 
@@ -1764,8 +1486,6 @@ const tocFiltered = toc.filter(
     color: var(--background);
     font-size: 0.8125rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
 
   .fg-panel-icon {
@@ -1798,8 +1518,6 @@ const tocFiltered = toc.filter(
   .fg-panel-stat dt {
     font-size: 0.6875rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--primary);
     margin-bottom: 0.2rem;
   }
@@ -1840,8 +1558,6 @@ const tocFiltered = toc.filter(
   .fg-panel-toc-heading {
     font-size: 0.6875rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--primary);
     margin: 0 0 0.75rem;
   }
@@ -1997,13 +1713,11 @@ const tocFiltered = toc.filter(
 
   .article-body :global(blockquote) {
     margin: 1.6em 0;
-    border-inline-start: 0.25rem solid var(--border);
-    padding-inline-start: 1em;
-    color: var(--foreground);
-    font-size: 1.125rem;
-    font-style: italic;
-    font-weight: 500;
-    line-height: 1.7;
+    color: var(--heading);
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
   }
 
   .article-body :global(blockquote p) {
@@ -2015,6 +1729,7 @@ const tocFiltered = toc.filter(
   /* ── ol (numbered) keeps default styling ── */
   .article-body :global(ol) {
     margin: 1.5rem 0;
+    list-style: decimal;
     padding-left: 2rem;
     font-size: 1rem;
     line-height: 1.7;
@@ -2153,7 +1868,7 @@ const tocFiltered = toc.filter(
   }
 
   .article-body :global(strong) {
-    font-weight: 500;
+    font-weight: 700;
   }
 
   .article-body :global(:is(h2, h3, h4, h5, h6) strong) {
@@ -2304,7 +2019,7 @@ const tocFiltered = toc.filter(
     width: 2.75rem;
     height: 2.75rem;
     flex-shrink: 0;
-    border-radius: 50%;
+    border-radius: 50% !important;
     background-color: var(--brand);
     color: var(--primary-foreground);
     font-size: 1.125rem;
@@ -2354,29 +2069,24 @@ const tocFiltered = toc.filter(
   .article-prevnext-item {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.875rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    gap: 1rem;
     text-decoration: none;
-    background: var(--surface);
-    transition: border-color 180ms, background 180ms;
   }
 
-  .article-prevnext-item:hover {
-    border-color: var(--primary);
-    background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+  .article-prevnext-item:hover .article-prevnext-title {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .article-prevnext-item--next {
+    grid-column: -2 / -1;
     justify-content: flex-end;
   }
 
   .article-prevnext-thumb {
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 5.5rem;
+    height: 5.5rem;
     flex-shrink: 0;
-    border-radius: 8px;
     overflow: hidden;
     background: var(--border);
   }
@@ -2393,16 +2103,14 @@ const tocFiltered = toc.filter(
   }
 
   .article-prevnext-label {
-    font-size: 0.7rem;
+    font-size: 0.9375rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--primary);
     display: block;
   }
 
   .article-prevnext-title {
-    font-size: 0.875rem;
+    font-size: 1.0625rem;
     font-weight: 600;
     line-height: 1.4;
     color: var(--foreground);
@@ -2415,18 +2123,9 @@ const tocFiltered = toc.filter(
 </style>
 
 <style is:global>
-  /* Single post pages are square-cornered throughout: every element,
-     including the shared header, footer, cards, buttons and images. Scoped by
-     the post header, which only this template renders. */
-  html:has(.article-fg-header) *,
-  html:has(.article-fg-header) *::before,
-  html:has(.article-fg-header) *::after {
-    border-radius: 0 !important;
-  }
-
-  /* Smaller heading scale on single post pages: h2 20-22px, h3 17-19px. */
+  /* Smaller heading scale on single post pages: h2 24-30px, h3 19-21px. */
   html:has(.article-fg-header) {
-    --text-h2: clamp(1.25rem, 1.15rem + 0.35vw, 1.375rem);
-    --text-h3: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    --text-h2: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+    --text-h3: clamp(1.1875rem, 1.12rem + 0.25vw, 1.3125rem);
   }
 </style>

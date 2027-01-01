@@ -30,13 +30,13 @@ const [lead, ...rest] = posts;
           </div>
         </div>
       ) : layout === "rail" ? (
-        <div class="grid-cards col-rules-2-4 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="grid-cards grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {posts.map((post) => (
             <PostCard post={post} />
           ))}
         </div>
       ) : (
-        <div class="grid-cards col-rules-3 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid-cards grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
             <PostCard post={post} />
           ))}

@@ -1,4 +1,6 @@
 ---
+import PageSky from "@/components/PageSky.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 export const prerender = false;
 
 import { db } from "@/lib/db";
@@ -232,13 +234,10 @@ const description = `${brands.length} smart home security brands, from ${listSen
 <BaseLayout title={title} exactTitle description={description} structuredData={schema}>
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
-    <section class="mx-auto max-w-site px-5 pt-10 sm:px-6 lg:px-10">
-      <nav class="eyebrow text-muted-foreground" aria-label="Breadcrumb">
-        <a href="/" class="hover:text-foreground">Home</a>
-        {" / "}
-        <span aria-current="page">Brands</span>
-      </nav>
-      <div class="opener rule-top mt-4 border-b border-border pt-4 pb-8">
+    <PageSky scene="house">
+    <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "Brands" }]} />
+    <section class="mx-auto max-w-site px-5 pt-6 sm:px-6 lg:px-10">
+      <div class="opener">
         <h1 class="font-display text-h1 font-bold tracking-tight">
           Shop by Brand
         </h1>
@@ -259,6 +258,7 @@ const description = `${brands.length} smart home security brands, from ${listSen
         </div>
       </div>
     </section>
+    </PageSky>
 
     {
       popular.length > 0 && (
@@ -595,10 +595,10 @@ const description = `${brands.length} smart home security brands, from ${listSen
 
 <style>
   .hub-title {
-    letter-spacing: -0.025em;
-    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+    letter-spacing: -0.035em;
+    font-size: var(--text-h2);
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.05;
   }
   .hub-link {
     transition: color 0.2s;

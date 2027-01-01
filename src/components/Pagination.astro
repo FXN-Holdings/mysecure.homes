@@ -24,6 +24,17 @@ const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
     acc.push(n);
     return acc;
   }, []);
+
+// Phones show the first, the last and the pages beside the current one, with one "…" on each side.
+// The other links stay in the page for crawlers and wide screens.
+const current = pages.indexOf(page);
+const gaps = [pages.indexOf("…"), pages.indexOf("…", current)];
+const isExtra = (n: number | "…", i: number) => {
+  if (totalPages <= 7) return false;
+  if (n === "…") return !gaps.includes(i);
+  const onlyGap = (n === 2 && page === 4) || (n === totalPages - 1 && page === totalPages - 3);
+  return n !== 1 && n !== totalPages && Math.abs(n - page) > 1 && !onlyGap;
+};
 ---
 
 {
@@ -32,17 +43,17 @@ const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
       {page > 1 ? (
         <a
           href={hrefFor(page - 1)}
-          class="button-quiet inline-flex min-h-9 items-center px-3.5 text-sm font-semibold"
+          class="pill"
         >
           Previous
         </a>
       ) : (
-        <span class="eyebrow px-3.5 text-muted-foreground/50">Previous</span>
+        <span class="px-5 text-muted-foreground" aria-disabled="true">Previous</span>
       )}
 
-      <ul class="flex flex-wrap items-center gap-1.5">
-        {pages.map((n) => (
-          <li>
+      <ul class="order-last flex w-full flex-wrap items-center justify-center gap-1 sm:order-none sm:w-auto">
+        {pages.map((n, i) => (
+          <li class:list={[isExtra(n, i) && "hidden sm:block"]}>
             {n === "…" ? (
               <span class="px-1 text-sm text-muted-foreground" aria-hidden="true">
                 …
@@ -52,10 +63,10 @@ const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
                 href={hrefFor(n)}
                 aria-current={n === page ? "page" : undefined}
                 class:list={[
-                  "grid h-9 w-9 place-items-center border text-xs transition-colors",
+                  "round grid size-11 place-items-center font-semibold transition-colors",
                   n === page
-                    ? "border-primary bg-brand text-primary-foreground!"
-                    : "border-border-strong text-foreground hover:border-foreground",
+                    ? "bg-brand text-white!"
+                    : "text-heading hover:bg-muted",
                 ]}
               >
                 {n}
@@ -68,12 +79,12 @@ const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
       {page < totalPages ? (
         <a
           href={hrefFor(page + 1)}
-          class="button-quiet inline-flex min-h-9 items-center px-3.5 text-sm font-semibold"
+          class="pill"
         >
           Next
         </a>
       ) : (
-        <span class="eyebrow px-3.5 text-muted-foreground/50">Next</span>
+        <span class="px-5 text-muted-foreground" aria-disabled="true">Next</span>
       )}
     </nav>
   )

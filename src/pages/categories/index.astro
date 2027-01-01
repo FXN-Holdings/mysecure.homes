@@ -1,4 +1,5 @@
 ---
+import PageSky from "@/components/PageSky.astro";
 // Rendered per request, like /all-products/: counts, prices and photos come from the live catalog,
 // which changes daily without a rebuild.
 export const prerender = false;
@@ -140,6 +141,7 @@ const structuredData = {
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
+    <PageSky>
     <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "Product categories" }]} />
 
     <section class="mx-auto max-w-site px-5 pt-6 pb-16 sm:px-6 lg:px-10" aria-labelledby="pc-title">
@@ -196,6 +198,7 @@ const structuredData = {
         </div>
       </div>
     </section>
+    </PageSky>
 
     <div class="mx-auto max-w-site px-5 sm:px-6 lg:px-10">
       {
@@ -269,17 +272,18 @@ const structuredData = {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    min-height: 2.5rem;
-    padding: 0 0.85rem;
-    border: 1px solid var(--border);
-    font-size: 0.875rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 1.15rem;
+    border-radius: 999px !important;
+    background: light-dark(#fff, #0d1f3c);
+    color: var(--heading);
     font-weight: 600;
-    transition: border-color 150ms, color 150ms;
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
   }
 
   .pc-jump a:hover {
-    border-color: var(--primary);
-    color: var(--primary);
+    background: light-dark(#0d1f3c, #ffe3b0);
+    color: light-dark(#fff, #0d1f3c);
   }
 
   .pc-jump span {
@@ -311,14 +315,15 @@ const structuredData = {
     align-items: center;
     gap: 0.9rem;
     height: 100%;
-    border: 1px solid var(--border);
+    background: light-dark(#fff, #0d1f3c);
     padding: 0.5rem 0.9rem 0.5rem 0.5rem;
     line-height: 1.3;
     transition: border-color 150ms;
   }
 
   .pc-tasks a:hover {
-    border-color: var(--primary);
+    background: light-dark(#0d1f3c, #ffe3b0);
+    color: light-dark(#fff, #0d1f3c);
   }
 
   .pc-tasks strong {
@@ -368,6 +373,10 @@ const structuredData = {
     scroll-margin-top: var(--header-height);
   }
 
+  .pc-group:first-of-type {
+    border-top: 0;
+  }
+
   @media (min-width: 1024px) {
     .pc-group {
       grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
@@ -376,9 +385,9 @@ const structuredData = {
   }
 
   .pc-intro h2 {
-    font-size: 1.75rem;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
+    font-size: var(--text-2xl);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
     text-wrap: balance;
   }
 
@@ -563,7 +572,7 @@ const structuredData = {
   }
 
   .pc-other h2 {
-    font-size: 1.5rem;
+    font-size: var(--text-2xl);
   }
 
   .pc-other p {

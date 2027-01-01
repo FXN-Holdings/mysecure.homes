@@ -98,7 +98,7 @@ const BuyButton = Object.values(
       rel="preload"
       as="font"
       type="font/woff2"
-      href="/fonts/overpass/Overpass-Variable-latin.woff2"
+      href="/fonts/familjen/familjen-grotesk-latin.woff2"
       crossorigin
     />
     {prevUrl && <link rel="prev" href={new URL(prevUrl, siteConfig.siteUrl).toString()} />}
@@ -174,8 +174,29 @@ const BuyButton = Object.values(
         window.addEventListener("DOMContentLoaded", () => {
           updateThemeButtons(root.dataset.theme || defaultTheme);
           document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
-            button.addEventListener("click", () => {
-              setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+            // Day fades into night. The other picture of a scene on screen is fetched first (for at
+            // most a second), so the fade shows the same house in the new light.
+            button.addEventListener("click", async () => {
+              const next = root.dataset.theme === "dark" ? "light" : "dark";
+              const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              if (!document.startViewTransition || reduced) return setTheme(next, true);
+
+              const arriving = [
+                ...document.querySelectorAll(next === "dark" ? ".by-night" : ".by-day"),
+              ].filter((image) => {
+                const box = image.parentElement.getBoundingClientRect();
+                return box.bottom > 0 && box.top < window.innerHeight;
+              });
+              await Promise.race([
+                Promise.allSettled(
+                  arriving.map((image) => {
+                    image.loading = "eager";
+                    return image.decode();
+                  }),
+                ),
+                new Promise((done) => setTimeout(done, 1000)),
+              ]);
+              document.startViewTransition(() => setTheme(next, true));
             });
           });
 

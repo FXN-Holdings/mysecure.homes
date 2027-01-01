@@ -1,4 +1,5 @@
 ---
+import PageSky from "@/components/PageSky.astro";
 import type { MarkdownInstance } from "astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { productImage, productSrcset } from "@/lib/product-image";
@@ -389,6 +390,7 @@ const productSchema = {
   <SiteHeader posts={allPosts} />
 
   <main id="content" class="min-h-screen">
+    <PageSky>
     <Breadcrumbs
       items={[{ title: "Home", href: "/" }, ...breadcrumbCategories, { title: product.title }]}
     />
@@ -431,14 +433,14 @@ const productSchema = {
           )
         }
         <h1
-          class="mt-1 text-balance font-display text-[1.75rem]! font-bold leading-tight tracking-tight"
+          class="product-title mt-1"
         >
           {editorial?.title ?? product.title}
           {!editorial && searchTitle === product.title && title.length > 52 && " overview"}
         </h1>
         {
           highlights.length > 0 && (
-            <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground marker:text-primary">
+            <ul class="mt-4 list-disc space-y-2 pl-5 leading-snug text-muted-foreground marker:text-primary">
               {highlights.map((item) => (
                 <li>{item}</li>
               ))}
@@ -448,12 +450,12 @@ const productSchema = {
       </div>
 
       <div
-        class="overflow-hidden rounded-lg border border-border bg-surface shadow-sm lg:self-start"
+        class="buy-box bg-surface lg:self-start"
       >
         {
           main ? (
             <div>
-              <div class="border-b border-border bg-primary/[0.06] px-5 pt-5 pb-4">
+              <div class="px-5 pt-5">
                 {main.price != null && (
                   <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <span class="text-4xl font-bold tabular-nums tracking-tight">
@@ -462,7 +464,7 @@ const productSchema = {
                     {savingsPct && (
                       <span class="flex items-center gap-2">
                         <s class="text-base tabular-nums text-muted-foreground">{usd(main.was!)}</s>
-                        <span class="rounded-lg bg-signal px-2 py-0.5 text-xs font-bold text-white">
+                        <span class="round bg-signal px-2.5 py-0.5 text-sm font-bold text-white">
                           -{savingsPct}%
                         </span>
                       </span>
@@ -488,7 +490,7 @@ const productSchema = {
                         ]}
                       >
                         {topLogo(store.retailer) ? (
-                          <span class="flex h-8 w-20 shrink-0 items-center justify-center rounded-lg bg-white px-2 py-1 ring-1 ring-border">
+                          <span class="flex h-8 w-20 shrink-0 items-center justify-center bg-white p-1">
                             <img
                               {...topLogo(store.retailer)}
                               alt={store.retailer}
@@ -506,7 +508,7 @@ const productSchema = {
                                 ? "Check price"
                                 : "Search"}
                           </span>
-                          <span class="shrink-0 rounded-lg border border-primary/40 px-3 py-1 text-xs font-semibold text-primary transition-colors group-hover:border-primary group-hover:bg-brand group-hover:text-primary-foreground">
+                          <span class="pill min-h-10! shrink-0">
                             View
                           </span>
                         </span>
@@ -529,7 +531,7 @@ const productSchema = {
                   target="_blank"
                   rel="noopener noreferrer sponsored"
                   class:list={[
-                    "button-primary flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3.5 font-semibold",
+                    "button-primary w-full gap-2 min-h-13",
                     { norewrite: main.norewrite },
                   ]}
                 >
@@ -579,10 +581,11 @@ const productSchema = {
         }
       </div>
     </div>
+    </PageSky>
 
     <!-- Details. Plain stacked sections with a sticky index, so the page reads
          and navigates the same with or without JavaScript. -->
-    <div class="mx-auto max-w-site px-5 pb-20 sm:px-6 lg:px-10">
+    <div class="mx-auto max-w-site px-5 pt-2 pb-20 sm:px-6 lg:pt-14 lg:px-10">
       <nav
         aria-label="Product details"
         class="sticky top-[var(--header-height)] z-10 -mx-5 mb-10 flex gap-6 overflow-x-auto border-b border-border bg-background px-5 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:hidden"
@@ -606,11 +609,11 @@ const productSchema = {
           tiles.length > 1 && (
             <section
               aria-labelledby="heading-highlights"
-              class="mb-14 rounded-lg border border-border bg-surface p-5 sm:p-6 lg:col-start-1"
+              class="mb-14 lg:col-start-1"
             >
               <h2
                 id="heading-highlights"
-                class="mb-4 font-display text-2xl font-bold tracking-tight"
+                class="mb-4 font-display section-title"
               >
                 Highlights
               </h2>
@@ -619,11 +622,11 @@ const productSchema = {
                   <li>
                     <a
                       href={tile.href}
-                      class="group flex h-full items-center justify-between gap-2 rounded-lg bg-muted px-4 py-3"
+                      class="group flex h-full items-center justify-between gap-2 bg-muted px-4 py-3.5"
                     >
                       <span class="min-w-0">
-                        <span class="block text-xs text-muted-foreground">{tile.label}</span>
-                        <span class="mt-0.5 block text-sm leading-snug font-bold break-words group-hover:underline">
+                        <span class="block text-sm text-muted-foreground">{tile.label}</span>
+                        <span class="mt-0.5 block leading-snug font-bold break-words text-heading group-hover:underline">
                           {tile.value}
                         </span>
                       </span>
@@ -657,7 +660,7 @@ const productSchema = {
           >
             <h2
               id="heading-description"
-              class="mb-4 font-display text-2xl font-bold tracking-tight"
+              class="mb-4 font-display section-title"
             >
               Description
             </h2>
@@ -675,7 +678,7 @@ const productSchema = {
           >
             <h2
               id="heading-specifications"
-              class="mb-4 font-display text-2xl font-bold tracking-tight"
+              class="mb-4 font-display section-title"
             >
               Specifications
             </h2>
@@ -705,7 +708,7 @@ const productSchema = {
                 aria-labelledby="heading-faq"
                 class="scroll-mt-[calc(var(--header-height)+1.5rem)] border-t border-border pt-10"
               >
-                <h2 id="heading-faq" class="mb-5 font-display text-2xl font-bold tracking-tight">
+                <h2 id="heading-faq" class="mb-5 font-display section-title">
                   Frequently Asked Questions
                 </h2>
                 <div class="divide-y divide-border border-b border-border">
@@ -743,7 +746,7 @@ const productSchema = {
           >
             <h2
               id="heading-additional-info"
-              class="mb-4 font-display text-2xl font-bold tracking-tight"
+              class="mb-4 font-display section-title"
             >
               Additional info
             </h2>
@@ -752,13 +755,13 @@ const productSchema = {
             </p>
             <!-- Styled after the label on the back of a device. -->
             <div
-              class="mt-6 grid max-w-3xl gap-8 border-2 border-neutral-900 bg-white p-6 text-neutral-900 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+              class="mt-6 grid max-w-3xl gap-8 bg-background-wash p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
             >
               <dl class="space-y-2">
                 {
                   references.map(([name, value]) => (
                     <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-3">
-                      <dt class="text-neutral-600">{name}</dt>
+                      <dt class="text-muted-foreground">{name}</dt>
                       <dd class="break-words font-semibold tabular-nums">{value}</dd>
                     </div>
                   ))
@@ -766,7 +769,7 @@ const productSchema = {
               </dl>
               {
                 barcode && (
-                  <figure class="w-56 max-w-full text-center">
+                  <figure class="w-56 max-w-full bg-white p-4 text-center text-neutral-900">
                     <svg
                       viewBox="-9 0 113 36"
                       role="img"
@@ -789,12 +792,12 @@ const productSchema = {
               <section
                 id="more-stores"
                 aria-labelledby="heading-more-stores"
-                class="scroll-mt-[calc(var(--header-height)+1.5rem)] overflow-hidden rounded-lg border border-border bg-surface"
+                class="scroll-mt-[calc(var(--header-height)+1.5rem)] border-t border-border pt-10"
               >
-                <div class="border-b border-border bg-muted px-4 py-4 sm:px-5">
+                <div class="mb-3">
                   <h2
                     id="heading-more-stores"
-                    class="font-display text-lg leading-snug font-bold tracking-tight"
+                    class="section-title text-balance"
                   >
                     More places to buy {product.title}
                   </h2>
@@ -812,12 +815,12 @@ const productSchema = {
                         target="_blank"
                         rel="noopener noreferrer sponsored"
                         class:list={[
-                          "group flex items-center gap-3 px-4 py-3.5 sm:px-5",
+                          "group flex items-center gap-4 py-3.5",
                           { norewrite: store.norewrite },
                         ]}
                       >
                         {imageOf(store.retailer) ? (
-                          <span class="flex h-10 w-20 shrink-0 items-center justify-center rounded-lg bg-white px-2 py-1.5 ring-1 ring-border sm:w-24">
+                          <span class="flex h-10 w-20 shrink-0 items-center justify-center bg-white px-2 py-1.5 sm:w-24">
                             <img
                               {...imageOf(store.retailer)!.image}
                               alt=""
@@ -845,7 +848,7 @@ const productSchema = {
                             </span>
                           )}
                         </span>
-                        <span class="button-primary shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap sm:px-4">
+                        <span class="pill shrink-0 whitespace-nowrap">
                           View deal <span aria-hidden="true">→</span>
                         </span>
                       </a>
@@ -863,8 +866,8 @@ const productSchema = {
           popular.length > 0 && (
             <aside aria-label="Popular products" class="hidden lg:col-start-2 lg:block">
               <div class="sticky top-[calc(var(--header-height)+1.5rem)]">
-                <p class="eyebrow mb-3 text-muted-foreground">Popular products</p>
-                <ul class="space-y-4 text-sm">
+                <p class="mb-4 text-xl font-bold text-heading">Popular products</p>
+                <ul class="space-y-4">
                   {popular.map((item) => (
                     <li>
                       <a href={`/products/${item.slug}`} class="group flex items-center gap-3">
@@ -884,11 +887,11 @@ const productSchema = {
                           )}
                         </span>
                         <span class="min-w-0">
-                          <span class="line-clamp-2 font-medium text-foreground/90 group-hover:underline">
+                          <span class="line-clamp-2 leading-snug font-semibold text-heading group-hover:underline">
                             {item.title}
                           </span>
                           {item.min_price != null && (
-                            <span class="mt-0.5 block font-sans text-xs font-semibold text-primary">
+                            <span class="mt-0.5 block text-sm font-bold text-heading">
                               From {usd(item.min_price)}
                             </span>
                           )}

@@ -100,11 +100,11 @@ const imageLoading = eager ? "eager" : "lazy";
         />
       </div>
       <div class="flex flex-1 flex-col pt-4">
-        <CategoryTag category={data.category} />
-        <h3 class="story-headline mt-2.5 font-display text-lg leading-snug font-bold text-balance md:text-xl">
+        <h3 class="story-headline font-display text-lg leading-snug font-bold text-balance md:text-xl">
           {data.title}
         </h3>
-        <p class="mt-auto flex items-center justify-between gap-3 pt-3 text-[13px] text-muted-foreground">
+        <p class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-3 text-sm text-muted-foreground">
+          <CategoryTag category={data.category} />
           <span>{dateLabel}</span>
           <span>{readLabel}</span>
         </p>

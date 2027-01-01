@@ -401,13 +401,14 @@ const extraTargets = [
     color: var(--foreground);
   }
 
-  /* The brand tile. Square, like every other frame in the theme, and filled
-     with the service's own colour so the grid is scannable by hue. */
+  /* Round, like everything you press, and filled with the service's own colour
+     so the grid is scannable by hue. */
   .sheet__icon {
     display: grid;
     width: 2.75rem;
     height: 2.75rem;
     place-items: center;
+    border-radius: 50% !important;
     background: var(--brand, var(--muted));
     color: #fff;
     transition: transform 200ms var(--ease-out);
@@ -423,11 +424,9 @@ const extraTargets = [
   }
 
   .sheet__label {
-    font-size: 0.625rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
     line-height: 1.2;
-    text-transform: uppercase;
   }
 
   .sheet__link {
@@ -441,7 +440,7 @@ const extraTargets = [
     align-items: stretch;
     margin-top: 0.6rem;
     overflow: hidden;
-    border: 1px solid var(--border);
+    border-radius: 999px !important;
     background: var(--muted);
   }
 
@@ -450,11 +449,16 @@ const extraTargets = [
     flex: 1;
     border: 0;
     background: none;
-    padding: 0.6rem 0.75rem;
-    color: var(--muted-foreground);
+    padding: 0.6rem 0.5rem 0.6rem 1.2rem;
+    color: var(--foreground);
     font: inherit;
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
     text-overflow: ellipsis;
+  }
+
+  .sheet__link-row:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
   }
 
   .sheet__field:focus {
@@ -467,21 +471,21 @@ const extraTargets = [
     align-items: center;
     gap: 0.45rem;
     border: 0;
-    border-left: 1px solid var(--border);
-    background: var(--surface);
-    padding-inline: 0.9rem;
-    color: var(--foreground);
+    border-radius: 999px !important;
+    min-height: 2.75rem;
+    background: var(--heading);
+    padding-inline: 1.2rem;
+    color: var(--background);
     cursor: pointer;
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.9375rem;
+    font-weight: 700;
     white-space: nowrap;
     transition: color 200ms var(--ease-out);
   }
 
   .sheet__copy:hover {
-    color: var(--primary);
+    background: var(--brand-hover);
+    color: #fff;
   }
 
   @media (prefers-reduced-motion: reduce) {

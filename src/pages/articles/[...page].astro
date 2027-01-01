@@ -1,4 +1,5 @@
 ---
+import PageSky from "@/components/PageSky.astro";
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
@@ -271,6 +272,7 @@ const structuredData: Record<string, unknown>[] = [
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
+    <PageSky>
     <!-- Page header: the pitch, the reading stages, and every topic (same hero as /all-products/) -->
     <Breadcrumbs
       items={
@@ -279,7 +281,7 @@ const structuredData: Record<string, unknown>[] = [
           : [{ title: "Home", href: "/" }, { title: "All Topics", href: "/articles" }, { title: `Page ${page.currentPage}` }]
       }
     />
-    <section class="mx-auto max-w-site px-6 pt-6 pb-4 lg:px-10" aria-labelledby="articles-title">
+    <section class="mx-auto max-w-site px-5 pt-6 pb-4 sm:px-6 lg:px-10" aria-labelledby="articles-title">
       <div class="ph-grid is-stretch">
         <div class="ph-copy">
           <h1 id="articles-title" class="ph-h1">
@@ -344,10 +346,11 @@ const structuredData: Record<string, unknown>[] = [
         }
       </div>
     </section>
+    </PageSky>
 
     {
       isFirst && stages.length > 0 && (
-        <section class="mx-auto max-w-site px-6 pt-16 lg:px-10" aria-labelledby="stages-heading">
+        <section class="mx-auto max-w-site px-5 pt-16 sm:px-6 lg:px-10" aria-labelledby="stages-heading">
           <div class="max-w-2xl">
             <h2 id="stages-heading" class="nh-title">
               Start with where you are
@@ -358,7 +361,7 @@ const structuredData: Record<string, unknown>[] = [
           </div>
           <ol class="mt-9 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {stages.map((stage) => (
-              <li id={`stage-${stage.id}`} class="scroll-mt-28 border-t-2 border-foreground pt-5">
+              <li id={`stage-${stage.id}`} class="scroll-mt-28 border-t border-border pt-5 sm:row-span-3 sm:grid sm:grid-rows-subgrid sm:gap-y-0">
                 <h3 class="font-display text-xl font-bold tracking-tight">{stage.name}</h3>
                 <div class="mt-2 text-[0.9375rem] leading-relaxed text-pretty text-muted-foreground">
                   {stage.summary}
@@ -385,7 +388,7 @@ const structuredData: Record<string, unknown>[] = [
     {
       isFirst && topics.length > 0 && (
         <section class="mt-16 bg-surface py-16 md:mt-20" aria-labelledby="topics-heading">
-          <div class="mx-auto max-w-site px-6 lg:px-10">
+          <div class="mx-auto max-w-site px-5 sm:px-6 lg:px-10">
             <div class="max-w-2xl">
               <h2 id="topics-heading" class="nh-title">
                 Browse by topic
@@ -469,7 +472,7 @@ const structuredData: Record<string, unknown>[] = [
       )
     }
 
-    <section id="every-guide" class="mx-auto max-w-site scroll-mt-20 px-6 pt-16 lg:px-10" aria-labelledby="stories-heading">
+    <section id="every-guide" class="mx-auto max-w-site scroll-mt-20 px-5 pt-16 sm:px-6 lg:px-10" aria-labelledby="stories-heading">
       <div class="mb-9 max-w-2xl">
         <h2 id="stories-heading" class="nh-title">Every guide, newest first</h2>
         {
@@ -521,7 +524,7 @@ const structuredData: Record<string, unknown>[] = [
 
     {
       isFirst && (
-        <section class="mx-auto max-w-site px-6 pt-16 pb-20 lg:px-10" aria-labelledby="faq-heading">
+        <section class="mx-auto max-w-site px-5 pt-16 pb-20 sm:px-6 lg:px-10" aria-labelledby="faq-heading">
           <div class="grid grid-cols-1 gap-x-16 gap-y-8 border-t border-border pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.75fr)]">
             <div class="faq-intro lg:self-start">
               <h2 id="faq-heading" class="nh-title">
@@ -584,10 +587,10 @@ const structuredData: Record<string, unknown>[] = [
 <style>
   /* Same treatment as the homepage's section headings and links (scoped there, so mirrored here). */
   .nh-title {
-    letter-spacing: -0.025em;
-    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+    letter-spacing: -0.035em;
+    font-size: var(--text-h2);
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.05;
   }
   .nh-link {
     transition: color 0.2s;

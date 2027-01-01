@@ -1,4 +1,5 @@
 ---
+import PageSky from "@/components/PageSky.astro";
 export const prerender = false;
 
 import { db } from "@/lib/db";
@@ -486,6 +487,7 @@ const structuredData: Record<string, unknown>[] = [
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
+    <PageSky>
     <!-- Page header: the pitch, how comparing works, and the four biggest departments -->
     <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "All products" }]} />
     <section class="ap-hero mx-auto max-w-site px-5 pt-6 pb-12 sm:px-6 lg:px-10" aria-labelledby="ap-title">
@@ -549,8 +551,8 @@ const structuredData: Record<string, unknown>[] = [
               {categoryGuide.slice(0, 4).map((cat, i) => (
                 <li class={`ap-tile ap-tile-${i + 1}`}>
                   <a href={`/categories/${cat.slug}`}>
-                    <span class="ap-tile-count">{plural(cat.count, "product")}</span>
                     <span class="ap-tile-name">{cat.name.replace(/ and /g, " & ")}</span>
+                    <span class="ap-tile-count">{plural(cat.count, "product")}</span>
                     <span class="ap-tile-cta">Compare prices</span>
                     <span class="ap-tile-photos" aria-hidden="true">
                       {cat.photos.slice(0, i === 0 ? 2 : i === 3 ? 3 : 1).map((src, j) => (
@@ -565,10 +567,11 @@ const structuredData: Record<string, unknown>[] = [
         }
       </div>
     </section>
+    </PageSky>
 
     {
       isHub && storeStrip.length > 0 && (
-        <section class="mx-auto max-w-site px-5 pb-12 sm:px-6 lg:px-10" aria-labelledby="ap-brands-heading">
+        <section class="mx-auto max-w-site px-5 pt-12 pb-12 sm:px-6 lg:px-10" aria-labelledby="ap-brands-heading">
           <div class="ap-row-head">
             <h2 id="ap-brands-heading" class="hub-title ap-brands-title">Popular brands</h2>
             <a href="/brands" class="hub-more">All {brandTotal} brands</a>
@@ -877,6 +880,7 @@ const structuredData: Record<string, unknown>[] = [
                             <span class="text-xs">No photo</span>
                           )}
                         </span>
+                        <span class="pcard-title">{product.title}</span>
                         {product.category_name && (
                           <span class="pcard-cat">
                             <span
@@ -887,7 +891,6 @@ const structuredData: Record<string, unknown>[] = [
                             <span class="truncate">{product.category_name}</span>
                           </span>
                         )}
-                        <span class="pcard-title">{product.title}</span>
                         {product.brand_name && (
                           <span class="pcard-brand">{product.brand_name}</span>
                         )}
@@ -982,7 +985,7 @@ const structuredData: Record<string, unknown>[] = [
                 the guides that discuss it.
               </div>
             </div>
-            <div class="divide-y divide-border border-b border-border">
+            <div class="divide-y divide-border">
               {categoryGuide.map((cat) => (
                 <article class="guide-row" aria-labelledby={`cat-${cat.slug}`}>
                   <div>
@@ -1274,8 +1277,7 @@ const structuredData: Record<string, unknown>[] = [
     position: relative;
     z-index: 1;
     color: oklch(0.42 0.04 257);
-    font-size: 0.75rem;
-    font-variant-numeric: tabular-nums;
+    font-size: 0.875rem;
   }
 
   .ap-tile-name {
@@ -1485,13 +1487,15 @@ const structuredData: Record<string, unknown>[] = [
     place-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    border: 1px solid var(--border);
-    color: var(--foreground);
+    border-radius: 50% !important;
+    background: var(--muted);
+    color: var(--heading);
     transition: border-color 150ms;
   }
 
   .ap-scroll:hover {
-    border-color: var(--foreground);
+    background: var(--heading);
+    color: var(--background);
   }
 
   .ap-scroll svg {
@@ -1548,13 +1552,12 @@ const structuredData: Record<string, unknown>[] = [
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    min-height: 2.5rem;
+    min-height: 2.75rem;
     padding: 0 0.875rem 0 1rem;
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    background: var(--card);
-    font-size: 0.875rem;
-    font-weight: 500;
+    border-radius: 999px !important;
+    background: var(--muted);
+    color: var(--heading);
+    font-weight: 600;
     cursor: pointer;
     user-select: none;
     transition:
@@ -1562,14 +1565,15 @@ const structuredData: Record<string, unknown>[] = [
       background-color 0.15s;
   }
   .tb-pill:hover {
-    border-color: var(--primary);
+    background: var(--primary-soft);
   }
   .tb-pill[data-active] {
-    border-color: var(--primary);
+    background: var(--heading);
+    color: var(--background);
   }
   .tb-menu[open] > .tb-pill {
-    border-color: var(--primary);
-    background: var(--muted);
+    background: var(--heading);
+    color: var(--background);
   }
   .tb-chevron {
     opacity: 0.6;
@@ -1584,7 +1588,7 @@ const structuredData: Record<string, unknown>[] = [
     min-width: 1.25rem;
     height: 1.25rem;
     padding: 0 0.3rem;
-    border-radius: 999px;
+    border-radius: 999px !important;
     background: var(--brand);
     color: var(--primary-foreground);
     font-size: 0.6875rem;
@@ -1608,10 +1612,6 @@ const structuredData: Record<string, unknown>[] = [
     .tb-panel {
       left: 0;
       right: auto;
-    }
-    .tb-menu:last-of-type > .tb-panel {
-      left: auto;
-      right: 0;
     }
   }
   .tb-list {
@@ -1682,7 +1682,7 @@ const structuredData: Record<string, unknown>[] = [
     width: 0.5rem;
     height: 0.5rem;
     flex: none;
-    border-radius: 999px;
+    border-radius: 50% !important;
     background: var(--accent);
   }
   .tb-dot.is-lg {
@@ -1694,19 +1694,20 @@ const structuredData: Record<string, unknown>[] = [
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    min-height: 2rem;
+    min-height: 2.5rem;
     padding: 0 0.75rem;
-    border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    font-size: 0.8125rem;
-    font-weight: 500;
+    border-radius: 999px !important;
+    background: var(--muted);
+    color: var(--heading);
+    font-size: 0.9375rem;
+    font-weight: 600;
     transition:
       border-color 0.15s,
       color 0.15s;
   }
   .chip:hover {
-    border-color: var(--primary);
-    color: var(--primary);
+    background: var(--heading);
+    color: var(--background);
   }
   .chip.is-lg {
     min-height: 2.25rem;
@@ -1727,9 +1728,7 @@ const structuredData: Record<string, unknown>[] = [
     place-items: center;
     aspect-ratio: 1;
     overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    /* Pale blue plate in both themes; the white-ground store photos multiply into it. */
+        /* Pale blue plate in both themes; the white-ground store photos multiply into it. */
     background: var(--photo-plate);
     color: var(--photo-plate-ink);
   }
@@ -1749,19 +1748,19 @@ const structuredData: Record<string, unknown>[] = [
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    margin-top: 0.875rem;
-    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
     color: var(--muted-foreground);
   }
   .pcard-title {
     display: -webkit-box;
-    margin-top: 0.375rem;
+    margin-top: 0.875rem;
     overflow: hidden;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     line-clamp: 2;
     min-height: 2.7em;
-    font-size: 0.9375rem;
+    font-size: 1.0625rem;
     font-weight: 600;
     line-height: 1.375;
     letter-spacing: -0.025em;
@@ -1784,16 +1783,16 @@ const structuredData: Record<string, unknown>[] = [
     gap: 0.25rem 0.625rem;
     margin-top: auto;
     padding-top: 0.625rem;
-    font-size: 0.875rem;
+    font-size: 1rem;
     font-variant-numeric: tabular-nums;
   }
 
   /* ── Hub sections ── */
   .hub-title {
     letter-spacing: -0.025em;
-    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+    font-size: var(--text-h2);
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.05;
   }
   .hub-more {
     display: inline-flex;

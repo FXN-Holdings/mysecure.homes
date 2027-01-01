@@ -1,4 +1,5 @@
 ---
+import PageSky from "@/components/PageSky.astro";
 // The sitemap for people, at the address the old site used. Search engines read /sitemap.xml.
 // Rendered per request, like /categories: products and brands come from the live catalog.
 export const prerender = false;
@@ -118,6 +119,7 @@ const structuredData = {
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">
+    <PageSky>
     <Breadcrumbs items={[{ title: "Home", href: "/" }, { title: "Sitemap" }]} />
 
     <div class="mx-auto max-w-site px-5 pt-6 pb-16 sm:px-6 lg:px-10">
@@ -138,6 +140,10 @@ const structuredData = {
         }
       </nav>
 
+    </div>
+    </PageSky>
+
+    <div class="mx-auto max-w-site px-5 pb-16 sm:px-6 lg:px-10">
       <section class="sm-section" id="pages" aria-labelledby="pages-title">
         <h2 id="pages-title">Pages</h2>
         <div class="sm-groups">
@@ -295,16 +301,17 @@ const structuredData = {
     align-items: center;
     gap: 0.5rem;
     min-height: 2.75rem;
-    padding: 0 0.85rem;
-    border: 1px solid var(--border);
-    font-size: 0.875rem;
+    padding: 0.4rem 1.15rem;
+    border-radius: 999px !important;
+    background: light-dark(#fff, #0d1f3c);
+    color: var(--heading);
     font-weight: 600;
-    transition: border-color 150ms, color 150ms;
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
   }
 
   .sm-jump a:hover {
-    border-color: var(--primary);
-    color: var(--primary);
+    background: light-dark(#0d1f3c, #ffe3b0);
+    color: light-dark(#fff, #0d1f3c);
   }
 
   .sm-jump span {
@@ -320,10 +327,14 @@ const structuredData = {
     scroll-margin-top: var(--header-height);
   }
 
+  #pages {
+    border-top: 0;
+  }
+
   .sm-section h2 {
-    font-size: 1.75rem;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
+    font-size: var(--text-h2);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
   }
 
   .sm-section h3 {
