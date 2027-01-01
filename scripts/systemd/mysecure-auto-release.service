@@ -1,0 +1,20 @@
+[Unit]
+Description=mysecure.homes: put articles live once published in Strapi and due
+After=network-online.target strapi.service
+Wants=network-online.target
+# Only on the server that runs the live sites
+ConditionPathExists=/etc/fxn-automation/publisher-live-here
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/sites/mysecure.homes
+Environment=HOME=/root
+Environment=PATH=/usr/local/lib/nodejs/current/bin:/usr/local/bin:/root/.local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment="GIT_SSH_COMMAND=ssh -o BatchMode=yes"
+StateDirectory=mysecure-auto-release
+ExecStart=/opt/sites/mysecure.homes/scripts/auto-release.sh
+# A release must not be cut off halfway through the build swap
+TimeoutStartSec=1800
+TimeoutStopSec=900
+KillMode=process

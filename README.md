@@ -191,6 +191,23 @@ EEA, UK and Swiss readers it is, and it signals consent mode to AdSense and GA4.
 
 ---
 
+## Automatic article release (since 1 Jan 2027)
+
+Press **Publish** on an article in Strapi and it goes live by itself: on its Publish date, shortly after midnight Perth time, or
+within about five minutes when that date has passed. Drafts never go live: every article still needs a person to publish it.
+Unpublishing takes an article off the website the same way.
+
+- The date rule is in the Strapi export (`early()` in `scripts/hubs/publish.cjs` of strapi.fxnstudio.com), so a manual `./deploy.sh` follows it too.
+  An article that is already on the website stays there when its date is moved ahead.
+- `scripts/auto-release.sh`, run every minute by `mysecure-auto-release.timer` (units in `scripts/systemd/`). When something is new or due, it exports,
+  commits the export, runs `./deploy.sh`, checks that the article's page loads and pushes to `main`.
+- It waits while another deploy runs, while this folder has uncommitted changes outside `src/content/posts`, `data/catalog.json` and
+  `src/data/cover-focus.json`, or while it has commits that are not on GitHub. **Commit and push code changes here, or new articles stay off the website.**
+- A refused export or a failed build leaves the website as it was. After three tries it stops until something is published again.
+  It emails the owner then, after three hours of waiting, and when a new article's page does not load.
+  More than three articles unpublished at once needs a manual `./deploy.sh`.
+- Log: `journalctl -u mysecure-auto-release`. Pause: `systemctl disable --now mysecure-auto-release.timer`. Test: `bash scripts/auto-release.test.sh`.
+
 ## The SEO contract
 
 421 indexed URLs across six shapes. Full inventory in `url-inventory.tsv`.
