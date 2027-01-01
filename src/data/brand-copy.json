@@ -212,7 +212,7 @@
     "Bluetooth works at room range only, so there is no control from outside the house, and the listing does not mention a voice assistant. The strips are not water resistant. Before you stick anything down, unroll the strip, plug it in and check every section lights. Then wipe the wall with alcohol and let it dry, as the adhesive will not hold on dust or rough texture. Long runs can look dimmer at the far end, so start at the spot you see most."
   ],
   "kidde": [
-    "Every Kidde product we track detects carbon monoxide, and two also detect smoke. The app-enabled smoke and CO alarm and the 900-CUAR-V are hardwired with AA backup. The COPDW plugs into an outlet and covers carbon monoxide only.",
+    "Three of the four Kidde products we track detect carbon monoxide, and two of those also detect smoke. The fourth, the battery-powered i9030, is a smoke alarm only. The app-enabled smoke and CO alarm and the 900-CUAR-V are hardwired with AA backup. The COPDW plugs into an outlet and covers carbon monoxide only.",
     "Pick the app-enabled or COPDW model if you want a phone alert while you are out. Both need 2.4 GHz Wi-Fi, with no subscription listed. The 900-CUAR-V speaks the type of danger aloud and links to other Kidde alarms, but Kidde has discontinued it and names the 30CUAR-V as its replacement."
   ],
   "klloque": [
@@ -325,7 +325,7 @@
   ],
   "reolink": [
     "Reolink is strongest in wired systems. Its PoE kits send power and video through one Ethernet cable to a recorder with a hard drive, so there are no batteries to charge and footage is stored at home. The two kits differ mainly in camera style, and both have four spare channels.",
-    "The 16-channel recorder is sold without cameras. It is made for Reolink ones, and other brands that support ONVIF may work but are not guaranteed. The doorbell is hardwired too."
+    "The 16-channel recorder is sold without cameras. It is made for Reolink ones, and other brands that support ONVIF may work but are not guaranteed. The WiFi doorbell is hardwired, while the Video Doorbell PoE takes power and data through one network cable and does not support Wi-Fi."
   ],
   "risinglink": [
     "Risinglink's PD201W tells you when the power goes out. Plug it in near something that must not lose power, such as a freezer, sump pump, aquarium or server, and it sends a text message and email when the supply fails and again when it returns. An 85 dB siren warns anyone nearby.",
@@ -368,8 +368,8 @@
     "The limit is in the small print: it supports Tuya and Smart Life devices only. A Zigbee sensor from Aqara or Philips Hue may not join, even though the radio is the same. If you own a mix of brands, look at an open hub such as Home Assistant or Hubitat. For an all-Tuya home, put it in a central place."
   ],
   "sengled": [
-    "This Sengled bulb is a full-color A19 with Matter support, listed for Alexa, Google Assistant, Apple HomeKit and SmartThings. It gives 800 lumens from 9 watts, like a 60-watt bulb, and has a 5000K daylight setting for reading or work. The base is a standard E26, and it is for indoor use.",
-    "Matter runs over 2.4 GHz Wi-Fi here, so you need a Matter controller, such as a recent smart speaker, for full use. Check that the bulb still receives app support before buying several, as a smart bulb depends on its maker's service more than a plain one does. Leave the wall switch on so it can respond."
+    "We track two Sengled bulbs. The first is a full-color A19 with Matter support, listed for Alexa, Google Assistant, Apple HomeKit and SmartThings. It gives 800 lumens from 9 watts, like a 60-watt bulb, and has a 5000K daylight setting for reading or work. The base is a standard E26, and it is for indoor use.",
+    "Matter runs over 2.4 GHz Wi-Fi here, so you need a Matter controller, such as a recent smart speaker, for full use. The second is a warm white 2700K bulb that pairs with an Amazon Echo over Bluetooth mesh. Check that either bulb still receives app support before buying several, as a smart bulb depends on its maker's service more than a plain one does. Leave the wall switch on so it can respond."
   ],
   "sensi": [
     "Sensi thermostats are made for people who want to fit one themselves. Both models cover furnaces, boilers, heat pumps and air conditioners, and work with Alexa, Apple HomeKit, Google Assistant and SmartThings.",

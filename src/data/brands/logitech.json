@@ -1,0 +1,118 @@
+{
+  "slug": "logitech",
+  "checked": "2027-01-01",
+  "status": "official",
+  "intro": "A Swiss company founded in 1981 and known for mice, keyboards and webcams. The one Logitech product we track is the Circle View, a wired camera that works only with Apple Home.",
+  "aboutTitle": "Computer accessories first, cameras second",
+  "about": [
+    "Daniel Borel, Pierluigi Zappacosta and Giacomo Marini founded Logitech in Apples, Switzerland, in 1981. Its headquarters are now in Lausanne, and its United States office is in San Jose, California.",
+    "The Circle View came out in 2020 and was made for Apple HomeKit. You set it up and watch it in Apple's Home app. It does not work with the older Logi Circle app, and the listing names no Android, Alexa or Google Home support.",
+    "The camera body is rated IP64, so rain on it is fine. The power supply is not weatherproof, which matters more than the rating if you plan to mount the camera outside."
+  ],
+  "facts": [
+    {
+      "label": "Founded",
+      "value": "1981, in Apples, Switzerland",
+      "source": "https://en.wikipedia.org/wiki/Logitech"
+    },
+    {
+      "label": "Head office",
+      "value": "Lausanne, Switzerland",
+      "source": "https://en.wikipedia.org/wiki/Logitech"
+    },
+    {
+      "label": "Camera weather rating",
+      "value": "IP64 for the camera, not the power supply",
+      "source": "https://www.slashgear.com/logitech-circle-view-homekit-secure-video-camera-works-inside-and-out-18620942"
+    },
+    {
+      "label": "Warranty on the Circle View",
+      "value": "1 year, limited hardware warranty",
+      "source": "https://support.logi.com/hc/en-us/articles/360048632013-Warranty-Circle-View"
+    }
+  ],
+  "caution": {
+    "title": "Made for Apple homes only",
+    "text": "Recording goes through HomeKit Secure Video. That needs a home hub, such as a HomePod or an Apple TV, and a paid iCloud plan. Without an iPhone or iPad to set it up, choose a different camera.",
+    "url": "https://www.macrumors.com/2020/05/18/logitech-circle-view-camera-homekit-secure-video/"
+  },
+  "contactTitle": "Get help from Logitech",
+  "contactIntro": "Start with the Circle View support page. If you need to return a camera to Logitech, the company asks you to contact its support team first.",
+  "contacts": [
+    {
+      "type": "chat",
+      "label": "Email and chat support",
+      "value": "Through the support contact page",
+      "url": "https://www.logitech.com/support/contact"
+    },
+    {
+      "type": "form",
+      "label": "Support request",
+      "value": "Send a request form",
+      "url": "https://support.logi.com/hc/en-us/requests/new?ticket_form_id=360000621393"
+    },
+    {
+      "type": "help",
+      "label": "Circle View help",
+      "value": "Support articles for this camera",
+      "url": "https://support.logi.com/hc/en-us/articles/360048632253-Circle-View"
+    }
+  ],
+  "warranty": {
+    "text": "Logitech lists a one-year limited hardware warranty for the Circle View. Keep the store receipt, and check the terms if you buy from a marketplace seller.",
+    "url": "https://support.logi.com/hc/en-us/articles/360048632013-Warranty-Circle-View"
+  },
+  "manualsTitle": "Circle View support",
+  "manuals": [
+    {
+      "title": "Getting started with Circle View",
+      "url": "https://support.logi.com/hc/en-us/articles/360047909934-Getting-Started-Circle-View",
+      "kind": "page",
+      "product": "logitech-circle-view-wired-hd-home-security-camera"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I mount the Circle View outside?",
+      "a": "The camera body is rated IP64, which covers rain. The power supply is not weatherproof, so plug it in indoors or in a sheltered, dry spot and route the cable from there."
+    },
+    {
+      "q": "Do I have to pay to record video?",
+      "a": "There is no Logitech subscription. Recording uses HomeKit Secure Video, which needs a paid iCloud storage plan. Check Apple's current plans for how many cameras each one covers."
+    },
+    {
+      "q": "Does it work with Alexa or Google Home?",
+      "a": "No support is listed for either one. The camera was made for Apple HomeKit and is viewed in Apple's Home app."
+    },
+    {
+      "q": "How do I stop the camera from watching?",
+      "a": "Tilt the lens down toward the base or press the button on the back. The listing describes both as privacy controls."
+    }
+  ],
+  "notes": [
+    "The Circle View is a 1080p camera with a wide 180° view and infrared night vision to about 15 feet, so it suits a room, a porch or a doorway better than a long driveway. It records when something moves, not around the clock.",
+    "Buy it if your household already uses Apple Home. Pick something else if you want a battery camera, a memory card slot or an app that works on Android."
+  ],
+  "sources": [
+    {
+      "title": "Logitech warranty for Circle View",
+      "url": "https://support.logi.com/hc/en-us/articles/360048632013-Warranty-Circle-View"
+    },
+    {
+      "title": "Logitech contact page",
+      "url": "https://www.logitech.com/en-us/contact.html"
+    },
+    {
+      "title": "SlashGear review of the Circle View",
+      "url": "https://www.slashgear.com/logitech-circle-view-homekit-secure-video-camera-works-inside-and-out-18620942"
+    },
+    {
+      "title": "MacRumors on the Circle View launch",
+      "url": "https://www.macrumors.com/2020/05/18/logitech-circle-view-camera-homekit-secure-video/"
+    },
+    {
+      "title": "Logitech on Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Logitech"
+    }
+  ]
+}

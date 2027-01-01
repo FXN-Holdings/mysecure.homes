@@ -7,7 +7,7 @@
   "about": [
     "Sengled made smart bulbs that leaned on its own servers. During 2025 those servers failed for long stretches and owners lost app and voice control. The Verge reported that the company told customers nothing and did not answer its questions.",
     "Amazon ended the Sengled Alexa skill on August 1, 2025. We tried the main, support and US store sites in December 2026 and none of them opened. We found no bankruptcy notice, so we cannot say what became of the company itself.",
-    "The bulb on this page is less exposed than most. It uses Matter, which connects it to your own smart speaker or hub instead of to Sengled. The Verge listed Matter, Zigbee and Bluetooth mesh models as ones that could still work with Alexa. Wi-Fi models that relied on the Sengled cloud could not."
+    "The two bulbs on this page are less exposed than most. One uses Matter and the other uses Bluetooth mesh with an Amazon Echo, so they connect to your own speaker or hub instead of to Sengled. The Verge listed Matter, Zigbee and Bluetooth mesh models as ones that could still work with Alexa. Wi-Fi models that relied on the Sengled cloud could not."
   ],
   "facts": [
     {
@@ -28,7 +28,7 @@
   ],
   "caution": {
     "title": "Do not count on maker support",
-    "text": "Set this bulb up through Matter in the Alexa, Google Home, Apple Home or SmartThings app, not through the Sengled app. Treat the two-year warranty on the listing as doubtful, and buy only where the store itself takes returns.",
+    "text": "Set the Matter bulb up in the Alexa, Google Home, Apple Home or SmartThings app, and the Bluetooth mesh bulb with an Echo in the Alexa app, not through the Sengled app. Treat the warranty on either listing as doubtful, and buy only where the store itself takes returns.",
     "url": "https://www.theverge.com/analysis/718436/amazon-alexa-skill-ended-for-sengled-smart-lighting"
   },
   "contactTitle": "Who to ask now",
