@@ -8,6 +8,8 @@ import { Image, getImage } from "astro:assets";
 import { getCollection } from "astro:content";
 import LockupCard from "@/components/LockupCard.astro";
 import ShareButton from "@/components/ShareButton.astro";
+import ReadingTime from "@/components/ReadingTime.astro";
+import ShareRail from "@/components/ShareRail.astro";
 import ShareSheet from "@/components/ShareSheet.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
@@ -256,6 +258,14 @@ const tocFiltered = toc.filter(
       <div class="article-fg-body">
         <div class="mx-auto max-w-site px-5 py-10 sm:px-6 lg:py-14 lg:px-10">
           <div class="article-fg-layout">
+
+            {/* ── Reading time and share icons, in view beside the text (a row above it on phones) ── */}
+            <div class="article-side">
+              <div class="article-side-inner">
+                <ReadingTime minutes={readMinutes} />
+                <ShareRail title={data.title} url={articleUrl} />
+              </div>
+            </div>
 
             {/* ── Main reading column ── */}
             <div class="article-main-col">
@@ -1093,28 +1103,61 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .article-side-inner {
     display: flex;
-    flex-direction: column;
-    gap: 3rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .article-fg-layout {
+      grid-template-columns: 5rem minmax(0, 1fr);
+      gap: 3rem 2.5rem;
+    }
+
+    .article-side-inner {
+      position: sticky;
+      top: calc(var(--header-height) + 1.5rem);
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .article-sidebar-col {
+      grid-column: 1 / -1;
+    }
   }
 
   @media (min-width: 1024px) {
     .article-fg-layout {
-      flex-direction: row;
-      align-items: flex-start;
-      gap: 5rem;
+      grid-template-columns: 5rem minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 3rem;
+    }
+
+    /* As tall as the text, so its content can stay in view. */
+    .article-side {
+      align-self: stretch;
+    }
+
+    .article-sidebar-col {
+      grid-column: auto;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .article-fg-layout {
+      column-gap: 4rem;
     }
   }
 
   .article-main-col {
     min-width: 0;
-    flex: 1 1 0%;
-  }
-
-  @media (min-width: 1024px) {
-    .article-main-col {
-      flex: 2 1 0%;
-    }
   }
 
   .article-sidebar-col {

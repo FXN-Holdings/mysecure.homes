@@ -1,13 +1,13 @@
 ---
-import clipboardText from "@/icons/phosphor/clipboard-text.svg?raw";
 import facebookLogo from "@/icons/phosphor/facebook-logo.svg?raw";
+import linkIcon from "@/icons/phosphor/link.svg?raw";
 import linkedinLogo from "@/icons/phosphor/linkedin-logo.svg?raw";
 import xLogo from "@/icons/phosphor/x-logo.svg?raw";
 import { siteConfig } from "@/config/site";
 
 /**
- * A persistent, vertically-stacked column of icon-only share buttons for the
- * left article rail — circular, unlabelled, same four targets every row.
+ * The plain share icons of the article rail: X, Facebook, LinkedIn and copy link, under each
+ * other beside the text, in a row on phones.
  */
 interface Props {
   title: string;
@@ -54,7 +54,7 @@ const targets = [
             aria-label={target.label}
             title={target.label}
           >
-            <span class="share-rail-glyph" aria-hidden="true" set:html={sized(target.icon, 20)} />
+            <span class="share-rail-glyph" aria-hidden="true" set:html={sized(target.icon, 24)} />
           </a>
         </li>
       ))
@@ -68,14 +68,16 @@ const targets = [
         aria-label="Copy link"
         title="Copy link"
       >
-        <span class="share-rail-glyph" aria-hidden="true" set:html={sized(clipboardText, 20)} />
+        <span class="share-rail-glyph" aria-hidden="true" set:html={sized(linkIcon, 24)} />
       </button>
+      <span class="share-rail-note" role="status" data-share-rail-note></span>
     </li>
   </ul>
 </div>
 
 <script>
   document.querySelectorAll<HTMLButtonElement>("[data-share-rail-copy]").forEach((button) => {
+    const note = button.parentElement?.querySelector<HTMLElement>("[data-share-rail-note]");
     let restore: number | undefined;
 
     button.addEventListener("click", async () => {
@@ -85,14 +87,14 @@ const targets = [
       try {
         if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
         await navigator.clipboard.writeText(url);
-        button.classList.add("is-copied");
+        if (note) note.textContent = "Copied";
       } catch {
-        button.classList.add("is-error");
+        if (note) note.textContent = "Not copied";
       }
 
       window.clearTimeout(restore);
       restore = window.setTimeout(() => {
-        button.classList.remove("is-copied", "is-error");
+        if (note) note.textContent = "";
       }, 2400);
     });
   });
@@ -101,59 +103,56 @@ const targets = [
 <style>
   .share-rail-list {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.9rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  .share-rail-list li {
+    position: relative;
+  }
+
   .share-rail-icon-button {
     display: grid;
-    width: 3rem;
-    height: 3rem;
+    width: 2.75rem;
+    height: 2.75rem;
     place-items: center;
     border: 0;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--primary) 10%, var(--surface));
-    box-shadow: var(--elev-sm);
-    color: var(--primary);
+    border-radius: 50% !important;
+    background: none;
+    color: var(--heading);
     cursor: pointer;
-    text-decoration: none;
     transition:
-      transform 200ms var(--ease-out),
       background-color 200ms var(--ease-out),
       color 200ms var(--ease-out);
   }
 
   .share-rail-icon-button:hover {
-    background: var(--brand);
-    color: var(--primary-foreground);
-    transform: translateY(-2px);
+    background: var(--muted);
+    color: var(--primary);
   }
 
-  .share-rail-icon-button.is-copied {
-    background: var(--brand);
-    color: var(--primary-foreground);
-  }
-
-  .share-rail-glyph {
-    display: inline-grid;
-    place-items: center;
-  }
-
+  .share-rail-glyph,
   .share-rail-glyph :global(svg) {
     display: block;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .share-rail-icon-button {
-      transition: none;
-    }
+  .share-rail-note {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
 
-    .share-rail-icon-button:hover {
-      transform: none;
+  @media (min-width: 768px) {
+    .share-rail-list {
+      flex-direction: column;
     }
   }
 </style>
