@@ -22,7 +22,9 @@ category: Outdoor Security
 trending: false
 ---
 
-A wireless motion detector [sends an alert](https://support.ring.com/hc/en-us/articles/115005073406-Pets-and-the-Ring-Alarm-Motion-Detectors), sets off an alarm or [switches on a light](https://www.avonandsomerset.police.uk/crime-prevention-advice/home-protection/lighting/) when something moves in front of it. How far it reaches [depends on sensitivity, mounting height and angle](https://service.eufy.com/article-description/What-is-the-farthest-distance-where-motion-can-activate-the-eufyCam). Mount it about 2 to 3 metres up, tilt it slightly down, keep it out of direct sun and test it before you arm it.
+If you’re fitting a Philips Hue outdoor sensor (046677570989) by the gate, decide where you want the lights to come on. Walk from the sidewalk toward the door and mark that point. Then ask someone to walk past the gate without turning in. A useful position catches the first walk and ignores the second.
+
+Start with the mounting diagram for your exact sensor. A camera’s detection distance and a floodlight’s beam width tell you little about where that sensor will pick up a visitor.
 
 **Quick decision guide**
 
@@ -42,7 +44,9 @@ The view is also limited in width. Ring's 1st Generation Motion Detector covers 
 
 ## How high and at what angle should you mount it?
 
-Published heights cluster between 2 and 3 metres:
+For the Philips Hue outdoor sensor (046677570989), the [mounting diagram](https://www.assets.signify.com/is/content/Signify/046677570989-322263907802#page=1) shows a height of about 5 to 8 feet (1.5 to 2.5 m) and a 160° horizontal field of view. Picture that wide arc from above. If it includes the sidewalk as well as your gate, try another position before drilling. The diagram and the [US product page](https://www.philips-hue.com/en-us/p/hue-outdoor-sensor/046677570989) give different distances, so check the actual path.
+
+Other models have their own mounting instructions. These examples apply to the devices listed below.
 
 - Ring: about [2.1 metres from the floor](https://ring.com/gb/en/support/articles/3osk6/Setting-up-and-Using-Your-Ring-Alarm-Motion-Detector) on a wall or in a corner. Its false-alarm page says [2.2 metres, facing the middle of the area](https://support.ring.com/hc/en-gb/articles/115005360486-Preventing-false-alarms).
 - eufy motion sensor: [2 to 2.5 metres, tilted about 20 degrees down](https://service.eufy.com/article-description/Mounting-Your-eufy-Motion-Sensor).
@@ -50,7 +54,7 @@ Published heights cluster between 2 and 3 metres:
 
 Corners help indoors. Ring says a corner gives [more complete coverage](https://ring.com/gb/en/support/articles/3osk6/Setting-up-and-Using-Your-Ring-Alarm-Motion-Detector) than a flat wall. That advice is written for rooms inside the home, so check your outdoor model's manual.
 
-If big dogs share the space, change the angle. eufy suggests [cutting the tilt to 10 degrees down](https://service.eufy.com/article-description/Mounting-Your-eufy-Motion-Sensor) for pets over 50 lbs.
+For the eufy camera, the manufacturer suggests [cutting the tilt to 10 degrees down](https://service.eufy.com/article-description/Mounting-Your-eufy-Motion-Sensor) for pets over 50 lbs.
 
 Avoid aiming at sudden level changes. Ring warns against pointing a detector at areas [where the elevation abruptly changes](https://support.ring.com/hc/en-gb/articles/115005360486-Preventing-false-alarms), such as stairs. Outdoors, garden steps and terraces count. For more on picking spots, see our [camera placement guide](/articles/home-security-camera-placement).
 
@@ -88,13 +92,23 @@ Some homes use both. A low steady light covers the general area, and a motion li
 
 Ring recommends [testing after installation](https://ring.com/gb/en/support/articles/3osk6/Setting-up-and-Using-Your-Ring-Alarm-Motion-Detector). That's how you confirm the location and settings work with your pets, obstacles and surroundings. A practical routine:
 
-1. Start the test mode in the app. Ring's lasts [15 minutes and sends motion alerts more quickly](https://support.ring.com/hc/en-us/articles/115005073406-Pets-and-the-Ring-Alarm-Motion-Detectors).
-2. Walk across the area at different distances. Ring's detector clears 30 seconds after each trigger, so you can repeat the walk again and again.
-3. Note where alerts stop. That's your real edge of coverage.
+1. If your device has a test mode, start it in the app. Ring's lasts [15 minutes and sends motion alerts more quickly](https://support.ring.com/hc/en-us/articles/115005073406-Pets-and-the-Ring-Alarm-Motion-Detectors).
+2. Mark a spot on your path where you want the light or alert to trigger. Walk across the sensor's view at that spot. Let the sensor reset, then walk toward it through the same spot at the same pace. Keep the settings fixed for both passes.
+3. Record where you first get an alert on each route. For Hue, check the motion reading in the app if available and note separately whether the light came on. The daylight setting can keep the light off even when the sensor detects you.
 4. Let a pet move through the area, if you have one, and see whether it triggers.
-5. Adjust tilt or sensitivity, then run the test again.
+5. Change one setting or adjust the angle, then repeat both walks.
 
-Repeat the test at a different time of day. Sun position changes, and so does what's in view.
+If your Hue sensor registers the walk but the path stays dark at dusk, check which lights it controls and review [daylight sensitivity](https://www.philips-hue.com/en-us/p/hue-outdoor-sensor/046677570989). If the app shows no motion, check the view of the path and motion sensitivity first.
+
+For unwanted triggers on windy afternoons, watch for branches crossing the sensor's view or a mounting surface that moves in gusts. After each adjustment, walk back from the gate. Check that the light still comes on before you reach the first step and stays on while you unlock the door.
+
+### Check the edge of a shared driveway
+
+Imagine the path from your gate runs beside a public sidewalk for the first few feet. The light needs to come on when you turn toward the house, but it also switches on for people walking past. Choose a landmark where the routes separate, such as a paving joint or the corner of a flower bed.
+
+Ask a helper to follow the path toward the door while you watch from a safe position. Then have them walk past the entrance without turning in. Compare the two results before changing anything. If both walks trigger the light at the same point, consider a position that looks across the private path farther inside the entrance.
+
+Repeat the approach from a parked car if that is how you usually arrive. A position that works at the gate can leave the shorter route from the driveway in darkness. Keep a manual way to light the entrance while you're checking the coverage.
 
 ## Why does it miss movement?
 

@@ -2,7 +2,7 @@
 seo:
   title: 'DIY Security System Installation: Placement and Testing'
   canonical: https://mysecure.homes/articles/do-it-yourself-installing-your-security-system
-  description: 'Install a wireless alarm yourself: base station first, entry sensors within 1.5 inches, cameras 7 feet up, pet settings, testing and monitoring rules.'
+  description: Plan a DIY wireless alarm installation, check Ring and SimpliSafe sensor gaps, choose camera locations and test your system before relying on it.
 date: '2024-06-14'
 tags: []
 cover:
@@ -45,7 +45,19 @@ Plan the base station's spot before you stick anything up. Ring says it should s
 
 Then the doors. Ring calls the front door and the area just behind it the most important parts of the house to cover. Don't skip the back. Ring notes that rear doors often have less secure locks, which makes them more vulnerable to break-ins. First-floor windows come next: Ring says they're burglars' second most common entry point, and the most common in hot summer months.
 
-Each entry sensor has two parts, the sensor and a magnet. With the door or window closed, SimpliSafe's US guide says they should be [no more than 1.5 inches apart](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-overview-and-installation-guide/63447ec4eb3c8e382dd025fd). Its UK guide says the system registers an opening [when the parts move more than two inches apart](https://support.simplisafe.com/en_GB/articles/entry-sensor/entry-sensor-installation-guide). Aim for the tighter 1.5-inch gap and you meet both versions. On a magnetic door or frame, put the smaller magnet piece on the magnetic surface.
+Each entry sensor has two parts, the sensor and a magnet. With the door or window closed, SimpliSafe's US guide says they should be [no more than 1.5 inches apart](https://support.simplisafe.com/articles/entry-sensor/entry-sensor-overview-and-installation-guide/63447ec4eb3c8e382dd025fd). Check the instructions for your exact sensor before choosing which part goes on the frame. Different brands specify different gaps.
+
+### Will a Ring contact sensor fit on a narrow door frame?
+
+Picture a front door with a raised strip of molding. The flat part of the frame looks wide enough for the magnet, but the sensor would sit partly on the curve. Before peeling the backing off either piece, check three different spaces.
+
+1. **The mounting surface.** Trace each piece on paper and cut out the two shapes. Hold the paper against the flat parts of the door and frame. Does either outline cross a ridge, a weather seal or the edge of the door? Look at the frame from the side too. The faces may sit at different depths even when the outlines line up from the front.
+2. **The closed gap.** For the indoor [Ring Alarm Contact Sensor, second generation](https://ring.com/support/articles/y44jn/Installing-Your-Contact-Sensor-Gen2), Ring specifies a maximum of one inch between the two parts when closed. Use that figure for this Ring model. The 1.5-inch figure above belongs to SimpliSafe.
+3. **Room for battery changes.** Ring asks for half an inch of space around the sensor so it can slide open. [PCWorld’s hands-on review](https://www.pcworld.com/article/579071/ring-alarm-2nd-gen-review.html) describes how the cover slides off while the mount stays on the frame. Check the space beside the cover, especially near the top corner of a window.
+
+If a step in the trim leaves one piece sitting lower than the other, [Ring’s riser guide](https://ring.com/support/articles/4dgcr/Installing-Ring-Alarm-Contact-Sensors-Doors-Windows-Trim) shows how the matching accessory adds about 3/8 inch of height. It changes the depth of the mounting face. The width of the flat strip stays the same.
+
+A paper outline can help you rule out a cramped spot. It can’t tell you whether the magnet will register. For an existing installation, compare the app’s open and closed readings during ordinary use. If the entry still appears open when it’s shut, or the reading never changes, contact support before relying on that opening. Keep the name of the entry and the model number handy.
 
 ## Where should motion detectors go?
 

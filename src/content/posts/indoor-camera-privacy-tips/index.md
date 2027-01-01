@@ -2,7 +2,7 @@
 seo:
   title: 'Indoor Security Camera Privacy Tips: Settings and Shutters'
   canonical: https://mysecure.homes/articles/indoor-camera-privacy-tips
-  description: 'Keep an indoor camera private: change default passwords, turn on two-factor login, use off switches, schedules or shutters, and know privacy zone limits.'
+  description: Compare indoor camera privacy controls, including Tapo C120 Privacy Mode, notification settings, shutters, shared access and recording schedules.
 date: '2026-08-03'
 tags: []
 cover:
@@ -22,14 +22,29 @@ category: Indoor Security
 trending: false
 ---
 
-To keep an indoor camera private, change any default password, turn on two-factor authentication yourself, keep updates automatic and switch off remote viewing if you don't use it. Then control when it records: an app off switch, Home/Away mode, a schedule or a physical shutter. Privacy zones help, but they don't fully block recording.
+A quiet phone can mean you silenced an alert while the camera kept recording. Before changing a setting, decide what the people in the room expect. Do they want fewer interruptions, a private conversation or a room where nobody can view or save footage? Each calls for a different check.
 
-**Quick pick: how to stop recording while you're home**
+## Does muting a Tapo C120 stop it recording?
 
-- **You want the lens physically covered:** a camera with a shutter, such as Arlo's Privacy Shield. Turn off 24/7 recording or the shield stays open.
-- **Everyone in the house carries a phone:** automatic Home/Away switching.
-- **Your routine is fixed:** a schedule. Use it instead of Home/Away, not alongside it.
-- **You just want it off now:** the off switch in the app. The camera still stays on Wi-Fi.
+No. Treat the notification setting as a choice about messages on a phone. To find the camera’s own privacy control, open the C120 in the Tapo app and look for **Privacy Mode** on the live view screen or in Device Settings. [TP-Link’s US guide](https://www.tp-link.com/us/support/faq/2791/) includes the C120 and says enabling that mode stops audio and video streaming and recording. This describes the intended behavior of the feature.
+
+Consider a camera in a living room shared by two adults. One person silences alerts during meetings. The other still wants to know whether the dog is on the couch. Those two phones can behave differently. Neither person's notification history answers the question a visitor is likely to ask about the room.
+
+### Which control did you change?
+
+- **Notification preferences** determine which messages reach you. Start here if your only complaint is a phone that buzzes every time someone walks past.
+- **Home and Away presets** can apply several settings at once. [TP-Link lists detection, alarm and notification settings](https://www.tp-link.com/us/support/faq/2619/) for these presets. Read the settings assigned to the individual camera before assuming what a preset name means.
+- **Privacy Mode** is the setting to look for on the camera itself when you want to suspend capture. Check the camera name and the state displayed in its own settings. A shortcut named “Private” could contain a different set of actions.
+
+### How can a household check without recording a private moment?
+
+Agree on the check first. Use an empty room with no private papers, screens or conversations in view or earshot. If you're reviewing existing settings, start by writing down the model, firmware version and app version. An older screenshot from a different model can show a control your camera doesn't have.
+
+Ask each authorized viewer to read the status for the same named camera. Keep separate notes for the privacy indicator, the availability of a current live view and the timestamp on any saved clip. An old thumbnail may show the room as it looked earlier. Compare its time with when the setting changed before drawing conclusions.
+
+If the screens disagree, stop and resolve the discrepancy with the manufacturer before using the room for a sensitive conversation. Move the conversation to a camera-free space in the meantime. There's no need to invite another viewer or send someone a private recording to check a menu.
+
+A manual check tells you about the state you saw at that moment. It doesn't verify a future schedule, an arrival rule or every shared device. Avoid relying on a silent phone, a warm camera housing or a missing playback entry as proof of privacy. Keep a separate record of who can access older clips and where copies have been saved.
 
 ## How do I stop the camera recording when I'm home?
 
@@ -79,15 +94,15 @@ Company mistakes do happen. Wyze told affected users that [about 13,000 users re
 
 Brand reputation is only a rough guide. Under Consumer Reports' stricter scoring, [no camera rated higher than Good for data privacy](https://www.consumerreports.org/home-garden/home-security-cameras/home-security-cameras-from-top-brands-lack-basic-digital-security-measures-a7808725141/), the middle of its scale. For a place you'd rather not have filmed at all, the camera's off switch or a lens cover protects you more than any company promise.
 
-## Is it legal to record people inside my home?
+## What should visitors know about an indoor camera?
 
-The answer depends on where you live. The only legal guidance here is from the UK ICO, and it's about home cameras that capture beyond your property. On that point, the ICO says [consent will rarely be required for home CCTV](https://ico.org.uk/for-the-public/home-cctv-systems/). Once your camera picks up a neighbour's property, a public area or a communal space, data protection law applies. The ICO also notes this guidance is [under review because of the Data (Use and Access) Act](https://ico.org.uk/for-the-public/home-cctv-systems/) and may change. Check the current page before you rely on it.
+Tell people about the camera before they enter the room. Show them what it covers and explain whether it captures sound, where clips go and who can watch them. Offer a camera-free place to sit. A visitor may be comfortable with a view of the front entrance and uncomfortable with a microphone near the dining table.
 
-## What if someone is using a camera to watch or control me?
+Recording rules depend on where you are and how the equipment is used. Check the relevant state or local guidance before recording other people, particularly conversations. A household agreement alone cannot settle every legal question. The [Federal Trade Commission’s camera security guide](https://consumer.ftc.gov/articles/how-secure-your-home-security-cameras) explains how to reduce exposure when someone can watch remotely.
 
-Australia's eSafety Commissioner lists warning signs of coercive control. One is a partner [installing new cameras or security systems in your home or car](https://www.esafety.gov.au/key-topics/domestic-family-violence/coercive-control) and saying it's for your safety. Another is [using a two-way surveillance system at home to tell you what to do](https://www.esafety.gov.au/key-topics/domestic-family-violence/coercive-control) while they're out.
+## What if someone is using a camera to control me?
 
-eSafety says these risks [can rapidly increase during and after relationship separation](https://www.esafety.gov.au/key-topics/domestic-family-violence/coercive-control). If this sounds familiar, it suggests making an online safety plan and getting help from [police, 1800RESPECT or another specialist support service](https://www.esafety.gov.au/key-topics/domestic-family-violence/coercive-control).
+If changing a setting might alert someone who could hurt you, skip the household checks above. Use a safer device that person cannot monitor to contact a trusted advocate. The [National Domestic Violence Hotline’s internet safety guide](https://www.thehotline.org/plan-for-safety/internet-safety/) explains options for safer communication. If you're in immediate danger in the US, call 911 if you can do so safely.
 
 ## Frequently Asked Questions
 
@@ -116,8 +131,8 @@ It might. The NCSC warns it [may stop online gaming, media servers and other sma
 - [NCSC: Smart security cameras](https://www.ncsc.gov.uk/guidance/smart-security-cameras-using-them-safely-in-your-home) - step-by-step advice on passwords, updates, remote viewing and router settings
 - [Ring: Using privacy features](https://ring.com/support/articles/g4e2w/using-privacy-features-in-the-ring-app) - how Privacy Zones work and which models lack them
 - [Google: Turn your camera on or off automatically](https://support.google.com/googlehome/answer/9246474?hl=en) - how Home/Away switching and schedules behave
-- [ICO: Home CCTV systems](https://ico.org.uk/for-the-public/home-cctv-systems/) - UK rules for cameras that capture beyond your property
-- [eSafety: Coercive control](https://www.esafety.gov.au/key-topics/domestic-family-violence/coercive-control) - warning signs and where to get help
+
+
 
 ## Sources
 
@@ -129,5 +144,5 @@ It might. The NCSC warns it [may stop online gaming, media servers and other sma
 - [Arlo: Privacy Shield on the Essential Indoor Camera](https://kb.arlo.com/000062930/How-do-I-use-the-Privacy-Shield-on-my-Arlo-Essential-Indoor-Camera-Arlo-Secure-4-0)
 - [Engadget: Wyze camera security issue](https://www.engadget.com/wyze-camera-security-issue-showed-13000-users-other-owners-homes-140059551.html)
 - [Consumer Reports: Home security cameras lack basic digital security](https://www.consumerreports.org/home-garden/home-security-cameras/home-security-cameras-from-top-brands-lack-basic-digital-security-measures-a7808725141/)
-- [ICO: Home CCTV systems](https://ico.org.uk/for-the-public/home-cctv-systems/)
-- [eSafety Commissioner: Coercive control](https://www.esafety.gov.au/key-topics/domestic-family-violence/coercive-control)
+
+

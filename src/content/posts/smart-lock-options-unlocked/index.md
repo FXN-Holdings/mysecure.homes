@@ -2,7 +2,7 @@
 seo:
   title: 'Smart Lock Options: Bluetooth, Wi-Fi or Matter?'
   canonical: https://mysecure.homes/articles/smart-lock-options-unlocked
-  description: 'Compare Bluetooth, Wi-Fi and Matter over Thread smart locks: remote control, hubs, guest codes, battery life and how strong they are on your door.'
+  description: Compare smart lock connections, Schlage Encode Plus home keys, remote status and guest schedules. Learn what a lock history can and cannot tell you.
 date: '2024-06-21'
 tags: []
 cover:
@@ -31,7 +31,7 @@ Pick the connection first. Then check the deadbolt and strike plate the lock wil
 - **You want remote control with no extra box.** Choose a lock with built-in Wi-Fi. The [August Wi-Fi Smart Lock](https://august.com/products/august-wifi-smart-lock) connects without a separate bridge.
 - **You already run a smart home app and own a Thread border router.** A Matter over Thread lock can sit in Alexa, Apple Home, Google Home or SmartThings alongside your other devices ([Consumer Reports](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/)).
 - **You only lock and unlock while standing at the door.** A Bluetooth-only lock covers that. Its wireless range is limited ([Consumer Reports buying guide](https://www.consumerreports.org/home-garden/door-locks/buying-guide/)).
-- **You host on Airbnb.** A Schlage Encode lock can link to your Airbnb account and create a unique code for each guest ([Schlage](https://www.schlage.com/en/home/smart-locks/works-with.html?tagID=micro%3Aprod%2Fbe469)).
+- **You host short stays.** Compare a temporary schedule in the lock app with a booking integration. Find out which service owns each guest record before relying on a date change.
 - **You want a door that resists a kick or a drill.** A smart lock won't fix that by itself. Read the strength section before you spend money.
 
 ## What's the difference between Bluetooth, Wi-Fi and Matter over Thread locks?
@@ -57,37 +57,45 @@ The connection decides two things: where you can control the lock from, and what
 
 A Matter over Thread lock can show up in any of those four apps, provided you have the Matter hub and Thread Border Router ([Consumer Reports](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/)).
 
-Apple Home Key adds its own hardware rule. On Schlage locks, Home Key needs a [Thread-enabled home hub](https://www.schlage.com/en/home/smart-locks/works-with.html?tagID=micro%3Aprod%2Fbe469). Schlage names these options:
+### What does an Apple home key do on Schlage Encode Plus?
 
-- Apple TV 4K
-- HomePod (2nd generation)
-- HomePod mini
-- A compatible third-party Thread border router running the latest software
+Picture two people standing at the same front door. One holds an Apple Watch near the reader. The other looks at a lock tile on an iPhone while away from home. They’re asking the lock to do different jobs. Check which one matters to you before comparing hubs.
 
-Phones matter too. For tap to unlock with Home Key, [Schlage lists](https://www.schlage.com/en/home/smart-locks/works-with.html?tagID=micro%3Aprod%2Fbe469) an iPhone XS or later with iOS 15 or later, or an Apple Watch Series 4 or later with watchOS 8 or later.
+**At the door.** The [Encode Plus home key guide](https://www.schlage.com/en/blog/product_updates/apple-home-keys-smart-lock.html) describes presenting a home key in Apple Wallet with a compatible iPhone or Apple Watch. Schlage documents nearby tap use without an Apple home hub. Check that the model name includes **Plus** before planning around this feature. Similar-looking Encode keypads can have different integrations.
 
-Check the hub you already own before buying. If there's an Apple TV 4K or HomePod mini in the house, that covers the Home Key hub requirement on Schlage locks.
+**In Apple Home.** Looking at a status tile is a separate interaction. Check which home is selected, the name of the door and whether the app is showing an up-to-date state. If a tile says “No Response,” note which app showed it. The message on its own doesn't tell you whether a resident's Wallet credential is available.
 
-## How do you give guests, cleaners or Airbnb renters access, and take it away?
+**Away from the property.** [Schlage's Encode Plus integration page](https://www.schlage.com/en/home/smart-locks/schlage-encode-plus-works-with.html) describes a home hub for remote Apple Home control. Check current hub compatibility with Apple for the software you use. The Schlage Home app has its own connection and account requirements. A status update in one app doesn't establish that the other can reach the same door.
 
-In the Google Home app, [guest passcodes](https://support.google.com/googlehome/answer/10042812?hl=en) can be indefinite or run on a schedule. A schedule suits someone who comes at set times, like a cleaner on Tuesday mornings. You can [revoke a passcode or edit its schedule](https://support.google.com/googlehome/answer/10042812?hl=en) later in the same app.
+A useful support note might read “At 6:10 p.m. Apple Home showed No Response for the side door. Schlage Home showed a status last updated at 5:50.” That describes two observations without guessing which is current. Add the model and app versions. Leave out your address, codes, setup labels and screenshots of credentials.
 
-For short-term rentals, the Schlage Encode family [connects to Airbnb](https://www.schlage.com/en/home/smart-locks/works-with.html?tagID=micro%3Aprod%2Fbe469) through the Airbnb app. Airbnb then creates a unique access code for each guest automatically.
+Keep local use, remote status and the actual position of the bolt separate in your planning. These examples describe ordinary use. They give no assurance about entry during a power, internet or hub outage. Keep an independent authorized way to enter and ask the manufacturer about any unresolved access issue.
 
-Taking access away has one catch. Google warns that if your lock can't be reached, a [Google Wallet digital key may remain active](https://support.google.com/googlehome/answer/10042812?hl=en) on the device. If the lock has been disconnected from the service, you may need a factory reset to remove that key fully. Revoke keys while the lock is online.
+## How do you compare guest schedules in Schlage Home?
 
-## How does auto-unlock work, and what does your phone need?
+Take the **Schlage Encode Smart WiFi Deadbolt** as an example. A dog walker coming every Tuesday has a different schedule from a friend staying for one weekend. Start by writing the dates or days you intend to cover. There’s no reason to put a real door code on that planning sheet.
 
-August's auto-unlock uses [geofencing](https://august.com/products/august-wifi-smart-lock). The lock knows you've returned home and opens your front door lock automatically.
+[Schlage Home’s scheduling guide](https://schlage-res.zendesk.com/hc/en-us/articles/37993787219988-How-to-Schedule-Codes-in-the-Schlage-Home-App) describes three options.
 
-Some Apple Home Key locks work differently. [Consumer Reports](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/) says they unlock hands-free, using ultra-wideband (UWB) radio signals when your devices get close.
+- **Always** has no routine time window. Check whether the person actually needs ongoing access before choosing this category.
+- **Recurring** describes selected weekdays and times. For a weekly dog walk, look at the weekday as well as the start and end time. A recurring arrangement deserves a separate reminder to review it when the visits end.
+- **Temporary** describes a particular period. For a weekend visit, compare both calendar dates and both times. A Friday evening arrival and a Sunday morning departure are easy to misread if you only look at the hours.
 
-Hands-free Home Key asks more of your phone than tap to unlock does. [Schlage lists](https://www.schlage.com/en/home/smart-locks/works-with.html?tagID=micro%3Aprod%2Fbe469) these requirements:
+### What does a schedule tell you about the door?
 
-- iPhone 11 or later on iOS 18.5 or later, excluding iPhone SE (2nd and 3rd generation) and iPhone 16e
-- Apple Watch Series 6 or later on watchOS 11.5 or later, excluding Apple Watch SE
+Suppose a guest leaves on Sunday and a cleaner is expected on Monday. A temporary entry for the guest and a recurring entry for the cleaner are separate records. Review the correct name and door before interpreting the screen. A saved schedule describes what the app is configured to request. It doesn't independently confirm what the lock enforced at the boundary.
 
-An iPhone XS can tap to unlock but doesn't qualify for hands-free. If hands-free isn't working on a supported phone, update the software to the listed version first.
+Check which app manages the arrangement. The controls in Schlage Home can differ from those available through another smart home app or a booking integration. If a booking changes, confirm which service owns the schedule before assuming a calendar edit reached the lock. If the property is in another time zone, ask the provider which clock the schedule follows, especially around a daylight saving change.
+
+[Schlage lists auto-lock and lock history separately](https://www.schlage.com/en/home/smart-locks/schlage-app.html). Auto-lock concerns the bolt after an unlock. A guest schedule concerns when an access method is intended to be available. Seeing a relock event doesn't confirm that a guest permission expired.
+
+If the displayed status is stale or a schedule looks wrong, ask the authorized administrator or Schlage to confirm the current state. Avoid testing a disputed cutoff with a visitor at the door. Keep any access decision separate from a troubleshooting exercise.
+
+## How does auto-unlock differ from tapping a phone?
+
+Some locks offer an arrival routine that uses the location of a paired phone. Others expect someone to present a compatible phone or watch at the reader. Read the supported interaction for the exact model. A product that supports tap to unlock may still require you to take your phone out of your pocket.
+
+Think about how you arrive home. A household member carrying groceries may want hands-free operation, while another may prefer to initiate every unlock. Ask whether that choice is available per person, what hardware the feature needs and what the app displays when it is unavailable. Check the details with the manufacturer before paying for an upgrade.
 
 ## Are smart locks as strong as regular deadbolts?
 
@@ -112,17 +120,15 @@ The CR [buying guide](https://www.consumerreports.org/home-garden/door-locks/buy
 
 For the rest of your connected devices, see our [smart home security tips](/articles/smart-home-security-tips).
 
-## Can you see who came and went?
+## What can a lock history tell you?
 
-Yes, within a time window. For the Nest × Yale Lock, the Nest app sends notifications and keeps a [10-day history](https://support.google.com/googlehome/answer/9251009?hl=en). In the Google Home app, [activity history lasts up to 60 days](https://support.google.com/googlehome/answer/10042812?hl=en). Need to check a cleaner's visit from three weeks ago? The 10-day Nest history won't reach back that far.
+A history entry can identify a reported action and time. A label attached to a guest code tells you the name assigned to that record. The label alone cannot establish who physically entered, whether someone else followed them or how long they stayed. Check the time of the last update and the retention period before relying on a history screen.
 
-## What happens if the battery dies or you lose your phone?
+## What should you plan for before depending on a smart lock?
 
-Battery life differs a lot between models. August says to expect [up to 3 months](https://august.com/products/august-wifi-smart-lock) of battery life from the Wi-Fi Smart Lock. The Nest × Yale Lock runs on [four AA alkaline batteries](https://support.google.com/googlehome/answer/9251009?hl=en) that should last about a year, depending on how often the door is used. If you hate swapping batteries, weigh that gap before buying.
+Check the battery type, low-battery warning and maintenance instructions for the exact model. Decide who will receive a warning if the household administrator is traveling. Keep the manufacturer's support details somewhere you can reach independently of a single phone.
 
-If the Nest × Yale batteries do run out, you can hold a [9V battery](https://support.google.com/googlehome/answer/9251009?hl=en) to the lock from outside for temporary power, which lets you open the door. Keep a spare 9V somewhere you can reach without getting inside, such as your car.
-
-Lost your phone with an August lock? Go to lostphone.august.com to [disable the August app and all virtual keys](https://august.com/products/august-wifi-smart-lock) on any associated device.
+Discuss lost-device procedures before anyone loses a phone. Identify the person authorized to manage the household and the official recovery instructions for each connected service. A manufacturer account, a phone wallet and a booking platform may all be involved. Avoid sharing an administrator password to solve a guest access problem.
 
 ## Frequently Asked Questions
 
@@ -130,9 +136,9 @@ Lost your phone with an August lock? Go to lostphone.august.com to [disable the 
 
 On locks that support Aliro, yes. [Consumer Reports](https://www.consumerreports.org/home-garden/door-locks/best-smart-locks-of-the-year-a3383819474/) says Aliro-compatible locks work through Google Wallet and Samsung Wallet on Android, as well as through Apple's Home Key. That helps a household with both iPhones and Android phones.
 
-### Should I leave remote access switched on?
+### Do I need remote access?
 
-The [NCSC](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home) advises switching off remote access if you don't need the device when you're away from your home Wi-Fi. If you only ever open the lock at the door, that advice points to turning it off.
+If your only requirement is everyday use at the door, compare the nearby controls first. If you also manage visits from another location, check the remote service, compatible hub and support arrangements before buying. Decide which authorized household members need those features.
 
 ### What happens when the maker stops supporting my lock?
 
@@ -143,7 +149,7 @@ The [NCSC](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home) warns tha
 - [Consumer Reports smart lock buying guide](https://www.consumerreports.org/home-garden/door-locks/buying-guide/) - forced-entry and drill findings, plus the box strike upgrade
 - [NCSC: Smart devices in the home](https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home) - steps for 2-step verification, updates and remote access
 - [Google Home Help: smart locks](https://support.google.com/googlehome/answer/10042812?hl=en) - guest passcodes, schedules, activity history and digital keys
-- [Schlage works-with page](https://www.schlage.com/en/home/smart-locks/works-with.html?tagID=micro%3Aprod%2Fbe469) - Home Key hub and phone requirements, and the Airbnb link
+- [Schlage Encode Plus](https://www.schlage.com/en/home/smart-locks/schlage-encode-plus-works-with.html) – Apple Home integration and remote controls
 
 ## Sources
 

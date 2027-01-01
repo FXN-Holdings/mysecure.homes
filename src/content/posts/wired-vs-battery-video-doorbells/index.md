@@ -74,6 +74,18 @@ Google describes the same split for Nest. When a Nest Doorbell (battery) is hard
 
 On the eufy C31, the removable battery pack stays inserted even while the doorbell is hardwired, and hardwiring is what unlocks 24/7 recording and 5-second pre-roll, provided you bypass your existing chime ([eufy](https://www.eufy.com/us/products/t8223111)).
 
+### Why is my hardwired Ring doorbell losing battery charge?
+
+Check which doorbell you own before looking for a spare battery. The [base Ring Battery Doorbell introduced in 2024](https://ring.com/support/products/doorbells/battery-doorbell?page=1) has a built-in rechargeable battery. The [Ring Battery Doorbell Plus](https://ring.com/support/products/doorbells/battery-doorbell-plus?page=1) shown here uses a removable Quick Release Battery Pack. If you want to swap in a charged spare while the other pack charges, look for that wording in the specifications before ordering. A similar faceplate can hide a different charging arrangement.
+
+The power label and the battery percentage answer different questions. Wiring can supply a charge while the doorbell consumes energy recording events and showing live video. To see how those two sides balance out, compare readings over a period that includes your normal deliveries and evening traffic.
+
+Imagine that at 8 a.m. on Monday the app shows wired power and 82% charge. At 8 a.m. Tuesday it still shows wired power and reads 76%. That's a drop of six percentage points over the day. It tells you the battery ended lower. It can't tell you how much energy came through the wires or whether a particular component failed.
+
+On the next day, keep a short note of the outdoor temperature, the approximate number of motion events and any long Live View sessions. Compare another reading at the same time. If the first day involved a moving truck and dozens of visitors, give the doorbell a quieter day before deciding how often you'll have to charge it.
+
+Review [Ring's battery troubleshooting steps](https://ring.com/support/articles/9iatk/battery-performance?hasLangChanged=true) if the decline continues. Take the readings and exact model to support or a qualified installer. A falling percentage alone is a poor reason to change a transformer or alter the wiring.
+
 ## Will a wired or hardwired battery doorbell still work with my existing indoor mechanical/digital chime?
 
 Not always, and the answer depends on the exact model. Existing chimes generally fall into two types, mechanical or digital, and figuring out which one you have by its sound is the first step toward checking compatibility ([Ring](https://ring.com/support/articles/i05nc/In-home-chime-kit-compatibility-list-for-Wired-Doorbell-Plus-and-Pro)).

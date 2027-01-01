@@ -26,6 +26,8 @@ Most false alerts come from movement that isn't a visitor. [Ring names](https://
 
 ## Which fix should you try first?
 
+Open the event on the device that sent the alert. If a driveway camera and the doorbell both face the sidewalk, check the device name above each clip. Changing the doorbell’s zone won’t quiet a notification from the driveway. Save a screenshot of the original zone so you can restore it if the next delivery goes missing.
+
 Match the symptom to the first change:
 
 - **A new Ring doorbell detects nothing:** peel the protective film off the front. [Ring says](https://ring.com/support/articles/q986o/using-motion-detection) the film will prevent the device from detecting motion.
@@ -97,6 +99,18 @@ Nest is different. Google notes that [package alerts can work better with person
 Battery-powered Ring doorbells have one more lever: Motion Frequency. If too much motion is being detected, Ring suggests [changing it to Regularly or Periodically](https://ring.com/gb/en/support/articles/q986o/using-motion-detection). Regularly gives medium battery life, and detection takes a short break after each alert. Periodically gives maximum battery life, with a longer break. During those breaks, motion detection is paused.
 
 If you're still choosing hardware, our [wired vs battery video doorbells guide](/articles/wired-vs-battery-video-doorbells) covers other differences between the two.
+
+## Ring recorded the driver. Why didn't I get a package alert?
+
+Pick one delivery you can time from a receipt or a message. A delivery scan might happen a few minutes before the driver reaches the porch, so look either side of that time. On a Ring Battery Doorbell Plus, start with the front door's own event history. A driveway camera may have recorded the same visit.
+
+**First, find the moment the box touches the ground.** Play the clip through to the end. A driver can fill the frame and then lower the parcel onto a step below the camera. Pause when the driver walks away. Can you still see the box? If the bottom of the picture cuts through it, a sensitivity change won't bring the missing part into view. Try a different drop spot within the existing view before considering a new mount.
+
+**Next, look for the package marker.** A motion clip tells you the camera recorded movement. Ring puts a separate marker on the timeline when it recognizes a package. If you have a clip but no marker, check your plan and the [Package Zone and Package Sensitivity controls](https://ring.com/support/articles/9qnpt/receiving?hasLangChanged=true). Compare the zone with the spot where the box actually landed. Include the space beside the mat if drivers routinely tuck deliveries against the wall.
+
+**Finally, check the phone that stayed quiet.** If the timeline has a package marker, leave the zone alone for now. Check that package notifications are enabled for this doorbell on that phone. Review notification permissions and any scheduled quiet periods. A second household member receiving the message gives you a useful comparison.
+
+For the next delivery, write down three answers in order. Could you play a clip? Was there a package marker? Did the phone notify you? Mark anything you couldn't check as unknown. If the recording has expired, you may still be able to narrow the problem down without guessing what the video showed.
 
 ## Does re-angling or moving the doorbell help?
 
