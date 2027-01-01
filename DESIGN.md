@@ -226,6 +226,8 @@ Generated pictures of one house: white walls, dark roof, orange-red door. Source
 
 Photo on a square plate, then title, then brand and category in one line, then price. The price sits at the bottom so a row lines up. A missing price leaves its line out. Use `ProductTile.astro`.
 
+The product pages use `ProductCard.astro`: a hairline card with the photo on its plate, title, brand, the lowest price, the number of stores and a round arrow. Related products stand in a row of four (three on tablets, one and a bit on phones); popular products use `row`, the same card on its side. Price and store count follow the same rules as the product's own page.
+
 ### Guides
 
 Cover, title, then category, date and reading time in one line. Use `PostCard.astro`.

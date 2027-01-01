@@ -19,6 +19,7 @@ import { visiblePosts } from "@/lib/posts";
 import { keySpecs } from "@/lib/product-highlights";
 import priceHistory from "virtual:price-history";
 import PriceHistory from "@/components/PriceHistory.astro";
+import ProductCard from "@/components/ProductCard.astro";
 import RelatedProductsSlider from "@/components/RelatedProductsSlider.astro";
 
 const { slug } = Astro.params;
@@ -84,8 +85,26 @@ interface RelatedProduct {
   slug: string;
   title: string;
   image_url: string | null;
-  min_price: number | null;
+  brand_name: string | null;
+  price: number | null;
+  stores: number | null;
 }
+
+// Lowest price and number of stores per product, by the same rules as the store list below: only
+// Amazon's price counts in `offers`, and a store link's own price comes first and lasts 30 days.
+const STORE_SUMMARY = `
+  SELECT product_id, MIN(price) AS price, COUNT(DISTINCT retailer) AS stores
+  FROM (
+    SELECT o.product_id, o.retailer, CASE WHEN o.retailer = 'Amazon' AND l.price IS NULL THEN o.price END AS price
+    FROM offers o
+    LEFT JOIN direct_links l ON l.product_id = o.product_id AND l.retailer = o.retailer
+      AND l.checked_at >= date('now', '-30 days')
+    WHERE o.in_stock = 1
+    UNION ALL
+    SELECT product_id, retailer, price FROM direct_links
+    WHERE price IS NULL OR checked_at >= date('now', '-30 days')
+  )
+  GROUP BY product_id`;
 
 let product: Product | null = null;
 let stores: Store[] = [];
@@ -176,12 +195,12 @@ if (db && slug) {
         .map((c) => c.slug);
       const relatedRows = await db
         .prepare(
-          `SELECT p2.slug, p2.title, p2.image_url, MIN(o.price) AS min_price
+          `SELECT p2.slug, p2.title, p2.image_url, b.name AS brand_name, s.price, s.stores
            FROM products p2
            LEFT JOIN product_categories c ON c.id = p2.category_id
-           LEFT JOIN offers o ON o.product_id = p2.id AND o.in_stock = 1
+           LEFT JOIN brands b ON b.id = p2.brand_id
+           LEFT JOIN (${STORE_SUMMARY}) s ON s.product_id = p2.id
            WHERE c.slug IN (${["?", ...family.map(() => "?")].join(", ")}) AND p2.slug != ?
-           GROUP BY p2.id
            ORDER BY c.slug = ? DESC, RANDOM()
            LIMIT 12`,
         )
@@ -194,13 +213,16 @@ if (db && slug) {
     // best signal we have for popularity (no view/sales data is tracked).
     const popularRows = await db
       .prepare(
-        `SELECT p2.slug, p2.title, p2.image_url, MIN(o.price) AS min_price, COUNT(o.product_id) AS offer_count
+        `SELECT p2.slug, p2.title, p2.image_url, b.name AS brand_name, s.price, s.stores,
+                COUNT(o.product_id) AS offer_count
          FROM products p2
+         LEFT JOIN brands b ON b.id = p2.brand_id
+         LEFT JOIN (${STORE_SUMMARY}) s ON s.product_id = p2.id
          LEFT JOIN offers o ON o.product_id = p2.id AND o.in_stock = 1
          WHERE p2.slug != ?
          GROUP BY p2.id
          ORDER BY offer_count DESC, p2.id ASC
-         LIMIT 5`,
+         LIMIT 6`,
       )
       .bind(slug)
       .all<RelatedProduct>();
@@ -808,38 +830,12 @@ const productSchema = {
               <h2 id="heading-popular" class="product-heading">
                 Popular products
               </h2>
-              <ul class="grid gap-x-8 gap-y-5 xl:grid-cols-2">
+              <ul role="list" class="grid gap-4 xl:grid-cols-2">
                 {popular.map((item) => (
-                    <li>
-                      <a href={`/products/${item.slug}`} class="group flex items-center gap-3">
-                        <span class="flex size-20 shrink-0 items-center justify-center rounded-lg bg-white">
-                          {item.image_url ? (
-                            <img
-                              src={productImage(item.image_url, 160)}
-                              alt={item.title}
-                              width="1200"
-                              height="1200"
-                              class="h-full w-full object-contain p-1.5"
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          ) : (
-                            <span class="text-[0.6rem] text-muted-foreground">No photo</span>
-                          )}
-                        </span>
-                        <span class="min-w-0">
-                          <span class="line-clamp-2 leading-snug font-semibold text-heading group-hover:underline">
-                            {item.title}
-                          </span>
-                          {item.min_price != null && (
-                            <span class="mt-0.5 block text-sm font-bold text-heading">
-                              From {usd(item.min_price)}
-                            </span>
-                          )}
-                        </span>
-                      </a>
-                    </li>
-                  ))}
+                  <li>
+                    <ProductCard {...item} row />
+                  </li>
+                ))}
               </ul>
             </section>
           )

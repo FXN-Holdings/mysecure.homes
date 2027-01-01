@@ -3,13 +3,15 @@
 // scroll-snap by default (works with no JS and on touch); @/lib/auto-slider
 // only adds auto-advance and the prev/next buttons' smooth-scroll behavior,
 // and backs off for reduced-motion readers and whenever the tab is hidden.
-import ProductTile from "@/components/ProductTile.astro";
+import ProductCard from "@/components/ProductCard.astro";
 
 interface RelatedProduct {
   slug: string;
   title: string;
   image_url: string | null;
-  min_price: number | null;
+  brand_name: string | null;
+  price: number | null;
+  stores: number | null;
 }
 
 interface Props {
@@ -77,16 +79,11 @@ const trackId = `related-track-${Math.random().toString(36).slice(2, 8)}`;
         data-slider-track
         role="list"
         aria-label={heading}
-        class="related-slider grid-cards mt-6 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 [&_.]:font-sans! [&_.story-headline]:text-[14px]! [&_.story-headline]:font-medium!"
+        class="related-slider grid-cards mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth lg:gap-6"
       >
         {products.map((item) => (
           <li class="related-slider-item shrink-0 snap-start">
-            <ProductTile
-              slug={item.slug}
-              title={item.title}
-              image_url={item.image_url}
-              min_price={item.min_price}
-            />
+            <ProductCard {...item} />
           </li>
         ))}
       </ul>
@@ -95,24 +92,19 @@ const trackId = `related-track-${Math.random().toString(36).slice(2, 8)}`;
 }
 
 <style>
-  /* 1 column on phones, scaling up to 6 in a row at desktop width. Width-based
-     (not count-based) so the last partial card hints that the row scrolls. */
+  /* Four in a row on desktop, three on tablets. On phones a card leaves room for the edge of the
+     next one, so the row reads as one that scrolls. */
   .related-slider-item {
-    width: calc(100% - 1.5rem);
-  }
-  @media (min-width: 30rem) {
-    .related-slider-item {
-      width: calc((100% - 1 * 1.5rem) / 2);
-    }
+    width: min(78%, 17.5rem);
   }
   @media (min-width: 48rem) {
     .related-slider-item {
-      width: calc((100% - 2 * 1.5rem) / 3);
+      width: calc((100% - 2 * 1rem) / 3);
     }
   }
   @media (min-width: 64rem) {
     .related-slider-item {
-      width: calc((100% - 5 * 1.5rem) / 6);
+      width: calc((100% - 3 * 1.5rem) / 4);
     }
   }
   .related-slider {

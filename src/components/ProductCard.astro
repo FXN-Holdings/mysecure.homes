@@ -1,0 +1,218 @@
+---
+// The product card of the product pages: the photo on its plate, then title and brand, then the
+// lowest price with the number of stores behind it. `row` lays the same card on its side.
+import { productImage, productSrcset } from "@/lib/product-image";
+
+interface Props {
+  slug: string;
+  title: string;
+  image_url: string | null;
+  brand_name?: string | null;
+  /** The lowest price the product's own page shows. */
+  price?: number | null;
+  /** How many stores that page lists. */
+  stores?: number | null;
+  row?: boolean;
+}
+
+const { slug, title, image_url, brand_name, price, stores, row = false } = Astro.props;
+const count = stores ? `${stores} ${stores === 1 ? "store" : "stores"}` : "";
+---
+
+<a href={`/products/${slug}`} class:list={["product-card", row && "is-row"]}>
+  <span class="product-card-photo">
+    {
+      image_url ? (
+        <img
+          src={productImage(image_url, row ? 320 : 500)}
+          srcset={productSrcset(image_url, row ? [160, 320] : [320, 500, 800])}
+          sizes={row ? "8rem" : "(min-width: 1024px) 320px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 75vw"}
+          alt=""
+          width="1200"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <span class="text-sm">No photo</span>
+      )
+    }
+  </span>
+  <span class="product-card-text">
+    <span class="product-card-title">{title}</span>
+    {brand_name && <span class="product-card-brand">{brand_name}</span>}
+    <span class="product-card-foot">
+      {
+        price != null ? (
+          <span>
+            <strong>${price.toFixed(2)}</strong>
+            {count && <small>{count}</small>}
+          </span>
+        ) : (
+          <span>
+            <small>{count ? `See ${count}` : "See details"}</small>
+          </span>
+        )
+      }
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12h14M13 6l6 6-6 6"></path>
+      </svg>
+    </span>
+  </span>
+</a>
+
+<style>
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--border);
+    color: var(--heading);
+    transition: border-color 200ms var(--ease-out);
+  }
+
+  .product-card:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* Store photos sit on white, so they multiply into the plate, which stays light after dark. */
+  .product-card-photo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--photo-plate);
+    color: var(--photo-plate-ink);
+  }
+
+  .product-card-photo img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 1.25rem;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform 620ms var(--ease-out);
+  }
+
+  .product-card-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1rem;
+  }
+
+  .product-card-title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+
+  .product-card-brand,
+  .product-card-foot small {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  .product-card-brand {
+    margin-top: 0.25rem;
+  }
+
+  .product-card-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  .product-card-foot strong {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .product-card-foot small {
+    display: block;
+    margin-top: 0.15rem;
+  }
+
+  .product-card-foot svg {
+    flex: none;
+    box-sizing: content-box;
+    padding: 0.6875rem;
+    border-radius: 999px !important;
+    background: var(--muted);
+    transition:
+      background-color 200ms var(--ease-out),
+      color 200ms var(--ease-out);
+  }
+
+  /* On its side: a small plate left, the same text right. */
+  .product-card.is-row {
+    flex-direction: row;
+  }
+
+  .is-row .product-card-photo {
+    flex: none;
+    width: 7.5rem;
+    aspect-ratio: auto;
+  }
+
+  .is-row .product-card-photo img {
+    height: 8.5rem;
+    padding: 0.75rem;
+  }
+
+  .is-row .product-card-text {
+    padding: 0.875rem;
+  }
+
+  .is-row .product-card-foot {
+    padding-top: 0.625rem;
+  }
+
+  .is-row .product-card-foot strong {
+    font-size: 1.25rem;
+  }
+
+  .is-row .product-card-foot svg {
+    padding: 0.5rem;
+  }
+
+  @media (hover: hover) {
+    .product-card:hover {
+      border-color: var(--primary);
+    }
+
+    .product-card:hover .product-card-foot svg {
+      background: var(--heading);
+      color: var(--background);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .product-card:hover .product-card-photo img {
+      transform: scale(1.04);
+    }
+  }
+</style>
