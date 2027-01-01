@@ -182,7 +182,7 @@ The container is `--container-site` (90rem) with side margins of 1.25rem on phon
 
 Each page except a product page starts with `PageSky`: breadcrumb, title and first lines, with an optional scene on the right 46% from 1024px and below the text on smaller screens. Articles put their cover in that place. The white wall follows.
 
-A product page has no background of its own: no sky and no filled panels, only hairlines. From 1024px the prices and stores stand in a right column (21rem, 24rem from 1280px) and stay in view while the left side scrolls; on phones they follow the photo. From 1280px each section has its heading in a 12rem column beside the text. After the questions come "Buy from" (every store, cheapest first, each price with its date) and then the price history.
+A product page has no background of its own: no sky and no filled panels, only hairlines. From 1024px the prices and stores stand in a right column (21rem, 24rem from 1280px) and stay in view while the left side scrolls; on phones they follow the photo. From 1280px each section has its heading in a 12rem column beside the text. The questions close the Description section. After the specifications come "Buy from" (every store, cheapest first, each price with its date) and then the price history.
 
 Product grids have two columns on phones and four on desktop, so products come early. On phones the brand filter starts closed, page numbers shorten, and topic rows scroll sideways to both screen edges.
 

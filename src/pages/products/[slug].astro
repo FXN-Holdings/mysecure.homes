@@ -332,7 +332,6 @@ const pricePoints = priceHistory[product.slug] ?? [];
 const tabs = [
   { id: "description", label: "Description" },
   { id: "specifications", label: "Specifications" },
-  ...(faqs.length > 0 ? [{ id: "faq", label: "Frequently Asked Questions" }] : []),
   ...(stores.length > 0 ? [{ id: "buy-from", label: "Buy from" }] : []),
   ...(pricePoints.length > 0 ? [{ id: "price-history", label: "Price history" }] : []),
   { id: "additional-info", label: "Additional info" },
@@ -617,8 +616,41 @@ const productSchema = {
 
         <section id="description" aria-labelledby="heading-description" class="product-section">
           <h2 id="heading-description" class="product-heading">Description</h2>
-          <div class="product-prose">
-            {GuideContent ? <GuideContent /> : <Fragment set:html={product.content ?? product.description ?? ""} />}
+          <div>
+            <div class="product-prose">
+              {GuideContent ? <GuideContent /> : <Fragment set:html={product.content ?? product.description ?? ""} />}
+            </div>
+            {
+              faqs.length > 0 && (
+                <div id="faq" class="product-faq">
+                  <h3>Frequently Asked Questions</h3>
+                  <div class="divide-y divide-border border-y border-border">
+                    {faqs.map(([question, answer]) => (
+                      <details class="group">
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold marker:content-none">
+                          {question}
+                          <svg
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            aria-hidden="true"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            class="shrink-0 text-primary transition-transform group-open:rotate-45"
+                          >
+                            <path d="M12 5v14M5 12h14" />
+                          </svg>
+                        </summary>
+                        <p class="max-w-[65ch] pb-5 text-pretty leading-relaxed text-muted-foreground">{answer}</p>
+                      </details>
+                    ))}
+                  </div>
+                </div>
+              )
+            }
           </div>
         </section>
 
@@ -660,40 +692,6 @@ const productSchema = {
             )
           }
         </section>
-
-        {
-          faqs.length > 0 && (
-            <section id="faq" aria-labelledby="heading-faq" class="product-section">
-              <h2 id="heading-faq" class="product-heading">
-                Frequently Asked Questions
-              </h2>
-              <div class="divide-y divide-border border-y border-border">
-                  {faqs.map(([question, answer]) => (
-                    <details class="group">
-                      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold marker:content-none">
-                        {question}
-                        <svg
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          aria-hidden="true"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2.5"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          class="shrink-0 text-primary transition-transform group-open:rotate-45"
-                        >
-                          <path d="M12 5v14M5 12h14" />
-                        </svg>
-                      </summary>
-                      <p class="max-w-[65ch] pb-5 text-pretty leading-relaxed text-muted-foreground">{answer}</p>
-                    </details>
-                  ))}
-                </div>
-            </section>
-          )
-        }
 
         {
           stores.length > 0 && (
