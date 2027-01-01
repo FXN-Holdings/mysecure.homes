@@ -1,6 +1,6 @@
 {
   "slug": "rovsun",
-  "checked": "2026-12-17",
+  "checked": "2027-01-01",
   "status": "official",
   "intro": "ROVSUN sells restaurant kitchen gear and home appliances, window air conditioners among them. Support is by email, normally within 24 hours, and it also covers Amazon and Walmart orders.",
   "aboutTitle": "Kitchen equipment first, air conditioning second",
@@ -18,17 +18,17 @@
     {
       "label": "Window width",
       "value": "26 to 36 inches",
-      "source": "https://www.rovsun.com/products/rovsun-8000-btu-115v-window-air-conditioner-with-heat-wifi-remote-app-control-install-kit"
+      "source": "https://www.rovsun.com/products/rovsun-8000-btu-115v-window-air-conditioner-with-heat-install-kit-1"
     },
     {
       "label": "Weight",
       "value": "68.56 lb",
-      "source": "https://www.rovsun.com/products/rovsun-8000-btu-115v-window-air-conditioner-with-heat-wifi-remote-app-control-install-kit"
+      "source": "https://www.rovsun.com/products/rovsun-8000-btu-115v-window-air-conditioner-with-heat-install-kit-1"
     },
     {
       "label": "Plug",
       "value": "NEMA 5-15P with LCDI protection",
-      "source": "https://www.rovsun.com/products/rovsun-8000-btu-115v-window-air-conditioner-with-heat-wifi-remote-app-control-install-kit"
+      "source": "https://www.rovsun.com/products/rovsun-8000-btu-115v-window-air-conditioner-with-heat-install-kit-1"
     },
     {
       "label": "Circuit for this model",
@@ -99,7 +99,7 @@
   "sources": [
     {
       "title": "ROVSUN 8,000 BTU product page",
-      "url": "https://www.rovsun.com/products/rovsun-8000-btu-115v-window-air-conditioner-with-heat-wifi-remote-app-control-install-kit"
+      "url": "https://www.rovsun.com/products/rovsun-8000-btu-115v-window-air-conditioner-with-heat-install-kit-1"
     },
     {
       "title": "ROVSUN window unit manual",

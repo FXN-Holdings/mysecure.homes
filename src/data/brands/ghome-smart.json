@@ -1,6 +1,6 @@
 {
   "slug": "ghome-smart",
-  "checked": "2026-12-17",
+  "checked": "2027-01-01",
   "status": "official",
   "intro": "GHome Smart sells Wi-Fi plugs, wall switches and fingerprint door knobs, and shares its roots with Gosund. The wall switches need a neutral wire, and setup needs 2.4 GHz Wi-Fi.",
   "aboutTitle": "GHome, Gosund and the app behind both",
@@ -17,7 +17,7 @@
     {
       "label": "Company addresses",
       "value": "Hong Kong and Shenzhen, China",
-      "source": "https://us.ghomesmart.com/pages/contact-us"
+      "source": "https://us.ghomesmart.com/pages/contact"
     },
     {
       "label": "Wi-Fi for setup",
@@ -48,13 +48,13 @@
       "label": "US phone line",
       "value": "1-844-394-5218",
       "note": "Monday to Friday, 9am to 5pm PT, closed on holidays",
-      "source": "https://us.ghomesmart.com/pages/contact-us"
+      "source": "https://us.ghomesmart.com/pages/contact"
     },
     {
       "type": "email",
       "label": "Customer service",
       "value": "service@ghomesmart.com",
-      "source": "https://us.ghomesmart.com/pages/contact-us"
+      "source": "https://us.ghomesmart.com/pages/contact"
     },
     {
       "type": "help",
@@ -124,7 +124,7 @@
     }
   ],
   "sources": [
-    { "title": "GHome Smart US contact page", "url": "https://us.ghomesmart.com/pages/contact-us" },
+    { "title": "GHome Smart US contact page", "url": "https://us.ghomesmart.com/pages/contact" },
     { "title": "Warranty policy", "url": "https://us.ghomesmart.com/pages/warranty-policy" },
     { "title": "Smart plug FAQs", "url": "https://us.ghomesmart.com/pages/smart-plug-faqs" },
     { "title": "Switch FAQs", "url": "https://us.ghomesmart.com/pages/switch-faqs" },

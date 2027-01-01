@@ -1,6 +1,6 @@
 {
   "slug": "ultraloq",
-  "checked": "2026-12-17",
+  "checked": "2027-01-01",
   "status": "official",
   "intro": "ULTRALOQ locks come from U-tec, a Silicon Valley company that now trades under the Xthings name. All three names lead to the same support line.",
   "aboutTitle": "ULTRALOQ, U-tec and Xthings",
@@ -22,12 +22,12 @@
     {
       "label": "Users per lock",
       "value": "Up to 60, one code each",
-      "source": "https://u-tec.com/products/ultraloq-u-bolt-series"
+      "source": "https://web.archive.org/web/20260306182507/https://u-tec.com/products/ultraloq-u-bolt-series"
     },
     {
       "label": "Batteries",
       "value": "4 alkaline AA",
-      "source": "https://u-tec.com/products/ultraloq-u-bolt-series"
+      "source": "https://web.archive.org/web/20260306182507/https://u-tec.com/products/ultraloq-u-bolt-series"
     }
   ],
   "contactTitle": "Calling ULTRALOQ",
@@ -49,16 +49,16 @@
   ],
   "warranty": {
     "text": "The maker gives the U-Bolt series a lifetime warranty on mechanical parts and 18 months on the electronics.",
-    "url": "https://u-tec.com/products/ultraloq-u-bolt-series"
+    "url": "https://web.archive.org/web/20260306182507/https://u-tec.com/products/ultraloq-u-bolt-series"
   },
   "manualsTitle": "Model details",
   "manuals": [
     {
-      "title": "U-Bolt Series specifications and Q&A",
-      "url": "https://u-tec.com/products/ultraloq-u-bolt-series",
+      "title": "U-Bolt Series specifications and Q&A (archived copy)",
+      "url": "https://web.archive.org/web/20260306182507/https://u-tec.com/products/ultraloq-u-bolt-series",
       "kind": "page",
       "product": "ultraloq-u-bolt-smart-lock-with-wifi-bridge-keypad",
-      "note": "Compares the four U-Bolt versions; look for U-Bolt + Bridge"
+      "note": "The maker has taken this page down, so this is a saved copy from March 2026. Look for U-Bolt + Bridge"
     }
   ],
   "faqs": [
@@ -77,8 +77,8 @@
   ],
   "sources": [
     {
-      "title": "U-Bolt Series product page",
-      "url": "https://u-tec.com/products/ultraloq-u-bolt-series"
+      "title": "U-Bolt Series product page, saved March 2026",
+      "url": "https://web.archive.org/web/20260306182507/https://u-tec.com/products/ultraloq-u-bolt-series"
     },
     {
       "title": "ULTRALOQ contact page",
