@@ -2,8 +2,9 @@
 export const prerender = false;
 
 import { db } from "@/lib/db";
-import { getCollection } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import CatalogComparison from "@/components/CatalogComparison.astro";
+import CategoryGuide from "@/components/CategoryGuide.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -144,6 +145,15 @@ const pageHref = (n: number) => {
   return `/categories/${category.slug}${qs ? `?${qs}` : ""}`;
 };
 
+// Our advice belongs to the category, not to a slice of its list: only on the first page, without a brand filter.
+const guideHtml =
+  page === 1 && brandSlugs.length === 0
+    ? ((await getEntry("categoryGuides", category.slug))?.rendered?.html ?? "")
+    : "";
+const guideSplit = guideHtml.indexOf("<h2");
+const guideIntro = guideSplit > 0 ? guideHtml.slice(0, guideSplit) : "";
+const guideBody = guideSplit > 0 ? guideHtml.slice(guideSplit) : "";
+
 const allPosts = visiblePosts(await getCollection("posts"));
 const categoryUrl = new URL(`/categories/${category.slug}`, siteConfig.siteUrl).toString();
 // Page 2 and later list other products than page 1, so each is its own address with its own title. Filtered and
@@ -214,6 +224,7 @@ const structuredData = {
             </p>
           )
         }
+        {guideIntro && <CategoryGuide html={guideIntro} intro />}
         <p class="mt-3 text-sm text-muted-foreground">
           {totalCount}{" "}
           {totalCount === 1 ? "product" : "products"}
@@ -399,6 +410,7 @@ const structuredData = {
         }
       </div>
     </div>
+    {guideBody && <CategoryGuide html={guideBody} />}
     <CatalogComparison products={products} category={category.slug} />
   </main>
   <SiteFooter />

@@ -40,4 +40,14 @@ const posts = defineCollection({
     }),
 });
 
-export const collections = { posts };
+// Buying advice on the product category pages, one file per category slug. The text before the first ## goes above the
+// products, the rest below them. Written here; titles and search descriptions come from the catalog.
+const categoryGuides = defineCollection({
+  loader: glob({
+    pattern: "*.md",
+    base: "./src/content/category-guides",
+    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
+  }),
+});
+
+export const collections = { posts, categoryGuides };

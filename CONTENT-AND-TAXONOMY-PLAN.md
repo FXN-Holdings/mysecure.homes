@@ -283,7 +283,8 @@ Put these in `scripts/` and run them in the deploy, so the SEO contract can't si
 > security-systems; lighting, thermostats and hubs under smart-home. New titles on unchanged addresses: Smart Displays
 > and Speakers, Security Camera Systems, Video Doorbells, Smart Lighting, Indoor Cameras, Outdoor Cameras. This settles
 > §6.1 (except the timestamp slug), §6.2 and the plug split. The sections below describe the tree before that. Still
-> open: whether Smart Appliances stays (§6.4), buying advice on each page (§6.5) and new categories (§6.6).
+> open: buying advice on the other 14 pages (§6.5; the first six have it) and new categories (§6.6). Smart Appliances stays
+> (decided 1 Jan 2027).
 
 The tree is 7 roots and 25 children. It has six real defects.
 
