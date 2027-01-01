@@ -208,6 +208,15 @@ Unpublishing takes an article off the website the same way.
   More than three articles unpublished at once needs a manual `./deploy.sh`.
 - Log: `journalctl -u mysecure-auto-release`. Pause: `systemctl disable --now mysecure-auto-release.timer`. Test: `bash scripts/auto-release.test.sh`.
 
+## Articles from BabyLoveGrowth
+
+BabyLoveGrowth posts each finished article to `/api/blog-webhook` (`src/lib/blog-webhook.ts`). It is saved in Strapi as a **draft** on the
+mysecure.homes channel, with its cover. Choose a category and author there, check it and press **Publish**; the automatic release does the rest.
+An article that is already in Strapi, as a draft or published, is never written over.
+
+Needs `BLOG_WEBHOOK_SECRET` (shown in BabyLoveGrowth's webhook setup) and `STRAPI_API_TOKEN` in `.env.local`. The Strapi token is a custom one:
+find on channel; find and create on article; upload on upload. Test: `node --test tests/blog-webhook.test.mjs`.
+
 ## Cloudflare cache
 
 Set up 1 Jan 2027, the same way as nxtsmarthome.com.au. Cloudflare keeps a copy of every page and file, so most visits do not reach this server.
