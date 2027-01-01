@@ -29,12 +29,9 @@ interface CategoryPageRow {
 }
 
 /** Old category slugs -> the category they now 301 to (wired into astro.config.mjs). Decided 10 Dec 2026, see
- * CONTENT-AND-TAXONOMY-PLAN.md §6: never on the live menu, no products; climate and light strips are off-topic (§6.4).
+ * CONTENT-AND-TAXONOMY-PLAN.md §6: never on the live menu, no products; climate is off-topic (§6.4).
  * The second group was merged on 1 Jan 2027 and its products moved. URL routing, so it stays in the site's code. */
 export const categoryRedirects: Record<string, string> = {
-  "smart-bulbs-2": "smart-lighting-1",
-  "smart-light-switches-3": "smart-lighting-1",
-  "smart-light-strips-5": "smart-lighting-1",
   "smart-air-conditioners-15": "smart-appliances1718384391-7618",
   "smart-humidifiers-17": "smart-appliances1718384391-7618",
   "smart-dehumidifiers-18": "smart-appliances1718384391-7618",
@@ -62,6 +59,13 @@ export const productCategories: ProductCategory[] = rows.map((r) => ({
 
 export function getProductCategory(slug: string): ProductCategory | undefined {
   return productCategories.find((c) => c.slug === slug);
+}
+
+/** The category and everything above it, the top level first: the breadcrumb trail. */
+export function getCategoryTrail(slug: string): ProductCategory[] {
+  const category = getProductCategory(slug);
+  if (!category) return [];
+  return [...(category.parentSlug ? getCategoryTrail(category.parentSlug) : []), category];
 }
 
 export function getChildCategories(slug: string): ProductCategory[] {

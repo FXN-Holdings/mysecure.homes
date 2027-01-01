@@ -7,7 +7,7 @@ import { getCollection } from "astro:content";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
-import { getChildCategories, productCategories } from "@/config/productCategories";
+import { getProductCategory, productCategories } from "@/config/productCategories";
 import { siteConfig } from "@/config/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { CATEGORY_PAGE_SIZE, descendantSlugs } from "@/lib/categories";
@@ -70,11 +70,14 @@ const departments = productCategories
     slug: root.slug,
     title: label(root.title),
     products: productsIn(root.slug),
-    children: getChildCategories(root.slug).map((child) => ({
-      slug: child.slug,
-      title: label(child.title),
-      products: productsIn(child.slug),
-    })),
+    // Every level below it, each category followed by its own children.
+    children: descendantSlugs(root.slug)
+      .slice(1)
+      .map((slug) => ({
+        slug,
+        title: label(getProductCategory(slug)!.title),
+        products: productsIn(slug),
+      })),
   }));
 const placed = new Set(
   departments.flatMap((d) => [d.slug, ...d.children.map((child) => child.slug)]),

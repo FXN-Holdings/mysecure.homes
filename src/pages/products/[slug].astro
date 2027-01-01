@@ -10,7 +10,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import { siteConfig } from "@/config/site";
-import { getProductCategory, productCategories } from "@/config/productCategories";
+import { getCategoryTrail, getProductCategory, productCategories } from "@/config/productCategories";
 import { isIndexableProduct } from "@/config/productIndexing";
 import { storeLogos } from "@/config/storeLogos";
 import { excludeFromSovrn } from "@/lib/affiliate";
@@ -296,21 +296,16 @@ const specs: [string, string][] = editorial?.specs ?? (product.specs ? JSON.pars
 const faqs: [string, string][] = editorial?.faqs ?? (product.faqs ? JSON.parse(product.faqs) : []);
 
 // Breadcrumb category trail: the static config (same source as /categories/[slug]) carries the
-// parent/child nesting the DB's single flat category_id does not, so a child category shows both
-// levels, matching the source site's "Home \ Parent \ Child \ Product" pattern.
+// parent/child nesting the DB's single flat category_id does not, so the trail shows every level
+// above the product: "Home \ Parent \ Child \ Product".
 const productCategory = product.category_slug
   ? getProductCategory(product.category_slug)
   : undefined;
-const parentCategory = productCategory?.parentSlug
-  ? getProductCategory(productCategory.parentSlug)
-  : undefined;
 const breadcrumbCategories = productCategory
-  ? [
-      ...(parentCategory
-        ? [{ title: parentCategory.title, href: `/categories/${parentCategory.slug}` }]
-        : []),
-      { title: productCategory.title, href: `/categories/${productCategory.slug}` },
-    ]
+  ? getCategoryTrail(productCategory.slug).map((c) => ({
+      title: c.title,
+      href: `/categories/${c.slug}`,
+    }))
   : product.category_name && product.category_slug
     ? [{ title: product.category_name, href: `/products/category/${product.category_slug}` }]
     : [];

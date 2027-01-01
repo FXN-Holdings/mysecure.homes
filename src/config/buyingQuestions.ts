@@ -76,6 +76,18 @@ export const buyingQuestions: Record<string, [string, string]> = {
     "Bulb, strip or switch?",
     "Choose a bulb for individual color control, a strip for a continuous run or a switch for a group of lights. Compare the dimming controls and any hub required for schedules.",
   ],
+  "smart-light-switches-3": [
+    "Will it work with your wiring?",
+    "Look in the wall box for a neutral wire and count the switches that control the light. Then compare the load limit with the bulbs on the circuit and check whether the model dims or only turns on and off.",
+  ],
+  "smart-light-strips-5": [
+    "How long is the run?",
+    "Measure from the outlet to the far end. Compare that with the length of each roll, whether the strip can be cut, and whether it connects by Wi-Fi or only by Bluetooth from nearby.",
+  ],
+  "smart-bulbs-2": [
+    "White, tunable or color?",
+    "Decide per room. Then compare lumens, the base and the pack size, and check that the assistant you use is named in the listing for that exact model.",
+  ],
   "security-surveillance-7": [
     "How much recording space is included?",
     "Compare the number of cameras in the kit with the recorder’s channel count. Check whether storage is supplied, what resolution each channel records and how you can retrieve earlier clips.",

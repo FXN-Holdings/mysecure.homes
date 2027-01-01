@@ -1081,6 +1081,36 @@
    "parent_slug": "smart-home",
    "content_bottom": "<h3>Unlock the Power of Connectivity:</h3>\n<p>With our smart appliances, you're in control, even when you're not home. Monitor and manage your devices remotely using your smartphone or tablet. Imagine preheating your oven on your commute home, adjusting the thermostat while on vacation, or receiving alerts when your laundry is finished. The possibilities are endless.</p>\n<h3>Embrace a Smarter, More Convenient Lifestyle:</h3>\n<p>Don't settle for ordinary when you can have extraordinary. Upgrade your home with our selection of smart appliances and experience the future of living today.</p>\n<p><span>Ready to transform your home? Explore our range of smart appliances now and discover a new level of convenience and efficiency. Your dream smart home awaits!</span></p>",
    "seo_description": "Compare smart humidifiers, dehumidifiers and air conditioners by room size, capacity and upkeep, with current prices across stores."
+  },
+  {
+   "slug": "smart-light-switches-3",
+   "title": "Light Switches and Dimmers",
+   "subtitle": "Wall switches and dimmers, and the wiring each one needs",
+   "seo_title": "Smart Light Switches and Dimmers: Compare Prices",
+   "content_top": "",
+   "parent_slug": "smart-lighting-1",
+   "content_bottom": "",
+   "seo_description": "Compare smart light switches and dimmer switches: which need a neutral wire, which work in 3-way circuits, load limits and current prices."
+  },
+  {
+   "slug": "smart-light-strips-5",
+   "title": "LED Light Strips",
+   "subtitle": "Stick-on LED strips for shelves, desks, rooms and TVs, from 8 to 400 feet",
+   "seo_title": "LED Strip Lights: Compare Smart RGB and RGBIC Strips",
+   "content_top": "",
+   "parent_slug": "smart-lighting-1",
+   "content_bottom": "",
+   "seo_description": "Compare LED strip lights from Govee, Kasa and others: length, RGB or RGBIC color, Wi-Fi or Bluetooth, whether you can cut them, and current prices."
+  },
+  {
+   "slug": "smart-bulbs-2",
+   "title": "Smart Bulbs",
+   "subtitle": "White and color bulbs that connect by Wi-Fi, Bluetooth, Zigbee or Matter",
+   "seo_title": "Smart Light Bulbs: Compare Wi-Fi and Matter Bulbs",
+   "content_top": "",
+   "parent_slug": "smart-lighting-1",
+   "content_bottom": "",
+   "seo_description": "Compare smart light bulbs by brightness, color, how they connect and which assistants they support, with current prices across stores."
   }
  ],
  "product_categories": [
@@ -1202,6 +1232,24 @@
    "id": 26,
    "name": "Smoke/Carbon Monoxide Detectors",
    "slug": "smoke-carbon-monoxide-detectors",
+   "description": null
+  },
+  {
+   "id": 125,
+   "name": "Light Switches and Dimmers",
+   "slug": "smart-light-switches-3",
+   "description": null
+  },
+  {
+   "id": 126,
+   "name": "LED Light Strips",
+   "slug": "smart-light-strips-5",
+   "description": null
+  },
+  {
+   "id": 127,
+   "name": "Smart Bulbs",
+   "slug": "smart-bulbs-2",
    "description": null
   }
  ],
@@ -2309,7 +2357,7 @@
    "brand_id": 20,
    "image_url": "https://m.media-amazon.com/images/I/41U8xrw2oxL._SL1200_.jpg",
    "highlights": "[\"16-foot indoor LED strip with full color and tunable white\",\"Connects over 2.4GHz Wi-Fi; the listing says no hub or bridge is needed\",\"Works with Alexa and Google Home; listed as Matter compatible\",\"8 watts, 850 lumens in white, 150 light sources\",\"Not water resistant; indoor use only\",\"Includes light strip and power supply; 3-year GE Lighting warranty\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 16-foot indoor Wi-Fi LED strip with full color and tunable white, controlled by the Cync app, Alexa or Google Home. No hub is needed, per the listing."
   },
   {
@@ -2326,7 +2374,7 @@
    "brand_id": 22,
    "image_url": "https://m.media-amazon.com/images/I/51c8zZ8FB5L._SL1200_.jpg",
    "highlights": "[\"200 feet of indoor RGB LED strip lights\",\"Controlled by the DAYBETTER app or a 24-key IR remote\",\"Bluetooth connection; listed at 12 watts, corded electric\",\"Music sync through the phone app, plus a timer\",\"Not water resistant; listed for indoor use only\",\"Remote and power supply included\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 200-foot indoor RGB LED strip set with app and 24-key remote control, music sync, a timer and adhesive backing. Plugs into mains power; not water resistant."
   },
   {
@@ -2343,7 +2391,7 @@
    "brand_id": 22,
    "image_url": "https://m.media-amazon.com/images/I/51KlbcxNTBL._SL1200_.jpg",
    "highlights": "[\"110-foot single roll of multicolor LED strip lights\",\"Controlled by a Bluetooth app or a 44-key IR remote\",\"Music sync uses your phone's microphone via the app\",\"Timer and color memory listed; 24-volt corded power\",\"Indoor only; listed as not water resistant\",\"Adapter, controller box and remote included; 2-year warranty\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 110-foot indoor RGB LED strip with Bluetooth app control, a 44-key remote, a timer and music sync. Plugs into the wall and is not water resistant."
   },
   {
@@ -2361,7 +2409,7 @@
    "brand_id": null,
    "image_url": "https://m.media-amazon.com/images/I/51oeLVgepUL._SL1200_.jpg",
    "highlights": "[\"Controlled through the Tuya app over WiFi\",\"Listed as working with Alexa and Google Assistant\",\"Syncs to music for party lighting\",\"Timers and schedules set in the app\",\"Can be cut to fit different spaces\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "WiFi LED strip lights controlled by app, Alexa or Google Assistant, with music sync, timers and cut-to-fit strips for bedrooms, desks and parties."
   },
   {
@@ -2446,7 +2494,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/51fKmTVnL1L._SL1200_.jpg",
    "highlights": "[\"Two 50ft reels, 100ft in total, with 540 LEDs\",\"RGBIC: several colors at once along one strip\",\"Wi-Fi and Bluetooth, with Govee Home app control\",\"Voice control via Alexa and Google Assistant\",\"Built-in mic for music sync; the listing cites 11 modes\",\"Indoor only, IPX0, 24V and 48W mains power\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "Indoor Govee RGBIC strip lights sold as two 50ft reels (100ft total) with Wi-Fi and Bluetooth app control, Alexa and Google Assistant voice control, and music sync."
   },
   {
@@ -2463,7 +2511,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/51x8uUsdLeL._SL1200_.jpg",
    "highlights": "[\"RGBIC strip showing multiple colors on one line\",\"16.4 feet long, 90 light sources, indoor use only\",\"Bluetooth control through the Govee Home app\",\"Music sync with built-in mic and 11 music modes, per the listing\",\"64+ preset scenes and timer function\",\"Corded power, 24 volts, 12 watts; one-year warranty\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 16.4ft indoor Bluetooth LED strip that shows several colors at once, with app control, music sync and preset scenes. Plugs in; not water resistant."
   },
   {
@@ -2480,7 +2528,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/416W5AJozTL._SL1200_.jpg",
    "highlights": "[\"9.8ft (117.6 inch) indoor COB LED strip with RGBIC colour and white light\",\"Wi-Fi, Bluetooth and Matter connectivity listed\",\"App and voice control, including Alexa and Google Assistant\",\"Cuttable at markings every 8cm, with adhesive backing\",\"Mains powered: 24 volts, 48 watts, 1350 lumens white brightness\",\"Not water resistant; indoor use only\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 9.8ft indoor COB LED strip with RGBIC colour and white light, controlled by app or voice over Wi-Fi, Bluetooth or Matter. It plugs into mains power."
   },
   {
@@ -2497,7 +2545,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/41OuzRRS9cL._SL1200_.jpg",
    "highlights": "[\"Two 16.4ft RGBIC strips, 32.8ft in total, with covers and track\",\"Connects by Wi-Fi and Bluetooth; app and voice control\",\"Works with Alexa and Google Assistant; Matter listed after app update\",\"Listed 50 customizable segments and 64 scene modes\",\"Indoor use only; listed as not water resistant\",\"Cuttable; the listing says this model supports up to 10m\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "Indoor Govee RGBIC LED strip, 32.8ft in two 16.4ft lengths, with diffuser channel covers. Controlled by app or voice over Wi-Fi and Bluetooth."
   },
   {
@@ -2514,7 +2562,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/511gVQ+pqhL._SL1200_.jpg",
    "highlights": "[\"16.4ft (5m) RGB strip with 150 LEDs\",\"Wi-Fi and Bluetooth control through the Govee Home app\",\"Works with Alexa and Google Assistant voice control\",\"Music sync, DIY mode and 64 scene modes, per the listing\",\"Indoor use only; not water resistant\",\"Corded power supply, 24 volts and 18 watts\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 16.4ft (5m) indoor Wi-Fi and Bluetooth RGB LED strip with 150 LEDs, app control, Alexa and Google Assistant voice control, and music sync."
   },
   {
@@ -2549,7 +2597,7 @@
    "brand_id": 62,
    "image_url": "https://m.media-amazon.com/images/I/51i9juHmzQL._SL1200_.jpg",
    "highlights": "[\"Controlled by Bluetooth app or remote\",\"16 million colors with adjustable brightness and modes\",\"Built-in mic for music sync\",\"Timer for scheduled on and off\",\"Indoor use only, not water resistant\",\"Adhesive backing, corded 24 volt power\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 100ft indoor RGB LED strip with app and remote control, a built-in mic for music sync, timer settings and adhesive backing. Not water resistant."
   },
   {
@@ -4510,7 +4558,7 @@
    "brand_id": 38,
    "image_url": "https://m.media-amazon.com/images/I/41-C5S+4vBL._SL1200_.jpg",
    "highlights": "[\"Pack of four Wi-Fi switches for 1-way (single-pole) lighting circuits\",\"Controls: app, push button and voice via Alexa or Google Assistant\",\"Needs a neutral wire and 2.4GHz Wi-Fi, per the listing\",\"Rated 120 volts, 15 A, 1800 watts; UL listed per the specification\",\"Includes wallplates, wire nuts, screws and a user manual\",\"One-year warranty, per GHome\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "Four Wi-Fi wall switches for single-pole lights, with app, push-button and Alexa or Google voice control. Needs a neutral wire and 2.4GHz Wi-Fi."
   },
   {
@@ -4527,7 +4575,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/41834ofcCWL._SL1200_.jpg",
    "highlights": "[\"Pack of 4 color-changing Wi-Fi bulbs, model KL125P4\",\"16 million colors plus 2500K-6500K whites, dimmable\",\"Works with Alexa and Google Assistant voice control\",\"Needs a 2.4GHz Wi-Fi network (IEEE 802.11b/g/n)\",\"Free Kasa app for iOS and Android, with timers and schedules\",\"UL certified per the listing, with a 2-year warranty\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "A 4-pack of Wi-Fi color bulbs (model KL125P4) run from the Kasa app, with Alexa and Google Assistant voice control. It needs a 2.4GHz network."
   },
   {
@@ -4544,7 +4592,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/41SdqDOtY1L._SL1200_.jpg",
    "highlights": "[\"Two 32.8 ft strips, listed as 65.6 ft in total\",\"Wi-Fi and Bluetooth, controlled by app, Alexa or Google Assistant\",\"RGBIC segmented colour with 64 scene modes and music sync\",\"Corded electric: 24 volts, 72 watts, 480 LEDs\",\"Indoor use only, rated IPX4 (water resistant)\",\"DIY segmented colour options through the Govee app\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "Indoor Wi-Fi and Bluetooth LED strip kit with two 32.8 ft strips, segmented RGBIC colour, music sync and app, Alexa and Google Assistant control."
   },
   {
@@ -4561,7 +4609,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/41UnjqRdPEL._SL1200_.jpg",
    "highlights": "[\"50ft RGB LED strip supplied as one continuous 15m roll, per Govee's spec table\",\"Govee Home app control over WiFi and Bluetooth\",\"Voice commands through Alexa and Google Assistant\",\"Music sync mode plus DIY effects, with a stated 16 million colours\",\"Mains power adapter rated 12V/1A\",\"Adhesive mounting; cuttable, uncoated strip with short circuit protection\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 50ft RGB LED strip on a single roll, run from the Govee Home app over WiFi and Bluetooth or by Alexa and Google Assistant, with music sync."
   },
   {
@@ -4612,7 +4660,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/21BqwsxD-NL._SL1200_.jpg",
    "highlights": "[\"Pack of three single-pole dimmer switches, model HS220P3\",\"Neutral wire required; connects to 2.4GHz Wi-Fi\",\"No separate hub needed, per the listing\",\"Dims 0% to 100% by button or Kasa app, with scheduling\",\"Voice control via Amazon Alexa or Google Assistant\",\"Two-year manufacturer warranty\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "A Wi-Fi dimmer switch for single-pole wall boxes with a neutral wire. Works on 2.4GHz, needs no hub, and sold here as a pack of three."
   },
   {
@@ -4629,7 +4677,7 @@
    "brand_id": null,
    "image_url": "https://m.media-amazon.com/images/I/41d+T5XNuNL._SL1200_.jpg",
    "highlights": "[\"Wi-Fi switch for the 2.4 GHz network; no hub required with the My Leviton app\",\"Works with Alexa, Google Assistant and Apple Home\",\"Matter support can be enabled by firmware update via the My Leviton app\",\"Single-pole or 3-way use, with DD0SR or DAWSC companion switches\",\"Supports up to 15A and 3/4 HP loads\",\"Schedules, random lights-on and auto-shutoff features\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "Wi-Fi wall switch for single-pole or 3-way circuits. Controlled via the My Leviton app, Alexa, Google Assistant or Apple Home; no hub is listed as needed."
   },
   {
@@ -4665,7 +4713,7 @@
    "brand_id": null,
    "image_url": "https://m.media-amazon.com/images/I/41aGSMDmkrL._SL1200_.jpg",
    "highlights": "[\"Warm white light at 2700K, LED\",\"Connects to Alexa devices over Bluetooth Mesh\",\"Voice dimming range of 5% to 100%, per the listing\",\"Off-line local mesh mode through the Sengled Bluetooth app\",\"36-month warranty and a user manual included\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "A Sengled warm-white (2700K) LED smart bulb that pairs with Alexa devices over Bluetooth Mesh, with voice dimming from 5% to 100%."
   },
   {
@@ -4682,7 +4730,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/41gux7pN6LL._SL1200_.jpg",
    "highlights": "[\"16 million colors plus tunable white from 2500K warm to 6500K cool, fully dimmable\",\"800 lumens (60W incandescent equivalent) while drawing 9 watts\",\"Direct Wi-Fi connection, no hub required; 2.4GHz networks only\",\"Works with Amazon Alexa, Google Assistant, Vera and the Kasa app for iOS and Android\",\"Schedules, timers with sunrise offset, Auto White and real-time energy monitoring\",\"Two A19 bulbs with E26 base, 120V, indoor use, UL listed, 2-year warranty\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "Two A19 Wi-Fi bulbs with 16 million colors, tunable white from 2500K to 6500K, Alexa and Google voice control, and no hub needed. 2.4GHz only."
   },
   {
@@ -4699,7 +4747,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/41hr451QYoL._SL1200_.jpg",
    "highlights": "[\"16.4 ft (5 m) RGB LED strip with 150 light sources\",\"Wi-Fi control by Kasa app, voice, button or remote\",\"Listed as working with Alexa and Google Assistant\",\"Trimmable, with 3M adhesive backing included\",\"Indoor use only; not water resistant\",\"2 year manufacturer warranty listed\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 16.4 ft (5 m) indoor Wi-Fi LED strip with RGB colour, a mains adapter and a controller. Works with the Kasa app, Alexa and Google Assistant."
   },
   {
@@ -4717,7 +4765,7 @@
    "brand_id": null,
    "image_url": "https://m.media-amazon.com/images/I/51oeLVgepUL._SL1200_.jpg",
    "highlights": "[\"Controlled from the Tuya app on a phone\",\"Works with Alexa and Google Home voice assistants\",\"Timer and schedule settings set in the phone app\",\"Multi-music mode changes colour and syncs with music\",\"Cuts at every 3 LEDs; bendable, with short circuit protection\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A WiFi LED strip light controlled by the Tuya app, with Alexa and Google Assistant voice control, timers, a music sync mode and a cut-to-size strip."
   },
   {
@@ -4734,7 +4782,7 @@
    "brand_id": 4,
    "image_url": "https://m.media-amazon.com/images/I/31GeXjUTwFL._SL1200_.jpg",
    "highlights": "[\"Voice control through Amazon Alexa over Wi-Fi\",\"Neutral wire and 2.4 GHz Wi-Fi required\",\"Single-pole, 1-way wall switch rated 5 A at 120 volts\",\"Listed as needing no separate smart home hub\",\"Includes wall plate, wire nuts, screws and wire labels\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "A single-pole Wi-Fi wall switch for Alexa voice control. It needs a neutral wire and 2.4 GHz Wi-Fi, and the listing says no separate hub is required."
   },
   {
@@ -5323,7 +5371,7 @@
    "brand_id": 27,
    "image_url": "https://m.media-amazon.com/images/I/31A9qEXO-8L._SL1200_.jpg",
    "highlights": "[\"Ten white rocker switches in one pack, model SPN30\",\"Neutral wire required at every switch location\",\"Works in single-pole or 3-way light circuits\",\"Connects to 2.4 GHz Wi-Fi with no hub; 5 GHz is not supported\",\"App control, plus voice through Amazon Alexa or Google Assistant\",\"Schedules, countdown timer and sunrise/sunset on and off times\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "Ten white ELEGRP Wi-Fi rocker switches for single-pole or 3-way lights. App, Alexa and Google Assistant control; no hub, but a neutral wire is needed."
   },
   {
@@ -5357,7 +5405,7 @@
    "brand_id": 4,
    "image_url": "https://m.media-amazon.com/images/I/316khdx72uL._SL1200_.jpg",
    "highlights": "[\"Works exclusively with Alexa; no Google Assistant, HomeKit or SmartThings\",\"No hub needed; set up through the Alexa app on 2.4GHz Wi-Fi\",\"Color-changing LED, 800 lumens maximum, 2700 Kelvin white\",\"9W draw, listed as a 60W incandescent equivalent\",\"A19 shape with E26 base; 120V, 60Hz\",\"Dims by app or voice only; not for use with a physical dimmer\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "A 9W color-changing A19 smart bulb with an E26 base. It pairs with Alexa over 2.4GHz Wi-Fi, needs no hub, and is listed for indoor use only."
   },
   {
@@ -5374,7 +5422,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/31RksI2ieSL._SL1200_.jpg",
    "highlights": "[\"Three single pole Wi-Fi light switches in one pack\",\"Works with Apple HomeKit, Amazon Alexa and Google Assistant\",\"Neutral wire required; 2.4GHz Wi-Fi connection needed\",\"Rated 15 A, 120 volts, 600 watts; UL specification listed\",\"Timer, countdown and random Away Mode scheduling listed\",\"Listed 2-year warranty\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "Pack of three Kasa Smart single pole Wi-Fi light switches that work with Apple HomeKit, Alexa and Google Assistant. Needs a neutral wire and 2.4GHz Wi-Fi."
   },
   {
@@ -5425,7 +5473,7 @@
    "brand_id": 36,
    "image_url": "https://m.media-amazon.com/images/I/41qh1z98r9L._SL1200_.jpg",
    "highlights": "[\"Pack of four full color A19 smart LED bulbs, model 93131392\",\"Connects over Bluetooth and Wi-Fi; set up in the Cync app\",\"Listing says no extra hub or bridge is needed, even for remote control\",\"Matter support listed for Alexa, Google Assistant, SmartThings and Apple Home\",\"Custom on/off schedules, with different settings for different days of the week\",\"Brand lists millions of selectable colors, plus dimming from the app\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "Four full color A19 smart bulbs that set up over Bluetooth and Wi-Fi in the Cync app with no hub, and join Alexa, Google or Apple Home via Matter."
   },
   {
@@ -5459,7 +5507,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/518xD7hSH7L._SL1200_.jpg",
    "highlights": "[\"65.6 ft indoor LED strip with 600 light sources listed\",\"RGBIC chips show several colours at once, in 15 individually controlled segments\",\"Bluetooth control through the Govee Home app; no Wi-Fi\",\"Listed with 64 scene modes and six music modes using a built-in mic\",\"Corded electric, 24 volts, 72 watts; not water resistant\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "Indoor Bluetooth RGBIC LED strip, 65.6 ft long, in 15 individually controlled segments. Uses the Govee Home app. Not cuttable, no Wi-Fi, no voice assistants."
   },
   {
@@ -5476,7 +5524,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/51sOXVVsKKL._SL1200_.jpg",
    "highlights": "[\"16.4 ft (5 m) RGBIC strip, model H61E1, with 300 LEDs at 60 LEDs per metre\",\"Mains powered through a 24VDC 3A adapter, per Govee's specification\",\"Connects over Wi-Fi and Bluetooth; listed as Matter-compatible\",\"HomeKit, Alexa and Google Assistant named for voice and app control\",\"App DIY mode with 50 segments, 17 animation effects and 64+ preset scenes\",\"Microphone in the control box for music sync, including with other Govee lights\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 16.4 ft RGBIC LED strip that shows several colours at once. It runs on a mains adapter, connects over Wi-Fi and Bluetooth, and supports Matter."
   },
   {
@@ -5546,7 +5594,7 @@
    "brand_id": 71,
    "image_url": "https://m.media-amazon.com/images/I/417OxxjxfnL._SL1200_.jpg",
    "highlights": "[\"Four A19 bulbs with E26 base, indoor use\",\"16 million colours plus 1800K to 6500K tunable white\",\"Wi-Fi (2.4GHz) and Bluetooth, no hub per the listing\",\"Works with Alexa, Google Assistant and the AiDot app\",\"9 watt LED, up to 800 lumens, 25,000 hour listed life\",\"Music sync, 104 preset scenes, schedules, group control\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "A four-pack of A19 E26 Wi-Fi and Bluetooth LED bulbs with 16 million colours and tunable white, controlled by app, Alexa or Google Assistant."
   },
   {
@@ -5632,7 +5680,7 @@
    "brand_id": 119,
    "image_url": "https://m.media-amazon.com/images/I/41hmfFlvUIL._SL1200_.jpg",
    "highlights": "[\"Four in-wall dimmer switches for single-pole, 120V wiring\",\"Needs a neutral wire; not for 3-way setups\",\"Dimmable LED/CFL up to 150W, incandescent up to 400W\",\"Works with Alexa and Google Assistant; no hub, 2.4GHz Wi-Fi only\",\"Includes wall plates and wire nuts; 2-year warranty listed\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "Four in-wall Wi-Fi dimmer switches for single-pole, 120V circuits with a neutral wire. Control dimmable bulbs by touch, app, Alexa or Google Assistant; no hub."
   },
   {
@@ -5887,7 +5935,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/611JGGx4DPL.jpg",
    "highlights": "[\"Single-pole Wi-Fi wall switch rated 15 A at 120 V, 600 watts\",\"Needs neutral wiring and 2.4 GHz Wi-Fi, per the listing\",\"Works with Amazon Alexa and Google Assistant voice control\",\"Remote control and scheduling through the Kasa app\",\"Screw terminals; listed as meeting UL; 2 year warranty\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "A Wi-Fi single-pole wall switch rated 15 A and 120 V. It needs a neutral wire and 2.4 GHz Wi-Fi, and works with Alexa, Google Assistant and the app."
   },
   {
@@ -5904,7 +5952,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/61m82Uwqt6L.jpg",
    "highlights": "[\"A19 LED bulb with E26 base, sold as a pack of four\",\"Up to 800 lumens, 9 watts, dimmable\",\"Multicolor, with 54 preset scenes listed by the brand\",\"Bluetooth and Wi-Fi; 2.4GHz only, no 5G support\",\"Works with Alexa, Google Assistant, HomeKit, Siri, SmartThings\",\"Indoor use; 1 year manufacturer warranty\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "A Wi-Fi and Bluetooth A19 color LED bulb with an E26 base, 800 lumens, app and voice control, sold in a pack of four for indoor use."
   },
   {
@@ -5921,7 +5969,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/51t0sPuDyYL.jpg",
    "highlights": "[\"Dimmable from 1% to 100%, per the brand's listing\",\"Connects over Wi-Fi; the listing says no hub is needed\",\"Soft white 2700 K light, up to 800 lumens (60 W equivalent)\",\"A19 shape with an E26 base, for indoor use\",\"Works with the Kasa Smart app, Alexa and Google Assistant\",\"Two-year manufacturer warranty listed\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "A dimmable, white-only A19 Wi-Fi LED bulb with an E26 base. The listing says it needs no hub, only the Kasa Smart app and a 2.4 GHz network."
   },
   {
@@ -5938,7 +5986,7 @@
    "brand_id": 31,
    "image_url": "https://m.media-amazon.com/images/I/71YFt45SoQL.jpg",
    "highlights": "[\"Pack of three A19 bulbs with an E26 medium base\",\"Wi-Fi on 2.4 GHz, with no hub listed as required\",\"Red, green, blue and white plus tunable white 2700K to 6500K\",\"9 W draw, listed as a 60 W equivalent at up to 800 lumens\",\"App control on iOS and Android, voice via Alexa or Google Assistant\",\"Indoor use only, with a three-year warranty per Feit\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "Three A19 Wi-Fi LED bulbs that change colour and tune white from 2700K to 6500K. Each draws 9 W, replaces a 60 W bulb, and needs no hub."
   },
   {
@@ -5955,7 +6003,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/6109naeAfLL.jpg",
    "highlights": "[\"Four Wi-Fi multicolor LED bulbs, A19 shape with E26 base\",\"9 watts per bulb, listed as a 60-watt incandescent equivalent\",\"Up to 800 lumens; dimmable, tunable white and RGB color\",\"Works with Alexa, Google Assistant and the Kasa app on iOS and Android\",\"Indoor use, UL listed, with a 2-year warranty\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "A four-pack of Wi-Fi color LED bulbs (A19, E26, 800 lumens) controlled by app or voice, with no hub listed. Indoor use, 2-year warranty."
   },
   {
@@ -5972,7 +6020,7 @@
    "brand_id": 71,
    "image_url": "https://m.media-amazon.com/images/I/51ZR2lB0Q1L.jpg",
    "highlights": "[\"Wi-Fi bulb, 2.4GHz only, no hub required per the listing\",\"Color changing, 1800K to 6500K white range as listed\",\"800 lumens maximum from 9 watts, listed as 60W equivalent\",\"Works with Alexa, Google Assistant and the AiDot app\",\"A19 shape with E26 base, indoor use, 120 volts\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "A Wi-Fi color-changing A19 LED bulb with an E26 base. It works with the AiDot app, Alexa and Google Assistant, and the listing says no hub is needed."
   },
   {
@@ -5989,7 +6037,7 @@
    "brand_id": 86,
    "image_url": "https://m.media-amazon.com/images/I/61ZYD5DAsbL.jpg",
    "highlights": "[\"Soft white 2700K LED, sold as a 75W-equivalent A19 bulb with E26 base\",\"Listed maximum output of 1100 lumens, dimmable\",\"Connects over Zigbee and Bluetooth; Hue Bridge adds automations per the brand\",\"Works with Amazon Alexa and Google Assistant voice control\",\"Listed operating life of 25,000 hours, Energy Star, 2-year manufacturer warranty\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "Dimmable soft white A19 LED smart bulb with an E26 base. Rated 1100 lumens at 2700K, it works over Zigbee and Bluetooth with Alexa and Google Assistant."
   },
   {
@@ -6006,7 +6054,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/61wXUxO7APL.jpg",
    "highlights": "[\"Kit of two HS210 Wi-Fi switches for 3-way or single pole circuits\",\"Control by Kasa app, Alexa, Google Assistant or IFTTT\",\"Needs neutral wiring and a 2.4 GHz Wi-Fi network, per the listing\",\"Rated 15 A, 120 volts, 1800 watts\",\"Timer, countdown and away-mode scheduling in the app\",\"UL specification, IP54 rating and a 2-year warranty\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "A two-switch Kasa kit that replaces a wall switch to control one light from two spots by app or voice. Needs neutral wiring and 2.4 GHz Wi-Fi."
   },
   {
@@ -6023,7 +6071,7 @@
    "brand_id": 75,
    "image_url": "https://m.media-amazon.com/images/I/61QWewnUl5L.jpg",
    "highlights": "[\"Dims existing bulbs, so no smart bulbs are needed\",\"Needs the Lutron Smart Hub (not included) for app and voice control\",\"Listed for up to 150W LED or 600W incandescent/halogen\",\"Works with Alexa, Apple Home, Google Assistant, Ring and Sonos\",\"Listed as needing no neutral wire\",\"Pico remote can add a wireless second switch (sold separately)\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "A Lutron Caseta dimmer that works with existing bulbs. It needs the Lutron Smart Hub, handles up to 150W LED or 600W incandescent, and needs no neutral wire."
   },
   {
@@ -6040,7 +6088,7 @@
    "brand_id": 76,
    "image_url": "https://m.media-amazon.com/images/I/611RPdwxdML.jpg",
    "highlights": "[\"Wi-Fi smart bulb, no hub required per the listing\",\"Works with Apple HomeKit, Alexa, Google Assistant and SmartThings\",\"Colour changing LED with 2700K to 6500K white range as listed\",\"9 watts, sold as a 60 watt incandescent equivalent\",\"A19 shape with E26 base, indoor use, 2 bulbs in the pack\",\"One year manufacturer warranty\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "A two-pack of Wi-Fi A19 E26 LED bulbs that change colour and work with Apple HomeKit, Alexa, Google Assistant and SmartThings. No hub is needed."
   },
   {
@@ -6057,7 +6105,7 @@
    "brand_id": 101,
    "image_url": "https://m.media-amazon.com/images/I/71gci2Lh99L.jpg",
    "highlights": "[\"Full-color A19 LED bulb with a 5000K daylight white option\",\"Matter support over 2.4GHz Wi-Fi only\",\"Listed for Alexa, Google Assistant, Apple HomeKit and SmartThings\",\"9 watts, 800 lumens, listed as a 60-watt equivalent\",\"E26 base, indoor use, 2-year manufacturer warranty\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "A 9-watt, 800-lumen A19 Wi-Fi bulb with full color and Matter support, listed to work with Alexa, Google Assistant, Apple HomeKit and SmartThings."
   },
   {
@@ -6074,7 +6122,7 @@
    "brand_id": 128,
    "image_url": "https://m.media-amazon.com/images/I/71cgdbHZguL.jpg",
    "highlights": "[\"Two A19 LED bulbs with E26 base, listed for indoor use\",\"Color-changing and dimmable, 2700 Kelvin, CRI 90\",\"Controlled by app, remote or voice via Alexa, Google, Siri\",\"2.4GHz Wi-Fi connection; listing says no hub is needed\",\"8.8 watts at 120 volts, listed as a 60 watt equivalent\",\"2 year manufacturer warranty listed\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "Two A19 E26 Wi-Fi color LED bulbs, 8.8 W (60 W equivalent), controlled by app, remote or voice. Listed as needing no hub. Indoor use."
   },
   {
@@ -6091,7 +6139,7 @@
    "brand_id": 4,
    "image_url": "https://m.media-amazon.com/images/I/71BxHSSwAyL.jpg",
    "highlights": "[\"Single-pole (1-way) wall dimmer for 120 V circuits\",\"Alexa voice control; works with Amazon Echo devices\",\"Wi-Fi connection on 2.4 GHz; listing says no hub needed\",\"Neutral wire required for installation\",\"Listed at 160 watts and 4 A, ETL specification, IP20 rating\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "A single-pole Wi-Fi dimmer switch for 120 V wall boxes. It adds Alexa voice control and routines, needs a neutral wire and 2.4 GHz Wi-Fi, and uses no hub."
   },
   {
@@ -6108,7 +6156,7 @@
    "brand_id": 110,
    "image_url": "https://m.media-amazon.com/images/I/61xQEwiCAUL.jpg",
    "highlights": "[\"Two single-pole smart dimmer switches with Matter and Wi-Fi\",\"Listed for up to 150 W dimmable LED or 300 W incandescent/halogen at 120 V\",\"Works with Apple Home, Alexa, Google Home and SmartThings\",\"Control by app, touch or voice, with schedules, timers and Away Mode\",\"Neutral wire and a wall box at least 2 inches deep required\",\"Includes two wall plates, wire nuts and screws\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "A two-pack of single-pole Matter and Wi-Fi smart dimmer switches for compatible LED lights, with app, touch and voice control. Neutral wire required."
   },
   {
@@ -6125,7 +6173,7 @@
    "brand_id": 110,
    "image_url": "https://m.media-amazon.com/images/I/6172ICKagjL.jpg",
    "highlights": "[\"Matter and Wi-Fi smart toggle switch for 1-way, 3-way and 4-way circuits\",\"Rated 15 A at 120 volts, with a stated 600 watts\",\"Needs a neutral wire and 2.4GHz Wi-Fi for setup, per the listing\",\"Works with Alexa, Apple HomeKit, Google Home and SmartThings\",\"Schedules, Away Mode and energy monitoring in the Tapo app\",\"Lists RoHS and UL; wall plate, wire nuts and screws included\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "A Matter and Wi-Fi smart toggle switch for 1-way, 3-way and 4-way circuits. It needs a neutral wire and 2.4GHz Wi-Fi, and it is rated 600 W at 120 V."
   },
   {
@@ -6142,7 +6190,7 @@
    "brand_id": 132,
    "image_url": "https://m.media-amazon.com/images/I/41Acjm55s8L.jpg",
    "highlights": "[\"Double Wi-Fi wall switch for 120 volt lighting; neutral wire required\",\"Controlled through the Smart Life app on Android and iOS\",\"Listed as compatible with Alexa and Google Home\",\"Rated 10 A and 1100 watts; on/off only, no dimming\",\"Timers: 7-day schedules and countdown options, per the listing\",\"IP54 protection rating; ETL and FCC listed\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "A two-gang Wi-Fi wall switch for 120 V lighting, controlled by the Smart Life app, Alexa or Google Home. It needs a neutral wire and is on/off only."
   },
   {
@@ -6159,7 +6207,7 @@
    "brand_id": 38,
    "image_url": "https://m.media-amazon.com/images/I/61puBk8AZpL.jpg",
    "highlights": "[\"Three-pack of Wi-Fi smart dimmer switches for 1-way circuits\",\"Control by app, touch or voice with Alexa and Google Assistant\",\"Neutral wire required; 2.4GHz Wi-Fi only, no hub needed\",\"Max loads: 150W LED, 150W CFL, 450W incandescent at 120V\",\"Listed as meeting FCC and UL; not for use with smart bulbs\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "A three-pack of Wi-Fi dimmer switches for 1-way circuits. Control by app, touch or voice with Alexa and Google; neutral wire and 2.4GHz Wi-Fi needed."
   },
   {
@@ -6176,7 +6224,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/71x6BFvFRkL.jpg",
    "highlights": "[\"Two rolls of 16.4ft, 32.8ft total, with 300 LEDs\",\"RGB colour with scene modes and music sync\",\"Control by Govee Home app, Alexa, Google Assistant or button\",\"Connects over Wi-Fi and Bluetooth\",\"Corded power, rated 24 volts and 36 watts\",\"Indoor use only; not water resistant\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "Indoor Wi-Fi and Bluetooth LED strip kit with two 16.4ft rolls. Controls via the Govee Home app, Alexa or Google Assistant, with music sync and scene modes."
   },
   {
@@ -6193,7 +6241,7 @@
    "brand_id": 59,
    "image_url": "https://m.media-amazon.com/images/I/81dzdxAV32L.jpg",
    "highlights": "[\"200 ft total, supplied as two 100 ft rolls\",\"Bluetooth app control plus an included remote\",\"Color changing with music, microphone, scene and timer modes\",\"Corded electric, 24 volts, 36 watts\",\"Indoor use only; not water resistant\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "Two 100 ft rolls of indoor RGB LED strip with a Bluetooth app, remote, music sync and timer. Plug-in powered and not water resistant."
   },
   {
@@ -6210,7 +6258,7 @@
    "brand_id": 68,
    "image_url": "https://m.media-amazon.com/images/I/61KwGf1AfBL.jpg",
    "highlights": "[\"Wi-Fi smart rocker switch for lighting on 120 V circuits\",\"Connectivity listed: Bluetooth, Matter and Wi-Fi\",\"Works on 1-way and 3-way circuits, rated 15 A and 1500 W\",\"Schedules and remote control through the My Leviton app\",\"Meets CSA, UL, FCC and Title 24; 1-year limited warranty\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "A 15 A Wi-Fi rocker switch for 120 V lighting that works on 1-way and 3-way circuits, with Bluetooth, Matter and app, schedule and voice control."
   },
   {
@@ -6227,7 +6275,7 @@
    "brand_id": 80,
    "image_url": "https://m.media-amazon.com/images/I/51dKsDos9QL.jpg",
    "highlights": "[\"Three-gang touch switch for wall mounting\",\"No neutral wire needed, per the listing\",\"Works with Amazon Alexa and Google Assistant\",\"Listed as 2.4 GHz Wi-Fi only, no hub required\",\"Timer and countdown schedules via the Smart Life app\",\"Listed rating: 2 A, 110 volts, IP54\"]",
-   "category_id": 18,
+   "category_id": 125,
    "description": "A three-gang Wi-Fi touch light switch that needs no neutral wire. It works with Alexa and Google Assistant, and the listing says no hub is required."
   },
   {
@@ -6244,7 +6292,7 @@
    "brand_id": 21,
    "image_url": "https://m.media-amazon.com/images/I/81tiO2ThMvL.jpg",
    "highlights": "[\"400 feet in total, sold as four 100-foot rolls\",\"Bluetooth app control plus an IR remote\",\"16 million colors and 23 dynamic modes, per the listing\",\"Built-in microphone for music sync, per the listing\",\"Indoor use only; not water resistant\",\"One-year manufacturer warranty\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "Four 100-foot rolls of indoor Bluetooth LED strip, 400 feet in total, with app control, an IR remote, music sync and timers. Not water resistant."
   },
   {
@@ -6261,7 +6309,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/714XsCCVg2L.jpg",
    "highlights": "[\"RGBIC strip: each segment can show a different colour at once\",\"7.8 ft long, sold for 40-50 inch TVs, with 72 light sources\",\"Wi-Fi (2.4 GHz) and Bluetooth control through the Govee Home app\",\"Works with Alexa and Google Assistant voice control\",\"77 scene modes and music sync; does not capture colours from the TV\",\"Mains adapter included; 24 V DC, 12 W; indoor use only\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 7.8 ft RGBIC LED strip for the back of 40-50 inch TVs, with Wi-Fi, Bluetooth, app and voice control, music sync and 77 scene modes."
   },
   {
@@ -6278,7 +6326,7 @@
    "brand_id": 54,
    "image_url": "https://m.media-amazon.com/images/I/81uzpAojUNL.jpg",
    "highlights": "[\"50 ft indoor LED strip with 240 light sources\",\"Controls: app, included remote, or voice\",\"Works with Alexa and Google Assistant\",\"16 million colors with built-in music sync\",\"Corded electric, 12 W at 24 V\",\"Not water resistant, so indoor use only\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 50 ft indoor Wi-Fi LED strip with 16 million colors, music sync, a remote and app control. Works with Alexa and Google Assistant."
   },
   {
@@ -6295,7 +6343,7 @@
    "brand_id": 88,
    "image_url": "https://m.media-amazon.com/images/I/819ywfeltIL.jpg",
    "highlights": "[\"25 feet of indoor RGB LED strip lighting\",\"44-key infrared remote, listed range about 3 meters\",\"20 colours and 14 modes, including flash, fade and jump\",\"8 brightness levels\",\"Self-adhesive backing for smooth, dry, flat surfaces\",\"Corded electric, listed at 5 watts; not water resistant\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 25-foot indoor RGB LED strip with a 44-key infrared remote, self-adhesive backing, 8 brightness levels and 14 lighting modes. Not water resistant."
   },
   {
@@ -6329,7 +6377,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/61-eB48t8ZL.jpg",
    "highlights": "[\"Two 16.4ft rolls, 32.8ft in total\",\"Wi-Fi control via app, Alexa or Google Assistant\",\"Needs 2.4 GHz Wi-Fi\",\"Trimmable, with 3M adhesive backing\",\"Indoor use only, not water resistant\",\"Listed 2 year manufacturer warranty\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "Indoor Wi-Fi LED light strip in two 16.4ft rolls (32.8ft total). Trimmable, multicolor, controlled by app, remote or voice. 2.4 GHz Wi-Fi only."
   },
   {
@@ -6346,7 +6394,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/71N1ACuZ00L.jpg",
    "highlights": "[\"16.4 ft (5 m) indoor LED strip with 150 LEDs\",\"RGBIC with 50 colour zones and 16 million colours listed\",\"Wi-Fi control via app, remote or voice\",\"Works with Alexa, Google Assistant and SmartThings per the listing\",\"IP44-rated PU coating, trimmable, 3M adhesive backing\",\"Corded power, 12 V, 10 W, two-year manufacturer warranty\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 16.4 ft (5 m) indoor Wi-Fi LED strip with RGBIC colour zones, app, voice and remote control, plus a trimmable, adhesive-backed design."
   },
   {
@@ -6363,7 +6411,7 @@
    "brand_id": 67,
    "image_url": "https://m.media-amazon.com/images/I/71vaGi+NHJL.jpg",
    "highlights": "[\"16.4ft strip with 150 LEDs, listed as multicolour and dimmable\",\"Wi-Fi and Bluetooth, controlled through the Lepro app\",\"AI lighting designer, music sync and per-segment colour editing\",\"Works with Amazon Alexa voice control; no remote included\",\"Indoor use only; cannot be cut to length\",\"12 watts at 24V DC, with a one-year manufacturer warranty\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 16.4ft indoor LED strip with Wi-Fi and Bluetooth, app control with an AI lighting designer, music sync and per-segment colours. It cannot be cut."
   },
   {
@@ -6397,7 +6445,7 @@
    "brand_id": 114,
    "image_url": "https://m.media-amazon.com/images/I/71L0vG1Ff+L.jpg",
    "highlights": "[\"50-foot linear LED strip sold as a single pack\",\"Wi-Fi connection with app control via the Surplife app\",\"Multicolor, with segmented colour effects per the listing\",\"Music sync, voice control and touch control listed\",\"Corded electric, 24V/2A design; indoor use only, not water resistant\",\"One-year manufacturer warranty\"]",
-   "category_id": 18,
+   "category_id": 126,
    "description": "A 50-foot indoor Wi-Fi LED strip with multicolor effects, app control, voice control and music sync. Plug-in powered and not water resistant."
   },
   {
@@ -8301,7 +8349,7 @@
    "brand_id": 84,
    "image_url": "https://m.media-amazon.com/images/I/61xTbWwj5vL.jpg",
    "highlights": "[\"Pack of four A19 LED bulbs with E26 base\",\"Matter over 2.4GHz Wi-Fi; 5GHz is not supported\",\"Works with Alexa, Apple Home, Google Home and SmartThings\",\"800 lumens at 9W, listed as a 60W equivalent\",\"16 million colors, CRI 90, 25,000 hour listed life\",\"Indoor use only; 1 year manufacturer warranty\"]",
-   "category_id": 18,
+   "category_id": 127,
    "description": "Four A19 E26 Wi-Fi LED bulbs with Matter support, 16 million colors, 800 lumens and 9W draw. Works with Alexa, Apple Home, Google Home and SmartThings."
   },
   {

@@ -276,6 +276,9 @@ Put these in `scripts/` and run them in the deploy, so the SEO contract can't si
 > parent (smart-bulbs-2, smart-light-switches-3, smart-light-strips-5 -> smart-lighting-1; smart-air-conditioners-15,
 > smart-humidifiers-17, smart-dehumidifiers-18 -> smart-appliances1718384391-7618), via `categoryRedirects` in
 > src/config/productCategories.ts. The §6.3 typo is fixed (title only; slug unchanged). The rest of §6 is still open.
+>
+> **Changed 1 Jan 2027:** `smart-bulbs-2`, `smart-light-switches-3` and `smart-light-strips-5` are live pages again, under
+> `smart-lighting-1`, and hold all its products. Their redirects are gone.
 
 > **Applied 1 Jan 2027:** 26 category pages became 20. smart-plugs1718959205-7265 and smart-outlets -> smart-plugs-4;
 > indoor-cameras-69 -> indoor-cameras; smart-surveillance-cameras -> outdoor-cameras; smart-alarms-11 ->
