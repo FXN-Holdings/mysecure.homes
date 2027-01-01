@@ -182,7 +182,7 @@ The container is `--container-site` (90rem) with side margins of 1.25rem on phon
 
 Each page except a product page starts with `PageSky`: breadcrumb, title and first lines, with an optional scene on the right 46% from 1024px and below the text on smaller screens. The white wall follows.
 
-An article opens with its cover across the full site width, half on the sky and half on the wall. From 768px the title stands on the cover's empty left side, white or ink as `cover-focus.json` says; on phones, and always with a photo cover, it stands above. Below come the first lines and the byline, on the same two columns as the article and its sidebar.
+An article opens with its cover across the full site width, half on a paler sky and half on the wall. From 768px the title and description stand on the cover's empty left side, white or ink as `cover-focus.json` says, over a 30% veil of the opposite tone that ends before the products; on phones, and always with a photo cover, they stand above. The byline follows in one row.
 
 A product page has no background of its own: no sky and no filled panels, only hairlines. From 1024px the prices and stores stand in a right column (21rem, 24rem from 1280px) and stay in view while the left side scrolls; on phones they follow the photo. From 1280px each section has its heading in a 12rem column beside the text. The questions close the Description section. After the specifications come "Buy from" (every store, cheapest first, each price with its date) and then the price history.
 

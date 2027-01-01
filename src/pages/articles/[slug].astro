@@ -187,15 +187,18 @@ const tocFiltered = toc.filter(
   <main id="content" class="min-h-screen">
     <article>
       {/* ── The opening: the cover hangs across the full site width, half on the sky and half on the
-          wall, with the title on its empty left side (above it on phones). Then the first lines and
-          the byline, on the same two columns as the article and its sidebar. ── */}
+          wall, with the title and description on its empty left side (above it on phones). The byline
+          follows in one row. ── */}
       <header class="article-fg-header">
         <div class="article-fg-sky page-sky">
           <Breadcrumbs class="article-fg-crumbs" items={[{ title: "Home", href: "/" }, { title: data.category, href: categoryHref }, { title: data.title }]} />
 
           <div class="mx-auto max-w-site px-5 pt-5 sm:px-6 lg:px-10">
             <div class="article-fg-panel" data-title-on={data.cover.heading ? cardLockup(post).tone : undefined}>
-              <h1 class="article-fg-title" data-title-size={coverTitleSize}>{data.title}</h1>
+              <div class="article-fg-words">
+                <h1 class="article-fg-title" data-title-size={coverTitleSize}>{data.title}</h1>
+                <p class="article-fg-dek">{data.excerpt}</p>
+              </div>
               <figure class="article-fg-cover-figure">
               <Image
                 src={data.cover.src} data-cover-heading={data.cover.heading ? "" : undefined} position={data.cover.heading ? "right" : undefined}
@@ -221,7 +224,6 @@ const tocFiltered = toc.filter(
         </div>
 
         <div class="article-fg-intro mx-auto max-w-site px-5 sm:px-6 lg:px-10">
-          <p class="article-fg-dek">{data.excerpt}</p>
           <div class="article-fg-meta">
             <div class="article-fg-meta-left relative flex min-w-0">
               <span class="article-fg-avatar" aria-hidden="true">
@@ -231,14 +233,10 @@ const tocFiltered = toc.filter(
                 <p class="article-fg-author-name">{data.author.name}</p>
                 <p class="article-fg-meta-line">
                   <time datetime={data.date.toISOString()}>{formatDate(data.date, "long")}</time>
-                </p>
-                {modified.getTime() - data.date.getTime() > 864e5 && (
-                  <p class="article-fg-meta-line">
+                  {modified.getTime() - data.date.getTime() > 864e5 && (
                     <time datetime={modified.toISOString()}>Updated {formatDate(modified, "long")}</time>
-                  </p>
-                )}
-                <p class="article-fg-meta-line">
-                  {readMinutes} min read <span aria-hidden="true">·</span>{" "}
+                  )}
+                  <span>{readMinutes} min read</span>
                   <a href={categoryHref} class="article-fg-category">{data.category}</a>
                 </p>
               </div>
@@ -247,7 +245,7 @@ const tocFiltered = toc.filter(
                 class="absolute inset-0"
                 ><span class="sr-only">About {data.author.name}</span></a>
             </div>
-            <div class="ms-auto">
+            <div class="ms-auto shrink-0">
               <ShareButton />
             </div>
           </div>
@@ -855,6 +853,10 @@ const tocFiltered = toc.filter(
 
   /* The sky stops behind the cover, so the picture hangs over its edge onto the wall. */
   .article-fg-sky {
+    /* By day a paler sky than on the other pages, so the cover carries the colour. */
+    --sky-left: light-dark(#d3e5f7, #0a3173);
+    --sky: light-dark(#dcebf9, #10408b);
+    --sky-right: light-dark(#e4f0fb, #134793);
     --hang: 3.5rem;
     padding-bottom: 0;
     background-repeat: no-repeat;
@@ -903,19 +905,15 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-dek {
-    max-width: 44rem;
-    margin: 0;
-    color: var(--heading);
-    font-size: clamp(1.1875rem, 1.08rem + 0.5vw, 1.5rem);
-    line-height: 1.4;
-    letter-spacing: -0.01em;
+    max-width: 38rem;
+    margin: 1rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.5;
     text-wrap: pretty;
   }
 
   .article-fg-intro {
-    display: grid;
-    gap: 1.5rem;
-    padding-top: 1.75rem;
+    padding-top: 1.5rem;
   }
 
   .article-fg-meta {
@@ -951,6 +949,9 @@ const tocFiltered = toc.filter(
   }
 
   .article-fg-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.25rem;
     margin-top: 0.2rem;
     font-size: 0.9375rem;
     color: var(--muted-foreground);
@@ -1002,44 +1003,60 @@ const tocFiltered = toc.filter(
       margin: 0;
     }
 
-    .article-fg-panel[data-title-on] .article-fg-title {
-      z-index: 1;
-      width: 49%;
-      padding-left: 4.5%;
-      font-size: clamp(2rem, 4.9cqi, 4.25rem);
+    .article-fg-panel[data-title-on] .article-fg-cover-figure,
+    .article-fg-panel[data-title-on] .article-fg-cover-img {
+      height: 100%;
     }
 
-    .article-fg-panel[data-title-on] .article-fg-title[data-title-size="lg"] {
+    .article-fg-words {
+      position: relative;
+    }
+
+    .article-fg-panel[data-title-on] .article-fg-words {
+      z-index: 1;
+      width: 47%;
+      padding: 1.5rem 0 1.5rem 4.5%;
+    }
+
+    .article-fg-panel[data-title-on] .article-fg-title {
       font-size: clamp(1.75rem, 4.3cqi, 3.75rem);
     }
 
+    .article-fg-panel[data-title-on] .article-fg-title[data-title-size="lg"] {
+      font-size: clamp(1.5rem, 3.9cqi, 3.375rem);
+    }
+
     .article-fg-panel[data-title-on] .article-fg-title[data-title-size="xl"] {
-      font-size: clamp(1.625rem, 3.7cqi, 3.25rem);
+      font-size: clamp(1.375rem, 3.4cqi, 3rem);
     }
 
-    /* The ink that reads on this cover, in both modes: the picture does not change with them. */
-    .article-fg-panel[data-title-on="dark"] .article-fg-title {
-      color: #fff;
+    .article-fg-panel[data-title-on] .article-fg-dek {
+      margin-top: clamp(0.75rem, 1.6cqi, 1.375rem);
+      font-size: clamp(0.9375rem, 1.45cqi, 1.25rem);
+      line-height: 1.45;
     }
 
-    .article-fg-panel[data-title-on="light"] .article-fg-title {
-      color: oklch(0.2 0.035 257);
+    /* The ink that reads on this cover, in both modes: the picture does not change with them. A
+       veil of the opposite tone ends before the products and keeps the small text above 4.5:1. */
+    .article-fg-panel[data-title-on] .article-fg-cover-figure::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(90deg, rgb(var(--veil) / 0.3) 30%, rgb(var(--veil) / 0.25) 40%, rgb(var(--veil) / 0.1) 51%, transparent 62%);
     }
-  }
 
-  @media (min-width: 1024px) {
-    /* The article's own two columns, so the byline stands over the sidebar. */
-    .article-fg-intro {
-      grid-template-columns: minmax(0, 1fr) 19rem;
-      gap: 5rem;
-      align-items: start;
-      padding-top: 2.5rem;
+    .article-fg-panel[data-title-on="dark"] {
+      --cover-ink: #fff;
+      --veil: 0 0 0;
     }
-  }
 
-  @media (min-width: 1280px) {
-    .article-fg-intro {
-      grid-template-columns: minmax(0, 1fr) 21rem;
+    .article-fg-panel[data-title-on="light"] {
+      --cover-ink: oklch(0.2 0.035 257);
+      --veil: 255 255 255;
+    }
+
+    .article-fg-panel[data-title-on] :is(.article-fg-title, .article-fg-dek) {
+      color: var(--cover-ink);
     }
   }
 
