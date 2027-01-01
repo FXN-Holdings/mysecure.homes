@@ -17115,6 +17115,414 @@
    "original_price": null,
    "affiliate_url": "https://www.bhphotovideo.com/c/product/1655499-REG/tp_link_kp115_kasa_smart_wifi.html",
    "in_stock": 1
+  },
+  {
+   "product_id": 322,
+   "retailer": "Division 7 Supply",
+   "price": 578,
+   "original_price": null,
+   "affiliate_url": "https://d7supply.com/products/hd55-1nnml00?variant=48340591345885",
+   "in_stock": 1
+  },
+  {
+   "product_id": 322,
+   "retailer": "AlorairCrawlspace",
+   "price": 517.68,
+   "original_price": null,
+   "affiliate_url": "https://aloraircrawlspace.com/products/alorair-wi-fi-113-ppd-crawlspace-dehumidifier-sentinel-hd55-blue-wifi-size-for-1200-sq-ft?variant=51731030442289",
+   "in_stock": 1
+  },
+  {
+   "product_id": 322,
+   "retailer": "AlorAir",
+   "price": 517.68,
+   "original_price": null,
+   "affiliate_url": "https://www.alorair.com/product-details/alorair-sentinel-hd55-blue-wifi",
+   "in_stock": 1
+  },
+  {
+   "product_id": 403,
+   "retailer": "Macy's",
+   "price": 89.99,
+   "original_price": null,
+   "affiliate_url": "https://www.macys.com/shop/product/amazon-echo-dot-max-smart-home-hub-eero-built-in-smart-speaker?ID=29898994",
+   "in_stock": 1
+  },
+  {
+   "product_id": 403,
+   "retailer": "Best Buy",
+   "price": 104.95,
+   "original_price": null,
+   "affiliate_url": "https://www.bestbuy.com/product/amazon-echo-dot-max-2025-alexa-speaker-w-room-filling-sound-and-built-in-smart-home-hub-designed-for-alexa-graphite/J39TLS9KPV/sku/13416281",
+   "in_stock": 1
+  },
+  {
+   "product_id": 403,
+   "retailer": "NFM",
+   "price": 119.99,
+   "original_price": null,
+   "affiliate_url": "https://www.nfm.com/amazon-echo-dot-max-smart-speaker-in-graphite-69178192/69178192.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 403,
+   "retailer": "PC Richard & Son",
+   "price": 119.99,
+   "original_price": null,
+   "affiliate_url": "https://www.pcrichard.com/amazon-echo-dot-max-newest-model-alexa-speaker-with-room-filling-sound-and-built-in-smart-home-hub-designed-for-alexa-graphite/B0D6SX8VLQ.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 412,
+   "retailer": "Target",
+   "price": 99.99,
+   "original_price": null,
+   "affiliate_url": "https://www.target.com/p/amazon-echo-show-8-2025-glacier-white/-/A-94772761",
+   "in_stock": 1
+  },
+  {
+   "product_id": 315,
+   "retailer": "DREO",
+   "price": 49.99,
+   "original_price": null,
+   "affiliate_url": "https://www.dreo.com/products/smart-humidifier-hm306-3l?variant=45031548354722",
+   "in_stock": 1
+  },
+  {
+   "product_id": 414,
+   "retailer": "Govee",
+   "price": 11.99,
+   "original_price": null,
+   "affiliate_url": "https://us.govee.com/products/goveelife-smart-wireless-motion-sensor?variant=45351537082553",
+   "in_stock": 1
+  },
+  {
+   "product_id": 354,
+   "retailer": "Seeed Studio",
+   "price": 198.9,
+   "original_price": null,
+   "affiliate_url": "https://www.seeedstudio.com/Home-Assistant-Green-p-5792.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 359,
+   "retailer": "Ring",
+   "price": 29.98,
+   "original_price": null,
+   "affiliate_url": "https://ring.com/products/2-pack-alarm-window-door-contact-sensor-v2/color/white",
+   "in_stock": 1
+  },
+  {
+   "product_id": 359,
+   "retailer": "PC Richard & Son",
+   "price": 29.97,
+   "original_price": null,
+   "affiliate_url": "https://www.pcrichard.com/ring-alarm-contact-sensor-2nd-gen-2-pack-white/4SD2SZ-0EN0.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 359,
+   "retailer": "4TEC Direct",
+   "price": 39.98,
+   "original_price": null,
+   "affiliate_url": "https://www.4tecdirect.com/ring-contact-sensor-2-pack.aspx",
+   "in_stock": 1
+  },
+  {
+   "product_id": 359,
+   "retailer": "OnTech",
+   "price": 39.99,
+   "original_price": null,
+   "affiliate_url": "https://www.ontechsmartservices.com/products/ring-alarm-contact-sensor-2-pack-2nd-gen-hdspcl?variant=39333092065344",
+   "in_stock": 1
+  },
+  {
+   "product_id": 418,
+   "retailer": "Ring",
+   "price": 59.99,
+   "original_price": null,
+   "affiliate_url": "https://ring.com/products/indoor-cam-plus/color/black/power/plug-in/multipack/1-pack",
+   "in_stock": 1
+  },
+  {
+   "product_id": 390,
+   "retailer": "Ring",
+   "price": 59.99,
+   "original_price": null,
+   "affiliate_url": "https://ring.com/products/pan-tilt-indoor-cam-residential/color/white/power/plug-in/multipack/1-pack",
+   "in_stock": 1
+  },
+  {
+   "product_id": 390,
+   "retailer": "Abt Electronics & Appliances",
+   "price": 45.63,
+   "original_price": null,
+   "affiliate_url": "https://www.abt.com/Ring-Pan-Tilt-Plug-In-Security-Camera-in-White-B0CG2VS5FD/p/207405.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 390,
+   "retailer": "Best Buy",
+   "price": 59.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bestbuy.com/product/ring-pan-tilt-indoor-security-cam-360-horizontal-pan-coverage-live-view-two-way-talk-and-hd-video-white/J39HW662WQ/sku/10926583",
+   "in_stock": 1
+  },
+  {
+   "product_id": 390,
+   "retailer": "NFM",
+   "price": 59.99,
+   "original_price": null,
+   "affiliate_url": "https://www.nfm.com/ring-pan-tilt-indoor-cam-in-white-67341123/67341123.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 390,
+   "retailer": "Electronic Express",
+   "price": 59.99,
+   "original_price": null,
+   "affiliate_url": "https://www.electronicexpress.com/catalog/569091/ring-ringpantiltw-pan-tilt-indoor-wired-1080p-surveillance-camera-white",
+   "in_stock": 1
+  },
+  {
+   "product_id": 390,
+   "retailer": "BrandsMart USA",
+   "price": 59.99,
+   "original_price": null,
+   "affiliate_url": "https://www.brandsmartusa.com/products/electronics-smart-home-and-security-security-cameras-b0cg2vs5fd",
+   "in_stock": 1
+  },
+  {
+   "product_id": 390,
+   "retailer": "Micro Center",
+   "price": 59.99,
+   "original_price": null,
+   "affiliate_url": "https://www.microcenter.com/product/681784/Pan-Tilt_Cam_-_White;_Indoor;_1080p_Resolution;_WiFi_Connectivity;_AC_Powered",
+   "in_stock": 1
+  },
+  {
+   "product_id": 390,
+   "retailer": "Tractor Supply",
+   "price": 66.59,
+   "original_price": null,
+   "affiliate_url": "https://www.tractorsupply.com/tsc/product/ring-pan-tilt-indoor-cam-6177632",
+   "in_stock": 1
+  },
+  {
+   "product_id": 230,
+   "retailer": "CompSource",
+   "price": 213.94,
+   "original_price": null,
+   "affiliate_url": "https://www.compsource.com/buy/B086Q54K53/Ring-6268/Video-Doorbell-Pro-2/",
+   "in_stock": 1
+  },
+  {
+   "product_id": 230,
+   "retailer": "DJDeals",
+   "price": 229.95,
+   "original_price": null,
+   "affiliate_url": "https://djdeals.com/ring-wired-doorbell-pro-1536p-2-4-5-ghz-hardwired-only-video-doorbell-pro-2-b086q54k53/",
+   "in_stock": 1
+  },
+  {
+   "product_id": 230,
+   "retailer": "UnbeatableSale",
+   "price": 226.35,
+   "original_price": null,
+   "affiliate_url": "https://www.unbeatablesale.com/ndstr1155.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 230,
+   "retailer": "4TEC Direct",
+   "price": 229.99,
+   "original_price": null,
+   "affiliate_url": "https://www.4tecdirect.com/ringb086q54k53.aspx",
+   "in_stock": 1
+  },
+  {
+   "product_id": 230,
+   "retailer": "Surveillance-Video.com",
+   "price": 239.98,
+   "original_price": null,
+   "affiliate_url": "https://www.surveillance-video.com/audio-b086q54k53.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 342,
+   "retailer": "Home Depot",
+   "price": 79.99,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/Ring-Wired-Doorbell-2K-Newest-Model-Retinal-2K-with-Wide-Angle-Video-up-to-6x-Enhanced-Zoom-and-2-Way-Talk-B0FJJ66YZ1/340840907",
+   "in_stock": 1
+  },
+  {
+   "product_id": 342,
+   "retailer": "Crutchfield",
+   "price": 79.99,
+   "original_price": null,
+   "affiliate_url": "https://www.crutchfield.com/I-rGPSc1O36/p_169RWDBELL/Ring-Wired-Doorbell-2nd-Gen.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 342,
+   "retailer": "Abt Electronics & Appliances",
+   "price": 79.99,
+   "original_price": null,
+   "affiliate_url": "https://www.abt.com/Ring-Wired-Doorbell-2K-2nd-Gen-in-Speckled-Gray-B0FJJ66YZ1/p/242704.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 342,
+   "retailer": "Zola",
+   "price": 79.99,
+   "original_price": null,
+   "affiliate_url": "https://www.zola.com/shop/product/ring_2nd_gen_wired_doorbell",
+   "in_stock": 1
+  },
+  {
+   "product_id": 342,
+   "retailer": "Kaybee Security",
+   "price": 94.99,
+   "original_price": null,
+   "affiliate_url": "https://kaybeesecurity.com/products/wired-doorbell-retinal-2k-with-wide-angle-video-up-to-6x-enhanced-zoom-b0fjj66yz1?variant=68328737308893",
+   "in_stock": 1
+  },
+  {
+   "product_id": 377,
+   "retailer": "Do it Best",
+   "price": 299.99,
+   "original_price": null,
+   "affiliate_url": "https://www.doitbest.com/product/249320/schlage-encode-century-satin-nickel-smart-wifi-deadbolt-249320/",
+   "in_stock": 1
+  },
+  {
+   "product_id": 377,
+   "retailer": "GoKeyless",
+   "price": 458.65,
+   "original_price": null,
+   "affiliate_url": "https://www.gokeyless.com/products/schlage-encode-be489wb-century?variant=45443013411124",
+   "in_stock": 1
+  },
+  {
+   "product_id": 343,
+   "retailer": "SONOFF",
+   "price": 16.5,
+   "original_price": null,
+   "affiliate_url": "https://sonoff.tech/en-us/products/sonoff-zigbee-motion-sensor-snzb-03p?variant=46151936737521",
+   "in_stock": 1
+  },
+  {
+   "product_id": 343,
+   "retailer": "Home Depot",
+   "price": 28.45,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/SONOFF-Zigbee-Motion-Sensor-for-Alert-System-and-Automations-Wireless-Motion-Detector-SNZB-03P/700042015",
+   "in_stock": 1
+  },
+  {
+   "product_id": 343,
+   "retailer": "openELAB",
+   "price": 15.15,
+   "original_price": null,
+   "affiliate_url": "https://openelab.com/products/sonoff-zigbee-motion-sensor-snzb-03p?variant=57125029773636",
+   "in_stock": 1
+  },
+  {
+   "product_id": 356,
+   "retailer": "ITEAD",
+   "price": 19.9,
+   "original_price": null,
+   "affiliate_url": "https://itead.cc/product/sonoff-zigbee-bridge-pro/",
+   "in_stock": 1
+  },
+  {
+   "product_id": 356,
+   "retailer": "Home Depot",
+   "price": 24.9,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/SONOFF-Zigbee-Bridge-Pro-Hub-ZigBee-3-0-Smart-Gateway-APP-Control-and-Multi-Device-Management-ZBBridge-P/700041940",
+   "in_stock": 1
+  },
+  {
+   "product_id": 356,
+   "retailer": "RobotShop.com",
+   "price": 25.94,
+   "original_price": null,
+   "affiliate_url": "https://www.robotshop.com/products/sonoff-zigbee-bridge-pro",
+   "in_stock": 1
+  },
+  {
+   "product_id": 356,
+   "retailer": "openELAB",
+   "price": 26.85,
+   "original_price": null,
+   "affiliate_url": "https://openelab.com/products/sonoff-zigbee-bridge-pro-zbbridge-p?variant=57131645010244",
+   "in_stock": 1
+  },
+  {
+   "product_id": 356,
+   "retailer": "Lowe's",
+   "price": 27.9,
+   "original_price": null,
+   "affiliate_url": "https://www.lowes.com/pd/SONOFF-Zigbee-Bridge-Pro-Hub-ZigBee-3-0-Smart-Gateway-APP-Control-and-Multi-Device-Management-Compatible-with-Zigbee-Devices/5019563997",
+   "in_stock": 1
+  },
+  {
+   "product_id": 357,
+   "retailer": "ITEAD",
+   "price": 19.9,
+   "original_price": null,
+   "affiliate_url": "https://itead.cc/product/sonoff-zigbee-3-0-usb-dongle-plus/",
+   "in_stock": 1
+  },
+  {
+   "product_id": 357,
+   "retailer": "SONOFF",
+   "price": 24.9,
+   "original_price": null,
+   "affiliate_url": "https://sonoff.tech/en-us/products/sonoff-zigbee-3-0-usb-dongle-plus-zbdongle-p?variant=46151932379377",
+   "in_stock": 1
+  },
+  {
+   "product_id": 357,
+   "retailer": "Lowe's",
+   "price": 26.9,
+   "original_price": null,
+   "affiliate_url": "https://www.lowes.com/pd/SONOFF-Zigbee-3-0-USB-Dongle-Plus-Gateway-Universal-Zigbee-USB-Gateway-with-Antenna-for-Home-Assistant-IoBroker-Wireless-Zigbee-3-0-USB-Adapter/5019563841",
+   "in_stock": 1
+  },
+  {
+   "product_id": 357,
+   "retailer": "Home Depot",
+   "price": 28.99,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/SONOFF-Zigbee-3-0-USB-Dongle-Plus-Gateway-with-Antenna-Universal-Zigbee-USB-Adapter-for-Home-Assistant-IoBroker-ZBDongle-P/700149492",
+   "in_stock": 1
+  },
+  {
+   "product_id": 272,
+   "retailer": "SwitchBot",
+   "price": 19.99,
+   "original_price": null,
+   "affiliate_url": "https://us.switch-bot.com/products/motion-sensor",
+   "in_stock": 1
+  },
+  {
+   "product_id": 378,
+   "retailer": "Veise",
+   "price": 99.99,
+   "original_price": null,
+   "affiliate_url": "https://iveise.com/products/keypad-deadbolt-lock-with-knobs-ks01c",
+   "in_stock": 1
+  },
+  {
+   "product_id": 364,
+   "retailer": "X-Sense",
+   "price": 269.99,
+   "original_price": null,
+   "affiliate_url": "https://www.x-sense.com/products/sc06-w-wireless-interconnected-smoke-and-co-alarm?variant=48285409476848",
+   "in_stock": 1
   }
  ],
  "direct_links": [
@@ -22857,6 +23265,363 @@
    "retailer": "B&H Photo-Video-Audio",
    "checked_at": "2027-01-01",
    "product_id": 143
+  },
+  {
+   "url": "https://d7supply.com/products/hd55-1nnml00?variant=48340591345885",
+   "price": 578,
+   "retailer": "Division 7 Supply",
+   "checked_at": "2027-01-01",
+   "product_id": 322
+  },
+  {
+   "url": "https://aloraircrawlspace.com/products/alorair-wi-fi-113-ppd-crawlspace-dehumidifier-sentinel-hd55-blue-wifi-size-for-1200-sq-ft?variant=51731030442289",
+   "price": 517.68,
+   "retailer": "AlorairCrawlspace",
+   "checked_at": "2027-01-01",
+   "product_id": 322
+  },
+  {
+   "url": "https://www.alorair.com/product-details/alorair-sentinel-hd55-blue-wifi",
+   "price": 517.68,
+   "retailer": "AlorAir",
+   "checked_at": "2027-01-01",
+   "product_id": 322
+  },
+  {
+   "url": "https://www.macys.com/shop/product/amazon-echo-dot-max-smart-home-hub-eero-built-in-smart-speaker?ID=29898994",
+   "price": 89.99,
+   "retailer": "Macy's",
+   "checked_at": "2027-01-01",
+   "product_id": 403
+  },
+  {
+   "url": "https://www.bestbuy.com/product/amazon-echo-dot-max-2025-alexa-speaker-w-room-filling-sound-and-built-in-smart-home-hub-designed-for-alexa-graphite/J39TLS9KPV/sku/13416281",
+   "price": 104.95,
+   "retailer": "Best Buy",
+   "checked_at": "2027-01-01",
+   "product_id": 403
+  },
+  {
+   "url": "https://www.nfm.com/amazon-echo-dot-max-smart-speaker-in-graphite-69178192/69178192.html",
+   "price": 119.99,
+   "retailer": "NFM",
+   "checked_at": "2027-01-01",
+   "product_id": 403
+  },
+  {
+   "url": "https://www.pcrichard.com/amazon-echo-dot-max-newest-model-alexa-speaker-with-room-filling-sound-and-built-in-smart-home-hub-designed-for-alexa-graphite/B0D6SX8VLQ.html",
+   "price": 119.99,
+   "retailer": "PC Richard & Son",
+   "checked_at": "2027-01-01",
+   "product_id": 403
+  },
+  {
+   "url": "https://www.target.com/p/amazon-echo-show-8-2025-glacier-white/-/A-94772761",
+   "price": 99.99,
+   "retailer": "Target",
+   "checked_at": "2027-01-01",
+   "product_id": 412
+  },
+  {
+   "url": "https://www.dreo.com/products/smart-humidifier-hm306-3l?variant=45031548354722",
+   "price": 49.99,
+   "retailer": "DREO",
+   "checked_at": "2027-01-01",
+   "product_id": 315
+  },
+  {
+   "url": "https://us.govee.com/products/goveelife-smart-wireless-motion-sensor?variant=45351537082553",
+   "price": 11.99,
+   "retailer": "Govee",
+   "checked_at": "2027-01-01",
+   "product_id": 414
+  },
+  {
+   "url": "https://www.seeedstudio.com/Home-Assistant-Green-p-5792.html",
+   "price": 198.9,
+   "retailer": "Seeed Studio",
+   "checked_at": "2027-01-01",
+   "product_id": 354
+  },
+  {
+   "url": "https://ring.com/products/2-pack-alarm-window-door-contact-sensor-v2/color/white",
+   "price": 29.98,
+   "retailer": "Ring",
+   "checked_at": "2027-01-01",
+   "product_id": 359
+  },
+  {
+   "url": "https://www.pcrichard.com/ring-alarm-contact-sensor-2nd-gen-2-pack-white/4SD2SZ-0EN0.html",
+   "price": 29.97,
+   "retailer": "PC Richard & Son",
+   "checked_at": "2027-01-01",
+   "product_id": 359
+  },
+  {
+   "url": "https://www.4tecdirect.com/ring-contact-sensor-2-pack.aspx",
+   "price": 39.98,
+   "retailer": "4TEC Direct",
+   "checked_at": "2027-01-01",
+   "product_id": 359
+  },
+  {
+   "url": "https://www.ontechsmartservices.com/products/ring-alarm-contact-sensor-2-pack-2nd-gen-hdspcl?variant=39333092065344",
+   "price": 39.99,
+   "retailer": "OnTech",
+   "checked_at": "2027-01-01",
+   "product_id": 359
+  },
+  {
+   "url": "https://ring.com/products/indoor-cam-plus/color/black/power/plug-in/multipack/1-pack",
+   "price": 59.99,
+   "retailer": "Ring",
+   "checked_at": "2027-01-01",
+   "product_id": 418
+  },
+  {
+   "url": "https://ring.com/products/pan-tilt-indoor-cam-residential/color/white/power/plug-in/multipack/1-pack",
+   "price": 59.99,
+   "retailer": "Ring",
+   "checked_at": "2027-01-01",
+   "product_id": 390
+  },
+  {
+   "url": "https://www.abt.com/Ring-Pan-Tilt-Plug-In-Security-Camera-in-White-B0CG2VS5FD/p/207405.html",
+   "price": 45.63,
+   "retailer": "Abt Electronics & Appliances",
+   "checked_at": "2027-01-01",
+   "product_id": 390
+  },
+  {
+   "url": "https://www.bestbuy.com/product/ring-pan-tilt-indoor-security-cam-360-horizontal-pan-coverage-live-view-two-way-talk-and-hd-video-white/J39HW662WQ/sku/10926583",
+   "price": 59.99,
+   "retailer": "Best Buy",
+   "checked_at": "2027-01-01",
+   "product_id": 390
+  },
+  {
+   "url": "https://www.nfm.com/ring-pan-tilt-indoor-cam-in-white-67341123/67341123.html",
+   "price": 59.99,
+   "retailer": "NFM",
+   "checked_at": "2027-01-01",
+   "product_id": 390
+  },
+  {
+   "url": "https://www.electronicexpress.com/catalog/569091/ring-ringpantiltw-pan-tilt-indoor-wired-1080p-surveillance-camera-white",
+   "price": 59.99,
+   "retailer": "Electronic Express",
+   "checked_at": "2027-01-01",
+   "product_id": 390
+  },
+  {
+   "url": "https://www.brandsmartusa.com/products/electronics-smart-home-and-security-security-cameras-b0cg2vs5fd",
+   "price": 59.99,
+   "retailer": "BrandsMart USA",
+   "checked_at": "2027-01-01",
+   "product_id": 390
+  },
+  {
+   "url": "https://www.microcenter.com/product/681784/Pan-Tilt_Cam_-_White;_Indoor;_1080p_Resolution;_WiFi_Connectivity;_AC_Powered",
+   "price": 59.99,
+   "retailer": "Micro Center",
+   "checked_at": "2027-01-01",
+   "product_id": 390
+  },
+  {
+   "url": "https://www.tractorsupply.com/tsc/product/ring-pan-tilt-indoor-cam-6177632",
+   "price": 66.59,
+   "retailer": "Tractor Supply",
+   "checked_at": "2027-01-01",
+   "product_id": 390
+  },
+  {
+   "url": "https://www.compsource.com/buy/B086Q54K53/Ring-6268/Video-Doorbell-Pro-2/",
+   "price": 213.94,
+   "retailer": "CompSource",
+   "checked_at": "2027-01-01",
+   "product_id": 230
+  },
+  {
+   "url": "https://djdeals.com/ring-wired-doorbell-pro-1536p-2-4-5-ghz-hardwired-only-video-doorbell-pro-2-b086q54k53/",
+   "price": 229.95,
+   "retailer": "DJDeals",
+   "checked_at": "2027-01-01",
+   "product_id": 230
+  },
+  {
+   "url": "https://www.unbeatablesale.com/ndstr1155.html",
+   "price": 226.35,
+   "retailer": "UnbeatableSale",
+   "checked_at": "2027-01-01",
+   "product_id": 230
+  },
+  {
+   "url": "https://www.4tecdirect.com/ringb086q54k53.aspx",
+   "price": 229.99,
+   "retailer": "4TEC Direct",
+   "checked_at": "2027-01-01",
+   "product_id": 230
+  },
+  {
+   "url": "https://www.surveillance-video.com/audio-b086q54k53.html",
+   "price": 239.98,
+   "retailer": "Surveillance-Video.com",
+   "checked_at": "2027-01-01",
+   "product_id": 230
+  },
+  {
+   "url": "https://www.homedepot.com/p/Ring-Wired-Doorbell-2K-Newest-Model-Retinal-2K-with-Wide-Angle-Video-up-to-6x-Enhanced-Zoom-and-2-Way-Talk-B0FJJ66YZ1/340840907",
+   "price": 79.99,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 342
+  },
+  {
+   "url": "https://www.crutchfield.com/I-rGPSc1O36/p_169RWDBELL/Ring-Wired-Doorbell-2nd-Gen.html",
+   "price": 79.99,
+   "retailer": "Crutchfield",
+   "checked_at": "2027-01-01",
+   "product_id": 342
+  },
+  {
+   "url": "https://www.abt.com/Ring-Wired-Doorbell-2K-2nd-Gen-in-Speckled-Gray-B0FJJ66YZ1/p/242704.html",
+   "price": 79.99,
+   "retailer": "Abt Electronics & Appliances",
+   "checked_at": "2027-01-01",
+   "product_id": 342
+  },
+  {
+   "url": "https://www.zola.com/shop/product/ring_2nd_gen_wired_doorbell",
+   "price": 79.99,
+   "retailer": "Zola",
+   "checked_at": "2027-01-01",
+   "product_id": 342
+  },
+  {
+   "url": "https://kaybeesecurity.com/products/wired-doorbell-retinal-2k-with-wide-angle-video-up-to-6x-enhanced-zoom-b0fjj66yz1?variant=68328737308893",
+   "price": 94.99,
+   "retailer": "Kaybee Security",
+   "checked_at": "2027-01-01",
+   "product_id": 342
+  },
+  {
+   "url": "https://www.doitbest.com/product/249320/schlage-encode-century-satin-nickel-smart-wifi-deadbolt-249320/",
+   "price": 299.99,
+   "retailer": "Do it Best",
+   "checked_at": "2027-01-01",
+   "product_id": 377
+  },
+  {
+   "url": "https://www.gokeyless.com/products/schlage-encode-be489wb-century?variant=45443013411124",
+   "price": 458.65,
+   "retailer": "GoKeyless",
+   "checked_at": "2027-01-01",
+   "product_id": 377
+  },
+  {
+   "url": "https://sonoff.tech/en-us/products/sonoff-zigbee-motion-sensor-snzb-03p?variant=46151936737521",
+   "price": 16.5,
+   "retailer": "SONOFF",
+   "checked_at": "2027-01-01",
+   "product_id": 343
+  },
+  {
+   "url": "https://www.homedepot.com/p/SONOFF-Zigbee-Motion-Sensor-for-Alert-System-and-Automations-Wireless-Motion-Detector-SNZB-03P/700042015",
+   "price": 28.45,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 343
+  },
+  {
+   "url": "https://openelab.com/products/sonoff-zigbee-motion-sensor-snzb-03p?variant=57125029773636",
+   "price": 15.15,
+   "retailer": "openELAB",
+   "checked_at": "2027-01-01",
+   "product_id": 343
+  },
+  {
+   "url": "https://itead.cc/product/sonoff-zigbee-bridge-pro/",
+   "price": 19.9,
+   "retailer": "ITEAD",
+   "checked_at": "2027-01-01",
+   "product_id": 356
+  },
+  {
+   "url": "https://www.homedepot.com/p/SONOFF-Zigbee-Bridge-Pro-Hub-ZigBee-3-0-Smart-Gateway-APP-Control-and-Multi-Device-Management-ZBBridge-P/700041940",
+   "price": 24.9,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 356
+  },
+  {
+   "url": "https://www.robotshop.com/products/sonoff-zigbee-bridge-pro",
+   "price": 25.94,
+   "retailer": "RobotShop.com",
+   "checked_at": "2027-01-01",
+   "product_id": 356
+  },
+  {
+   "url": "https://openelab.com/products/sonoff-zigbee-bridge-pro-zbbridge-p?variant=57131645010244",
+   "price": 26.85,
+   "retailer": "openELAB",
+   "checked_at": "2027-01-01",
+   "product_id": 356
+  },
+  {
+   "url": "https://www.lowes.com/pd/SONOFF-Zigbee-Bridge-Pro-Hub-ZigBee-3-0-Smart-Gateway-APP-Control-and-Multi-Device-Management-Compatible-with-Zigbee-Devices/5019563997",
+   "price": 27.9,
+   "retailer": "Lowe's",
+   "checked_at": "2027-01-01",
+   "product_id": 356
+  },
+  {
+   "url": "https://itead.cc/product/sonoff-zigbee-3-0-usb-dongle-plus/",
+   "price": 19.9,
+   "retailer": "ITEAD",
+   "checked_at": "2027-01-01",
+   "product_id": 357
+  },
+  {
+   "url": "https://sonoff.tech/en-us/products/sonoff-zigbee-3-0-usb-dongle-plus-zbdongle-p?variant=46151932379377",
+   "price": 24.9,
+   "retailer": "SONOFF",
+   "checked_at": "2027-01-01",
+   "product_id": 357
+  },
+  {
+   "url": "https://www.lowes.com/pd/SONOFF-Zigbee-3-0-USB-Dongle-Plus-Gateway-Universal-Zigbee-USB-Gateway-with-Antenna-for-Home-Assistant-IoBroker-Wireless-Zigbee-3-0-USB-Adapter/5019563841",
+   "price": 26.9,
+   "retailer": "Lowe's",
+   "checked_at": "2027-01-01",
+   "product_id": 357
+  },
+  {
+   "url": "https://www.homedepot.com/p/SONOFF-Zigbee-3-0-USB-Dongle-Plus-Gateway-with-Antenna-Universal-Zigbee-USB-Adapter-for-Home-Assistant-IoBroker-ZBDongle-P/700149492",
+   "price": 28.99,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 357
+  },
+  {
+   "url": "https://us.switch-bot.com/products/motion-sensor",
+   "price": 19.99,
+   "retailer": "SwitchBot",
+   "checked_at": "2027-01-01",
+   "product_id": 272
+  },
+  {
+   "url": "https://iveise.com/products/keypad-deadbolt-lock-with-knobs-ks01c",
+   "price": 99.99,
+   "retailer": "Veise",
+   "checked_at": "2027-01-01",
+   "product_id": 378
+  },
+  {
+   "url": "https://www.x-sense.com/products/sc06-w-wireless-interconnected-smoke-and-co-alarm?variant=48285409476848",
+   "price": 269.99,
+   "retailer": "X-Sense",
+   "checked_at": "2027-01-01",
+   "product_id": 364
   }
  ]
 }
