@@ -67,7 +67,7 @@ Done on 94.23.205.188: both vhosts are enabled, the certificate covers `mysecure
 `curl -sI https://mysecure.homes/about` answers 200 with no `X-Robots-Tag`. DNS is now Cloudflare-proxied rather than
 unproxied A records at FreshStore, so the origin address is not public.
 
-Still outstanding: resubmit `/sitemap.xml` in Search Console for the main domain.
+Still outstanding: resubmit `/sitemap.xml` in Search Console for the main domain. Since 1 Jan 2027 it lists one sitemap per kind of page (articles, products, categories, brands, pages; `chunks` in `astro.config.mjs`), and `/sitemap-0.xml` redirects to it.
 
 ---
 

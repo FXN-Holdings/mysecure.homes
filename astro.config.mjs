@@ -4,7 +4,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { unified } from "@astrojs/markdown-remark";
 import rehypeSlug from "rehype-slug";
-import { readFileSync, readdirSync } from "node:fs";
+import { copyFileSync, readFileSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { siteConfig } from "./src/config/site.ts";
 import { authorProfiles } from "./src/config/authors.ts";
@@ -21,10 +21,14 @@ import node from "@astrojs/node";
 const articleLastmod = new Map();
 for (const dir of readdirSync(new URL("./src/content/posts/", import.meta.url))) {
   try {
-    const iso = execFileSync("git", ["log", "-1", "--format=%cI", "--", `src/content/posts/${dir}`], {
-      cwd: new URL(".", import.meta.url),
-      encoding: "utf8",
-    }).trim();
+    const iso = execFileSync(
+      "git",
+      ["log", "-1", "--format=%cI", "--", `src/content/posts/${dir}`],
+      {
+        cwd: new URL(".", import.meta.url),
+        encoding: "utf8",
+      },
+    ).trim();
     if (iso) articleLastmod.set(dir, iso);
   } catch {
     // Not a git checkout: leave lastmod out.
@@ -61,7 +65,9 @@ const categoryIds = new Map(catalog.product_categories.map((c) => [c.slug, c.id]
 /** @param {string} slug @returns {number} */
 const productsBelow = (slug) =>
   catalog.products.filter((p) => p.category_id === categoryIds.get(slug)).length +
-  productCategories.filter((c) => c.parentSlug === slug).reduce((sum, c) => sum + productsBelow(c.slug), 0);
+  productCategories
+    .filter((c) => c.parentSlug === slug)
+    .reduce((sum, c) => sum + productsBelow(c.slug), 0);
 /** @param {string} path @param {number} count */
 const laterPages = (path, count) =>
   Array.from({ length: Math.max(0, Math.ceil(count / 20) - 1) }, (_, i) => `${path}?page=${i + 2}`);
@@ -72,6 +78,22 @@ const pagedLists = [
     laterPages(`/brands/${b.slug}`, catalog.products.filter((p) => p.brand_id === b.id).length),
   ),
 ];
+
+// One sitemap file per kind of page (sitemap-articles-0.xml and so on). Everything else goes in sitemap-pages-0.xml.
+/** @param {RegExp} path */
+const pagesUnder = (path) => (/** @type {import("@astrojs/sitemap").SitemapItem} */ item) =>
+  path.test(new URL(item.url).pathname) ? item : undefined;
+
+// Search Console knows the old site's sitemap address, /sitemap.xml, and the footer links to it. It is a copy of
+// the index that robots.txt names, /sitemap-index.xml.
+/** @type {import("astro").AstroIntegration} */
+const sitemapAtOldAddress = {
+  name: "sitemap-at-old-address",
+  hooks: {
+    "astro:build:done": ({ dir }) =>
+      copyFileSync(new URL("sitemap-index.xml", dir), new URL("sitemap.xml", dir)),
+  },
+};
 
 export default defineConfig({
   site: siteConfig.siteUrl,
@@ -99,7 +121,15 @@ export default defineConfig({
         if (lastmod) item.lastmod = lastmod;
         return item;
       },
+      chunks: {
+        // Article pages only: the numbered pages of the article list (/articles/2) stay with the other pages.
+        articles: pagesUnder(/^\/articles\/(?!\d+$)/),
+        products: pagesUnder(/^\/products\//),
+        categories: pagesUnder(/^\/(?:categories|article-category)(?:\/|$)/),
+        brands: pagesUnder(/^\/brands(?:\/|$)/),
+      },
     }),
+    sitemapAtOldAddress,
   ],
 
   image: { endpoint: { route: "/_image", entrypoint: "./src/lib/image-endpoint.ts" } },
@@ -121,27 +151,43 @@ export default defineConfig({
   // nginx ends HTTPS and forwards the host and protocol. Trusting them for our own hosts lets Astro see the
   // real origin, which its cross-site check on form posts (the contact form) compares against.
   security: {
-    allowedDomains: ["mysecure.homes", "www.mysecure.homes", "dev.mysecure.homes"].map((hostname) => ({
-      hostname,
-      protocol: "https",
-    })),
+    allowedDomains: ["mysecure.homes", "www.mysecure.homes", "dev.mysecure.homes"].map(
+      (hostname) => ({
+        hostname,
+        protocol: "https",
+      }),
+    ),
   },
   // deploy.sh builds into dist-new and swaps it in.
   outDir: process.env.OUT_DIR || "./dist",
   redirects: {
     // Categories folded into their parent (10 Dec 2026, CONTENT-AND-TAXONOMY-PLAN.md §6): permanent.
     ...Object.fromEntries(
-      Object.entries(categoryRedirects).map(([from, to]) => [`/categories/${from}`, { status: 301, destination: `/categories/${to}` }]),
+      Object.entries(categoryRedirects).map(([from, to]) => [
+        `/categories/${from}`,
+        { status: 301, destination: `/categories/${to}` },
+      ]),
     ),
     // The theme built every author page twice; links and structured data use /authors/<slug>.
     ...Object.fromEntries(
-      Object.keys(authorProfiles).map((slug) => [`/author/${slug}`, { status: 301, destination: `/authors/${slug}` }]),
+      Object.keys(authorProfiles).map((slug) => [
+        `/author/${slug}`,
+        { status: 301, destination: `/authors/${slug}` },
+      ]),
     ),
     // Taken off the site 17 Dec 2026: a recalled air conditioner (its brand page carries the recall notice), and the
     // MEGAFEIS padlock, the brand's only product, for its published security flaws.
-    "/products/midea-u-shaped-smart-inverter-window-ac": { status: 301, destination: "/brands/midea" },
-    "/products/smart-fingerprint-bluetooth-padlock-water-resistant-blue": { status: 301, destination: "/categories/biometric-locks" },
+    "/products/midea-u-shaped-smart-inverter-window-ac": {
+      status: 301,
+      destination: "/brands/midea",
+    },
+    "/products/smart-fingerprint-bluetooth-padlock-water-resistant-blue": {
+      status: 301,
+      destination: "/categories/biometric-locks",
+    },
     "/brands/megafeis": { status: 301, destination: "/categories/biometric-locks" },
+    // The single sitemap file before it was split by kind of page (1 Jan 2027).
+    "/sitemap-0.xml": { status: 301, destination: "/sitemap.xml" },
     "/new-home": { status: 301, destination: "/" },
     "/newsletter": "/",
     "/special-offers": "/",
