@@ -1840,12 +1840,6 @@ body:has(.page-sky) .site-topbar:not(.is-detached):not(:has(.mega-group.is-open)
   text-wrap: balance;
 }
 
-.page-sky h1.product-title {
-  font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.5rem);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
 .page-sky .button-quiet,
 .page-sky .ph-btn:not(.is-primary),
 .page-sky .pill {
@@ -1853,15 +1847,9 @@ body:has(.page-sky) .site-topbar:not(.is-detached):not(:has(.mega-group.is-open)
   color: var(--sky-ink);
 }
 
-/* On the white box itself the pale pill is back. */
-.page-sky .buy-box .pill {
-  background: var(--muted);
-}
-
 .page-sky .button-quiet:hover,
 .page-sky .ph-btn:not(.is-primary):hover,
-.page-sky .pill:hover,
-.page-sky .buy-box :is(.pill:hover, a:hover .pill) {
+.page-sky .pill:hover {
   background: light-dark(#0d1f3c, #ffe3b0);
   color: light-dark(#fff, #0d1f3c);
 }
@@ -2082,4 +2070,235 @@ main input[type="checkbox"]:checked {
   border-color: var(--brand);
   background-color: var(--brand);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.5 3.5L13 4.5'/%3E%3C/svg%3E");
+}
+
+/* ── Product page: the plain wall, no sky and no filled panels (products/[slug].astro) ── */
+.product-page {
+  display: grid;
+  gap: 2rem;
+}
+
+/* Grid children may not grow past the page with a long name or the scrolling index. */
+.product-page > * {
+  min-width: 0;
+}
+
+.product-title {
+  max-width: 22ch;
+  color: var(--heading);
+  font-size: clamp(2.125rem, 1.5rem + 2.4vw, 3.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.product-title.is-long {
+  max-width: 34ch;
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.375rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.product-photo {
+  aspect-ratio: 1;
+  max-height: min(36rem, 75svh);
+  width: 100%;
+}
+
+@media (max-width: 79.99rem) {
+  .product-photo.is-empty {
+    aspect-ratio: 3;
+  }
+}
+
+.product-heading {
+  color: var(--heading);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.product-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.product-facts > div {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+/* The index holds on to the header, and moves up with it when the header slides away. */
+.product-index {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 10;
+  display: flex;
+  gap: 1.75rem;
+  margin-inline: calc(-1 * var(--pad));
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+  padding-inline: var(--pad);
+  scrollbar-width: none;
+  transition: top 260ms var(--ease-out);
+}
+
+body:has(.site-topbar.is-hidden:not(:focus-within)) .product-index {
+  top: 0;
+}
+
+.product-section {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: 2.5rem;
+  scroll-margin-top: calc(var(--header-height) + 3rem);
+}
+
+.product-section > * {
+  min-width: 0;
+}
+
+.product-section + .product-section {
+  border-top: 1px solid var(--border);
+}
+
+.product-prose {
+  max-width: 65ch;
+  font-size: var(--text-body);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.product-prose > * + * {
+  margin-top: 1rem;
+}
+
+.product-prose h3 {
+  margin-top: 2rem;
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.product-prose h3 + * {
+  margin-top: 0.5rem;
+}
+
+.product-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.product-prose li + li {
+  margin-top: 0.375rem;
+}
+
+.product-spec {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-block: 0.75rem;
+}
+
+.product-spec dt {
+  color: var(--muted-foreground);
+}
+
+.product-spec dd {
+  color: var(--heading);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.product-more > dl {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.product-more summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .product-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .product-page {
+    grid-template:
+      "head buy" auto
+      "photo buy" auto
+      "highlights buy" auto
+      "body buy" 1fr
+      / minmax(0, 1fr) 21rem;
+    gap: 2rem 3rem;
+  }
+
+  .product-head {
+    grid-area: head;
+  }
+
+  .product-photo {
+    grid-area: photo;
+  }
+
+  .product-buy {
+    grid-area: buy;
+  }
+
+  .product-highlights {
+    grid-area: highlights;
+  }
+
+  .product-body {
+    grid-area: body;
+  }
+
+  .product-index {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+/* The stores follow the reader where the whole box fits under the header. */
+@media (min-width: 64rem) and (min-height: 42rem) {
+  .product-buy-box {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+  }
+}
+
+@media (min-width: 80rem) {
+  .product-page {
+    grid-template:
+      "head head buy" auto
+      "photo highlights buy" auto
+      "body body buy" 1fr
+      / minmax(0, 1.05fr) minmax(0, 1fr) 24rem;
+    gap: 2.5rem 4rem;
+  }
+
+  .product-highlights {
+    align-self: center;
+  }
+
+  /* Headings in their own column, text at a comfortable width beside them. */
+  .product-section {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 3rem;
+    padding-block: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-index {
+    transition: none;
+  }
 }

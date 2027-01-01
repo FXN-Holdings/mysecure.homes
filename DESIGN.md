@@ -111,12 +111,12 @@ components:
 
 The whole site is one house. In light mode it stands in daylight: blue sky, white wall, orange-red front door. In dark mode it is the same house after dark, with the porch light and windows lit. The mode switch changes the time of day, never the place or the layout.
 
-The home page walks around that house in six numbered stops: door, locks, windows, yard, rooms, whole home. Every other page opens in the same sky and then becomes a plain wall, where reading and comparing prices come first.
+The home page walks around that house in six numbered stops: door, locks, windows, yard, rooms, whole home. Every other page opens in the same sky and then becomes a plain wall, where reading and comparing prices come first. A product page is the plain wall from top to bottom.
 
 **Key Characteristics:**
 
 - Two complete modes, each with its own pictures
-- Every page opens in the sky, under a transparent header
+- Every page except a product page opens in the sky, under a transparent header
 - Blue numbers for places in an order, door red for the one main action
 - Round controls, square pictures and panels
 - One typeface, large tight headings, few lines
@@ -165,9 +165,9 @@ Every shared colour is a token in `src/styles/global.css`, written as a `light-d
 
 - **Display** (700, clamp 2.75rem to 6rem, 0.93, -0.04em): The home page H1. The footer statement is nearly as large.
 - **Home Headline** (700, clamp 2.25rem to 4.5rem, 0.98): The home page's section headings.
-- **Page Title** (700, clamp 2.5rem to 4.5rem, 0.98, -0.035em): Every H1 in the sky. Long article titles step down to 3.25rem; product titles to 2.5rem (`.product-title`).
+- **Page Title** (700, clamp 2.5rem to 4.5rem, 0.98, -0.035em): Every H1 in the sky. Long article titles step down to 3.25rem; product titles sit on the wall, up to 3.5rem, or 2.375rem when longer than 60 characters (`.product-title`).
 - **Headline** (700, `--text-h2`, 1.05, -0.035em; `.section-title`): Main section headings on every page except articles and legal pages.
-- **Title** (700, `--text-2xl`): Headings in narrow columns and category buying advice.
+- **Title** (700, `--text-2xl`): Headings in narrow columns, product page sections (`.product-heading`) and category buying advice.
 - **Body** (400, 1rem or `--text-body`, 1.5 to 1.7): Openings are capped at about 38rem, running text at 65 characters.
 
 ### Named Rules
@@ -180,7 +180,9 @@ Every shared colour is a token in `src/styles/global.css`, written as a `light-d
 
 The container is `--container-site` (90rem) with side margins of 1.25rem on phones, 1.5rem from 640px and 2.5rem from 1024px. Full-width sections pad themselves with `--edge`, so their content lines up with the header.
 
-Each page starts with `PageSky`: breadcrumb, title and first lines, with an optional scene on the right 46% from 1024px and below the text on smaller screens. Articles put their cover in that place. The white wall follows.
+Each page except a product page starts with `PageSky`: breadcrumb, title and first lines, with an optional scene on the right 46% from 1024px and below the text on smaller screens. Articles put their cover in that place. The white wall follows.
+
+A product page has no background of its own: no sky and no filled panels, only hairlines. From 1024px the prices and stores stand in a right column (21rem, 24rem from 1280px) and stay in view while the left side scrolls; on phones they follow the photo. From 1280px each section has its heading in a 12rem column beside the text.
 
 Product grids have two columns on phones and four on desktop, so products come early. On phones the brand filter starts closed, page numbers shorten, and topic rows scroll sideways to both screen edges.
 

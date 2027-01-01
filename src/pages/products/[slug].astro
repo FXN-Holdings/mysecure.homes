@@ -1,5 +1,4 @@
 ---
-import PageSky from "@/components/PageSky.astro";
 import type { MarkdownInstance } from "astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { productImage, productSrcset } from "@/lib/product-image";
@@ -310,15 +309,11 @@ const breadcrumbCategories = productCategory
   : product.category_name && product.category_slug
     ? [{ title: product.category_name, href: `/products/category/${product.category_slug}` }]
     : [];
-// Highlights tiles: two rows of four at most. The block is left out when there is only one.
 const category = breadcrumbCategories.at(-1);
-const tiles = [
-  ...keySpecs(specs, 6).map(([label, value]) => ({ label, value, href: "#specifications" })),
-  ...(product.brand_name
-    ? [{ label: "Brand", value: product.brand_name, href: `/brands/${product.brand_slug}` }]
-    : []),
-  ...(category ? [{ label: "Category", value: category.title, href: category.href }] : []),
-];
+// The line of key facts under the photo: two rows of three at most, left out when there is only one.
+const facts = keySpecs(specs, 6);
+// Long lists open with the first rows; a few left over are not worth a button.
+const firstSpecs = specs.length > 15 ? 12 : specs.length;
 const references = (
   [
     ["Brand", product.brand_name],
@@ -390,95 +385,120 @@ const productSchema = {
   <SiteHeader posts={allPosts} />
 
   <main id="content" class="min-h-screen">
-    <PageSky>
     <Breadcrumbs
       items={[{ title: "Home", href: "/" }, ...breadcrumbCategories, { title: product.title }]}
     />
 
-    <!-- Photo, short description and stores: image | details | buy box -->
-    <div
-      class="mx-auto grid max-w-site gap-8 px-5 py-8 sm:px-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-10 lg:px-10"
-    >
-      <div
-        class="flex aspect-[4/3] items-center justify-center rounded-lg bg-white p-6 lg:aspect-square lg:max-h-[38rem] lg:w-full lg:p-10"
-      >
+    <!-- The page sits on the plain wall. On desktop the stores keep to the right column and stay in
+         view while the product is read on the left; on phones they come straight after the photo. -->
+    <div class="product-page mx-auto max-w-site px-5 pt-6 pb-8 sm:px-6 lg:px-10 lg:pt-8 lg:pb-10">
+      <header class="product-head">
+        <h1 class:list={["product-title", product.title.length > 60 && "is-long"]}>
+          {editorial?.title ?? product.title}
+          {!editorial && searchTitle === product.title && title.length > 52 && " overview"}
+        </h1>
+        {
+          (product.brand_name || category) && (
+            <p class="mt-3 flex flex-wrap gap-x-2 text-muted-foreground">
+              {product.brand_name && (
+                <a
+                  href={`/brands/${product.brand_slug}`}
+                  class="font-semibold text-primary! underline-offset-4 hover:underline"
+                >
+                  {product.brand_name}
+                </a>
+              )}
+              {product.brand_name && category && <span aria-hidden="true">·</span>}
+              {category && (
+                <a
+                  href={category.href}
+                  class="font-semibold text-primary! underline-offset-4 hover:underline"
+                >
+                  {category.title}
+                </a>
+              )}
+            </p>
+          )
+        }
+      </header>
+
+      <div class:list={["product-photo", !product.image_url && "is-empty"]}>
         {
           product.image_url ? (
             <img
               src={productImage(product.image_url, 1200)}
               srcset={productSrcset(product.image_url, [500, 800, 1200])}
-              sizes="(min-width: 1024px) 500px, 90vw"
+              sizes="(min-width: 1280px) 460px, (min-width: 1024px) 560px, 90vw"
               alt={product.title}
               width="1200"
               height="1200"
-              class="h-full w-full object-contain"
+              class="h-full w-full bg-white object-contain"
               loading="eager"
               fetchpriority="high"
             />
           ) : (
-            <p class="text-sm text-neutral-600">No photo yet</p>
+            <p class="grid h-full place-items-center border border-border text-muted-foreground">
+              No photo yet
+            </p>
           )
         }
       </div>
 
-      <div data-product-details class="lg:py-4">
-        {
-          product.brand_name && (
-            <a
-              href={`/brands/${product.brand_slug}`}
-              class="font-semibold text-primary! hover:underline"
-            >
-              {product.brand_name}
-            </a>
-          )
-        }
-        <h1
-          class="product-title mt-1"
-        >
-          {editorial?.title ?? product.title}
-          {!editorial && searchTitle === product.title && title.length > 52 && " overview"}
-        </h1>
-        {
-          highlights.length > 0 && (
-            <ul class="mt-4 list-disc space-y-2 pl-5 leading-snug text-muted-foreground marker:text-primary">
-              {highlights.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          )
-        }
-      </div>
-
-      <div
-        class="buy-box bg-surface lg:self-start"
-      >
-        {
-          main ? (
-            <div>
-              <div class="px-5 pt-5">
+      <section class="product-buy" aria-label="Prices and stores">
+        <div class="product-buy-box border border-border p-5 sm:p-6">
+          {
+            main ? (
+              <>
                 {main.price != null && (
-                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span class="text-4xl font-bold tabular-nums tracking-tight">
+                  <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span class="text-[2.75rem] leading-none font-bold tracking-tight text-heading tabular-nums">
                       {usd(main.price)}
                     </span>
                     {savingsPct && (
                       <span class="flex items-center gap-2">
-                        <s class="text-base tabular-nums text-muted-foreground">{usd(main.was!)}</s>
-                        <span class="round bg-signal px-2.5 py-0.5 text-sm font-bold text-white">
-                          -{savingsPct}%
-                        </span>
+                        <s class="text-muted-foreground tabular-nums">{usd(main.was!)}</s>
+                        <span class="font-bold text-signal-ink">-{savingsPct}%</span>
                       </span>
                     )}
-                  </div>
+                  </p>
                 )}
-                <p class="mt-1 text-xs! text-muted-foreground">
+                <p class:list={["text-muted-foreground", main.price != null && "mt-2 text-sm!"]}>
                   {main.price == null
                     ? "No confirmed price. Check it at the store."
                     : `at ${main.retailer}${stores.length > 1 ? ` · ${stores.length} retailers compared` : ""}`}
                 </p>
-              </div>
-              <div class="px-5 pt-4">
-                <ul class="divide-y divide-border">
+                <div class="mt-5">
+                  <a
+                  href={main.url}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored"
+                  class:list={[
+                    "button-primary w-full gap-2 min-h-13",
+                    { norewrite: main.norewrite },
+                  ]}
+                >
+                  {main.price != null
+                    ? `Buy at ${main.retailer}`
+                    : main.direct
+                      ? `Check price at ${main.retailer}`
+                      : `Search ${main.retailer}`}
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+                </div>
+                <div class="mt-6">
+                  <ul class="divide-y divide-border border-y border-border">
                   {topStores.map((store) => (
                     <li>
                       <a
@@ -517,205 +537,140 @@ const productSchema = {
                     </li>
                   ))}
                 </ul>
+                </div>
                 {moreStores.length > 0 && (
                   <a
                     href="#more-stores"
-                    class="mt-2 mb-4 inline-block text-sm font-semibold text-primary! hover:underline"
+                    class="mt-1 inline-flex min-h-11 items-center font-semibold text-primary! underline-offset-4 hover:underline"
                   >
                     +{moreStores.length} more {moreStores.length === 1 ? "store" : "stores"}
                   </a>
                 )}
-              </div>
-              <div class="px-5 pt-4 pb-5">
-                <a
-                  href={main.url}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  class:list={[
-                    "button-primary w-full gap-2 min-h-13",
-                    { norewrite: main.norewrite },
-                  ]}
-                >
-                  {main.price != null
-                    ? `Buy at ${main.retailer}`
-                    : main.direct
-                      ? `Check price at ${main.retailer}`
-                      : `Search ${main.retailer}`}
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="16"
-                    height="16"
-                    aria-hidden="true"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </a>
-                <p class="mt-3 text-xs! leading-relaxed text-muted-foreground">
+                <p class="mt-4 text-sm! leading-relaxed text-muted-foreground">
                   We may earn a commission from links on{" "}
-                  <a href="/terms" class="text-primary hover:underline">
+                  <a href="/terms" class="text-primary! underline underline-offset-2">
                     this page
                   </a>
                   , at no extra cost to you.
                   {priceUpdated && (
                     <>
-                      {" · "}Updated <time datetime={main.updated}>{priceUpdated}</time>.
+                      {" "}Updated <time datetime={main.updated}>{priceUpdated}</time>.
                     </>
                   )}
                 </p>
-              </div>
-            </div>
-          ) : (
-            <div class="p-6">
+              </>
+            ) : (
               <p class="text-muted-foreground">
                 No store has this product right now.{" "}
                 <a href="/all-products" class="text-primary! hover:underline">
                   Browse other products
                 </a>
               </p>
-            </div>
-          )
-        }
-      </div>
-    </div>
-    </PageSky>
+            )
+          }
+        </div>
+      </section>
 
-    <!-- Details. Plain stacked sections with a sticky index, so the page reads
-         and navigates the same with or without JavaScript. -->
-    <div class="mx-auto max-w-site px-5 pt-2 pb-20 sm:px-6 lg:pt-14 lg:px-10">
-      <nav
-        aria-label="Product details"
-        class="sticky top-[var(--header-height)] z-10 -mx-5 mb-10 flex gap-6 overflow-x-auto border-b border-border bg-background px-5 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:hidden"
-      >
-        {
-          tabs.map((tab) => (
-            <a
-              href={`#${tab.id}`}
-              class="story-link shrink-0 py-3 text-sm font-semibold whitespace-nowrap text-muted-foreground"
-            >
-              {tab.label}
-            </a>
-          ))
-        }
-      </nav>
-
-      <!-- The right column is as wide as the price box above: its 0.95 of 3.15fr, after two 2.5rem gaps. -->
-      <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_calc((100%-5rem)*0.95/3.15)] lg:gap-x-10">
-        <!-- Highlights has its own row, so Popular products starts level with Description. -->
-        {
-          tiles.length > 1 && (
-            <section
-              aria-labelledby="heading-highlights"
-              class="mb-14 lg:col-start-1"
-            >
-              <h2
-                id="heading-highlights"
-                class="mb-4 font-display section-title"
-              >
-                Highlights
-              </h2>
-              <ul role="list" class="grid grid-cols-2 gap-3 xl:grid-cols-4">
-                {tiles.map((tile) => (
-                  <li>
-                    <a
-                      href={tile.href}
-                      class="group flex h-full items-center justify-between gap-2 bg-muted px-4 py-3.5"
-                    >
-                      <span class="min-w-0">
-                        <span class="block text-sm text-muted-foreground">{tile.label}</span>
-                        <span class="mt-0.5 block leading-snug font-bold break-words text-heading group-hover:underline">
-                          {tile.value}
-                        </span>
-                      </span>
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="16"
-                        height="16"
-                        aria-hidden="true"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="shrink-0 text-muted-foreground"
-                      >
-                        <path d="M9 18l6-6-6-6" />
-                      </svg>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
-
-        <div class="space-y-14 lg:col-start-1">
-          <section
-            id="description"
-            aria-labelledby="heading-description"
-            class="scroll-mt-[calc(var(--header-height)+1.5rem)]"
-          >
-            <h2
-              id="heading-description"
-              class="mb-4 font-display section-title"
-            >
-              Description
+      {
+        highlights.length > 0 && (
+          <section class="product-highlights" aria-labelledby="heading-highlights">
+            <h2 id="heading-highlights" class="product-heading">
+              Highlights
             </h2>
-            <div
-              class="space-y-4 text-pretty leading-relaxed [&_h3]:text-lg [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-5"
-            >
-              {GuideContent ? <GuideContent /> : <Fragment set:html={product.content ?? product.description ?? ""} />}
-            </div>
+            <ul class="mt-4 list-disc space-y-3 pl-5 leading-snug marker:text-primary">
+              {highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
           </section>
+        )
+      }
 
-          <section
-            id="specifications"
-            aria-labelledby="heading-specifications"
-            class="scroll-mt-[calc(var(--header-height)+1.5rem)] border-t border-border pt-10"
-          >
-            <h2
-              id="heading-specifications"
-              class="mb-4 font-display section-title"
-            >
-              Specifications
-            </h2>
-            {
-              specs.length > 0 ? (
-                <dl class="gap-14 lg:columns-2">
-                  {specs.map(([name, value]) => (
-                    <div class="grid break-inside-avoid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 border-b border-border py-3">
-                      <dt class="text-muted-foreground">{name}</dt>
-                      <dd class="break-words font-medium">{value}</dd>
+      <!-- Plain stacked sections with a sticky index, so the page reads and navigates the same with or
+           without JavaScript. -->
+      <div class="product-body">
+        {
+          facts.length > 1 && (
+            <dl class="product-facts">
+              {facts.map(([label, value]) => (
+                <div>
+                  <dt class="text-sm text-muted-foreground">{label}</dt>
+                  <dd class="mt-0.5 leading-snug font-bold break-words text-heading">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+
+        <nav aria-label="Product details" class="product-index">
+          {
+            tabs.map((tab) => (
+              <a
+                href={`#${tab.id}`}
+                class="story-link shrink-0 py-3 font-semibold whitespace-nowrap text-muted-foreground"
+              >
+                {tab.label}
+              </a>
+            ))
+          }
+        </nav>
+
+        <section id="description" aria-labelledby="heading-description" class="product-section">
+          <h2 id="heading-description" class="product-heading">Description</h2>
+          <div class="product-prose">
+            {GuideContent ? <GuideContent /> : <Fragment set:html={product.content ?? product.description ?? ""} />}
+          </div>
+        </section>
+
+        <section id="specifications" aria-labelledby="heading-specifications" class="product-section">
+          <h2 id="heading-specifications" class="product-heading">Specifications</h2>
+          {
+            specs.length > 0 ? (
+              <div>
+                <dl class="border-t border-border">
+                  {specs.slice(0, firstSpecs).map(([name, value]) => (
+                    <div class="product-spec">
+                      <dt>{name}</dt>
+                      <dd>{value}</dd>
                     </div>
                   ))}
                 </dl>
-              ) : (
-                <p class="max-w-[65ch] leading-relaxed text-muted-foreground">
-                  We have no confirmed specifications for this product yet. The store page lists the
-                  maker's own.
-                </p>
-              )
-            }
-          </section>
+                {specs.length > firstSpecs && (
+                  <details class="product-more group">
+                    <summary class="pill mt-5 cursor-pointer list-none marker:content-none">
+                      <span class="group-open:hidden">Show all {specs.length} specifications</span>
+                      <span class="hidden group-open:inline">Show fewer specifications</span>
+                    </summary>
+                    <dl>
+                      {specs.slice(firstSpecs).map(([name, value]) => (
+                        <div class="product-spec">
+                          <dt>{name}</dt>
+                          <dd>{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </details>
+                )}
+              </div>
+            ) : (
+              <p class="max-w-[65ch] leading-relaxed text-muted-foreground">
+                We have no confirmed specifications for this product yet. The store page lists the
+                maker's own.
+              </p>
+            )
+          }
+        </section>
 
-          {
-            faqs.length > 0 && (
-              <section
-                id="faq"
-                aria-labelledby="heading-faq"
-                class="scroll-mt-[calc(var(--header-height)+1.5rem)] border-t border-border pt-10"
-              >
-                <h2 id="heading-faq" class="mb-5 font-display section-title">
-                  Frequently Asked Questions
-                </h2>
-                <div class="divide-y divide-border border-b border-border">
+        {
+          faqs.length > 0 && (
+            <section id="faq" aria-labelledby="heading-faq" class="product-section">
+              <h2 id="heading-faq" class="product-heading">
+                Frequently Asked Questions
+              </h2>
+              <div class="divide-y divide-border border-y border-border">
                   {faqs.map(([question, answer]) => (
                     <details class="group">
-                      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold marker:content-none">
+                      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold marker:content-none">
                         {question}
                         <svg
                           viewBox="0 0 24 24"
@@ -732,38 +687,27 @@ const productSchema = {
                           <path d="M12 5v14M5 12h14" />
                         </svg>
                       </summary>
-                      <p class="pb-4 text-pretty leading-relaxed text-muted-foreground">{answer}</p>
+                      <p class="max-w-[65ch] pb-5 text-pretty leading-relaxed text-muted-foreground">{answer}</p>
                     </details>
                   ))}
                 </div>
-              </section>
-            )
-          }
+            </section>
+          )
+        }
 
-          <section
-            id="additional-info"
-            aria-labelledby="heading-additional-info"
-            class="scroll-mt-[calc(var(--header-height)+1.5rem)] border-t border-border pt-10"
-          >
-            <h2
-              id="heading-additional-info"
-              class="mb-4 font-display section-title"
-            >
-              Additional info
-            </h2>
+        <section id="additional-info" aria-labelledby="heading-additional-info" class="product-section">
+          <h2 id="heading-additional-info" class="product-heading">Additional info</h2>
+          <div>
             <p class="max-w-[65ch] leading-relaxed text-muted-foreground">
               Use these numbers to check that a store is selling this exact product.
             </p>
-            <!-- Styled after the label on the back of a device. -->
-            <div
-              class="mt-6 grid max-w-3xl gap-8 bg-background-wash p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
-            >
-              <dl class="space-y-2">
+            <div class="mt-5 grid gap-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
+              <dl class="border-t border-border">
                 {
                   references.map(([name, value]) => (
-                    <div class="grid grid-cols-[8rem_minmax(0,1fr)] gap-3">
-                      <dt class="text-muted-foreground">{name}</dt>
-                      <dd class="break-words font-semibold tabular-nums">{value}</dd>
+                    <div class="product-spec">
+                      <dt>{name}</dt>
+                      <dd class="tabular-nums">{value}</dd>
                     </div>
                   ))
                 }
@@ -786,30 +730,18 @@ const productSchema = {
                 )
               }
             </div>
-          </section>
+          </div>
+        </section>
 
-          {
-            moreStores.length > 0 && (
-              <section
-                id="more-stores"
-                aria-labelledby="heading-more-stores"
-                class="scroll-mt-[calc(var(--header-height)+1.5rem)] border-t border-border pt-10"
-              >
-                <div class="mb-3">
-                  <h2
-                    id="heading-more-stores"
-                    class="section-title text-balance"
-                  >
-                    More places to buy {product.title}
-                  </h2>
-                  <p class="mt-1 text-xs! text-muted-foreground">
-                    {moreStoresChecked &&
-                      `Prices checked ${new Date(moreStoresChecked).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}. `}
-                    Confirm the price on the store's site.
-                  </p>
-                </div>
-                <ul role="list" class="divide-y divide-border">
-                  {moreStores.map((store, i) => (
+        {
+          moreStores.length > 0 && (
+            <section id="more-stores" aria-labelledby="heading-more-stores" class="product-section">
+              <h2 id="heading-more-stores" class="product-heading">
+                More places to buy <span class="sr-only">{product.title}</span>
+              </h2>
+              <div>
+                <ul role="list" class="divide-y divide-border border-y border-border">
+                  {moreStores.map((store) => (
                     <li>
                       <a
                         href={store.url}
@@ -830,8 +762,8 @@ const productSchema = {
                             />
                           </span>
                         ) : (
-                          <span class="flex h-10 w-20 shrink-0 items-center justify-center rounded-lg bg-muted text-xs font-bold text-muted-foreground sm:w-24">
-                            {TOP_STORES + i + 1}
+                          <span class="flex h-10 w-20 shrink-0 items-center justify-center border border-border font-bold text-muted-foreground sm:w-24" aria-hidden="true">
+                            {store.retailer.charAt(0)}
                           </span>
                         )}
                         <span class="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-4">
@@ -856,20 +788,26 @@ const productSchema = {
                     </li>
                   ))}
                 </ul>
-              </section>
-            )
-          }
+                <p class="mt-3 text-sm! text-muted-foreground">
+                  {moreStoresChecked &&
+                    `Prices checked ${new Date(moreStoresChecked).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}. `}
+                  Confirm the price on the store's site.
+                </p>
+              </div>
+            </section>
+          )
+        }
 
-          {pricePoints.length > 0 && <PriceHistory points={pricePoints} />}
-        </div>
+        {pricePoints.length > 0 && <PriceHistory points={pricePoints} />}
 
         {
           popular.length > 0 && (
-            <aside aria-label="Popular products" class="hidden lg:col-start-2 lg:block">
-              <div class="sticky top-[calc(var(--header-height)+1.5rem)]">
-                <p class="mb-4 text-xl font-bold text-heading">Popular products</p>
-                <ul class="space-y-4">
-                  {popular.map((item) => (
+            <section aria-labelledby="heading-popular" class="product-section max-lg:hidden!">
+              <h2 id="heading-popular" class="product-heading">
+                Popular products
+              </h2>
+              <ul class="grid gap-x-8 gap-y-5 xl:grid-cols-2">
+                {popular.map((item) => (
                     <li>
                       <a href={`/products/${item.slug}`} class="group flex items-center gap-3">
                         <span class="flex size-20 shrink-0 items-center justify-center rounded-lg bg-white">
@@ -900,9 +838,8 @@ const productSchema = {
                       </a>
                     </li>
                   ))}
-                </ul>
-              </div>
-            </aside>
+              </ul>
+            </section>
           )
         }
       </div>
