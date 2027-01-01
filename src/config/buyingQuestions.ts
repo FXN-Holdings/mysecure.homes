@@ -8,21 +8,17 @@ export const buyingQuestions: Record<string, [string, string]> = {
     "Will this work with the devices you own?",
     "List the apps and hubs you use today. Look up the exact model in the compatibility list and check whether the controls you need work from a phone, a display or both.",
   ],
-  "smart-home-automation": [
-    "What starts the routine?",
-    "Write down a trigger and an action, such as a contact sensor opening and a light turning on. Check that the same app can see the trigger and control the light.",
-  ],
   "smart-plugs-4": [
     "Plug or in-wall outlet?",
     "A plug moves with a lamp. An in-wall outlet leaves more space behind furniture. Check whether each socket can follow a separate schedule and whether the app reports power use by socket.",
   ],
   "indoor-cameras": [
-    "What do you need to see indoors?",
-    "Choose a specific view, such as the doorway or a pet bed. Compare how much of that area a fixed camera covers and whether a rotating camera can return to a saved position.",
+    "Fixed view or pan and tilt?",
+    "A fixed lens keeps the same scene in view. With a motorized camera, check the rotation range, saved viewpoints and whether it returns to the doorway after following movement.",
   ],
   "outdoor-cameras": [
-    "Where will the camera or light go?",
-    "Compare the mounting options with the surface at your chosen spot. Check the distance to power and the Wi-Fi signal there. For a battery model, consider how you will reach it for charging.",
+    "How will you review a recording?",
+    "Compare the length of event clips, the time between recordings and the steps for exporting a clip. Check which features work with a memory card and which require a subscription.",
   ],
   "smart-locks-and-entry": [
     "Who needs access to the door?",
@@ -35,10 +31,6 @@ export const buyingQuestions: Record<string, [string, string]> = {
   "smart-sensors-6": [
     "Motion or presence detection?",
     "Compare what happens when someone sits still. For a hallway light, look at the delay before another movement registers. For a desk, check whether the sensor can detect smaller movements.",
-  ],
-  "smart-alarms-11": [
-    "Which event should trigger an alert?",
-    "A driveway alert, a power interruption and an opened door call for different sensors. Check what the kit detects, where the alert sounds and whether phone notifications require an extra receiver.",
   ],
   "smart-alarm-systems": [
     "What comes with the base station?",
@@ -68,17 +60,9 @@ export const buyingQuestions: Record<string, [string, string]> = {
     "Can you schedule a guest code?",
     "Look for one-time, recurring and expiring codes. Compare how you create a code at the door and how you cancel it from elsewhere, including any extra hardware required for remote access.",
   ],
-  "smart-surveillance-cameras": [
-    "How will you review a recording?",
-    "Compare the length of event clips, the time between recordings and the steps for exporting a clip. Check which features work with a memory card and which require a subscription.",
-  ],
   "security-lighting": [
     "Where should the light switch on?",
     "Compare the direction of the motion sensor with the angle of the lamp heads. Separate adjustments can help illuminate a walkway without triggering the light for every passing car.",
-  ],
-  "indoor-cameras-69": [
-    "Fixed view or pan and tilt?",
-    "A fixed lens keeps the same scene in view. With a motorized camera, check the rotation range, saved viewpoints and whether it returns to the doorway after following movement.",
   ],
   "home-assistants1718384389-6906": [
     "Do you need a display?",
@@ -87,14 +71,6 @@ export const buyingQuestions: Record<string, [string, string]> = {
   "smart-appliances1718384391-7618": [
     "How often will the appliance need attention?",
     "Compare water tank capacity, drainage options and filter replacement intervals for the models you are considering. Look at where the tank slides out before choosing a location close to furniture.",
-  ],
-  "smart-plugs1718959205-7265": [
-    "Will a second plug fit beside it?",
-    "Compare the width and orientation of the plug with the spacing of the wall sockets. For a multi-pack, check whether every unit can run a different schedule in the app.",
-  ],
-  "smart-outlets": [
-    "Can you control both sockets separately?",
-    "Check the diagram for the exact model. Some outlets have one switched socket and one always-on socket. Look for independent schedules and power reports if you plan to control two devices.",
   ],
   "smart-lighting-1": [
     "Bulb, strip or switch?",

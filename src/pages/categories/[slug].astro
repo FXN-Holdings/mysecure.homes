@@ -61,9 +61,9 @@ let products: ProductRow[] = [];
 let brands: BrandRow[] = [];
 let totalCount = 0;
 
-// A product is only ever assigned to a leaf category (AtroPIM rejects linking one to a category that
+// A product is only ever assigned to a leaf category (never to one that
 // has children), so a parent category page must pull in every descendant's products too, not just
-// its own category_id, or a non-leaf category like "Indoor Security" would always show empty.
+// its own category_id, or a non-leaf category like "Home Security Systems" would always show empty.
 
 if (db) {
   const slugs = descendantSlugs(category.slug);

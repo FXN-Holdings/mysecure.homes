@@ -12,7 +12,7 @@ turns both into theme-ready content. The Astro site itself lands here next..
 | Document | What it answers |
 |---|---|
 | **[MIGRATION-PLAN.md](MIGRATION-PLAN.md)** | What the live site is, the 421-URL contract, what the export does and does not contain, risks, and the phased plan |
-| **[CONTENT-AND-TAXONOMY-PLAN.md](CONTENT-AND-TAXONOMY-PLAN.md)** | Folder structure for the theme, which pages are worth building, and a review of the 32 categories |
+| **[CONTENT-AND-TAXONOMY-PLAN.md](CONTENT-AND-TAXONOMY-PLAN.md)** | Folder structure for the theme, which pages are worth building, and a review of the product categories (20 pages since 1 Jan 2027) |
 
 Read `MIGRATION-PLAN.md` §1 first. The short version: the URL structure is easy to preserve; the hard part is that
 the CSV export contains **no images, no prices, no offers and no product→category mapping**, and 27 URLs have no
@@ -198,7 +198,7 @@ EEA, UK and Swiss readers it is, and it signals consent mode to AdSense and GA4.
 | Static pages | 11 | `/about`, `/all-products`, … |
 | Articles | 64 | `/articles/<slug>` |
 | Article categories | 16 | `/article-category/<slug>` |
-| Product categories | 32 | `/categories/<slug>` |
+| Product categories | 20 | `/categories/<slug>` |
 | Products | 293 | `/products/<slug>` |
 | Brands | 5 | `/brands/<slug>` |
 

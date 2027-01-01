@@ -44,7 +44,7 @@ export const topicHubs: Record<Category, TopicHub> = {
     shop: [
       "smart-hubs-29",
       "smart-lighting-1",
-      "smart-plugs1718959205-7265",
+      "smart-plugs-4",
       "smart-thermostats-14",
     ],
   },
@@ -64,7 +64,6 @@ export const topicHubs: Record<Category, TopicHub> = {
     ],
     shop: [
       "smart-alarm-systems",
-      "smart-alarms-11",
       "door-window-sensors",
       "smoke-carbon-monoxide-detectors",
     ],
@@ -75,7 +74,7 @@ export const topicHubs: Record<Category, TopicHub> = {
       `Choosing a camera starts with your network. ${a("wireless-camera-selection-tips", "Choosing a wireless camera")} says to check upload speed and Wi-Fi first, then compare field of view, night vision and local storage. ${a("night-vision-cameras-guide", "Night vision explained")} compares infrared, colour and thermal; ${a("indoor-pan-and-tilt-vs-fixed", "pan-and-tilt vs fixed")} weighs coverage against a lens that sees one slice at a time; and ${a("best-local-storage-for-ip-cameras", "local storage for IP cameras")} covers microSD cards and hubs. ${a("trusted-smart-home-cameras", "Trusted smart home cameras")} names three things to look for: a stated period of security updates, no default password, and two-step verification.`,
       `For doors, ${a("smart-lock-options-unlocked", "smart lock options")} explains how Bluetooth, Wi-Fi and Matter over Thread locks differ, ${a("easy-smart-lock-installation", "installing a smart lock")} starts with door thickness and backset, and ${a("fingerprint-lock-technology-unveiled", "how fingerprint locks work")} covers storage, spoofing and dead batteries.`,
     ],
-    shop: ["indoor-cameras-69", "door-window-sensors", "smart-sensors-6"],
+    shop: ["indoor-cameras", "door-window-sensors", "smart-sensors-6"],
   },
   "DIY Home Security Tips": {
     intro: [
@@ -91,7 +90,7 @@ export const topicHubs: Record<Category, TopicHub> = {
       `Lights and motion detectors do as much as cameras. ${a("led-outdoor-lighting-guide", "The LED outdoor lighting guide")} explains that outdoor LEDs use about 80% less electricity than incandescent bulbs at the same brightness, and how many lumens and which colour temperature to look for. ${a("outdoor-motion-detector-mastery", "Outdoor motion detectors")} covers mounting and cutting false alarms from sun, heat, pets and wind, and ${a("top-10-outdoor-motion-sensors", "outdoor motion sensors compared")} lines up Philips Hue, Ring and Nest.`,
       `Going away? ${a("travel-security-solutions-simplified", "Securing your home while you travel")} covers the empty house as well as your phone and bags.`,
     ],
-    shop: ["smart-surveillance-cameras", "security-lighting", "smart-doorbells-9"],
+    shop: ["outdoor-cameras", "security-lighting", "smart-doorbells-9"],
   },
 
   // Topics with no guides yet.
@@ -135,7 +134,7 @@ export const topicHubs: Record<Category, TopicHub> = {
       `List the equipment at the intended location. For a Wi-Fi model, test reception with the door closed. For a wired model, check the cable run and how the camera receives power. If you want to use an existing recorder, look up the exact camera and recorder combination and check which functions are supported, including audio and motion events.`,
       `Choose a trial you can repeat. Record someone entering at night, find the event by time and export it to a second device. If a camera delivers a clear live picture but you cannot retrieve yesterday’s clip, revisit recording schedules and storage before changing the lens or the network. The ${a("indoor-ip-camera-tips", "indoor setup guide")} covers framing and privacy zones.`,
     ],
-    shop: ["indoor-cameras-69", "security-surveillance-7", "smart-surveillance-cameras"],
+    shop: ["indoor-cameras", "security-surveillance-7", "outdoor-cameras"],
     closest: {
       topic: "Indoor Security",
       guides: [
@@ -152,7 +151,7 @@ export const topicHubs: Record<Category, TopicHub> = {
       `Write down who handles a signal while you are asleep, commuting or out of coverage. With self-monitoring that might be another household member. For a monitored plan, ask about contact order, verification, cancellation and any equipment you must return. The ${a("value-home-security-benefits", "monitoring cost guide")} helps you compare the ongoing service with the hardware price.`,
       `Ask separately about battery backup for the base station and the communication path used when broadband is unavailable. During setup, arrange a test with the provider in its documented test mode. Check that each opening appears by a recognisable name, then confirm who received the event. The ${a("wireless-home-security-guide", "wireless alarm guide")} explains the roles of the base, sensors and network.`,
     ],
-    shop: ["smart-alarm-systems", "smart-alarms-11", "smoke-carbon-monoxide-detectors"],
+    shop: ["smart-alarm-systems", "smoke-carbon-monoxide-detectors"],
     closest: {
       topic: "Home Security Systems",
       guides: [
@@ -197,7 +196,7 @@ export const topicHubs: Record<Category, TopicHub> = {
       `Try a night scene with the porch light on and again with it off. Ask someone to enter at normal walking speed and review the saved event. A still preview can look clear while a moving face in the recording is hard to recognise. Also check whether the frame includes a neighbouring window and use a tighter angle or privacy mask where appropriate.`,
       `Work backwards from the last time you might need a clip. If you are away for a week, can you still retrieve an event from the first evening? Compare retention, export controls and the cost of covering every camera on the account. The ${a("2024-smart-outdoor-cameras", "outdoor camera buying guide")} covers weather exposure, power and recording plans.`,
     ],
-    shop: ["smart-surveillance-cameras", "security-surveillance-7", "indoor-cameras-69"],
+    shop: ["outdoor-cameras", "security-surveillance-7", "indoor-cameras"],
     closest: {
       topic: "Outdoor Security",
       guides: [

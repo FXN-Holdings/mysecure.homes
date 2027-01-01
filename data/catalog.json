@@ -884,13 +884,13 @@
  "category_pages": [
   {
    "slug": "smart-lighting-1",
-   "title": "Automated Lighting",
-   "subtitle": "Revolutionizing Home Illumination with Cutting-Edge Smart Lighting Technology",
-   "seo_title": "Effortlessly Illuminate Your Home with Smart Lighting",
+   "title": "Smart Lighting",
+   "subtitle": "Bulbs, light strips, switches and dimmers you control by app, voice or schedule",
+   "seo_title": "Smart Lighting: Compare Bulbs, Strips and Switches",
    "content_top": "<h3 class=\"first-token\">Illuminate Your Home with the Brilliance of Smart Lighting: Your Gateway to a Personalized, Energy-Efficient, and Connected Living Space</h3>\n<p>Elevate your home's ambiance and functionality with our curated collection of smart lighting solutions. Experience the ultimate in convenience, control, and personalization as you transform your living spaces into immersive havens of light.</p>\n<h4>Why Smart Lighting is the Brightest Choice for Your Home:</h4>\n<p></p>\n<ul>\n<li>\n<p class=\"\"><strong class=\"\">Effortless Control at Your Fingertips:</strong> Manage your lights from anywhere, at any time, using your smartphone, tablet, or voice commands with compatible voice assistants like Amazon Alexa or Google Assistant. Turn lights on/off, adjust brightness, and fine-tune color temperatures with unparalleled ease, even when you're away from home.</p>\n</li>\n<li>\n<p><strong>Personalized Lighting for Every Mood and Occasion:</strong> Set the perfect atmosphere for every moment. Create custom scenes with a variety of colors and intensities, whether it's a warm, cozy glow for a movie night, vibrant hues for a festive gathering, or a cool, focused light for your workspace.</p>\n</li>\n<li>\n<p><strong>Automated Lighting for a Smarter Home:</strong> Schedule lights to turn on and off automatically based on your daily routines, sunrise/sunset times, or even your location. Wake up to a gentle sunrise simulation, return home to a well-lit house, or deter intruders by making your home appear occupied while you're away.</p>\n</li>\n<li>\n<p><strong>Energy Efficiency at Its Finest:</strong> Smart lighting technology offers advanced features like dimming, scheduling, and motion sensing to optimize energy usage and reduce waste. Lower your electricity bills while minimizing your carbon footprint, all while enjoying the perfect lighting for every task and mood.</p>\n</li>\n<li>\n<p><strong>Unmatched Convenience and Accessibility:</strong> Smart lighting caters to everyone. Simplify lighting control for those with mobility challenges, create a safe and welcoming environment for children, and empower everyone in your household to easily adjust lights according to their preferences.</p>\n</li>\n<li>\n<p><strong>Seamless Integration with Your Smart Home Ecosystem:</strong> Connect your smart lights to other smart devices like thermostats, security systems, and entertainment hubs to create a truly integrated and automated living experience.</p>\n</li>\n</ul>",
-   "parent_slug": "smart-home-automation",
+   "parent_slug": "smart-home",
    "content_bottom": "<h3>Embrace a Brighter Future with Smart Lighting</h3>\n<p>Smart lighting isn't just about convenience; it's about transforming your home into a dynamic and personalized space that adapts to your lifestyle and needs. With a wide array of options available, from smart bulbs and switches to LED strips and outdoor lighting, you can tailor your smart lighting system to match your unique style and preferences.</p>\n<p></p>\n<p>Discover the endless possibilities of smart lighting and unlock a world of convenience, comfort, and energy savings. Explore our diverse range of smart lighting products today and embark on a journey toward a more intelligent and connected home.</p>",
-   "seo_description": "Upgrade your home with our Smart Lighting collection. Control your lights with ease using your smartphone or voice assistant. Shop now!"
+   "seo_description": "Compare smart bulbs, light strips, switches and dimmers: key features, what each connects to, and current prices across stores."
   },
   {
    "slug": "smart-plugs-4",
@@ -914,33 +914,23 @@
   },
   {
    "slug": "security-surveillance-7",
-   "title": "Security & Surveillance",
-   "subtitle": "Upgrade your home protection with our latest Security & Surveillance products",
-   "seo_title": "Secure your home with surveillance products",
+   "title": "Security Camera Systems",
+   "subtitle": "Multi-camera kits, wired or wireless, with a recorder or storage of their own",
+   "seo_title": "Security Camera Systems: Compare Kits and Prices",
    "content_top": "<h2>Empower Your Home Security: Safeguard Your Loved Ones and Belongings with Advanced Home Automation</h2>\n<p>Transform your house into an impenetrable fortress with our cutting-edge home automation products, designed to provide unparalleled security and peace of mind.&nbsp; Experience the future of home protection as you effortlessly monitor and control your property from anywhere, at any time.</p>\n<h3>Unleash the Power of Smart Security:</h3>\n<ul>\n<li>Intelligent Cameras with Crystal-Clear Vision: Keep a watchful eye on your property with high-definition cameras that offer day and night vision, motion detection, facial recognition, and two-way talk. Deter potential intruders and capture crucial evidence in the event of an incident.</li>\n<li>Smart Motion Sensors for Enhanced Protection: Receive real-time alerts on your smartphone whenever motion is detected, whether it's someone approaching your front door or movement within your home. Customize sensitivity levels to minimize false alarms and prioritize your security.</li>\n<li>Advanced Door Lock Systems for Ultimate Control: Say goodbye to keys and embrace the convenience of keyless entry. Lock and unlock your doors remotely, grant access to trusted individuals, and receive notifications whenever your door is opened or closed.</li>\n</ul>\n<h3>Your Home, Your Security, Your Control:</h3>\n<p>Our home automation products are designed to seamlessly integrate with your lifestyle, providing you with the ultimate control and convenience.&nbsp; Monitor your home in real-time using your smartphone, receive instant alerts for any suspicious activity, and easily manage your security system from anywhere in the world.</p>",
    "parent_slug": "security-systems",
    "content_bottom": "<h3>Why Choose Our Security &amp; Surveillance Products:</h3>\n<ul>\n<li>Advanced Technology: Our products utilize the latest advancements in home security technology, ensuring superior performance and reliability.</li>\n<li>Easy Installation and User-Friendly Interface: Set up your system in minutes and effortlessly control your devices with our intuitive mobile app or voice commands.</li>\n<li>Trusted Brands: We partner with top brands in the industry, known for their commitment to quality, innovation, and customer satisfaction.</li>\n<li>Expert Support: Our team of experts is available to help you choose the right products for your needs and provide ongoing support.</li>\n</ul>\n<h3>Secure Your Home, Elevate Your Lifestyle:</h3>\n<p>Don't leave the safety of your home and loved ones to chance.&nbsp; Upgrade your security today with our comprehensive range of home automation products.&nbsp; Experience the peace of mind that comes with knowing your home is protected by the latest technology.</p>\n<p><span>Explore our curated selection of security and surveillance products now and discover the power of a truly smart and secure home.</span></p>",
-   "seo_description": "Discover top-rated security and surveillance products for your home or office. Monitor and protect your property 24/7 with our smart technology solutions."
+   "seo_description": "Compare multi-camera security systems, from wired PoE kits with a recorder to solar wireless sets: key features and current prices across stores."
   },
   {
    "slug": "smart-doorbells-9",
-   "title": "Smart Doorbells",
-   "subtitle": "The Ultimate Solution for Convenient and Secure Home Monitoring",
-   "seo_title": "Revolutionize Your Home with Smart Doorbells",
+   "title": "Video Doorbells",
+   "subtitle": "Battery and wired doorbells that show who is at the door",
+   "seo_title": "Video Doorbells: Compare Models and Prices",
    "content_top": "<h2>Transform Your Front Door into a Smart Security Hub: Experience the Future with Smart Doorbells</h2>\n<p>Elevate your home security and embrace the next generation of convenience with our cutting-edge smart doorbells.&nbsp; These revolutionary devices offer far more than a traditional doorbell &ndash; they provide a virtual window to your front door, allowing you to see, hear, and speak to visitors from anywhere, anytime.</p>\n<h3>Discover a New Level of Security and Convenience:</h3>\n<ul>\n<li>Never Miss a Visitor: See who's at your door in real time, even when you're not home. Receive instant alerts on your smartphone whenever someone rings the bell or triggers the built-in motion sensors.</li>\n<li>Secure Your Home from Anywhere: Whether you're at work, on vacation, or simply relaxing in the backyard, you can always keep a watchful eye on your doorstep. Deter potential intruders and ensure your property is safeguarded 24/7.</li>\n<li>Crystal-Clear Video, Day or Night: Enjoy high-definition video quality, even in low-light conditions. Our smart doorbells feature advanced night vision capabilities, so you never miss a detail.</li>\n<li>Two-Way Talk with Noise Cancellation: Communicate clearly with visitors, delivery drivers, or even potential intruders using the built-in microphone and speaker. Advanced noise cancellation ensures crystal-clear conversations.</li>\n<li>Smart Home Integration: Seamlessly connect your smart doorbell with other devices in your home automation system, such as smart locks and security cameras, for a truly integrated security experience.</li>\n<li>Cloud Storage for Added Security: Record and store video footage in the cloud for easy access and peace of mind. Review past events and capture valuable evidence if needed.</li>\n</ul>",
    "parent_slug": "security-systems",
    "content_bottom": "<h3>Experience the Difference:</h3>\n<p>Our smart doorbells are designed to enhance your home security while offering unparalleled convenience.&nbsp; Imagine receiving a notification on your phone when a package is delivered, greeting a friend even when you're not home, or deterring potential intruders with the presence of a visible camera.&nbsp; With our smart doorbells, you'll never have to wonder who's at your door again.</p>\n<h3>Unlock a Smarter, Safer Home:</h3>\n<p>Browse our selection of cutting-edge smart doorbells and discover the perfect solution to elevate your home security and simplify your life.&nbsp; Your peace of mind awaits!</p>\n<p>&nbsp;</p>",
-   "seo_description": "Transform your front door with our selection of Smart Doorbells. Get alerts, see who's at the door and more with these advanced home automation devices."
-  },
-  {
-   "slug": "smart-alarms-11",
-   "title": "Smart Alarms",
-   "subtitle": "and Security Systems",
-   "seo_title": "Secure Your Home with Smart Alarms",
-   "content_top": "<h2>Elevate Your Home Security: Experience Peace of Mind with Intelligent Smart Alarms</h2>\n<p>Transform your home into an impenetrable fortress with our state-of-the-art smart alarms.&nbsp; Designed to seamlessly integrate with your smart home ecosystem, our alarms offer cutting-edge technology, comprehensive surveillance, and customizable features to meet your unique security needs.</p>\n<h3>Discover a Smarter Way to Protect Your Home:</h3>\n<ul>\n<li>24/7 Protection: Rest easy knowing your home is protected around the clock. Our smart alarms utilize advanced sensors and cameras to detect and deter intruders, whether you're home or away.</li>\n<li>Instant Alerts: Receive real-time notifications on your smartphone whenever suspicious activity is detected. Stay informed and take action immediately, no matter where you are.</li>\n<li>Remote Access and Control: Arm or disarm your alarm system, adjust settings, and view live camera feeds from anywhere using your mobile device.</li>\n<li>Smart Home Integration: Seamlessly connect your smart alarm with other devices in your home automation system, such as smart locks, lights, and thermostats, for a truly connected and secure environment.</li>\n<li>Customization to Fit Your Needs: Choose from a range of smart alarm packages tailored to different home sizes and security requirements. Add additional sensors, cameras, or sirens to create a personalized system that perfectly suits your needs.</li>\n</ul>\n<p>&nbsp;</p>",
-   "parent_slug": "security-systems",
-   "content_bottom": "<h3>The Best Selection of Smart Alarms, Curated for You:</h3>\n<ul>\n<li>Top-Rated Brands: We offer a wide variety of smart alarms from industry-leading brands known for their quality, reliability, and innovation.</li>\n<li>Advanced Features: Choose from features like motion detection, facial recognition, two-way talk, siren alerts, and more.</li>\n<li>Professional Installation Options: For added convenience, we offer professional installation services to ensure your smart alarm system is set up correctly and functions optimally.</li>\n</ul>\n<h3>Your Home's Security is Our Priority</h3>\n<p>Don't compromise on the safety and security of your home and loved ones.&nbsp; Upgrade your home security today with our intelligent smart alarms and experience the ultimate peace of mind.</p>\n<p><span>Browse our extensive collection of smart alarms now and take the first step towards a safer and more secure home.</span></p>",
-   "seo_description": "Discover our range of smart alarms for your home automation needs. Keep your home safe and secure with the latest technology available now."
+   "seo_description": "Compare battery and wired video doorbells: key features, what each needs to run, and current prices across stores, side by side."
   },
   {
    "slug": "smart-thermostats-14",
@@ -948,7 +938,7 @@
    "subtitle": "Efficient Climate Control for Your Home with Smart Thermostats",
    "seo_title": "Smart Temperature Control for Modern Homes",
    "content_top": "<h3 class=\"first-token\">Revolutionize Your Home's Climate Control: Elevate Comfort and Efficiency with Smart Thermostats</h3>\n<p>Experience a new level of comfort, convenience, and energy savings with our state-of-the-art smart thermostats. Designed to seamlessly integrate with your modern lifestyle, these intelligent devices empower you to effortlessly manage your home's temperature from anywhere, anytime.</p>\n<h4>Why Smart Thermostats Are the Ultimate Upgrade for Your Home:</h4>\n<p></p>\n<ul>\n<li>\n<p><strong>Intuitive Control at Your Fingertips:</strong> Control your home's temperature remotely from your smartphone, tablet, or computer. No more worrying about forgetting to adjust the thermostat before leaving for work or vacation.</p>\n</li>\n<li>\n<p><strong>Voice-Activated Convenience:</strong> Pair your smart thermostat with popular voice assistants like Amazon Alexa, Google Assistant, or Apple Siri to effortlessly adjust temperatures with simple voice commands.</p>\n</li>\n<li>\n<p><strong>Personalized Comfort and Energy Savings:</strong> Many smart thermostats utilize advanced algorithms and machine learning to learn your preferences and create customized schedules that optimize energy usage while ensuring your home is always at the perfect temperature.</p>\n</li>\n<li>\n<p><strong>Geofencing Technology for Proactive Adjustments:</strong> Some models leverage geofencing technology to detect your proximity to home and automatically adjust the temperature for your arrival, maximizing comfort and minimizing energy waste.</p>\n</li>\n<li>\n<p><strong>Energy Reports and Insights:</strong> Gain valuable insights into your energy consumption patterns and identify opportunities for further savings. Monitor your usage, track trends, and receive personalized recommendations to optimize your home's heating and cooling efficiency.</p>\n</li>\n<li>\n<p><strong>Seamless Integration with Smart Home Ecosystems:</strong> Connect your smart thermostat with other smart devices in your home to create a truly integrated and automated living experience. Trigger events based on temperature, occupancy, or time of day to unlock even greater convenience and efficiency.</p>\n</li>\n</ul>",
-   "parent_slug": "smart-home-automation",
+   "parent_slug": "smart-home",
    "content_bottom": "<h4>The Perfect Smart Thermostat for Your Unique Needs</h4>\n<p>Our curated selection of smart thermostats features cutting-edge technology from leading brands like Nest, ecobee, Honeywell Home, and more. Whether you're seeking a minimalist design, advanced features like humidity control, or compatibility with various smart home platforms, we have the ideal solution to match your needs and preferences.</p>\n<h4>Beyond Comfort: Embrace a Smarter, More Sustainable Home</h4>\n<p>Smart thermostats are not just about convenience; they're about empowering you to make informed decisions about your home's energy usage. By intelligently adapting to your lifestyle and preferences, these devices help you conserve energy, reduce your carbon footprint, and potentially save hundreds of dollars on your annual energy bills.</p>\n<p></p>\n<p>Embrace the future of home climate control with a smart thermostat. Explore our extensive collection today and discover the perfect device to transform your home into a haven of personalized comfort, convenience, and sustainability.</p>",
    "seo_description": "Upgrade your home heating system with a Smart Thermostat from our selection. Save energy and money with convenient control options from your smartphone."
   },
@@ -958,29 +948,29 @@
    "subtitle": "Revolutionizing Home Automation",
    "seo_title": "Master Your Home with Smart Hubs",
    "content_top": "<h3 class=\"first-token\">Elevate Your Home into a Smart Sanctuary: The Power of a Smart Hub</h3>\n<p>Unlock the full potential of your home's intelligence with a smart hub, the ultimate command center for your connected devices. Seamlessly orchestrate your entire smart home ecosystem from a single intuitive interface, transforming your living space into a haven of automation, convenience, and energy efficiency.</p>\n<h4>Why a Smart Hub is Essential for Your Smart Home:</h4>\n<ul>\n<li>Centralized Control: Say goodbye to juggling multiple apps and remote controls. A smart hub consolidates all your smart devices into one platform, granting you effortless control over lighting, thermostats, security systems, entertainment, and more.</li>\n<li>Effortless Automation: Craft personalized routines and schedules that automate your daily tasks. Wake up to gradually brightening lights, adjust your thermostat for optimal comfort throughout the day, and have your favorite music playing as you walk through the door &ndash; all hands-free.</li>\n<li>Remote Access and Monitoring: Whether you're at work or halfway around the world, stay connected to your home. Monitor your security cameras, adjust settings remotely, and receive alerts in real-time to ensure your home is always safe and secure.</li>\n<li>Voice Control: Embrace the power of voice commands. Integrate your smart hub with popular voice assistants like Amazon Alexa or Google Assistant to control your devices with simple spoken instructions.</li>\n<li>Enhanced Security: Many smart hubs integrate seamlessly with smart locks, motion sensors, and security cameras, fortifying your home's security and providing you with peace of mind.</li>\n<li>Energy Efficiency: Optimize your home's energy usage by automating lights and thermostats based on your occupancy and preferences. Set schedules, create triggers, and monitor energy consumption to reduce waste and lower your utility bills.</li>\n</ul>",
-   "parent_slug": "smart-home-automation",
+   "parent_slug": "smart-home",
    "content_bottom": "<h3>Experience the Next Generation of Smart Homes</h3>\n<p>Smart hubs are more than just convenient gadgets; they are the cornerstone of a truly intelligent home. With intuitive interfaces, user-friendly apps, and a wide range of compatible devices, smart hubs cater to both tech enthusiasts and beginners alike.</p>\n<p>Immerse yourself in a world of seamless connectivity, where your home anticipates your needs and responds effortlessly to your commands. Whether you're looking to simplify your daily routine, enhance your home's security, or reduce your environmental impact, a smart hub is the key to unlocking a smarter, more connected lifestyle.</p>\n<p>Explore our curated collection of smart hubs today and discover the perfect fit for your home. Embrace the future of home automation and experience the transformative power of centralized control. Your journey towards a smarter, more convenient home starts with a smart hub.</p>",
    "seo_description": "Discover the convenience and simplicity of a Smart Hub for your home automation needs. Connect all your devices and control them from one central location."
   },
   {
    "slug": "indoor-cameras",
-   "title": "Indoor Security",
-   "subtitle": "Enhance your home security with high-quality indoor cameras for complete peace of mind",
-   "seo_title": "Shop our selection of Indoor Cameras for Home",
+   "title": "Indoor Cameras",
+   "subtitle": "Fixed and pan-tilt cameras for rooms, pets and entrances",
+   "seo_title": "Indoor Security Cameras: Compare Models and Prices",
    "content_top": "<h2>Enhance Your Home Security and Peace of Mind with Intelligent Indoor Cameras</h2>\n<p>Safeguard your loved ones and belongings with our cutting-edge indoor cameras, designed to provide round-the-clock monitoring and protection for your home.&nbsp; Experience the ultimate peace of mind, whether you're at work, on vacation, or simply relaxing in another room.</p>\n<h3>Discover the Benefits of Our Indoor Cameras:</h3>\n<ul>\n<li>Crystal-Clear Video: See every detail with high-definition video quality, even in low-light conditions.</li>\n<li>Motion Detection Alerts: Receive instant notifications on your smartphone when motion is detected, allowing you to quickly assess the situation.</li>\n<li>Two-Way Talk: Communicate with loved ones, pets, or even potential intruders through the camera's built-in speakers and microphone.</li>\n<li>Remote Viewing: Keep an eye on your home from anywhere in the world using your smartphone or tablet.</li>\n<li>Night Vision: See clearly in the dark, ensuring continuous monitoring even at night.</li>\n<li>Easy Installation and Setup: Effortlessly set up your camera in minutes with our user-friendly app and simple instructions.</li>\n<li>Cloud Storage Options: Securely store your video footage in the cloud for easy access and peace of mind.</li>\n</ul>",
    "parent_slug": null,
    "content_bottom": "<h3>Versatile Applications for Your Home:</h3>\n<ul>\n<li>Pet Monitoring: Check in on your furry friends while you're away and ensure they're safe and sound.</li>\n<li>Childcare Monitoring: Keep a watchful eye on your children as they play, learn, and grow.</li>\n<li>Elderly Care: Provide peace of mind for family members by remotely monitoring elderly loved ones.</li>\n<li>Home Security: Deter intruders and capture evidence of any suspicious activity in your home.</li>\n</ul>\n<h3>Upgrade Your Home Security Today</h3>\n<p>Don't wait until it's too late. Invest in the security and peace of mind that comes with our intelligent indoor cameras.</p>\n<p><span>Browse our selection of indoor cameras now and discover the perfect solution for your home security needs.</span></p>",
-   "seo_description": "Browse our selection of indoor cameras for your home automation needs. Find the perfect camera to monitor your space and keep your loved ones safe. Shop now!"
+   "seo_description": "Compare indoor security cameras, fixed and pan-tilt: key features, storage options and current prices across stores, side by side."
   },
   {
    "slug": "outdoor-cameras",
-   "title": "Outdoor Security",
-   "subtitle": "Enhance Your Home Security with Cutting-Edge Outdoor Cameras",
-   "seo_title": "Shop the Best Outdoor Cameras for Home Security",
+   "title": "Outdoor Cameras",
+   "subtitle": "Weatherproof cameras, wired, battery or solar",
+   "seo_title": "Outdoor Security Cameras: Compare Models and Prices",
    "content_top": "<h2>Fortify Your Home's Perimeter: Unleash the Power of Intelligent Outdoor Cameras</h2>\n<p>Transform your property into an impenetrable fortress with our cutting-edge outdoor cameras, designed to provide unwavering protection and round-the-clock surveillance.&nbsp; Experience the ultimate peace of mind, knowing that your home is safeguarded day and night.</p>\n<h3>Experience the Next Generation of Home Security:</h3>\n<ul>\n<li>Crystal-Clear Video, Day or Night: Capture every detail in stunning high definition, even in complete darkness. Our cameras utilize advanced night vision technology to ensure clear visibility 24/7.</li>\n<li>Intelligent Motion Detection: Receive instant alerts on your smartphone whenever motion is detected, allowing you to respond promptly to any potential threats.</li>\n<li>Weatherproof Durability: Rest assured that our cameras are built to withstand Australia's harsh weather conditions, including rain, wind, and extreme temperatures.</li>\n<li>Remote Access and Control: Monitor your property from anywhere in the world using your smartphone or tablet. Pan, tilt, and zoom to focus on specific areas of interest.</li>\n<li>Two-Way Talk: Communicate with visitors, delivery drivers, or even potential intruders through the camera's built-in speakers and microphone.</li>\n<li>Seamless Integration: Easily integrate your outdoor cameras with other smart home devices for a comprehensive security system that works together seamlessly.</li>\n</ul>",
    "parent_slug": null,
    "content_bottom": "<h3>Elevate Your Home Security to New Heights:</h3>\n<p>Our outdoor cameras are more than just security devices; they're a powerful tool for enhancing your lifestyle and protecting what matters most.&nbsp; Whether you want to keep a watchful eye on your front door, monitor your backyard, or deter potential intruders, our cameras are the perfect solution.</p>\n<h3>Secure Your Investment Today:</h3>\n<p>Don't wait until it's too late. Invest in the safety and security of your home and family with our top-of-the-line outdoor cameras.</p>\n<p><span>Browse our selection of outdoor cameras now and discover the perfect solution to fortify your home's perimeter and gain unparalleled peace of mind.</span></p>",
-   "seo_description": "Upgrade your home security with our selection of outdoor cameras. Monitor your property with high-quality, weatherproof cameras for peace of mind."
+   "seo_description": "Compare outdoor security cameras, wired, battery and solar: key features, storage options and current prices across stores, side by side."
   },
   {
    "slug": "security-systems",
@@ -1033,16 +1023,6 @@
    "seo_description": "Upgrade your home security with smart locks and entry systems. Explore our selection of cutting-edge technology to protect your home and loved ones."
   },
   {
-   "slug": "smart-home-automation",
-   "title": "Home Automation",
-   "subtitle": "Transform Your Living Space with Cutting-Edge Home Automation Products",
-   "seo_title": "Shop the Best Home Automation Devices Online",
-   "content_top": "<h2>Transform Your Home into a Smart Haven: Discover the Power of Home Automation</h2>\n<p>Elevate your lifestyle and simplify your daily routines with our curated collection of cutting-edge home automation products. Embrace the future of living as you seamlessly control and monitor your home from anywhere, at any time, using your smartphone or voice commands.</p>\n<h3>Experience the convenience of:</h3>\n<ul>\n<li>Smart Thermostats: Effortlessly optimize your home's temperature for comfort and energy savings, whether you're at home or away. Create personalized schedules, adjust settings remotely, and even receive insights into your energy usage patterns.</li>\n<li>Intelligent Lighting Systems: Set the mood, enhance security, and conserve energy with smart lighting that adapts to your preferences. Schedule lights to turn on and off automatically, create custom lighting scenes, and control them from your phone or with your voice.</li>\n<li>Advanced Security Cameras: Keep a watchful eye on your property with high-definition cameras that offer remote viewing, motion detection, and even facial recognition. Receive real-time alerts on your phone, deter potential intruders, and gain peace of mind knowing your home is protected.</li>\n<li>Voice-Activated Assistants: Experience the power of voice control with intelligent assistants that can answer questions, set reminders, play music, control your smart home devices, and so much more. Simply speak your commands and let technology take care of the rest.</li>\n</ul>",
-   "parent_slug": null,
-   "content_bottom": "<h3>Benefits of Home Automation:</h3>\n<ul>\n<li>Enhanced Comfort: Enjoy a personalized living environment with automated lighting, temperature control, and entertainment systems tailored to your preferences.</li>\n<li>Increased Security: Protect your home and loved ones with smart security cameras, motion sensors, and automated locks that offer remote monitoring and control.</li>\n<li>Energy Efficiency: Optimize energy usage and reduce costs with smart thermostats, lighting, and appliances that learn your habits and adjust accordingly.</li>\n<li>Convenience and Control: Manage your home from anywhere with a few taps on your smartphone or simple voice commands.</li>\n</ul>\n<h3>Unlock the Potential of Your Home</h3>\n<p>Don't wait to experience the transformative power of home automation. Explore our extensive range of innovative devices and create a truly intelligent living space that adapts to your needs and enhances your lifestyle.</p>",
-   "seo_description": "Discover the latest in home automation technology at our store. Shop smart devices, security systems, lighting controls, and more for a smarter home."
-  },
-  {
    "slug": "biometric-locks",
    "title": "Biometric Locks",
    "subtitle": "Secure your home with cutting-edge biometric locks for advanced protection",
@@ -1063,22 +1043,12 @@
    "seo_description": "Upgrade your home security with our selection of keypad locks. Convenient, keyless entry for added peace of mind. Browse now and protect your home."
   },
   {
-   "slug": "smart-surveillance-cameras",
-   "title": "Smart Surveillance Cameras",
-   "subtitle": "Enhance your security with our selection of cutting-edge smart surveillance cameras",
-   "seo_title": "Shop Smart Surveillance Cameras for Home Security",
-   "content_top": "<h2>Unleash the Power of Sight: Elevate Your Home Security with Smart Surveillance Cameras</h2>\n<p>Transform your home into an impenetrable fortress with our cutting-edge smart surveillance cameras. Experience the ultimate peace of mind as you monitor your property in crystal-clear high definition, day or night, from anywhere in the world.</p>\n<h3>See More, Worry Less:</h3>\n<ul>\n<li>Intelligent Motion Detection: Receive instant alerts on your smartphone whenever motion is detected, allowing you to respond promptly to any potential threats.</li>\n<li>Crystal-Clear Two-Way Audio: Communicate with visitors, delivery drivers, or even deter unwanted guests with the built-in microphone and speaker.</li>\n<li>Remote Monitoring: Keep a watchful eye on your property from your smartphone or tablet, no matter where you are. Check in on pets, loved ones, or simply ensure everything is secure.</li>\n<li>High-Definition Video Quality: See every detail with stunning clarity, even in low-light conditions thanks to advanced night vision technology.</li>\n<li>Effortless Integration: Seamlessly connect your cameras with popular home automation systems to create a comprehensive security network.</li>\n<li>Easy Installation and Setup: Get started in minutes with our user-friendly setup process and intuitive mobile app.</li>\n</ul>",
-   "parent_slug": "outdoor-cameras",
-   "content_bottom": "<h3>The Perfect Solution for Every Home:</h3>\n<p>Whether you're looking to deter potential intruders, monitor your property while you're away, or simply keep an eye on loved ones, our smart surveillance cameras offer a versatile solution for every home.&nbsp; Choose from a variety of indoor and outdoor models with features to suit your specific needs and budget.</p>\n<h3>Elevate Your Home Security Today:</h3>\n<p>Don't leave the safety of your home to chance.&nbsp; Upgrade to our smart surveillance cameras and experience the power of 24/7 protection.</p>\n<p><span>Browse our selection of smart surveillance cameras now and discover the key to a safer, more secure home.</span></p>",
-   "seo_description": "Discover a wide selection of smart surveillance cameras for your home automation needs. Monitor your property remotely with ease and peace of mind."
-  },
-  {
    "slug": "security-lighting",
    "title": "Outdoor Security Lighting",
    "subtitle": "Illuminate your outdoor space with our range of advanced security lighting solutions",
    "seo_title": "Illuminate Your Outdoors with Our Security Lighting",
    "content_top": "<h2 data-pm-slice=\"0 0 []\">Illuminate Your Safety, Deter Intruders: Unleash the Power of Smart Outdoor Security Lighting</h2>\n<p data-pm-slice=\"0 0 []\">Transform your property into a beacon of safety and security with our advanced outdoor lighting solutions.&nbsp; Experience peace of mind as you deter potential intruders, enhance visibility, and create a welcoming ambiance for your home.</p>\n<h3 data-pm-slice=\"0 0 []\">Discover a Brighter, Safer Future:</h3>\n<ul>\n<li data-pm-slice=\"0 0 []\">Motion-Activated Lights: Startle unwanted guests and illuminate dark corners with lights that automatically activate upon sensing movement.</li>\n<li data-pm-slice=\"0 0 []\">Adjustable Floodlights: Customize your lighting to suit your needs with floodlights that offer adjustable brightness and focus, ensuring optimal coverage of your outdoor spaces.</li>\n<li data-pm-slice=\"0 0 []\">Energy-Efficient LED Technology: Save on energy bills and reduce your carbon footprint with our long-lasting, energy-efficient LED lights.</li>\n<li data-pm-slice=\"0 0 []\">Weatherproof Durability: Our outdoor lighting fixtures are built to withstand Australia's harsh weather conditions, including rain, wind, and extreme temperatures.</li>\n<li data-pm-slice=\"0 0 []\">Smart Home Integration: Connect your outdoor lights to your smart home system for seamless control and automation. Schedule lights to turn on and off, adjust brightness remotely, and receive notifications of any activity.</li>\n</ul>",
-   "parent_slug": "outdoor-cameras",
+   "parent_slug": "security-systems",
    "content_bottom": "<h3 data-pm-slice=\"0 0 []\">Why Choose Our Outdoor Security Lighting:</h3>\n<ul>\n<li data-pm-slice=\"0 0 []\">Unparalleled Quality: We offer a curated selection of top-rated brands known for their durability, performance, and innovative designs.</li>\n<li data-pm-slice=\"0 0 []\">Easy Installation: Most of our lights can be easily installed by homeowners, saving you time and money on professional installation costs.</li>\n<li data-pm-slice=\"0 0 []\">Expert Guidance: Our team of lighting experts is available to help you choose the right fixtures for your needs and create a customized lighting plan for your property.</li>\n</ul>\n<h3 data-pm-slice=\"0 0 []\">Illuminate Your Path to a Safer Home:</h3>\n<p data-pm-slice=\"0 0 []\">Don't leave your home's security to chance.&nbsp; Upgrade your outdoor lighting today and experience the difference that well-placed, intelligent lighting can make.</p>\n<p data-pm-slice=\"0 0 []\"><span>Explore our wide range of outdoor security lighting options now and discover the perfect solution to illuminate your property, deter intruders, and enhance your peace of mind.</span></p>",
    "seo_description": "Illuminate your outdoor space with our selection of high-quality security lighting. Protect your home with stylish and efficient outdoor lighting solutions."
   },
@@ -1088,29 +1058,19 @@
    "subtitle": "Upgrade your home security with our state-of-the-art smart alarm systems",
    "seo_title": "Secure Your Home with Smart Alarm Systems",
    "content_top": "<h2>Transform Your Home into an Impenetrable Fortress: Safeguard Your Loved Ones and Valuables with Smart Alarm Systems</h2>\n<p>Experience a new level of security and peace of mind with our state-of-the-art smart alarm systems.&nbsp; These cutting-edge systems seamlessly integrate advanced technology with intelligent features to create a robust defense mechanism for your home, empowering you with 24/7 protection and unparalleled control.</p>\n<h3>Discover the Power of Intelligent Protection:</h3>\n<ul>\n<li>Unrivaled Security: Deter and detect intruders with a multi-layered defense system that includes motion sensors, door/window sensors, glass break detectors, and high-definition cameras. Receive instant alerts on your smartphone the moment any suspicious activity is detected.</li>\n<li>Remote Monitoring and Control: Arm or disarm your system, view live camera feeds, adjust settings, and even speak to visitors through two-way talk &ndash; all from the convenience of your mobile device, no matter where you are.</li>\n<li>Smart Home Integration: Seamlessly connect your smart alarm with other devices in your home automation ecosystem, such as smart locks, lights, and thermostats. Create custom automations to enhance your security and convenience.</li>\n<li>Professional Monitoring Options: For added peace of mind, opt for professional monitoring services that will dispatch authorities in case of an emergency, even if you're unable to respond.</li>\n<li>Customizable to Your Needs: Tailor your smart alarm system to your specific requirements and budget. Choose from a variety of sensors, cameras, and add-ons to create a comprehensive security solution that fits your home perfectly.</li>\n</ul>",
-   "parent_slug": "indoor-cameras",
+   "parent_slug": "security-systems",
    "content_bottom": "<h3>Why Choose Our Smart Alarm Systems:</h3>\n<ul>\n<li>Cutting-Edge Technology: Our systems utilize the latest advancements in security technology, ensuring superior performance and reliability.</li>\n<li>Easy Installation and User-Friendly Interface: Set up your system effortlessly with our intuitive mobile app and easy-to-follow instructions. Our user-friendly interface makes managing your system a breeze.</li>\n<li>Top-Rated Brands: We partner with industry-leading brands known for their quality, innovation, and customer satisfaction.</li>\n<li>Expert Support: Our team of security experts is available to answer your questions and guide you through the selection and installation process.</li>\n</ul>\n<h3>Upgrade Your Home Security Today</h3>\n<p>Don't leave the safety of your home and loved ones to chance.&nbsp; Invest in the peace of mind that comes with a state-of-the-art smart alarm system.</p>\n<p><span>Browse our extensive collection of smart alarms now and take the first step towards a safer, more secure home.</span></p>",
    "seo_description": "Upgrade your home security with our selection of smart alarm systems. Protect your family and property with cutting-edge technology. Shop now!"
   },
   {
-   "slug": "indoor-cameras-69",
-   "title": "Indoor Cameras",
-   "subtitle": "Surveillance Solutions for Total Home Security",
-   "seo_title": "Shop Indoor Cameras for Home Security & Monitoring",
-   "content_top": "<h2 data-renderer-start-pos=\"1\"><span><span>Empower Your Indoor Security: Safeguard Your Loved Ones and Valuables with Smart Solutions</span></span></h2>\n<p data-renderer-start-pos=\"1\"><span><span>Transform your home or business into a haven of security and peace of mind with our cutting-edge indoor security solutions. Embrace the latest technology to protect what matters most, while seamlessly integrating these innovations into your modern lifestyle.</span></span></p>\n<h3 data-renderer-start-pos=\"1\"><span><span>Discover a New Level of Indoor Protection:</span></span></h3>\n<ul>\n<li data-renderer-start-pos=\"1\"><span><span>Intelligent Indoor Cameras: Keep a watchful eye on your loved ones and belongings with crystal-clear HD video, even in low-light conditions. Our smart cameras offer features like night vision, motion detection, and two-way talk, allowing you to monitor your space remotely and communicate with anyone inside.</span></span></li>\n<li data-renderer-start-pos=\"1\"><span><span>Motion Sensors for Early Detection: Detect movement within your home and receive instant alerts on your smartphone, even when you're away. Deter potential intruders and ensure your property is safeguarded 24/7.</span></span></li>\n<li data-renderer-start-pos=\"1\"><span><span>Smart Locks for Enhanced Access Control: Control who enters your home with keyless entry, remote locking/unlocking, and personalized access codes. Track entry history and receive notifications whenever your door is opened or closed.</span></span></li>\n<li data-renderer-start-pos=\"1\"><span><span>Environmental Sensors for Added Safety: Monitor temperature, humidity, and even smoke levels to create a safer and healthier indoor environment. Receive alerts for potential hazards, such as extreme temperatures or smoke detection.</span></span></li>\n</ul>\n<h3 data-renderer-start-pos=\"1\"><span><span>Your Comprehensive Resource for Indoor Security:</span></span></h3>\n<p data-renderer-start-pos=\"1\"><span><span>Whether you're looking to upgrade your existing security measures or create a new system from scratch, we have you covered. Explore the latest trends, innovative products, and expert tips to design an indoor security solution tailored to your specific needs and budget.</span></span></p>",
-   "parent_slug": "indoor-cameras",
-   "content_bottom": "<h3 data-renderer-start-pos=\"1\"><span><span>Why Choose Our Indoor Security Solutions:</span></span></h3>\n<ul>\n<li data-renderer-start-pos=\"1\"><span>Advanced Technology: Our products utilize state-of-the-art technology for reliable performance and optimal protection.</span></li>\n<li data-renderer-start-pos=\"1\"><span>Ease of Use: Set up your indoor security system in minutes with user-friendly interfaces and intuitive mobile apps.</span></li>\n<li data-renderer-start-pos=\"1\"><span>Seamless Integration: Many of our products integrate seamlessly with popular smart home platforms, allowing you to control your entire home from a single app.</span></li>\n<li data-renderer-start-pos=\"1\"><span>Expert Support: Our team of experts is available to answer your questions and guide you through the selection and installation process.</span></li>\n</ul>\n<h3 data-renderer-start-pos=\"1\"><span><span>Experience Peace of Mind with Indoor Security:</span></span></h3>\n<p data-renderer-start-pos=\"1\"><span><span>Don't leave the safety of your indoor spaces to chance. Invest in the peace of mind that comes with our innovative indoor security solutions.</span></span></p>\n<p data-renderer-start-pos=\"1\"><span><span><span>Browse our wide selection of products today and discover how easy it is to create a secure and protected environment within your home or business.</span></span></span></p>",
-   "seo_description": "Shop our selection of indoor cameras for your home automation needs. Keep an eye on your space with high-quality cameras perfect for any room."
-  },
-  {
    "slug": "home-assistants1718384389-6906",
-   "title": "Smart Home Hub",
-   "subtitle": "Transform your home with the latest in smart home hub technology now!",
-   "seo_title": "Shop the Best Smart Home Hub Products",
+   "title": "Smart Displays and Speakers",
+   "subtitle": "Voice assistants with or without a screen, and wall panels that control the rest of the home",
+   "seo_title": "Smart Displays and Speakers: Compare Models and Prices",
    "content_top": "<h2>Transform Your Home into a Unified Smart Oasis: Unleash the Power of Smart Home Hubs</h2>\n<p>Elevate your lifestyle and take control of your entire smart home ecosystem with our cutting-edge selection of smart home hubs. These central command centers seamlessly integrate all your smart devices, simplifying your daily routines and enhancing the security, comfort, and efficiency of your home.</p>\n<h3>Experience the Ultimate Smart Home Experience:</h3>\n<ul>\n<li>Effortless Control at Your Fingertips: Say goodbye to juggling multiple apps and remotes. With a smart home hub, you can effortlessly manage your lights, thermostats, security cameras, door locks, and more from a single, intuitive interface. Control your entire home with a few taps on your smartphone or simple voice commands.</li>\n<li>Create Personalized Routines: Wake up to your favorite music, have your coffee brewing as you step out of bed, and automatically adjust the temperature throughout the day &ndash; all with custom routines tailored to your lifestyle.</li>\n<li>Enhanced Security and Peace of Mind: Monitor your home's security in real-time, receive alerts for unexpected activity, and remotely control access to your property. With a smart home hub, you can rest assured that your home is protected even when you're away.</li>\n<li>Maximize Energy Efficiency: Optimize your energy usage by automating lights and thermostats based on your schedule and preferences. A smart home hub can help you save money on your energy bills while reducing your environmental footprint.</li>\n</ul>",
    "parent_slug": "smart-home",
    "content_bottom": "<h3>Why Choose Our Smart Home Hubs:</h3>\n<ul>\n<li>Wide Compatibility: Our hubs work with a broad range of smart devices and platforms, giving you the flexibility to choose the brands and devices you love.</li>\n<li>Easy Setup and Intuitive Interface: Get your smart home up and running in no time with our user-friendly setup process and intuitive mobile apps.</li>\n<li>Advanced Features: Enjoy voice control, remote access, custom automation, and more with our feature-rich smart home hubs.</li>\n<li>Reliability and Security: Trust in the reliability and security of our trusted brands, known for their commitment to protecting your data and privacy.</li>\n</ul>\n<h3>Upgrade Your Home Today</h3>\n<p>Don't miss out on the transformative power of smart home hubs. Experience the convenience, comfort, and peace of mind that comes with a truly connected home.</p>\n<p><span>Browse our selection of smart home hubs now and discover the perfect solution to simplify your life and elevate your home experience.</span></p>",
-   "seo_description": "Elevate your home with our selection of smart home hubs. Connect and control all your devices seamlessly for a more convenient and efficient living space."
+   "seo_description": "Compare smart displays and speakers from Amazon, Google, Sonos and eufy: key features and current prices across stores, side by side."
   },
   {
    "slug": "smart-appliances1718384391-7618",
@@ -1121,26 +1081,6 @@
    "parent_slug": "smart-home",
    "content_bottom": "<h3>Unlock the Power of Connectivity:</h3>\n<p>With our smart appliances, you're in control, even when you're not home. Monitor and manage your devices remotely using your smartphone or tablet. Imagine preheating your oven on your commute home, adjusting the thermostat while on vacation, or receiving alerts when your laundry is finished. The possibilities are endless.</p>\n<h3>Embrace a Smarter, More Convenient Lifestyle:</h3>\n<p>Don't settle for ordinary when you can have extraordinary. Upgrade your home with our selection of smart appliances and experience the future of living today.</p>\n<p><span>Ready to transform your home? Explore our range of smart appliances now and discover a new level of convenience and efficiency. Your dream smart home awaits!</span></p>",
    "seo_description": "Transform your home into a smart oasis with our collection of cutting-edge smart appliances. Shop now for the latest in home automation technology."
-  },
-  {
-   "slug": "smart-plugs1718959205-7265",
-   "title": "Smart Plugs",
-   "subtitle": "The easy way to upgrade your home with smart plugs for smart living",
-   "seo_title": "Shop Smart Plugs for Easy Home Automation",
-   "content_top": "<h3><span>Upgrade Your Home with Smart Plugs: Your Gateway to a Smarter, More Efficient Lifestyle</span></h3>\n<p><span>Transform your house into a cutting-edge smart home without breaking the bank! Smart plugs offer a simple yet powerful way to automate and control your everyday appliances and lighting, enhancing both convenience and energy efficiency.</span></p>\n<p><strong><span>Why Choose Smart Plugs?</span></strong></p>\n<ul>\n<li><span><strong>Remote Control:</strong> Imagine turning on your coffee maker from bed, switching off lights you forgot about, or preheating a space heater before you arrive home &ndash; all from your smartphone or voice assistant. Smart plugs put control at your fingertips, no matter where you are.</span></li>\n<li><strong>Energy Savings:</strong><span> Ever left a lamp on all day or wondered if you remembered to unplug your hair straightener? Smart plugs eliminate those concerns. Schedule on/off times, monitor energy usage, and even set up automation based on your daily routines to reduce wasted electricity.</span></li>\n<li><strong>Enhanced Security:</strong><span> Away on vacation? Mimic occupancy by scheduling lights to turn on and off, deterring potential intruders. Some smart plugs even offer \"away mode\" features that randomly activate connected devices for added peace of mind.</span></li>\n<li>V<strong>oice Control: </strong><span>Integrate your smart plugs with popular voice assistants like Amazon Alexa or Google Assistant to control your devices with simple voice commands.</span></li>\n<li><strong>Easy Installation:</strong><span> Smart plugs are incredibly user-friendly. Simply plug them into an existing outlet, connect them to your Wi-Fi network, and start enjoying the benefits of a smarter home.</span></li>\n</ul>",
-   "parent_slug": "smart-plugs-4",
-   "content_bottom": "<h3>Unlock the Full Potential of Your Home</h3>\n<p>Don't settle for a home stuck in the past. Embrace the future of home automation with smart plugs. Start small and see the difference it makes, or go all in and create a truly connected living space that adapts to your needs and preferences.</p>\n<p>With so many options available, you're sure to find the perfect smart plug to suit your lifestyle and budget. Begin your journey towards a smarter home today and discover the convenience and energy savings that smart plugs can offer.</p>",
-   "seo_description": "Discover the convenience and efficiency of smart plugs with our selection of cutting-edge home automation products. Make your home smarter today!"
-  },
-  {
-   "slug": "smart-outlets",
-   "title": "Smart Outlets",
-   "subtitle": "Transform your home with innovative smart outlets for seamless automation and control",
-   "seo_title": "Shop Smart Outlets for Ultimate Home Automation",
-   "content_top": "<h3>Upgrade Your Home with Smart Outlets: The Foundation of a Truly Connected Home</h3>\n<p>Reimagine the way you interact with your home! Smart outlets empower you to transform ordinary electrical outlets into intelligent control centers, revolutionizing your home's functionality and efficiency.</p>\n<p><strong>Why Choose Smart Outlets?</strong></p>\n<ul>\n<li><strong>Seamless Integration:</strong> Unlike smart plugs that may block adjacent outlets, smart outlets replace your existing outlets, maintaining a clean and streamlined look while adding a wealth of smart features.</li>\n<li>W<strong>hole-Room Control: </strong>Control multiple devices plugged into a single smart outlet simultaneously. Perfect for managing entertainment systems, lamps, fans, and more with a single tap or voice command.</li>\n<li><strong>Advanced Scheduling: </strong>Set precise on/off schedules for individual outlets, tailoring them to your specific needs and daily routines. Wake up to freshly brewed coffee, turn off electronics when you leave for work, or create the perfect ambiance for a relaxing evening.</li>\n<li><strong>Energy Monitoring Insights:</strong> Gain valuable insights into your energy usage. Track how much electricity each device consumes and identify potential energy hogs, helping you make informed decisions to reduce your carbon footprint and lower your energy bills.</li>\n<li><strong>Customizable Scenes:</strong> Create personalized scenes that activate multiple outlets and devices with a single touch. Whether it's a \"Movie Night\" scene that dims the lights and powers up your entertainment system or a \"Good Morning\" scene that turns on your coffee maker and plays your favorite music, the possibilities are endless.</li>\n<li><strong>Home Security Boost:</strong> While away, deter potential intruders by scheduling lights to turn on and off, mimicking occupancy and providing an extra layer of security.</li>\n</ul>",
-   "parent_slug": "smart-plugs-4",
-   "content_bottom": "<h3>Your Smart Home Starts with Smart Outlets</h3>\n<p>Smart outlets are the building blocks of a truly connected home. They seamlessly blend into your existing electrical infrastructure, offering a wealth of features that enhance convenience, efficiency, and peace of mind.</p>\n<p>With a wide range of options available, you can choose smart outlets that perfectly match your home's style and meet your specific needs. Embrace the future of home automation and experience the transformative power of smart outlets today.</p>",
-   "seo_description": "Discover a wide range of smart outlets for your home automation needs. Control your devices remotely and save energy with these convenient devices."
   }
  ],
  "product_categories": [
@@ -1158,20 +1098,14 @@
   },
   {
    "id": 3,
-   "name": "Smart Home Hub",
+   "name": "Smart Displays and Speakers",
    "slug": "home-assistants1718384389-6906",
    "description": null
   },
   {
    "id": 4,
-   "name": "Indoor Security",
-   "slug": "indoor-cameras",
-   "description": null
-  },
-  {
-   "id": 5,
    "name": "Indoor Cameras",
-   "slug": "indoor-cameras-69",
+   "slug": "indoor-cameras",
    "description": null
   },
   {
@@ -1182,7 +1116,7 @@
   },
   {
    "id": 7,
-   "name": "Outdoor Security",
+   "name": "Outdoor Cameras",
    "slug": "outdoor-cameras",
    "description": null
   },
@@ -1194,7 +1128,7 @@
   },
   {
    "id": 9,
-   "name": "Security & Surveillance",
+   "name": "Security Camera Systems",
    "slug": "security-surveillance-7",
    "description": null
   },
@@ -1211,12 +1145,6 @@
    "description": null
   },
   {
-   "id": 12,
-   "name": "Smart Alarms",
-   "slug": "smart-alarms-11",
-   "description": null
-  },
-  {
    "id": 13,
    "name": "Smart Appliances",
    "slug": "smart-appliances1718384391-7618",
@@ -1224,7 +1152,7 @@
   },
   {
    "id": 14,
-   "name": "Smart Doorbells",
+   "name": "Video Doorbells",
    "slug": "smart-doorbells-9",
    "description": null
   },
@@ -1235,12 +1163,6 @@
    "description": null
   },
   {
-   "id": 16,
-   "name": "Home Automation",
-   "slug": "smart-home-automation",
-   "description": null
-  },
-  {
    "id": 17,
    "name": "Smart Hubs",
    "slug": "smart-hubs-29",
@@ -1248,7 +1170,7 @@
   },
   {
    "id": 18,
-   "name": "Automated Lighting",
+   "name": "Smart Lighting",
    "slug": "smart-lighting-1",
    "description": null
   },
@@ -1259,33 +1181,15 @@
    "description": null
   },
   {
-   "id": 20,
-   "name": "Smart Outlets",
-   "slug": "smart-outlets",
-   "description": null
-  },
-  {
    "id": 21,
    "name": "Smart Plugs and Outlets",
    "slug": "smart-plugs-4",
    "description": null
   },
   {
-   "id": 22,
-   "name": "Smart Plugs",
-   "slug": "smart-plugs1718959205-7265",
-   "description": null
-  },
-  {
    "id": 23,
    "name": "Motion Sensors",
    "slug": "smart-sensors-6",
-   "description": null
-  },
-  {
-   "id": 24,
-   "name": "Smart Surveillance Cameras",
-   "slug": "smart-surveillance-cameras",
    "description": null
   },
   {
@@ -1316,7 +1220,7 @@
    "brand_id": 26,
    "image_url": "https://m.media-amazon.com/images/I/41Lf48M3D9L._SL1200_.jpg",
    "highlights": "[\"Pack of four Wi-Fi smart plugs, rated 15 A at 120 volts\",\"Set up through the Smart Life app on 2.4GHz Wi-Fi only\",\"Listed as working with Alexa, Google Assistant and SmartThings\",\"Schedules, countdown timers and room groups in the app\",\"Compact 1.9 x 1.9 x 1.2 inch body, listed as ETL and IP44\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A four-pack of 15A Wi-Fi smart plugs that work through the Smart Life app, Alexa and Google Assistant. 2.4GHz Wi-Fi only, with no hub listed."
   },
   {
@@ -1350,7 +1254,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/21uCUt4E4ZL._SL1200_.jpg",
    "highlights": "[\"Connects over Bluetooth or 2.4 GHz WiFi; 5 GHz is not supported\",\"No hub required; set up through the Govee Home app\",\"Works with Amazon Alexa and Google Assistant voice commands\",\"Schedules, timers and group control of several plugs\",\"Rated 120 V; listing gives 10A and 1100W; ETL and FCC listed\",\"Box holds one smart plug (H5083) and a user manual\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A compact Govee plug that adds app, schedule and voice control to one outlet over 2.4 GHz WiFi or Bluetooth, with no hub needed. Alexa and Google Assistant supported."
   },
   {
@@ -1367,7 +1271,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/310tVwCQrVL._SL1200_.jpg",
    "highlights": "[\"Four-pack of Govee H5083 smart plugs\",\"Pairs over Bluetooth or 2.4 GHz WiFi; 5 GHz not supported\",\"Works with Alexa and Google Assistant, per the listing\",\"Timers, schedules and group control; no hub required\",\"Listed as ETL and FCC certified, 120 V\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A four-pack of Govee WiFi smart plugs (H5083) that pair over Bluetooth or 2.4 GHz WiFi, with timers, groups, and Alexa and Google voice control."
   },
   {
@@ -1384,7 +1288,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/318hT1pOvRL._SL1200_.jpg",
    "highlights": "[\"Wi-Fi smart plug for 120 V outlets, rated 15 A\",\"Works with Amazon Alexa and Google Assistant, per the listing\",\"Timer and countdown schedules for automatic on and off\",\"Needs a 2.4GHz Wi-Fi network; set up through the Kasa app\",\"Listed as meeting UL specifications, with a 2-year warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A single Wi-Fi smart plug for 120V outlets. Control a lamp or fan from the Kasa app or by voice, with timers and schedules. It needs a 2.4GHz network."
   },
   {
@@ -1401,7 +1305,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/41JnNfpIRXL._SL1200_.jpg",
    "highlights": "[\"Pack of four HS103 Wi-Fi smart plugs\",\"Works with Amazon Alexa and Google Assistant voice control\",\"Remote control through the free Kasa app\",\"Timer and countdown scheduling\",\"Needs a 2.4GHz Wi-Fi connection\",\"Rated 15 A, 120 V AC, 1800 W; 2 year warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A four-pack of Wi-Fi smart plugs that switch lamps and fans by app, voice or schedule. Works with Alexa and Google Assistant on a 2.4GHz network."
   },
   {
@@ -1418,7 +1322,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/31d+RuyyC5S._SL1200_.jpg",
    "highlights": "[\"Two-pack of mini Wi-Fi smart plugs, model EP10P2\",\"Works with Alexa and Google Assistant voice control\",\"Needs a 2.4GHz Wi-Fi network; controlled in the Kasa app\",\"Rated 15 A, 120 V AC, 1800 watts\",\"Timer, countdown and scheduling on/off control\",\"Listed as meeting UL; 2-year manufacturer warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Two-pack of mini Wi-Fi plugs that switch lamps and small appliances from the Kasa app or by voice. Needs 2.4GHz Wi-Fi; rated 15 A, 1800 W, UL listed."
   },
   {
@@ -1435,7 +1339,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/41tyjDiDGgL._SL1200_.jpg",
    "highlights": "[\"Pack of four Wi-Fi mini smart plugs, with a quick start guide\",\"Rated 15 A, 120 volts and 1800 watts\",\"Works with Amazon Alexa, Google Assistant and the Kasa app\",\"Needs 2.4GHz Wi-Fi, per the listing\",\"Timer and countdown schedules for lamps, fans and similar devices\",\"UL listed, with a 2-year warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A four-pack of Wi-Fi mini smart plugs rated 15 A and 1800 W. They work with the Kasa app, Alexa and Google Assistant on a 2.4GHz network."
   },
   {
@@ -1469,7 +1373,7 @@
    "brand_id": 110,
    "image_url": "https://m.media-amazon.com/images/I/411QHB8RnuL._SL1200_.jpg",
    "highlights": "[\"Three-pack of mini Wi-Fi smart plugs with Matter support\",\"Listed as working with Apple Home, Alexa, Google Home and SmartThings\",\"Rated 15 A, 120 V AC, 1800 watts\",\"App, voice and scheduling control, with Bluetooth setup\",\"Listed with UL certification and a 2-year manufacturer warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A three-pack of compact Wi-Fi smart plugs with Matter support. Control lamps and fans by app, voice or schedule; 15 A, 120 V, 1800 W rating."
   },
   {
@@ -2525,7 +2429,7 @@
    "brand_id": 34,
    "image_url": "https://m.media-amazon.com/images/I/41jgsZyZQiL._SL1200_.jpg",
    "highlights": "[\"Matter-enabled smart USB plug, model FT-200\",\"Connects over 2.4GHz Wi-Fi\",\"Listed at 10W maximum output\",\"Works with Siri, Alexa, Google Assistant, SmartThings and Aqara\",\"Timers and automations for USB lamps, fans, diffusers and humidifiers\",\"One-year manufacturer warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A small Matter-enabled USB plug that adds Wi-Fi timers and voice control to USB-powered lamps, fans and diffusers. Listed at 10W maximum output."
   },
   {
@@ -2851,7 +2755,7 @@
    "brand_id": 20,
    "image_url": "https://m.media-amazon.com/images/I/41kHgpkMp-L._SL1200_.jpg",
    "highlights": "[\"Wi-Fi and Bluetooth, with Matter support listed\",\"Works with Alexa, Google Assistant, SmartThings and Apple Home\",\"Rated 15 A, 120 volts, up to 1800 watts\",\"Slim body leaves the second wall outlet free\",\"Schedules and remote control through the Cync app\",\"Listed as ETL, FCC and MSS compliant\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A plug-in Wi-Fi smart plug for lamps and small appliances. Cync lists Matter, Alexa, Google Assistant, SmartThings and Apple Home support, with app scheduling."
   },
   {
@@ -2868,7 +2772,7 @@
    "brand_id": 38,
    "image_url": "https://m.media-amazon.com/images/I/31HERUFyyQL._SL1200_.jpg",
    "highlights": "[\"Rated 120V, 15A, 1800W for appliances such as coffee makers\",\"Bluetooth setup, then Wi-Fi on 2.4GHz or 5GHz bands\",\"Works with Alexa and Google Home after linking through the GHome app\",\"Control by app, voice or the push button on the plug\",\"Timers, schedules and grouping of multiple plugs per the listing\",\"Compact at 2.1 x 2.1 x 1.1 inches; ETL and FCC listed\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A compact Wi-Fi and Bluetooth smart plug rated 120V/15A (1800W), controlled by app, button or voice through Alexa and Google Home."
   },
   {
@@ -2885,7 +2789,7 @@
    "brand_id": 85,
    "image_url": "https://m.media-amazon.com/images/I/41-LM3gmNfL._SL1200_.jpg",
    "highlights": "[\"Plug-in smart plug for lamps and appliances; no wiring or tools needed\",\"Controlled via the WiZ app, accessories or voice assistants\",\"Listed as Matter compatible with Alexa, Google Home and Apple Home\",\"Not compatible with Philips Hue products, per the listing\",\"Rated for up to 1875 watts at 125 volts; Type B plug, indoor use, 2-year warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A plug-in smart plug from Philips WiZ for lamps and small appliances. Set it up in the WiZ app, then use schedules or voice commands. Not for Philips Hue."
   },
   {
@@ -2919,7 +2823,7 @@
    "brand_id": 65,
    "image_url": "https://m.media-amazon.com/images/I/31GQSZs7ywL._SL1200_.jpg",
    "highlights": "[\"Pack of four WiFi smart plugs, model 75703\",\"Voice control listed for Alexa, Google Assistant and Siri Shortcuts\",\"Not compatible with Apple HomeKit, per the listing\",\"No hub or extra accessories required, per the listing\",\"120 volt Type A plugs with a 2-year warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Four WiFi smart plugs that work through the SMART+ app and voice assistants. No hub is needed, and they run on 120 V outlets with a 2-year warranty."
   },
   {
@@ -2936,7 +2840,7 @@
    "brand_id": 110,
    "image_url": "https://m.media-amazon.com/images/I/41gZLbJ6+rL._SL1200_.jpg",
    "highlights": "[\"Pack of four Tapo P110M smart plugs with a quick installation guide\",\"Connects over Wi-Fi and Matter, per the listing\",\"Control by app, voice and scheduling, with Alexa and Google Assistant named\",\"Energy monitoring with usage statistics, per the listing\",\"Rated 15 A and 1800 watts; 1.5 x 1.5 x 2.6 inches\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Four Wi-Fi smart plugs with Matter support, app and voice control, scheduling and energy monitoring, rated 15 A and 1800 W."
   },
   {
@@ -2953,7 +2857,7 @@
    "brand_id": 115,
    "image_url": "https://m.media-amazon.com/images/I/21PyWEwdfmL._SL1200_.jpg",
    "highlights": "[\"Pack of four Zigbee 3.0 smart plugs\",\"Zigbee hub required, or an Echo with a built-in Zigbee hub\",\"Energy monitoring on Home Assistant, SmartThings, Hubitat and THIRDREALITY Hub Gen2\",\"Restore-state setting for after a power cut, on selected hubs\",\"Voice control through Alexa or Google Home via a compatible hub\",\"Plugs can be grouped and switched together\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A four-pack of Zigbee 3.0 smart plugs with energy monitoring. A Zigbee hub or an Echo with a built-in Zigbee hub is required."
   },
   {
@@ -3004,7 +2908,7 @@
    "brand_id": 13,
    "image_url": "https://m.media-amazon.com/images/I/21PUY3NUQiL._SL1200_.jpg",
    "highlights": "[\"Two Blink Mini 2K+ plug-in indoor cameras in one pack\",\"Up to 2K (2560 x 1440) video, 138° diagonal field of view\",\"Infrared night vision plus a low-light colour mode\",\"Two-way talk with noise cancellation and a built-in siren\",\"Mains-powered via USB-C; needs 2.4 GHz Wi-Fi\",\"Works with Alexa; can chime for a Blink Video Doorbell\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "Two plug-in Blink Mini 2K+ indoor cameras with 2560 x 1440 video, a 138° view, two-way talk, a built-in siren and Alexa support."
   },
   {
@@ -3021,7 +2925,7 @@
    "brand_id": 26,
    "image_url": "https://m.media-amazon.com/images/I/41mBS3DCLvL._SL1200_.jpg",
    "highlights": "[\"Pack of four Wi-Fi smart plugs, model ET05\",\"Rated 10 A (1,200 W) in the maker's manual; the store listing says 15 A\",\"Dual-band Wi-Fi with Bluetooth setup; no hub required\",\"Controlled through the Smart Life app, Alexa or Google Home\",\"Schedules, timers and group control for several plugs\",\"ETL listed; ABS plastic body\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Four Wi-Fi smart plugs rated 10 A (1,200 W) in the maker's manual, set up by Bluetooth and run from the Smart Life app. Dual-band, no hub, with schedules and voice control."
   },
   {
@@ -3038,7 +2942,7 @@
    "brand_id": 29,
    "image_url": "https://m.media-amazon.com/images/I/318882GePyL._SL1200_.jpg",
    "highlights": "[\"4K video with 360-degree pan and tilt coverage, controlled from a phone app\",\"AI detection of people and pets, with automatic tracking, as listed\",\"Color night vision with a built-in spotlight, plus infrared mode\",\"Works with Apple HomeKit, Amazon Alexa and Google Assistant\",\"Local SD card storage (card sold separately); the listing says no monthly fee for core functions\",\"Corded power via USB cable and adapter; indoor use only\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "A corded indoor Wi-Fi camera with 4K video, pan and tilt, AI pet and person tracking, color night vision and two-way audio. It works with HomeKit, Alexa and Google."
   },
   {
@@ -3055,7 +2959,7 @@
    "brand_id": 37,
    "image_url": "https://m.media-amazon.com/images/I/41K1vsDKv8L._SL1200_.jpg",
    "highlights": "[\"Two Wi-Fi smart plugs, controlled through the Geeni app on Android or iOS\",\"Works with Alexa and Google Assistant voice commands, per the listing\",\"Connects to 2.4GHz Wi-Fi with no hub required\",\"Schedules and timers for lamps and small appliances\",\"Rated 10 A and 1,250 W in Geeni's start guide, Type B plug, UL listed spec\",\"One-year limited warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Two Wi-Fi smart plugs for the Geeni app, with schedules, timers and Alexa or Google voice control. 2.4GHz Wi-Fi, no hub, 10 A (1,250 W) per the maker's guide."
   },
   {
@@ -3072,7 +2976,7 @@
    "brand_id": 38,
    "image_url": "https://m.media-amazon.com/images/I/41Zy-7RaCKL._SL1200_.jpg",
    "highlights": "[\"Rated 10 A and 1200 W at 120 volts\",\"Works with Alexa and Google Home after setup in the GHome app\",\"Controlled by app, voice or touch button\",\"Connects on 2.4GHz Wi-Fi only, per the listing\",\"Timers and schedules for lamps, fans and humidifiers\",\"Lists ETL and FCC standards; IP40 protection rating\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A plug-in Wi-Fi smart plug rated 10 A and 1200 W. It works with Alexa and Google Home, runs on 2.4GHz Wi-Fi only, and sets up through the GHome app."
   },
   {
@@ -3089,7 +2993,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/41S-3dOjCRL._SL1200_.jpg",
    "highlights": "[\"Pack of four smart plugs, model H5086\",\"Rated 15A at 110 volts, Type B three-prong plug\",\"Wi-Fi and Bluetooth control through the Govee Home app\",\"Works with Alexa and Google Assistant; no hub required\",\"Energy monitoring with daily, weekly and monthly data, up to a year\",\"Lists CA65, ETL, FCC and SDOC; no 5G Wi-Fi support\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Four Govee Wi-Fi and Bluetooth smart plugs rated 15A, with energy monitoring, timers and Alexa or Google Assistant control. No hub needed."
   },
   {
@@ -3106,7 +3010,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/211kysMPvPL._SL1200_.jpg",
    "highlights": "[\"Controls one outlet over WiFi or Bluetooth via the Govee Home app\",\"Works with Alexa and Google Assistant, per the listing\",\"Rated 15 A at 120 volts, Type B plug\",\"No hub required; 2.4GHz WiFi only, no 5G\",\"Listed as ETL and FCC certified, with fire-resistant materials\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A 15A, 120V Govee smart plug (H5080) that controls one outlet over 2.4GHz WiFi or Bluetooth, with Alexa and Google Assistant voice control and no hub."
   },
   {
@@ -3123,7 +3027,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/314+0dLKp8L._SL1200_.jpg",
    "highlights": "[\"Two-pack of Govee H5083 smart plugs for 120V outlets\",\"Works with Alexa and Google Assistant voice control\",\"Set on/off schedules and group-control several plugs\",\"Bluetooth or WiFi pairing; no hub required, per the listing\",\"2.4GHz WiFi only; 5GHz networks are not supported\",\"Listed as ETL and FCC certified\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Two-pack Govee H5083 smart plugs for 120V outlets. Control via the Govee Home app, Alexa or Google Assistant, with schedules and no hub. 2.4GHz WiFi only."
   },
   {
@@ -3140,7 +3044,7 @@
    "brand_id": 71,
    "image_url": "https://m.media-amazon.com/images/I/31MLZR7oR5L._SL1200_.jpg",
    "highlights": "[\"Two-pack of plug-in smart outlets, white\",\"Rated 120V, 15A, 1800W per the listing\",\"Works with Apple Home, Alexa, Google Home and SmartThings via Matter\",\"2.4GHz Wi-Fi only; Matter hub or controller needed for those platforms\",\"App control, timers and schedules; AiDot app works without a hub\",\"FCC listed; item highlight also states ETL certified\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A two-pack of 15A, 1800W Wi-Fi smart plugs with Matter support, app and voice control, and timers. Needs 2.4GHz Wi-Fi and, for most platforms, a Matter hub."
   },
   {
@@ -3174,7 +3078,7 @@
    "brand_id": 76,
    "image_url": "https://m.media-amazon.com/images/I/41bBwYJYloL._SL1200_.jpg",
    "highlights": "[\"Two AC sockets, each scheduled and switched independently\",\"IP44 weatherproof housing with a sockets cover, per the listing\",\"Works with Apple HomeKit and Siri via the Meross app\",\"Also listed for Alexa, Google Assistant and SmartThings\",\"ETL and FCC listed, 110 volt Type B plug\",\"1-year Meross warranty; 10 A per socket, 15 A in total\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Meross outdoor smart plug with two separately controlled sockets, an IP44 weatherproof housing, HomeKit and Siri support, plus timers and sunrise/sunset schedules."
   },
   {
@@ -3226,7 +3130,7 @@
    "brand_id": 38,
    "image_url": "https://m.media-amazon.com/images/I/216S+hoOuSL._SL1200_.jpg",
    "highlights": "[\"Pack of two Wi-Fi smart plugs\",\"Works with Alexa and Google Home via the GHome app\",\"2.4GHz Wi-Fi only; 5GHz is not supported\",\"Rated 10 A, 120 V; listing gives 1200W\",\"ETL and FCC listed\",\"Compact: 2.03 x 1.97 x 1.97 inches\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A two-pack of compact Wi-Fi smart plugs that work with Alexa and Google Home through the GHome app. 2.4GHz only, rated 10A, 120V, ETL and FCC listed."
   },
   {
@@ -3243,7 +3147,7 @@
    "brand_id": 115,
    "image_url": "https://m.media-amazon.com/images/I/2148VLv4QvL._SL1200_.jpg",
    "highlights": "[\"Pack of four Zigbee 3.0 smart plugs; a Zigbee hub is required\",\"Rated 15 A at 110 volts, plug-in blade design\",\"Power monitoring listed with ±1% detection accuracy\",\"Acts as a Zigbee repeater to extend the mesh network\",\"Remote and voice control via compatible Alexa or Google Home setups\",\"Choose the on/off state after reconnection on supported hubs\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A four-pack of Zigbee smart plugs rated 15 A at 110 V, with power monitoring, mesh repeating and voice control. A Zigbee hub is required."
   },
   {
@@ -3260,7 +3164,7 @@
    "brand_id": 110,
    "image_url": "https://m.media-amazon.com/images/I/41qiSzMtqBL._SL1200_.jpg",
    "highlights": "[\"Four-pack of Tapo P115 mini Wi-Fi smart plugs, each with one three-prong outlet\",\"Energy tracking with usage charts and electricity cost estimates, per the listing\",\"Works with Amazon Alexa, Google Assistant and Samsung SmartThings\",\"Rated 15 A, 1800 W resistive load, 100 to 125 V; 2.4 GHz Wi-Fi only\",\"Smart charging cut-off at a battery limit you set, plus overload auto-shutoff\",\"Indoor use only (IP00); ETL, FCC and RoHS listed\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Four Wi-Fi mini plugs that track energy use, run on schedules and answer to Alexa, Google Assistant or SmartThings. 2.4 GHz Wi-Fi only."
   },
   {
@@ -3277,7 +3181,7 @@
    "brand_id": 95,
    "image_url": "https://m.media-amazon.com/images/I/21xqT7zNyhL._SL1200_.jpg",
    "highlights": "[\"Two Wi-Fi smart plugs in one pack, each with a touch switch\",\"Controls by app, schedule and voice: Alexa, Google Assistant, SmartThings\",\"Rated 10 A and 1100 watts, with PC+ABS V0 fire-rated housing\",\"Connects over 2.4GHz Wi-Fi by QR code in the Smart Life app\",\"Listing says no hub is required; ETL listed, IP44 rated\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A two-pack of Wi-Fi smart plugs that switch lamps and small appliances by app, schedule or voice with Alexa and Google Assistant. No hub is listed as needed."
   },
   {
@@ -3295,7 +3199,7 @@
    "brand_id": null,
    "image_url": "https://m.media-amazon.com/images/I/21RImp7632L._SL1200_.jpg",
    "highlights": "[\"Listed as working with Alexa and Google Home voice commands\",\"Controlled through the Cozylife app over WiFi\",\"Programmable timers and schedules, per the listing\",\"Group several plugs and control them with one tap\",\"Access can be shared with family or friends, per the listing\",\"Model number SOT-CW1NA1\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A WiFi smart plug listed as working with Alexa and Google Home, controlled by voice or the Cozylife app, with timers, schedules and group control."
   },
   {
@@ -3330,7 +3234,7 @@
    "brand_id": 131,
    "image_url": "https://m.media-amazon.com/images/I/31NprO4L6tL._SL1200_.jpg",
    "highlights": "[\"Rated 15 A at 120 volts, with a listed 1800 watts\",\"Shows live power use in the YoLink app; energy data can be exported\",\"Uses LoRa and needs a YoLink Hub, sold separately\",\"Cycle schedules set days, times, repeat intervals and durations\",\"Works with Alexa, Google Assistant, IFTTT and Home Assistant\",\"Listed as ETL compliant; IP00 rating, so indoor use only\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A 15-amp, 120-volt plug-in smart plug that tracks power use in the YoLink app. It talks to a YoLink Hub over LoRa, so the hub is required."
   },
   {
@@ -3347,7 +3251,7 @@
    "brand_id": 3,
    "image_url": "https://m.media-amazon.com/images/I/21MVh2fG+HL._SL1200_.jpg",
    "highlights": "[\"Pack of four smart plugs, white\",\"Works with Alexa by voice or in the Alexa app\",\"Schedules and routines to switch devices on or off\",\"Listing says no extra hub or app is needed\",\"Model number HPP-A11S-WB-4P\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A four-pack of Alexa-compatible smart plugs for turning lamps and small appliances on or off by voice, app or schedule, with no hub listed as needed."
   },
   {
@@ -3450,7 +3354,7 @@
    "brand_id": 26,
    "image_url": "https://m.media-amazon.com/images/I/31KDhkl3nOL._SL1200_.jpg",
    "highlights": "[\"Pack of two Wi-Fi smart plugs rated 15 A at 110 V AC\",\"No hub needed; setup through the Smart Life app over 2.4GHz Wi-Fi\",\"Works with Alexa, Google Assistant and SmartThings\",\"Schedules, countdown timers and grouped control in the app\",\"Compact 1.9 x 1.2 x 1.9 inch body; ETL, FCC and IC listed\",\"24-month warranty as listed\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Two Wi-Fi plugs rated 15 A for appliances. Control them by app or voice, set schedules, no hub needed. Works on 2.4GHz Wi-Fi only."
   },
   {
@@ -3468,7 +3372,7 @@
    "brand_id": null,
    "image_url": "https://m.media-amazon.com/images/I/31NOg-5pEvL._SL1200_.jpg",
    "highlights": "[\"Set up through the Smart Life app, with phone Bluetooth used to find the plug\",\"Works with Alexa and Google Assistant once linked in the Smart Life app\",\"Listed as compatible with SmartThings\",\"Timers and schedules for lamps, coffee makers and similar devices\",\"Mini round body listed as not covering the neighbouring outlet\",\"Listed with ETL and FCC certifications\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A mini Wi-Fi smart plug set up through the Smart Life app, with Alexa and Google Assistant voice control, timers and schedules for lamps and small appliances."
   },
   {
@@ -3502,7 +3406,7 @@
    "brand_id": 31,
    "image_url": "https://m.media-amazon.com/images/I/31+OmpJ-E+L._SL1200_.jpg",
    "highlights": "[\"Wi-Fi smart plug that needs no hub, per the listing\",\"Works on 2.4 GHz Wi-Fi networks only\",\"Rated 15 A, 120 volts and 1800 watts\",\"Compatible with Amazon Alexa and Google Home Assistant\",\"Schedules and timers set through the Feit Electric app\",\"One-year manufacturer warranty; ETL specification listed\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A Wi-Fi smart plug rated 15 A and 1800 W that works with Alexa and Google Home. It connects to 2.4 GHz Wi-Fi, needs no hub and supports schedules."
   },
   {
@@ -3519,7 +3423,7 @@
    "brand_id": 38,
    "image_url": "https://m.media-amazon.com/images/I/415vGdkEL8L._SL1200_.jpg",
    "highlights": "[\"Works with Alexa and Google Home voice assistants\",\"Connects over 2.4GHz Wi-Fi only; setup starts in the GHome App\",\"Rated 10 A, 120 volts, 1200 watts\",\"App, remote, touch and voice control; timers and schedules\",\"Group control and app sharing with family members\",\"Compact 2.1 x 2.1 x 1.1 inch plastic body, IP40 rated\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A Wi-Fi smart plug for lamps and small appliances, controlled by app, schedule or voice with Alexa and Google Home. Needs 2.4GHz Wi-Fi and the GHome App."
   },
   {
@@ -3571,7 +3475,7 @@
    "brand_id": 71,
    "image_url": "https://m.media-amazon.com/images/I/41h6P4cm7qL._SL1200_.jpg",
    "highlights": "[\"Pack of four Matter smart plugs plus one remote\",\"Rated 15 A / 1800W, Type B plug\",\"Works with Apple Home, Alexa, Google Home, SmartThings and AiDot\",\"2.4GHz Wi-Fi only; IPv6 network supported\",\"Hub or controller needed for most platforms; AiDot app works without one\",\"Schedules, timers and remote control from the app\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A 4-pack of Matter smart plugs rated 15A/1800W. They work with Apple Home, Alexa, Google Home, SmartThings or AiDot on 2.4GHz Wi-Fi."
   },
   {
@@ -3588,7 +3492,7 @@
    "brand_id": 76,
    "image_url": "https://m.media-amazon.com/images/I/41cwQbcYt0L._SL1200_.jpg",
    "highlights": "[\"Pack of four plugs, rated 15A at 120 volts\",\"Made for Apple HomeKit; also listed for Alexa, Google and SmartThings\",\"Connects to 2.4GHz Wi-Fi\",\"Remote HomeKit use needs a HomePod, Apple TV or iPad as a bridge\",\"Schedules with sunrise and sunset settings\",\"1-year Meross warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Four Wi-Fi smart plugs for Apple HomeKit, rated 15A at 120V. They work on 2.4GHz Wi-Fi and are listed as Alexa and Google compatible, with a 1-year warranty."
   },
   {
@@ -3710,7 +3614,7 @@
    "brand_id": null,
    "image_url": "https://m.media-amazon.com/images/I/31mIk+V+QgL._SL1200_.jpg",
    "highlights": "[\"Two independently controlled outlets in one plug\",\"Rated 15A, 120V, 1800W per the listing\",\"Works on 2.4GHz Wi-Fi only; Bluetooth used for setup\",\"Voice control with Alexa and Google Assistant after app setup\",\"Timers and schedules through the GHome, Smart Life or Tuya app\",\"Listed with V0 fire-resistant casing, overload and surge protection\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A Wi-Fi smart plug with two separately controlled outlets, rated 15A/1800W. It works with Alexa and Google Assistant and needs a 2.4GHz network."
   },
   {
@@ -3745,7 +3649,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/31s2RqszfpL._SL1200_.jpg",
    "highlights": "[\"Wi-Fi smart plug with energy monitoring, model KP115\",\"Rated 15 A, 120 V AC, 1800 W\",\"Works with Alexa and Google Assistant; IFTTT and vera also listed\",\"Listing says 2.4GHz Wi-Fi is required\",\"Schedules and timers set in the Kasa app\",\"UL specification listed; 2-year warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A compact Wi-Fi smart plug with energy monitoring, app control, schedules and voice control via Alexa or Google Assistant. Rated 15 A at 120 V, 1800 W."
   },
   {
@@ -3762,7 +3666,7 @@
    "brand_id": 38,
    "image_url": "https://m.media-amazon.com/images/I/31U7AvQmlIL._SL1200_.jpg",
    "highlights": "[\"Connects by Bluetooth or 2.4GHz Wi-Fi\",\"Works with Alexa and Google Assistant after app setup\",\"Rated 10 A, 120 V, 1200 watts\",\"Apps listed: GHome, Smart Life and Tuya\",\"Timers, schedules, group control and app sharing\",\"ETL and FCC listed, IP40 rating\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A 10 A, 120 V WiFi and Bluetooth smart plug that works through the GHome, Smart Life or Tuya app, with Alexa and Google Assistant voice control."
   },
   {
@@ -3796,7 +3700,7 @@
    "brand_id": 8,
    "image_url": "https://m.media-amazon.com/images/I/31xUomh42-L._SL1200_.jpg",
    "highlights": "[\"Needs an Aqara Hub for use, sold separately\",\"Controls appliances remotely through the Aqara Home app\",\"Monitors power use of the connected appliance\",\"Rated 15 A at 120 V, Type A plug\",\"Doubles as a Zigbee signal repeater\",\"Listed as compatible with Alexa, Google Assistant and Apple HomeKit\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A 15A Type A smart plug that tracks power use and sets schedules from the Aqara Home app. It needs an Aqara Hub, sold separately, and also repeats Zigbee signal."
   },
   {
@@ -3813,7 +3717,7 @@
    "brand_id": 86,
    "image_url": "https://m.media-amazon.com/images/I/31c56c22XSL._SL1200_.jpg",
    "highlights": "[\"Plugs into a US 120 V outlet and switches any lamp on or off from the Hue app\",\"Bluetooth control out of the box; no Hue Bridge needed for basic use\",\"Adding a Hue Bridge brings automations, remote control and Matter support\",\"Alexa and Google Assistant voice control set up in the Hue app; listed as HomeKit compatible\",\"Indoor plug rated IP20, with a 1,800 W maximum load per Hue's US product page\",\"One plug in the box; 2-year warranty stated\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A small indoor plug-in switch that brings an ordinary lamp into the Hue app. Works over Bluetooth alone, or with a Hue Bridge for schedules and remote control."
   },
   {
@@ -3830,7 +3734,7 @@
    "brand_id": 38,
    "image_url": "https://m.media-amazon.com/images/I/41kAQMtriOL._SL1200_.jpg",
    "highlights": "[\"Pack of four mini smart plugs, no separate hub needed per the brand\",\"Connects to 2.4GHz Wi-Fi only; 5GHz is not supported\",\"Set up in the GHome app first, then use Alexa or Google Home voice control\",\"Schedules, auto-off timers and group control from the app\",\"Rated 120V, 10A and 1200W; listed as ETL and FCC certified\",\"Each plug is about 2 x 2 x 1 inches, Type B plug\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A four-pack of Wi-Fi mini smart plugs that work over 2.4GHz, need no hub, and switch lamps and small appliances by app, voice or schedule."
   },
   {
@@ -3934,7 +3838,7 @@
    "brand_id": 26,
    "image_url": "https://m.media-amazon.com/images/I/316MY3h+R4L._SL1200_.jpg",
    "highlights": "[\"Works over 2.4GHz Wi-Fi only; the listing says no hub is required\",\"Voice control through Alexa and Google Home, set up via the Smart Life app\",\"Timers, countdowns, cycles and random schedules from the app\",\"Rated 120 volts and 15 A, Type B plug\",\"Mini round ABS body, about 1.97 x 2.09 x 1.97 inches\",\"ETL and FCC certifications listed; SmartThings supported\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A compact 120V Wi-Fi smart plug with app, timer and voice control through Alexa or Google Home. Needs 2.4GHz Wi-Fi and the Smart Life app; no hub required."
   },
   {
@@ -3951,7 +3855,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/31DVwygL9XL._SL1200_.jpg",
    "highlights": "[\"Two plugs in the pack, each with two independently controlled sockets\",\"Connects by Wi-Fi and Bluetooth; the listing says 5G Wi-Fi is not supported\",\"Works with the Govee Home app, Alexa and Google Assistant\",\"Rated 15 A, 120 volts, 1800 watts\",\"Lists ETL, FCC and CA65 compliance; IP00 rating, so indoor use\",\"No separate hub needed, per the listing\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Two Govee dual-outlet smart plugs for 120 V outlets. Each controls two sockets separately by app, Alexa or Google Assistant over 2.4 GHz Wi-Fi or Bluetooth."
   },
   {
@@ -3968,7 +3872,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/319nDi8kRhL._SL1200_.jpg",
    "highlights": "[\"Pack of four H5080 smart plugs, with a user manual\",\"Controls through the Govee Home app over WiFi and Bluetooth, no hub required\",\"Works with Alexa and Google Assistant voice control\",\"15A, 120V, Type B plug; the listing says it takes one outlet only\",\"Listed as ETL and FCC certified; 2.4GHz WiFi only\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Govee H5080 smart plugs (4-pack) control lamps and appliances through the Govee Home app or Alexa and Google Assistant, over 2.4GHz WiFi and Bluetooth."
   },
   {
@@ -3985,7 +3889,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/31yXbzauwbL._SL1200_.jpg",
    "highlights": "[\"Rated for up to 15A/1875W\",\"IP64 weather resistance, listed as dust and splash protection\",\"Attached waterproof cover for the outlet face when not in use\",\"Works with Alexa, Google Home and SmartThings; no hub required\",\"Schedules, countdown timer and sunset/sunrise offset in the Kasa app\",\"Needs 2.4GHz Wi-Fi; listed range up to 300 feet\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Single outdoor Wi-Fi plug rated 15A/1875W with IP64 weather resistance. Needs 2.4GHz Wi-Fi, no hub, and works with Alexa, Google Home and SmartThings."
   },
   {
@@ -4002,7 +3906,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/311Ahak4KIL._SL1200_.jpg",
    "highlights": "[\"Pack of three Wi-Fi smart plugs, model HS103P3\",\"Works with Alexa; the listing also names Google Assistant\",\"Remote control from the Kasa app on a smartphone\",\"Schedules turn lamps, fans or holiday lights on and off\",\"Connects to 2.4GHz Wi-Fi, per the listing\",\"Listed as UL certified\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A three-pack of Kasa Wi-Fi smart plugs (model HS103P3) for scheduling lamps and small appliances, with Alexa voice control and the Kasa app."
   },
   {
@@ -4019,7 +3923,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/41LVbPDPTeL._SL1200_.jpg",
    "highlights": "[\"Works with Apple HomeKit, Alexa, Google Assistant and SmartThings\",\"Wi-Fi control from the free Kasa app, with scheduling\",\"Energy monitoring in the Kasa app, per the listing\",\"Rated 15 A and 1800 W at 120 V AC\",\"Four EP25 plugs and a quick start guide in the box\",\"Two-year manufacturer warranty; UL, FCC and RoHS listed\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A compact Wi-Fi smart plug with Apple HomeKit, Alexa, Google Assistant and SmartThings control, app scheduling and energy monitoring. Sold as a 4-pack."
   },
   {
@@ -4036,7 +3940,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/41iBcrtCyvL._SL1200_.jpg",
    "highlights": "[\"Two-pack of Matter-enabled Wi-Fi smart plugs, model KP125MP2\",\"Energy monitoring with an electricity rate setting for cost estimates, per the listing\",\"Rated 15 A, 120 volts, 1800 watts\",\"Works with Apple Home, Alexa, Google Home and SmartThings, per the listing\",\"Schedules, timers and Auto-Off in the Kasa app, per the listing\",\"Listed as UL, FCC and RoHS compliant, with a 2-year manufacturer warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Two-pack of Matter-enabled Wi-Fi plugs that switch a 15 A load on and off, track energy use, and work through the Kasa app or voice assistants."
   },
   {
@@ -4053,7 +3957,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/41j1Z+aIwyL._SL1200_.jpg",
    "highlights": "[\"Pack of four Matter Wi-Fi smart plugs, model KP125MP4\",\"Energy monitoring tracks device power use over time, per the listing\",\"Works with Apple Home, Alexa, Google Home and SmartThings via Matter\",\"Rated 15 A, 120 V and 1800 W\",\"UL, FCC and RoHS listed, with a 2-year manufacturer warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Four Matter-compatible Wi-Fi smart plugs with energy monitoring, rated 15 A at 120 V. Control them by Kasa app or voice assistant."
   },
   {
@@ -4070,7 +3974,7 @@
    "brand_id": 71,
    "image_url": "https://m.media-amazon.com/images/I/31jIpSor2-L._SL1200_.jpg",
    "highlights": "[\"Four-pack of Type A plugs rated 15 A / 1800 W\",\"Matter support for Apple Home, Alexa, Google Home and SmartThings\",\"AiDot app works without a separate hub, per the listing\",\"2.4GHz Wi-Fi only\",\"App control, schedules and timers for plugged-in devices\",\"Listed with ETL certification and FCC compliance\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Four-pack of Linkind Matter smart plugs for 15A/1800W loads. Works over 2.4GHz Wi-Fi with Apple Home, Alexa, Google Home, SmartThings or the AiDot app."
   },
   {
@@ -4206,7 +4110,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/41EOcD4mKhL._SL1200_.jpg",
    "highlights": "[\"Three individually controlled smart outlets plus two always-on USB ports\",\"Works with the Kasa app, Alexa and Google Assistant\",\"750 joule surge protection rating\",\"Schedules and timers for each smart outlet\",\"125 volts, 15 A maximum current, Type B plug\",\"Two-year manufacturer warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A Wi-Fi power strip with three app-controlled outlets, two USB ports and a 750 joule surge rating. Works with the Kasa app, Alexa and Google Assistant."
   },
   {
@@ -4293,7 +4197,7 @@
    "brand_id": 44,
    "image_url": "https://m.media-amazon.com/images/I/31HnnrIhQRL._SL1200_.jpg",
    "highlights": "[\"Four Govee H5082 dual smart plugs, two outlets each: eight smart outlets in total\",\"Rated AC 120V, 15A resistive max, 1800W maximum total output per Govee's manual\",\"Controlled in the Govee Home app over WiFi and Bluetooth; no hub needed\",\"Works with Alexa and Google Assistant voice control, per the listing\",\"Needs 2.4GHz WiFi (802.11 b/g/n); 5GHz networks are not supported\",\"Supports timers and schedules; listed as ETL certified\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Four Govee H5082 dual smart plugs, two outlets each, rated 15A. Control by app, Alexa or Google Assistant. 2.4GHz WiFi, no hub."
   },
   {
@@ -4589,7 +4493,7 @@
    "brand_id": null,
    "image_url": null,
    "highlights": "[\"Sold as a WiFi indoor camera with remote viewing on a mobile device\",\"PIR motion detection with real-time alerts, per the listing\",\"Battery-powered, with no duration or capacity stated\",\"Cloud storage and local storage both listed\",\"Described as giving video quality for day and night use\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "A small WiFi indoor camera sold as a spy camera, with PIR motion alerts, day and night video, and cloud or local storage. The listing gives no specs."
   },
   {
@@ -4691,7 +4595,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/41JY9Nu7dRL._SL1200_.jpg",
    "highlights": "[\"4MP 2K video, also records at 1440P and 1080P\",\"IP65 rated for outdoor use, -4°F to 109°F operating range\",\"Starlight colour night vision up to 98 feet\",\"2-way audio and a built-in siren\",\"Corded power at 6 watts; Wi-Fi on 2.4 GHz\",\"Works with Alexa and Google Assistant; 2-year warranty\"]",
-   "category_id": 24,
+   "category_id": 7,
    "description": "Wired outdoor Wi-Fi camera with 4MP 2K video, IP65 rating, colour night vision to 98 ft, 2-way audio and a siren. Works with Alexa and Google Assistant."
   },
   {
@@ -4743,7 +4647,7 @@
    "brand_id": null,
    "image_url": "https://m.media-amazon.com/images/I/31F7oNiHqsL._SL1200_.jpg",
    "highlights": "[\"Works on 2.4GHz Wi-Fi only; 5GHz is not supported\",\"IP65 rating, listed as dustproof and waterproof\",\"Motion alerts sent to a mobile device\",\"Two-way audio, with access shareable with family members\",\"Optional AES 128-bit encrypted cloud storage, bought separately\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "Wireless Wi-Fi security camera listed with optional paid cloud storage, motion alerts, two-way audio and an IP65 rating. It works on 2.4GHz Wi-Fi only."
   },
   {
@@ -4848,7 +4752,7 @@
    "brand_id": null,
    "image_url": "https://m.media-amazon.com/images/I/416GPAJ4CGL._SL1200_.jpg",
    "highlights": "[\"Built-in battery with Wi-Fi HaLow connection, listed as wire-free\",\"2K video at 2304 x 1296, with colour night vision per the listing\",\"AI human-motion alerts with customisable alert zones\",\"Magnetic base, iron blocks and 3M stickers listed as included\",\"Two-way audio, built-in alert sound and flashing white light\",\"Free 3-day rolling cloud storage listed, plus a 30-day premium trial\"]",
-   "category_id": 24,
+   "category_id": 7,
    "description": "Battery-powered Wi-Fi outdoor camera sold with AI human-motion alerts, 2K video, two-way audio and magnetic mounting. The brand is not named in the catalogue."
   },
   {
@@ -4865,7 +4769,7 @@
    "brand_id": 129,
    "image_url": "https://m.media-amazon.com/images/I/31T4XGizvNL._SL1200_.jpg",
    "highlights": "[\"Two 1080p Wi-Fi cameras in one pack, viewable in the Wyze app on phone, tablet or laptop\",\"Color night vision, listed with a 30-foot range\",\"Records to microSD (sold separately) with no subscription; cloud backup needs Cam Plus\",\"Motion and sound alerts with custom detection zones, plus two-way audio\",\"40-lumen spotlight and 90 dB siren, both set off from the app\",\"IP65 rated; outdoor use needs the Wyze Outdoor Power Adapter, sold separately\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "Two plug-in 1080p Wi-Fi cameras with color night vision, motion and sound alerts, two-way audio and microSD recording that needs no subscription."
   },
   {
@@ -4900,7 +4804,7 @@
    "brand_id": null,
    "image_url": "https://m.media-amazon.com/images/I/41gn815f97L._SL1200_.jpg",
    "highlights": "[\"Listed as 2K resolution with night vision\",\"Motion alerts sent to a phone app\",\"Two-way audio for talking through the camera\",\"Local and cloud storage are both mentioned\",\"Listed as working with Alexa and Google Home\",\"Sold as an indoor camera with a smart siren\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "An indoor WiFi camera sold with 2K video, night vision, motion alerts and two-way audio, viewed through a phone app. The listing gives no brand or model."
   },
   {
@@ -5021,7 +4925,7 @@
    "brand_id": null,
    "image_url": "https://m.media-amazon.com/images/I/418ipahRO2L._SL1200_.jpg",
    "highlights": "[\"Two in-wall Wi-Fi outlets in one pack, controlled individually or together\",\"Works over home Wi-Fi with no hub, per the listing\",\"Compatible with Amazon Alexa and Google Assistant\",\"2.4GHz Wi-Fi networks only\",\"Listing says it can replace an existing switch in about 10 minutes\",\"Geeni app for Android and iOS, with sharing for family and guests\"]",
-   "category_id": 20,
+   "category_id": 21,
    "description": "Two Wi-Fi in-wall outlets controlled from the Geeni app, Alexa or Google Assistant. No hub needed, but 2.4GHz Wi-Fi only."
   },
   {
@@ -5073,7 +4977,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/41R4R8rlf-L._SL1200_.jpg",
    "highlights": "[\"Controls two outlets together or individually from the Kasa Smart app\",\"In-wall outlet with screw terminals and wall mounting\",\"Works with Amazon Alexa and Google Assistant voice commands\",\"15 A maximum load and 1875 W maximum, in total\",\"Wi-Fi connection, IEEE 802.11b/g/n\",\"Away mode randomly switches connected devices on and off\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A Wi-Fi in-wall outlet that replaces a standard duplex receptacle and controls two plugged-in devices from the Kasa app, by schedule, or by voice."
   },
   {
@@ -5090,7 +4994,7 @@
    "brand_id": 82,
    "image_url": "https://m.media-amazon.com/images/I/312ucQicifL._SL1200_.jpg",
    "highlights": "[\"Keypad entry with no app, Wi-Fi or Bluetooth required\",\"Stores up to 20 user codes of 4–8 digits, plus temporary one-time codes\",\"Auto-lock adjustable from 5 to 99 seconds, plus one-touch lock and passage mode\",\"Runs on 4 AA batteries (not included) with a low-battery alert\",\"Fits 35–50 mm doors with a 54 mm bore; reversible handle for either hand\",\"Aluminium alloy body, matt black, IP54 weather resistance per the brand\"]",
-   "category_id": null,
+   "category_id": 6,
    "description": "Keypad lever lock with up to 20 codes, auto-lock and two backup keys. No app or Wi-Fi needed, runs on 4 AA batteries, fits standard US doors."
   },
   {
@@ -5142,7 +5046,7 @@
    "brand_id": null,
    "image_url": "https://m.media-amazon.com/images/I/31ztm9FV-YL._SL1200_.jpg",
    "highlights": "[\"Made for Apple HomeKit and viewed in the Home app\",\"1080p HD video with a 180° field of view\",\"Infrared night vision up to 15ft, per the listing\",\"Motion-based recording, not continuous video\",\"Tilt down or press the rear button for privacy\",\"IP64-rated body with wall-mount bracket included\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "Wired 1080p indoor camera built for Apple HomeKit, with a 180° view, infrared night vision to 15ft, motion-based recording and a tilt-down privacy mode."
   },
   {
@@ -5229,7 +5133,7 @@
    "brand_id": 90,
    "image_url": "https://m.media-amazon.com/images/I/11+dxK-eYyL._SL1200_.jpg",
    "highlights": "[\"1080p HD video with Live View and color night vision, per the listing\",\"Advanced Pre-Roll records a few extra seconds before each motion event\",\"Manual Privacy Cover turns off the camera and microphone\",\"Plug-in power; sits on a table or uses the swivel mount\",\"Works with Alexa for announcements and Echo Show video\",\"Ring Protect plan (sold separately) stores video for up to 180 days\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "Plug-in indoor camera with 1080p video, color night vision, a manual privacy cover and motion alerts. Works with Alexa; some features need a Ring Protect plan."
   },
   {
@@ -5282,7 +5186,7 @@
    "brand_id": null,
    "image_url": "https://m.media-amazon.com/images/I/31ALzr3fPdL._SL1200_.jpg",
    "highlights": "[\"Model TS-WM106S, listed as a smart power strip with remote-control outlets\",\"Three individually controllable outlets, per the listing\",\"Voice control with Amazon Alexa and Google Assistant, per the listing\",\"App remote control, schedules and countdown timer\",\"Share and group control features\",\"Listed as FCC and UL certificated\"]",
-   "category_id": 20,
+   "category_id": 21,
    "description": "A TESSAN smart power strip, model TS-WM106S, with app control, voice assistant support, schedules and countdown timers for devices plugged into it."
   },
   {
@@ -5487,7 +5391,7 @@
    "brand_id": 13,
    "image_url": "https://m.media-amazon.com/images/I/21ODEVTUfzL._SL1200_.jpg",
    "highlights": "[\"1080p HD indoor plug-in camera with night vision\",\"Motion alerts to your phone, with customisable motion detection zones\",\"Live view and two-way audio through the Blink app\",\"Works with Alexa for voice control and Echo Show streaming\",\"Can act as an indoor chime for a Blink Video Doorbell\",\"Clips saved via Blink Subscription Plan or Sync Module 2 (sold separately)\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "Plug-in indoor camera with 1080p video, motion alerts, two-way audio and night vision. It runs through the Blink app and works with Alexa."
   },
   {
@@ -5504,7 +5408,7 @@
    "brand_id": 13,
    "image_url": "https://m.media-amazon.com/images/I/3193DLGGfCL._SL1200_.jpg",
    "highlights": "[\"Three wire-free outdoor cameras with one Sync Module 2 included\",\"1080p HD live view, infrared night vision and two-way audio in the Blink app\",\"Brand lists up to two years of power from the included AA lithium batteries\",\"Dual-zone motion detection with alerts sent to your phone\",\"Clips stored in the cloud (30-day trial) or locally via USB drive, sold separately\",\"Works with Alexa-enabled devices for live view and arm or disarm by voice\"]",
-   "category_id": 24,
+   "category_id": 7,
    "description": "Three wire-free Blink Outdoor 4 cameras with a Sync Module 2, 1080p live view, night vision, two-way audio and AA lithium batteries for outdoor use."
   },
   {
@@ -5711,7 +5615,7 @@
    "brand_id": 118,
    "image_url": "https://m.media-amazon.com/images/I/319GukuY5WL._SL1200_.jpg",
    "highlights": "[\"1080p video at 15 frames per second, 110 degree field of view\",\"Infrared night vision with a listed 30 ft range\",\"Two-way audio with a built-in siren, per the listing\",\"Records to SD card or cloud storage\",\"Mains powered via DC adapter; connects to 2.4GHz Wi-Fi\",\"Works with Amazon Alexa and Google Assistant\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "Plug-in 1080p indoor Wi-Fi camera with 2-way audio, siren, 30 ft infrared night vision and motion alerts. Records to SD card or cloud, runs on 2.4GHz."
   },
   {
@@ -5779,7 +5683,7 @@
    "brand_id": 98,
    "image_url": "https://m.media-amazon.com/images/I/41qLRo9AclL._SL1200_.jpg",
    "highlights": "[\"Four motion sensors and one plug-in receiver in the kit\",\"Listing states a working range of up to 328 feet (100 meters)\",\"38 chime tones with LED indicator on the receiver\",\"Sensors run on 3 AAA batteries, not included, per the listing\",\"Alert delay configurable at 15 or 30 seconds, per the listing\"]",
-   "category_id": 12,
+   "category_id": 11,
    "description": "Battery-powered driveway alert kit with four infrared motion sensors and one plug-in receiver. The listing gives a 100 m range and 38 chime tones."
   },
   {
@@ -5813,7 +5717,7 @@
    "brand_id": 124,
    "image_url": "https://m.media-amazon.com/images/I/41nbze4KRTL._SL1200_.jpg",
    "highlights": "[\"Battery-powered and wireless, with a mounting bracket and screws per the listing\",\"2K video capture over Wi-Fi, controlled through the Vicohome app\",\"Color and infrared night vision, listed at 33 feet\",\"IP65 waterproof rating\",\"PIR motion alerts, two-way talk and siren per the listing\",\"Micro SD (up to 128GB, not included) or cloud storage\"]",
-   "category_id": 24,
+   "category_id": 7,
    "description": "Battery-powered Wi-Fi bullet camera with 2K video, color night vision, IP65 weather rating and app control through Vicohome. Wall mount, screw-in install."
   },
   {
@@ -5847,7 +5751,7 @@
    "brand_id": 13,
    "image_url": "https://m.media-amazon.com/images/I/31k4JysPQ5L._SL1200_.jpg",
    "highlights": "[\"1080p HD indoor camera with motion detection and two-way audio\",\"Plug-in power through the supplied USB cable and power adapter\",\"Set up over wifi with the free Blink Home Monitor app\",\"Custom motion detection zones and phone alerts\",\"Clips saved via Blink Subscription Plan (30-day trial) or Sync Module 2, sold separately\",\"Works with Alexa; can chime for a Blink Video Doorbell\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "Plug-in indoor camera with 1080p video, motion alerts and two-way audio, set up through the Blink Home Monitor app and usable with Alexa."
   },
   {
@@ -5864,7 +5768,7 @@
    "brand_id": 72,
    "image_url": "https://m.media-amazon.com/images/I/41yKKdz5CLL._SL1200_.jpg",
    "highlights": "[\"Corded indoor Wi-Fi dome camera, sold as a 2-camera pack per the listing\",\"2304 x 1296 video with 33 ft infrared night vision\",\"2-way audio, motion alerts and cry detection\",\"Records locally to a Micro SD card up to 128 GB (card not included)\",\"Works on 2.4GHz Wi-Fi only; Alexa compatible\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "Corded indoor Wi-Fi dome camera sold as a 2-pack, with 33 ft infrared night vision, 2-way audio, cry and motion alerts, and Alexa viewing."
   },
   {
@@ -5881,7 +5785,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/41Gt25FiDnL._SL1200_.jpg",
    "highlights": "[\"Works with Amazon Alexa and Google Assistant voice control\",\"Controlled through the Kasa app; the listing says the Tapo app also supports it\",\"Requires a 2.4GHz Wi-Fi connection\",\"Timer and countdown schedules for lamps, fans and humidifiers\",\"Rated 15 A, 120 volts, 1800 watts\",\"UL certified for safety use, with a 2-year warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A compact Wi-Fi smart plug rated 15A that works with Alexa, Google Assistant and the Kasa app. It needs 2.4GHz Wi-Fi and offers timers and schedules."
   },
   {
@@ -5898,7 +5802,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/31exqYbDeDL._SL1200_.jpg",
    "highlights": "[\"Two outdoor AC outlets, each switched and scheduled independently\",\"Rated up to 15A / 1875W per outlet, per the brand\",\"IP64 weather resistance with attached outlet covers; ETL certified\",\"Works with Alexa and Google Assistant; no hub required\",\"2.4GHz Wi-Fi only; brand quotes up to 300 ft range in open space\",\"Schedules, countdown timers and sunrise/sunset offset; 2-year warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "Two-outlet outdoor Wi-Fi plug, each socket switched on its own. Rated IP64, works with Alexa and Google, no hub needed. 2.4GHz Wi-Fi only."
   },
   {
@@ -5932,7 +5836,7 @@
    "brand_id": 90,
    "image_url": "https://m.media-amazon.com/images/I/11fYAS3QShL._SL1200_.jpg",
    "highlights": "[\"1080p HD live view with color night vision\",\"Field of view of 115° horizontal and 60° vertical, per Ring\",\"Two-way talk with Audio+ and noise cancellation\",\"Manual privacy cover turns off both camera and microphone\",\"Plug-in power: adapter with 6 ft Micro USB cable (5V 2A) included\",\"Connects over 2.4 GHz Wi-Fi; video storage needs a separate Ring Protect Plan\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "Plug-in 1080p indoor camera with color night vision, two-way talk and a privacy cover that shuts off camera and mic. Needs 2.4 GHz Wi-Fi."
   },
   {
@@ -7190,7 +7094,7 @@
    "brand_id": 91,
    "image_url": "https://m.media-amazon.com/images/I/61ZaghGvT8L._AC_UY218_.jpg",
    "highlights": "[\"Sends SMS and email alerts when mains power fails or returns, per the listing\",\"Alerts up to 2 phone numbers and 4 email addresses\",\"Built-in 85 dB siren for local warning\",\"Runs on a 5V USB adapter with an included CR2 backup battery\",\"2.4GHz Wi-Fi only; 5GHz-only networks are not supported\"]",
-   "category_id": 12,
+   "category_id": 11,
    "description": "A plug-in Wi-Fi power outage alarm that sends SMS and email alerts and sounds an 85 dB siren, with a CR2 backup battery. It works on 2.4GHz Wi-Fi only."
   },
   {
@@ -7207,7 +7111,7 @@
    "brand_id": 96,
    "image_url": "https://m.media-amazon.com/images/I/41RIFJHe3EL._AC_UY218_.jpg",
    "highlights": "[\"Pack of two mini plug-in power failure alarms\",\"Rated at 110 dB audible noise, with three volume levels per the listing\",\"Phone notifications via the Smart Life or Tuya app on 2.4 GHz Wi-Fi\",\"Listed uses include freezers, sump pumps and GFCI trips\",\"Measures 1.5 x 1.5 x 3.2 inches per unit, with an extra socket on its surface\"]",
-   "category_id": 12,
+   "category_id": 11,
    "description": "Two mini plug-in Wi-Fi alarms that sound a 110 dB siren and send a phone alert when power fails. Aimed at freezers, sump pumps and GFCI trips."
   },
   {
@@ -7224,7 +7128,7 @@
    "brand_id": 107,
    "image_url": "https://m.media-amazon.com/images/I/61u2OdSuxlL._AC_UY218_.jpg",
    "highlights": "[\"Zigbee indoor siren listed at up to 105 dB\",\"5 volume levels including silent, plus 10 built-in sounds\",\"Powered by 5V cord with lithium backup battery included\",\"Listed as compatible with Home Assistant and SmartThings\",\"Can be linked to door, water and presence sensors per the listing\",\"Wall mount with screws, clamps and adhesive backs in the box\"]",
-   "category_id": 12,
+   "category_id": 11,
    "description": "A Zigbee indoor siren listed at up to 105 dB, with 5 volume levels, 10 sounds, USB-C power and a lithium backup battery. Works with Home Assistant and SmartThings."
   },
   {
@@ -7241,7 +7145,7 @@
    "brand_id": 115,
    "image_url": "https://m.media-amazon.com/images/I/419dq+VxnWL._AC_UY218_.jpg",
    "highlights": "[\"Zigbee 3.0 sensor that needs a compatible Zigbee hub\",\"110dB siren with a physical mute switch\",\"Four sensitivity levels set with two physical switches\",\"Powered by 2 AAA batteries, included\",\"Listing gives a typical battery life of 1 year\",\"Measures 2.21 x 0.5 x 2.21 inches, weighs 2.11 oz\"]",
-   "category_id": 12,
+   "category_id": 11,
    "description": "A battery-powered Zigbee 3.0 vibration sensor with a 110dB siren, mute switch and four sensitivity levels for doors, windows, drawers and appliances."
   },
   {
@@ -7258,7 +7162,7 @@
    "brand_id": 131,
    "image_url": "https://m.media-amazon.com/images/I/51rbcpDYTeL._AC_UY218_.jpg",
    "highlights": "[\"Listed 110 dB siren output\",\"Runs from its power adapter; 2 AA batteries (not included) are backup\",\"YoLink hub required for full functionality and the app\",\"LoRa range listed up to 620 meters (2034 feet)\",\"Control by app, remote or voice; works with Home Assistant\",\"1-year manufacturer warranty\"]",
-   "category_id": 12,
+   "category_id": 11,
    "description": "A plug-in YoLink siren with battery backup and a listed 110 dB sound level. It needs a YoLink hub and is controlled by app, remote or voice."
   },
   {
@@ -7785,7 +7689,7 @@
    "brand_id": 29,
    "image_url": "https://m.media-amazon.com/images/I/71Y48+M0NOL._AC_UY218_.jpg",
    "highlights": "[\"Dual-lens camera with 3K video and 8x hybrid zoom\",\"360° pan and tilt, with AI detection and tracking listed\",\"Solar powered with a removable panel and 10000 mAh battery\",\"8 GB built-in storage, sold with no monthly fee\",\"Colour night vision with a 6 meter range\",\"Wi-Fi connection, wall mount, controlled from a smartphone\"]",
-   "category_id": 24,
+   "category_id": 7,
    "description": "Wire-free outdoor eufy camera with two lenses, 3K video, 8x hybrid zoom, 360° pan and tilt, a removable solar panel and 8 GB built-in storage."
   },
   {
@@ -7802,7 +7706,7 @@
    "brand_id": 90,
    "image_url": "https://m.media-amazon.com/images/I/51jsmzS6DYL._AC_UY218_.jpg",
    "highlights": "[\"2K video from a battery-powered outdoor camera\",\"Rechargeable quick-release battery pack, charged by Micro USB\",\"Single-band Wi-Fi 4 on 2.4GHz\",\"Weather resistant, listed for -20°C to 50°C\",\"Ring lists installation at about 5 to 10 minutes\"]",
-   "category_id": 24,
+   "category_id": 7,
    "description": "Battery-powered Ring outdoor camera with 2K video. It uses 2.4GHz Wi-Fi and a quick-release rechargeable pack, and Ring lists a -20°C to 50°C operating range."
   },
   {
@@ -7819,7 +7723,7 @@
    "brand_id": 110,
    "image_url": "https://m.media-amazon.com/images/I/619huP8pU6L._AC_UY218_.jpg",
    "highlights": "[\"1080p video at 15 frames per second\",\"360° horizontal pan with 130° vertical tilt, per the listing\",\"IP65 rated for outdoor use, wall mounted\",\"Infrared night vision rated at 30 meters\",\"microSD up to 512 GB or Tapo Care cloud storage\",\"Wired power adapter; 2.4 GHz Wi-Fi required\"]",
-   "category_id": 24,
+   "category_id": 7,
    "description": "Wired outdoor Wi-Fi dome camera with 360° pan, 1080p video, IP65 weather rating, infrared night vision and two-way audio, controlled from the Tapo app."
   },
   {
@@ -7836,7 +7740,7 @@
    "brand_id": 129,
    "image_url": "https://m.media-amazon.com/images/I/61zQmZVmeKL._AC_UY218_.jpg",
    "highlights": "[\"1080p video with 120 degree field of view and 8x digital zoom\",\"Pan and tilt with motion tracking, controlled from a mobile app\",\"IP65-rated for indoor or outdoor use; plug-in power\",\"Color night vision with four IR LEDs\",\"Two-way audio and push notification alerts\",\"Wi-Fi 802.11 b/g/n plus Bluetooth setup; 1-year warranty\"]",
-   "category_id": 24,
+   "category_id": 7,
    "description": "A 1080p pan/tilt Wi-Fi camera rated IP65 for indoor or outdoor use, with color night vision, motion tracking and two-way audio, run from the Wyze app."
   },
   {
@@ -7853,7 +7757,7 @@
    "brand_id": 129,
    "image_url": "https://m.media-amazon.com/images/I/51IxtP5Y51L._AC_UY218_.jpg",
    "highlights": "[\"2560x1440 (2.5K QHD) video with a 120 degree field of view\",\"Rated IP65 for indoor or outdoor use\",\"Color night vision, listed range 100 feet\",\"Motion-activated spotlight and siren, plus two-way audio\",\"microSD recording up to 256 GB (card sold separately)\",\"Corded power; 2.4 GHz Wi-Fi only, no 5 GHz\"]",
-   "category_id": 24,
+   "category_id": 7,
    "description": "Corded 2.5K Wi-Fi camera for indoors or outdoors, with color night vision, a spotlight and siren, two-way audio and microSD recording up to 256 GB."
   },
   {
@@ -7938,7 +7842,7 @@
    "brand_id": 58,
    "image_url": "https://m.media-amazon.com/images/I/51oao7xTT8L._AC_UY218_.jpg",
    "highlights": "[\"1080p video at 15fps with a 120-degree viewing angle\",\"Pan/tilt dome camera with motion detection and tracking\",\"Night vision with a listed range of 30 feet\",\"2-way audio; Alexa and Google Assistant listed\",\"Local microSD storage without subscription, or optional cloud\",\"Corded power, 5 watts; indoor use only\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "Indoor Wi-Fi pan/tilt camera with 1080p video, night vision to 30 feet, 2-way audio and motion alerts. Local microSD storage or optional cloud."
   },
   {
@@ -7972,7 +7876,7 @@
    "brand_id": 90,
    "image_url": "https://m.media-amazon.com/images/I/51OEg8NFjbL.jpg",
    "highlights": "[\"Pans 360° and tilts up and down, controlled in the Ring app\",\"HD video with color night vision, per the listing\",\"Live View and Two-Way Talk from your phone\",\"Plug-in power with a do-it-yourself install\",\"Works with select Alexa-enabled devices\",\"Video history and AI alerts need a Ring Protect plan, sold separately\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "A plug-in Ring indoor camera that pans 360° and tilts from the Ring app, with HD video, color night vision, Live View and Two-Way Talk."
   },
   {
@@ -8006,7 +7910,7 @@
    "brand_id": 110,
    "image_url": "https://m.media-amazon.com/images/I/61higxgBycL._AC_UY218_.jpg",
    "highlights": "[\"1080p video at 15 frames per second with a 117-degree field of view\",\"Infrared night vision listed at 30 feet\",\"2-way audio and a built-in siren\",\"Records to microSD up to 512 GB, or to cloud storage\",\"Works with Amazon Alexa and Google Assistant\",\"Corded power adapter; indoor use only, 2.4 GHz Wi-Fi\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "A plug-in 1080p indoor Wi-Fi camera with 117-degree view, 30 ft infrared night vision, 2-way audio and a siren. Records to microSD or cloud."
   },
   {
@@ -8023,7 +7927,7 @@
    "brand_id": 110,
    "image_url": "https://m.media-amazon.com/images/I/61qRnATTTJL._AC_UY218_.jpg",
    "highlights": "[\"Two indoor pan/tilt cameras in one pack\",\"3MP sensor, 1296p video at 25 frames per second\",\"Night vision up to 30 ft with two infrared LEDs\",\"Two-way audio with built-in siren\",\"Records to microSD up to 256 GB or cloud\",\"Works with Alexa and Google Assistant; 2.4GHz Wi-Fi\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "Two indoor Wi-Fi pan/tilt cameras with 3MP video, 30 ft night vision, two-way audio and a siren. Alexa and Google Assistant supported; mains powered."
   },
   {
@@ -8040,7 +7944,7 @@
    "brand_id": 14,
    "image_url": "https://m.media-amazon.com/images/I/61a78GV9ZKL.jpg",
    "highlights": "[\"Wi-Fi smart plug, no hub required per the listing, 2.4 GHz network only\",\"Rated 15 A, 125 V and 1875 W; ETL listed as specification met\",\"Works with Alexa, Google Assistant and the Smart Life app\",\"App scheduling and timers, plus group sharing with family\",\"Push button on the plug for manual on/off\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A Wi-Fi smart plug rated 15 A, 125 V and 1875 W, controlled by app, Alexa or Google Assistant. It needs a 2.4 GHz network and no hub, per the listing."
   },
   {
@@ -8057,7 +7961,7 @@
    "brand_id": 23,
    "image_url": "https://m.media-amazon.com/images/I/61kKwAT7LDL.jpg",
    "highlights": "[\"Two-pack of Matter smart plugs, white\",\"Works with Apple Home, Alexa, Google Home and SmartThings via a controller\",\"Needs 2.4GHz WiFi and a Matter hub or controller\",\"Rated 15 A, 120 volts, 1800 watts\",\"Schedules and countdown timers listed\",\"IP20 rating, so indoor use\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A two-pack of Matter smart plugs for 120 V outlets. It works with Apple Home, Alexa, Google Home and SmartThings via a Matter controller, on 2.4GHz WiFi."
   },
   {
@@ -8091,7 +7995,7 @@
    "brand_id": 4,
    "image_url": "https://m.media-amazon.com/images/I/71E8kyucaAL.jpg",
    "highlights": "[\"Replaces a standard wall outlet with a Wi-Fi smart outlet\",\"Alexa voice control, schedules and remote switching, per the listing\",\"Needs a neutral wire and an outlet box at least 2 inches deep\",\"Connects over 2.4 GHz Wi-Fi\",\"Rated 15 A, 120 volts, 1800 watts\",\"Listed as UL, white finish\"]",
-   "category_id": 20,
+   "category_id": 21,
    "description": "A Wi-Fi in-wall outlet with two sockets that replaces a standard wall outlet and adds Alexa voice control, schedules and remote switching. Needs a neutral wire."
   },
   {
@@ -8108,7 +8012,7 @@
    "brand_id": 46,
    "image_url": "https://m.media-amazon.com/images/I/61eeMgFL42L.jpg",
    "highlights": "[\"One grounded outdoor outlet rated 15 A at 125 volts, 1875 W resistive\",\"IP44 protection rating, with placement advice for rain exposure\",\"Voice control through Amazon Alexa and Google Assistant\",\"Remote control and scheduling via the HBN Smart App or BN-HUB app\",\"Needs a secured 2.4 GHz Wi-Fi network; 5 GHz is not supported\",\"ETL listed, per the specification data\"]",
-   "category_id": 20,
+   "category_id": 21,
    "description": "Outdoor Wi-Fi plug with one grounded 15 A outlet, IP44 rating and ETL listing. Works with Alexa, Google Assistant and an app on 2.4 GHz Wi-Fi."
   },
   {
@@ -8125,7 +8029,7 @@
    "brand_id": 55,
    "image_url": "https://m.media-amazon.com/images/I/61oRnycuBZL.jpg",
    "highlights": "[\"Two independently controlled AC plugs plus two USB charging ports\",\"Works over 2.4GHz Wi-Fi; the listing says no hub is needed\",\"10 A per socket and 15 A in total at 125V; needs a neutral wire\",\"Listed as meeting ETL and FCC standards\",\"Alexa and Google Home voice control, per the listing\",\"Two-year manufacturer warranty\"]",
-   "category_id": 20,
+   "category_id": 21,
    "description": "A Wi-Fi in-wall outlet with two controllable plugs and two USB charging ports, run from an app on 2.4GHz Wi-Fi, with Alexa and Google Home listed."
   },
   {
@@ -8142,7 +8046,7 @@
    "brand_id": 73,
    "image_url": "https://m.media-amazon.com/images/I/611FqQs+smL.jpg",
    "highlights": "[\"Four-pack of in-wall smart outlets for US wall boxes\",\"Works over 2.4GHz WiFi with no hub required\",\"Works with Alexa and Google Assistant, plus the Lumary app\",\"Two USB-A charging ports, listed at 10W each\",\"Tamper-resistant receptacles, 15 A, ETL and FCC listed\",\"2-year manufacturer warranty\"]",
-   "category_id": 20,
+   "category_id": 21,
    "description": "A tamper-resistant 2.4GHz WiFi in-wall outlet with two USB-A ports, app and voice control, and no hub needed. Sold here as a 4 pack."
   },
   {
@@ -8159,7 +8063,7 @@
    "brand_id": 79,
    "image_url": "https://m.media-amazon.com/images/I/51kSUhv4ugL.jpg",
    "highlights": "[\"Two AC receptacles plus USB-A and USB-C ports in one in-wall unit; neutral wire required\",\"Controlled via the Smart Life/Tuya app; no hub required, per the listing\",\"Works with Alexa and Google Assistant voice control\",\"Rated 15 A and 1800 watts; Type B North American sockets\",\"Listed as ETL certified; Wi-Fi support is 2.4 GHz only\"]",
-   "category_id": 20,
+   "category_id": 21,
    "description": "A MOES in-wall outlet with two AC receptacles and USB-A and USB-C ports, controlled by the Smart Life/Tuya app, Alexa or Google Assistant. 15 A, ETL listed."
   },
   {
@@ -8176,7 +8080,7 @@
    "brand_id": 110,
    "image_url": "https://m.media-amazon.com/images/I/61l66LG9TOL.jpg",
    "highlights": "[\"Four mini Wi-Fi smart plugs in one pack\",\"Controlled by app, Amazon Alexa or Google Assistant\",\"Bluetooth used for setup, then Wi-Fi\",\"Rated 15 A, 1800 W at 120 V AC\",\"UL listed, with a 2-year manufacturer warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A four-pack of mini Wi-Fi smart plugs with app, Alexa and Google Assistant control, on/off scheduling, and a 15 A, 1800 W, 120 V rating."
   },
   {
@@ -8431,7 +8335,7 @@
    "brand_id": 76,
    "image_url": "https://m.media-amazon.com/images/I/61n5OKBk1JL.jpg",
    "highlights": "[\"Three outlets, each controlled independently\",\"Wi-Fi connection; setup on a 2.4GHz network\",\"Works with HomeKit, Alexa, Google Home and SmartThings\",\"IP44 protection rating for outdoor use\",\"Rated 10 A and 1200 watts at 110 V AC\",\"1-year warranty; ETL and FCC listed\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A Wi-Fi outdoor plug with three separately controlled outlets, rated IP44, that works with HomeKit, Alexa, Google Home and SmartThings."
   },
   {
@@ -8448,7 +8352,7 @@
    "brand_id": 90,
    "image_url": "https://m.media-amazon.com/images/I/51QvMCMUjlL._AC_UY218_.jpg",
    "highlights": "[\"Plug-in indoor camera with Retinal 2K video, per the listing\",\"Up to 6x Enhanced Zoom listed\",\"Low-Light Sight gives colour in dim light; black-and-white in total darkness\",\"Real-time motion alerts to your phone, plus Live View\",\"Two-Way Talk built in\",\"Slide-over lens cover; microphone stays on unless disabled in the app\"]",
-   "category_id": 5,
+   "category_id": 4,
    "description": "A plug-in indoor camera sold with 2K video, low-light colour, two-way talk and a slide-over lens cover. Works through the Ring app on your phone."
   },
   {
@@ -8465,7 +8369,7 @@
    "brand_id": 110,
    "image_url": "https://m.media-amazon.com/images/I/61dqJe+2c8L.jpg",
    "highlights": "[\"3 smart outlets, 3 always-on outlets and 3 smart USB ports\",\"USB-C plus two USB-A ports, listed at 18W fast charging\",\"Works with Tapo app, Apple HomeKit, Alexa and Google Home\",\"900 joule surge protection rating\",\"Fixes over a wall outlet with a set screw and stabilizing post\",\"Listed with a 2 year warranty\"]",
-   "category_id": 22,
+   "category_id": 21,
    "description": "A wall-mounted outlet extender with 3 smart outlets, 3 always-on outlets and 3 USB ports, controlled by app or voice, with a 900 joule surge rating."
   }
  ],

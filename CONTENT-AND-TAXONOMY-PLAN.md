@@ -277,6 +277,14 @@ Put these in `scripts/` and run them in the deploy, so the SEO contract can't si
 > smart-humidifiers-17, smart-dehumidifiers-18 -> smart-appliances1718384391-7618), via `categoryRedirects` in
 > src/config/productCategories.ts. The §6.3 typo is fixed (title only; slug unchanged). The rest of §6 is still open.
 
+> **Applied 1 Jan 2027:** 26 category pages became 20. smart-plugs1718959205-7265 and smart-outlets -> smart-plugs-4;
+> indoor-cameras-69 -> indoor-cameras; smart-surveillance-cameras -> outdoor-cameras; smart-alarms-11 ->
+> smart-alarm-systems; smart-home-automation -> smart-home. Alarm systems and security lighting now sit under
+> security-systems; lighting, thermostats and hubs under smart-home. New titles on unchanged addresses: Smart Displays
+> and Speakers, Security Camera Systems, Video Doorbells, Smart Lighting, Indoor Cameras, Outdoor Cameras. This settles
+> §6.1 (except the timestamp slug), §6.2 and the plug split. The sections below describe the tree before that. Still
+> open: whether Smart Appliances stays (§6.4), buying advice on each page (§6.5) and new categories (§6.6).
+
 The tree is 7 roots and 25 children. It has six real defects.
 
 ### 6.1 Titles and slugs disagree (7 cases)

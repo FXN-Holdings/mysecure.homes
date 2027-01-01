@@ -161,12 +161,14 @@ export default defineConfig({
   // deploy.sh builds into dist-new and swaps it in.
   outDir: process.env.OUT_DIR || "./dist",
   redirects: {
-    // Categories folded into their parent (10 Dec 2026, CONTENT-AND-TAXONOMY-PLAN.md §6): permanent.
+    // Categories merged into another (CONTENT-AND-TAXONOMY-PLAN.md §6): permanent, for both addresses each one had.
     ...Object.fromEntries(
-      Object.entries(categoryRedirects).map(([from, to]) => [
-        `/categories/${from}`,
-        { status: 301, destination: `/categories/${to}` },
-      ]),
+      Object.entries(categoryRedirects).flatMap(([from, to]) =>
+        ["/categories", "/products/category"].map((base) => [
+          `${base}/${from}`,
+          { status: 301, destination: `/categories/${to}` },
+        ]),
+      ),
     ),
     // The theme built every author page twice; links and structured data use /authors/<slug>.
     ...Object.fromEntries(

@@ -495,8 +495,8 @@ export async function relatedArticleProducts(
   if (!featured) {
     if (/\bdoorbells?\b/i.test(subject)) shops.add("smart-doorbells-9");
     if (/\b(?:smart |security |indoor |outdoor |home |hacked-)cameras?\b/i.test(subject)) {
-      shops.add("indoor-cameras-69");
-      shops.add("smart-surveillance-cameras");
+      shops.add("indoor-cameras");
+      shops.add("outdoor-cameras");
     }
     if (/\b(?:smart |keypad |biometric )locks?\b/i.test(subject)) shops.add("biometric-locks");
   }
