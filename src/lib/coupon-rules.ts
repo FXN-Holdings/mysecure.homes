@@ -70,6 +70,7 @@ export const couponGroups = {
   smart: "Security and smart home",
   tools: "Tools, power and garden",
   home: "Furniture, lighting and appliances",
+  more: "Electronics and more",
 } as const;
 export type CouponGroup = keyof typeof couponGroups;
 
@@ -268,6 +269,63 @@ function ebayUS(o: HubOffer, now: Date): Coupon[] {
   ];
 }
 
+/** Big stores whose deals of the day come from the hub's daily check (network `zenrows`). Each is for one product. */
+const retailers: Record<string, string> = {
+  "adorama.com": "Adorama",
+  "dell.com": "Dell",
+  "newegg.com": "Newegg",
+  "walmart.com": "Walmart",
+};
+const retailerNames = new Set(Object.values(retailers));
+
+/** Offers without a code per big store; codes are all shown. */
+const RETAILER_MAX = 6;
+
+/** Walmart's deals are mostly groceries and toys, so only things for the house and electronics are kept. */
+const forHome =
+  /\b(?:tv|tablet|ipad|macbook|laptop|chromebook|monitor|airpods|headphones|earbuds|speaker|soundbar|smart ?watch|camera|doorbell|lock|router|wi-?fi|smart|vacuum|purifier|humidifier|dehumidifier|air conditioner|heater|fan|air fryer|cooker|coffee maker|mixer|blender|microwave|toaster|oven|refrigerator|freezer|washer|dryer|lamp|bulbs?|lights?|drill|tool set|generator|mattress|sofa|desk|chair|shelf|bookcase)\b/i;
+const forChildren = /\b(?:toys?|kids?|boys?|girls?|baby|ages \d+|easy bake)\b/i;
+
+function retailerDeal(o: HubOffer, now: Date): Coupon[] {
+  const store = retailers[host(o.landingUrl)];
+  // "Product name — $499.00 (was $659.00)": long names are cut, the saving stays whole.
+  const [, name, saving] = (o.title ?? "").replace(/\s+/g, " ").match(/^(.+) — (\$.+)$/) ?? [];
+  if (
+    !store ||
+    !name ||
+    retailers[host(o.url)] !== store ||
+    o.countries !== "US" ||
+    !o.lastSeenAt ||
+    !(new Date(o.lastSeenAt) <= now) ||
+    // The day the next check is due, not an end date of the store.
+    !o.endsAt ||
+    !(new Date(o.endsAt) > now) ||
+    (store === "Walmart" && (!forHome.test(name) || forChildren.test(name)))
+  )
+    return [];
+  const short = name.length <= 90 ? name : `${name.slice(0, 89).replace(/[\s,(–-]+\S*$/, "")}…`;
+  return [
+    {
+      id: String(o.id),
+      store,
+      title: `${short} — ${saving}`,
+      code: o.code?.trim() || null,
+      url: o.url!,
+      endsAt: null,
+      group: "more",
+      pageOnly: true,
+      checkedAt: o.lastSeenAt,
+    },
+  ];
+}
+
+/** The part of the earlier price that is taken off, for "$499.00 (was $659.00)". */
+const retailerSaving = (c: Coupon) => {
+  const [, price, before] =
+    (retailerNames.has(c.store) && c.title.match(/ — \$([\d.]+) \(.*\$([\d.]+)\)$/)) || [];
+  return before ? 1 - Number(price) / Number(before) : 0;
+};
+
 const ebaySaving = (c: Coupon) =>
   c.store === "eBay" ? Number(c.title.match(/\((\d+)%/)?.[1] || 0) : 0;
 const deviceTypes = [
@@ -298,6 +356,14 @@ export function pickCoupons(offers: HubOffer[], now = new Date()): Coupon[] {
         seen.add(key);
         return [item];
       }
+      if (o.network === "zenrows") {
+        const [item] = retailerDeal(o, now);
+        if (!item) return [];
+        const key = `${item.store}|${item.code ?? item.title.toLowerCase()}`;
+        if (seen.has(key)) return [];
+        seen.add(key);
+        return [item];
+      }
       const address = host(o.landingUrl);
       const more = moreStores[address];
       const store = couponStores[address] ?? more?.name;
@@ -324,10 +390,12 @@ export function pickCoupons(offers: HubOffer[], now = new Date()): Coupon[] {
     .sort(
       (a, b) =>
         Number(!a.code) - Number(!b.code) ||
+        Number(retailerNames.has(a.store)) - Number(retailerNames.has(b.store)) ||
         Number(limited.test(a.title)) - Number(limited.test(b.title)) ||
         a.store.localeCompare(b.store) ||
         Number(!worded(a)) - Number(!worded(b)) ||
         ebaySaving(b) - ebaySaving(a) ||
+        retailerSaving(b) - retailerSaving(a) ||
         a.title.localeCompare(b.title),
     )
     .filter((c) => {
@@ -340,6 +408,12 @@ export function pickCoupons(offers: HubOffer[], now = new Date()): Coupon[] {
         const n = (shown.get(c.store) || 0) + 1;
         shown.set(c.store, n);
         return n <= 8;
+      }
+      if (retailerNames.has(c.store)) {
+        if (c.code) return true;
+        const n = (shown.get(c.store) ?? 0) + 1;
+        shown.set(c.store, n);
+        return n <= RETAILER_MAX;
       }
       if (!moreNames.has(c.store)) return true;
       // Beside a code in our own words, the network's vaguer ones of the same store add nothing.

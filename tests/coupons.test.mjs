@@ -157,3 +157,41 @@ test("eBay shows the larger discount for each device type", () => {
     ["2", "3"],
   );
 });
+
+test("the big stores' daily deals: all codes, the largest savings, and no groceries or toys", () => {
+  const deal = (id, host, title, o = {}) => ({
+    id,
+    network: "zenrows",
+    title,
+    code: null,
+    url: `https://www.${host}/p/${id}`,
+    landingUrl: `https://www.${host}/p/${id}`,
+    lastSeenAt: "2026-12-31T23:00:00Z",
+    ...o,
+  });
+  const rows = shown(
+    deal(1, "newegg.com", "Air Fryer — $13.00 off with code at checkout", { code: "SSF1" }),
+    ...[500, 900, 600, 700, 800, 650, 950].map((price, i) =>
+      deal(10 + i, "dell.com", `Laptop ${i} — $${price}.00 (Dell estimated value $1000.00)`),
+    ),
+    deal(30, "walmart.com", "Whole Kernel Corn, 15.25 oz — $0.69 (was $0.82)"),
+    deal(31, "walmart.com", "Easy Bake Ultimate Oven, Ages 8 and Up — $44.97 (was $49.97)"),
+    deal(32, "walmart.com", 'VIZIO 50" Smart TV — $187.00 (was $298.00)'),
+    { id: 40 },
+  );
+  assert.deepEqual(
+    rows.map((c) => c.id),
+    ["40", "1", "10", "12", "15", "13", "14", "11", "32"],
+  );
+  assert.deepEqual([rows[1].endsAt, rows[1].checkedAt], [null, "2026-12-31T23:00:00Z"]);
+  assert.deepEqual(couponsFor(rows, ["Newegg", "Dell", "Walmart"]), []);
+  const long = shown(deal(50, "adorama.com", `${"Camera lens ".repeat(20)}— $5.00 (was $9.00)`));
+  assert.match(long[0].title, /^.{60,90}… — \$5\.00 \(was \$9\.00\)$/);
+  for (const bad of [
+    { countries: "AU" },
+    { endsAt: "2026-12-31" },
+    { lastSeenAt: null },
+    { url: "https://other.example/1" },
+  ])
+    assert.equal(shown(deal(60, "dell.com", "Laptop — $5.00 (was $9.00)", bad)).length, 0);
+});

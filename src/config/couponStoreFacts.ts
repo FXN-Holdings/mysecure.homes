@@ -20,6 +20,11 @@ export const codeNotes: Record<string, { html: string; codes?: string[] }[]> = {
       html: `Reolink takes ${link("https://support.reolink.com/articles/360009816593-Using-a-Coupon-Code-When-Placing-an-Order-on-Reolink-Official-Website/", "one code per order, and not on items already on sale")}.`,
     },
   ],
+  Newegg: [
+    {
+      html: "Each Newegg code works only for the product named beside it. The button opens that product.",
+    },
+  ],
   SwitchBot: [
     {
       html: "The code's name says 20, but the offer text we received says 15% off. Trust the total at checkout.",
