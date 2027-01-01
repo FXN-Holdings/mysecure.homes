@@ -16987,6 +16987,134 @@
    "original_price": null,
    "affiliate_url": "https://www.ebay.com/itm/860062233124?mkcid=1&mkrid=711-53200-19255-0&campid=5339019613&toolid=10001&mkevt=1&customid=8417731",
    "in_stock": 1
+  },
+  {
+   "product_id": 350,
+   "retailer": "Home Depot",
+   "price": 169.99,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/ecobee-Smart-Thermostat-Enhanced-Programmable-Wifi-Works-with-Siri-Alexa-Google-Assistant-Energy-Star-Certified-Smart-Home-EB-STATE6L-01/319479265",
+   "in_stock": 1
+  },
+  {
+   "product_id": 350,
+   "retailer": "Ace Hardware",
+   "price": 169.99,
+   "original_price": null,
+   "affiliate_url": "https://www.acehardware.com/p/4017516",
+   "in_stock": 1
+  },
+  {
+   "product_id": 350,
+   "retailer": "Best Buy",
+   "price": 169.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bestbuy.com/product/ecobee-smart-thermostat-enhanced-programmable-wifi-thermostat-black/JXC53VGL72/sku/6500667",
+   "in_stock": 1
+  },
+  {
+   "product_id": 350,
+   "retailer": "Dell",
+   "price": 169.99,
+   "original_price": null,
+   "affiliate_url": "https://www.dell.com/en-us/shop/-/apd/-/589m4m/EB-STATE6L-01",
+   "in_stock": 1
+  },
+  {
+   "product_id": 350,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 169.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1817302-REG/ecobee_eb_state6l_01_smart_thermostat.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 350,
+   "retailer": "NFM",
+   "price": 169.99,
+   "original_price": null,
+   "affiliate_url": "https://www.nfm.com/ecobee-smart-enhanced-programmable-touch-screen-wi-fi-thermostat-in-black-62555099/62555099.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 350,
+   "retailer": "Abt Electronics & Appliances",
+   "price": 169.99,
+   "original_price": null,
+   "affiliate_url": "https://www.abt.com/ecobee-Smart-Thermostat-Enhanced-EBSTATE6L01/p/179620.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 350,
+   "retailer": "ecobee",
+   "price": 169.99,
+   "original_price": null,
+   "affiliate_url": "https://www.ecobee.com/en-us/smart-thermostats/smart-thermostat-enhanced",
+   "in_stock": 1
+  },
+  {
+   "product_id": 46,
+   "retailer": "Crutchfield",
+   "price": 249.99,
+   "original_price": null,
+   "affiliate_url": "https://www.crutchfield.com/I-rGPSc1P73/p_318T87A012/eufy-by-Anker-Smart-Display-E10.html",
+   "in_stock": 1
+  },
+  {
+   "product_id": 331,
+   "retailer": "eufy Official Store",
+   "price": 449.98,
+   "original_price": null,
+   "affiliate_url": "https://www.eufy.com/products/e8173122?variant=45028366745786",
+   "in_stock": 1
+  },
+  {
+   "product_id": 331,
+   "retailer": "Lowe's",
+   "price": 499.99,
+   "original_price": null,
+   "affiliate_url": "https://www.lowes.com/pd/eufy-Security-SoloCam-E42-4-Cam-Kit-HomeBase-S380-4K-Security-Camera-Wireless-Outdoor-Solar-Powered-AI-Tracking-Pan-and-Tilt-Facial-Recognition-Local-Storage/5017575793",
+   "in_stock": 1
+  },
+  {
+   "product_id": 239,
+   "retailer": "Home Depot",
+   "price": 99.99,
+   "original_price": null,
+   "affiliate_url": "https://www.homedepot.com/p/SENSI-Sensi-Smart-Thermostat-Wi-Fi-7-day-Programmable-No-C-Wire-Required-for-Most-Systems-ST55/301231478",
+   "in_stock": 1
+  },
+  {
+   "product_id": 239,
+   "retailer": "Lowe's",
+   "price": 99.99,
+   "original_price": null,
+   "affiliate_url": "https://www.lowes.com/pd/Emerson-Sensi-White-Thermostat-with-Wi-Fi-Compatibility/1002778662",
+   "in_stock": 1
+  },
+  {
+   "product_id": 239,
+   "retailer": "Sensi",
+   "price": 129.99,
+   "original_price": null,
+   "affiliate_url": "https://sensi.copeland.com/en-us/shop/smart-thermostat",
+   "in_stock": 1
+  },
+  {
+   "product_id": 393,
+   "retailer": "TP-Link Tapo",
+   "price": 49.99,
+   "original_price": null,
+   "affiliate_url": "https://us.store.tapo.com/products/tp-link-tapo-2k-pan-tilt-home-security-wi-fi-camera",
+   "in_stock": 1
+  },
+  {
+   "product_id": 143,
+   "retailer": "B&H Photo-Video-Audio",
+   "price": 15.99,
+   "original_price": null,
+   "affiliate_url": "https://www.bhphotovideo.com/c/product/1655499-REG/tp_link_kp115_kasa_smart_wifi.html",
+   "in_stock": 1
   }
  ],
  "direct_links": [
@@ -22617,6 +22745,118 @@
    "retailer": "eBay",
    "checked_at": "2027-01-01",
    "product_id": 348
+  },
+  {
+   "url": "https://www.homedepot.com/p/ecobee-Smart-Thermostat-Enhanced-Programmable-Wifi-Works-with-Siri-Alexa-Google-Assistant-Energy-Star-Certified-Smart-Home-EB-STATE6L-01/319479265",
+   "price": 169.99,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 350
+  },
+  {
+   "url": "https://www.acehardware.com/p/4017516",
+   "price": 169.99,
+   "retailer": "Ace Hardware",
+   "checked_at": "2027-01-01",
+   "product_id": 350
+  },
+  {
+   "url": "https://www.bestbuy.com/product/ecobee-smart-thermostat-enhanced-programmable-wifi-thermostat-black/JXC53VGL72/sku/6500667",
+   "price": 169.99,
+   "retailer": "Best Buy",
+   "checked_at": "2027-01-01",
+   "product_id": 350
+  },
+  {
+   "url": "https://www.dell.com/en-us/shop/-/apd/-/589m4m/EB-STATE6L-01",
+   "price": 169.99,
+   "retailer": "Dell",
+   "checked_at": "2027-01-01",
+   "product_id": 350
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1817302-REG/ecobee_eb_state6l_01_smart_thermostat.html",
+   "price": 169.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 350
+  },
+  {
+   "url": "https://www.nfm.com/ecobee-smart-enhanced-programmable-touch-screen-wi-fi-thermostat-in-black-62555099/62555099.html",
+   "price": 169.99,
+   "retailer": "NFM",
+   "checked_at": "2027-01-01",
+   "product_id": 350
+  },
+  {
+   "url": "https://www.abt.com/ecobee-Smart-Thermostat-Enhanced-EBSTATE6L01/p/179620.html",
+   "price": 169.99,
+   "retailer": "Abt Electronics & Appliances",
+   "checked_at": "2027-01-01",
+   "product_id": 350
+  },
+  {
+   "url": "https://www.ecobee.com/en-us/smart-thermostats/smart-thermostat-enhanced",
+   "price": 169.99,
+   "retailer": "ecobee",
+   "checked_at": "2027-01-01",
+   "product_id": 350
+  },
+  {
+   "url": "https://www.crutchfield.com/I-rGPSc1P73/p_318T87A012/eufy-by-Anker-Smart-Display-E10.html",
+   "price": 249.99,
+   "retailer": "Crutchfield",
+   "checked_at": "2027-01-01",
+   "product_id": 46
+  },
+  {
+   "url": "https://www.eufy.com/products/e8173122?variant=45028366745786",
+   "price": 449.98,
+   "retailer": "eufy Official Store",
+   "checked_at": "2027-01-01",
+   "product_id": 331
+  },
+  {
+   "url": "https://www.lowes.com/pd/eufy-Security-SoloCam-E42-4-Cam-Kit-HomeBase-S380-4K-Security-Camera-Wireless-Outdoor-Solar-Powered-AI-Tracking-Pan-and-Tilt-Facial-Recognition-Local-Storage/5017575793",
+   "price": 499.99,
+   "retailer": "Lowe's",
+   "checked_at": "2027-01-01",
+   "product_id": 331
+  },
+  {
+   "url": "https://www.homedepot.com/p/SENSI-Sensi-Smart-Thermostat-Wi-Fi-7-day-Programmable-No-C-Wire-Required-for-Most-Systems-ST55/301231478",
+   "price": 99.99,
+   "retailer": "Home Depot",
+   "checked_at": "2027-01-01",
+   "product_id": 239
+  },
+  {
+   "url": "https://www.lowes.com/pd/Emerson-Sensi-White-Thermostat-with-Wi-Fi-Compatibility/1002778662",
+   "price": 99.99,
+   "retailer": "Lowe's",
+   "checked_at": "2027-01-01",
+   "product_id": 239
+  },
+  {
+   "url": "https://sensi.copeland.com/en-us/shop/smart-thermostat",
+   "price": 129.99,
+   "retailer": "Sensi",
+   "checked_at": "2027-01-01",
+   "product_id": 239
+  },
+  {
+   "url": "https://us.store.tapo.com/products/tp-link-tapo-2k-pan-tilt-home-security-wi-fi-camera",
+   "price": 49.99,
+   "retailer": "TP-Link Tapo",
+   "checked_at": "2027-01-01",
+   "product_id": 393
+  },
+  {
+   "url": "https://www.bhphotovideo.com/c/product/1655499-REG/tp_link_kp115_kasa_smart_wifi.html",
+   "price": 15.99,
+   "retailer": "B&H Photo-Video-Audio",
+   "checked_at": "2027-01-01",
+   "product_id": 143
   }
  ]
 }
