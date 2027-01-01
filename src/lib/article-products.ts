@@ -405,7 +405,10 @@ const normalize = (s: string) =>
     .trim();
 
 export async function placeArticleProducts(article: string, html: string) {
-  const reviewed = placements[article];
+  // Standalone CMS product markers take precedence over automatic title matches.
+  const marker = /<p>\s*::product:([a-z0-9-]+)::\s*<\/p>/gi;
+  const explicit = html.search(marker) !== -1;
+  const reviewed = explicit ? [] : placements[article];
   // Unreviewed articles qualify when they name a catalog product in full.
   // Match the longest title first so a specific variant takes priority.
   const candidates =
@@ -428,17 +431,23 @@ export async function placeArticleProducts(article: string, html: string) {
       break;
     if (!["p", "ul", "ol"].includes(block.tagName)) continue;
 
+    const marked = explicit && block.tagName === "p"
+      ? /^::product:([a-z0-9-]+)::$/i.exec(prose)?.[1]?.toLowerCase()
+      : undefined;
+    if (explicit && !marked) continue;
+    const introducesList = !marked && prose.endsWith(":");
     // A paragraph introducing steps belongs with its list.
     const next = blocks[index + 1];
-    const end = prose.endsWith(":") && next && ["ol", "ul"].includes(next.tagName) ? next : block;
+    const end = introducesList && next && ["ol", "ul"].includes(next.tagName) ? next : block;
     const at = end.sourceCodeLocation?.endOffset;
     if (
       at === undefined ||
       matches.some((m) => m.at === at) ||
-      (prose.endsWith(":") && end === block)
+      (introducesList && end === block)
     )
       continue;
-    for (const [slug, phrase] of candidates) {
+    const choices = marked ? [[marked, prose] as [string, string]] : candidates;
+    for (const [slug, phrase] of choices) {
       if (!` ${text} `.includes(` ${normalize(phrase)} `)) continue;
       const product = await db
         .prepare(
@@ -469,7 +478,7 @@ export async function placeArticleProducts(article: string, html: string) {
     html: matches.reduceRight(
       (body, { at }) => body.slice(0, at) + productSlot + body.slice(at),
       html,
-    ),
+    ).replace(marker, ""),
     products: matches.map(({ product }) => product),
   };
 }

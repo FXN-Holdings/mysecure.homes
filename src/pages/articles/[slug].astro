@@ -53,13 +53,13 @@ const wrapTables = (html: string) =>
   html
     .replace(/<table\b/g, '<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table')
     .replace(/<\/table>/g, "</table></div>");
-// CMS exports can still contain standalone product-card markers.
-const articleHtml = (post.rendered?.html ?? "").replace(/<p>\s*::product:[a-z0-9-]+::\s*<\/p>/gi, "");
+const articleHtml = post.rendered?.html ?? "";
 const {
-  intro,
+  intro: rawIntro,
   rest: rawRest,
   toc,
 } = splitForToc(wrapTables(articleHtml));
+const intro = rawIntro.replace(/<p>\s*::product:[a-z0-9-]+::\s*<\/p>/gi, "");
 const { html: productHtml, products } = await placeArticleProducts(postSlug(post), rawRest);
 const restWithoutAds = productHtml.replace(
   /(<h[2-6][^>]*>)\s*(?:FAQs?|Frequently Asked Questions)\s*(<\/h[2-6]>)/gi,
