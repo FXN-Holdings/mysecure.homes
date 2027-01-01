@@ -154,7 +154,6 @@ const closestTopic = hub.closest?.topic;
   exactTitle={Boolean(categorySeo[cat]?.title)}
   description={description}
   structuredData={entries.length ? [structuredData, { "@context": "https://schema.org", "@type": "ItemList", itemListElement: entries.map((entry, i) => ({ "@type": "ListItem", position: i + 1, name: entry.name, url: new URL(entry.path, siteConfig.siteUrl).href })) }] : structuredData}
-  noindex={isEmpty ? "follow" : false}
 >
   <SiteHeader posts={allPosts} />
   <main id="content" class="min-h-screen">

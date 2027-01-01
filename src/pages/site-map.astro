@@ -1,4 +1,5 @@
 ---
+import { isIndexableProduct } from "@/config/productIndexing";
 import PageSky from "@/components/PageSky.astro";
 // The sitemap for people, at the address the old site used. Search engines read /sitemap.xml.
 // Rendered per request, like /categories: products and brands come from the live catalog.
@@ -32,18 +33,19 @@ const relatedTopics = topics.filter((topic) => !topic.posts.length);
 interface ProductRow {
   slug: string;
   title: string;
+  noindex: number | null;
   category_slug: string | null;
 }
-// Products hidden from search engines (noindex) are left out here too.
-const { results: products } = await db
+// Products hidden from search engines are left out here too.
+const { results: productRows } = await db
   .prepare(
-    `SELECT p.slug, p.title, c.slug AS category_slug
+    `SELECT p.slug, p.title, p.noindex, c.slug AS category_slug
      FROM products p
      LEFT JOIN product_categories c ON c.id = p.category_id
-     WHERE COALESCE(p.noindex, 0) = 0
      ORDER BY p.title COLLATE NOCASE ASC`,
   )
   .all<ProductRow>();
+const products = productRows.filter(isIndexableProduct);
 const { results: brands } = await db
   .prepare(
     `SELECT b.slug, b.name, COUNT(*) AS count

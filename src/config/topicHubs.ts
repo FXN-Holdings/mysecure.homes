@@ -6,8 +6,7 @@
 // shop     Product catalog categories (/categories/<slug>/) a reader of this topic would compare prices in.
 //          Categories with no products are hidden automatically.
 // closest  For a topic with no guides yet: the topic to send readers to, and the guides that already
-//          cover the subject. A topic with no guides is noindex and stays out of the sitemap until one is
-//          published (see astro.config.mjs); it picks up its own guides automatically.
+//          cover the subject. It is indexed like the others and picks up its own guides automatically.
 import type { Category } from "@/config/categories";
 
 export interface TopicHub {
