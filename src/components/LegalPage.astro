@@ -159,7 +159,7 @@ const body = (await Astro.slots.render("default")).replace(
   .legal-toc a {
     display: block;
     padding: 0.45rem 1rem;
-    border-radius: 999px !important;
+    border-radius: var(--radius) !important;
     color: var(--muted-foreground);
     text-decoration: none;
     transition:

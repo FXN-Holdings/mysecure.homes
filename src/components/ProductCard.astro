@@ -76,6 +76,7 @@ const count = stores ? `${stores} ${stores === 1 ? "store" : "stores"}` : "";
     display: flex;
     flex-direction: column;
     height: 100%;
+    overflow: hidden;
     border: 1px solid var(--border);
     color: var(--heading);
     transition: border-color 200ms var(--ease-out);
@@ -92,6 +93,7 @@ const count = stores ? `${stores} ${stores === 1 ? "store" : "stores"}` : "";
     aspect-ratio: 5 / 4;
     overflow: hidden;
     isolation: isolate;
+    border-radius: 0 !important;
     background: var(--photo-plate);
     color: var(--photo-plate-ink);
   }

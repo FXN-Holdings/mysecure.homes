@@ -101,7 +101,7 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
   gap: 0.6rem;
   min-height: 3rem;
   padding: 0.4rem 1.2rem 0.4rem 0.95rem;
-  border-radius: 999px !important;
+  border-radius: var(--radius) !important;
   background: var(--muted);
   color: var(--heading);
   transition:
@@ -161,7 +161,6 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 .hub-topics.is-panel .hub-topic {
   align-items: flex-start;
   padding: 1rem 1.1rem;
-  border-radius: 0 !important;
   background: light-dark(#fff, #0d1f3c);
 }
 

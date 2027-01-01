@@ -76,16 +76,16 @@
   --text-h3--line-height: 1.35;
 }
 
-/* Square corners everywhere (see the site-wide rule below). */
+/* One corner everywhere (see the site-wide rule below). */
 @theme {
-  --radius-xs: 0;
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
-  --radius-2xl: 0;
-  --radius-3xl: 0;
-  --radius-4xl: 0;
+  --radius-xs: 8px;
+  --radius-sm: 8px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --radius-3xl: 8px;
+  --radius-4xl: 8px;
 }
 
 :root {
@@ -386,7 +386,7 @@ video {
 .button-primary,
 .ph-btn.ph-btn.is-primary {
   border: 0;
-  border-radius: 999px !important;
+  border-radius: var(--radius) !important;
   background: var(--signal);
   color: #fff;
   font-weight: 700;
@@ -410,7 +410,7 @@ video {
 .button-quiet,
 .pill {
   border: 0;
-  border-radius: 999px !important;
+  border-radius: var(--radius) !important;
   background: var(--muted);
   color: var(--heading);
   font-weight: 600;
@@ -435,7 +435,7 @@ video {
 }
 
 .round {
-  border-radius: 999px !important;
+  border-radius: var(--radius) !important;
 }
 
 /* A plain text link: it changes colour on hover, nothing else. */
@@ -661,7 +661,7 @@ html.has-open-search .site-topbar {
   align-items: center;
   gap: 0.6rem;
   border: 1px solid var(--border-strong);
-  border-radius: 999px !important;
+  border-radius: var(--radius) !important;
   background: var(--surface);
   padding: 0 1.1rem;
   color: var(--foreground);
@@ -720,7 +720,7 @@ html.has-open-search .site-topbar {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  border-radius: 999px !important;
+  border-radius: var(--radius) !important;
   padding: 0.625rem 0.75rem;
   color: var(--heading);
   font-size: 1rem;
@@ -1187,7 +1187,7 @@ html.has-open-search .site-topbar {
 
 .mm-links a {
   padding: 0.5rem 1rem;
-  border-radius: 999px !important;
+  border-radius: var(--radius) !important;
   border: 1px solid var(--border);
   color: var(--foreground);
   font-size: 0.875rem;
@@ -1244,7 +1244,7 @@ html.has-open-search .site-topbar {
   width: min(42rem, 100%);
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 1.25rem !important;
+  border-radius: var(--radius) !important;
   background: var(--surface);
   box-shadow: var(--elev-lg);
 }
@@ -1764,8 +1764,30 @@ img[data-cover-heading] {
   object-position: right center;
 }
 
-/* Square corners on every element, site-wide. */
-*, *::before, *::after, ::backdrop { border-radius: 0 !important; }
+/* The same corner on every element, site-wide. Circles (50%) are set where they are used. */
+:root { --radius: 8px; }
+*, *::before, *::after { border-radius: var(--radius) !important; }
+
+/* No corner to round. Bands that run to both screen edges, and the pictures in them: */
+html, body, main, footer,
+.site-topbar, .toolbar, .strip, .hero, .hero img, .stop, .stop-room img, .stop-yard img, .stop-door img,
+.page-sky, .page-sky-scene, .page-sky-scene img, .sf, .sf *:not(a, button, .sf-count), .sf-base,
+.article-fg-body, .ab-band, .ct-band, main > section,
+/* lines on one or two sides, which would bend at the ends: */
+.border-t, .border-b, .border-y, .border-l, [class*="divide-"], [class*="divide-"] > *,
+table, thead, tbody, tr, th, td, details, ul, ol, dl, li,
+.product-section, .product-index, .product-spec, .product-facts > div, .guide-row, .line, .cmp, .rule-top,
+.article-prevnext, .pc-group, .pc-other, .sm-section, .tb-actions, .ab-example-more, .ct-letter > div, .hub-qa-chevron, .site-search-dialog-field,
+/* and text that is cut to a number of lines, whose first and last letters would be clipped: */
+.sr-only, .truncate, [class*="line-clamp"], .cmp-title, .article-prevnext-title, .hub-topic-latest,
+.pcard-title, .product-card-title, .article-fg-crumbs * {
+  border-radius: 0 !important;
+}
+
+/* Lists and definition lists that are panels themselves. */
+.ct-letter.ct-letter, .ct-reasons > li {
+  border-radius: var(--radius) !important;
+}
 
 /* Magazine-cover lockup on a card image (see cardLockup in lib/posts.ts): set straight on the gradient in
    the ink that reads on it, sized to the card (the frame is an inline-size container). */
@@ -1997,7 +2019,7 @@ body:has(.page-sky) .site-topbar:not(.is-detached):not(:has(.mega-group.is-open)
   gap: 0.5rem;
   min-height: 3.25rem;
   padding: 0.5rem 1.6rem;
-  border-radius: 999px !important;
+  border-radius: var(--radius) !important;
   background: var(--muted);
   color: var(--heading);
   font-weight: 700;

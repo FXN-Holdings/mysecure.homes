@@ -71,9 +71,9 @@ typography:
     fontWeight: 400
     lineHeight: 1.5
 rounded:
-  control: "999px"
+  control: "8px"
   circle: "50%"
-  picture: "0"
+  picture: "8px"
 components:
   button-primary:
     backgroundColor: "{colors.signal}"
@@ -118,7 +118,7 @@ The home page walks around that house in six numbered stops: door, locks, window
 - Two complete modes, each with its own pictures
 - Every page except a product page opens in the sky, under a transparent header
 - Blue numbers for places in an order, door red for the one main action
-- Round controls, square pictures and panels
+- One corner everywhere: 8px
 - One typeface, large tight headings, few lines
 
 ## Colors
@@ -182,7 +182,7 @@ The container is `--container-site` (90rem) with side margins of 1.25rem on phon
 
 Each page except a product page starts with `PageSky`: breadcrumb, title and first lines, with an optional scene on the right 46% from 1024px and below the text on smaller screens. The white wall follows.
 
-An article opens with its cover across the full site width, half on a paler sky and half on the wall. From 768px the title and description stand on the cover's empty left side, white or ink as `cover-focus.json` says, over a 30% veil of the opposite tone that ends before the products; on phones, and always with a photo cover, they stand above. The byline follows in one row. Beside the text, a 5rem round plate shows the reading time (`ReadingTime.astro`: its ring fills and its minutes count down while you read) above plain share icons (`ShareRail.astro`); both stay in view, and stand in a row above the text on phones.
+An article opens with its cover across the full site width, half on a paler sky and half on the wall. From 768px the title and description stand on the cover's empty left side, white or ink as `cover-focus.json` says, over a 30% veil of the opposite tone that ends before the products; on phones, and always with a photo cover, they stand above. The category is a label in the cover's top left corner; the author and date stand in the bottom left, on a small plate on phones and photo covers. Beside the text, a 5rem round plate shows the reading time (`ReadingTime.astro`: its ring fills and its minutes count down while you read) above plain share icons (`ShareRail.astro`); both stay in view, and stand in a row above the text on phones.
 
 A product page has no background of its own: no sky and no filled panels, only hairlines. From 1024px the prices and stores stand in a right column (21rem, 24rem from 1280px) and stay in view while the left side scrolls; on phones they follow the photo. From 1280px each section has its heading in a 12rem column beside the text. The questions close the Description section. After the specifications come "Buy from" (every store, cheapest first, each price with its date) and then the price history.
 
@@ -196,9 +196,9 @@ Surfaces are flat. Cut-out devices cast a soft drop shadow on solid colour, and 
 
 ## Shapes
 
-What you press is round; what you look at is square. Buttons, pills, search fields and the mode switch are fully round (999px), number circles and icon buttons are circles, and pictures, panels and text boxes have square corners.
+Everything with an edge has the same 8px corner (`--radius`): buttons, pills, search fields, text boxes, pictures, cards and panels. True circles stay circles: number badges, icon buttons, the reading ring, portraits and the mode switch. Full-width bands, divider lines and a photo that fills the edge of a card have no corner of their own; the card clips the photo.
 
-A site-wide rule sets `border-radius: 0 !important` on everything, so a round control needs `!important` or the `.round` class.
+A site-wide rule in `global.css` sets `border-radius: var(--radius) !important` on everything, followed by the list of exceptions. A new circle needs `!important` or the `.round` class; a new full-width band or one-sided line belongs in that list.
 
 ## Components
 
@@ -216,7 +216,7 @@ Generated pictures of one house: white walls, dark roof, orange-red door. Source
 
 ### Buttons
 
-- **Main action:** `.button-primary`, a red pill with white text.
+- **Main action:** `.button-primary`, red with white text.
 - **Everything else:** `.pill` or `.button-quiet`, pale blue on the wall, white (by day) or ink (after dark) on the sky. Hover swaps ground and text.
 - **On a solid red or blue field:** White with ink text.
 - **Icon only:** `.icon-button`, a circle.
@@ -224,9 +224,11 @@ Generated pictures of one house: white walls, dark roof, orange-red door. Source
 
 ### Products
 
-Photo on a square plate, then title, then brand and category in one line, then price. The price sits at the bottom so a row lines up. A missing price leaves its line out. Use `ProductTile.astro`.
+Photo on its plate, then title, then brand and category in one line, then price. The price sits at the bottom so a row lines up. A missing price leaves its line out. Use `ProductTile.astro`.
 
 The product pages use `ProductCard.astro`: a hairline card with the photo on its plate, title, brand, the lowest price, the number of stores and a round arrow. Related products stand in a row of four (three on tablets, one and a bit on phones); popular products use `row`, the same card on its side. Price and store count follow the same rules as the product's own page.
+
+Inside an article, `ArticleAmazonCard.astro` shows one recommended product: a hairline card with the photo on its plate at the left (on top when narrow), title, check-marked features, a "Worth knowing" note, the red Amazon button and the affiliate disclosure. Its classes start with `amazon-card-`, so the product page's rules never reach it.
 
 ### Guides
 
@@ -234,7 +236,7 @@ Cover, title, then category, date and reading time in one line. Use `PostCard.as
 
 ### Forms
 
-Text boxes are square with a Control Border outline. Choices are round rows with an icon and a radio. Tick boxes are drawn in CSS so they follow the mode.
+Text boxes have a Control Border outline. Choices are rows with an icon and a radio. Tick boxes are drawn in CSS so they follow the mode.
 
 ### Top bar
 
@@ -242,7 +244,7 @@ The product menu builds itself from the catalog (`src/config/siteMenu.ts`): ever
 
 ### Mode switch
 
-A round switch: a sun on white by day, a moon on a lamp-coloured disc after dark. The choice is kept in `localStorage`; without one the site follows the device.
+A round-ended switch: a sun on white by day, a moon on a lamp-coloured disc after dark. The choice is kept in `localStorage`; without one the site follows the device.
 
 ### Footer
 
@@ -265,7 +267,7 @@ Article tables have a dark header row, wash stripes and hairlines, and scroll si
 ### Don't:
 
 - **Don't** put a small label above a heading.
-- **Don't** round pictures or panels, or square off a button.
+- **Don't** give one element its own corner size; use `--radius`, a circle, or none.
 - **Don't** let a generated scene pose as a real product or test.
 - **Don't** put a card inside a card, or a coloured stripe on one side of a box.
 - **Don't** add a second typeface, moving tickers or auto-playing strips.
