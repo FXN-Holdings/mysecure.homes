@@ -8317,7 +8317,7 @@
  ],
  "offers": [
   {
-   "price": 21.24,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 1,
@@ -8365,7 +8365,7 @@
    "original_price": null
   },
   {
-   "price": 12.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 3,
@@ -8437,7 +8437,7 @@
    "original_price": null
   },
   {
-   "price": 45.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 6,
@@ -8533,7 +8533,7 @@
    "original_price": null
   },
   {
-   "price": 19.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 10,
@@ -8557,7 +8557,7 @@
    "original_price": null
   },
   {
-   "price": 49.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 11,
@@ -8581,7 +8581,7 @@
    "original_price": null
   },
   {
-   "price": 27.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 12,
@@ -8645,7 +8645,7 @@
    "original_price": null
   },
   {
-   "price": 15.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 14,
@@ -8669,7 +8669,7 @@
    "original_price": null
   },
   {
-   "price": 59.69,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 15,
@@ -8765,7 +8765,7 @@
    "original_price": null
   },
   {
-   "price": 28,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 19,
@@ -8837,7 +8837,7 @@
    "original_price": null
   },
   {
-   "price": 74.97,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 22,
@@ -8861,7 +8861,7 @@
    "original_price": null
   },
   {
-   "price": 56.94,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 23,
@@ -8885,7 +8885,7 @@
    "original_price": null
   },
   {
-   "price": 74.97,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 24,
@@ -8909,7 +8909,7 @@
    "original_price": null
   },
   {
-   "price": 59.47,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 25,
@@ -8957,7 +8957,7 @@
    "original_price": null
   },
   {
-   "price": 42.48,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 27,
@@ -9005,7 +9005,7 @@
    "original_price": null
   },
   {
-   "price": 12.51,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 29,
@@ -9037,7 +9037,7 @@
    "original_price": null
   },
   {
-   "price": 45,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 30,
@@ -9061,7 +9061,7 @@
    "original_price": null
   },
   {
-   "price": 17.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 31,
@@ -9117,7 +9117,7 @@
    "original_price": null
   },
   {
-   "price": 99.98,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 33,
@@ -9189,7 +9189,7 @@
    "original_price": null
   },
   {
-   "price": 139.93,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 36,
@@ -9213,7 +9213,7 @@
    "original_price": null
   },
   {
-   "price": 154.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 37,
@@ -9285,7 +9285,7 @@
    "original_price": null
   },
   {
-   "price": 349.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 38,
@@ -9309,7 +9309,7 @@
    "original_price": null
   },
   {
-   "price": 349.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 39,
@@ -9333,7 +9333,7 @@
    "original_price": null
   },
   {
-   "price": 54.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 40,
@@ -9357,7 +9357,7 @@
    "original_price": null
   },
   {
-   "price": 139.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 41,
@@ -9381,7 +9381,7 @@
    "original_price": null
   },
   {
-   "price": 59.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 42,
@@ -9453,7 +9453,7 @@
    "original_price": null
   },
   {
-   "price": 279.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 45,
@@ -9477,7 +9477,7 @@
    "original_price": null
   },
   {
-   "price": 199.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 46,
@@ -9533,7 +9533,7 @@
    "original_price": null
   },
   {
-   "price": 89.95,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 47,
@@ -9605,7 +9605,7 @@
    "original_price": null
   },
   {
-   "price": 99.98,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 50,
@@ -9629,7 +9629,7 @@
    "original_price": null
   },
   {
-   "price": 69.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 51,
@@ -9677,7 +9677,7 @@
    "original_price": null
   },
   {
-   "price": 31.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 53,
@@ -9725,7 +9725,7 @@
    "original_price": null
   },
   {
-   "price": 49.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 55,
@@ -9773,7 +9773,7 @@
    "original_price": null
   },
   {
-   "price": 69.96,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 57,
@@ -9813,7 +9813,7 @@
    "original_price": null
   },
   {
-   "price": 54.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 58,
@@ -9837,7 +9837,7 @@
    "original_price": null
   },
   {
-   "price": 289.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 59,
@@ -9885,7 +9885,7 @@
    "original_price": null
   },
   {
-   "price": 219.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 61,
@@ -9909,7 +9909,7 @@
    "original_price": null
   },
   {
-   "price": 152.98,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 62,
@@ -9981,7 +9981,7 @@
    "original_price": null
   },
   {
-   "price": 13.79,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 65,
@@ -10077,7 +10077,7 @@
    "original_price": null
   },
   {
-   "price": 369.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 69,
@@ -10173,7 +10173,7 @@
    "original_price": null
   },
   {
-   "price": 49.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 73,
@@ -10197,7 +10197,7 @@
    "original_price": null
   },
   {
-   "price": 9.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 74,
@@ -10365,7 +10365,7 @@
    "original_price": null
   },
   {
-   "price": 828.47,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 81,
@@ -10389,7 +10389,7 @@
    "original_price": null
   },
   {
-   "price": 314.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 82,
@@ -10413,7 +10413,7 @@
    "original_price": null
   },
   {
-   "price": 399.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 83,
@@ -10461,7 +10461,7 @@
    "original_price": null
   },
   {
-   "price": 399.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 85,
@@ -10485,7 +10485,7 @@
    "original_price": null
   },
   {
-   "price": 329.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 86,
@@ -10517,7 +10517,7 @@
    "original_price": null
   },
   {
-   "price": 59.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 87,
@@ -10613,7 +10613,7 @@
    "original_price": null
   },
   {
-   "price": 14.98,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 91,
@@ -10685,7 +10685,7 @@
    "original_price": null
   },
   {
-   "price": 249.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 94,
@@ -10709,7 +10709,7 @@
    "original_price": null
   },
   {
-   "price": 15.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 95,
@@ -10733,7 +10733,7 @@
    "original_price": null
   },
   {
-   "price": 31.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 96,
@@ -10805,7 +10805,7 @@
    "original_price": null
   },
   {
-   "price": 69.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 99,
@@ -10853,7 +10853,7 @@
    "original_price": null
   },
   {
-   "price": 35.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 101,
@@ -10877,7 +10877,7 @@
    "original_price": null
   },
   {
-   "price": 69.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 102,
@@ -10901,7 +10901,7 @@
    "original_price": null
   },
   {
-   "price": 19.79,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 103,
@@ -10925,7 +10925,7 @@
    "original_price": null
   },
   {
-   "price": 18.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 104,
@@ -10949,7 +10949,7 @@
    "original_price": null
   },
   {
-   "price": 36.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 105,
@@ -11069,7 +11069,7 @@
    "original_price": null
   },
   {
-   "price": 25.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 110,
@@ -11141,7 +11141,7 @@
    "original_price": null
   },
   {
-   "price": 10,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 113,
@@ -11165,7 +11165,7 @@
    "original_price": null
   },
   {
-   "price": 44.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 114,
@@ -11285,7 +11285,7 @@
    "original_price": null
   },
   {
-   "price": 19.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 119,
@@ -11357,7 +11357,7 @@
    "original_price": null
   },
   {
-   "price": 99.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 122,
@@ -11397,7 +11397,7 @@
    "original_price": null
   },
   {
-   "price": 42.85,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 123,
@@ -11421,7 +11421,7 @@
    "original_price": null
   },
   {
-   "price": 59.23,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 125,
@@ -11469,7 +11469,7 @@
    "original_price": null
   },
   {
-   "price": 79.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 128,
@@ -11493,7 +11493,7 @@
    "original_price": null
   },
   {
-   "price": 12.77,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 129,
@@ -11517,7 +11517,7 @@
    "original_price": null
   },
   {
-   "price": 29.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 130,
@@ -11541,7 +11541,7 @@
    "original_price": null
   },
   {
-   "price": 123.5,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 131,
@@ -11613,7 +11613,7 @@
    "original_price": null
   },
   {
-   "price": 39.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 134,
@@ -11637,7 +11637,7 @@
    "original_price": null
   },
   {
-   "price": 123.49,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 135,
@@ -11661,7 +11661,7 @@
    "original_price": null
   },
   {
-   "price": 74.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 136,
@@ -11781,7 +11781,7 @@
    "original_price": null
   },
   {
-   "price": 12,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 143,
@@ -11805,7 +11805,7 @@
    "original_price": null
   },
   {
-   "price": 10.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 144,
@@ -11829,7 +11829,7 @@
    "original_price": null
   },
   {
-   "price": 89.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 145,
@@ -11853,7 +11853,7 @@
    "original_price": null
   },
   {
-   "price": 29.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 146,
@@ -11901,7 +11901,7 @@
    "original_price": null
   },
   {
-   "price": 29.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 148,
@@ -11925,7 +11925,7 @@
    "original_price": null
   },
   {
-   "price": 59.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 149,
@@ -11997,7 +11997,7 @@
    "original_price": null
   },
   {
-   "price": 35.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 152,
@@ -12021,7 +12021,7 @@
    "original_price": null
   },
   {
-   "price": 21.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 153,
@@ -12117,7 +12117,7 @@
    "original_price": null
   },
   {
-   "price": 12.29,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 157,
@@ -12213,7 +12213,7 @@
    "original_price": null
   },
   {
-   "price": 44.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 161,
@@ -12261,7 +12261,7 @@
    "original_price": null
   },
   {
-   "price": 79.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 163,
@@ -12285,7 +12285,7 @@
    "original_price": null
   },
   {
-   "price": 89.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 164,
@@ -12373,7 +12373,7 @@
    "original_price": null
   },
   {
-   "price": 39.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 166,
@@ -12453,7 +12453,7 @@
    "original_price": null
   },
   {
-   "price": 89.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 167,
@@ -12485,7 +12485,7 @@
    "original_price": null
   },
   {
-   "price": 249.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 168,
@@ -12509,7 +12509,7 @@
    "original_price": null
   },
   {
-   "price": 119.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 169,
@@ -12533,7 +12533,7 @@
    "original_price": null
   },
   {
-   "price": 23.01,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 170,
@@ -12557,7 +12557,7 @@
    "original_price": null
   },
   {
-   "price": 58,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 171,
@@ -12581,7 +12581,7 @@
    "original_price": null
   },
   {
-   "price": 99.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 172,
@@ -12701,7 +12701,7 @@
    "original_price": null
   },
   {
-   "price": 49.98,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 178,
@@ -12725,7 +12725,7 @@
    "original_price": null
   },
   {
-   "price": 39.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 179,
@@ -12749,7 +12749,7 @@
    "original_price": null
   },
   {
-   "price": 44.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 181,
@@ -12821,7 +12821,7 @@
    "original_price": null
   },
   {
-   "price": 49.95,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 182,
@@ -12845,7 +12845,7 @@
    "original_price": null
   },
   {
-   "price": 184.76,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 184,
@@ -12925,7 +12925,7 @@
    "original_price": null
   },
   {
-   "price": 32.98,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 187,
@@ -12973,7 +12973,7 @@
    "original_price": null
   },
   {
-   "price": 17.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 189,
@@ -13069,7 +13069,7 @@
    "original_price": null
   },
   {
-   "price": 43.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 193,
@@ -13093,7 +13093,7 @@
    "original_price": null
   },
   {
-   "price": 23.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 194,
@@ -13189,7 +13189,7 @@
    "original_price": null
   },
   {
-   "price": 34.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 198,
@@ -13309,7 +13309,7 @@
    "original_price": null
   },
   {
-   "price": 13.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 203,
@@ -13357,7 +13357,7 @@
    "original_price": null
   },
   {
-   "price": 9.55,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 206,
@@ -13405,7 +13405,7 @@
    "original_price": null
   },
   {
-   "price": 59.96,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 208,
@@ -13477,7 +13477,7 @@
    "original_price": null
   },
   {
-   "price": 135,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 211,
@@ -13693,7 +13693,7 @@
    "original_price": null
   },
   {
-   "price": 14.73,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 220,
@@ -13717,7 +13717,7 @@
    "original_price": null
   },
   {
-   "price": 49.98,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 221,
@@ -13741,7 +13741,7 @@
    "original_price": null
   },
   {
-   "price": 69.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 222,
@@ -13765,7 +13765,7 @@
    "original_price": null
   },
   {
-   "price": 109,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 223,
@@ -13909,7 +13909,7 @@
    "original_price": null
   },
   {
-   "price": 49.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 229,
@@ -14053,7 +14053,7 @@
    "original_price": null
   },
   {
-   "price": 74.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 235,
@@ -14125,7 +14125,7 @@
    "original_price": null
   },
   {
-   "price": 51.95,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 238,
@@ -14149,7 +14149,7 @@
    "original_price": null
   },
   {
-   "price": 74.22,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 239,
@@ -14245,7 +14245,7 @@
    "original_price": null
   },
   {
-   "price": 34.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 243,
@@ -14461,7 +14461,7 @@
    "original_price": null
   },
   {
-   "price": 21.81,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 253,
@@ -14533,7 +14533,7 @@
    "original_price": null
   },
   {
-   "price": 40.49,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 256,
@@ -14621,7 +14621,7 @@
    "original_price": null
   },
   {
-   "price": 16.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 257,
@@ -14661,7 +14661,7 @@
    "original_price": null
   },
   {
-   "price": 59.49,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 258,
@@ -14685,7 +14685,7 @@
    "original_price": null
   },
   {
-   "price": 20.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 259,
@@ -14709,7 +14709,7 @@
    "original_price": null
   },
   {
-   "price": 14.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 260,
@@ -14733,7 +14733,7 @@
    "original_price": null
   },
   {
-   "price": 34.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 261,
@@ -14805,7 +14805,7 @@
    "original_price": null
   },
   {
-   "price": 17.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 264,
@@ -14853,7 +14853,7 @@
    "original_price": null
   },
   {
-   "price": 31.59,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 266,
@@ -14973,7 +14973,7 @@
    "original_price": null
   },
   {
-   "price": 29.99,
+   "price": null,
    "in_stock": 1,
    "retailer": "Amazon",
    "product_id": 271,
@@ -17543,9 +17543,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0B2PFFDKF?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 26.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 1
   },
   {
@@ -17564,9 +17564,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B08X448XHR?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 12.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 3
   },
   {
@@ -17599,9 +17599,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B07RCNB2L3?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 25.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 6
   },
   {
@@ -17634,9 +17634,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0BXMNJDW3?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 19.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 10
   },
   {
@@ -17655,9 +17655,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0DS2KZFHR?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 49.98,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 11
   },
   {
@@ -17683,9 +17683,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0BTL8B72D?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 29.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 12
   },
   {
@@ -17704,9 +17704,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B07D37VDM3?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 17.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 14
   },
   {
@@ -17718,9 +17718,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B087D88FW2?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 49.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 15
   },
   {
@@ -17760,9 +17760,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0CY3BZCX9?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 43.48,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 19
   },
   {
@@ -17795,9 +17795,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0F7JVW1TZ?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 74.97,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 22
   },
   {
@@ -17809,16 +17809,16 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0G1CRB8R6?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 56.94,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 23
   },
   {
    "url": "https://www.amazon.com/dp/B0F7N7WGWY?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 74.97,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 24
   },
   {
@@ -17830,9 +17830,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0FP3MM8W4?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 69.97,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 25
   },
   {
@@ -17851,9 +17851,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0FP3F4GJS?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 49.98,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 27
   },
   {
@@ -17879,9 +17879,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0GKFB3XCL?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 13.9,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 29
   },
   {
@@ -17893,9 +17893,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0F5LYZRVL?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 39.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 30
   },
   {
@@ -17914,9 +17914,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B08R9PH4JT?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 14.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 31
   },
   {
@@ -17942,9 +17942,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0FBWP41LZ?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 129.98,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 33
   },
   {
@@ -17977,9 +17977,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B08TWDNQ5Q?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 189.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 36
   },
   {
@@ -18033,9 +18033,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0DC91H3JK?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 249.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 37
   },
   {
@@ -18047,9 +18047,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0C5DPSW5Y?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 349.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 38
   },
   {
@@ -18061,9 +18061,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0CDWWS127?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 499.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 39
   },
   {
@@ -18075,16 +18075,16 @@
   },
   {
    "url": "https://www.amazon.com/dp/B09B2SBHQK?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 99.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 40
   },
   {
    "url": "https://www.amazon.com/dp/B0CWLHSKYC?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 149.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 41
   },
   {
@@ -18117,9 +18117,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0GXYD5JBY?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 249.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 45
   },
   {
@@ -18159,9 +18159,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0GQH6134D?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 249.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 46
   },
   {
@@ -18180,9 +18180,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B00XPW67ZM?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 89.95,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 47
   },
   {
@@ -18201,9 +18201,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0GZWKMDLF?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 119.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 50
   },
   {
@@ -18215,9 +18215,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0D3V9R4RQ?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 62.27,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 51
   },
   {
@@ -18236,9 +18236,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0BT93MJ4G?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 39.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 53
   },
   {
@@ -18257,9 +18257,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0C2GKJ9RT?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 51.14,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 55
   },
   {
@@ -18299,9 +18299,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B08HS45N13?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 79.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 57
   },
   {
@@ -18313,9 +18313,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B09KT9ZK7Q?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 54.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 58
   },
   {
@@ -18327,9 +18327,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0H42G5D34?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 289,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 59
   },
   {
@@ -18341,9 +18341,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0GL7QFBJ9?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 247.73,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 61
   },
   {
@@ -18362,9 +18362,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B08ZMY8BC8?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 199,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 62
   },
   {
@@ -18425,9 +18425,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0DYDRXDG3?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 439.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 69
   },
   {
@@ -18474,9 +18474,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0991Q94KP?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 15.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 74
   },
   {
@@ -18516,9 +18516,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0GL6H2J7P?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 499.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 81
   },
   {
@@ -18530,9 +18530,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0G34M7C1M?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 329.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 82
   },
   {
@@ -18544,9 +18544,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0CVVQWGH2?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 399.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 83
   },
   {
@@ -18558,9 +18558,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0G34PP2JW?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 449.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 85
   },
   {
@@ -18593,9 +18593,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B08LKXCL65?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 59.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 87
   },
   {
@@ -18614,9 +18614,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0DLYLR52Q?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 13.49,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 91
   },
   {
@@ -18642,9 +18642,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0FPPWKMGK?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 249.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 94
   },
   {
@@ -18656,9 +18656,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B08NL3CJD6?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 19.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 95
   },
   {
@@ -18670,9 +18670,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0DKG52WQ4?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 35.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 96
   },
   {
@@ -18691,9 +18691,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0G625WMBN?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 69.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 99
   },
   {
@@ -18705,9 +18705,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0C9GJJBR9?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 39.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 101
   },
   {
@@ -18726,9 +18726,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0DJVGZQW7?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 59.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 102
   },
   {
@@ -18740,9 +18740,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B082YD8C4R?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 19.79,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 103
   },
   {
@@ -18754,9 +18754,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0D7ZW512L?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 16.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 104
   },
   {
@@ -18768,9 +18768,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0CKM8CF7N?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 36.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 105
   },
   {
@@ -18810,9 +18810,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B08HQ2N235?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 23.39,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 110
   },
   {
@@ -18831,9 +18831,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B09JZMCK32?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 17.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 113
   },
   {
@@ -18845,9 +18845,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0GHQT8TQ8?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 40.49,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 114
   },
   {
@@ -18873,9 +18873,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0F4X4YDY7?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 19.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 119
   },
   {
@@ -18901,9 +18901,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0DDRVVJHQ?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 99.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 122
   },
   {
@@ -18922,9 +18922,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0C683F516?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 39.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 123
   },
   {
@@ -18936,9 +18936,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0F63VB6JD?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 57.69,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 125
   },
   {
@@ -18957,9 +18957,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0DYJ6X6RR?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 79.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 128
   },
   {
@@ -18971,9 +18971,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B07SV59WXL?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 12.78,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 129
   },
   {
@@ -18985,9 +18985,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0D7ZWGXGP?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 26.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 130
   },
   {
@@ -19006,9 +19006,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B09HXKRZSZ?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 154.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 131
   },
   {
@@ -19020,16 +19020,16 @@
   },
   {
    "url": "https://www.amazon.com/dp/B084JHJBQT?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 35.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 134
   },
   {
    "url": "https://www.amazon.com/dp/B0B7S3JSG7?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 149.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 135
   },
   {
@@ -19041,9 +19041,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0G2D25MF2?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 99.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 136
   },
   {
@@ -19076,9 +19076,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B08LN3C7WK?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 15.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 143
   },
   {
@@ -19090,16 +19090,16 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0D7ZXYPRL?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 9.89,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 144
   },
   {
    "url": "https://www.amazon.com/dp/B09SFQ5V16?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 99.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 145
   },
   {
@@ -19111,9 +19111,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B07CJ2MM6Z?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 32.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 146
   },
   {
@@ -19132,9 +19132,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B09JZKK3KS?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 27.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 148
   },
   {
@@ -19146,9 +19146,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0D4Z7SX71?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 59.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 149
   },
   {
@@ -19174,9 +19174,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0G62LKVGT?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 49.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 153
   },
   {
@@ -19195,9 +19195,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B099KLNM24?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 13.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 157
   },
   {
@@ -19244,9 +19244,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0G2D1R15Q?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 99.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 163
   },
   {
@@ -19293,9 +19293,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0F14N7HHH?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 179.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 164
   },
   {
@@ -19363,9 +19363,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0FHJ7TKZM?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 99.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 166
   },
   {
@@ -19384,9 +19384,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0GF68F2H6?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 179.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 167
   },
   {
@@ -19398,9 +19398,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0F151GFYR?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 249.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 168
   },
   {
@@ -19412,16 +19412,16 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0CD7NT4Y9?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 149.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 169
   },
   {
    "url": "https://www.amazon.com/dp/B083JKSSR5?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 29.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 170
   },
   {
@@ -19433,16 +19433,16 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0D8M6GNP3?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 58,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 171
   },
   {
    "url": "https://www.amazon.com/dp/B0D8MKQ5RC?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 99.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 172
   },
   {
@@ -19454,9 +19454,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0FNMBRJ54?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 47.48,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 178
   },
   {
@@ -19468,9 +19468,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B09B94RL1R?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 79.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 179
   },
   {
@@ -19524,9 +19524,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0BFC7WQ6R?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 109.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 181
   },
   {
@@ -19566,9 +19566,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0CR4G1G8M?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 239.95,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 184
   },
   {
@@ -19594,9 +19594,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B016H0QZ7I?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 55,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 187
   },
   {
@@ -19615,9 +19615,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0BYH9KZXS?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 22.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 189
   },
   {
@@ -19636,9 +19636,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B09JZ6W1BH?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 36.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 193
   },
   {
@@ -19671,9 +19671,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B09SBRB59Z?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 46.65,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 198
   },
   {
@@ -19692,9 +19692,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B08TB6VXFL?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 19.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 203
   },
   {
@@ -19713,9 +19713,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B095X911T8?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 13.06,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 206
   },
   {
@@ -19727,9 +19727,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0BWT19S5C?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 59.96,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 208
   },
   {
@@ -19748,9 +19748,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B08HRNG8CR?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 126.95,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 211
   },
   {
@@ -19790,9 +19790,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B07N3CK3MM?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 19.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 220
   },
   {
@@ -19804,9 +19804,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0CGRB13DM?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 49.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 221
   },
   {
@@ -19818,9 +19818,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0CLG8TCTJ?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 87.98,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 222
   },
   {
@@ -19839,9 +19839,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B095KGXPW5?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 109,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 223
   },
   {
@@ -19860,9 +19860,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0B6GJBKRK?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 49.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 229
   },
   {
@@ -19874,9 +19874,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0BCR7M9KX?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 179.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 235
   },
   {
@@ -19909,9 +19909,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B08HRPDBFF?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 99.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 238
   },
   {
@@ -19930,9 +19930,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B01NB1OB0I?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 99.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 239
   },
   {
@@ -19965,9 +19965,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0BTMVQK7C?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 48.06,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 243
   },
   {
@@ -20000,9 +20000,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0BC8N7QXN?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 24.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 253
   },
   {
@@ -20084,9 +20084,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B09KNQ5KTB?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 48.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 256
   },
   {
@@ -20112,9 +20112,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0866S3D82?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 24.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 257
   },
   {
@@ -20133,9 +20133,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B07PJTLB7Z?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 62.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 258
   },
   {
@@ -20147,9 +20147,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0BRN8R4HG?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 20.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 259
   },
   {
@@ -20161,9 +20161,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0727QX9SC?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 14.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 260
   },
   {
@@ -20175,9 +20175,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B07PLSDMT6?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 34.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 261
   },
   {
@@ -20203,9 +20203,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B08LL1HRKW?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 18.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 264
   },
   {
@@ -20224,9 +20224,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B0BRKJ3323?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 35.99,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 266
   },
   {
@@ -20245,9 +20245,9 @@
   },
   {
    "url": "https://www.amazon.com/dp/B09F3DJNGF?linkCode=ll1&tag=nxtsmart-20",
-   "price": null,
+   "price": 24.67,
    "retailer": "Amazon",
-   "checked_at": "2026-12-17",
+   "checked_at": "2027-01-01",
    "product_id": 271
   },
   {
@@ -23693,6 +23693,13 @@
    "retailer": "Amazon",
    "checked_at": "2027-01-01",
    "product_id": 175
+  },
+  {
+   "url": "https://www.amazon.com/dp/B08TB8Z5HF?linkCode=ll1&tag=nxtsmart-20",
+   "price": 31.99,
+   "retailer": "Amazon",
+   "checked_at": "2027-01-01",
+   "product_id": 194
   }
  ]
 }
