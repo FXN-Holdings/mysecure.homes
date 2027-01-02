@@ -196,7 +196,6 @@ Check with your building manager first, since the button might call an intercom 
 
 - [How to test the chime after installing a video doorbell](https://mysecure.homes/articles/step-by-step-guide-to-installing-your-video-doorbell)
 - [Check your indoor chime model against Ring’s compatibility list](https://ring.com/support/articles/i05nc/In-home-chime-kit-compatibility-list-for-Wired-Doorbell-Plus-and-Pro?redirect=true)
-- [Why Is My Ring Battery Doorbell Losing Charge Even Though It’s Wired?](https://content.fxnstudio.com/#articles=mysecure.homes&region=United%20States&day=2027-01-14)
 - [Ring • In-home chime configuration and troubleshooting](https://ring.com/support/articles/vk1ml/Configuring-and-troubleshooting-your-in-home-chime)
 
 > Unpublished draft. Check the instructions for your model.

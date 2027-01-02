@@ -186,7 +186,6 @@ No, not on the Nest Doorbell (wired, 2nd gen). Its small internal battery can't 
 
 - [Troubleshoot a camera that keeps dropping offline](https://mysecure.homes/articles/security-camera-offline-fix)
 - [Save an available Nest clip before its history window closes](https://support.google.com/googlehome/answer/9207572?hl=en)
-- [How Far Back Can You Look on a Nest Doorbell Without a Subscription?](https://content.fxnstudio.com/#articles=mysecure.homes&region=United%20States&day=2027-01-07)
 - [Google • Nest Doorbell wired installation, second generation](https://support.google.com/googlehome/answer/12570869?hl=en)
 - [Google • How Nest cameras store recorded video](https://support.google.com/googlehome/answer/16589367?hl=en)
 - [Google • Event and 24/7 video history](https://support.google.com/googlehome/answer/16593318?hl=en)
