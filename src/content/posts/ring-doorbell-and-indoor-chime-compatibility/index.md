@@ -198,4 +198,4 @@ Check with your building manager first, since the button might call an intercom 
 - [Check your indoor chime model against Ring’s compatibility list](https://ring.com/support/articles/i05nc/In-home-chime-kit-compatibility-list-for-Wired-Doorbell-Plus-and-Pro?redirect=true)
 - [Ring • In-home chime configuration and troubleshooting](https://ring.com/support/articles/vk1ml/Configuring-and-troubleshooting-your-in-home-chime)
 
-> Unpublished draft. Check the instructions for your model.
+> Check the instructions for your model.

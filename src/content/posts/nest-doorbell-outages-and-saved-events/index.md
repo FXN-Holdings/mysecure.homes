@@ -190,4 +190,4 @@ No, not on the Nest Doorbell (wired, 2nd gen). Its small internal battery can't 
 - [Google • How Nest cameras store recorded video](https://support.google.com/googlehome/answer/16589367?hl=en)
 - [Google • Event and 24/7 video history](https://support.google.com/googlehome/answer/16593318?hl=en)
 
-> Unpublished draft. Check the instructions for your model.
+> Check the instructions for your model.
